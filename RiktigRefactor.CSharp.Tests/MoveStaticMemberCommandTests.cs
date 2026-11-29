@@ -67,6 +67,22 @@ public class MoveStaticMemberCommandTests : IDisposable
         Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task WideningIsReportedAsAWarning()
+    {
+        WriteProject();
+        File.WriteAllText(PathOf("Program.cs"), ProgramSource.Replace("public static int Total", "static int Total", StringComparison.Ordinal).Replace("Order.Total(3)", "Total(3)", StringComparison.Ordinal));
+        await RestoreAsync();
+
+        var (exitCode, output, _) = await RunAsync(at: "3:16", target: "Pricing", apply: false, json: true, widenAccessibility: true);
+
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+        using var document = JsonDocument.Parse(output);
+        var warning = Assert.Single(document.RootElement.GetProperty("warnings").EnumerateArray());
+        Assert.Equal("accessibility-widened", warning.GetProperty("code").GetString());
+        Assert.Equal("`Total` is widened from `private` to `internal`.", warning.GetProperty("message").GetString());
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject()
@@ -89,11 +105,11 @@ public class MoveStaticMemberCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string target, bool apply, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string target, bool apply, bool json, bool widenAccessibility = false)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new MoveStaticMemberArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, target, apply, json);
+        var arguments = new MoveStaticMemberArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, target, apply, json, widenAccessibility);
         var exitCode = await MoveStaticMemberCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

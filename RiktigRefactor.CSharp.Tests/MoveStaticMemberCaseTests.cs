@@ -79,6 +79,82 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // `Wrap` and the members its body uses are private, so each is widened to `internal`.
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WidenAccessibility()
+        => MoveStaticMemberCase.InDirectory("basic/widen-accessibility")
+            .MoveTo("Pricing")
+            .Widening()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task PrivateMembersAreNotWidenedUnasked()
+        => MoveStaticMemberCase.InDirectory("refuse/private-members")
+            .MoveTo("Pricing")
+            .ExpectRefusal("inaccessible")
+            .RunAsync();
+
+    // Once widened, `Kind(string)` would capture `Order.Kind("x")` in another class.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task WideningChangesBinding()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-changes-binding")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A public `Name` would implement `INamed.Name` in place of the interface's default.
+    [Fact]
+    [Spec("C# spec §18.6.5 Interface mapping")]
+    public Task WideningImplementsInterface()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-implements-interface")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("inaccessible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WidenProtected()
+        => MoveStaticMemberCase.InDirectory("basic/widen-protected")
+            .MoveTo("Pricing")
+            .Widening()
+            .RunAsync();
+
+    // A subclass in another project could use the protected member, so only `public` still allows it.
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WidenAcrossProjects()
+        => MoveStaticMemberCase.InDirectory("basic/widen-across-projects")
+            .MoveTo("Pricing")
+            .Widening()
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .RunAsync();
+
+    // Widening a virtual method would also have to change its override.
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WideningVirtualMember()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-virtual")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("inaccessible")
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WideningPatternName()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-pattern-name")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("inaccessible")
+            .RunAsync();
+
     // `Describe(1)` in the target binds to `Describe(long)`, and would bind to the moved `Describe(int)`.
     [Fact]
     [Spec("C# spec §12.6.4 Overload resolution")]
