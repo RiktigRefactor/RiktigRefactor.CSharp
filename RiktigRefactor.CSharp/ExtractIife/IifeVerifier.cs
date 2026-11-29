@@ -116,7 +116,7 @@ public class IifeVerifier
 
         var newRoot = this._newModel.SyntaxTree.GetRoot(cancellationToken);
         var newSpan = new Microsoft.CodeAnalysis.Text.TextSpan(this._text.ReplacedSpan.Start, this._text.NewText.Length);
-        var newExpression = newRoot.FindNode(newSpan, getInnermostNodeForTie: false)
+        var newExpression = newRoot.FindNode(newSpan, getInnermostNodeForTie: true)
             .AncestorsAndSelf()
             .OfType<InvocationExpressionSyntax>()
             .FirstOrDefault(node => node.Span == newSpan);

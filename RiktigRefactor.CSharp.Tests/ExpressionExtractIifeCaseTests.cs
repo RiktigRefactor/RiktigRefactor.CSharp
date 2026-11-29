@@ -47,4 +47,10 @@ public class ExpressionExtractIifeCaseTests
     [Spec("C# spec §12.17.2 Boolean conditional logical operators")]
     public Task ShortCircuit()
         => ExtractIifeCase.InDirectory("expression/short-circuit").RunAsync();
+
+    // The selection is a whole argument, which has the same span as the argument itself.
+    [Fact]
+    [Spec("C# spec §12.6.2 Argument lists")]
+    public Task WholeArgument()
+        => ExtractIifeCase.InDirectory("expression/whole-argument").RunAsync();
 }
