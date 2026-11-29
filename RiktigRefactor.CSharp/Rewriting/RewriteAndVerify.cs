@@ -10,21 +10,41 @@ public static class RewriteAndVerify
 {
     /// <param name="mayDisappear">True for an original name that the refactoring deletes on purpose.</param>
     /// <param name="refusalCodesForErrors">Refusal codes for compiler errors that have a more specific meaning than <c>would-introduce-errors</c>, by error ID.</param>
-    public static async Task<RefactoringResult> RunAsync(
+    /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
+    public static Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
         Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
+        CancellationToken cancellationToken)
+        => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, allowCallerInfoChanges, cancellationToken);
+
+    /// <param name="createdDocuments">Documents the change adds; every name in them is checked like a name an edit wrote.</param>
+    /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
+    public static async Task<RefactoringResult> RunAsync(
+        Solution solution,
+        IReadOnlyList<SourceEdit> edits,
+        IReadOnlyList<CreatedDocument> createdDocuments,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
         CancellationToken cancellationToken)
     {
         RewrittenSolution rewrite;
         try
         {
-            rewrite = await RewrittenSolution.ApplyAsync(solution, edits, cancellationToken).ConfigureAwait(false);
+            rewrite = await RewrittenSolution.ApplyAsync(solution, edits, createdDocuments, cancellationToken).ConfigureAwait(false);
         }
         catch (InvalidOperationException exception)
         {
             return RefactoringResult.Refuse(RefusalCodes.InternalVerificationFailed, exception.Message, null, "Please report this as a bug.");
+        }
+
+        // Each project linked to a file has its own copy of the text, so the copies must change alike; a created file is added to one project only, so copies of the files that use it differ too.
+        if (await LinkedFiles.FindDivergingAsync(rewrite.NewSolution, cancellationToken).ConfigureAwait(false) is { } diverging)
+        {
+            return RefactoringResult.Refuse(diverging);
         }
 
         var newErrors = await CompileErrors.FindNewAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
@@ -37,12 +57,15 @@ public static class RewriteAndVerify
                 Ranges.FromLocation(newErrors[0].Location));
         }
 
-        var problem = await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, cancellationToken).ConfigureAwait(false);
+        var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
+            ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, cancellationToken).ConfigureAwait(false);
         if (problem is not null)
         {
             return RefactoringResult.Refuse(problem);
         }
 
-        return new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
+        var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, rewrite.OriginalDocuments, rewrite.NewSolution, rewrite.ChangedDocuments, rewrite.MapOld, cancellationToken).ConfigureAwait(false);
+        var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
+        return CallerInfoChanges.Apply(result, callerInfoChanges, allowCallerInfoChanges);
     }
 }

@@ -13,6 +13,7 @@ public static class ConvertToInstanceMethodCommand
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.Receiver,
+                arguments.AllowCallerInfoChanges,
                 token),
             standardOutput,
             standardError,

@@ -14,6 +14,8 @@ public static class MoveStaticMemberCommand
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.Target,
                 arguments.WidenAccessibility,
+                arguments.CreateTarget,
+                arguments.AllowCallerInfoChanges,
                 token),
             standardOutput,
             standardError,

@@ -121,4 +121,45 @@ public class ConvertToInstanceMethodCaseTests
             .WithReceiver("customer")
             .ExpectRefusal("invalid-receiver")
             .RunAsync();
+
+    // The method moves to `Order.cs`, so `[CallerFilePath]` would pass another file.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    public Task CallerFilePath()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/caller-file-path")
+            .WithReceiver("order")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `order.Quantity` becomes `this.Quantity`, which changes the argument's text.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionReceiver()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/caller-argument-expression-receiver")
+            .WithReceiver("order")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // With the option, the file path and argument text in the body, and the text around a rewritten call, are each reported.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoChangesAllowed()
+        => ConvertToInstanceMethodCase.InDirectory("basic/caller-info-changes-allowed")
+            .WithReceiver("order")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Pricing.cs:5", "Pricing.cs:6", "Program.cs:7")
+            .RunAsync();
+
+    // The method moves within its file and keeps its name; arguments that don't use the receiver keep their text, and the line is not compared.
+    [Fact]
+    [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerInfoUnchanged()
+        => ConvertToInstanceMethodCase.InDirectory("basic/caller-info-unchanged")
+            .WithReceiver("order")
+            .RunAsync();
 }

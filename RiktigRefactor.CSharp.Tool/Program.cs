@@ -7,6 +7,7 @@ var atOption = new Option<string>("--at") { Description = "The cursor position a
 var newNameOption = new Option<string>("--new-name") { Description = "The new identifier.", Required = true };
 var applyOption = new Option<bool>("--apply") { Description = "Write the changes to disk instead of only previewing them." };
 var jsonOption = new Option<bool>("--json") { Description = "Print the result as JSON, using the shared protocol." };
+var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
 
 var renameCommand = new Command("rename", "Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.")
 {
@@ -37,6 +38,7 @@ var extractIifeCommand = new Command("extract-iife", "Wrap the selected expressi
     fileOption,
     fromOption,
     toOption,
+    allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
 };
@@ -47,7 +49,8 @@ extractIifeCommand.SetAction((parseResult, cancellationToken) => ExtractIifeComm
         parseResult.GetRequiredValue(fromOption),
         parseResult.GetRequiredValue(toOption),
         parseResult.GetValue(applyOption),
-        parseResult.GetValue(jsonOption)),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -59,6 +62,7 @@ var makeMethodStaticCommand = new Command("make-method-static", "Turn the instan
     fileOption,
     atOption,
     receiverNameOption,
+    allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
 };
@@ -69,13 +73,15 @@ makeMethodStaticCommand.SetAction((parseResult, cancellationToken) => MakeMethod
         parseResult.GetRequiredValue(atOption),
         parseResult.GetValue(receiverNameOption),
         parseResult.GetValue(applyOption),
-        parseResult.GetValue(jsonOption)),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
     Console.Out,
     Console.Error,
     cancellationToken));
 
 var targetOption = new Option<string>("--target") { Description = "The namespace-qualified name of the type to move the member to, such as Shop.Pricing.", Required = true };
 var widenAccessibilityOption = new Option<bool>("--widen-accessibility") { Description = "Widen the moved member, and members of its type that it uses, as far as the move requires." };
+var createTargetOption = new Option<bool>("--create-target") { Description = "Create the target as a static class in a new file next to the member's file, if no type has its name." };
 var moveStaticMemberCommand = new Command("move-static-member", "Move the static member at the cursor to another type, and update every reference. Exits 0 on success, 1 when refused, 2 on error.")
 {
     workspaceOption,
@@ -83,6 +89,8 @@ var moveStaticMemberCommand = new Command("move-static-member", "Move the static
     atOption,
     targetOption,
     widenAccessibilityOption,
+    createTargetOption,
+    allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
 };
@@ -94,7 +102,9 @@ moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStatic
         parseResult.GetRequiredValue(targetOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(widenAccessibilityOption)),
+        parseResult.GetValue(widenAccessibilityOption),
+        parseResult.GetValue(createTargetOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -106,6 +116,7 @@ var convertToInstanceMethodCommand = new Command("convert-to-instance-method", "
     fileOption,
     atOption,
     receiverOption,
+    allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
 };
@@ -116,7 +127,8 @@ convertToInstanceMethodCommand.SetAction((parseResult, cancellationToken) => Con
         parseResult.GetRequiredValue(atOption),
         parseResult.GetRequiredValue(receiverOption),
         parseResult.GetValue(applyOption),
-        parseResult.GetValue(jsonOption)),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
     Console.Out,
     Console.Error,
     cancellationToken));

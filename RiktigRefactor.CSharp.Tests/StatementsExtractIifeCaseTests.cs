@@ -76,4 +76,13 @@ public class StatementsExtractIifeCaseTests
     [Spec("C# spec §9.4 Definite assignment")]
     public Task WriteNotReadAfter()
         => ExtractIifeCase.InDirectory("statements/write-not-read-after").RunAsync();
+
+    // A lambda has no member name of its own, so `[CallerMemberName]` still passes `Run`; the file and argument text are the same, and the line is not compared.
+    [Fact]
+    [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoUnchanged()
+        => ExtractIifeCase.InDirectory("statements/caller-info-unchanged").RunAsync();
 }

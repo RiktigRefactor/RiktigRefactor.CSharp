@@ -9,7 +9,7 @@ public static class ExtractIifeCommand
     public static Task<int> RunAsync(ExtractIifeArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json),
-            (document, text, token) => ExtractIifeRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), token),
+            (document, text, token) => ExtractIifeRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.AllowCallerInfoChanges, token),
             standardOutput,
             standardError,
             cancellationToken);

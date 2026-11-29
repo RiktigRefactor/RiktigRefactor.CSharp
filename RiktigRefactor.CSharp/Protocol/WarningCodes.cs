@@ -4,4 +4,6 @@ public static class WarningCodes
 {
     public const string StringMatchesOldName = "string-matches-old-name";
     public const string AccessibilityWidened = "accessibility-widened";
+    public const string TargetCreated = "target-created";
+    public const string CallerInfoChanged = "caller-info-changed";
 }

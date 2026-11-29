@@ -214,40 +214,6 @@ public static class RenamePreconditions
         return null;
     }
 
-    /// <summary>Refuses when the rename changes what the source generators produce, since that code is outside the verified edits.</summary>
-    public static async Task<RefusalReason?> FindGeneratedOutputChangeAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
-    {
-        foreach (var oldProject in oldSolution.Projects)
-        {
-            var newProject = newSolution.GetProject(oldProject.Id);
-            var oldGenerated = await GeneratedTextsAsync(oldProject, cancellationToken).ConfigureAwait(false);
-            var newGenerated = newProject is null ? [] : await GeneratedTextsAsync(newProject, cancellationToken).ConfigureAwait(false);
-            var isUnchanged = oldGenerated.Count == newGenerated.Count
-                && oldGenerated.All(pair => newGenerated.TryGetValue(pair.Key, out var text) && text == pair.Value);
-            if (!isUnchanged)
-            {
-                return new RefusalReason(
-                    RefusalCodes.BindingWouldChange,
-                    $"The rename changes the source-generated code of project {oldProject.Name}, which can't be verified.",
-                    null,
-                    null);
-            }
-        }
-
-        return null;
-    }
-
-    static async Task<Dictionary<string, string>> GeneratedTextsAsync(Project project, CancellationToken cancellationToken)
-    {
-        var texts = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var generated in await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false))
-        {
-            texts[generated.FilePath ?? generated.HintName] = (await generated.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
-        }
-
-        return texts;
-    }
-
     static bool IsPatternName(string name) => PatternNames.ContainsKey(name);
 
     static bool UsesPatternName(SyntaxNode node, string name)

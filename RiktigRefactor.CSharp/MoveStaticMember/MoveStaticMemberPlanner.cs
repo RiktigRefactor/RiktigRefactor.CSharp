@@ -25,15 +25,19 @@ public class MoveStaticMemberPlanner
     readonly MemberDeclarationSyntax _declaration;
     readonly DocumentId _sourceDocument;
     readonly TypeDeclarationSyntax _targetDeclaration;
+    readonly TargetCreation? _creation;
     readonly bool _checkPreconditions;
     readonly CancellationToken _cancellationToken;
     readonly List<SourceEdit> _edits = [];
     readonly List<(DocumentId Document, TextSpan Span)> _replacedQualifiers = [];
     readonly List<Warning> _warnings = [];
     Compilation? _compilation;
+    List<SourcePiece> _createdUsings = [];
+    List<SourcePiece> _createdMoved = [];
 
-    MoveStaticMemberPlanner(Solution solution, ISymbol member, MemberDeclarationSyntax declaration, INamedTypeSymbol target, TypeDeclarationSyntax targetDeclaration, bool checkPreconditions, CancellationToken cancellationToken)
+    MoveStaticMemberPlanner(Solution solution, ISymbol member, MemberDeclarationSyntax declaration, INamedTypeSymbol target, TypeDeclarationSyntax targetDeclaration, TargetCreation? creation, bool checkPreconditions, CancellationToken cancellationToken)
     {
+        this._creation = creation;
         this._solution = solution;
         this._member = member;
         this._source = member.ContainingType;
@@ -52,7 +56,54 @@ public class MoveStaticMemberPlanner
         string target,
         bool checkPreconditions,
         bool widenAccessibility,
+        bool createTarget,
         CancellationToken cancellationToken)
+    {
+        var (member, refusal) = await FindMemberAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
+        if (member is null)
+        {
+            return (null, refusal);
+        }
+
+        var declaration = MovedDeclaration(member, cancellationToken)!;
+        var sourceProject = solution.GetDocument(declaration.SyntaxTree)!.Project;
+        var targetType = await FindTargetAsync(sourceProject, target, cancellationToken).ConfigureAwait(false);
+        TargetCreation? creation = null;
+        if (targetType is null)
+        {
+            if (!createTarget)
+            {
+                return (null, await RefuseMissingTargetAsync(sourceProject, target, cancellationToken).ConfigureAwait(false));
+            }
+
+            (creation, refusal) = await TargetCreation.PlanAsync(solution, member, declaration, target, checkPreconditions, cancellationToken).ConfigureAwait(false);
+            if (creation is null)
+            {
+                return (null, refusal);
+            }
+
+            // From here on, the move is planned in the solution that has the new, empty type.
+            solution = creation.Solution;
+            member = (await FindMemberAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false)).Member!;
+            declaration = MovedDeclaration(member, cancellationToken)!;
+            targetType = (await FindTargetAsync(solution.GetProject(sourceProject.Id)!, target, cancellationToken).ConfigureAwait(false))!;
+        }
+
+        var targetDeclaration = targetType.DeclaringSyntaxReferences
+            .Select(reference => reference.GetSyntax(cancellationToken))
+            .OfType<TypeDeclarationSyntax>()
+            .First(syntax => SymbolIdentity.RegularDocumentId(solution, syntax.SyntaxTree) is not null);
+        var planner = new MoveStaticMemberPlanner(solution, member, declaration, targetType, targetDeclaration, creation, checkPreconditions, cancellationToken);
+        refusal = await planner.PlanAsync().ConfigureAwait(false);
+        if (refusal is null && widenAccessibility)
+        {
+            refusal = await planner.PlanWideningAsync().ConfigureAwait(false);
+        }
+
+        return refusal is null ? (planner.Plan(), null) : (null, refusal);
+    }
+
+    static async Task<(ISymbol? Member, RefusalReason? Refusal)> FindMemberAsync(Solution solution, DocumentId documentId, int position, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var found = await SymbolFinder.FindSymbolAtPositionAsync(document, position, cancellationToken).ConfigureAwait(false);
@@ -62,31 +113,27 @@ public class MoveStaticMemberPlanner
         }
 
         var member = SymbolIdentity.Normalize(found);
-        if (FindUnmovableMember(member, cancellationToken) is { } unmovable)
+        return FindUnmovableMember(member, cancellationToken) is { } unmovable ? (null, unmovable) : (member, null);
+    }
+
+    static async Task<RefusalReason> RefuseMissingTargetAsync(Project sourceProject, string target, CancellationToken cancellationToken)
+    {
+        var compilation = (await sourceProject.GetCompilationAsync(cancellationToken).ConfigureAwait(false))!;
+        var suggestion = TargetCreation.CouldCreate(compilation, target)
+            ? "Check the name, or create the target as part of the move (`--create-target`)."
+            : "Write the target's namespace-qualified name, such as `Shop.Pricing`.";
+        return Refuse(RefusalCodes.InvalidTarget, $"`{target}` is not a class, struct or record with a body declared in the same project as the member.", null, suggestion);
+    }
+
+    MoveStaticMemberPlan Plan()
+    {
+        if (this._creation is null)
         {
-            return (null, unmovable);
+            return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, this._warnings, []);
         }
 
-        var declaration = MovedDeclaration(member, cancellationToken)!;
-        var sourceProject = solution.GetDocument(declaration.SyntaxTree)!.Project;
-        var targetType = await FindTargetAsync(sourceProject, target, cancellationToken).ConfigureAwait(false);
-        if (targetType is null)
-        {
-            return (null, Refuse(RefusalCodes.InvalidTarget, $"`{target}` is not a class, struct or record with a body declared in the same project as the member.", null, "Write the target's namespace-qualified name, such as `Shop.Pricing`."));
-        }
-
-        var targetDeclaration = targetType.DeclaringSyntaxReferences
-            .Select(reference => reference.GetSyntax(cancellationToken))
-            .OfType<TypeDeclarationSyntax>()
-            .First(syntax => SymbolIdentity.RegularDocumentId(solution, syntax.SyntaxTree) is not null);
-        var planner = new MoveStaticMemberPlanner(solution, member, declaration, targetType, targetDeclaration, checkPreconditions, cancellationToken);
-        var refusal = await planner.PlanAsync().ConfigureAwait(false);
-        if (refusal is null && widenAccessibility)
-        {
-            refusal = await planner.PlanWideningAsync().ConfigureAwait(false);
-        }
-
-        return refusal is null ? (new MoveStaticMemberPlan(member, planner._edits, planner._replacedQualifiers, planner._warnings), null) : (null, refusal);
+        var created = this._creation.Document(this._target, this._createdUsings, this._createdMoved);
+        return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, [this._creation.Warning(this._member.Locations[0]), .. this._warnings], [created]);
     }
 
     static RefusalReason? FindUnmovableMember(ISymbol member, CancellationToken cancellationToken)
@@ -169,6 +216,12 @@ public class MoveStaticMemberPlanner
         var sourceModel = (await this._solution.GetDocument(this._sourceDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         var targetModel = (await targetDocument.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         var missing = ImportsForMovedDeclaration.FindMissingNamespaces(sourceModel, this._declaration, targetModel, this._targetDeclaration, this._cancellationToken);
+        if (this._creation is not null)
+        {
+            this._createdUsings = ImportsForMovedDeclaration.UsingDirectives(missing, this._creation.Newline);
+            return null;
+        }
+
         if (missing.Count == 0)
         {
             return null;
@@ -213,10 +266,16 @@ public class MoveStaticMemberPlanner
             return Refuse(RefusalCodes.NotMovable, "`Main` may be the program's entry point, which is found by its containing type.", location, null);
         }
 
+        if (this._member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.ModuleInitializerAttribute"))
+        {
+            return Refuse(RefusalCodes.NotMovable, "Module initializers run in an order that depends on where they are declared, which the move would change.", location, null);
+        }
+
         return FindNameCollision()
             ?? FindLockOnType()
             ?? FindInitializationProblem()
             ?? FindPreprocessorDirectiveInDeclaration()
+            ?? FindConditionalCompilationAround()
             ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false);
     }
 
@@ -330,6 +389,43 @@ public class MoveStaticMemberPlanner
             ? Refuse(RefusalCodes.PreprocessorRegion, "The member's declaration contains a preprocessor directive.", this._member.Locations[0], null)
             : null;
 
+    /// <summary>
+    /// A `#define` or `#undef` decides which calls to `[Conditional]` methods its file compiles, and an `#if` around the member or the target makes it exist only in some configurations,
+    /// so the member doesn't move out of or into such a file or region.
+    /// </summary>
+    RefusalReason? FindConditionalCompilationAround()
+    {
+        List<SyntaxNode> declarations = this._creation is null ? [this._declaration, this._targetDeclaration] : [this._declaration];
+        var location = this._member.Locations[0];
+        if (declarations.Any(declaration => Directives(declaration.SyntaxTree).Any(directive => directive is DefineDirectiveTriviaSyntax or UndefDirectiveTriviaSyntax)))
+        {
+            return Refuse(RefusalCodes.PreprocessorRegion, "The member's or the target's file has `#define` or `#undef`, which decides which calls to `[Conditional]` methods it compiles.", location, null);
+        }
+
+        return declarations.Any(IsInConditionalRegion)
+            ? Refuse(RefusalCodes.PreprocessorRegion, "The member or the target is inside `#if`, so it exists only in some configurations.", location, null)
+            : null;
+    }
+
+    static IEnumerable<DirectiveTriviaSyntax> Directives(SyntaxTree tree)
+        => tree.GetRoot().DescendantTrivia().Select(trivia => trivia.GetStructure()).OfType<DirectiveTriviaSyntax>();
+
+    static bool IsInConditionalRegion(SyntaxNode node)
+    {
+        var depth = 0;
+        foreach (var directive in Directives(node.SyntaxTree).TakeWhile(directive => directive.SpanStart < node.SpanStart))
+        {
+            depth += directive switch
+            {
+                IfDirectiveTriviaSyntax => 1,
+                EndIfDirectiveTriviaSyntax => -1,
+                _ => 0,
+            };
+        }
+
+        return depth > 0;
+    }
+
     static async Task<RefusalReason?> FindDisabledTextAsync(Solution solution, string name, CancellationToken cancellationToken)
         => await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
             ? Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{name}`, so its references can't be updated in every configuration.", disabled, null)
@@ -348,6 +444,17 @@ public class MoveStaticMemberPlanner
                 if (this._checkPreconditions)
                 {
                     return Refuse(RefusalCodes.ImplicitReference, $"`{this._member.Name}` is used implicitly here, and the use can't be rewritten.", location, null);
+                }
+
+                continue;
+            }
+
+            // An extension method called on a value doesn't name its type, so it needs no edit.
+            if (document is SourceGeneratedDocument generated && model.GetSymbolInfo(name, this._cancellationToken).Symbol is not IMethodSymbol { ReducedFrom: not null })
+            {
+                if (this._checkPreconditions)
+                {
+                    return Refuse(RefusalCodes.NotMovable, $"Source-generated code ({generated.HintName}) refers to `{this._member.Name}`, and generated code can't be edited.", location, null);
                 }
 
                 continue;
@@ -400,7 +507,17 @@ public class MoveStaticMemberPlanner
     }
 
     async Task PlanMoveAsync()
-        => this._edits.AddRange(await DeclarationMove.PlanAsync(this._solution, this._declaration, this._targetDeclaration, this._cancellationToken).ConfigureAwait(false));
+    {
+        if (this._creation is null)
+        {
+            this._edits.AddRange(await DeclarationMove.PlanAsync(this._solution, this._declaration, this._targetDeclaration, this._cancellationToken).ConfigureAwait(false));
+            return;
+        }
+
+        var (edits, moved) = await DeclarationMove.PlanIntoNewFileAsync(this._solution, this._declaration, this._creation.MemberIndent, this._creation.Newline, this._cancellationToken).ConfigureAwait(false);
+        this._edits.AddRange(edits);
+        this._createdMoved = moved;
+    }
 
     TypePiece TargetType(SemanticModel model, int position) => new(this._target.ToMinimalDisplayString(model, position), this._target);
 

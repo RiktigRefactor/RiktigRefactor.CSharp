@@ -92,6 +92,7 @@ See more details in [docs/make-method-static.md](docs/make-method-static.md).
 ### Move static member
 
 Move static member moves a static method (including an extension method), field, property, event or constant to another class, struct or record in the same project, and updates every reference.
+With `--create-target`, a target that doesn't exist yet is created as a static class in a new file.
 
 #### Before
 

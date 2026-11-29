@@ -11,10 +11,12 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 /// </summary>
 public static class ExtractIifeRefactoring
 {
+    /// <param name="allowCallerInfoChanges">True to extract, with a warning at each call, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> ExtractAsync(
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
+        bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
@@ -73,7 +75,8 @@ public static class ExtractIifeRefactoring
             Ranges.ToPosition(text, iife.ReplacedSpan.Start),
             Ranges.ToPosition(text, iife.ReplacedSpan.End),
             iife.NewText);
-        return new RefactoringResult(RefactoringStatus.Success, [edit], [], []) { NewSolution = newSolution };
+        var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, [documentId], newSolution, [documentId], (document, start) => (document, iife.MapOffset(start)), cancellationToken).ConfigureAwait(false);
+        return CallerInfoChanges.Apply(new RefactoringResult(RefactoringStatus.Success, [edit], [], []) { NewSolution = newSolution }, callerInfoChanges, allowCallerInfoChanges);
     }
 
     static async Task<List<string>> NewErrorsAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)

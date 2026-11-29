@@ -1,0 +1,166 @@
+﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Protocol;
+
+namespace RiktigRefactor.CSharp.Verification;
+
+/// <summary>
+/// Compares the caller information the compiler passes before and after a refactoring: the values of omitted <c>[CallerFilePath]</c>, <c>[CallerMemberName]</c> and <c>[CallerArgumentExpression]</c> parameters.
+/// Without <c>allowCallerInfoChanges</c> a changed value is refused; with it, each call that would receive one is reported as a warning.
+/// <c>[CallerLineNumber]</c> is not compared: refactorings move lines, and the specification lists line numbers as a limitation.
+/// </summary>
+public static class CallerInfoChanges
+{
+    public const string Suggestion = "Allow the caller information to change (`--allow-caller-info-changes`).";
+
+    static readonly Dictionary<string, string> ComparedAttributes = new(StringComparer.Ordinal)
+    {
+        ["System.Runtime.CompilerServices.CallerFilePathAttribute"] = "[CallerFilePath]",
+        ["System.Runtime.CompilerServices.CallerMemberNameAttribute"] = "[CallerMemberName]",
+        ["System.Runtime.CompilerServices.CallerArgumentExpressionAttribute"] = "[CallerArgumentExpression]",
+    };
+
+    /// <summary>Refuses or warns about <paramref name="changes"/>, as <paramref name="allowCallerInfoChanges"/> says, if <paramref name="result"/> succeeded.</summary>
+    public static RefactoringResult Apply(RefactoringResult result, IReadOnlyList<CallerInfoChange> changes, bool allowCallerInfoChanges)
+    {
+        if (result.Status != RefactoringStatus.Success || changes.Count == 0)
+        {
+            return result;
+        }
+
+        if (!allowCallerInfoChanges)
+        {
+            var more = changes.Count > 1 ? $" {changes.Count - 1} more call(s) would too." : string.Empty;
+            return RefactoringResult.Refuse(RefusalCodes.CallerInfo, changes[0].Message + more, changes[0].Location, Suggestion);
+        }
+
+        return result with { Warnings = [.. result.Warnings, .. changes.Select(change => new Warning(WarningCodes.CallerInfoChanged, change.Message, change.Location))] };
+    }
+
+    /// <summary>
+    /// Finds every call in <paramref name="oldDocuments"/> that would receive different caller information in <paramref name="newSolution"/>.
+    /// A call is found again by its last token, which <paramref name="mapOld"/> maps to the new solution; a call whose last token is deleted no longer runs.
+    /// </summary>
+    /// <param name="newDocuments">Every document of the new solution that <paramref name="mapOld"/> maps a character of <paramref name="oldDocuments"/> into.</param>
+    /// <param name="mapOld">Where an original character is now, or null if it was deleted.</param>
+    public static async Task<IReadOnlyList<CallerInfoChange>> FindAsync(
+        Solution oldSolution,
+        IEnumerable<DocumentId> oldDocuments,
+        Solution newSolution,
+        IEnumerable<DocumentId> newDocuments,
+        Func<DocumentId, int, (DocumentId Document, int Start)?> mapOld,
+        CancellationToken cancellationToken)
+    {
+        var newCalls = new Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>();
+        foreach (var documentId in newDocuments.Distinct())
+        {
+            foreach (var call in await FindCallsAsync(newSolution.GetDocument(documentId)!, cancellationToken).ConfigureAwait(false))
+            {
+                var key = (documentId, call.Anchor);
+                if (!newCalls.TryGetValue(key, out var list))
+                {
+                    list = [];
+                    newCalls[key] = list;
+                }
+
+                list.Add(call);
+            }
+        }
+
+        var changes = new List<CallerInfoChange>();
+        foreach (var documentId in oldDocuments.Distinct())
+        {
+            foreach (var call in await FindCallsAsync(oldSolution.GetDocument(documentId)!, cancellationToken).ConfigureAwait(false))
+            {
+                if (mapOld(documentId, call.Anchor) is not { } mapped)
+                {
+                    continue;
+                }
+
+                var candidates = newCalls.GetValueOrDefault(mapped) ?? [];
+                var same = candidates.FirstOrDefault(candidate => candidate.Key == call.Key);
+                if (same is not null)
+                {
+                    candidates.Remove(same);
+                    continue;
+                }
+
+                changes.Add(new CallerInfoChange(Ranges.FromLocation(call.Syntax.GetLocation()), Describe(call, candidates.FirstOrDefault(candidate => candidate.Kind == call.Kind))));
+            }
+        }
+
+        return [.. changes
+            .OrderBy(change => change.Location?.File, StringComparer.Ordinal)
+            .ThenBy(change => change.Location?.Start.Line)
+            .ThenBy(change => change.Location?.Start.Column)];
+    }
+
+    static string Describe(CallWithCallerInfo call, CallWithCallerInfo? now)
+    {
+        var differences = call.Values
+            .Where(value => now?.Values.FirstOrDefault(other => other.Parameter == value.Parameter) is not { } newValue || newValue.Value != value.Value)
+            .Select(value => now?.Values.FirstOrDefault(other => other.Parameter == value.Parameter) is { } newValue
+                ? $"{value.Attribute} `{value.Parameter}` would be {Quote(newValue.Value)} instead of {Quote(value.Value)}"
+                : $"{value.Attribute} `{value.Parameter}` would no longer be {Quote(value.Value)}");
+        return $"`{call.Syntax}` would receive different caller information: {string.Join("; ", differences)}.";
+    }
+
+    static string Quote(string? value) => value is null ? "null" : $"\"{value}\"";
+
+    static async Task<List<CallWithCallerInfo>> FindCallsAsync(Document document, CancellationToken cancellationToken)
+    {
+        var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
+        var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        var calls = new List<CallWithCallerInfo>();
+        var visitedRoots = new HashSet<IOperation>();
+        foreach (var node in root.DescendantNodes())
+        {
+            if (model.GetOperation(node, cancellationToken) is not { } operation)
+            {
+                continue;
+            }
+
+            while (operation.Parent is not null)
+            {
+                operation = operation.Parent;
+            }
+
+            if (!visitedRoots.Add(operation))
+            {
+                continue;
+            }
+
+            calls.AddRange(operation.DescendantsAndSelf().Select(Describe).OfType<CallWithCallerInfo>());
+        }
+
+        return calls;
+    }
+
+    static CallWithCallerInfo? Describe(IOperation operation)
+    {
+        var arguments = operation switch
+        {
+            IInvocationOperation invocation => invocation.Arguments,
+            IObjectCreationOperation creation => creation.Arguments,
+            IPropertyReferenceOperation property => property.Arguments,
+            _ => [],
+        };
+        var values = arguments
+            .Where(argument => argument.ArgumentKind == ArgumentKind.DefaultValue)
+            .Select(argument => (argument, attribute: argument.Parameter?.GetAttributes()
+                .Select(attribute => ComparedAttributes.GetValueOrDefault(attribute.AttributeClass?.ToDisplayString() ?? string.Empty))
+                .FirstOrDefault(name => name is not null)))
+            .Where(pair => pair.attribute is not null)
+            .Select(pair => new CallerInfoValue(pair.argument.Parameter!.Name, pair.attribute!, pair.argument.Value.ConstantValue is { HasValue: true } constant ? constant.Value?.ToString() : null))
+            .ToList();
+        return values.Count == 0 ? null : new CallWithCallerInfo(operation.Syntax, operation.Syntax.GetLastToken().SpanStart, operation.Kind, values);
+    }
+
+    record CallerInfoValue(string Parameter, string Attribute, string? Value);
+
+    /// <param name="Anchor">The start of the call's last token, by which it is found again.</param>
+    record CallWithCallerInfo(SyntaxNode Syntax, int Anchor, OperationKind Kind, IReadOnlyList<CallerInfoValue> Values)
+    {
+        public string Key { get; } = $"{Kind}|{string.Join("|", Values.Select(value => $"{value.Parameter}={value.Value}"))}";
+    }
+}

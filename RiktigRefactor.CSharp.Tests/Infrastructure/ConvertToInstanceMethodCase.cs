@@ -10,11 +10,16 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="Receiver">The name of the parameter that becomes the receiver.</param>
 /// <param name="RefusalCode">The expected refusal code, or null if the refactoring should succeed.</param>
 /// <param name="NaiveMustFail">True for edge cases: the naive implementation must produce a program that fails.</param>
-public record ConvertToInstanceMethodCase(string CaseDirectory, string? Receiver = null, string? RefusalCode = null, bool NaiveMustFail = false)
+public record ConvertToInstanceMethodCase(string CaseDirectory, string? Receiver = null, string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null)
 {
     public static ConvertToInstanceMethodCase InDirectory(string caseDirectory) => new(caseDirectory);
 
     public ConvertToInstanceMethodCase WithReceiver(string receiver) => this with { Receiver = receiver };
+
+    public ConvertToInstanceMethodCase AllowingCallerInfoChanges() => this with { AllowCallerInfoChanges = true };
+
+    /// <param name="calls">The calls, as <c>file:line</c> in the input, whose caller information changes.</param>
+    public ConvertToInstanceMethodCase ExpectCallerInfoWarningsAt(params string[] calls) => this with { CallerInfoWarnings = calls };
 
     public ConvertToInstanceMethodCase ExpectRefusal(string code) => this with { RefusalCode = code };
 
@@ -28,7 +33,8 @@ public record ConvertToInstanceMethodCase(string CaseDirectory, string? Receiver
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, documentId, selection.Start, receiver, TestContext.Current.CancellationToken),
-            (solution, documentId, selection) => NaiveConvertToInstanceMethod.MoveAsync(solution, documentId, selection.Start, receiver));
+            (solution, documentId, selection) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, documentId, selection.Start, receiver, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => NaiveConvertToInstanceMethod.MoveAsync(solution, documentId, selection.Start, receiver),
+            CallerInfoWarnings ?? []);
     }
 }

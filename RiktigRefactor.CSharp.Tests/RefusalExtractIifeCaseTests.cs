@@ -204,4 +204,23 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("writes-lost-on-exception")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler passes the argument's text, which would become the lambda call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpression()
+        => ExtractIifeCase.InDirectory("refuse/caller-argument-expression")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The selected call's argument `count` would be written `@this.count`, so its text changes.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    [Spec("C# spec §12.8.14 This access")]
+    public Task CallerArgumentExpressionThis()
+        => ExtractIifeCase.InDirectory("refuse/caller-argument-expression-this")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
 }

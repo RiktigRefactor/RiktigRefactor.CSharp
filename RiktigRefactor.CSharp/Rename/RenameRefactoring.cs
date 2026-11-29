@@ -93,7 +93,7 @@ public static class RenameRefactoring
                 suggestion: "Choose a different name.");
         }
 
-        var generatedOutputChange = await RenamePreconditions.FindGeneratedOutputChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        var generatedOutputChange = await GeneratedSources.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (generatedOutputChange is not null)
         {
             return RefactoringResult.Refuse(generatedOutputChange);
@@ -106,7 +106,7 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
         }
 
-        var fileRefusal = await FindDivergingLinkedFileAsync(newSolution, cancellationToken).ConfigureAwait(false)
+        var fileRefusal = await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
             ?? await FindEditedGeneratedFileAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (fileRefusal is not null)
         {
@@ -187,34 +187,6 @@ public static class RenameRefactoring
         }
 
         return (symbol, null);
-    }
-
-    /// <summary>Refuses when copies of a file linked into several projects would end up with different text, which can't be written back.</summary>
-    static async Task<RefusalReason?> FindDivergingLinkedFileAsync(Solution newSolution, CancellationToken cancellationToken)
-    {
-        var documentsByPath = newSolution.Projects.SelectMany(project => project.Documents)
-            .Where(document => document.FilePath is not null)
-            .GroupBy(document => document.FilePath!, StringComparer.Ordinal)
-            .Where(group => group.Count() > 1);
-        foreach (var linked in documentsByPath)
-        {
-            var texts = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var document in linked)
-            {
-                texts.Add((await document.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString());
-            }
-
-            if (texts.Count > 1)
-            {
-                return new RefusalReason(
-                    RefusalCodes.BindingWouldChange,
-                    $"`{linked.Key}` is shared by several projects, and the rename would change it differently in each.",
-                    null,
-                    null);
-            }
-        }
-
-        return null;
     }
 
     /// <summary>

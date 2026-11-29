@@ -10,12 +10,31 @@ With `--widen-accessibility`, the moved member, and members of the source type t
 Without it, a move that needs wider accessibility is refused.
 Constructors are not widened.
 
+With `--create-target`, a target that no type has the name of is created, and the member moves into it; without it, a missing target is refused, so a misspelled name can't create a type.
+If the target exists, the option has no effect.
+The new type is a static class named by the last part of the target, in the namespace the rest of it names (created if needed), in a new file named after the type next to the member's file.
+The file uses a file-scoped namespace if the member's file does, and gets the `using`s the member needs.
+The class is `internal`, or `public` if a project that can't see the member's project's internals uses the member, and its creation is reported as a `target-created` warning.
+It refuses when the file already exists, when a type or namespace already has the name (or a containing type would have to be created), when the new name would change what an existing reference binds to, even in a conditionally compiled region, when the member's file is linked into several projects, when the change alters source-generated code, and when the build might not compile the new file.
+The last is decided conservatively, by reading every file the build imports that is not part of the .NET SDK.
+The project must be a restored `.csproj` using `Microsoft.NET.Sdk` (or one of its `Microsoft.NET.Sdk.*` variants), whose default items include the file.
+Its project file and `.user` file, every `Directory.Build.props`, `Directory.Build.targets` and `Directory.Packages.props` above it, and the other files restore wrote to `obj`, must not mention `Compile` items, set properties that change default items or import other files (such as `CustomAfterMicrosoftCommonTargets`), or import anything but the `Directory.Build` files above them.
+The packages they import may add `Compile` items, but must not remove them, change default items, or import files outside the package.
+A `Directory.Build.rsp` above the project is refused, since it can set properties on MSBuild's command line.
+The two options work together: with both, members are widened to what the new class needs.
+
 ## Command
 
 Move the static member at line 8, column 27 to `Shop.Pricing`:
 
 ```shell
 riktig-cs move-static-member --workspace App.sln --file src/Order.cs --at 8:27 --target Shop.Pricing
+```
+
+Move it to a new static class `Shop.Pricing` in `src/Pricing.cs`:
+
+```shell
+riktig-cs move-static-member --workspace App.sln --file src/Order.cs --at 8:27 --target Shop.Pricing --create-target
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

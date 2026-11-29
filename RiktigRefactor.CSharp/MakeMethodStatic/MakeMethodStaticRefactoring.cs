@@ -16,11 +16,13 @@ public static class MakeMethodStaticRefactoring
         .ToDictionary(id => id, _ => RefusalCodes.ConflictingDeclaration, StringComparer.Ordinal);
 
     /// <param name="receiverName">The name of the new receiver parameter, or null for the type's name in camel case.</param>
+    /// <param name="allowCallerInfoChanges">True to make the change, with a warning at each call, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> MakeStaticAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         string? receiverName = null,
+        bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
         var (plan, refusal) = await MakeMethodStaticPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
@@ -29,7 +31,7 @@ public static class MakeMethodStaticRefactoring
             return RefactoringResult.Refuse(refusal);
         }
 
-        return await RewriteAndVerify.RunAsync(solution, plan!.Edits, (name, model) => IsCallTo(plan.Method, name, model), RefusalCodesForErrors, cancellationToken).ConfigureAwait(false);
+        return await RewriteAndVerify.RunAsync(solution, plan!.Edits, (name, model) => IsCallTo(plan.Method, name, model), RefusalCodesForErrors, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
 
     static bool IsCallTo(IMethodSymbol method, SimpleNameSyntax name, SemanticModel model)

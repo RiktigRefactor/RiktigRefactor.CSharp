@@ -260,6 +260,16 @@ public class ConvertToInstanceMethodPlanner
                 continue;
             }
 
+            if (document is SourceGeneratedDocument generated)
+            {
+                if (this._checkPreconditions)
+                {
+                    return Refuse(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
+                }
+
+                continue;
+            }
+
             var problem = PlanReference(document.Id, model, name);
             if (problem is not null)
             {

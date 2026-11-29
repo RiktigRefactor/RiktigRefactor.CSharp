@@ -1,0 +1,307 @@
+﻿using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Protocol;
+
+namespace RiktigRefactor.CSharp.MoveStaticMember;
+
+/// <summary>
+/// Decides, conservatively, whether a project's build would compile a new file without editing a project or build file.
+/// It does, without customization, for an SDK-style project, whose default items include every `.cs` file under its directory.
+/// So it reads every file the build imports that isn't part of the .NET SDK:
+/// the project file and its `.user` file, the `Directory.Build.props`, `Directory.Build.targets` and `Directory.Packages.props` above it, the files restore wrote to `obj`, and the packages those import.
+/// It refuses when any of them could remove the file or turn default items off, or imports a file it can't find.
+/// </summary>
+public static class NewFileBuildInclusion
+{
+    /// <summary>Properties that make MSBuild import other files, or read the files this check reads from somewhere else.</summary>
+    static readonly string[] ImportingProperties =
+    [
+        "DirectoryBuildPropsPath", "DirectoryBuildTargetsPath", "DirectoryPackagesPropsPath", "BaseIntermediateOutputPath",
+        "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath", "NuGetPackageRoot", "MSBuildUserExtensionsPath",
+    ];
+
+    static readonly string[] AncestorBuildFiles = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props"];
+
+    /// <summary>The two ways MSBuild's documentation imports the `Directory.Build` file of a parent directory.</summary>
+    static readonly Regex ParentBuildFileImport = new(
+        @"^\$\(\[MSBuild\]::GetPathOfFileAbove\(\s*'?Directory\.Build\.(props|targets)'?\s*,\s*'?\$\(MSBuildThisFileDirectory\)\.\.[\\/]?'?\s*\)\)$"
+            + @"|^\$\(\[MSBuild\]::GetDirectoryNameOfFileAbove\(\s*'?\$\(MSBuildThisFileDirectory\)\.\.[\\/]?'?\s*,\s*'?Directory\.Build\.(props|targets)'?\s*\)\)[\\/]Directory\.Build\.(props|targets)$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+        TimeSpan.FromSeconds(1));
+
+    /// <summary>Why the build might not compile &lt;paramref name="newFilePath"/&gt;, or null when it would. A project with no file is built from its documents, so the new document is enough.</summary>
+    public static RefusalReason? FindProblem(Project project, string newFilePath)
+    {
+        if (project.FilePath is not { } projectPath)
+        {
+            return null;
+        }
+
+        var problem = FindProblemOnDisk(Path.GetFullPath(projectPath), Path.GetFullPath(newFilePath));
+        return problem is null
+            ? null
+            : new RefusalReason(RefusalCodes.NewFileNotInBuild, $"The build might not include the new file: {problem}", null, "Create the target type yourself, then move the member to it.");
+    }
+
+    static string? FindProblemOnDisk(string projectPath, string newFilePath)
+    {
+        if (!string.Equals(Path.GetExtension(projectPath), ".csproj", StringComparison.OrdinalIgnoreCase))
+        {
+            return "the project is not a `.csproj`.";
+        }
+
+        var projectDirectory = Path.GetDirectoryName(projectPath)!;
+        var segments = Path.GetRelativePath(projectDirectory, newFilePath).Split([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar]);
+        var directories = segments[..^1];
+        if (Path.IsPathRooted(segments[0]) || directories.Any(directory => directory == ".." || directory.StartsWith('.'))
+            || (directories.Length > 0 && (directories[0].Equals("bin", StringComparison.OrdinalIgnoreCase) || directories[0].Equals("obj", StringComparison.OrdinalIgnoreCase))))
+        {
+            return "it would be outside the project's directory, or in a directory that default items exclude.";
+        }
+
+        if (FilesAbove(projectDirectory, "Directory.Build.rsp").FirstOrDefault() is { } responseFile)
+        {
+            return $"`{responseFile}` can set properties on MSBuild's command line.";
+        }
+
+        var userFile = projectPath + ".user";
+        IEnumerable<string> buildFiles = [.. File.Exists(userFile) ? [userFile] : Array.Empty<string>(), .. AncestorBuildFiles.SelectMany(name => FilesAbove(projectDirectory, name))];
+        return FindProblemInBuildFile(projectPath, projectDirectory, isProjectFile: true)
+            ?? buildFiles.Select(path => FindProblemInBuildFile(path, projectDirectory, isProjectFile: false)).FirstOrDefault(found => found is not null)
+            ?? FindProblemInRestoreOutput(projectPath, projectDirectory);
+    }
+
+    static IEnumerable<string> FilesAbove(string directory, string name)
+    {
+        for (var current = new DirectoryInfo(directory); current is not null; current = current.Parent)
+        {
+            var path = Path.Combine(current.FullName, name);
+            if (File.Exists(path))
+            {
+                yield return path;
+            }
+        }
+    }
+
+    /// <summary>A file of the project or its repository, which must not mention compile items at all, and may import only the `Directory.Build` files above the project, which are read too.</summary>
+    static string? FindProblemInBuildFile(string path, string projectDirectory, bool isProjectFile)
+    {
+        if (Load(path) is not { } elements)
+        {
+            return $"`{Path.GetFileName(path)}` can't be read as XML.";
+        }
+
+        if (isProjectFile && FindSdkProblem(elements) is { } sdkProblem)
+        {
+            return sdkProblem;
+        }
+
+        var customization = elements.FirstOrDefault(element => element.Name.LocalName == "Compile"
+            || ChangesDefaultItems(element)
+            || (element.Name.LocalName == "Import" && !IsAncestorBuildFileImport(element.Attribute("Project")?.Value, path, projectDirectory)));
+        return Describe(path, customization);
+    }
+
+    static string? FindSdkProblem(List<XElement> elements)
+    {
+        var root = elements[0];
+        var sdks = (root.Attribute("Sdk")?.Value.Split(';') ?? [])
+            .Concat(elements.Where(element => element.Name.LocalName == "Sdk").Select(element => element.Attribute("Name")?.Value ?? string.Empty))
+            .Concat(elements.Where(element => element.Name.LocalName == "Import").Select(element => element.Attribute("Sdk")?.Value).OfType<string>())
+            .Select(sdk => sdk.Split('/')[0].Trim())
+            .ToList();
+        if (sdks.Count == 0)
+        {
+            return "the project file is not SDK-style, so it lists its files.";
+        }
+
+        return sdks.FirstOrDefault(sdk => !sdk.Equals("Microsoft.NET.Sdk", StringComparison.OrdinalIgnoreCase) && !sdk.StartsWith("Microsoft.NET.Sdk.", StringComparison.OrdinalIgnoreCase)) is { } other
+            ? $"it uses the SDK `{other}`, whose default items might not include the file."
+            : null;
+    }
+
+    static bool IsAncestorBuildFileImport(string? imported, string importingFile, string projectDirectory)
+    {
+        if (imported is null)
+        {
+            return false;
+        }
+
+        if (ParentBuildFileImport.IsMatch(imported.Trim()))
+        {
+            return true;
+        }
+
+        if (imported.IndexOfAny(['$', '@', '%', '*', '?', ';']) >= 0)
+        {
+            return false;
+        }
+
+        var resolved = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(importingFile)!, imported.Trim()));
+        var name = Path.GetFileName(resolved);
+        return (name.Equals("Directory.Build.props", StringComparison.OrdinalIgnoreCase) || name.Equals("Directory.Build.targets", StringComparison.OrdinalIgnoreCase))
+            && FilesAbove(projectDirectory, name).Any(found => string.Equals(found, resolved, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// MSBuild imports every `obj/&lt;project file&gt;.*.props` and `.*.targets`.
+    /// NuGet's own import packages' build files, which may add compile items but must not remove them; any other file is read like the project's.
+    /// </summary>
+    static string? FindProblemInRestoreOutput(string projectPath, string projectDirectory)
+    {
+        var projectExtensions = Path.Combine(projectDirectory, "obj");
+        var projectFileName = Path.GetFileName(projectPath);
+        if (!File.Exists(Path.Combine(projectExtensions, projectFileName + ".nuget.g.props")))
+        {
+            return "the project has not been restored, so the packages it imports can't be read.";
+        }
+
+        var packageFolders = PackageFolders(Path.Combine(projectExtensions, projectFileName + ".nuget.g.props"));
+        var files = Directory.EnumerateFiles(projectExtensions, projectFileName + ".*.props").Concat(Directory.EnumerateFiles(projectExtensions, projectFileName + ".*.targets"));
+        foreach (var path in files)
+        {
+            var name = Path.GetFileName(path);
+            var isNuGets = name.Equals(projectFileName + ".nuget.g.props", StringComparison.OrdinalIgnoreCase) || name.Equals(projectFileName + ".nuget.g.targets", StringComparison.OrdinalIgnoreCase);
+            var problem = isNuGets ? FindProblemInNuGetImports(path, packageFolders) : FindProblemInBuildFile(path, projectDirectory, isProjectFile: false);
+            if (problem is not null)
+            {
+                return problem;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>The folders restore put packages in, which NuGet's `.props` names.</summary>
+    static List<string> PackageFolders(string nuGetProps)
+        => [.. (Load(nuGetProps) ?? []).Where(element => element.Name.LocalName is "NuGetPackageFolders" or "NuGetPackageRoot")
+            .SelectMany(element => ExpandEnvironmentProperties(element.Value).Split(';'))
+            .Select(folder => folder.Trim())
+            .Where(folder => folder.Length > 0 && !folder.Contains("$(", StringComparison.Ordinal))];
+
+    static string? FindProblemInNuGetImports(string path, List<string> packageFolders)
+    {
+        if (Load(path) is not { } elements)
+        {
+            return $"`{Path.GetFileName(path)}` can't be read as XML.";
+        }
+
+        foreach (var element in elements)
+        {
+            if (element.Name.LocalName == "Import")
+            {
+                var problem = FindProblemInPackageImport(element, packageFolders);
+                if (problem is not null)
+                {
+                    return problem;
+                }
+            }
+            else if (element.Name.LocalName == "Compile" || (ChangesDefaultItems(element) && element.Name.LocalName != "NuGetPackageRoot"))
+            {
+                return Describe(path, element);
+            }
+        }
+
+        return null;
+    }
+
+    static string? FindProblemInPackageImport(XElement import, List<string> packageFolders)
+    {
+        const string PackageRoot = "$(NuGetPackageRoot)";
+        var imported = import.Attribute("Project")?.Value ?? string.Empty;
+        var parts = imported.StartsWith(PackageRoot, StringComparison.OrdinalIgnoreCase) ? imported[PackageRoot.Length..].Split(['\\', '/'], StringSplitOptions.RemoveEmptyEntries) : [];
+        if (parts.Length < 3)
+        {
+            return $"restore imports `{imported}`, which is not in a package.";
+        }
+
+        // Restore put every package it imports in a package folder, so one that isn't there can't be read, not one that MSBuild skips.
+        var packageDirectory = packageFolders.Select(folder => Path.Combine(folder, parts[0], parts[1])).FirstOrDefault(Directory.Exists);
+        return packageDirectory is null
+            ? $"the package `{parts[0]}` that restore imports can't be found."
+            : FindProblemInPackage(packageDirectory);
+    }
+
+    /// <summary>A package may add compile items, but not remove them, change default items, or import anything outside itself.</summary>
+    static string? FindProblemInPackage(string packageDirectory)
+    {
+        var buildFiles = Directory.EnumerateFiles(packageDirectory, "*.props", SearchOption.AllDirectories).Concat(Directory.EnumerateFiles(packageDirectory, "*.targets", SearchOption.AllDirectories));
+        foreach (var path in buildFiles)
+        {
+            if (Load(path) is not { } elements)
+            {
+                return $"`{path}` can't be read as XML.";
+            }
+
+            var customization = elements.FirstOrDefault(element => (element.Name.LocalName == "Compile" && element.Attribute("Remove") is not null)
+                || ChangesDefaultItems(element)
+                || (element.Name.LocalName == "Import" && !IsImportWithinPackage(element.Attribute("Project")?.Value, path, packageDirectory)));
+            if (customization is not null)
+            {
+                return Describe(path, customization);
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// True for an import relative to the importing file that stays in the package, so that the package's files, which are all read, include it.
+    /// One whose path is computed by property functions stays in the package if it can't climb out with `..`.
+    /// </summary>
+    static bool IsImportWithinPackage(string? imported, string importingFile, string packageDirectory)
+    {
+        const string ThisFileDirectory = "$(MSBuildThisFileDirectory)";
+        if (imported is null)
+        {
+            return false;
+        }
+
+        var isFromThisFile = imported.StartsWith(ThisFileDirectory, StringComparison.OrdinalIgnoreCase);
+        var relative = isFromThisFile ? imported[ThisFileDirectory.Length..] : imported;
+        var importingDirectory = Path.GetDirectoryName(importingFile)!;
+        if (relative.IndexOfAny(['$', '@', '%', ';']) < 0)
+        {
+            return !Path.IsPathRooted(relative) && IsWithin(Path.GetFullPath(Path.Combine(importingDirectory, relative)), packageDirectory);
+        }
+
+        var depth = Path.GetRelativePath(packageDirectory, importingDirectory).Split(['\\', '/']).Count(segment => segment is not ("." or ""));
+        return isFromThisFile && relative.Split(['\\', '/']).Count(segment => segment == "..") <= depth;
+    }
+
+    static bool IsWithin(string path, string directory)
+        => path.StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>True for a property that decides which files default items include, or that imports files or moves the ones this check reads.</summary>
+    static bool ChangesDefaultItems(XElement element)
+    {
+        var name = element.Name.LocalName;
+        return name.StartsWith("EnableDefault", StringComparison.OrdinalIgnoreCase)
+            || name.Contains("DefaultItemExcludes", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("DefaultExcludesInProjectFolder", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("CustomBefore", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("CustomAfter", StringComparison.OrdinalIgnoreCase)
+            || ImportingProperties.Contains(name, StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>MSBuild reads environment variables as properties, as in NuGet's `$(UserProfile)\.nuget\packages\`.</summary>
+    static string ExpandEnvironmentProperties(string text)
+        => Regex.Replace(text, @"\$\(([A-Za-z_][A-Za-z0-9_]*)\)", match => Environment.GetEnvironmentVariable(match.Groups[1].Value) ?? match.Value, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+
+    static List<XElement>? Load(string path)
+    {
+        try
+        {
+            return [.. XDocument.Load(path).Descendants()];
+        }
+        catch (XmlException)
+        {
+            return null;
+        }
+    }
+
+    static string? Describe(string path, XElement? customization)
+        => customization is null ? null : $"`{Path.GetFileName(path)}` has `<{customization.Name.LocalName}>`, which can change which files are compiled.";
+}

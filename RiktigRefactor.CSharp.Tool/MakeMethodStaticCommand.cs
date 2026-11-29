@@ -13,6 +13,7 @@ public static class MakeMethodStaticCommand
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.ReceiverName,
+                arguments.AllowCallerInfoChanges,
                 token),
             standardOutput,
             standardError,

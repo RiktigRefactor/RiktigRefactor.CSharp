@@ -38,6 +38,9 @@ public static class RefusalCodes
     public const string UnsupportedReceiver = "unsupported-receiver";
     public const string NotMovable = "not-movable";
     public const string InvalidTarget = "invalid-target";
+    public const string TargetFileExists = "target-file-exists";
+    public const string NewFileNotInBuild = "new-file-not-in-build";
+    public const string CallerInfo = "caller-info";
     public const string GenericType = "generic-type";
     public const string NameCollision = "name-collision";
     public const string InitializationOrder = "initialization-order";
