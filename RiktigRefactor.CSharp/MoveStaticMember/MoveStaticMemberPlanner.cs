@@ -346,42 +346,9 @@ public class MoveStaticMemberPlanner
     };
 
     Location? FindNonConstantStaticInitialization(INamedTypeSymbol type)
-    {
-        if (type.StaticConstructors.FirstOrDefault(constructor => !constructor.IsImplicitlyDeclared) is { } constructor)
-        {
-            return constructor.Locations[0];
-        }
+        => StaticInitialization.FindNonConstant(type, this._member, this._compilation!, this._cancellationToken);
 
-        foreach (var member in type.GetMembers().Where(member => member.IsStatic && !SymbolEqualityComparer.Default.Equals(member, this._member)))
-        {
-            foreach (var reference in member.DeclaringSyntaxReferences)
-            {
-                var initializer = reference.GetSyntax(this._cancellationToken) switch
-                {
-                    VariableDeclaratorSyntax variable => variable.Initializer?.Value,
-                    PropertyDeclarationSyntax property => property.Initializer?.Value,
-                    _ => null,
-                };
-                if (initializer is not null && !IsConstant(initializer))
-                {
-                    return initializer.GetLocation();
-                }
-            }
-        }
-
-        return null;
-    }
-
-    bool IsConstant(ExpressionSyntax expression)
-    {
-        if (expression is LiteralExpressionSyntax or DefaultExpressionSyntax)
-        {
-            return true;
-        }
-
-        var model = this._compilation!.GetSemanticModel(expression.SyntaxTree);
-        return model.GetConstantValue(expression, this._cancellationToken).HasValue;
-    }
+    bool IsConstant(ExpressionSyntax expression) => StaticInitialization.IsConstant(expression, this._compilation!, this._cancellationToken);
 
     RefusalReason? FindPreprocessorDirectiveInDeclaration()
         => this._declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(SyntaxKind.DisabledTextTrivia))

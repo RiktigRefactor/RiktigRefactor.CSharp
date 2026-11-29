@@ -50,5 +50,9 @@ public static class RefusalCodes
     public const string InvalidReceiver = "invalid-receiver";
     public const string ReceiverWritten = "receiver-written";
     public const string EvaluationOrder = "evaluation-order";
+    public const string NotReplaceable = "not-replaceable";
+    public const string NotEquivalent = "not-equivalent";
+    public const string MethodIdentityObservable = "method-identity-observable";
+    public const string ParameterNameDiffers = "parameter-name-differs";
     public const string InternalVerificationFailed = "internal-verification-failed";
 }

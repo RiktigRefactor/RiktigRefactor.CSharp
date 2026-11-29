@@ -107,13 +107,39 @@ public static class CallerInfoChanges
 
     static string Quote(string? value) => value is null ? "null" : $"\"{value}\"";
 
+    /// <summary>
+    /// Finds every call in <paramref name="replaced"/> that would receive different caller information when the code of <paramref name="replacement"/>, which has the same calls in the same order, runs instead.
+    /// </summary>
+    public static IReadOnlyList<CallerInfoChange> FindInReplacedCode(SemanticModel replacedModel, SyntaxNode replaced, SemanticModel replacementModel, SyntaxNode replacement, CancellationToken cancellationToken)
+    {
+        var replacedCalls = FindCalls(replacedModel, replaced, cancellationToken);
+        var replacementCalls = FindCalls(replacementModel, replacement, cancellationToken);
+        var changes = new List<CallerInfoChange>();
+        for (var index = 0; index < replacedCalls.Count; index++)
+        {
+            var now = index < replacementCalls.Count && replacementCalls.Count == replacedCalls.Count ? replacementCalls[index] : null;
+            if (now?.Key != replacedCalls[index].Key)
+            {
+                changes.Add(new CallerInfoChange(Ranges.FromLocation(replacedCalls[index].Syntax.GetLocation()), Describe(replacedCalls[index], now)));
+            }
+        }
+
+        return changes;
+    }
+
     static async Task<List<CallWithCallerInfo>> FindCallsAsync(Document document, CancellationToken cancellationToken)
     {
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        return FindCalls(model, root, cancellationToken);
+    }
+
+    /// <summary>The calls in the operations of <paramref name="root"/> and the nodes in it, in the order the operation trees list them.</summary>
+    static List<CallWithCallerInfo> FindCalls(SemanticModel model, SyntaxNode root, CancellationToken cancellationToken)
+    {
         var calls = new List<CallWithCallerInfo>();
         var visitedRoots = new HashSet<IOperation>();
-        foreach (var node in root.DescendantNodes())
+        foreach (var node in root.DescendantNodesAndSelf())
         {
             if (model.GetOperation(node, cancellationToken) is not { } operation)
             {

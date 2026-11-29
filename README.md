@@ -18,6 +18,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
     * [Make method static](#make-method-static)
     * [Move static member](#move-static-member)
     * [Convert static method to instance method](#convert-static-method-to-instance-method)
+    * [Replace duplicate method with call](#replace-duplicate-method-with-call)
   * [Using it](#using-it)
   * [Building and testing](#building-and-testing)<!-- endToc -->
 
@@ -129,6 +130,27 @@ var t = order.Total(3);
 ```
 
 See more details in [docs/convert-to-instance-method.md](docs/convert-to-instance-method.md).
+
+### Replace duplicate method with call
+
+Replace duplicate method with call retargets every reference from a method to an identical one, and deletes the duplicate.
+
+#### Before
+
+```csharp
+static int Total(int price, int quantity) => price * quantity;
+static int Subtotal(int unitPrice, int count) => unitPrice * count;
+var t = Subtotal(5, 2);
+```
+
+#### After
+
+```csharp
+static int Total(int price, int quantity) => price * quantity;
+var t = Total(5, 2);
+```
+
+See more details in [docs/replace-duplicate-method.md](docs/replace-duplicate-method.md).
 
 ## Using it
 

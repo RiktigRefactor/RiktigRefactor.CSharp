@@ -31,7 +31,7 @@ public static class ProgramRunner
                     project,
                     trees,
                     [.. References, .. referencedProjects],
-                    new CSharpCompilationOptions(isEntry ? OutputKind.ConsoleApplication : OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
+                    new CSharpCompilationOptions(isEntry ? OutputKind.ConsoleApplication : OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable, allowUnsafe: true));
 
                 var image = new MemoryStream();
                 var emit = compilation.Emit(image);

@@ -23,7 +23,7 @@ public static class TestWorkspace
                 name,
                 name,
                 LanguageNames.CSharp,
-                compilationOptions: new CSharpCompilationOptions(isEntry ? OutputKind.ConsoleApplication : OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable),
+                compilationOptions: new CSharpCompilationOptions(isEntry ? OutputKind.ConsoleApplication : OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable, allowUnsafe: true),
                 parseOptions: ProgramRunner.ParseOptions,
                 metadataReferences: ProgramRunner.References,
                 projectReferences: projects?[name].Select(reference => new ProjectReference(projectIds[reference]))));
