@@ -47,7 +47,8 @@ public static class CaseRunner
             Assert.Null(ProgramRunner.CompileAndRun(outputFiles, projects));
             foreach (var (file, text) in outputFiles)
             {
-                Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
+                // A file the refactoring creates is written by an edit at its start.
+                Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles.GetValueOrDefault(file, string.Empty), result.Edits.Where(edit => edit.File == file)));
             }
         }
 

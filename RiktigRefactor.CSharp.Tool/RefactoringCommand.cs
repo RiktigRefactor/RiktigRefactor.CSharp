@@ -129,6 +129,12 @@ public static class RefactoringCommand
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
             await standardOutput.WriteAsync(UnifiedDiff.Format(DisplayPath(oldDocument), oldText, newText)).ConfigureAwait(false);
         }
+
+        foreach (var newDocument in AddedDocuments(oldSolution, result.NewSolution))
+        {
+            var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
+            await standardOutput.WriteAsync(UnifiedDiff.FormatNewFile(DisplayPath(newDocument), newText)).ConfigureAwait(false);
+        }
     }
 
     static string Describe(FileRange? location)
@@ -147,15 +153,46 @@ public static class RefactoringCommand
             .SelectMany(changes => changes.GetChangedDocuments(onlyGetDocumentsWithTextChanges: true))
             .Select(id => (oldSolution.GetDocument(id)!, newSolution.GetDocument(id)!));
 
+    static IEnumerable<Document> AddedDocuments(Solution oldSolution, Solution newSolution)
+        => newSolution.GetChanges(oldSolution).GetProjectChanges()
+            .SelectMany(changes => changes.GetAddedDocuments())
+            .Select(id => newSolution.GetDocument(id)!);
+
     /// <summary>Prepares every file before writing any, so that a file that can't be rewritten leaves the workspace untouched.</summary>
     static async Task ApplyAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
     {
+        var creates = new Dictionary<string, (string Text, Encoding Encoding)>(StringComparer.Ordinal);
+        foreach (var newDocument in AddedDocuments(oldSolution, newSolution))
+        {
+            var path = newDocument.FilePath ?? throw new ArgumentException($"{newDocument.Name} has no file path.");
+            if (File.Exists(path) || Directory.Exists(path))
+            {
+                throw new IOException($"`{path}` already exists, so it can't be created.");
+            }
+
+            var text = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
+            creates[path] = (text.ToString(), text.Encoding ?? new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        }
+
         var writes = new Dictionary<string, (string Text, Encoding Encoding)>(StringComparer.Ordinal);
         foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, newSolution))
         {
             var path = oldDocument.FilePath ?? throw new ArgumentException($"{oldDocument.Name} has no file path.");
             var text = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
             writes[path] = (text.ToString(), DetectEncoding(path));
+        }
+
+        // Opening each file for writing finds one that is read-only or locked before anything is written.
+        foreach (var path in writes.Keys)
+        {
+            await using var writable = new FileStream(path, FileMode.Open, FileAccess.ReadWrite);
+        }
+
+        foreach (var (path, (text, encoding)) in creates)
+        {
+            await using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
+            await using var writer = new StreamWriter(stream, encoding);
+            await writer.WriteAsync(text).ConfigureAwait(false);
         }
 
         foreach (var (path, (text, encoding)) in writes)

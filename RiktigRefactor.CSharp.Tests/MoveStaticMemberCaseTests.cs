@@ -253,6 +253,279 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("invalid-target")
             .RunAsync();
 
+    // `Pricing` doesn't exist, so a static class is created for it in `Pricing.cs`, next to the member's file, with the `using` its body needs.
+    [Fact]
+    [Spec("C# spec §15.2.2.4 Static classes")]
+    [Spec("C# spec §14.2 Compilation units")]
+    public Task CreateTarget()
+        => MoveStaticMemberCase.InDirectory("basic/create-target")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .RunAsync();
+
+    // The new namespace `Shop.Billing` comes from the target's name, and the new file follows the source file's block-scoped namespace.
+    [Fact]
+    [Spec("C# spec §14.3 Namespace declarations")]
+    public Task CreateTargetInNewNamespace()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-new-namespace")
+            .MoveTo("Shop.Billing.Pricing")
+            .CreatingTarget()
+            .RunAsync();
+
+    // Both options together: the private members are widened to `internal` for the new class.
+    [Fact]
+    [Spec("C# spec §7.5.2 Declared accessibility")]
+    public Task CreateTargetWithWidening()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-widening")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .Widening()
+            .RunAsync();
+
+    // Another project uses the member, so the new class is `public`.
+    [Fact]
+    [Spec("C# spec §7.5.2 Declared accessibility")]
+    public Task CreateTargetUsedFromAnotherProject()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-across-projects")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .RunAsync();
+
+    // The new class is static and top-level, so `"hi".Shout()` still finds the extension method.
+    [Fact]
+    [Spec("C# spec §12.8.10.3 Extension method invocations")]
+    public Task CreateTargetForExtensionMethod()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-extension-method")
+            .MoveTo("Shop.TextHelpers")
+            .CreatingTarget()
+            .RunAsync();
+
+    // The target exists, so the option has no effect.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    public Task CreateTargetWhenTargetExists()
+        => MoveStaticMemberCase.InDirectory("basic/method-references")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .RunAsync();
+
+    // A new `Shop.Pricing` would capture `Pricing.Tax(1)` in namespace `Shop`, which binds to `Other.Pricing` through `using Other;`.
+    [Fact]
+    [Spec("C# spec §7.6.1 General")]
+    [Spec("C# spec §14.5.3 Using namespace directives")]
+    public Task CreatedTargetCapturesReference()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-captures-reference")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §14.2 Compilation units")]
+    public Task CreateTargetFileExists()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-file-exists")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("target-file-exists")
+            .RunAsync();
+
+    // `IPricing` exists but is an interface, so it isn't created again.
+    [Fact]
+    [Spec("C# spec §7.6.1 General")]
+    public Task CreateTargetThatExistsButIsUnsuitable()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-exists-unsuitable")
+            .MoveTo("IPricing")
+            .CreatingTarget()
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // `Order` is a type, and a nested type can't be created in a file of its own.
+    [Fact]
+    [Spec("C# spec §15.3.9 Nested types")]
+    public Task CreateTargetNestedInType()
+        => MoveStaticMemberCase.InDirectory("refuse/unknown-target")
+            .MoveTo("Order.Rates")
+            .CreatingTarget()
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // `Other` is a namespace.
+    [Fact]
+    [Spec("C# spec §14.3 Namespace declarations")]
+    public Task CreateTargetNamedLikeNamespace()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-captures-reference")
+            .MoveTo("Other")
+            .CreatingTarget()
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // `Billing.Pricing.Tax(1)` in namespace `Shop` binds to `Other.Billing.Pricing` through `using Other;`, and a new namespace `Shop.Billing` would capture it.
+    [Fact]
+    [Spec("C# spec §7.6.1 General")]
+    [Spec("C# spec §14.5.3 Using namespace directives")]
+    public Task CreatedNamespaceCapturesReference()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-captures-through-new-namespace")
+            .MoveTo("Shop.Billing.Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Lib's internals are visible to App, so even an `internal` class `Shop.Pricing` would capture App's `Pricing`.
+    [Fact]
+    [Spec("C# spec §7.5.4 Accessibility constraints")]
+    [Spec("C# spec §22.5.3 Friend assemblies")]
+    public Task CreatedTargetCapturesReferenceInFriendAssembly()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-captures-in-friend-assembly")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A namespace is visible in every assembly that references one of its types' assemblies, whatever the types' accessibility, so App's `Billing` would bind to it, and `Pricing` to the inaccessible new class.
+    [Fact]
+    [Spec("C# spec §7.6.1 General")]
+    [Spec("C# spec §14.3 Namespace declarations")]
+    public Task CreatedNamespaceCapturesReferenceInAnotherProject()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-namespace-captures-in-another-project")
+            .MoveTo("Shop.Billing.Pricing")
+            .CreatingTarget()
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("inaccessible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // App uses the internal member through InternalsVisibleTo, so the new class can stay `internal`.
+    [Fact]
+    [Spec("C# spec §22.5.3 Friend assemblies")]
+    public Task CreateTargetUsedFromFriendAssembly()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-internals-visible-to")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .RunAsync();
+
+    // A call to a `[Conditional]` method is compiled only where its symbol is defined, and `#define TRACE_TAX` is only in the member's file.
+    [Fact]
+    [Spec("C# spec §23.5.3 The Conditional attribute")]
+    [Spec("C# spec §6.5.4 Definition directives")]
+    public Task CreateTargetFromFileWithDefine()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-conditional-call")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("preprocessor-region")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §23.5.3 The Conditional attribute")]
+    [Spec("C# spec §6.5.4 Definition directives")]
+    public Task MoveFromFileWithDefine()
+        => MoveStaticMemberCase.InDirectory("refuse/conditional-call-in-target-file")
+            .MoveTo("Pricing")
+            .ExpectRefusal("preprocessor-region")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // With `LEGACY` defined, `Order` doesn't exist, but the new file would still be compiled and use `Order.Divisor`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task CreateTargetForMemberInConditionalRegion()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-member-in-conditional-region")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // With `LEGACY` defined, a new `Shop.Pricing` would capture `Pricing.Rate`, which binds to `Other.Pricing`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task CreateTargetNamedInDisabledText()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-name-in-disabled-text")
+            .MoveTo("Shop.Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // Likewise for a new namespace `Shop.Billing` and `Billing.Rate`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task CreatedNamespaceNamedInDisabledText()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-name-in-disabled-text")
+            .MoveTo("Shop.Billing.Rates")
+            .CreatingTarget()
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // Module initializers run in an order that depends on where they are declared, and the new file comes after `Beta.cs`.
+    [Fact]
+    [Spec("C# spec §23.5.8 The ModuleInitializer attribute")]
+    public Task CreateTargetForModuleInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-module-initializer")
+            .MoveTo("Zeta")
+            .CreatingTarget()
+            .ExpectRefusal("not-movable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §23.5.8 The ModuleInitializer attribute")]
+    public Task ModuleInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/module-initializer")
+            .MoveTo("Zeta")
+            .ExpectRefusal("not-movable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler passes the line of the call to `Log.Line()`, which moves to another line.
+    [Fact]
+    [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
+    public Task CallerLineNumberInMovedBody()
+        => MoveStaticMemberCase.InDirectory("refuse/caller-line-number")
+            .MoveTo("Pricing")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    public Task CreateTargetWithCallerFilePathInMovedBody()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-caller-file-path")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler passes the argument's text, and qualifying `Tax(8)` as `Pricing.Tax(8)` changes it.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CreateTargetWithReferenceInCallerArgumentExpression()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-caller-argument-expression")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Theory]
+    [InlineData("1Pricing")]
+    [InlineData("Shop.int")]
+    [InlineData("Shop..Pricing")]
+    [InlineData("Pricing<T>")]
+    [InlineData("var")]
+    [Spec("C# spec §6.4.3 Identifiers")]
+    public Task CreateTargetWithInvalidName(string target)
+        => MoveStaticMemberCase.InDirectory("refuse/unknown-target")
+            .MoveTo(target)
+            .CreatingTarget()
+            .ExpectRefusal("invalid-identifier")
+            .RunAsync();
+
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]
     public Task Preprocessor()

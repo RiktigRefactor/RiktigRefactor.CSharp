@@ -22,15 +22,17 @@ public static class MoveStaticMemberRefactoring
     };
 
     /// <param name="target">The destination type's namespace-qualified name, such as <c>Shop.Pricing</c>.</param>
+    /// <param name="createTarget">True to create the target as a static class in a file of its own, next to the member's, if no type has its name.</param>
     public static async Task<RefactoringResult> MoveAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         string target,
         bool widenAccessibility = false,
+        bool createTarget = false,
         CancellationToken cancellationToken = default)
     {
-        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);
+        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, widenAccessibility, createTarget, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {
             return RefactoringResult.Refuse(refusal);
@@ -39,6 +41,7 @@ public static class MoveStaticMemberRefactoring
         var result = await RewriteAndVerify.RunAsync(
             solution,
             plan!.Edits,
+            plan.CreatedDocuments,
             (name, _) => plan.ReplacedQualifiers.Any(replaced => replaced.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == replaced.Document),
             RefusalCodesForErrors,
             cancellationToken).ConfigureAwait(false);

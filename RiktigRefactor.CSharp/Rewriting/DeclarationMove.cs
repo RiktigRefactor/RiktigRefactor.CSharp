@@ -51,6 +51,31 @@ public static class DeclarationMove
         return edits;
     }
 
+    /// <summary>The edits that delete the declaration where it is and re-indent it, and the pieces that write it, ending with a newline, into a new file.</summary>
+    /// <param name="targetIndent">The indentation of a member of the new type.</param>
+    public static async Task<(List<SourceEdit> Edits, List<SourcePiece> Moved)> PlanIntoNewFileAsync(Solution solution, MemberDeclarationSyntax declaration, string targetIndent, string newline, CancellationToken cancellationToken)
+    {
+        var sourceDocument = solution.GetDocumentId(declaration.SyntaxTree)!;
+        var sourceText = await solution.GetDocument(sourceDocument)!.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        var fullSpan = declaration.FullSpan;
+        var firstLineStart = FirstNonBlankLineStart(sourceText, fullSpan);
+        var sourceIndent = Indentation(sourceText, firstLineStart);
+        var edits = ReindentLines(sourceDocument, declaration, sourceText, TextSpan.FromBounds(firstLineStart, fullSpan.End), sourceIndent, targetIndent, cancellationToken);
+        edits.Add(SourceEdit.Delete(sourceDocument, fullSpan));
+
+        List<SourcePiece> moved = [new CopyPiece(sourceDocument, TextSpan.FromBounds(firstLineStart, fullSpan.End))];
+        if (!sourceText.ToString(fullSpan).EndsWith('\n'))
+        {
+            moved.Add(new LiteralPiece(newline));
+        }
+
+        return (edits, moved);
+    }
+
+    /// <summary>The indentation of the declaration's first line.</summary>
+    public static string IndentationOf(SourceText text, MemberDeclarationSyntax declaration)
+        => Indentation(text, FirstNonBlankLineStart(text, declaration.FullSpan));
+
     static int FirstNonBlankLineStart(SourceText text, TextSpan span)
     {
         var line = text.Lines.GetLineFromPosition(span.Start);

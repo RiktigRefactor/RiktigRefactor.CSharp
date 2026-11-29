@@ -41,11 +41,20 @@ public class RewrittenSolution
     public IEnumerable<DocumentId> ChangedDocuments => this._segmentsByNewDocument.Keys;
 
     /// <summary>Applies <paramref name="edits"/>. Throws <see cref="InvalidOperationException"/> if they overlap, or copy text that is kept, copied twice, or not deleted.</summary>
-    public static async Task<RewrittenSolution> ApplyAsync(Solution oldSolution, IEnumerable<SourceEdit> edits, CancellationToken cancellationToken)
+    public static Task<RewrittenSolution> ApplyAsync(Solution oldSolution, IEnumerable<SourceEdit> edits, CancellationToken cancellationToken)
+        => ApplyAsync(oldSolution, edits, [], cancellationToken);
+
+    /// <summary>Applies <paramref name="edits"/>, and adds <paramref name="createdDocuments"/>, which edits can't change except through the copies they hold.</summary>
+    public static async Task<RewrittenSolution> ApplyAsync(Solution oldSolution, IEnumerable<SourceEdit> edits, IReadOnlyList<CreatedDocument> createdDocuments, CancellationToken cancellationToken)
     {
         var rewrite = new RewrittenSolution(oldSolution);
         var allEdits = edits.ToList();
-        var copies = allEdits.SelectMany(edit => edit.Pieces).OfType<CopyPiece>().ToList();
+        if (createdDocuments.Any(created => oldSolution.GetDocument(created.Id) is not null || allEdits.Any(edit => edit.Document == created.Id)))
+        {
+            throw new InvalidOperationException("A created document is already in the solution, or is edited.");
+        }
+
+        var copies = allEdits.SelectMany(edit => edit.Pieces).Concat(createdDocuments.SelectMany(created => created.Pieces)).OfType<CopyPiece>().ToList();
         foreach (var documentId in allEdits.Select(edit => edit.Document).Concat(copies.Select(copy => copy.Document)).Distinct())
         {
             rewrite._texts[documentId] = await oldSolution.GetDocument(documentId)!.GetTextAsync(cancellationToken).ConfigureAwait(false);
@@ -59,6 +68,12 @@ public class RewrittenSolution
             var text = rewrite._texts[group.Key];
             var newText = rewrite.Build(group.Key, [.. group], fileEdits);
             rewrite.NewSolution = rewrite.NewSolution.WithDocumentText(group.Key, SourceText.From(newText, text.Encoding, text.ChecksumAlgorithm));
+        }
+
+        foreach (var created in createdDocuments)
+        {
+            var newText = rewrite.BuildCreated(created, fileEdits);
+            rewrite.NewSolution = rewrite.NewSolution.AddDocument(created.Id, created.Name, SourceText.From(newText, created.Encoding), created.Folders, created.FilePath);
         }
 
         if (rewrite._renderedEdits.Count != allEdits.Count)
@@ -209,6 +224,22 @@ public class RewrittenSolution
         AppendOriginal(builder, documentId, documentId, TextSpan.FromBounds(position, oldText.Length));
         this._segmentsByNewDocument.TryAdd(documentId, []);
         return builder.ToString();
+    }
+
+    /// <summary>A created file is written by one edit at its start, which a client applies by creating the file.</summary>
+    string BuildCreated(CreatedDocument created, List<FileEdit> fileEdits)
+    {
+        var builder = new StringBuilder();
+        foreach (var piece in created.Pieces)
+        {
+            AppendPiece(builder, created.Id, piece);
+        }
+
+        var text = builder.ToString();
+        var start = new Position(1, 1);
+        fileEdits.Add(new FileEdit(created.FilePath ?? created.Name, start, start, text));
+        this._segmentsByNewDocument.TryAdd(created.Id, []);
+        return text;
     }
 
     void AppendEdit(StringBuilder builder, DocumentId documentId, SourceEdit edit)

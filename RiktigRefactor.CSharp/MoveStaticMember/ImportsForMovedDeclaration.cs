@@ -28,7 +28,7 @@ public static class ImportsForMovedDeclaration
     public static SourceEdit AddUsings(DocumentId documentId, CompilationUnitSyntax root, IReadOnlyList<INamespaceSymbol> namespaces)
     {
         var newline = root.ToFullString().Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
-        List<SourcePiece> directives = [.. namespaces.SelectMany(needed => UsingDirective(needed, newline))];
+        var directives = UsingDirectives(namespaces, newline);
         if (root.Usings.Count > 0)
         {
             return SourceEdit.Insert(documentId, root.Usings.Last().FullSpan.End, [.. directives]);
@@ -37,8 +37,16 @@ public static class ImportsForMovedDeclaration
         return SourceEdit.Insert(documentId, root.GetFirstToken().SpanStart, [.. directives, new LiteralPiece(newline)]);
     }
 
+    /// <summary>The directives, one per line, with each part of each namespace's name checked to still bind to that namespace.</summary>
+    public static List<SourcePiece> UsingDirectives(IReadOnlyList<INamespaceSymbol> namespaces, string newline)
+        => [.. namespaces.SelectMany(needed => UsingDirective(needed, newline))];
+
     /// <summary>One directive, with each part of the namespace's name checked to still bind to that namespace.</summary>
     static IEnumerable<SourcePiece> UsingDirective(INamespaceSymbol needed, string newline)
+        => [new LiteralPiece("using "), .. NamespaceName(needed), new LiteralPiece(";" + newline)];
+
+    /// <summary>The namespace's qualified name, with each part checked to bind to that part.</summary>
+    public static List<SourcePiece> NamespaceName(INamespaceSymbol needed)
     {
         var parts = new Stack<INamespaceSymbol>();
         for (var part = needed; !part.IsGlobalNamespace; part = part.ContainingNamespace)
@@ -46,16 +54,19 @@ public static class ImportsForMovedDeclaration
             parts.Push(part);
         }
 
-        var separator = "using ";
+        var pieces = new List<SourcePiece>();
         foreach (var part in parts)
         {
-            yield return new LiteralPiece(separator);
+            if (pieces.Count > 0)
+            {
+                pieces.Add(new LiteralPiece("."));
+            }
+
             var escape = SyntaxFacts.GetKeywordKind(part.Name) == SyntaxKind.None ? string.Empty : "@";
-            yield return new NamePiece(escape + part.Name, new BindsToOriginal(part));
-            separator = ".";
+            pieces.Add(new NamePiece(escape + part.Name, new BindsToOriginal(part)));
         }
 
-        yield return new LiteralPiece(";" + newline);
+        return pieces;
     }
 
     /// <summary>True when a preprocessor directive is among the `using`s, so an added one might exist in only some configurations.</summary>

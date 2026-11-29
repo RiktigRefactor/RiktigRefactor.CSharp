@@ -23,6 +23,13 @@ public static class UnifiedDiff
         return Renderer.Generate(oldTextWithoutTrailingNewline, newTextWithoutTrailingNewline, oldHeader, newHeader);
     }
 
+    /// <summary>Formats a file that doesn't exist yet as a unified diff from `/dev/null`.</summary>
+    public static string FormatNewFile(string displayPath, string newText)
+    {
+        var newHeader = Path.IsPathRooted(displayPath) ? displayPath : $"b/{displayPath}";
+        return Renderer.Generate(string.Empty, NormalizeLineEndingsAndRemoveTrailingNewline(newText), "/dev/null", newHeader);
+    }
+
     /// <remarks>The renderer counts the empty text after a final newline as an extra line, which would make hunk headers wrong.</remarks>
     static string NormalizeLineEndingsAndRemoveTrailingNewline(string text)
     {

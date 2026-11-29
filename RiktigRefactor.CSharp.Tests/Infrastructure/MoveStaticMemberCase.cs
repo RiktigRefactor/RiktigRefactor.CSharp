@@ -10,7 +10,7 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="Target">The destination type's qualified name.</param>
 /// <param name="RefusalCode">The expected refusal code, or null if the refactoring should succeed.</param>
 /// <param name="NaiveMustFail">True for edge cases: the naive implementation must produce a program that fails.</param>
-public record MoveStaticMemberCase(string CaseDirectory, string? Target = null, string? RefusalCode = null, bool NaiveMustFail = false, bool WidenAccessibility = false, IReadOnlyDictionary<string, IReadOnlyList<string>>? Projects = null)
+public record MoveStaticMemberCase(string CaseDirectory, string? Target = null, string? RefusalCode = null, bool NaiveMustFail = false, bool WidenAccessibility = false, bool CreateTarget = false, IReadOnlyDictionary<string, IReadOnlyList<string>>? Projects = null)
 {
     public static MoveStaticMemberCase InDirectory(string caseDirectory) => new(caseDirectory);
 
@@ -19,6 +19,8 @@ public record MoveStaticMemberCase(string CaseDirectory, string? Target = null, 
     public MoveStaticMemberCase InProjects(IReadOnlyDictionary<string, IReadOnlyList<string>> projects) => this with { Projects = projects };
 
     public MoveStaticMemberCase Widening() => this with { WidenAccessibility = true };
+
+    public MoveStaticMemberCase CreatingTarget() => this with { CreateTarget = true };
 
     public MoveStaticMemberCase ExpectRefusal(string code) => this with { RefusalCode = code };
 
@@ -32,7 +34,7 @@ public record MoveStaticMemberCase(string CaseDirectory, string? Target = null, 
             Projects,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => MoveStaticMemberRefactoring.MoveAsync(solution, documentId, selection.Start, target, WidenAccessibility, TestContext.Current.CancellationToken),
-            (solution, documentId, selection) => NaiveMoveStaticMember.MoveAsync(solution, documentId, selection.Start, target, WidenAccessibility));
+            (solution, documentId, selection) => MoveStaticMemberRefactoring.MoveAsync(solution, documentId, selection.Start, target, WidenAccessibility, CreateTarget, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => NaiveMoveStaticMember.MoveAsync(solution, documentId, selection.Start, target, WidenAccessibility, CreateTarget));
     }
 }

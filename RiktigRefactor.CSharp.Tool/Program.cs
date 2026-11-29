@@ -76,6 +76,7 @@ makeMethodStaticCommand.SetAction((parseResult, cancellationToken) => MakeMethod
 
 var targetOption = new Option<string>("--target") { Description = "The namespace-qualified name of the type to move the member to, such as Shop.Pricing.", Required = true };
 var widenAccessibilityOption = new Option<bool>("--widen-accessibility") { Description = "Widen the moved member, and members of its type that it uses, as far as the move requires." };
+var createTargetOption = new Option<bool>("--create-target") { Description = "Create the target as a static class in a new file next to the member's file, if no type has its name." };
 var moveStaticMemberCommand = new Command("move-static-member", "Move the static member at the cursor to another type, and update every reference. Exits 0 on success, 1 when refused, 2 on error.")
 {
     workspaceOption,
@@ -83,6 +84,7 @@ var moveStaticMemberCommand = new Command("move-static-member", "Move the static
     atOption,
     targetOption,
     widenAccessibilityOption,
+    createTargetOption,
     applyOption,
     jsonOption,
 };
@@ -94,7 +96,8 @@ moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStatic
         parseResult.GetRequiredValue(targetOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(widenAccessibilityOption)),
+        parseResult.GetValue(widenAccessibilityOption),
+        parseResult.GetValue(createTargetOption)),
     Console.Out,
     Console.Error,
     cancellationToken));
