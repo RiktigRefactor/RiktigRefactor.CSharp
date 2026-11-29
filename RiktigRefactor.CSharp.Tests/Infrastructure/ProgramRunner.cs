@@ -25,7 +25,7 @@ public static class ProgramRunner
             {
                 var isEntry = project == projectOrder[^1];
                 var projectFiles = projects is null ? files : files.Where(file => file.Key.StartsWith(project + "/", StringComparison.Ordinal));
-                var trees = projectFiles.Select(file => CSharpSyntaxTree.ParseText(file.Value, ParseOptions, file.Key));
+                var trees = projectFiles.OrderBy(file => file.Key, StringComparer.Ordinal).Select(file => CSharpSyntaxTree.ParseText(file.Value, ParseOptions, file.Key));
                 var referencedProjects = projects?[project].Select(name => compiledProjects[name]) ?? [];
                 var compilation = CSharpCompilation.Create(
                     project,

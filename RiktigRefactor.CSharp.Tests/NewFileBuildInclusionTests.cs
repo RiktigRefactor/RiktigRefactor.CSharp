@@ -256,7 +256,7 @@ public class NewFileBuildInclusionTests : IDisposable
         File.WriteAllText(Path.Combine(ProjectDirectory, "Program.cs"), ProgramSource);
     }
 
-    /// <summary>Writes a package `Riktig.Build` to a local feed, and a `nuget.config` that restores only from it, into a packages folder of its own.</summary>
+    /// <summary>Writes a package `Riktig.Build` to a local feed, and a `nuget.config` that restores from it and nuget.org (for the targeting packs a clean machine lacks), into a packages folder of its own.</summary>
     void WritePackage(string buildFile, string buildFileText, params (string Path, string Text)[] otherFiles)
     {
         var feed = Directory.CreateDirectory(Path.Combine(this._root, "feed")).FullName;
@@ -294,6 +294,7 @@ public class NewFileBuildInclusionTests : IDisposable
               <packageSources>
                 <clear />
                 <add key="local" value="feed" />
+                <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
               </packageSources>
             </configuration>
             """);
