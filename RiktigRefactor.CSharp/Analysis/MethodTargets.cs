@@ -16,6 +16,7 @@ public static class MethodTargets
         "GetPinnableReference", "Slice", "Length", "Count", "Invoke", "Create",
         "Select", "SelectMany", "Where", "OrderBy", "OrderByDescending", "ThenBy", "ThenByDescending",
         "GroupBy", "Join", "GroupJoin", "Cast",
+        "AppendLiteral", "AppendFormatted", "PrintMembers",
         "ToString", "Equals", "GetHashCode", "Finalize", "MemberwiseClone", "GetType",
     };
 

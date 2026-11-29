@@ -133,7 +133,35 @@ convertToInstanceMethodCommand.SetAction((parseResult, cancellationToken) => Con
     Console.Error,
     cancellationToken));
 
-var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand };
+var keepFileOption = new Option<string?>("--keep-file") { Description = "The file containing the method to keep. Defaults to --file." };
+var keepAtOption = new Option<string>("--keep-at") { Description = "The position of the method to keep, on its declaration or a reference, as line:column, both 1-based.", Required = true };
+var widenKeptAccessibilityOption = new Option<bool>("--widen-accessibility") { Description = "Widen the kept method as far as the references retargeted to it require." };
+var replaceDuplicateMethodCommand = new Command("replace-duplicate-method", "Retarget every reference to the duplicate method at the cursor (--file, --at) to an identical method (--keep-file, --keep-at), and delete the duplicate. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    atOption,
+    keepFileOption,
+    keepAtOption,
+    widenKeptAccessibilityOption,
+    applyOption,
+    jsonOption,
+};
+replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => ReplaceDuplicateMethodCommand.RunAsync(
+    new ReplaceDuplicateMethodArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(atOption),
+        parseResult.GetValue(keepFileOption),
+        parseResult.GetRequiredValue(keepAtOption),
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(widenKeptAccessibilityOption)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
+var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand };
 var parseResult = rootCommand.Parse(args);
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

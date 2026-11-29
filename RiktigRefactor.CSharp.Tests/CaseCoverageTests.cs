@@ -33,6 +33,7 @@ public class CaseCoverageTests
     [InlineData("MakeMethodStatic")]
     [InlineData("MoveStaticMember")]
     [InlineData("ConvertToInstanceMethod")]
+    [InlineData("ReplaceDuplicateMethod")]
     public void EveryCaseDirectoryHasATest(string refactoring)
     {
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), $"*{refactoring}CaseTests.cs").Select(File.ReadAllText));

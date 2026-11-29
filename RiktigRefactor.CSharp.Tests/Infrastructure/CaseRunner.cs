@@ -11,7 +11,7 @@ public static class CaseRunner
     /// <param name="refactor">Runs the refactoring on the marker-free input, given the document and selection the markers named.</param>
     /// <param name="naive">Runs the naive implementation in the same way.</param>
     /// <param name="callerInfoWarnings">The calls, as <c>file:line</c>, that a successful refactoring must warn would receive different caller information.</param>
-    public static async Task RunAsync(
+    public static Task RunAsync(
         string name,
         IReadOnlyDictionary<string, IReadOnlyList<string>>? projects,
         string? refusalCode,
@@ -19,15 +19,35 @@ public static class CaseRunner
         Func<Solution, DocumentId, Selection, Task<RefactoringResult>> refactor,
         Func<Solution, DocumentId, Selection, Task<Solution>> naive,
         IReadOnlyList<string> callerInfoWarnings)
+        => RunAsync(
+            name,
+            projects,
+            refusalCode,
+            naiveMustFail,
+            SelectionMarkers.Strip,
+            (solution, selection) => refactor(solution, TestWorkspace.FindDocument(solution, selection.File), selection),
+            (solution, selection) => naive(solution, TestWorkspace.FindDocument(solution, selection.File), selection),
+            callerInfoWarnings);
+
+    /// <param name="stripMarkers">Removes the markers from the input files, and returns where they were.</param>
+    /// <param name="callerInfoWarnings">The calls, as <c>file:line</c>, that a successful refactoring must warn would receive different caller information.</param>
+    public static async Task RunAsync<TMarkers>(
+        string name,
+        IReadOnlyDictionary<string, IReadOnlyList<string>>? projects,
+        string? refusalCode,
+        bool naiveMustFail,
+        Func<IReadOnlyDictionary<string, string>, (IReadOnlyDictionary<string, string> Files, TMarkers Markers)> stripMarkers,
+        Func<Solution, TMarkers, Task<RefactoringResult>> refactor,
+        Func<Solution, TMarkers, Task<Solution>> naive,
+        IReadOnlyList<string> callerInfoWarnings)
     {
         var testCase = TestCase.Load(name);
-        var (inputFiles, selection) = SelectionMarkers.Strip(testCase.InputFiles);
+        var (inputFiles, markers) = stripMarkers(testCase.InputFiles);
 
         Assert.Null(ProgramRunner.CompileAndRun(inputFiles, projects));
 
         var solution = TestWorkspace.CreateSolution(inputFiles, projects);
-        var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        var result = await refactor(solution, documentId, selection);
+        var result = await refactor(solution, markers);
 
         if (refusalCode is { } expectedCode)
         {
@@ -59,7 +79,7 @@ public static class CaseRunner
 
         if (naiveMustFail)
         {
-            var naiveSolution = await naive(solution, documentId, selection);
+            var naiveSolution = await naive(solution, markers);
             var naiveFailure = ProgramRunner.CompileAndRun(await TestWorkspace.ReadFilesAsync(naiveSolution), projects);
             Assert.True(naiveFailure is not null, "The naive implementation passed this test, so the test can't detect the edge case it targets.");
         }

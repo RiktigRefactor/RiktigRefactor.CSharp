@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.MoveStaticMember;
 
 /// <summary>
-/// Widens the moved member, and the members of its type that its declaration uses, to the least accessibility that every reference needs after the move.
+/// Widens members to the least accessibility that every reference needs after a refactoring: a moved member and the members of its type that its declaration uses, or a member that new references will use.
 /// Nothing is narrowed: a level is only replaced by one that allows everything it allowed.
 /// </summary>
 public class AccessibilityWidening
@@ -27,18 +27,12 @@ public class AccessibilityWidening
 
     readonly Solution _solution;
     readonly List<INamedTypeSymbol> _types = [];
-    readonly ISymbol _movedMember;
-    readonly MemberDeclarationSyntax _movedDeclaration;
-    readonly INamedTypeSymbol _target;
     readonly bool _checkPreconditions;
     readonly CancellationToken _cancellationToken;
 
-    AccessibilityWidening(Solution solution, ISymbol movedMember, MemberDeclarationSyntax movedDeclaration, INamedTypeSymbol target, bool checkPreconditions, CancellationToken cancellationToken)
+    AccessibilityWidening(Solution solution, bool checkPreconditions, CancellationToken cancellationToken)
     {
         this._solution = solution;
-        this._movedMember = movedMember;
-        this._movedDeclaration = movedDeclaration;
-        this._target = target;
         this._checkPreconditions = checkPreconditions;
         this._cancellationToken = cancellationToken;
     }
@@ -47,6 +41,7 @@ public class AccessibilityWidening
 
     public List<Warning> Warnings { get; } = [];
 
+    /// <summary>Widens a member that moves to <paramref name="target"/>, and the members of its type that its declaration uses.</summary>
     public static async Task<(AccessibilityWidening Widening, RefusalReason? Refusal)> PlanAsync(
         Solution solution,
         ISymbol movedMember,
@@ -55,16 +50,10 @@ public class AccessibilityWidening
         bool checkPreconditions,
         CancellationToken cancellationToken)
     {
-        var widening = new AccessibilityWidening(solution, movedMember, movedDeclaration, target, checkPreconditions, cancellationToken);
-        foreach (var project in solution.Projects)
-        {
-            var compilation = (await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false))!;
-            widening._types.AddRange(MethodTargets.AllTypes(compilation.Assembly.GlobalNamespace));
-        }
-
-        var movedSites = await widening.ReferencingTypesAsync().ConfigureAwait(false);
+        var widening = await CreateAsync(solution, checkPreconditions, cancellationToken).ConfigureAwait(false);
+        var movedSites = await widening.ReferencingTypesAsync(movedMember, movedDeclaration, target).ConfigureAwait(false);
         var refusal = widening.Widen(movedMember, target, movedSites);
-        foreach (var used in await widening.FindUsedSourceMembersAsync().ConfigureAwait(false))
+        foreach (var used in await widening.FindUsedSourceMembersAsync(movedMember, movedDeclaration).ConfigureAwait(false))
         {
             // The moved body is where the target is, and every other reference can already access the member.
             refusal ??= widening.Widen(used, used.ContainingType, [target]);
@@ -73,11 +62,36 @@ public class AccessibilityWidening
         return (widening, refusal);
     }
 
+    /// <summary>Widens a member that stays where it is, so that it can also be used from <paramref name="referencingTypes"/>.</summary>
+    /// <param name="referencingTypes">Where new references to the member will be; null for code outside every type.</param>
+    public static async Task<(AccessibilityWidening Widening, RefusalReason? Refusal)> PlanForNewReferencesAsync(
+        Solution solution,
+        ISymbol member,
+        IReadOnlyList<INamedTypeSymbol?> referencingTypes,
+        bool checkPreconditions,
+        CancellationToken cancellationToken)
+    {
+        var widening = await CreateAsync(solution, checkPreconditions, cancellationToken).ConfigureAwait(false);
+        return (widening, widening.Widen(member, member.ContainingType, referencingTypes));
+    }
+
+    static async Task<AccessibilityWidening> CreateAsync(Solution solution, bool checkPreconditions, CancellationToken cancellationToken)
+    {
+        var widening = new AccessibilityWidening(solution, checkPreconditions, cancellationToken);
+        foreach (var project in solution.Projects)
+        {
+            var compilation = (await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false))!;
+            widening._types.AddRange(MethodTargets.AllTypes(compilation.Assembly.GlobalNamespace));
+        }
+
+        return widening;
+    }
+
     /// <summary>The type each reference to the moved member will be in; a reference inside the moved declaration will be in the target.</summary>
-    async Task<List<INamedTypeSymbol?>> ReferencingTypesAsync()
+    async Task<List<INamedTypeSymbol?>> ReferencingTypesAsync(ISymbol movedMember, MemberDeclarationSyntax movedDeclaration, INamedTypeSymbol target)
     {
         var types = new List<INamedTypeSymbol?>();
-        foreach (var location in await MethodTargets.FindReferenceLocationsAsync(this._solution, this._movedMember, this._cancellationToken).ConfigureAwait(false))
+        foreach (var location in await MethodTargets.FindReferenceLocationsAsync(this._solution, movedMember, this._cancellationToken).ConfigureAwait(false))
         {
             var root = await location.SourceTree!.GetRootAsync(this._cancellationToken).ConfigureAwait(false);
             var node = root.FindNode(location.SourceSpan, findInsideTrivia: true);
@@ -86,9 +100,9 @@ public class AccessibilityWidening
                 continue;
             }
 
-            if (location.SourceTree == this._movedDeclaration.SyntaxTree && this._movedDeclaration.Span.Contains(location.SourceSpan))
+            if (location.SourceTree == movedDeclaration.SyntaxTree && movedDeclaration.Span.Contains(location.SourceSpan))
             {
-                types.Add(this._target);
+                types.Add(target);
                 continue;
             }
 
@@ -101,10 +115,10 @@ public class AccessibilityWidening
     }
 
     /// <summary>The members of the source type that the moved declaration names.</summary>
-    async Task<List<ISymbol>> FindUsedSourceMembersAsync()
+    async Task<List<ISymbol>> FindUsedSourceMembersAsync(ISymbol movedMember, MemberDeclarationSyntax movedDeclaration)
     {
-        var model = (await this._solution.GetDocument(this._movedDeclaration.SyntaxTree)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
-        return [.. this._movedDeclaration.DescendantNodes()
+        var model = (await this._solution.GetDocument(movedDeclaration.SyntaxTree)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
+        return [.. movedDeclaration.DescendantNodes()
             .OfType<SimpleNameSyntax>()
             .SelectMany(name =>
             {
@@ -112,8 +126,8 @@ public class AccessibilityWidening
                 return info.Symbol is { } symbol ? [symbol] : info.CandidateSymbols;
             })
             .Select(symbol => symbol.OriginalDefinition)
-            .Where(symbol => SymbolEqualityComparer.Default.Equals(symbol.ContainingType, this._movedMember.ContainingType)
-                && !SymbolEqualityComparer.Default.Equals(symbol, this._movedMember))
+            .Where(symbol => SymbolEqualityComparer.Default.Equals(symbol.ContainingType, movedMember.ContainingType)
+                && !SymbolEqualityComparer.Default.Equals(symbol, movedMember))
             .Distinct(SymbolEqualityComparer.Default)];
     }
 
