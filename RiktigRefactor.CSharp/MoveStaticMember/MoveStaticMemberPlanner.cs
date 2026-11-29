@@ -29,6 +29,7 @@ public class MoveStaticMemberPlanner
     readonly CancellationToken _cancellationToken;
     readonly List<SourceEdit> _edits = [];
     readonly List<(DocumentId Document, TextSpan Span)> _replacedQualifiers = [];
+    readonly List<Warning> _warnings = [];
     Compilation? _compilation;
 
     MoveStaticMemberPlanner(Solution solution, ISymbol member, MemberDeclarationSyntax declaration, INamedTypeSymbol target, TypeDeclarationSyntax targetDeclaration, bool checkPreconditions, CancellationToken cancellationToken)
@@ -50,6 +51,7 @@ public class MoveStaticMemberPlanner
         int position,
         string target,
         bool checkPreconditions,
+        bool widenAccessibility,
         CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
@@ -79,7 +81,12 @@ public class MoveStaticMemberPlanner
             .First(syntax => SymbolIdentity.RegularDocumentId(solution, syntax.SyntaxTree) is not null);
         var planner = new MoveStaticMemberPlanner(solution, member, declaration, targetType, targetDeclaration, checkPreconditions, cancellationToken);
         var refusal = await planner.PlanAsync().ConfigureAwait(false);
-        return refusal is null ? (new MoveStaticMemberPlan(member, planner._edits, planner._replacedQualifiers), null) : (null, refusal);
+        if (refusal is null && widenAccessibility)
+        {
+            refusal = await planner.PlanWideningAsync().ConfigureAwait(false);
+        }
+
+        return refusal is null ? (new MoveStaticMemberPlan(member, planner._edits, planner._replacedQualifiers, planner._warnings), null) : (null, refusal);
     }
 
     static RefusalReason? FindUnmovableMember(ISymbol member, CancellationToken cancellationToken)
@@ -144,6 +151,16 @@ public class MoveStaticMemberPlanner
         await PlanQualifiedNamesInDeclarationAsync().ConfigureAwait(false);
         await PlanMoveAsync().ConfigureAwait(false);
         return await PlanImportsAsync().ConfigureAwait(false);
+    }
+
+    async Task<RefusalReason?> PlanWideningAsync()
+    {
+        var (widening, refusal) = await AccessibilityWidening.PlanAsync(this._solution, this._member, this._declaration, this._target, this._checkPreconditions, this._cancellationToken).ConfigureAwait(false);
+
+        // First, so that a keyword written where a qualifier is also inserted comes before it.
+        this._edits.InsertRange(0, widening.Edits);
+        this._warnings.AddRange(widening.Warnings);
+        return refusal;
     }
 
     async Task<RefusalReason?> PlanImportsAsync()

@@ -3,4 +3,5 @@
 public static class WarningCodes
 {
     public const string StringMatchesOldName = "string-matches-old-name";
+    public const string AccessibilityWidened = "accessibility-widened";
 }

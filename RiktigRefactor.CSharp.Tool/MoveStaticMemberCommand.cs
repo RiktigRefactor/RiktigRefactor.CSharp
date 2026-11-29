@@ -13,6 +13,7 @@ public static class MoveStaticMemberCommand
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.Target,
+                arguments.WidenAccessibility,
                 token),
             standardOutput,
             standardError,

@@ -6,6 +6,10 @@ References written through the source type, a subclass, or `using static`, and u
 Names in the moved declaration that were found through the source's scope are qualified, such as `Source.Rate`.
 It refuses when it can't prove that the move keeps behavior, including static initialization order.
 
+With `--widen-accessibility`, the moved member, and members of the source type that it uses, are widened to the least accessibility the move needs, and each is reported as an `accessibility-widened` warning.
+Without it, a move that needs wider accessibility is refused.
+Constructors are not widened.
+
 ## Command
 
 Move the static member at line 8, column 27 to `Shop.Pricing`:

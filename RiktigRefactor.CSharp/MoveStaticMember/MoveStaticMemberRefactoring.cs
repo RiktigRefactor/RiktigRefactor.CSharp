@@ -27,19 +27,31 @@ public static class MoveStaticMemberRefactoring
         DocumentId documentId,
         int position,
         string target,
+        bool widenAccessibility = false,
         CancellationToken cancellationToken = default)
     {
-        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
+        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {
             return RefactoringResult.Refuse(refusal);
         }
 
-        return await RewriteAndVerify.RunAsync(
+        var result = await RewriteAndVerify.RunAsync(
             solution,
             plan!.Edits,
             (name, _) => plan.ReplacedQualifiers.Any(replaced => replaced.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == replaced.Document),
             RefusalCodesForErrors,
             cancellationToken).ConfigureAwait(false);
+        if (result.Status == RefactoringStatus.Success)
+        {
+            return result with { Warnings = plan.Warnings };
+        }
+
+        if (!widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason])
+        {
+            return RefactoringResult.Refuse(reason with { Suggestion = "Widen accessibility as part of the move (`--widen-accessibility`)." });
+        }
+
+        return result;
     }
 }

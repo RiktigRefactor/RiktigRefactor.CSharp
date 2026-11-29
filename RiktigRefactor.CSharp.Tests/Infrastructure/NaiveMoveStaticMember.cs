@@ -10,9 +10,9 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// </summary>
 public static class NaiveMoveStaticMember
 {
-    public static async Task<Solution> MoveAsync(Solution solution, DocumentId documentId, int position, string target)
+    public static async Task<Solution> MoveAsync(Solution solution, DocumentId documentId, int position, string target, bool widenAccessibility)
     {
-        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: false, CancellationToken.None);
+        var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: false, widenAccessibility, CancellationToken.None);
         if (plan is null)
         {
             throw new InvalidOperationException($"The naive implementation can't plan this case: {refusal}");
