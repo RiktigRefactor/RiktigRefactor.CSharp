@@ -52,6 +52,33 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Shop.TextHelpers")
             .RunAsync();
 
+    // The body uses a type and an extension method whose namespaces the target file doesn't import.
+    [Fact]
+    [Spec("C# spec §14.5.3 Using namespace directives")]
+    public Task BodyNeedsImport()
+        => MoveStaticMemberCase.InDirectory("basic/body-needs-import")
+            .MoveTo("Shop.Pricing")
+            .RunAsync();
+
+    // The `using Other;` the body needs would make `"x".Kind()` in the target file bind to a different extension method.
+    [Fact]
+    [Spec("C# spec §12.8.10.3 Extension method invocations")]
+    public Task ImportCapturesExtension()
+        => MoveStaticMemberCase.InDirectory("refuse/import-captures-extension")
+            .MoveTo("Shop.Pricing")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A `using` added after the target file's last one would land inside its `#if`, and be missing in other configurations.
+    [Fact]
+    [Spec("C# spec §6.5.2 Conditional compilation symbols")]
+    public Task ConditionalUsings()
+        => MoveStaticMemberCase.InDirectory("refuse/conditional-usings")
+            .MoveTo("Shop.Pricing")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // `Describe(1)` in the target binds to `Describe(long)`, and would bind to the moved `Describe(int)`.
     [Fact]
     [Spec("C# spec §12.6.4 Overload resolution")]

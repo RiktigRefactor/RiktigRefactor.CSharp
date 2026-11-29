@@ -143,6 +143,27 @@ public class MoveStaticMemberPlanner
 
         await PlanQualifiedNamesInDeclarationAsync().ConfigureAwait(false);
         await PlanMoveAsync().ConfigureAwait(false);
+        return await PlanImportsAsync().ConfigureAwait(false);
+    }
+
+    async Task<RefusalReason?> PlanImportsAsync()
+    {
+        var targetDocument = this._solution.GetDocument(this._targetDeclaration.SyntaxTree)!;
+        var sourceModel = (await this._solution.GetDocument(this._sourceDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
+        var targetModel = (await targetDocument.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
+        var missing = ImportsForMovedDeclaration.FindMissingNamespaces(sourceModel, this._declaration, targetModel, this._targetDeclaration, this._cancellationToken);
+        if (missing.Count == 0)
+        {
+            return null;
+        }
+
+        var root = this._targetDeclaration.SyntaxTree.GetCompilationUnitRoot(this._cancellationToken);
+        if (this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root))
+        {
+            return Refuse(RefusalCodes.PreprocessorRegion, "The target's file needs a `using`, and its `using`s are conditionally compiled.", this._targetDeclaration.Identifier.GetLocation(), null);
+        }
+
+        this._edits.Add(ImportsForMovedDeclaration.AddUsings(targetDocument.Id, root, missing));
         return null;
     }
 
