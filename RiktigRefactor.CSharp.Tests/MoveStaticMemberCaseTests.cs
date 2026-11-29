@@ -481,14 +481,56 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The compiler passes the line of the call to `Log.Line()`, which moves to another line.
+    // The call to `Log.Line()` moves to another line, which is not compared: line numbers are a limitation.
     [Fact]
     [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
     public Task CallerLineNumberInMovedBody()
-        => MoveStaticMemberCase.InDirectory("refuse/caller-line-number")
+        => MoveStaticMemberCase.InDirectory("basic/caller-line-number")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // The member stays in its file and keeps its name, and no argument text is rewritten.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoUnchangedInMovedBody()
+        => MoveStaticMemberCase.InDirectory("basic/caller-info-unchanged")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // The compiler passes the attribute's file to its constructor, and the attribute moves with the member to `Pricing.cs`.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task CreateTargetWithCallerFilePathInAttribute()
+        => MoveStaticMemberCase.InDirectory("refuse/create-target-caller-file-path-in-attribute")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Rate` in the moved body is qualified as `Order.Rate`, which changes the argument's text.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionQualifiedInMovedBody()
+        => MoveStaticMemberCase.InDirectory("refuse/caller-argument-expression-qualified")
             .MoveTo("Pricing")
             .ExpectRefusal("caller-info")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // With the option, the new file's path and the qualified argument text are each reported.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CreateTargetWithCallerInfoChangesAllowed()
+        => MoveStaticMemberCase.InDirectory("basic/create-target-caller-info-changes-allowed")
+            .MoveTo("Pricing")
+            .CreatingTarget()
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Order.cs:7", "Order.cs:8")
             .RunAsync();
 
     [Fact]

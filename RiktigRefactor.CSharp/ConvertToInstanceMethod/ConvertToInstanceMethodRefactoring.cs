@@ -20,11 +20,13 @@ public static class ConvertToInstanceMethodRefactoring
     };
 
     /// <param name="receiverName">The name of the parameter that becomes the receiver.</param>
+    /// <param name="allowCallerInfoChanges">True to make the change, with a warning at each call, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> MoveAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         string receiverName,
+        bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
         var (plan, refusal) = await ConvertToInstanceMethodPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
@@ -38,6 +40,7 @@ public static class ConvertToInstanceMethodRefactoring
             plan!.Edits,
             (name, _) => plan.DeletedSpans.Any(deleted => deleted.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == deleted.Document),
             RefusalCodesForErrors,
+            allowCallerInfoChanges,
             cancellationToken).ConfigureAwait(false);
     }
 }

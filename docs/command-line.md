@@ -14,5 +14,8 @@ Positions are 1-based, and columns count Unicode scalar values.
 
 - `--apply` writes the changes to disk.
 - `--json` prints the result using the shared protocol, without the diff.
+- `--allow-caller-info-changes` (every command except `rename`) makes a change that would pass a different value to a `[CallerFilePath]`, `[CallerMemberName]` or `[CallerArgumentExpression]` parameter, and reports each such call as a `caller-info-changed` warning.
+  Without it, such a change is refused with `caller-info`.
+  `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 
 The exit code is 0 on success, 1 when the refactoring is refused, and 2 on an error such as an unknown file.

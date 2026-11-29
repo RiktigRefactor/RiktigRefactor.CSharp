@@ -18,6 +18,8 @@ public class MakeMethodStaticCommandTests : IDisposable
 
     const string ProgramSource = "class Order\n{\n    int price = 2;\n\n    public int Total(int qty) => price * qty;\n\n    static void Main()\n    {\n        var order = new Order();\n        System.Console.WriteLine(order.Total(3));\n    }\n}\n";
 
+    const string CallerArgumentExpressionSource = "using System.Runtime.CompilerServices;\n\nclass Order\n{\n    public int Total(int qty) => 2 * qty;\n\n    static void Main()\n    {\n        var order = new Order();\n        System.Console.WriteLine(Log.Expr(order.Total(3)));\n    }\n}\n\nstatic class Log\n{\n    public static string Expr(int value, [CallerArgumentExpression(\"value\")] string text = \"\") => text;\n}\n";
+
     readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
 
     public void Dispose()
@@ -67,12 +69,39 @@ public class MakeMethodStaticCommandTests : IDisposable
         Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task ChangedCallerInfoIsRefusedWithASuggestion()
+    {
+        WriteProject(CallerArgumentExpressionSource);
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(at: "5:16", receiverName: null, apply: true, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (caller-info): `Log.Expr(order.Total(3))`", error);
+        Assert.Contains("--allow-caller-info-changes", error);
+        Assert.Equal(CallerArgumentExpressionSource, File.ReadAllText(PathOf("Program.cs")));
+    }
+
+    [Fact]
+    public async Task AllowedCallerInfoChangeIsReportedAsAWarning()
+    {
+        WriteProject(CallerArgumentExpressionSource);
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(at: "5:16", receiverName: null, apply: true, json: false, allowCallerInfoChanges: true);
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains("Warning (caller-info-changed): `Log.Expr(order.Total(3))`", error);
+        Assert.Contains("Log.Expr(Order.Total(order, 3))", File.ReadAllText(PathOf("Program.cs")));
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
-    void WriteProject()
+    void WriteProject(string source = ProgramSource)
     {
         File.WriteAllText(PathOf("Sample.csproj"), ProjectFile);
-        File.WriteAllText(PathOf("Program.cs"), ProgramSource);
+        File.WriteAllText(PathOf("Program.cs"), source);
     }
 
     async Task RestoreAsync()
@@ -89,11 +118,11 @@ public class MakeMethodStaticCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? receiverName, bool apply, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? receiverName, bool apply, bool json, bool allowCallerInfoChanges = false)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new MakeMethodStaticArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, receiverName, apply, json);
+        var arguments = new MakeMethodStaticArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, receiverName, apply, json, allowCallerInfoChanges);
         var exitCode = await MakeMethodStaticCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

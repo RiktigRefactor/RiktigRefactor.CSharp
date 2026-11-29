@@ -191,4 +191,40 @@ public class MakeMethodStaticCaseTests
         => MakeMethodStaticCase.InDirectory("refuse/already-static")
             .ExpectRefusal("not-instance-method")
             .RunAsync();
+
+    // The compiler passes the argument's text, and the call becomes `Order.Total(order, 3)`.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionCall()
+        => MakeMethodStaticCase.InDirectory("refuse/caller-argument-expression-call")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `price` in the body becomes `order.price`, which changes the argument's text.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionInBody()
+        => MakeMethodStaticCase.InDirectory("refuse/caller-argument-expression-in-body")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // With the option, both calls whose argument text changes are reported: one in the body, one around a rewritten call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoChangesAllowed()
+        => MakeMethodStaticCase.InDirectory("basic/caller-info-changes-allowed")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:5", "Program.cs:14")
+            .RunAsync();
+
+    // The method keeps its name and file, and arguments that don't use the receiver keep their text.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoUnchanged()
+        => MakeMethodStaticCase.InDirectory("basic/caller-info-unchanged")
+            .RunAsync();
 }

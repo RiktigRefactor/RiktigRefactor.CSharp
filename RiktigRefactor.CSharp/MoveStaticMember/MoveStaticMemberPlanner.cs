@@ -17,14 +17,6 @@ namespace RiktigRefactor.CSharp.MoveStaticMember;
 public class MoveStaticMemberPlanner
 {
     const int MethodImplSynchronized = 0x20;
-    const string CallerArgumentExpressionAttribute = "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute";
-
-    static readonly string[] PositionCallerInfoAttributes =
-    [
-        "System.Runtime.CompilerServices.CallerLineNumberAttribute",
-        "System.Runtime.CompilerServices.CallerFilePathAttribute",
-        CallerArgumentExpressionAttribute,
-    ];
 
     readonly Solution _solution;
     readonly ISymbol _member;
@@ -284,7 +276,6 @@ public class MoveStaticMemberPlanner
             ?? FindInitializationProblem()
             ?? FindPreprocessorDirectiveInDeclaration()
             ?? FindConditionalCompilationAround()
-            ?? FindCallerInfoInDeclaration()
             ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false);
     }
 
@@ -416,33 +407,6 @@ public class MoveStaticMemberPlanner
             : null;
     }
 
-    /// <summary>The compiler passes a call's line, file and argument text to caller-info parameters, and the move changes all three for a call in the moved declaration.</summary>
-    RefusalReason? FindCallerInfoInDeclaration()
-    {
-        var model = this._compilation!.GetSemanticModel(this._declaration.SyntaxTree);
-        var call = this._declaration.DescendantNodes().FirstOrDefault(node => HasCallerInfoParameter(model.GetSymbolInfo(node, this._cancellationToken).Symbol, PositionCallerInfoAttributes));
-        return call is null
-            ? null
-            : Refuse(RefusalCodes.CallerInfo, $"`{call}` passes its line, file or argument text to a caller-info parameter, and the move would change it.", call.GetLocation(), null);
-    }
-
-    /// <summary>The argument containing &lt;paramref name="name"/&gt; whose text a `[CallerArgumentExpression]` parameter of the call might capture, so that rewriting the reference would change the text.</summary>
-    static SyntaxNode? FindCapturedArgument(SemanticModel model, SimpleNameSyntax name, CancellationToken cancellationToken)
-        => name.Ancestors()
-            .Where(node => node is ArgumentSyntax or AttributeArgumentSyntax)
-            .FirstOrDefault(argument => argument.Parent?.Parent is { } call && HasCallerInfoParameter(model.GetSymbolInfo(call, cancellationToken).Symbol, [CallerArgumentExpressionAttribute]));
-
-    static bool HasCallerInfoParameter(ISymbol? symbol, IReadOnlyCollection<string> attributes)
-    {
-        var parameters = symbol switch
-        {
-            IMethodSymbol method => method.Parameters,
-            IPropertySymbol property => property.Parameters,
-            _ => [],
-        };
-        return parameters.Any(parameter => parameter.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() is { } name && attributes.Contains(name)));
-    }
-
     static IEnumerable<DirectiveTriviaSyntax> Directives(SyntaxTree tree)
         => tree.GetRoot().DescendantTrivia().Select(trivia => trivia.GetStructure()).OfType<DirectiveTriviaSyntax>();
 
@@ -500,11 +464,6 @@ public class MoveStaticMemberPlanner
         if (model.GetSymbolInfo(name, this._cancellationToken).Symbol is IMethodSymbol { ReducedFrom: not null })
         {
             return null;
-        }
-
-        if (this._checkPreconditions && FindCapturedArgument(model, name, this._cancellationToken) is { } argument)
-        {
-            return Refuse(RefusalCodes.CallerInfo, $"`{argument}` is passed as text to a `[CallerArgumentExpression]` parameter, and rewriting the reference would change the text.", argument.GetLocation(), null);
         }
 
         var qualifier = name.Parent switch

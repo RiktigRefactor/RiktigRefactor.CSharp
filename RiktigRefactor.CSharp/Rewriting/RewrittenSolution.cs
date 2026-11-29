@@ -40,6 +40,9 @@ public class RewrittenSolution
 
     public IEnumerable<DocumentId> ChangedDocuments => this._segmentsByNewDocument.Keys;
 
+    /// <summary>Gets the documents of the original solution that the edits change or copy text from.</summary>
+    public IEnumerable<DocumentId> OriginalDocuments => this._texts.Keys;
+
     /// <summary>Applies <paramref name="edits"/>. Throws <see cref="InvalidOperationException"/> if they overlap, or copy text that is kept, copied twice, or not deleted.</summary>
     public static Task<RewrittenSolution> ApplyAsync(Solution oldSolution, IEnumerable<SourceEdit> edits, CancellationToken cancellationToken)
         => ApplyAsync(oldSolution, edits, [], cancellationToken);

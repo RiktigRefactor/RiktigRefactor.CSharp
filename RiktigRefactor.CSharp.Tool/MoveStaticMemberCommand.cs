@@ -15,6 +15,7 @@ public static class MoveStaticMemberCommand
                 arguments.Target,
                 arguments.WidenAccessibility,
                 arguments.CreateTarget,
+                arguments.AllowCallerInfoChanges,
                 token),
             standardOutput,
             standardError,

@@ -11,6 +11,15 @@ public class ExpressionExtractIifeCaseTests
     public Task Arithmetic()
         => ExtractIifeCase.InDirectory("expression/arithmetic").RunAsync();
 
+    // With the option, the changed argument text is reported at the call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionAllowed()
+        => ExtractIifeCase.InDirectory("expression/caller-argument-expression-allowed")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:6")
+            .RunAsync();
+
     // The overflow check applies to code textually inside `checked(...)`, which the lambda body still is.
     [Fact]
     [Spec("C# spec §12.8.20 The checked and unchecked operators")]

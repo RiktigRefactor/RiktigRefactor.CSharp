@@ -10,21 +10,25 @@ public static class RewriteAndVerify
 {
     /// <param name="mayDisappear">True for an original name that the refactoring deletes on purpose.</param>
     /// <param name="refusalCodesForErrors">Refusal codes for compiler errors that have a more specific meaning than <c>would-introduce-errors</c>, by error ID.</param>
+    /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
     public static Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
         Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
         CancellationToken cancellationToken)
-        => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, cancellationToken);
+        => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, allowCallerInfoChanges, cancellationToken);
 
     /// <param name="createdDocuments">Documents the change adds; every name in them is checked like a name an edit wrote.</param>
+    /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
         IReadOnlyList<CreatedDocument> createdDocuments,
         Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
         CancellationToken cancellationToken)
     {
         RewrittenSolution rewrite;
@@ -60,6 +64,8 @@ public static class RewriteAndVerify
             return RefactoringResult.Refuse(problem);
         }
 
-        return new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
+        var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, rewrite.OriginalDocuments, rewrite.NewSolution, rewrite.ChangedDocuments, rewrite.MapOld, cancellationToken).ConfigureAwait(false);
+        var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
+        return CallerInfoChanges.Apply(result, callerInfoChanges, allowCallerInfoChanges);
     }
 }

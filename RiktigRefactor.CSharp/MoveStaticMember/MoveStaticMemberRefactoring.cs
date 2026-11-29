@@ -23,6 +23,7 @@ public static class MoveStaticMemberRefactoring
 
     /// <param name="target">The destination type's namespace-qualified name, such as <c>Shop.Pricing</c>.</param>
     /// <param name="createTarget">True to create the target as a static class in a file of its own, next to the member's, if no type has its name.</param>
+    /// <param name="allowCallerInfoChanges">True to make the move, with a warning at each call, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> MoveAsync(
         Solution solution,
         DocumentId documentId,
@@ -30,6 +31,7 @@ public static class MoveStaticMemberRefactoring
         string target,
         bool widenAccessibility = false,
         bool createTarget = false,
+        bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
         var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, widenAccessibility, createTarget, cancellationToken).ConfigureAwait(false);
@@ -44,10 +46,11 @@ public static class MoveStaticMemberRefactoring
             plan.CreatedDocuments,
             (name, _) => plan.ReplacedQualifiers.Any(replaced => replaced.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == replaced.Document),
             RefusalCodesForErrors,
+            allowCallerInfoChanges,
             cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
-            return result with { Warnings = plan.Warnings };
+            return result with { Warnings = [.. plan.Warnings, .. result.Warnings] };
         }
 
         if (!widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason])
