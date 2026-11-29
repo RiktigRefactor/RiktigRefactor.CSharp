@@ -287,6 +287,16 @@ public class ReplaceDuplicateMethodPlanner
         foreach (var location in await MethodTargets.FindReferenceLocationsAsync(this._solution, Duplicate, this._cancellationToken).ConfigureAwait(false))
         {
             var document = this._solution.GetDocument(location.SourceTree)!;
+            if (document is SourceGeneratedDocument generated)
+            {
+                if (this._checkPreconditions)
+                {
+                    return Refuse(RefusalCodes.NotReplaceable, $"Source-generated code ({generated.HintName}) refers to `{Duplicate.Name}`, and generated code can't be edited.", location, null);
+                }
+
+                continue;
+            }
+
             var root = await document.GetSyntaxRootAsync(this._cancellationToken).ConfigureAwait(false);
             var model = (await document.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
             var token = root!.FindToken(location.SourceSpan.Start, findInsideTrivia: true);
