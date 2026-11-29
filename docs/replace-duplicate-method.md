@@ -22,8 +22,8 @@ A named argument keeps its name, so it must match the kept method's parameter in
 
 It refuses when it can't prove that every reference keeps its behavior, including when:
 
-- a body, or a reference, can tell which method it is in or calls (`nameof`, caller information, a cached delegate, delegates to both methods), or a reference is inside an argument whose text a call receives (`[CallerArgumentExpression]`);
-- deleting the duplicate or adding a `using` would move a call that receives its line number (`[CallerLineNumber]`);
+- a body, or a reference, can tell which method it is in or calls (`nameof`, a cached delegate, delegates to both methods);
+- a call would receive different caller information: a call in the duplicate's body whose `[CallerMemberName]`, `[CallerFilePath]` or `[CallerArgumentExpression]` value differs in the kept method's body, or a call whose argument text includes a retargeted reference; `--allow-caller-info-changes` makes the change anyway, with a `caller-info-changed` warning at each such call;
 - the methods are in different types, or under different `using`s, and a body has code whose meaning depends on that: `dynamic`, a collection expression that calls `Add`, a spread, or `fixed`;
 - calling the kept method instead would run a different type's static initialization;
 - a method is `virtual`, `abstract`, an `override`, or implements an interface member.

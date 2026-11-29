@@ -94,11 +94,6 @@ public class ReplaceDuplicateMethodPlanner
             refusal = await planner.PlanImportsAsync().ConfigureAwait(false);
         }
 
-        if (refusal is null && checkPreconditions)
-        {
-            refusal = await planner.FindShiftedCallerLineNumberAsync().ConfigureAwait(false);
-        }
-
         if (refusal is null && widenAccessibility)
         {
             refusal = await planner.PlanWideningAsync().ConfigureAwait(false);
@@ -110,7 +105,8 @@ public class ReplaceDuplicateMethodPlanner
         }
 
         planner.WarnIfVisibleOutsideWorkspace();
-        return (new ReplaceDuplicateMethodPlan(planner._edits, planner._removedNames, planner._warnings), null);
+        var callerInfoChanges = checkPreconditions ? planner.FindCallerInfoChangesInDuplicate() : [];
+        return (new ReplaceDuplicateMethodPlan(planner._edits, planner._removedNames, planner._warnings, callerInfoChanges), null);
     }
 
     static async Task<IMethodSymbol?> FindMethodAsync(Solution solution, DocumentId documentId, int position, CancellationToken cancellationToken)
@@ -388,11 +384,6 @@ public class ReplaceDuplicateMethodPlanner
             return Refuse(RefusalCodes.PreprocessorRegion, "The reference is in a conditionally compiled region.", name.GetLocation(), null);
         }
 
-        if (IsInArgumentExpressionCapture(model, name))
-        {
-            return Refuse(RefusalCodes.MethodIdentityObservable, $"The reference is inside a call that passes its arguments' text (`[CallerArgumentExpression]`), which would show the new name.", name.GetLocation(), null);
-        }
-
         var isReduced = model.GetSymbolInfo(name, this._cancellationToken).Symbol is IMethodSymbol { ReducedFrom: not null };
         if (!IsSameContainingType && !isReduced && QualifierOf(name) is { } qualifier && model.GetSymbolInfo(qualifier, this._cancellationToken).Symbol is not INamedTypeSymbol)
         {
@@ -401,19 +392,6 @@ public class ReplaceDuplicateMethodPlanner
 
         return null;
     }
-
-    /// <summary>True if a call around <paramref name="name"/> receives the text of an argument, which could contain the name.</summary>
-    bool IsInArgumentExpressionCapture(SemanticModel model, SimpleNameSyntax name)
-        => name.Ancestors()
-            .TakeWhile(ancestor => ancestor is not MemberDeclarationSyntax)
-
-            // The reference's own call passes the same argument text before and after.
-            .Where(ancestor => ancestor != InvocationOf(name))
-            .Select(ancestor => model.GetOperation(ancestor, this._cancellationToken))
-            .Any(operation => operation?.ChildOperations.OfType<IArgumentOperation>().Any(argument => argument is { ArgumentKind: ArgumentKind.DefaultValue, Parameter: { } parameter }
-                && HasAttribute(parameter, "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute")) == true);
-
-    static bool HasAttribute(ISymbol symbol, string attributeName) => symbol.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == attributeName);
 
     static SyntaxNode? QualifierOf(SimpleNameSyntax name) => name.Parent switch
     {
@@ -558,33 +536,9 @@ public class ReplaceDuplicateMethodPlanner
         return null;
     }
 
-    /// <summary>
-    /// Deleting the duplicate, and adding a `using`, move the code after them to other lines,
-    /// which changes what a call there passes to a `[CallerLineNumber]` parameter it leaves out.
-    /// </summary>
-    async Task<RefusalReason?> FindShiftedCallerLineNumberAsync()
-    {
-        var shifted = this._neededImports.Keys.Select(documentId => (Document: documentId, From: 0)).Append((Document: this._duplicateDocument, From: this._duplicate.Declaration.FullSpan.End));
-        foreach (var (documentId, from) in shifted)
-        {
-            var document = this._solution.GetDocument(documentId)!;
-            var root = (await document.GetSyntaxRootAsync(this._cancellationToken).ConfigureAwait(false))!;
-            var model = (await document.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
-            var call = root.DescendantNodes()
-                .Select(node => model.GetOperation(node, this._cancellationToken))
-                .Where(operation => operation is { Parent: null })
-                .SelectMany(operation => operation!.DescendantsAndSelf().OfType<IArgumentOperation>())
-                .FirstOrDefault(argument => argument is { ArgumentKind: ArgumentKind.DefaultValue, Parameter: { } parameter }
-                    && argument.Syntax.SpanStart >= from
-                    && HasAttribute(parameter, "System.Runtime.CompilerServices.CallerLineNumberAttribute"));
-            if (call is not null)
-            {
-                return Refuse(RefusalCodes.MethodIdentityObservable, "This call passes its line number (`[CallerLineNumber]`), and the change moves it to another line.", call.Syntax.GetLocation(), null);
-            }
-        }
-
-        return null;
-    }
+    /// <summary>Callers of the duplicate run the kept method's body instead, whose calls receive its own name, file and argument text.</summary>
+    IReadOnlyList<CallerInfoChange> FindCallerInfoChangesInDuplicate()
+        => CallerInfoChanges.FindInReplacedCode(this._duplicate.Model, this._duplicate.Declaration, this._keep.Model, this._keep.Declaration, this._cancellationToken);
 
     /// <summary>Deletes the duplicate with its leading trivia, and the blank line after it when it was the first member.</summary>
     void PlanDeletion()

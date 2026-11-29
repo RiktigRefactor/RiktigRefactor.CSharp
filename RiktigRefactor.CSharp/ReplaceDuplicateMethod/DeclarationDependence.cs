@@ -7,18 +7,11 @@ namespace RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 
 /// <summary>
 /// Finds code in a method body whose behavior depends on which declaration it is in, so two bodies with the same code behave differently:
-/// caller information the body passes implicitly, the reflected current method, and delegates the compiler caches per lambda or method group.
+/// the reflected current method, and delegates the compiler caches per lambda or method group.
+/// Caller information the body passes implicitly is compared by <see cref="CallerInfoChanges"/> instead, since an option allows it to change.
 /// </summary>
 public static class DeclarationDependence
 {
-    static readonly HashSet<string> CallerInformationAttributes = new(StringComparer.Ordinal)
-    {
-        "System.Runtime.CompilerServices.CallerMemberNameAttribute",
-        "System.Runtime.CompilerServices.CallerFilePathAttribute",
-        "System.Runtime.CompilerServices.CallerLineNumberAttribute",
-        "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute",
-    };
-
     public static RefusalReason? Find(MethodSide side, CancellationToken cancellationToken)
     {
         var body = side.Model.GetOperation(side.Declaration, cancellationToken);
@@ -26,8 +19,6 @@ public static class DeclarationDependence
         {
             var problem = operation switch
             {
-                IArgumentOperation { ArgumentKind: ArgumentKind.DefaultValue, Parameter: { } parameter } when parameter.GetAttributes().Any(attribute => CallerInformationAttributes.Contains(attribute.AttributeClass?.ToDisplayString() ?? string.Empty))
-                    => $"The body passes caller information to `{parameter.Name}`, which differs between the methods.",
                 IInvocationOperation { TargetMethod: { Name: "GetCurrentMethod", ContainingType: var type } } when type.ToDisplayString() == "System.Reflection.MethodBase"
                     => "The body reflects on the method it is in.",
                 IDelegateCreationOperation creation when MayBeCached(creation) && !IsPassedToEnumerable(creation)

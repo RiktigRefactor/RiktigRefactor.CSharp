@@ -47,6 +47,7 @@ public static class MoveStaticMemberRefactoring
             (name, _) => plan.ReplacedQualifiers.Any(replaced => replaced.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == replaced.Document),
             RefusalCodesForErrors,
             allowCallerInfoChanges,
+            [],
             cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {

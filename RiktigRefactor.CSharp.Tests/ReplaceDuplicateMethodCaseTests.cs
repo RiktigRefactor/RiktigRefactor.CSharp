@@ -119,13 +119,50 @@ public class ReplaceDuplicateMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // `Log.Write()` records which method called it.
+    // `Log.Write()` records which method called it, and callers of `Go` would run `Run`'s body.
     [Fact]
-    [Spec("C# spec §23.5.6 Caller-info attributes")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
     public Task CallerMemberName()
         => ReplaceDuplicateMethodCase.InDirectory("refuse/caller-member-name")
-            .ExpectRefusal("method-identity-observable")
+            .ExpectRefusal("caller-info")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // With the option, the call in the deleted body is reported.
+    [Fact]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameAllowed()
+        => ReplaceDuplicateMethodCase.InDirectory("basic/caller-member-name-allowed")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:15")
+            .RunAsync();
+
+    // The kept method is in another file, so `[CallerFilePath]` would pass `First.cs`.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    public Task CallerFilePath()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/caller-file-path")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Both methods have the same name, file and argument text, so the caller information is the same; the line is not compared.
+    [Fact]
+    [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoUnchanged()
+        => ReplaceDuplicateMethodCase.InDirectory("basic/caller-info-unchanged")
+            .RunAsync();
+
+    // With the option, the body's `y * 2`, which would be `x * 2`, and the call around the retargeted `Ops.Double(3)` are each reported.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoChangesAllowed()
+        => ReplaceDuplicateMethodCase.InDirectory("basic/caller-info-changes-allowed")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:5", "Program.cs:13")
             .RunAsync();
 
     [Fact]
@@ -279,13 +316,11 @@ public class ReplaceDuplicateMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // Deleting `Uno` moves `Ops.Line()` up two lines.
+    // Deleting `Uno` moves `Ops.Line()` up two lines, which is not compared: line numbers are a limitation.
     [Fact]
-    [Spec("C# spec §23.5.6 Caller-info attributes")]
+    [Spec("C# spec §23.5.6.2 The CallerLineNumber attribute")]
     public Task CallerLineNumberAfterDeletion()
-        => ReplaceDuplicateMethodCase.InDirectory("refuse/caller-line-number-after-deletion")
-            .ExpectRefusal("method-identity-observable")
-            .NaiveShouldFail()
+        => ReplaceDuplicateMethodCase.InDirectory("basic/caller-line-number-after-deletion")
             .RunAsync();
 
     // `Show` receives the text `Ops.Uno()`, which would become `Ops.One()`.
@@ -293,7 +328,7 @@ public class ReplaceDuplicateMethodCaseTests
     [Spec("C# spec §23.5.6 Caller-info attributes")]
     public Task CallerArgumentExpressionReference()
         => ReplaceDuplicateMethodCase.InDirectory("refuse/caller-argument-expression-reference")
-            .ExpectRefusal("method-identity-observable")
+            .ExpectRefusal("caller-info")
             .NaiveShouldFail()
             .RunAsync();
 

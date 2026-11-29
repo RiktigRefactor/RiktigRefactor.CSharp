@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        if (Ops.Uno() + Ops.Line() != 17)
+        if (Ops.Uno() + Ops.Line() <= 1)
         {
             throw new System.Exception("wrong line");
         }

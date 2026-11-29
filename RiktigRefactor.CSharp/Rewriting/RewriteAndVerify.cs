@@ -18,10 +18,11 @@ public static class RewriteAndVerify
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
         bool allowCallerInfoChanges,
         CancellationToken cancellationToken)
-        => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, allowCallerInfoChanges, cancellationToken);
+        => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, allowCallerInfoChanges, [], cancellationToken);
 
     /// <param name="createdDocuments">Documents the change adds; every name in them is checked like a name an edit wrote.</param>
     /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
+    /// <param name="callerInfoChangesTheEditsHide">Caller information changes that comparing the edited code can't find, such as in a deleted body whose callers run another body instead.</param>
     public static async Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
@@ -29,6 +30,7 @@ public static class RewriteAndVerify
         Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
         bool allowCallerInfoChanges,
+        IReadOnlyList<CallerInfoChange> callerInfoChangesTheEditsHide,
         CancellationToken cancellationToken)
     {
         RewrittenSolution rewrite;
@@ -66,6 +68,6 @@ public static class RewriteAndVerify
 
         var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, rewrite.OriginalDocuments, rewrite.NewSolution, rewrite.ChangedDocuments, rewrite.MapOld, cancellationToken).ConfigureAwait(false);
         var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
-        return CallerInfoChanges.Apply(result, callerInfoChanges, allowCallerInfoChanges);
+        return CallerInfoChanges.Apply(result, [.. callerInfoChangesTheEditsHide, .. callerInfoChanges], allowCallerInfoChanges);
     }
 }

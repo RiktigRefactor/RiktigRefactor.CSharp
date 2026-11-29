@@ -18,6 +18,7 @@ public static class ReplaceDuplicateMethodRefactoring
         ["CS1540"] = RefusalCodes.Inaccessible,
     };
 
+    /// <param name="allowCallerInfoChanges">True to make the change, with a warning at each call, when a call would receive different caller information.</param>
     public static async Task<RefactoringResult> ReplaceAsync(
         Solution solution,
         DocumentId keepDocumentId,
@@ -25,6 +26,7 @@ public static class ReplaceDuplicateMethodRefactoring
         DocumentId duplicateDocumentId,
         int duplicatePosition,
         bool widenAccessibility = false,
+        bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
         var (plan, refusal) = await ReplaceDuplicateMethodPlanner.PlanAsync(solution, keepDocumentId, keepPosition, duplicateDocumentId, duplicatePosition, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);
@@ -36,13 +38,15 @@ public static class ReplaceDuplicateMethodRefactoring
         var result = await RewriteAndVerify.RunAsync(
             solution,
             plan!.Edits,
+            [],
             (name, _) => plan.RemovedNames.Any(removed => removed.Span.Contains(name.Identifier.Span) && solution.GetDocumentId(name.SyntaxTree) == removed.Document),
             RefusalCodesForErrors,
-            allowCallerInfoChanges: false,
+            allowCallerInfoChanges,
+            plan.CallerInfoChangesInDuplicate,
             cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
-            return result with { Warnings = plan.Warnings };
+            return result with { Warnings = [.. plan.Warnings, .. result.Warnings] };
         }
 
         if (!widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason])

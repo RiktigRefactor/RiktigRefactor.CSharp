@@ -144,6 +144,7 @@ var replaceDuplicateMethodCommand = new Command("replace-duplicate-method", "Ret
     keepFileOption,
     keepAtOption,
     widenKeptAccessibilityOption,
+    allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
 };
@@ -156,7 +157,8 @@ replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => Repl
         parseResult.GetRequiredValue(keepAtOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(widenKeptAccessibilityOption)),
+        parseResult.GetValue(widenKeptAccessibilityOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
     Console.Out,
     Console.Error,
     cancellationToken));
