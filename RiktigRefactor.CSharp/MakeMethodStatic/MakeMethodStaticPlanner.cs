@@ -158,6 +158,16 @@ public class MakeMethodStaticPlanner
                 continue;
             }
 
+            if (document is SourceGeneratedDocument generated && !IsLeftAsWritten(name, model))
+            {
+                if (this._checkPreconditions)
+                {
+                    return Refuse(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
+                }
+
+                continue;
+            }
+
             references.Add((name, model, document.Id));
         }
 
@@ -181,9 +191,13 @@ public class MakeMethodStaticPlanner
         _ => null,
     };
 
+    /// <summary>A name in <c>nameof</c> or a cref still names the method once it is static.</summary>
+    bool IsLeftAsWritten(SimpleNameSyntax name, SemanticModel model)
+        => name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || IsInsideNameof(model, name, this._cancellationToken);
+
     RefusalReason? PlanReference(SimpleNameSyntax name, SemanticModel model, DocumentId documentId)
     {
-        if (name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || IsInsideNameof(model, name, this._cancellationToken))
+        if (IsLeftAsWritten(name, model))
         {
             return null;
         }

@@ -449,6 +449,17 @@ public class MoveStaticMemberPlanner
                 continue;
             }
 
+            // An extension method called on a value doesn't name its type, so it needs no edit.
+            if (document is SourceGeneratedDocument generated && model.GetSymbolInfo(name, this._cancellationToken).Symbol is not IMethodSymbol { ReducedFrom: not null })
+            {
+                if (this._checkPreconditions)
+                {
+                    return Refuse(RefusalCodes.NotMovable, $"Source-generated code ({generated.HintName}) refers to `{this._member.Name}`, and generated code can't be edited.", location, null);
+                }
+
+                continue;
+            }
+
             var problem = PlanReference(document.Id, model, name);
             if (problem is not null)
             {
