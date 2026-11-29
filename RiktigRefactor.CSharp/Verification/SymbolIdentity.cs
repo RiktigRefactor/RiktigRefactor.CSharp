@@ -16,9 +16,9 @@ public static class SymbolIdentity
     public static string Describe(Solution solution, ISymbol symbol)
     {
         var definition = Normalize(symbol);
-        if (definition is INamespaceSymbol { IsGlobalNamespace: true })
+        if (definition is INamespaceSymbol namespaceSymbol)
         {
-            return "global-namespace";
+            return NamespaceId(namespaceSymbol.IsGlobalNamespace ? [] : QualifiedNameParts(namespaceSymbol).Select(part => part.Name));
         }
 
         var sourceLocation = PreferredSourceLocation(solution, definition);
@@ -29,6 +29,25 @@ public static class SymbolIdentity
         }
 
         return $"metadata:{definition.Kind}:{definition.ContainingAssembly?.Identity.GetDisplayName()}:{definition.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}:{definition.GetDocumentationCommentId()}";
+    }
+
+    /// <summary>
+    /// Namespaces with the same qualified name are one namespace, however many declarations and assemblies contribute to it.
+    /// Their locations are no identity: Roslyn sometimes gives a namespace seen through a project reference the whole file as its location.
+    /// </summary>
+    public static string NamespaceId(IEnumerable<string> qualifiedNameParts)
+        => qualifiedNameParts.Any() ? "namespace:" + string.Join(".", qualifiedNameParts) : "global-namespace";
+
+    /// <summary>The namespace and the namespaces containing it, outermost first, without the global namespace.</summary>
+    public static List<INamespaceSymbol> QualifiedNameParts(INamespaceSymbol namespaceSymbol)
+    {
+        var parts = new List<INamespaceSymbol>();
+        for (var part = namespaceSymbol; !part.IsGlobalNamespace; part = part.ContainingNamespace)
+        {
+            parts.Insert(0, part);
+        }
+
+        return parts;
     }
 
     /// <summary>

@@ -125,9 +125,9 @@ public class BindingVerifier
     async Task<string> ExpectedNewIdAsync(ISymbol oldSymbol, CancellationToken cancellationToken)
     {
         var definition = SymbolIdentity.Normalize(oldSymbol);
-        if (definition is INamespaceSymbol { IsGlobalNamespace: true })
+        if (definition is INamespaceSymbol namespaceSymbol)
         {
-            return SymbolIdentity.Describe(this._oldSolution, oldSymbol);
+            return ExpectedNamespaceId(namespaceSymbol);
         }
 
         var sourceLocation = SymbolIdentity.PreferredSourceLocation(this._oldSolution, definition);
@@ -147,6 +147,11 @@ public class BindingVerifier
             ? SymbolIdentity.SourceId(definition, oldDocumentId, token.SpanStart)
             : $"missing-declaration:{oldId}";
     }
+
+    /// <summary>The namespace's qualified name after the change, in which a renamed namespace, or one containing it, has its new name.</summary>
+    string ExpectedNamespaceId(INamespaceSymbol oldNamespace)
+        => SymbolIdentity.NamespaceId(SymbolIdentity.QualifiedNameParts(oldNamespace)
+            .Select(part => this._renamedSymbolIdsToNewNames.GetValueOrDefault(OldSymbolId(this._oldSolution, part)) ?? part.Name));
 
     /// <summary>
     /// An attribute may be written without its <c>Attribute</c> suffix, so a renamed attribute type may be spelled either way.

@@ -42,8 +42,21 @@ public class RenameWorkspaceTests
         var solution = TwoProjects(Library.Replace("/*|*/", ""), "class Program { static void Main() { if (new Lib.Base().Other(1) != \"int\") throw new System.Exception(); } }");
         var result = await RenameAtAsync(solution, "Lib.cs", "Other", "Renamed");
 
-        Assert.Equal(RefactoringStatus.Success, result.Status);
+        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
         Assert.Contains(result.Edits, edit => edit.File == "App.cs" && edit.NewText == "Renamed");
+    }
+
+    // Under load, Roslyn sometimes gives namespace `Lib`, seen from App, the whole of Lib.cs as its location, so a namespace can't be identified by its location.
+    [Fact]
+    public async Task RenamesAcrossProjectReferencesWhileOtherRenamesRun()
+    {
+        var results = await Task.WhenAll(Enumerable.Range(0, 32).Select(_ => Task.Run(async () =>
+        {
+            var solution = TwoProjects(Library.Replace("/*|*/", ""), "class Program { static void Main() { if (new Lib.Base().Other(1) != \"int\") throw new System.Exception(); } }");
+            return await RenameAtAsync(solution, "Lib.cs", "Other", "Renamed");
+        })));
+
+        Assert.All(results, result => Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons)));
     }
 
     [Fact]
