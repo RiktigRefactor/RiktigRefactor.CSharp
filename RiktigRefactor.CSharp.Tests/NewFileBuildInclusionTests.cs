@@ -48,7 +48,14 @@ public class NewFileBuildInclusionTests : IDisposable
 
     public void Dispose()
     {
-        Directory.Delete(this._root, recursive: true);
+        try
+        {
+            Directory.Delete(this._root, recursive: true);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // On Windows this process keeps the analyzers of a restored targeting pack loaded; the temp folder is left behind.
+        }
         GC.SuppressFinalize(this);
     }
 
