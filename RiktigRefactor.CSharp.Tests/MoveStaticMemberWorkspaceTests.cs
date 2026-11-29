@@ -1,10 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.Diagnostics;
-using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
-using RiktigRefactor.CSharp.Tests.Infrastructure;
+using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
 
@@ -75,56 +72,5 @@ public class MoveStaticMemberWorkspaceTests
         var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
         var position = text.IndexOf(" " + name + "(", StringComparison.Ordinal) + 1;
         return await MoveStaticMemberRefactoring.MoveAsync(solution, document.Id, position, target, createTarget: createTarget, cancellationToken: TestContext.Current.CancellationToken);
-    }
-
-    static Solution LinkedIntoTwoProjects(string text)
-    {
-        var solution = new AdhocWorkspace().CurrentSolution;
-        foreach (var name in new[] { "First", "Second" })
-        {
-            var project = AddProject(ref solution, name);
-            solution = solution.AddDocument(DocumentId.CreateNewId(project), "Shared.cs", SourceText.From(text), filePath: "/src/Shared.cs");
-        }
-
-        return solution;
-    }
-
-    /// <summary>A project with the test generators, each of which a marker file among the additional files turns on.</summary>
-    static Solution ProjectWithGenerator(string additionalFile, string additionalText)
-    {
-        var solution = new AdhocWorkspace().CurrentSolution;
-        var project = AddProject(ref solution, "App", OutputKind.ConsoleApplication);
-        solution = solution.AddAnalyzerReference(project, new AnalyzerFileReference(typeof(TypeNamesSourceGenerator).Assembly.Location, new TestAssemblyLoader()));
-        return solution.AddAdditionalDocument(DocumentId.CreateNewId(project), additionalFile, SourceText.From(additionalText), filePath: additionalFile);
-    }
-
-    static Solution AddDocument(Solution solution, string name, string text)
-    {
-        var project = solution.Projects.Single().Id;
-        return solution.AddDocument(DocumentId.CreateNewId(project), name, SourceText.From(text), filePath: name);
-    }
-
-    static ProjectId AddProject(ref Solution solution, string name, OutputKind kind = OutputKind.DynamicallyLinkedLibrary)
-    {
-        var id = ProjectId.CreateNewId();
-        solution = solution.AddProject(ProjectInfo.Create(
-            id,
-            VersionStamp.Create(),
-            name,
-            name,
-            LanguageNames.CSharp,
-            compilationOptions: new CSharpCompilationOptions(kind),
-            parseOptions: ProgramRunner.ParseOptions,
-            metadataReferences: ProgramRunner.References));
-        return id;
-    }
-
-    class TestAssemblyLoader : IAnalyzerAssemblyLoader
-    {
-        public void AddDependencyLocation(string fullPath)
-        {
-        }
-
-        public System.Reflection.Assembly LoadFromPath(string fullPath) => typeof(TestAssemblyLoader).Assembly;
     }
 }
