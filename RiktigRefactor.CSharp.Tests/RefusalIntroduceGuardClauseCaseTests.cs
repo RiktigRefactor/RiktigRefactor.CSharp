@@ -1,0 +1,181 @@
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class RefusalIntroduceGuardClauseCaseTests
+{
+    // An accessor is not one of the functions with a guard form.
+    [Fact]
+    [Spec("C# spec §15.7.3 Accessors")]
+    public Task Accessor()
+        => IntroduceGuardClauseCase.InDirectory("refuse/accessor")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // A method returning Task<int> needs a value for return.
+    [Fact]
+    [Spec("C# spec §15.15 Async functions")]
+    public Task AsyncTaskOfValue()
+        => IntroduceGuardClauseCase.InDirectory("refuse/async-task-of-value")
+            .ExpectRefusal("no-guard-form")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The body declares a local function with the name the condition calls, so after un-nesting the call would bind to the local function.
+    [Fact]
+    [Spec("C# spec §7.7.1 Scopes")]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task BindingWouldChange()
+        => IntroduceGuardClauseCase.InDirectory("refuse/binding-would-change")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A statement shares its line with the closing brace.
+    [Fact]
+    [Spec("C# spec §13.3 Blocks")]
+    public Task BodyOnBraceLine()
+        => IntroduceGuardClauseCase.InDirectory("refuse/body-on-brace-line")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // The opening brace shares the line with the if.
+    [Fact]
+    [Spec("C# spec §13.3 Blocks")]
+    public Task BraceOnIfLine()
+        => IntroduceGuardClauseCase.InDirectory("refuse/brace-on-if-line")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // Dedenting the continuation line changes the text a CallerArgumentExpression parameter receives.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpression()
+        => IntroduceGuardClauseCase.InDirectory("refuse/caller-argument-expression")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A comment after the closing brace would be lost or misplaced.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentAfterCloseBrace()
+        => IntroduceGuardClauseCase.InDirectory("refuse/comment-after-close-brace")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // A comment in the header would be lost or misplaced.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInHeader()
+        => IntroduceGuardClauseCase.InDirectory("refuse/comment-in-header")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // A comment after the opening brace would be lost or misplaced.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentOnOpenBrace()
+        => IntroduceGuardClauseCase.InDirectory("refuse/comment-on-open-brace")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // The cursor is not on an if statement at all.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task CursorOffIf()
+        => IntroduceGuardClauseCase.InDirectory("refuse/cursor-off-if")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // The if is the statement of an else clause, not in a block.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task ElseIf()
+        => IntroduceGuardClauseCase.InDirectory("refuse/else-if")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // There is no body to un-nest.
+    [Fact]
+    [Spec("C# spec §13.3 Blocks")]
+    public Task EmptyBody()
+        => IntroduceGuardClauseCase.InDirectory("refuse/empty-body")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // An if with an else is not in the guard form.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task HasElse()
+        => IntroduceGuardClauseCase.InDirectory("refuse/has-else")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // The if does not start its line, so the rewrite can't keep the layout.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task IfSharesLine()
+        => IntroduceGuardClauseCase.InDirectory("refuse/if-shares-line")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // The block is the body of a try, so a return would also run the finally.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task InsideTry()
+        => IntroduceGuardClauseCase.InDirectory("refuse/inside-try")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // A bare return in an iterator would end the iteration, but the form is not supported.
+    [Fact]
+    [Spec("C# spec §15.14 Iterators")]
+    public Task Iterator()
+        => IntroduceGuardClauseCase.InDirectory("refuse/iterator")
+            .ExpectRefusal("no-guard-form")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An anonymous function is not one of the functions with a guard form.
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task Lambda()
+        => IntroduceGuardClauseCase.InDirectory("refuse/lambda")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // The body is a single statement without braces.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task NoBraces()
+        => IntroduceGuardClauseCase.InDirectory("refuse/no-braces")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // A return in a method returning a value needs a value to give.
+    [Fact]
+    [Spec("C# spec §13.10.5 The return statement")]
+    public Task NonVoidMethod()
+        => IntroduceGuardClauseCase.InDirectory("refuse/non-void-method")
+            .ExpectRefusal("no-guard-form")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Statements after the if would also have to be skipped, so it is refused.
+    [Fact]
+    [Spec("C# spec §13.10.2 The if statement")]
+    public Task NotLastStatement()
+        => IntroduceGuardClauseCase.InDirectory("refuse/not-last-statement")
+            .ExpectRefusal("no-guard-form")
+            .RunAsync();
+
+    // The out variable of the condition would join the block's scope, where an earlier loop variable of the same name is nested.
+    [Fact]
+    [Spec("C# spec §7.7.1 Scopes")]
+    public Task OuterVariableConflict()
+        => IntroduceGuardClauseCase.InDirectory("refuse/outer-variable-conflict")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+}

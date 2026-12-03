@@ -1,0 +1,17 @@
+using System;
+
+class Program
+{
+    static int TotalCost(int price, int qty, int shipping)
+    {
+        return /*[*/price * qty/*]*/ + shipping;
+    }
+
+    static void Main()
+    {
+        if (TotalCost(3, 4, 5) != 17)
+        {
+            throw new Exception("Expected 17.");
+        }
+    }
+}

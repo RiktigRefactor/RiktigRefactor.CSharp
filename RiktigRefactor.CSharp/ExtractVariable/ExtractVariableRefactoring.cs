@@ -1,0 +1,147 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
+
+namespace RiktigRefactor.CSharp.ExtractVariable;
+
+/// <summary>
+/// Extract variable: assigns a selected expression to a new local, declared just before the statement that holds the expression, and uses the local in its place.
+/// It refuses unless the expression is evaluated exactly once whenever its statement runs, and everything the statement evaluates before it is stable.
+/// </summary>
+public static class ExtractVariableRefactoring
+{
+    const string Anchor = "extract-variable-new-local";
+
+    public static async Task<RefactoringResult> ExtractAsync(
+        Solution solution,
+        DocumentId documentId,
+        TextSpan selectedSpan,
+        string newName,
+        bool allowCallerInfoChanges = false,
+        CancellationToken cancellationToken = default)
+    {
+        var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
+        var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
+        var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
+
+        if (!SyntaxFacts.IsValidIdentifier(newName) || SyntaxFacts.GetKeywordKind(newName) != SyntaxKind.None || SyntaxFacts.GetContextualKeywordKind(newName) != SyntaxKind.None)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{newName}` is not a valid identifier, or is a keyword.", location);
+        }
+
+        var expression = root.DescendantNodesAndSelf(node => node.Span.Contains(selectedSpan)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == selectedSpan);
+        if (expression is null)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one expression.", location, "Select a complete expression.");
+        }
+
+        if (FindProblemWithValue(model, expression, location) is { } valueProblem)
+        {
+            return RefactoringResult.Refuse(valueProblem);
+        }
+
+        var placement = PlacementChecks.FindPlacement(expression, location);
+        if (placement.Problem is { } placementProblem)
+        {
+            return RefactoringResult.Refuse(placementProblem);
+        }
+
+        var statement = placement.Statement!;
+        var stable = new StableExpressions(model, statement.AncestorsAndSelf().Last());
+        if (PlacementChecks.FindOrderProblem(model, stable, expression, expression, statement, location) is { } orderProblem)
+        {
+            return RefactoringResult.Refuse(orderProblem);
+        }
+
+        var line = text.Lines.GetLineFromPosition(statement.SpanStart);
+        var indentation = text.ToString(TextSpan.FromBounds(line.Start, statement.SpanStart));
+        if (indentation.Trim().Length > 0)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The statement shares its line with other code, so there is no line to put the new variable on.", location);
+        }
+
+        var lineBreak = line.EndIncludingLineBreak == line.End ? "\n" : text.ToString(TextSpan.FromBounds(line.End, line.EndIncludingLineBreak));
+        var spaceBefore = selectedSpan.Start > 0 && IsIdentifierCharacter(text[selectedSpan.Start - 1]) ? " " : string.Empty;
+        var declaration = new SourcePiece[]
+        {
+            new TypePiece("var", TypeOfVar(model, expression, cancellationToken)),
+            new LiteralPiece(" "),
+            new DeclarationPiece(newName, Anchor),
+            new LiteralPiece(" = "),
+            new CopyPiece(documentId, selectedSpan),
+            new LiteralPiece(";" + lineBreak + indentation),
+        };
+        var use = new NamePiece(newName, new BindsToDeclaration(Anchor));
+        var edits = new List<SourceEdit>();
+        if (selectedSpan.Start == statement.SpanStart)
+        {
+            edits.Add(SourceEdit.Replace(documentId, selectedSpan, [.. declaration, use]));
+        }
+        else
+        {
+            edits.Add(SourceEdit.Insert(documentId, statement.SpanStart, declaration));
+            edits.Add(SourceEdit.Replace(documentId, selectedSpan, new LiteralPiece(spaceBefore), use));
+        }
+
+        return await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>The type `var` denotes: a reference type is annotated as maybe null where nullable annotations are on.</summary>
+    static ITypeSymbol TypeOfVar(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
+    {
+        var type = model.GetTypeInfo(expression, cancellationToken).Type!;
+        return type.IsReferenceType && model.GetNullableContext(expression.SpanStart).AnnotationsEnabled() ? type.WithNullableAnnotation(NullableAnnotation.Annotated) : type;
+    }
+
+    static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
+
+    static RefusalReason? FindProblemWithValue(SemanticModel model, ExpressionSyntax expression, FileRange location)
+    {
+        if (expression is AnonymousFunctionExpressionSyntax or ThrowExpressionSyntax or SwitchExpressionSyntax or DefaultExpressionSyntax || expression.IsKind(SyntaxKind.DefaultLiteralExpression))
+        {
+            return new RefusalReason(RefusalCodes.TargetTypedExpression, "The meaning of this expression depends on the type it is converted to.", location, null);
+        }
+
+        var info = model.GetTypeInfo(expression);
+        if (info.Type is null || info.Type.SpecialType == SpecialType.System_Void || info.Type.TypeKind == TypeKind.Pointer || info.Type.IsRefLikeType || info.Type.TypeKind == TypeKind.Error)
+        {
+            return new RefusalReason(RefusalCodes.TargetTypedExpression, "The expression has no type that a `var` local could have.", location, null);
+        }
+
+        if (!SymbolEqualityComparer.IncludeNullability.Equals(info.Type.WithNullableAnnotation(NullableAnnotation.None), info.ConvertedType?.WithNullableAnnotation(NullableAnnotation.None)))
+        {
+            return new RefusalReason(RefusalCodes.TargetTypedExpression, "The expression is implicitly converted where it is used, and a `var` local would not convert it the same way.", location, null);
+        }
+
+        var symbol = model.GetSymbolInfo(expression).Symbol;
+        if (symbol is IMethodSymbol { ReturnsByRef: true } or IMethodSymbol { ReturnsByRefReadonly: true } or IPropertySymbol { ReturnsByRef: true } or IPropertySymbol { ReturnsByRefReadonly: true })
+        {
+            return new RefusalReason(RefusalCodes.RefOrPointerAcrossBoundary, "The expression is a reference, and a local would copy its value.", location, null);
+        }
+
+        var isVariable = symbol is ILocalSymbol or IParameterSymbol or IFieldSymbol { IsConst: false } || expression is ElementAccessExpressionSyntax;
+        if (isVariable && info.Type.IsValueType && info.Type.SpecialType == SpecialType.None)
+        {
+            return new RefusalReason(RefusalCodes.SelectionIsVariable, "The expression is a variable of a struct type, and a local would hold a copy.", location, null);
+        }
+
+        if (expression.Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None } || (expression.Parent is AssignmentExpressionSyntax assignment && assignment.Left == expression))
+        {
+            return new RefusalReason(RefusalCodes.InvalidSelection, "The selection is an assignment target or a `ref`, `out` or `in` argument, not a value.", location, null);
+        }
+
+        if (symbol is ITypeSymbol or INamespaceSymbol || (symbol is IMethodSymbol && expression is IdentifierNameSyntax or MemberAccessExpressionSyntax or GenericNameSyntax))
+        {
+            return new RefusalReason(RefusalCodes.InvalidSelection, "The selection is not a value.", location, null);
+        }
+
+        return null;
+    }
+}

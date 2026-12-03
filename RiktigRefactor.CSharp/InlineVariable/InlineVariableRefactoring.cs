@@ -1,0 +1,222 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.FindSymbols;
+using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
+
+namespace RiktigRefactor.CSharp.InlineVariable;
+
+/// <summary>
+/// Inline variable: replaces every use of a local that is declared with an initializer and never assigned again with the initializer, and deletes the declaration.
+/// With one use, in the statement right after the declaration, any initializer is accepted when moving its evaluation into that statement can't be observed.
+/// With more uses, the initializer must be stable: a literal, a constant, or a read of a local or parameter that nothing writes.
+/// </summary>
+public static class InlineVariableRefactoring
+{
+    public static async Task<RefactoringResult> InlineAsync(
+        Solution solution,
+        DocumentId documentId,
+        int position,
+        bool allowCallerInfoChanges = false,
+        CancellationToken cancellationToken = default)
+    {
+        var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
+        var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
+        var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));
+        RefactoringResult Refuse(string code, string message) => RefactoringResult.Refuse(code, message, location);
+
+        var symbol = await SymbolFinder.FindSymbolAtPositionAsync(document, position, cancellationToken).ConfigureAwait(false);
+        if (symbol is not ILocalSymbol { IsConst: false, IsRef: false, IsFixed: false } local || local.DeclaringSyntaxReferences.Length != 1)
+        {
+            return Refuse(RefusalCodes.NoSymbol, "The cursor is not on a local variable or a use of one.");
+        }
+
+        if (local.DeclaringSyntaxReferences[0].GetSyntax(cancellationToken) is not VariableDeclaratorSyntax { Initializer: { } initializer, Parent: VariableDeclarationSyntax { Variables.Count: 1, Parent: LocalDeclarationStatementSyntax { Parent: BlockSyntax scope } declaration } }
+            || declaration.Modifiers.Count > 0 || declaration.UsingKeyword.RawKind != 0)
+        {
+            return Refuse(RefusalCodes.NotAssignedOnce, "The variable is not declared by a plain declaration with an initializer, alone in its statement.");
+        }
+
+        var value = initializer.Value;
+        if (FindProblemWithType(model, value, local, cancellationToken) is { } typeProblem)
+        {
+            return Refuse(RefusalCodes.TargetTypedExpression, typeProblem);
+        }
+
+        var uses = scope.DescendantNodes().OfType<IdentifierNameSyntax>().Where(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, local)).ToList();
+        if (uses.Count == 0)
+        {
+            return Refuse(RefusalCodes.NoSymbol, "The variable is never used.");
+        }
+
+        if (uses.Select(use => FindProblemWithUse(model, use)).FirstOrDefault(problem => problem is not null) is { } useProblem)
+        {
+            return Refuse(RefusalCodes.NotAssignedOnce, useProblem);
+        }
+
+        var stable = new StableExpressions(model, scope.AncestorsAndSelf().Last());
+        if (FindProblemWithTiming(model, stable, scope, declaration, value, uses, local, cancellationToken) is { } timingProblem)
+        {
+            return Refuse(timingProblem.Code, timingProblem.Message);
+        }
+
+        var deletion = StatementDeletion.LinesOf(text, declaration);
+        if (deletion is null || value.DescendantTrivia().Any(trivia => trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineCommentTrivia)))
+        {
+            return Refuse(RefusalCodes.CommentWouldBeLost, "The declaration shares its line with other code, or has a comment that would be deleted.");
+        }
+
+        var edits = WriteUses(model, documentId, value, uses, deletion.Value, cancellationToken);
+        var declarationSpan = declaration.Span;
+        if (edits is null)
+        {
+            return Refuse(RefusalCodes.UnsupportedConstruct, "The initializer has a construct that can't be copied and checked.");
+        }
+
+        var tree = root.SyntaxTree;
+        var useSpans = uses.Select(use => use.Identifier.Span).ToHashSet();
+        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && (useSpans.Contains(name.Identifier.Span) || declarationSpan.Contains(name.Identifier.Span)), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+    }
+
+    static string? FindProblemWithType(SemanticModel model, ExpressionSyntax value, ILocalSymbol local, CancellationToken cancellationToken)
+    {
+        var info = model.GetTypeInfo(value, cancellationToken);
+        var isSameType = SymbolEqualityComparer.Default.Equals(info.Type, local.Type) && SymbolEqualityComparer.Default.Equals(info.ConvertedType, local.Type);
+        var isStruct = local.Type.IsValueType && local.Type.SpecialType == SpecialType.None;
+        return info.Type is null || !isSameType || local.Type.IsRefLikeType || isStruct
+            ? "The initializer is converted to the variable's type, has no type of its own, or the variable is a struct, so using it directly could mean something else."
+            : null;
+    }
+
+    static List<SourceEdit>? WriteUses(SemanticModel model, DocumentId documentId, ExpressionSyntax value, List<IdentifierNameSyntax> uses, TextSpan deletion, CancellationToken cancellationToken)
+    {
+        var edits = new List<SourceEdit> { SourceEdit.Delete(documentId, deletion) };
+        for (var index = 0; index < uses.Count; index++)
+        {
+            var use = uses[index];
+            var needsParentheses = NeedsParentheses(value, use);
+            var pieces = new List<SourcePiece>();
+            if (needsParentheses)
+            {
+                pieces.Add(new LiteralPiece("("));
+            }
+
+            if (index == 0)
+            {
+                pieces.Add(new CopyPiece(documentId, value.Span));
+            }
+            else if (RepeatedCode.Pieces([.. value.DescendantTokens()], model, value, DeclaredInValue, 0, new RepeatedCode.CopyOptions(false, true, true), cancellationToken) is { } repeated)
+            {
+                pieces.AddRange(repeated);
+            }
+            else
+            {
+                return null;
+            }
+
+            if (needsParentheses)
+            {
+                pieces.Add(new LiteralPiece(")"));
+            }
+
+            edits.Add(SourceEdit.Replace(documentId, use.Span, [.. pieces]));
+        }
+
+        return edits;
+    }
+
+    static string DeclaredInValue(ISymbol symbol) => throw new InvalidOperationException("A pure initializer declares nothing, but declares " + symbol.Name);
+
+    static string? FindProblemWithUse(SemanticModel model, IdentifierNameSyntax use)
+    {
+        _ = model;
+        if (use.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(use.Span)))
+        {
+            return "The variable is assigned, or is in the target of an assignment.";
+        }
+
+        if (use.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression or (int)SyntaxKind.AddressOfExpression }
+            or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
+            or RefExpressionSyntax
+            or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None })
+        {
+            return "The variable is changed or passed by reference.";
+        }
+
+        if (use.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" } && invocation.ArgumentList.Span.Contains(use.Span)))
+        {
+            return "The variable is named in `nameof`.";
+        }
+
+        return use.Ancestors().Any(ancestor => ancestor is QueryExpressionSyntax) ? "The variable is used in a query expression." : null;
+    }
+
+    static (string Code, string Message)? FindProblemWithTiming(SemanticModel model, StableExpressions stable, BlockSyntax scope, LocalDeclarationStatementSyntax declaration, ExpressionSyntax value, List<IdentifierNameSyntax> uses, ILocalSymbol local, CancellationToken cancellationToken)
+    {
+        if (IsValueStable(model, stable, value, scope, local, cancellationToken))
+        {
+            return uses.Any(use => ExpressionTrees.IsInsideExpressionTreeOrQuery(model, use, cancellationToken))
+                ? (RefusalCodes.ExpressionTreeOrQuery, "A use is inside an expression tree.")
+                : null;
+        }
+
+        if (uses.Count != 1)
+        {
+            return (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, so it can only be inlined into a single use.");
+        }
+
+        var use = uses[0];
+        var next = scope.Statements.ElementAtOrDefault(scope.Statements.IndexOf(declaration) + 1);
+        if (next is null || !next.Span.Contains(use.Span))
+        {
+            return (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, so it can only be inlined into the statement right after the declaration.");
+        }
+
+        var location = Ranges.FromSpan(use.SyntaxTree, use.Span);
+        var placement = PlacementChecks.Find(model, stable, use, value, location);
+        return placement is null ? null : (placement.Code, placement.Message);
+    }
+
+    static bool IsValueStable(SemanticModel model, StableExpressions stable, ExpressionSyntax value, BlockSyntax scope, ILocalSymbol local, CancellationToken cancellationToken)
+    {
+        _ = local;
+        var names = value.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>().ToList();
+        if (!IsPure(value) || !stable.IsStable(value, value))
+        {
+            return false;
+        }
+
+        // A local or parameter that the initializer reads must never be written after the declaration, anywhere in the block.
+        var read = names.Select(name => model.GetSymbolInfo(name, cancellationToken).Symbol).Where(symbol => symbol is ILocalSymbol or IParameterSymbol).ToList();
+        var flow = model.AnalyzeDataFlow(scope);
+        return flow is { Succeeded: true } && !read.Any(symbol => flow.WrittenInside.Contains(symbol!, SymbolEqualityComparer.Default) && IsWrittenBesidesDeclaration(scope, symbol!, model, cancellationToken));
+    }
+
+    static bool IsWrittenBesidesDeclaration(BlockSyntax scope, ISymbol symbol, SemanticModel model, CancellationToken cancellationToken)
+        => scope.DescendantNodes().OfType<IdentifierNameSyntax>().Where(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, symbol)).Any(name => FindProblemWithUse(model, name) is not null);
+
+    static bool IsPure(ExpressionSyntax value)
+        => value switch
+        {
+            LiteralExpressionSyntax or IdentifierNameSyntax or MemberAccessExpressionSyntax or ThisExpressionSyntax or TypeOfExpressionSyntax or DefaultExpressionSyntax => true,
+            ParenthesizedExpressionSyntax parenthesized => IsPure(parenthesized.Expression),
+            PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax } => true,
+            _ => false,
+        };
+
+    static bool NeedsParentheses(ExpressionSyntax value, IdentifierNameSyntax use)
+    {
+        if (value is LiteralExpressionSyntax or IdentifierNameSyntax or MemberAccessExpressionSyntax or InvocationExpressionSyntax or ParenthesizedExpressionSyntax or ThisExpressionSyntax or ElementAccessExpressionSyntax or TypeOfExpressionSyntax or DefaultExpressionSyntax)
+        {
+            return false;
+        }
+
+        return use.Parent is not (ArgumentSyntax or EqualsValueClauseSyntax or ReturnStatementSyntax or ArrowExpressionClauseSyntax or ExpressionStatementSyntax or ParenthesizedExpressionSyntax);
+    }
+}

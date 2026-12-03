@@ -1,0 +1,167 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.Protocol;
+
+namespace RiktigRefactor.CSharp.Analysis;
+
+/// <summary>
+/// Decides whether an expression can be evaluated at a different place in its statement, or just before it, without changing what runs.
+/// It must be evaluated exactly once each time its statement runs, and everything the statement evaluates before it must be stable.
+/// </summary>
+public static class PlacementChecks
+{
+    /// <summary>Checks the placement of <paramref name="position"/> in its statement, for an expression <paramref name="evaluated"/> that is evaluated there instead of where it was.</summary>
+    public static RefusalReason? Find(SemanticModel model, StableExpressions stable, ExpressionSyntax position, SyntaxNode evaluated, FileRange location)
+    {
+        var placement = FindPlacement(position, location);
+        return placement.Problem ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
+    }
+
+    /// <summary>Walks up to the statement, refusing where the expression might be evaluated zero or several times, or where the statement can't take a statement before it.</summary>
+    public static Placement FindPlacement(ExpressionSyntax expression, FileRange location)
+    {
+        RefusalReason Refuse(string code, string message) => new(code, message, location, null);
+        SyntaxNode child = expression;
+        for (var parent = expression.Parent; parent is not null; child = parent, parent = parent.Parent)
+        {
+            if (parent is StatementSyntax statement)
+            {
+                return CheckStatement(statement, child, expression, location);
+            }
+
+            var problem = parent switch
+            {
+                ParenthesizedExpressionSyntax or ArgumentSyntax or ArgumentListSyntax or EqualsValueClauseSyntax or CastExpressionSyntax or AwaitExpressionSyntax or InterpolationSyntax or InterpolatedStringExpressionSyntax or TupleExpressionSyntax or BracketedArgumentListSyntax or ElementAccessExpressionSyntax or InvocationExpressionSyntax or MemberAccessExpressionSyntax or IsPatternExpressionSyntax or ArrayCreationExpressionSyntax or ArrayTypeSyntax or ArrayRankSpecifierSyntax or VariableDeclaratorSyntax or VariableDeclarationSyntax => null,
+                PrefixUnaryExpressionSyntax unary when !unary.IsKind(SyntaxKind.PreIncrementExpression) && !unary.IsKind(SyntaxKind.PreDecrementExpression) && !unary.IsKind(SyntaxKind.AddressOfExpression) && !unary.IsKind(SyntaxKind.IndexExpression) => null,
+                BinaryExpressionSyntax binary when IsShortCircuit(binary) && binary.Right == child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is after the first operand of a short-circuit operator."),
+                BinaryExpressionSyntax binary when !binary.IsKind(SyntaxKind.AsExpression) && !binary.IsKind(SyntaxKind.IsExpression) => null,
+                ConditionalExpressionSyntax conditional when conditional.Condition != child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is in a branch of a conditional expression."),
+                ConditionalExpressionSyntax => null,
+                AssignmentExpressionSyntax assignment when assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) || assignment.Right == child => null,
+                ConditionalAccessExpressionSyntax conditionalAccess when conditionalAccess.Expression != child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is after a null-conditional operator."),
+                ConditionalAccessExpressionSyntax => null,
+                AnonymousFunctionExpressionSyntax => Refuse(RefusalCodes.ExpressionTreeOrQuery, "The expression is inside a lambda, which may run zero or several times."),
+                QueryExpressionSyntax or QueryBodySyntax or QueryClauseSyntax or SelectOrGroupClauseSyntax => Refuse(RefusalCodes.ExpressionTreeOrQuery, "The expression is inside a query expression."),
+                CheckedExpressionSyntax => Refuse(RefusalCodes.WouldIntroduceErrors, "The expression is in a `checked` or `unchecked` expression, which a local would leave."),
+                InitializerExpressionSyntax or ObjectCreationExpressionSyntax or ImplicitObjectCreationExpressionSyntax => Refuse(RefusalCodes.EvaluationOrder, "The expression is in an initializer, which runs after the constructor call."),
+                _ => Refuse(RefusalCodes.InvalidSelection, $"The expression is inside a {parent.Kind()}, which this refactoring does not support."),
+            };
+            if (problem is not null)
+            {
+                return new Placement(null, problem);
+            }
+        }
+
+        return new Placement(null, Refuse(RefusalCodes.InvalidSelection, "The expression is not in a statement."));
+    }
+
+    static bool IsShortCircuit(BinaryExpressionSyntax binary)
+        => binary.IsKind(SyntaxKind.LogicalAndExpression) || binary.IsKind(SyntaxKind.LogicalOrExpression) || binary.IsKind(SyntaxKind.CoalesceExpression);
+
+    static Placement CheckStatement(StatementSyntax statement, SyntaxNode child, ExpressionSyntax expression, FileRange location)
+    {
+        RefusalReason Refuse(string message) => new(RefusalCodes.InvalidSelection, message, location, null);
+        if (statement.Parent is not BlockSyntax)
+        {
+            return new Placement(null, Refuse("The statement is not directly in a block, so no statement can go before it."));
+        }
+
+        var problem = statement switch
+        {
+            ExpressionStatementSyntax or ReturnStatementSyntax or ThrowStatementSyntax or YieldStatementSyntax => null,
+            LocalDeclarationStatementSyntax { UsingKeyword.RawKind: not (int)SyntaxKind.None } => Refuse("A `using` declaration would change when its value is disposed."),
+            LocalDeclarationStatementSyntax declaration when declaration.Modifiers.Count > 0 || declaration.Declaration.Type is RefTypeSyntax => Refuse("A `const`, `ref` or `static` declaration is not supported."),
+            LocalDeclarationStatementSyntax declaration when declaration.Declaration.Variables[0] != expression.AncestorsAndSelf().OfType<VariableDeclaratorSyntax>().FirstOrDefault() => Refuse("An earlier declarator in the statement would be evaluated after the new variable."),
+            LocalDeclarationStatementSyntax => null,
+            IfStatementSyntax { Parent: BlockSyntax } ifStatement when ifStatement.Condition == child => null,
+            _ => Refuse($"The expression is in a {statement.Kind()}, which this refactoring does not support."),
+        };
+        return problem is null ? new Placement(statement, null) : new Placement(null, problem);
+    }
+
+    /// <summary>Everything the statement evaluates before the expression must be stable, so that evaluating the expression first changes nothing.</summary>
+    public static RefusalReason? FindOrderProblem(SemanticModel model, StableExpressions stable, ExpressionSyntax expression, SyntaxNode evaluated, StatementSyntax statement, FileRange location)
+    {
+        RefusalReason Unstable(SyntaxNode node) => new(RefusalCodes.EvaluationOrder, $"`{node}` is evaluated before the expression, and might be affected by it.", location, null);
+        SyntaxNode child = expression;
+        for (var parent = expression.Parent; parent is not null && child != statement; child = parent, parent = parent.Parent)
+        {
+            foreach (var before in EvaluatedBefore(model, parent, child))
+            {
+                if (!stable.IsStable(before, evaluated))
+                {
+                    return Unstable(before);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>A method call evaluates its receiver first; a call of a delegate reads the delegate before the arguments.</summary>
+    static ExpressionSyntax CalleeEvaluatedBeforeArguments(SemanticModel model, InvocationExpressionSyntax invocation)
+    {
+        var isMethod = model.GetSymbolInfo(invocation.Expression).Symbol is IMethodSymbol;
+        return invocation.Expression is MemberAccessExpressionSyntax access && isMethod ? access.Expression : invocation.Expression;
+    }
+
+    static IEnumerable<ExpressionSyntax> EvaluatedBefore(SemanticModel model, SyntaxNode parent, SyntaxNode child)
+    {
+        switch (parent)
+        {
+            case ArgumentListSyntax list:
+                foreach (var earlier in list.Arguments.TakeWhile(argument => argument != child))
+                {
+                    yield return earlier.Expression;
+                }
+
+                if (list.Parent is InvocationExpressionSyntax invocation)
+                {
+                    yield return CalleeEvaluatedBeforeArguments(model, invocation);
+                }
+
+                break;
+            case BracketedArgumentListSyntax bracketed:
+                foreach (var earlier in bracketed.Arguments.TakeWhile(argument => argument != child))
+                {
+                    yield return earlier.Expression;
+                }
+
+                if (bracketed.Parent is ElementAccessExpressionSyntax access)
+                {
+                    yield return access.Expression;
+                }
+
+                break;
+            case BinaryExpressionSyntax binary when binary.Right == child:
+                yield return binary.Left;
+                break;
+            case AssignmentExpressionSyntax assignment when assignment.Right == child:
+                if (!assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) || assignment.Left is not IdentifierNameSyntax)
+                {
+                    yield return assignment.Left;
+                }
+
+                break;
+            case InterpolatedStringExpressionSyntax interpolated:
+                foreach (var earlier in interpolated.Contents.OfType<InterpolationSyntax>().TakeWhile(interpolation => interpolation != child))
+                {
+                    yield return earlier.Expression;
+                }
+
+                break;
+            case TupleExpressionSyntax tuple:
+                foreach (var earlier in tuple.Arguments.TakeWhile(argument => argument != child))
+                {
+                    yield return earlier.Expression;
+                }
+
+                break;
+            case MemberAccessExpressionSyntax:
+                yield break;
+        }
+    }
+
+    public record Placement(StatementSyntax? Statement, RefusalReason? Problem);
+}

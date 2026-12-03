@@ -1,0 +1,52 @@
+# Inline variable
+
+Inline variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
+The cursor can be on the declaration or on any use.
+
+```csharp
+// Before
+var sum = a + b;
+var doubled = sum * 2;
+
+// After
+var doubled = (a + b) * 2;
+```
+
+The value is parenthesized when the position of the use needs it.
+The variable must be declared by a plain declaration with an initializer, alone on its line, and never be assigned again.
+The initializer must have a type of its own that is the variable's type, so no conversion or target typing is involved, and the variable must not be a struct.
+
+Two kinds of initializer are accepted:
+
+- A stable one: a literal, a signed literal, a constant, `this`, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
+  Each use gets a copy, however many there are.
+- Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration, and moving the evaluation there can't be observed.
+  The rules are those of Extract variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
+
+After inlining, it checks that the result compiles and that every name binds as before.
+
+## Refusals
+
+| Code | Refused when |
+| --- | --- |
+| `no-symbol` | The cursor is not on a local variable or a use of one, or the variable is never used. |
+| `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. |
+| `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct. |
+| `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement. |
+| `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. |
+| `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
+| `comment-would-be-lost` | The declaration shares its line with other code, or has a comment that would be deleted. |
+| `unsupported-construct` | The initializer has a construct that can't be copied and checked. |
+| `binding-would-change` | A name in the copied initializer would bind to something else at a use. |
+| `would-introduce-errors` | The result would not compile. |
+| `caller-info` | A use is an argument whose text a `[CallerArgumentExpression]` parameter receives, which would change; `--allow-caller-info-changes` allows it with a warning. |
+
+## Command
+
+Preview inlining the variable at line 12, column 13:
+
+```shell
+riktig-cs inline-variable --workspace App.sln --file src/Foo.cs --at 12:13
+```
+
+See [the command line](command-line.md) for the options every command accepts.

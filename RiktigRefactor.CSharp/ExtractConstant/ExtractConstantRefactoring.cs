@@ -1,0 +1,174 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
+
+namespace RiktigRefactor.CSharp.ExtractConstant;
+
+/// <summary>
+/// Extract constant: moves a selected number, string, character or boolean literal to a new private <c>const</c> field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+/// The caller may name further occurrences of the same literal, in the same file, to replace too.
+/// </summary>
+public static class ExtractConstantRefactoring
+{
+    const string Anchor = "extract-constant-new-field";
+
+    public static async Task<RefactoringResult> ExtractAsync(
+        Solution solution,
+        DocumentId documentId,
+        TextSpan selectedSpan,
+        string name,
+        IReadOnlyList<TextSpan>? additionalOccurrences = null,
+        bool allowCallerInfoChanges = false,
+        CancellationToken cancellationToken = default)
+    {
+        var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
+        var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
+        var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        FileRange Where(TextSpan span) => Ranges.FromSpan(document.FilePath ?? document.Name, text, span);
+
+        if (!SyntaxFacts.IsValidIdentifier(name) || SyntaxFacts.GetKeywordKind(name) != SyntaxKind.None || SyntaxFacts.GetContextualKeywordKind(name) != SyntaxKind.None)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{name}` is not a valid identifier, or is a keyword.", Where(selectedSpan));
+        }
+
+        var spans = new List<TextSpan> { selectedSpan };
+        spans.AddRange(additionalOccurrences ?? []);
+        var occurrences = new List<ExpressionSyntax>();
+        foreach (var span in spans)
+        {
+            var found = FindLiteral(root, model, span, cancellationToken);
+            if (found.Problem is { } problem)
+            {
+                return RefactoringResult.Refuse(problem with { Location = Where(span) });
+            }
+
+            occurrences.Add(found.Literal!);
+        }
+
+        var type = model.GetTypeInfo(occurrences[0], cancellationToken).Type!;
+        var sameAsSelection = occurrences.Skip(1).FirstOrDefault(other => other.ToString() != occurrences[0].ToString() || !SymbolEqualityComparer.Default.Equals(model.GetTypeInfo(other, cancellationToken).Type, type));
+        if (sameAsSelection is not null)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.OccurrenceDiffers, "An additional occurrence is not written the same as the selection, or has another type.", Where(sameAsSelection.Span));
+        }
+
+        if (spans.Distinct().Count() != spans.Count)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The same occurrence is named twice.", Where(selectedSpan));
+        }
+
+        var containing = InnermostTypeHoldingEvery(occurrences);
+        if (containing is null or InterfaceDeclarationSyntax || containing.OpenBraceToken.IsKind(SyntaxKind.None))
+        {
+            return RefactoringResult.Refuse(RefusalCodes.InvalidTarget, "No class, struct or record with a body holds every occurrence.", Where(selectedSpan));
+        }
+
+        var typeKeyword = KeywordFor(type);
+        var edits = new List<SourceEdit> { InsertField(text, documentId, containing, typeKeyword, name, selectedSpan) };
+        var use = new NamePiece(name, new BindsToDeclaration(Anchor));
+        foreach (var occurrence in occurrences)
+        {
+            var needsSpace = occurrence.SpanStart > 0 && (char.IsLetterOrDigit(text[occurrence.SpanStart - 1]) || text[occurrence.SpanStart - 1] == '_');
+            edits.Add(SourceEdit.Replace(documentId, occurrence.Span, needsSpace ? [new LiteralPiece(" "), use] : [use]));
+        }
+
+        return await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+    }
+
+    static SourceEdit InsertField(SourceText text, DocumentId documentId, TypeDeclarationSyntax containing, string typeKeyword, string name, TextSpan selectedSpan)
+    {
+        var typeLine = text.Lines.GetLineFromPosition(containing.SpanStart);
+        var lineBreak = typeLine.EndIncludingLineBreak == typeLine.End ? "\n" : text.ToString(TextSpan.FromBounds(typeLine.End, typeLine.EndIncludingLineBreak));
+        var indentation = FirstMemberIndentation(text, containing) ?? LineIndentation(text, typeLine) + "    ";
+        return SourceEdit.Insert(
+            documentId,
+            containing.OpenBraceToken.Span.End,
+            new LiteralPiece(lineBreak + indentation + "private const " + typeKeyword + " "),
+            new DeclarationPiece(name, Anchor),
+            new LiteralPiece(" = "),
+            new CopyPiece(documentId, selectedSpan),
+            new LiteralPiece(";"));
+    }
+
+    static string? FirstMemberIndentation(SourceText text, TypeDeclarationSyntax containing)
+    {
+        if (containing.Members.Count == 0)
+        {
+            return null;
+        }
+
+        var first = containing.Members[0];
+        var line = text.Lines.GetLineFromPosition(first.SpanStart);
+        var before = text.ToString(TextSpan.FromBounds(line.Start, first.SpanStart));
+        return before.Trim().Length == 0 ? before : null;
+    }
+
+    static string LineIndentation(SourceText text, TextLine line)
+    {
+        var lineText = text.ToString(line.Span);
+        return lineText[..(lineText.Length - lineText.TrimStart().Length)];
+    }
+
+    static TypeDeclarationSyntax? InnermostTypeHoldingEvery(IReadOnlyList<ExpressionSyntax> occurrences)
+    {
+        var common = occurrences[0].Ancestors().OfType<TypeDeclarationSyntax>().ToList();
+        foreach (var occurrence in occurrences.Skip(1))
+        {
+            var other = occurrence.Ancestors().OfType<TypeDeclarationSyntax>().ToHashSet();
+            common = [.. common.Where(other.Contains)];
+        }
+
+        return common.FirstOrDefault();
+    }
+
+    static string KeywordFor(ITypeSymbol type) => type.SpecialType switch
+    {
+        SpecialType.System_Int32 => "int",
+        SpecialType.System_UInt32 => "uint",
+        SpecialType.System_Int64 => "long",
+        SpecialType.System_UInt64 => "ulong",
+        SpecialType.System_Single => "float",
+        SpecialType.System_Double => "double",
+        SpecialType.System_Decimal => "decimal",
+        SpecialType.System_Char => "char",
+        SpecialType.System_String => "string",
+        SpecialType.System_Boolean => "bool",
+        _ => throw new InvalidOperationException($"Unexpected literal type {type}."),
+    };
+
+    static bool IsSupportedType(ITypeSymbol? type) => type?.SpecialType is
+        SpecialType.System_Int32 or SpecialType.System_UInt32 or SpecialType.System_Int64 or SpecialType.System_UInt64
+        or SpecialType.System_Single or SpecialType.System_Double or SpecialType.System_Decimal
+        or SpecialType.System_Char or SpecialType.System_String or SpecialType.System_Boolean;
+
+    static Found FindLiteral(SyntaxNode root, SemanticModel model, TextSpan span, CancellationToken cancellationToken)
+    {
+        static Found Refuse(string code, string message) => new(null, new RefusalReason(code, message, null, null));
+        var expression = root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span);
+        var isLiteral = expression is LiteralExpressionSyntax { RawKind: not ((int)SyntaxKind.NullLiteralExpression or (int)SyntaxKind.DefaultLiteralExpression) }
+            or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NumericLiteralExpression } };
+        if (expression is null || !isLiteral)
+        {
+            return Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one number, string, character or boolean literal.");
+        }
+
+        if (!IsSupportedType(model.GetTypeInfo(expression, cancellationToken).Type))
+        {
+            return Refuse(RefusalCodes.InvalidSelection, "The literal does not have a type that a constant can have, such as a UTF-8 string literal.");
+        }
+
+        if (expression.Parent is ExpressionSyntax parent && model.GetConstantValue(parent, cancellationToken).HasValue)
+        {
+            return Refuse(RefusalCodes.LiteralInConstantExpression, "The literal is part of a larger constant expression, which the compiler computes once.");
+        }
+
+        return new Found(expression, null);
+    }
+
+    record Found(ExpressionSyntax? Literal, RefusalReason? Problem);
+}

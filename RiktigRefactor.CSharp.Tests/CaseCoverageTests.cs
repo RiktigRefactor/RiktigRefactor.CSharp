@@ -29,11 +29,31 @@ public class CaseCoverageTests
         Assert.Empty(untested);
     }
 
+    [Fact]
+    public void EveryExtractConstantCaseDirectoryHasATest()
+    {
+        var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*ExtractConstantCaseTests.cs").Select(File.ReadAllText));
+
+        var untested = TestCase.FindDirectories("ExtractConstant")
+            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\"", StringComparison.Ordinal))
+            .ToList();
+
+        Assert.Empty(untested);
+    }
+
     [Theory]
     [InlineData("MakeMethodStatic")]
     [InlineData("MoveStaticMember")]
     [InlineData("ConvertToInstanceMethod")]
     [InlineData("ReplaceDuplicateMethod")]
+    [InlineData("ReplaceParameterWithValue")]
+    [InlineData("UnrollLoop")]
+    [InlineData("RemoveUnusedUsing")]
+    [InlineData("ReturnFromEachBranch")]
+    [InlineData("IntroduceGuardClause")]
+    [InlineData("InlineVariable")]
+    [InlineData("RemoveDeadAssignment")]
+    [InlineData("InlineFunction")]
     public void EveryCaseDirectoryHasATest(string refactoring)
     {
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), $"*{refactoring}CaseTests.cs").Select(File.ReadAllText));

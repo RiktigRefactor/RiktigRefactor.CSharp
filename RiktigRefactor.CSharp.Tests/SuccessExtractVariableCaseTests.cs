@@ -1,0 +1,116 @@
+﻿using System.Runtime.CompilerServices;
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class SuccessExtractVariableCaseTests
+{
+    // The selection is the awaited value, not the task.
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task AwaitedCall()
+        => ExtractVariableCase.InDirectory("success/awaited-call")
+            .Named("loaded")
+            .RunAsync();
+
+    // With the option, the changed argument text is reported at the call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionAllowed()
+        => ExtractVariableCase.InDirectory("success/caller-argument-expression-allowed")
+            .Named("value")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:16")
+            .RunAsync();
+
+    // A literal and an unwritten local come before the selection, so nothing they evaluate can change; the trace shows b still runs before c.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task EvaluationOrderAfterStableOperands()
+        => ExtractVariableCase.InDirectory("success/evaluation-order-after-stable-operands")
+            .Named("second")
+            .RunAsync();
+
+    // The condition of an if statement in a block runs once, so its value can be computed on the line before.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task IfCondition()
+        => ExtractVariableCase.InDirectory("success/if-condition")
+            .Named("count")
+            .RunAsync();
+
+    // The first declarator of a local declaration can take a statement before it.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task LocalDeclaration()
+        => ExtractVariableCase.InDirectory("success/local-declaration")
+            .Named("twice")
+            .RunAsync();
+
+    // A comment and line breaks inside the selection move with it, and the new statement keeps the indentation.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task MultiLineWithComment()
+        => ExtractVariableCase.InDirectory("success/multi-line-with-comment")
+            .Named("description")
+            .RunAsync();
+
+    // A property read of a call result is a value, so it can be extracted even though the call alone is a reference.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    [Spec("C# spec §15.7 Properties")]
+    public Task ReceiverOfMemberAccess()
+        => ExtractVariableCase.InDirectory("success/receiver-of-member-access")
+            .Named("count")
+            .RunAsync();
+
+    // A call returning a reference type, as the receiver of a member access.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task ReferenceTypeValue()
+        => ExtractVariableCase.InDirectory("success/reference-type-value")
+            .Named("items")
+            .RunAsync();
+
+    // The selection starts where its statement starts, so the declaration goes directly in front of the replaced text.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task SelectionAtStatementStart()
+        => ExtractVariableCase.InDirectory("success/selection-at-statement-start")
+            .Named("created")
+            .RunAsync();
+
+    // The example from the specification: the product moves into a local before the return.
+    [Fact]
+    [Spec("C# spec §12.13.2 Multiplication operator")]
+    [Spec("C# spec §13.10.5 The return statement")]
+    public Task Subtotal()
+        => ExtractVariableCase.InDirectory("success/subtotal")
+            .Named("subtotal")
+            .RunAsync();
+
+    // The receiver this and a constant argument come before the selection, and neither can be changed by it.
+    [Fact]
+    [Spec("C# spec §12.8.14 This access")]
+    [Spec("C# spec §15.4 Constants")]
+    public Task ThisAndConstantBefore()
+        => ExtractVariableCase.InDirectory("success/this-and-constant-before")
+            .Named("next")
+            .RunAsync();
+
+    [Fact]
+    public void EveryExtractVariableCaseDirectoryHasATest()
+    {
+        var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*ExtractVariableCaseTests.cs").Select(File.ReadAllText));
+
+        var untested = TestCase.FindDirectories("ExtractVariable")
+            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\")", StringComparison.Ordinal))
+            .ToList();
+
+        Assert.Empty(untested);
+    }
+
+    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+}

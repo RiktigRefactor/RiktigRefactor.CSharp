@@ -20,20 +20,33 @@ public class RewriteVerifier
 
     readonly RewrittenSolution _rewrite;
     readonly Func<SimpleNameSyntax, SemanticModel, bool> _mayDisappear;
+    readonly Dictionary<ISymbol, string> _reboundAnchors = new(SymbolEqualityComparer.Default);
 
-    RewriteVerifier(RewrittenSolution rewrite, Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear)
+    RewriteVerifier(RewrittenSolution rewrite, Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear, IReadOnlyList<(ISymbol Old, string Anchor)> reboundSymbols)
     {
         this._rewrite = rewrite;
         this._mayDisappear = mayDisappear;
+        foreach (var (old, anchor) in reboundSymbols)
+        {
+            this._reboundAnchors[old] = anchor;
+        }
     }
 
     /// <param name="mayDisappear">True for an original name (with the original document's model) that the refactoring deletes on purpose.</param>
-    public static async Task<RefusalReason?> FindProblemAsync(
+    public static Task<RefusalReason?> FindProblemAsync(
         RewrittenSolution rewrite,
         Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
         CancellationToken cancellationToken)
+        => FindProblemAsync(rewrite, mayDisappear, [], cancellationToken);
+
+    /// <param name="reboundSymbols">Original symbols whose references must bind to the new declaration with the anchor, such as a parameter that becomes a local.</param>
+    public static async Task<RefusalReason?> FindProblemAsync(
+        RewrittenSolution rewrite,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        IReadOnlyList<(ISymbol Old, string Anchor)> reboundSymbols,
+        CancellationToken cancellationToken)
     {
-        var verifier = new RewriteVerifier(rewrite, mayDisappear);
+        var verifier = new RewriteVerifier(rewrite, mayDisappear, reboundSymbols);
         return await verifier.FindOriginalNameProblemAsync(cancellationToken).ConfigureAwait(false)
             ?? await verifier.FindWrittenNameProblemAsync(cancellationToken).ConfigureAwait(false)
             ?? await verifier.FindWrittenTypeProblemAsync(cancellationToken).ConfigureAwait(false)
@@ -158,6 +171,11 @@ public class RewriteVerifier
 
     string ExpectedNewId(ISymbol oldSymbol)
     {
+        if (this._reboundAnchors.TryGetValue(oldSymbol, out var reboundAnchor))
+        {
+            return "anchor:" + reboundAnchor;
+        }
+
         var definition = SymbolIdentity.Normalize(oldSymbol);
         if (definition is INamespaceSymbol)
         {
@@ -179,6 +197,11 @@ public class RewriteVerifier
     }
 
     string NewId(ISymbol newSymbol)
+        => this._reboundAnchors.Values.FirstOrDefault(anchor => IsDeclaredAt(newSymbol, anchor)) is { } declaredAnchor
+            ? "anchor:" + declaredAnchor
+            : NewIdOfOriginal(newSymbol);
+
+    string NewIdOfOriginal(ISymbol newSymbol)
         => newSymbol is INamespaceSymbol
             ? NamespaceId(newSymbol)
             : SymbolIdentity.Describe(this._rewrite.NewSolution, newSymbol) + TypeArguments(newSymbol);

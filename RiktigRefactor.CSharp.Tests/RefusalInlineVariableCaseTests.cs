@@ -1,0 +1,226 @@
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class RefusalInlineVariableCaseTests
+{
+    // The compiler passes the argument's text, which would change from the variable's name to its value.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfo()
+        => InlineVariableCase.InDirectory("refuse/caller-info")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The cursor is on a method, not a local.
+    [Fact]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task CursorOnMethod()
+        => InlineVariableCase.InDirectory("refuse/no-symbol-cursor-on-method")
+            .ExpectRefusal("no-symbol")
+            .RunAsync();
+
+    // With no use there is nothing to inline, and deleting the declaration would lose the call.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task NeverUsed()
+        => InlineVariableCase.InDirectory("refuse/never-used")
+            .ExpectRefusal("no-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A value assigned later would be lost.
+    [Fact]
+    [Spec("C# spec §12.21.2 Simple assignment")]
+    public Task AssignedAgain()
+        => InlineVariableCase.InDirectory("refuse/assigned-again")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A compound assignment writes the variable.
+    [Fact]
+    [Spec("C# spec §12.21.4 Compound assignment")]
+    public Task CompoundAssigned()
+        => InlineVariableCase.InDirectory("refuse/compound-assigned")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An increment writes the variable.
+    [Fact]
+    [Spec("C# spec §12.8.16 Postfix increment and decrement operators")]
+    public Task Incremented()
+        => InlineVariableCase.InDirectory("refuse/incremented")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A reference parameter lets the callee write the variable.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task PassedByRef()
+        => InlineVariableCase.InDirectory("refuse/passed-by-ref")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A declaration with no initializer has no value to paste.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task NoInitializer()
+        => InlineVariableCase.InDirectory("refuse/no-initializer")
+            .ExpectRefusal("not-assigned-once")
+            .RunAsync();
+
+    // A name in nameof can't be replaced by a value.
+    [Fact]
+    [Spec("C# spec §12.8.23 Nameof expressions")]
+    public Task InNameof()
+        => InlineVariableCase.InDirectory("refuse/in-nameof")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The initializer is converted to the variable's type, so its own type would divide as an integer.
+    [Fact]
+    [Spec("C# spec §10.2 Implicit conversions")]
+    public Task Conversion()
+        => InlineVariableCase.InDirectory("refuse/conversion")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A struct local is a copy that a call can change, and each pasted initializer would be a new one.
+    [Fact]
+    [Spec("C# spec §16.4.4 Struct constructors")]
+    public Task StructVariable()
+        => InlineVariableCase.InDirectory("refuse/struct-variable")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Without its target type the default literal does not compile.
+    [Fact]
+    [Spec("C# spec §12.8.21 Default value expressions")]
+    public Task DefaultLiteral()
+        => InlineVariableCase.InDirectory("refuse/default-literal")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Pasting a call into two uses would run it twice.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task CallUsedTwice()
+        => InlineVariableCase.InDirectory("refuse/call-used-twice")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Another statement runs between the declaration and the use.
+    [Fact]
+    [Spec("C# spec §13.1 Statements")]
+    public Task CallNotInNextStatement()
+        => InlineVariableCase.InDirectory("refuse/call-not-in-next-statement")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The copied local changes before the use.
+    [Fact]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task LocalWrittenLater()
+        => InlineVariableCase.InDirectory("refuse/local-written-later")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A call earlier in the statement would run before the moved one.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EarlierCallInStatement()
+        => InlineVariableCase.InDirectory("refuse/earlier-call-in-statement")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The right operand might not run.
+    [Fact]
+    [Spec("C# spec §12.15 Conditional logical operators")]
+    public Task ShortCircuit()
+        => InlineVariableCase.InDirectory("refuse/short-circuit")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A branch might not run.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task ConditionalBranch()
+        => InlineVariableCase.InDirectory("refuse/conditional-branch")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The lambda would run the call at each invocation, and is treated like an expression tree position.
+    [Fact]
+    [Spec("C# spec §12.19 Anonymous function expressions")]
+    public Task LambdaBody()
+        => InlineVariableCase.InDirectory("refuse/lambda-body")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The condition runs at each iteration.
+    [Fact]
+    [Spec("C# spec §13.9.2 The while statement")]
+    public Task WhileCondition()
+        => InlineVariableCase.InDirectory("refuse/while-condition")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A captured variable in an expression tree becomes a constant.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTree()
+        => InlineVariableCase.InDirectory("refuse/expression-tree")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A name in a query clause is not inlined.
+    [Fact]
+    [Spec("C# spec §12.20 Query expressions")]
+    public Task QueryExpression()
+        => InlineVariableCase.InDirectory("refuse/query-expression")
+            .ExpectRefusal("not-assigned-once")
+            .RunAsync();
+
+    // Deleting the line would delete the other statement.
+    [Fact]
+    [Spec("C# spec §6.3.1 General")]
+    public Task DeclarationSharesLine()
+        => InlineVariableCase.InDirectory("refuse/declaration-shares-line")
+            .ExpectRefusal("comment-would-be-lost")
+            .RunAsync();
+
+    // Deleting the line would delete the comment.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInDeclaration()
+        => InlineVariableCase.InDirectory("refuse/comment-in-declaration")
+            .ExpectRefusal("comment-would-be-lost")
+            .RunAsync();
+
+    // A lambda parameter of the same name would capture the pasted name.
+    [Fact]
+    [Spec("C# spec §7.7.1 Scopes")]
+    public Task BindingWouldChange()
+        => InlineVariableCase.InDirectory("refuse/binding-would-change")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+}

@@ -1,0 +1,45 @@
+# Extract variable
+
+Extract variable assigns a selected expression to a new local declared with `var`, and uses the local in its place.
+The declaration goes in a statement inserted immediately before the statement that holds the expression.
+
+```csharp
+// Before
+return price * qty + shipping;
+
+// After
+var subtotal = price * qty;
+return subtotal + shipping;
+```
+
+The selection must be exactly one expression, and the name must be a valid identifier that is not a keyword.
+It refuses unless the expression is evaluated exactly once each time its statement runs, and everything the statement evaluates before it is stable.
+Stable means literals, `this`, constants, and locals and parameters that nothing can write while the statement runs.
+After extracting, it checks that the result compiles and that every name binds as before, which catches a new name that would hide or capture another.
+
+## What is refused
+
+| Code | Refused when |
+| --- | --- |
+| `invalid-identifier` | The name is not a valid identifier, or is a keyword. |
+| `invalid-selection` | The selection is not one expression, is an assignment target or a `ref`, `out` or `in` argument, is not a value (a type or a method group), or its statement can't take a statement before it: a loop condition, an `else if` condition, a statement that is not directly in a block, or one that shares its line with other code. |
+| `target-typed-expression` | The expression's meaning depends on where it is used: a lambda, `default`, a `throw` or `switch` expression, an expression with no type, or one converted to another type where it is used. |
+| `selection-is-variable` | The expression is a variable of a struct type, which a local would copy. |
+| `ref-or-pointer-across-boundary` | The expression returns a `ref`, which a local would copy. |
+| `evaluation-order` | The expression might run zero or several times (after `&&`, `||` or `??`, in a branch of `?:`, after `?.`, in an initializer), or something the statement evaluates before it is not stable. |
+| `expression-tree-or-query` | The expression is inside a lambda, an expression tree or a query expression. |
+| `would-introduce-errors` | The result would not compile, such as when the name is already declared, or the expression is in `checked(...)`. |
+| `binding-would-change` | The new name would hide or capture another name. |
+| `caller-info` | The expression is an argument whose text a `[CallerArgumentExpression]` parameter receives. |
+
+With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success that warns at each affected call.
+
+## Command
+
+Preview an Extract variable of the text from line 12, column 19 up to (not including) column 30, naming the variable `subtotal`:
+
+```shell
+riktig-cs extract-variable --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --name subtotal
+```
+
+See [the command line](command-line.md) for the options every command accepts.

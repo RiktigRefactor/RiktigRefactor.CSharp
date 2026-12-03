@@ -1,5 +1,15 @@
 ﻿using System.CommandLine;
+using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.InlineFunction;
+using RiktigRefactor.CSharp.InlineVariable;
+using RiktigRefactor.CSharp.IntroduceGuardClause;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.RemoveDeadAssignment;
+using RiktigRefactor.CSharp.RemoveUnusedUsing;
+using RiktigRefactor.CSharp.ReplaceParameterWithValue;
+using RiktigRefactor.CSharp.ReturnFromEachBranch;
 using RiktigRefactor.CSharp.Tool;
+using RiktigRefactor.CSharp.UnrollLoop;
 
 var workspaceOption = new Option<string>("--workspace") { Description = "The .sln, .slnx or .csproj to load.", Required = true };
 var fileOption = new Option<string>("--file") { Description = "The file containing the symbol or selection.", Required = true };
@@ -163,7 +173,157 @@ replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => Repl
     Console.Error,
     cancellationToken));
 
-var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand };
+var variableNameOption = new Option<string>("--name") { Description = "The name of the new variable or constant.", Required = true };
+var extractVariableCommand = new Command("extract-variable", "Assign the selected expression to a new local declared before its statement, and use the local in its place. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    fromOption,
+    toOption,
+    variableNameOption,
+    allowCallerInfoChangesOption,
+    applyOption,
+    jsonOption,
+};
+extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVariableCommand.RunAsync(
+    new ExtractVariableArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(fromOption),
+        parseResult.GetRequiredValue(toOption),
+        parseResult.GetRequiredValue(variableNameOption),
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
+var additionalOption = new Option<string[]>("--also") { Description = "A further occurrence of the same literal in the same file, as line:column-line:column. Repeat for several.", AllowMultipleArgumentsPerToken = false };
+var extractConstantCommand = new Command("extract-constant", "Move the selected literal to a new private const field of the innermost type that holds every occurrence, and use the constant in its place. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    fromOption,
+    toOption,
+    variableNameOption,
+    additionalOption,
+    allowCallerInfoChangesOption,
+    applyOption,
+    jsonOption,
+};
+extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractConstantCommand.RunAsync(
+    new ExtractConstantArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(fromOption),
+        parseResult.GetRequiredValue(toOption),
+        parseResult.GetRequiredValue(variableNameOption),
+        parseResult.GetValue(additionalOption) ?? [],
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
+Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor)
+{
+    var command = new Command(name, description + " Exits 0 on success, 1 when refused, 2 on error.")
+    {
+        workspaceOption,
+        fileOption,
+        atOption,
+        allowCallerInfoChangesOption,
+        applyOption,
+        jsonOption,
+    };
+    command.SetAction((parseResult, cancellationToken) => CursorCommand.RunAsync(
+        new CursorArguments(
+            parseResult.GetRequiredValue(workspaceOption),
+            parseResult.GetRequiredValue(fileOption),
+            parseResult.GetRequiredValue(atOption),
+            parseResult.GetValue(applyOption),
+            parseResult.GetValue(jsonOption),
+            parseResult.GetValue(allowCallerInfoChangesOption)),
+        refactor,
+        Console.Out,
+        Console.Error,
+        cancellationToken));
+    return command;
+}
+
+var returnFromEachBranchCommand = CursorCommandOf(
+    "return-from-each-branch",
+    "Return the value from each branch of the if chain that assigns the variable returned right after it.",
+    ReturnFromEachBranchRefactoring.ReturnAsync);
+
+var unrollLoopCommand = CursorCommandOf(
+    "unroll-loop",
+    "Replace the for or foreach loop at the cursor, which runs a small known number of times, with one copy of its body per iteration.",
+    UnrollLoopRefactoring.UnrollAsync);
+
+var replaceParameterWithValueCommand = CursorCommandOf(
+    "replace-parameter-with-value",
+    "Move the literal that every call passes for the parameter at the cursor into the method as a local, and drop the parameter and the arguments.",
+    ReplaceParameterWithValueRefactoring.ReplaceAsync);
+
+var inlineVariableCommand = CursorCommandOf(
+    "inline-variable",
+    "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",
+    InlineVariableRefactoring.InlineAsync);
+
+var removeDeadAssignmentCommand = CursorCommandOf(
+    "remove-dead-assignment",
+    "Delete the assignment to the local variable at the cursor, which is never read, when evaluating its value does nothing.",
+    RemoveDeadAssignmentRefactoring.RemoveAsync);
+
+var removeUnusedUsingCommand = CursorCommandOf(
+    "remove-unused-using",
+    "Delete the using directive at the cursor, when the compiler reports it as unnecessary and no name would bind differently.",
+    RemoveUnusedUsingRefactoring.RemoveAsync);
+
+var introduceGuardClauseCommand = CursorCommandOf(
+    "introduce-guard-clause",
+    "Invert the if without else at the cursor, which ends a void method or a loop body, so that it leaves early, and un-nest what was its body.",
+    IntroduceGuardClauseRefactoring.IntroduceAsync);
+
+var inlineFunctionCommand = CursorCommandOf(
+    "inline-function",
+    "Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first.",
+    InlineFunctionRefactoring.InlineAsync);
+
+var parametersOption = new Option<string[]>("--parameters") { Description = "The names of the contiguous parameters to group into the new record, in order.", AllowMultipleArgumentsPerToken = true, Required = true };
+var typeNameOption = new Option<string>("--type-name") { Description = "The name of the new record type.", Required = true };
+var parameterNameOption = new Option<string?>("--parameter-name") { Description = "The name of the new parameter. Defaults to the type name in camelCase." };
+var extractObjectCommand = new Command("extract-object-from-arguments", "Group contiguous parameters of the method at the cursor into a new record, passed as one argument built at every call. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    atOption,
+    parametersOption,
+    typeNameOption,
+    parameterNameOption,
+    allowCallerInfoChangesOption,
+    applyOption,
+    jsonOption,
+};
+extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObjectCommand.RunAsync(
+    new ExtractObjectArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(atOption),
+        parseResult.GetRequiredValue(parametersOption),
+        parseResult.GetRequiredValue(typeNameOption),
+        parseResult.GetValue(parameterNameOption),
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
+var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
 var parseResult = rootCommand.Parse(args);
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

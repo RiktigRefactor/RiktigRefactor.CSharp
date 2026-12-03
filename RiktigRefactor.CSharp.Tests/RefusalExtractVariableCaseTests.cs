@@ -1,0 +1,313 @@
+﻿using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class RefusalExtractVariableCaseTests
+{
+    // The element being assigned is not a value; a local would receive the write instead.
+    [Fact]
+    [Spec("C# spec §12.24.2 Simple assignment")]
+    public Task AssignmentTarget()
+        => ExtractVariableCase.InDirectory("refuse/assignment-target")
+            .Named("slot")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler passes the argument's text, which would become the new name.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpression()
+        => ExtractVariableCase.InDirectory("refuse/caller-argument-expression")
+            .Named("value")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Taken out of checked(...), the multiplication would no longer be checked for overflow.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task CheckedExpression()
+        => ExtractVariableCase.InDirectory("refuse/checked-expression")
+            .Named("product")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A default literal takes its type from where it is used.
+    [Fact]
+    [Spec("C# spec §12.8.21 Default value expressions")]
+    public Task DefaultLiteral()
+        => ExtractVariableCase.InDirectory("refuse/default-literal")
+            .Named("nothing")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // No statement can go between else and if, and the condition must not run when the first condition is true.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task ElseIfCondition()
+        => ExtractVariableCase.InDirectory("refuse/else-if-condition")
+            .Named("computed")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The target of += is read before the right side runs.
+    [Fact]
+    [Spec("C# spec §12.24.5 Compound assignment")]
+    public Task EvaluationOrderCompoundAssignmentTarget()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-compound-assignment-target")
+            .Named("bumped")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only the chosen branch of a conditional expression runs.
+    [Fact]
+    [Spec("C# spec §12.21 Conditional operator")]
+    public Task EvaluationOrderConditionalBranch()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-conditional-branch")
+            .Named("computed")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The delegate field is read before its argument, and the argument replaces it.
+    [Fact]
+    [Spec("C# spec §12.8.10.4 Delegate invocations")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderDelegateReadBeforeArgument()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-delegate-read-before-argument")
+            .Named("replaced")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The first call has an effect, so the second must not run before it.
+    [Fact]
+    [Spec("C# spec §12.4.2 Operator precedence and associativity")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderEarlierOperandWithEffect()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-earlier-operand-with-effect")
+            .Named("second")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The field is read before Bump changes it.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    [Spec("C# spec §15.5.2 Static and instance fields")]
+    public Task EvaluationOrderFieldChangedBySelection()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-field-changed-by-selection")
+            .Named("bumped")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An object initializer runs after the constructor, which logs first.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task EvaluationOrderInitializer()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-initializer")
+            .Named("computed")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The lambda the selection calls assigns the local that is read first.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderLocalAssignedByClosure()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-local-assigned-by-closure")
+            .Named("stepped")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The right operand runs only when the left is null.
+    [Fact]
+    [Spec("C# spec §12.18 The null coalescing operator")]
+    public Task EvaluationOrderNullCoalescing()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-null-coalescing")
+            .Named("fallback")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The arguments of a null-conditional call are not evaluated when the receiver is null.
+    [Fact]
+    [Spec("C# spec §12.8.8 Null conditional member access")]
+    public Task EvaluationOrderNullConditional()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-null-conditional")
+            .Named("argument")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The receiver field is read before the argument, and the argument replaces it.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderReceiverBeforeArgument()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-receiver-before-argument")
+            .Named("replaced")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The right operand runs only when the left is true.
+    [Fact]
+    [Spec("C# spec §12.17.2 Boolean conditional logical operators")]
+    public Task EvaluationOrderShortCircuit()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-short-circuit")
+            .Named("called")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The condition of a for loop is evaluated before every iteration.
+    [Fact]
+    [Spec("C# spec §13.9.4 The for statement")]
+    public Task ForCondition()
+        => ExtractVariableCase.InDirectory("refuse/for-condition")
+            .Named("bound")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The int is converted to long where it is used, and a var local would not convert it the same way, so this is refused conservatively.
+    [Fact]
+    [Spec("C# spec §10.2.3 Implicit numeric conversions")]
+    public Task ImplicitConversion()
+        => ExtractVariableCase.InDirectory("refuse/implicit-conversion")
+            .Named("half")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
+    // As a var local it would be a string, which does not convert to FormattableString the way the interpolated string does.
+    [Fact]
+    [Spec("C# spec §10.2.5 Implicit interpolated string conversions")]
+    public Task InterpolatedStringTargetTyped()
+        => ExtractVariableCase.InDirectory("refuse/interpolated-string-target-typed")
+            .Named("text")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A keyword can't name a variable.
+    [Fact]
+    [Spec("C# spec §6.4.4 Keywords")]
+    public Task KeywordName()
+        => ExtractVariableCase.InDirectory("refuse/keyword-name")
+            .Named("class")
+            .ExpectRefusal("invalid-identifier")
+            .RunAsync();
+
+    // The lambda body runs when the lambda is called, which can be never or many times, and it reads the lambda's parameter.
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task LambdaBody()
+        => ExtractVariableCase.InDirectory("refuse/lambda-body")
+            .Named("incremented")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A lambda has no type of its own; its delegate type comes from where it is used.
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task LambdaTargetTyped()
+        => ExtractVariableCase.InDirectory("refuse/lambda-target-typed")
+            .Named("function")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The name is already a local in the block.
+    [Fact]
+    [Spec("C# spec §7.6 Scopes")]
+    public Task NameAlreadyDeclared()
+        => ExtractVariableCase.InDirectory("refuse/name-already-declared")
+            .Named("existing")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A local named total would hide the field of that name that the statement reads.
+    [Fact]
+    [Spec("C# spec §7.6 Scopes")]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task NameCapturesField()
+        => ExtractVariableCase.InDirectory("refuse/name-captures-field")
+            .Named("Total")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The operands b and c of a + b + c are not an expression, because addition groups to the left.
+    [Fact]
+    [Spec("C# spec §12.4.2 Operator precedence and associativity")]
+    public Task PartialExpression()
+        => ExtractVariableCase.InDirectory("refuse/partial-expression")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // A query clause runs once per element and reads the range variable.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    [Spec("C# spec §12.23.3 Query expression translation")]
+    public Task QueryExpression()
+        => ExtractVariableCase.InDirectory("refuse/query-expression")
+            .Named("doubled")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The call returns a reference, and a local would copy the value it refers to.
+    [Fact]
+    [Spec("C# spec §15.6.1 Methods")]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
+    public Task RefReturn()
+        => ExtractVariableCase.InDirectory("refuse/ref-return")
+            .Named("slot")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Move would run on the copy a local holds.
+    [Fact]
+    [Spec("C# spec §12.2 Expression classifications")]
+    [Spec("C# spec §16.8 Class and struct differences")]
+    public Task StructVariableReceiver()
+        => ExtractVariableCase.InDirectory("refuse/struct-variable-receiver")
+            .Named("copy")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The condition is evaluated before every iteration, so one evaluation before the loop would not do.
+    [Fact]
+    [Spec("C# spec §13.9.2 The while statement")]
+    public Task WhileCondition()
+        => ExtractVariableCase.InDirectory("refuse/while-condition")
+            .Named("bound")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Replacing a whole statement expression leaves the local's name alone on its line, which is not a statement.
+    [Fact]
+    [Spec("C# spec §13.7 Expression statements")]
+    public Task WholeExpressionStatement()
+        => ExtractVariableCase.InDirectory("refuse/whole-expression-statement")
+            .Named("called")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+}

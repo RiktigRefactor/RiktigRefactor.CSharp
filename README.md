@@ -11,6 +11,31 @@ When the tool cannot prove a transformation is safe, it refuses with a clear rea
 
 This is the C# implementation of the [RiktigRefactor specification](https://github.com/RiktigRefactor/riktigrefactor.spec).
 
+## Status
+
+| Refactoring | Status |
+|---|:-:|
+| [Rename](docs/rename.md) | ✅ |
+| [Extract IIFE](docs/extract-iife.md) | ✅ |
+| [Make method static](docs/make-method-static.md) | ✅ |
+| [Move static member](docs/move-static-member.md) | ✅ |
+| [Convert to instance method](docs/convert-to-instance-method.md) | ✅ |
+| [Extract object from arguments](docs/extract-object-from-arguments.md) (a record) | ✅ |
+| [Replace duplicate method](docs/replace-duplicate-method.md) | ✅ |
+| [Replace parameter with value](docs/replace-parameter-with-value.md) | ✅ |
+| [Return from each branch](docs/return-from-each-branch.md) | ✅ |
+| [Unroll loop](docs/unroll-loop.md) | ✅ |
+| [Extract constant](docs/extract-constant.md) | ✅ |
+| [Extract variable](docs/extract-variable.md) | ✅ |
+| [Inline function](docs/inline-function.md) (static methods with a single return) | ✅ |
+| [Remove dead assignment](docs/remove-dead-assignment.md) | ✅ |
+| [Inline variable](docs/inline-variable.md) | ✅ |
+| [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | ✅ |
+| [Introduce guard clause](docs/introduce-guard-clause.md) | ✅ |
+| Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
+| Move to module | N/A: C# has no modules; Move static member covers it. |
+| Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
+
 <!-- toc -->
 ## Contents
 
@@ -21,6 +46,17 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
     * [Move static member](#move-static-member)
     * [Convert static method to instance method](#convert-static-method-to-instance-method)
     * [Replace duplicate method with call](#replace-duplicate-method-with-call)
+    * [Extract object from arguments](#extract-object-from-arguments)
+    * [Replace parameter with value](#replace-parameter-with-value)
+    * [Return from each branch](#return-from-each-branch)
+    * [Unroll loop](#unroll-loop)
+    * [Extract constant](#extract-constant)
+    * [Extract variable](#extract-variable)
+    * [Inline function](#inline-function)
+    * [Remove dead assignment](#remove-dead-assignment)
+    * [Inline variable](#inline-variable)
+    * [Remove unused using](#remove-unused-using)
+    * [Introduce guard clause](#introduce-guard-clause)
   * [Using it](#using-it)
   * [Building and testing](#building-and-testing)<!-- endToc -->
 
@@ -153,6 +189,277 @@ var t = Total(5, 2);
 ```
 
 See more details in [docs/replace-duplicate-method.md](docs/replace-duplicate-method.md).
+
+### Extract object from arguments
+
+Extract object from arguments (also called introduce parameter object) groups some of a method's parameters into a new public record declared after the method's type.
+It replaces them with one parameter, rewrites reads in the body to members of it, and builds the record at every call from the same argument expressions in the same order.
+It refuses when it can't prove that the change keeps behavior.
+
+#### Before
+
+```csharp
+static decimal Quote(string sku, decimal price, int qty) => price * qty;
+var total = Quote(Sku(), Price(), Qty());
+```
+
+#### After
+
+```csharp
+static decimal Quote(string sku, QuoteLine quoteLine) => quoteLine.Price * quoteLine.Qty;
+var total = Quote(Sku(), new QuoteLine(Price(), Qty()));
+
+public record QuoteLine(decimal Price, int Qty);
+```
+
+See more details in [docs/extract-object-from-arguments.md](docs/extract-object-from-arguments.md).
+
+### Replace parameter with value
+
+When every call of a method passes the same literal for a parameter, this moves the value into the method.
+The parameter becomes a local with the same type and name, which is the first statement of the body, and every call drops the argument, across the whole workspace.
+Public methods can have callers outside the workspace, which the tool can't see.
+
+#### Before
+
+```csharp
+static string RunningScore(Game game, string result) { result += "-"; return result; }
+var score = RunningScore(game, "");
+```
+
+#### After
+
+```csharp
+static string RunningScore(Game game) { string result = ""; result += "-"; return result; }
+var score = RunningScore(game);
+```
+
+See more details in [docs/replace-parameter-with-value.md](docs/replace-parameter-with-value.md).
+
+### Return from each branch
+
+When every branch of an `if` / `else if` / `else` chain ends by assigning the same local variable, and the statement right after the chain returns that variable, each assignment becomes a `return` and the final `return` is deleted.
+Earlier assignments stay.
+It refuses when the variable is observable after the assignment, for example when it is captured, passed by reference, or used in a `finally`.
+
+#### Before
+
+```csharp
+var result = 0;
+if (tie)
+{
+    result = 1;
+}
+else
+{
+    result = result + points;
+}
+return result;
+```
+
+#### After
+
+```csharp
+var result = 0;
+if (tie)
+{
+    return 1;
+}
+else
+{
+    return result + points;
+}
+```
+
+See more details in [docs/return-from-each-branch.md](docs/return-from-each-branch.md).
+
+### Unroll loop
+
+Unroll loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration, each in its own block.
+A `foreach` copy declares the iteration variable afresh.
+A `for` declares its one variable once and assigns it before each copy.
+It refuses loops that run 0 or more than 10 times, bodies that assign the loop variable or break out of the loop, and anything it can't copy and check.
+
+#### Before
+
+```csharp
+foreach (var player in new[] { 1, 2 }) { Score(player); }
+```
+
+#### After
+
+```csharp
+{ var player = 1; Score(player); }
+{ var player = 2; Score(player); }
+```
+
+See more details in [docs/unroll-loop.md](docs/unroll-loop.md).
+
+### Extract constant
+
+Extract constant moves a selected number, string, character or boolean literal to a new `private const` field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+
+#### Before
+
+```csharp
+decimal WithMarkup(decimal price) => price * 1.25m;
+```
+
+#### After
+
+```csharp
+private const decimal Markup = 1.25m;
+decimal WithMarkup(decimal price) => price * Markup;
+```
+
+See more details in [docs/extract-constant.md](docs/extract-constant.md).
+
+### Extract variable
+
+Extract variable assigns a selected expression to a new local declared with `var`, in a statement inserted immediately before the statement that holds the expression, and replaces the expression with the local.
+It refuses unless the expression is evaluated exactly once each time its statement runs and everything the statement evaluates before it is stable, and it checks that the result compiles and that every name binds as before.
+
+#### Before
+
+```csharp
+return price * qty + shipping;
+```
+
+#### After
+
+```csharp
+var subtotal = price * qty;
+return subtotal + shipping;
+```
+
+See more details in [docs/extract-variable.md](docs/extract-variable.md).
+
+### Inline function
+
+Inline function replaces one call of a static method that returns a single expression with that expression.
+Each argument is first assigned to a new local named after its parameter, just before the call's statement, so every argument is still evaluated once, in the same order.
+The method definition stays.
+
+#### Before
+
+```csharp
+static int Room(int w, int h)
+{
+    return Area(w + 1, h) * 2;
+}
+```
+
+#### After
+
+```csharp
+static int Room(int w, int h)
+{
+    int width = w + 1;
+    int height = h;
+    return (width * height) * 2;
+}
+```
+
+See more details in [docs/inline-function.md](docs/inline-function.md).
+
+### Remove dead assignment
+
+Deletes an assignment statement `name = value;`, or a declaration `T name = value;`, of a local variable that is never read.
+It only does so when evaluating the value has no effect and can't fail, such as a literal, a constant, `this`, or a read of a local or parameter.
+It refuses when the variable is read anywhere, or when the value could do something.
+
+#### Before
+
+```csharp
+var scratch = 0;
+scratch = 42;
+return n * 2;
+```
+
+#### After
+
+```csharp
+var scratch = 0;
+return n * 2;
+```
+
+See more details in [docs/remove-dead-assignment.md](docs/remove-dead-assignment.md).
+
+### Inline variable
+
+Inline variable replaces every use of a local variable that is assigned once with the value it was initialized with, and deletes the declaration.
+The value must be stable, such as a literal, a constant or an unwritten local, or else the variable must have a single use in the next statement where moving the evaluation can't be observed.
+It refuses when it can't prove that behavior stays the same.
+
+#### Before
+
+```csharp
+var sum = a + b;
+var doubled = sum * 2;
+```
+
+#### After
+
+```csharp
+var doubled = (a + b) * 2;
+```
+
+See more details in [docs/inline-variable.md](docs/inline-variable.md).
+
+### Remove unused using
+
+Remove unused using deletes a `using` directive (a namespace, an alias, or `using static`) that the compiler reports as unnecessary.
+A `using` directive runs no code, so it only checks that every name still binds to the same symbol and that no new compile errors appear.
+It refuses when the directive is used, is `global`, shares its line or has a comment, when a documentation comment mentions it, or when the file has preprocessor directives.
+
+#### Before
+
+```csharp
+using System.Text;
+using System.Globalization;
+```
+
+#### After
+
+```csharp
+using System.Globalization;
+```
+
+See more details in [docs/remove-unused-using.md](docs/remove-unused-using.md).
+
+### Introduce guard clause
+
+Introduce guard clause inverts an `if` without `else` that is the last statement of a void (or async `Task`) method, constructor or local function body, or of a loop body, so it leaves early with `return` (`continue` in loops), and un-nests what was its body.
+`!x` becomes `x`, a simple condition gets a leading `!`, any other condition gets `!(...)`, and comparisons are never inverted.
+
+#### Before
+
+```csharp
+void Ship(Order order, bool paid)
+{
+    Check(order);
+    if (paid)
+    {
+        Send(order);
+        Notify(order);
+    }
+}
+```
+
+#### After
+
+```csharp
+void Ship(Order order, bool paid)
+{
+    Check(order);
+    if (!paid)
+        return;
+    Send(order);
+    Notify(order);
+}
+```
+
+See more details in [docs/introduce-guard-clause.md](docs/introduce-guard-clause.md).
 
 ## Using it
 
