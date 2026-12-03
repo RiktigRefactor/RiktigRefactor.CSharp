@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.RemoveDeadAssignment;
+﻿using RiktigRefactor.CSharp.RemoveDeadAssignment;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ReturnFromEachBranch;
+﻿using RiktigRefactor.CSharp.ReturnFromEachBranch;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

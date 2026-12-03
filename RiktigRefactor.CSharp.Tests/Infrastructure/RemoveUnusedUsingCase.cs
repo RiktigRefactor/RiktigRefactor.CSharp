@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.RemoveUnusedUsing;
+﻿using RiktigRefactor.CSharp.RemoveUnusedUsing;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

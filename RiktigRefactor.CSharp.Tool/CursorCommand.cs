@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 

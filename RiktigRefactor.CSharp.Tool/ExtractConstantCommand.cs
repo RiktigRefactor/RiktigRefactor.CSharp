@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis.Text;
+﻿using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractConstant;
 using RiktigRefactor.CSharp.Verification;
 

@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ReplaceParameterWithValue;
+﻿using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

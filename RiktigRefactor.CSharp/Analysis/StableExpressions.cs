@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -18,7 +18,7 @@ public class StableExpressions
     {
         this._model = model;
         this._member = member;
-        this.CollectSymbolsThatMayBeWrittenElsewhere();
+        CollectSymbolsThatMayBeWrittenElsewhere();
     }
 
     /// <summary>True if a read of <paramref name="expression"/> is stable while <paramref name="evaluated"/> runs.</summary>

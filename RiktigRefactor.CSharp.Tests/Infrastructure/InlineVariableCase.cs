@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.InlineVariable;
+﻿using RiktigRefactor.CSharp.InlineVariable;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

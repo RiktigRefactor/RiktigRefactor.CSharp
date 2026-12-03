@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.UnrollLoop;
+﻿using RiktigRefactor.CSharp.UnrollLoop;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

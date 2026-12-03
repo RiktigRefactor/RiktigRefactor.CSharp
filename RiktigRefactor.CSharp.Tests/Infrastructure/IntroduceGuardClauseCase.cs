@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.IntroduceGuardClause;
+﻿using RiktigRefactor.CSharp.IntroduceGuardClause;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

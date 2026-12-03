@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+﻿using RiktigRefactor.CSharp.ExtractObjectFromArguments;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 

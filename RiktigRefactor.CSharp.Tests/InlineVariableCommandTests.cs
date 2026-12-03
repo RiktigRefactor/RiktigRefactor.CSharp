@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.Tool;
 

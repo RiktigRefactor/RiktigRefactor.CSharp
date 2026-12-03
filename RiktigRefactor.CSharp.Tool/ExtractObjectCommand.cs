@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+﻿using RiktigRefactor.CSharp.ExtractObjectFromArguments;
 using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Tool;
