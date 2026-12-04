@@ -356,4 +356,49 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("captured-variable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Only a constructor calls the method on the field itself; a lambda in it calls it on a copy.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task ReadonlyStructFieldInConstructor()
+        => ExtractIifeCase.InDirectory("refuse/readonly-struct-field-in-constructor")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only a static constructor calls the method on the field itself; a lambda in it calls it on a copy.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task StaticReadonlyStructFieldInStaticConstructor()
+        => ExtractIifeCase.InDirectory("refuse/static-readonly-struct-field-in-static-constructor")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The loop calls `GetEnumerator`, which changes the variable.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task StructChangedByForeach()
+        => ExtractIifeCase.InDirectory("refuse/struct-changed-by-foreach")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `ref struct` still refers to the variable that the lambda would only have a copy of.
+    [Fact]
+    [Spec("C# 11 ref fields")]
+    public Task ReferenceKeptInRefStruct()
+        => ExtractIifeCase.InDirectory("refuse/reference-kept-in-ref-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variable is read only through another name for it.
+    [Fact]
+    [Spec("C# spec §13.6.2.4 Ref local variable declarations")]
+    public Task VariableWithRefLocal()
+        => ExtractIifeCase.InDirectory("refuse/variable-with-ref-local")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

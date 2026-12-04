@@ -316,7 +316,7 @@ public static class IifePreconditions
     {
         var at = plan.Selection.TopLevelNodes.First();
         var captured = plan.DataFlow.CapturedInside.Concat(plan.DataFlow.CapturedOutside).ToHashSet(SymbolEqualityComparer.Default);
-        var addressTaken = VariablesWithAddressTaken(model, at, cancellationToken);
+        var addressTaken = new LastingReferences(model, cancellationToken).FindVariables(OutermostFunctionAround(at));
         foreach (var variable in plan.VariablesFromOutside.Concat(plan.VariablesReturned))
         {
             if (variable is not (ILocalSymbol or IParameterSymbol))
@@ -340,7 +340,7 @@ public static class IifePreconditions
 
             if (addressTaken.Contains(variable))
             {
-                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The address of `{variable.Name}` is taken, so code may use it through a pointer, which would not see the lambda's copy.", at, null);
+                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the lambda's copy.", at, null);
             }
 
             if (UnnameableTypePart(IifePlan.TypeOf(variable)) is { } unnameable)
@@ -370,29 +370,6 @@ public static class IifePreconditions
     }
 
     /// <summary>
-    /// The variables of the member around <paramref name="node"/> that a pointer, or a reference which outlives a call, may point into:
-    /// the operands of <c>&amp;</c>, and the variables passed by reference to the methods that turn references into pointers or other references.
-    /// </summary>
-    static HashSet<ISymbol> VariablesWithAddressTaken(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
-    {
-        var operands = OutermostFunctionAround(node).DescendantNodes().Select(candidate => candidate switch
-        {
-            PrefixUnaryExpressionSyntax prefix when prefix.IsKind(SyntaxKind.AddressOfExpression) => prefix.Operand,
-            ArgumentSyntax argument when IsPassedToUnsafeCode(model, argument, cancellationToken) => argument.Expression,
-            _ => null,
-        });
-        var variables = operands.Where(operand => operand is not null)
-            .SelectMany(operand => operand!.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>())
-            .Select(name => model.GetSymbolInfo(name, cancellationToken).Symbol)
-            .Where(symbol => symbol is ILocalSymbol or IParameterSymbol);
-        return variables.Select(variable => variable!).ToHashSet(SymbolEqualityComparer.Default);
-    }
-
-    static bool IsPassedToUnsafeCode(SemanticModel model, ArgumentSyntax argument, CancellationToken cancellationToken)
-        => model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter: { RefKind: not RefKind.None, ContainingSymbol: IMethodSymbol method } }
-            && method.ContainingType.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal";
-
-    /// <summary>
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
     /// The lambda would change only its copy, and not return it.
     /// </summary>
@@ -400,6 +377,7 @@ public static class IifePreconditions
     {
         var written = plan.DataFlow.WrittenInside.ToHashSet(SymbolEqualityComparer.Default);
         var fromOutsideAndNotWritten = plan.VariablesFromOutside.Where(variable => !written.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
+        var canChangeReadonlyFields = IsInitializing(model.GetEnclosingSymbol(plan.Selection.Span.Start, cancellationToken));
         foreach (var operation in IifePlanner.Operations(model, plan.Selection, cancellationToken))
         {
             var variable = operation switch
@@ -408,7 +386,9 @@ public static class IifePreconditions
                 IParameterReferenceOperation parameter => parameter.Parameter,
                 _ => null,
             };
-            if (variable is not null && fromOutsideAndNotWritten.Contains(variable) && !StructCopies.OnlyReads(operation))
+            var isCopied = (variable is not null && fromOutsideAndNotWritten.Contains(variable))
+                || (canChangeReadonlyFields && operation is IFieldReferenceOperation { Field.IsReadOnly: true });
+            if (isCopied && !StructCopies.OnlyReads(operation))
             {
                 return operation.Syntax.Parent ?? operation.Syntax;
             }
@@ -416,6 +396,10 @@ public static class IifePreconditions
 
         return null;
     }
+
+    /// <summary>Code that can change readonly fields. In a lambda inside it they are readonly, so calling a member of one calls it on a copy.</summary>
+    static bool IsInitializing(ISymbol? member)
+        => member is IFieldSymbol or IPropertySymbol or IMethodSymbol { MethodKind: MethodKind.Constructor or MethodKind.StaticConstructor } or IMethodSymbol { IsInitOnly: true };
 
     /// <summary>Members of the type can read and write a primary constructor parameter, like a field, so a copy could go stale.</summary>
     static bool IsPrimaryConstructorParameter(ISymbol variable)

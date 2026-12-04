@@ -12,7 +12,7 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 /// </summary>
 public static class StructCopies
 {
-    /// <param name="reference">A reference to a local or parameter.</param>
+    /// <param name="reference">A reference to a local, a parameter or a field.</param>
     public static bool OnlyReads(IOperation reference)
     {
         // Elements and members of an object are not copied, so references to them still work.
@@ -53,7 +53,8 @@ public static class StructCopies
         IIsPatternOperation pattern => ReadsOnly(pattern.Pattern),
         ISwitchOperation switchStatement => switchStatement.Cases.SelectMany(section => section.Clauses).OfType<IPatternCaseClauseOperation>().All(clause => ReadsOnly(clause.Pattern)),
         ISwitchExpressionOperation switchExpression => switchExpression.Value != value || switchExpression.Arms.All(arm => ReadsOnly(arm.Pattern)),
-        IForEachLoopOperation { Syntax: CommonForEachStatementSyntax syntax } loop => loop.SemanticModel!.GetForEachStatementInfo(syntax).GetEnumeratorMethod is { } getEnumerator && (getEnumerator.IsReadOnly || getEnumerator.IsExtensionMethod),
+        IForEachLoopOperation loop => EnumeratingOnlyReads(loop),
+        IConversionOperation { Parent: IForEachLoopOperation loop } => EnumeratingOnlyReads(loop),
         IDeconstructionAssignmentOperation => value.Type is { IsTupleType: true },
         IConversionOperation or IDelegateCreationOperation or IMethodReferenceOperation => true,
         IAssignmentOperation or ISymbolInitializerOperation or IArrayInitializerOperation or ITupleOperation or ICollectionExpressionOperation or IWithOperation => true,
@@ -61,6 +62,11 @@ public static class StructCopies
         IReturnOperation or IConditionalOperation or ISwitchExpressionArmOperation or IInterpolationOperation or IExpressionStatementOperation => true,
         _ => false,
     };
+
+    static bool EnumeratingOnlyReads(IForEachLoopOperation loop)
+        => loop.Syntax is CommonForEachStatementSyntax syntax
+            && loop.SemanticModel!.GetForEachStatementInfo(syntax).GetEnumeratorMethod is { } getEnumerator
+            && (getEnumerator.IsReadOnly || getEnumerator.IsExtensionMethod);
 
     static bool ReadsOnly(IPatternOperation pattern)
         => pattern.DescendantsAndSelf().All(part => part switch
