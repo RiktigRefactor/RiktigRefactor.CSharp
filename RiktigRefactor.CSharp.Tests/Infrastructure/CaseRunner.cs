@@ -44,7 +44,8 @@ public static class CaseRunner
         var testCase = TestCase.Load(name);
         var (inputFiles, markers) = stripMarkers(testCase.InputFiles);
 
-        Assert.Null(ProgramRunner.CompileAndRun(inputFiles, projects));
+        var runBefore = ProgramRunner.Run(inputFiles, projects);
+        Assert.Null(runBefore.Failure);
 
         var solution = TestWorkspace.CreateSolution(inputFiles, projects);
         var result = await refactor(solution, markers);
@@ -69,7 +70,7 @@ public static class CaseRunner
                 Assert.Equal(expectedText, outputFiles[file]);
             }
 
-            Assert.Null(ProgramRunner.CompileAndRun(outputFiles, projects));
+            Assert.Equal(runBefore, ProgramRunner.Run(outputFiles, projects));
             foreach (var (file, text) in outputFiles)
             {
                 // A file the refactoring creates is written by an edit at its start.
@@ -80,8 +81,8 @@ public static class CaseRunner
         if (naiveMustFail)
         {
             var naiveSolution = await naive(solution, markers);
-            var naiveFailure = ProgramRunner.CompileAndRun(await TestWorkspace.ReadFilesAsync(naiveSolution), projects);
-            Assert.True(naiveFailure is not null, "The naive implementation passed this test, so the test can't detect the edge case it targets.");
+            var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution), projects);
+            Assert.True(naiveRun != runBefore, "The naive implementation passed this test, so the test can't detect the edge case it targets.");
         }
     }
 

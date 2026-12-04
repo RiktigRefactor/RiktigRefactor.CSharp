@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
-/// <summary>Compiles C# source files into a program and runs it, reporting compile errors or the exception it threw.</summary>
+/// <summary>Compiles C# source files into a program and runs it, reporting everything a user could see.</summary>
 public static class ProgramRunner
 {
     public static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.Latest);
@@ -14,6 +14,9 @@ public static class ProgramRunner
 
     /// <returns>Null if the program compiled and ran without throwing; otherwise a description of the failure.</returns>
     public static string? CompileAndRun(IReadOnlyDictionary<string, string> files, IReadOnlyDictionary<string, IReadOnlyList<string>>? projects = null)
+        => Run(files, projects).Failure;
+
+    public static ProgramRun Run(IReadOnlyDictionary<string, string> files, IReadOnlyDictionary<string, IReadOnlyList<string>>? projects = null)
     {
         var context = new AssemblyLoadContext("TestProgram", isCollectible: true);
         try
@@ -38,7 +41,7 @@ public static class ProgramRunner
                 if (!emit.Success)
                 {
                     var errors = emit.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
-                    return $"Compile failed ({project}):\n" + string.Join("\n", errors);
+                    return new ProgramRun($"Compile failed ({project}):\n" + string.Join("\n", errors), string.Empty, 0, null);
                 }
 
                 compiledProjects[project] = MetadataReference.CreateFromImage(image.ToArray());
@@ -52,23 +55,31 @@ public static class ProgramRunner
 
             var entryPoint = entryAssembly!.EntryPoint
                 ?? throw new InvalidOperationException("The program has no entry point.");
-            object?[]? arguments = entryPoint.GetParameters().Length == 0 ? null : [Array.Empty<string>()];
-            var returned = entryPoint.Invoke(null, arguments);
-            if (returned is Task task)
-            {
-                task.GetAwaiter().GetResult();
-            }
-
-            return null;
-        }
-        catch (TargetInvocationException exception) when (exception.InnerException is not null)
-        {
-            return "Program threw:\n" + exception.InnerException;
+            return Run(entryPoint);
         }
         finally
         {
             context.Unload();
         }
+    }
+
+    static ProgramRun Run(MethodInfo entryPoint)
+    {
+        object?[]? arguments = entryPoint.GetParameters().Length == 0 ? null : [Array.Empty<string>()];
+        var exitCode = 0;
+        string? exceptionText = null;
+        var output = ConsoleCapture.Run(() =>
+        {
+            try
+            {
+                exitCode = entryPoint.Invoke(null, arguments) is int returned ? returned : 0;
+            }
+            catch (TargetInvocationException exception) when (exception.InnerException is { } thrown)
+            {
+                exceptionText = $"{thrown.GetType()}: {thrown.Message}";
+            }
+        });
+        return new ProgramRun(null, output, exitCode, exceptionText);
     }
 
     static List<MetadataReference> LoadRuntimeReferences()

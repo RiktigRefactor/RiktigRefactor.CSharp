@@ -35,7 +35,8 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
         var (inputFiles, selection) = SelectionMarkers.Strip(testCase.InputFiles);
         var span = TextSpan.FromBounds(selection.Start, selection.End);
 
-        Assert.Null(ProgramRunner.CompileAndRun(inputFiles));
+        var runBefore = ProgramRunner.Run(inputFiles);
+        Assert.Null(runBefore.Failure);
 
         var solution = TestWorkspace.CreateSolution(inputFiles);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
@@ -46,7 +47,7 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
             Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the extraction succeeded.");
             Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
             CaseRunner.AssertCallerInfoRefusalSuggestsTheOption(result);
-            await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
+            await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, span);
             return;
         }
 
@@ -62,16 +63,16 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
             Assert.Equal(expectedText, outputFiles[file]);
         }
 
-        Assert.Null(ProgramRunner.CompileAndRun(outputFiles));
+        Assert.Equal(runBefore, ProgramRunner.Run(outputFiles));
         foreach (var (file, text) in outputFiles)
         {
             Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
         }
 
-        await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
+        await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, span);
     }
 
-    async Task AssertNaiveFailsIfRequiredAsync(Solution solution, DocumentId documentId, TextSpan span)
+    async Task AssertNaiveFailsIfRequiredAsync(ProgramRun runBefore, Solution solution, DocumentId documentId, TextSpan span)
     {
         if (!NaiveMustFail)
         {
@@ -79,7 +80,7 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
         }
 
         var naiveSolution = await NaiveExtractVariable.ExtractAsync(solution, documentId, span, NewName);
-        var naiveFailure = ProgramRunner.CompileAndRun(await TestWorkspace.ReadFilesAsync(naiveSolution));
-        Assert.True(naiveFailure is not null, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
+        var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution));
+        Assert.True(naiveRun != runBefore, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
     }
 }

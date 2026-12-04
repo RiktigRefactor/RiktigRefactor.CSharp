@@ -41,7 +41,8 @@ public record RenameCase(
         var (inputFiles, selection) = SelectionMarkers.Strip(testCase.InputFiles);
         var newName = NewName ?? throw new InvalidOperationException($"{name}: call RenameTo.");
 
-        Assert.Null(ProgramRunner.CompileAndRun(inputFiles, Projects));
+        var runBefore = ProgramRunner.Run(inputFiles, Projects);
+        Assert.Null(runBefore.Failure);
 
         var solution = TestWorkspace.CreateSolution(inputFiles, Projects);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
@@ -51,7 +52,7 @@ public record RenameCase(
         {
             Assert.Equal(RefactoringStatus.Refused, result.Status);
             Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
-            await AssertNaiveFailsIfRequiredAsync(solution, documentId, selection, newName);
+            await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, selection, newName);
             return;
         }
 
@@ -66,17 +67,17 @@ public record RenameCase(
             Assert.Equal(expectedText, outputFiles[file]);
         }
 
-        Assert.Null(ProgramRunner.CompileAndRun(outputFiles, Projects));
+        Assert.Equal(runBefore, ProgramRunner.Run(outputFiles, Projects));
         Assert.Equal(outputFiles.Where(file => file.Value != inputFiles[file.Key]).Select(file => file.Key).Order(StringComparer.Ordinal), result.Edits.Select(edit => edit.File).Distinct().Order(StringComparer.Ordinal));
         foreach (var (file, text) in outputFiles)
         {
             Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
         }
 
-        await AssertNaiveFailsIfRequiredAsync(solution, documentId, selection, newName);
+        await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, selection, newName);
     }
 
-    async Task AssertNaiveFailsIfRequiredAsync(Solution solution, DocumentId documentId, Selection selection, string newName)
+    async Task AssertNaiveFailsIfRequiredAsync(ProgramRun runBefore, Solution solution, DocumentId documentId, Selection selection, string newName)
     {
         if (!NaiveMustFail)
         {
@@ -84,11 +85,11 @@ public record RenameCase(
         }
 
         var naiveSolution = await NaiveRename.RenameAsync(solution, documentId, selection.Start, newName);
-        var naiveFailure = ProgramRunner.CompileAndRun(await TestWorkspace.ReadFilesAsync(naiveSolution), Projects);
-        Assert.True(naiveFailure is not null, "The naive rename passed this test, so the test can't detect the edge case it targets.");
+        var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution), Projects);
+        Assert.True(naiveRun != runBefore, "The naive rename passed this test, so the test can't detect the edge case it targets.");
         if (NaiveFailureContains is not null)
         {
-            Assert.Contains(NaiveFailureContains, naiveFailure);
+            Assert.Contains(NaiveFailureContains, naiveRun.Failure);
         }
     }
 }
