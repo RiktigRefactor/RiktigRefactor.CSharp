@@ -47,8 +47,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
-- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, and by `DispatchVerifier`, which compares the entry point.
-  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`.
+- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, by a check for query variables, which become properties of objects that methods other than those of LINQ can look at, and by `DispatchVerifier`, which compares the entry point.
+  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`, `implicit-name/query-variable-in-object`.
 - Extract IIFE: **Cannot arise** because the extraction declares no member.
 - Move static member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move.
   Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`.
@@ -59,8 +59,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `dynamic/member-accessed-by-name`, `dynamic/named-argument-of-dynamic-receiver`, `dynamic/overload-chosen-by-dynamic-argument`, `dynamic/overload-added-to-unqualified-call`.
 - Extract IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.
-- Move static member: **Refused** by `DynamicAccess` for uses of the member, and by `MovableOperations` for the member's own code.
-  Cases: `refuse/overload-chosen-by-dynamic-argument`, `refuse/dynamic-access-to-private-member`.
+- Move static member: **Refused** by `DynamicAccess` for uses of the member and of every member that is made more accessible, and by `MovableOperations` for the member's own code.
+  Cases: `refuse/overload-chosen-by-dynamic-argument`, `refuse/dynamic-access-to-private-member`, `refuse/widened-overload-found-by-dynamic`.
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-6-names-in-strings): Names in strings
 
@@ -110,8 +110,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-11-copies-of-values): Copies of values
 
 - Rename: **Cannot arise** because no variable is added or removed.
-- Extract IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `ref` variables, variables whose address is taken and `this` of a struct. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns and indices call members too.
-  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`.
+- Extract IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `this` of a struct, `ref` variables, and variables that `LastingReferences` finds a pointer or a reference to. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns, loops and indices call members too.
+  In a constructor that includes readonly fields, which a lambda can only copy.
+  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/static-readonly-struct-field-in-static-constructor`, `refuse/reference-kept-in-ref-struct`, `refuse/variable-with-ref-local`.
 - Move static member: **Cannot arise** because a static field is one variable wherever it is declared.
   A readonly field that a static constructor mutates is refused under H-14.
 
@@ -177,10 +178,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** when a disabled region mentions the old or new name, when generated code would change or uses the name, and when copies of a shared file would differ.
   Every loaded project and target framework is checked.
+  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `preprocessor/disabled-region-mentions-name`.
 - Extract IIFE: **Refused** when the selection or the method around it is partly compiled conditionally, when generated code would change, and when projects that share the file would need different changes (`ExtractIifeWorkspaceTests.RefusesWhenProjectsSharingTheFileNeedDifferentLambdas`).
+  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor-directive`, `refuse/variable-read-in-conditional-region`.
 - Move static member: **Refused** when the member or the target is conditionally compiled, when a disabled region mentions the member, and when generated code would change or refers to the member.
+  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor`, `refuse/create-target-member-in-conditional-region`, `refuse/conditional-usings`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
@@ -200,3 +204,4 @@ A pass is made by a different model than the one that wrote the checks, which se
 | Date | Attacks | Found |
 |---|--:|---|
 | 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
+| 2026-12-04 | about 350 | 6 ways to change behavior, one of them in all three refactorings. Each has a case or test above. |
