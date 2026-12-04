@@ -23,4 +23,34 @@ public class DynamicRenameCaseTests
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Only the receiver is dynamic, but the argument's name is still matched at run time.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task NamedArgumentOfDynamicReceiver()
+        => RenameCase.InDirectory("dynamic/named-argument-of-dynamic-receiver")
+            .RenameTo("name")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The receiver is not dynamic, but the overload is chosen at run time, so it would silently be the other one.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task OverloadChosenByDynamicArgument()
+        => RenameCase.InDirectory("dynamic/overload-chosen-by-dynamic-argument")
+            .RenameTo("GreetByName")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The renamed method would become a better overload for the call that is bound at run time.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task OverloadAddedToUnqualifiedCall()
+        => RenameCase.InDirectory("dynamic/overload-added-to-unqualified-call")
+            .RenameTo("Greet")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

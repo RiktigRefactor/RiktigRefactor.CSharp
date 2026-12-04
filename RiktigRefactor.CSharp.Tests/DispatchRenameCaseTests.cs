@@ -1,0 +1,46 @@
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class DispatchRenameCaseTests
+{
+    // The method would start implementing the interface member, whose default runs now.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task DefaultInterfaceMethod()
+        => RenameCase.InDirectory("dispatch/default-interface-method")
+            .RenameTo("Greet")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The property would start implementing the interface property, whose default runs now.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task DefaultInterfaceProperty()
+        => RenameCase.InDirectory("dispatch/default-interface-property")
+            .RenameTo("Name")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The derived class lists the interface again, so its method would replace the base class's explicit implementation.
+    [Fact]
+    [Spec("C# spec §19.6.7 Interface re-implementation")]
+    public Task ReimplementedInterface()
+        => RenameCase.InDirectory("dispatch/reimplemented-interface")
+            .RenameTo("Greet")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The interface is implemented by an inherited method, which the renamed one would hide.
+    [Fact]
+    [Spec("C# spec §19.6.6 Interface implementation inheritance")]
+    public Task InheritedImplementationHidden()
+        => RenameCase.InDirectory("dispatch/inherited-implementation-hidden")
+            .RenameTo("Greet")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+}

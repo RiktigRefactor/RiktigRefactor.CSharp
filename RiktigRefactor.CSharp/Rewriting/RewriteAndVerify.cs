@@ -20,6 +20,24 @@ public static class RewriteAndVerify
         CancellationToken cancellationToken)
         => RunAsync(solution, edits, [], mayDisappear, refusalCodesForErrors, allowCallerInfoChanges, [], cancellationToken);
 
+    /// <summary>
+    /// For a change that only moves declarations and requalifies names:
+    /// also refuses if the compiler would choose anything else differently anywhere (<see cref="OperationVerifier"/>), or a virtual call could run another member (<see cref="DispatchVerifier"/>).
+    /// </summary>
+    public static Task<RefactoringResult> RunStrictlyAsync(
+        Solution solution,
+        IReadOnlyList<SourceEdit> edits,
+        IReadOnlyList<CreatedDocument> createdDocuments,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
+        CancellationToken cancellationToken)
+        => RunAsync(solution, edits, createdDocuments, mayDisappear, [], refusalCodesForErrors, allowCallerInfoChanges, [], FindUnnamedChangeAsync, cancellationToken);
+
+    static async Task<RefusalReason?> FindUnnamedChangeAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
+        => await DispatchVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken).ConfigureAwait(false)
+            ?? await OperationVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, compareStrings: true, cancellationToken).ConfigureAwait(false);
+
     /// <param name="createdDocuments">Documents the change adds; every name in them is checked like a name an edit wrote.</param>
     /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
     /// <param name="callerInfoChangesTheEditsHide">Caller information changes that comparing the edited code can't find, such as in a deleted body whose callers run another body instead.</param>
@@ -35,7 +53,7 @@ public static class RewriteAndVerify
         => RunAsync(solution, edits, createdDocuments, mayDisappear, [], refusalCodesForErrors, allowCallerInfoChanges, callerInfoChangesTheEditsHide, cancellationToken);
 
     /// <param name="reboundSymbols">Original symbols whose references must bind to the new declaration with the anchor, such as a parameter that becomes a local.</param>
-    public static async Task<RefactoringResult> RunAsync(
+    public static Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
         IReadOnlyList<CreatedDocument> createdDocuments,
@@ -44,6 +62,19 @@ public static class RewriteAndVerify
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
         bool allowCallerInfoChanges,
         IReadOnlyList<CallerInfoChange> callerInfoChangesTheEditsHide,
+        CancellationToken cancellationToken)
+        => RunAsync(solution, edits, createdDocuments, mayDisappear, reboundSymbols, refusalCodesForErrors, allowCallerInfoChanges, callerInfoChangesTheEditsHide, (_, _) => Task.FromResult<RefusalReason?>(null), cancellationToken);
+
+    static async Task<RefactoringResult> RunAsync(
+        Solution solution,
+        IReadOnlyList<SourceEdit> edits,
+        IReadOnlyList<CreatedDocument> createdDocuments,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        IReadOnlyList<(ISymbol Old, string Anchor)> reboundSymbols,
+        IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
+        IReadOnlyList<CallerInfoChange> callerInfoChangesTheEditsHide,
+        Func<RewrittenSolution, CancellationToken, Task<RefusalReason?>> findFurtherProblemAsync,
         CancellationToken cancellationToken)
     {
         RewrittenSolution rewrite;
@@ -73,7 +104,8 @@ public static class RewriteAndVerify
         }
 
         var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
-            ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, reboundSymbols, cancellationToken).ConfigureAwait(false);
+            ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, reboundSymbols, cancellationToken).ConfigureAwait(false)
+            ?? await findFurtherProblemAsync(rewrite, cancellationToken).ConfigureAwait(false);
         if (problem is not null)
         {
             return RefactoringResult.Refuse(problem);

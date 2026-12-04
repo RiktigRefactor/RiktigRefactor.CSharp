@@ -40,14 +40,13 @@ public static class MoveStaticMemberRefactoring
             return RefactoringResult.Refuse(refusal);
         }
 
-        var result = await RewriteAndVerify.RunAsync(
+        var result = await RewriteAndVerify.RunStrictlyAsync(
             solution,
             plan!.Edits,
             plan.CreatedDocuments,
             (name, _) => plan.ReplacedQualifiers.Any(replaced => replaced.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == replaced.Document),
             RefusalCodesForErrors,
             allowCallerInfoChanges,
-            [],
             cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {

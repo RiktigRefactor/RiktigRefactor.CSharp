@@ -19,6 +19,31 @@ public static class ExtractIifeRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        var result = await ExtractInDocumentAsync(solution, documentId, selectedSpan, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+
+        // A file that several projects compile means something in each of them, so the change must be safe, and the same, in all.
+        foreach (var linkedId in solution.GetDocument(documentId)!.GetLinkedDocumentIds())
+        {
+            var linked = await ExtractInDocumentAsync(solution, linkedId, selectedSpan, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+            if (result.Status != RefactoringStatus.Success || linked.Status != RefactoringStatus.Success)
+            {
+                return result.Status != RefactoringStatus.Success ? result : linked;
+            }
+
+            if (!result.Edits.SequenceEqual(linked.Edits))
+            {
+                return RefactoringResult.Refuse(RefusalCodes.BindingWouldChange, "The file is shared by several projects, and the selection would have to be extracted differently in each.");
+            }
+
+            var text = await linked.NewSolution!.GetDocument(linkedId)!.GetTextAsync(cancellationToken).ConfigureAwait(false);
+            result = result with { NewSolution = result.NewSolution!.WithDocumentText(linkedId, text) };
+        }
+
+        return result;
+    }
+
+    static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
         var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
@@ -64,7 +89,13 @@ public static class ExtractIifeRefactoring
                 selectionLocation);
         }
 
-        var verificationProblem = await IifeVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false);
+        if (await GeneratedSources.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false) is { } generatedChange)
+        {
+            return RefactoringResult.Refuse(generatedChange);
+        }
+
+        var verificationProblem = await IifeVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false)
+            ?? await IifeOperationVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false);
         if (verificationProblem is not null)
         {
             return RefactoringResult.Refuse(RefusalCodes.InternalVerificationFailed, verificationProblem, selectionLocation, "Please report this as a bug.");

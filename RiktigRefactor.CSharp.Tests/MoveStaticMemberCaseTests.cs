@@ -575,4 +575,92 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Pricing")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The target implements an interface whose static virtual member has the method's name, so the method would replace the default.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task StaticVirtualSlot()
+        => MoveStaticMemberCase.InDirectory("refuse/static-virtual-slot")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The target's initializer is a literal, but converting it runs code, which using the member there would run earlier.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task ConvertedInitializerInTarget()
+        => MoveStaticMemberCase.InDirectory("refuse/converted-initializer-in-target")
+            .MoveTo("Target")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The member's initializer is a literal, but converting it runs code, which using the target would run earlier.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task ConvertedInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/converted-initializer")
+            .MoveTo("Target")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only the thread that initializes the type gets the initial value, and another thread initializes the target.
+    [Fact]
+    [Spec(".NET API System.ThreadStaticAttribute")]
+    public Task ThreadStaticInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/thread-static-initializer")
+            .MoveTo("Target")
+            .ExpectRefusal("initialization-order")
+            .RunAsync();
+
+    // The method relies on its buffer being zeroed, which the target turns off.
+    [Fact]
+    [Spec("C# spec §23.5.8 The SkipLocalsInit attribute")]
+    public Task SkipLocalsInit()
+        => MoveStaticMemberCase.InDirectory("refuse/skip-locals-init")
+            .MoveTo("Target")
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // Test frameworks look for the named member in the class the attribute is in.
+    [Fact]
+    [Spec("C# spec §12.8.23 The nameof operator")]
+    public Task NameInAttribute()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-attribute")
+            .MoveTo("TestData")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The call picks an overload at run time, among those left in the type it names.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task OverloadChosenByDynamicArgument()
+        => MoveStaticMemberCase.InDirectory("refuse/overload-chosen-by-dynamic-argument")
+            .MoveTo("Target")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Run-time binding allows private access from inside the type only.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicAccessToPrivateMember()
+        => MoveStaticMemberCase.InDirectory("refuse/dynamic-access-to-private-member")
+            .MoveTo("Target")
+            .ExpectRefusal("unsupported-construct")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // From outside the type only the other constructor is accessible, so the same code would pick it.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task PrivateConstructorOverload()
+        => MoveStaticMemberCase.InDirectory("refuse/private-constructor-overload")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

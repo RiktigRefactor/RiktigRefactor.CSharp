@@ -223,4 +223,92 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("caller-info")
             .NaiveShouldFail()
             .RunAsync();
+
+    // At run time a constant int converts to byte, and the int a lambda returns does not.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantArgumentOfDynamicCall()
+        => ExtractIifeCase.InDirectory("refuse/constant-argument-of-dynamic-call")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The sum is a constant too.
+    [Fact]
+    [Spec("C# spec §12.25 Constant expressions")]
+    public Task ConstantSumArgumentOfDynamicCall()
+        => ExtractIifeCase.InDirectory("refuse/constant-sum-argument-of-dynamic-call")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler joins constant strings into one interned string, and a call's result is joined at run time into another object.
+    [Fact]
+    [Spec("C# spec §12.25 Constant expressions")]
+    public Task ConstantStringInConstantConcatenation()
+        => ExtractIifeCase.InDirectory("refuse/constant-string-in-constant-concatenation")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // What a dynamic call binds to depends on the code around it, which the lambda would change.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicOperation()
+        => ExtractIifeCase.InDirectory("refuse/dynamic-operation")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // The method changes the variable through a pointer, which the lambda's copy would not see.
+    [Fact]
+    [Spec("C# spec §23.6.5 The address-of operator")]
+    public Task AddressStoredInField()
+        => ExtractIifeCase.InDirectory("refuse/address-stored-in-field")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Unsafe.AsPointer` takes the address without an address-of operator.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.Unsafe.AsPointer")]
+    public Task AddressFromUnsafeClass()
+        => ExtractIifeCase.InDirectory("refuse/address-from-unsafe-class")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only the handler reads the assigned value, after an exception the lambda does not return from.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task WriteReadOnlyInCatch()
+        => ExtractIifeCase.InDirectory("refuse/write-read-only-in-catch")
+            .ExpectRefusal("writes-lost-on-exception")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In the configuration that compiles the region, the assignment would be lost.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task VariableReadInConditionalRegion()
+        => ExtractIifeCase.InDirectory("refuse/variable-read-in-conditional-region")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The lambda would have two parameters with the same name.
+    [Fact]
+    [Spec("C# spec §12.21.3 Anonymous function parameters")]
+    public Task VariableNamedThis()
+        => ExtractIifeCase.InDirectory("refuse/variable-named-this")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // As an ordinary variable it would no longer be joined with the literal at compile time.
+    [Fact]
+    [Spec("C# spec §13.6.3 Local constant declarations")]
+    public Task ConstantLocalUsedAfter()
+        => ExtractIifeCase.InDirectory("refuse/constant-local-used-after")
+            .ExpectRefusal("declaration-escapes")
+            .NaiveShouldFail()
+            .RunAsync();
 }

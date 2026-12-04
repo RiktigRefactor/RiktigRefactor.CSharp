@@ -30,4 +30,13 @@ public class ConflictRenameCaseTests
             .ExpectRefusal("conflicting-declaration")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Tuple types that differ only in element names convert to each other, so not every use can be found.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task TupleElement()
+        => RenameCase.InDirectory("conflict/tuple-element")
+            .RenameTo("columns")
+            .ExpectRefusal("not-renameable")
+            .RunAsync();
 }

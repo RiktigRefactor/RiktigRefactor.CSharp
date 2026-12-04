@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -19,7 +20,18 @@ public static class IifePreconditions
             ?? FindThisProblem(plan)
             ?? FindExpressionProblem(model, plan, cancellationToken)
             ?? FindStatementProblem(plan)
-            ?? FindVariableProblem(model, plan, cancellationToken);
+            ?? FindVariableProblem(model, plan, cancellationToken)
+            ?? FindUnmovableOperation(model, plan, cancellationToken);
+
+    /// <summary>The last check, so that everything with a more specific reason is refused with that one.</summary>
+    static RefusalReason? FindUnmovableOperation(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    {
+        var meaningless = plan.Selection.TopLevelNodes.FirstOrDefault(node => model.GetOperation(node, cancellationToken) is null);
+        var unmovable = meaningless ?? MovableOperations.FindUnmovable(IifePlanner.Operations(model, plan.Selection, cancellationToken))?.Syntax;
+        return unmovable is null
+            ? null
+            : Refuse(RefusalCodes.UnsupportedConstruct, $"`{Truncate(unmovable)}` may mean something else in a lambda.", unmovable, null);
+    }
 
     static RefusalReason? FindSyntaxProblem(IifeSelection selection)
     {
@@ -30,6 +42,11 @@ public static class IifePreconditions
         if (directive != default)
         {
             return Refuse(RefusalCodes.PreprocessorRegion, "The selection contains a preprocessor directive.", directive.SyntaxTree!, directive.Span);
+        }
+
+        if (FindConditionalCompilationAround(selection.TopLevelNodes.First()) is { } conditional)
+        {
+            return Refuse(RefusalCodes.PreprocessorRegion, "The method around the selection is partly compiled conditionally, so in another configuration it may use variables that the lambda would not return.", conditional, "Extract the selection into a method without `#if` first.");
         }
 
         if (nodes.OfType<BaseExpressionSyntax>().FirstOrDefault() is { } baseAccess)
@@ -57,6 +74,16 @@ public static class IifePreconditions
         return null;
     }
 
+    /// <summary>The code around the selection decides which variables the lambda returns, so all of that code must be visible.</summary>
+    static SyntaxNode? FindConditionalCompilationAround(SyntaxNode node)
+        => OutermostFunctionAround(node).DescendantTrivia(descendIntoTrivia: true)
+            .Select(trivia => trivia.GetStructure())
+            .FirstOrDefault(structure => structure is BranchingDirectiveTriviaSyntax);
+
+    /// <summary>The member that holds <paramref name="node"/>, or the whole file for top-level statements.</summary>
+    static SyntaxNode OutermostFunctionAround(SyntaxNode node)
+        => node.Ancestors().FirstOrDefault(ancestor => ancestor is MemberDeclarationSyntax and not GlobalStatementSyntax) ?? node.SyntaxTree.GetRoot();
+
     static RefusalReason? FindContextProblem(SemanticModel model, IifeSelection selection, CancellationToken cancellationToken)
     {
         var first = selection.TopLevelNodes.First();
@@ -72,10 +99,27 @@ public static class IifePreconditions
                     ancestor,
                     "Select the whole query or expression tree lambda instead.");
             }
+
+            if (!CanHoldLambdaCall(ancestor))
+            {
+                return Refuse(RefusalCodes.UnsupportedConstruct, $"The selection is part of `{Truncate(ancestor)}`, which may not allow a lambda call, or treat it differently.", ancestor, null);
+            }
         }
 
         return null;
     }
+
+    /// <summary>The code in which a call runs exactly when and as often as any other expression or statement in its place.</summary>
+    static bool CanHoldLambdaCall(SyntaxNode node) => node switch
+    {
+        StatementSyntax or ExpressionSyntax or MemberDeclarationSyntax or CompilationUnitSyntax => true,
+        AccessorDeclarationSyntax or AccessorListSyntax or ArrowExpressionClauseSyntax or ConstructorInitializerSyntax or PrimaryConstructorBaseTypeSyntax or BaseListSyntax => true,
+        EqualsValueClauseSyntax clause => clause.Parent is VariableDeclaratorSyntax or PropertyDeclarationSyntax,
+        VariableDeclaratorSyntax or VariableDeclarationSyntax or ElseClauseSyntax or CatchClauseSyntax or CatchFilterClauseSyntax or FinallyClauseSyntax => true,
+        SwitchSectionSyntax or SwitchExpressionArmSyntax or WhenClauseSyntax => true,
+        ArgumentSyntax or BaseArgumentListSyntax or InterpolationSyntax or ExpressionElementSyntax or SpreadElementSyntax or AnonymousObjectMemberDeclaratorSyntax => true,
+        _ => false,
+    };
 
     static RefusalReason? FindControlFlowProblem(SemanticModel model, IifeSelection selection)
     {
@@ -148,6 +192,15 @@ public static class IifePreconditions
                 "Select a larger expression.");
         }
 
+        if (model.GetConstantValue(expression, cancellationToken).HasValue)
+        {
+            return Refuse(
+                RefusalCodes.TargetTypedExpression,
+                $"`{Truncate(expression)}` is a constant, which converts and combines in ways that the value a lambda returns doesn't.",
+                expression,
+                "Select a larger expression.");
+        }
+
         if (plan.VariablesFromOutside.FirstOrDefault(plan.DataFlow.WrittenInside.Contains) is { } written)
         {
             return Refuse(
@@ -198,6 +251,11 @@ public static class IifePreconditions
                 "Extend the selection to the end of the block, or use a `using` statement.");
         }
 
+        if (plan.VariablesDeclaredInSelectionAndReturned.FirstOrDefault(variable => variable is ILocalSymbol { IsConst: true }) is { } constant)
+        {
+            return Refuse(RefusalCodes.DeclarationEscapes, $"The constant `{constant.Name}` is declared in the selection and used after it, and the lambda can't return a constant.", selection.Statements[0], null);
+        }
+
         var assignedOnExit = plan.DataFlow.DefinitelyAssignedOnExit.ToHashSet(SymbolEqualityComparer.Default);
         if (plan.VariablesDeclaredInSelectionAndReturned.FirstOrDefault(variable => !assignedOnExit.Contains(variable)) is { } unassigned)
         {
@@ -208,13 +266,14 @@ public static class IifePreconditions
                 null);
         }
 
-        var writesOutside = plan.VariablesReturned.Where(variable => !plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)).ToList();
+        var usedOutside = plan.DataFlow.ReadOutside.ToHashSet(SymbolEqualityComparer.Default);
+        var writesOutside = plan.VariablesFromOutside.Where(variable => plan.DataFlow.WrittenInside.Contains(variable, SymbolEqualityComparer.Default) && usedOutside.Contains(variable)).ToList();
         var enclosingTry = selection.Statements[0].Ancestors().TakeWhile(node => !IsFunction(node)).OfType<TryStatementSyntax>().FirstOrDefault();
         if (writesOutside.Count > 0 && enclosingTry is not null)
         {
             return Refuse(
                 RefusalCodes.WritesLostOnException,
-                $"The selection assigns `{writesOutside[0].Name}`, which is read afterwards. Inside a `try`, an exception thrown after that assignment would lose it, because the lambda returns new values only when it completes.",
+                $"The selection assigns `{writesOutside[0].Name}`, which is read elsewhere. Inside a `try`, an exception thrown after that assignment would lose it, because the lambda returns new values only when it completes.",
                 selection.Statements[0],
                 null);
         }
@@ -226,6 +285,7 @@ public static class IifePreconditions
     {
         var at = plan.Selection.TopLevelNodes.First();
         var captured = plan.DataFlow.CapturedInside.Concat(plan.DataFlow.CapturedOutside).ToHashSet(SymbolEqualityComparer.Default);
+        var addressTaken = VariablesWithAddressTaken(model, at, cancellationToken);
         foreach (var variable in plan.VariablesFromOutside.Concat(plan.VariablesReturned))
         {
             if (variable is not (ILocalSymbol or IParameterSymbol))
@@ -245,6 +305,11 @@ public static class IifePreconditions
                     $"`{variable.Name}` is captured by a lambda or local function, which would not see the changes the extracted code makes to its own copy.",
                     at,
                     null);
+            }
+
+            if (addressTaken.Contains(variable))
+            {
+                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The address of `{variable.Name}` is taken, so code may use it through a pointer, which would not see the lambda's copy.", at, null);
             }
 
             if (UnnameableTypePart(IifePlan.TypeOf(variable)) is { } unnameable)
@@ -272,6 +337,29 @@ public static class IifePreconditions
 
         return null;
     }
+
+    /// <summary>
+    /// The variables of the member around <paramref name="node"/> that a pointer, or a reference which outlives a call, may point into:
+    /// the operands of <c>&amp;</c>, and the variables passed by reference to the methods that turn references into pointers or other references.
+    /// </summary>
+    static HashSet<ISymbol> VariablesWithAddressTaken(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
+    {
+        var operands = OutermostFunctionAround(node).DescendantNodes().Select(candidate => candidate switch
+        {
+            PrefixUnaryExpressionSyntax prefix when prefix.IsKind(SyntaxKind.AddressOfExpression) => prefix.Operand,
+            ArgumentSyntax argument when IsPassedToUnsafeCode(model, argument, cancellationToken) => argument.Expression,
+            _ => null,
+        });
+        var variables = operands.Where(operand => operand is not null)
+            .SelectMany(operand => operand!.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>())
+            .Select(name => model.GetSymbolInfo(name, cancellationToken).Symbol)
+            .Where(symbol => symbol is ILocalSymbol or IParameterSymbol);
+        return variables.Select(variable => variable!).ToHashSet(SymbolEqualityComparer.Default);
+    }
+
+    static bool IsPassedToUnsafeCode(SemanticModel model, ArgumentSyntax argument, CancellationToken cancellationToken)
+        => model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter: { RefKind: not RefKind.None, ContainingSymbol: IMethodSymbol method } }
+            && method.ContainingType.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal";
 
     /// <summary>
     /// Finds a use of a variable from outside, of a mutable struct type, that could change it although Roslyn's data-flow analysis did not count a write to it:

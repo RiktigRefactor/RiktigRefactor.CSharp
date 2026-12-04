@@ -197,6 +197,7 @@ public class MoveStaticMemberPlanner
 
         await PlanQualifiedNamesInDeclarationAsync().ConfigureAwait(false);
         await PlanMoveAsync().ConfigureAwait(false);
+        this._warnings.AddRange(await StringsMatchingName.FindAsync(this._solution, this._member.Name, $"A string equals the name `{this._member.Name}`. If it's used to find the member by reflection, it won't be found in `{this._source.Name}`.", this._cancellationToken).ConfigureAwait(false));
         return await PlanImportsAsync().ConfigureAwait(false);
     }
 
@@ -274,6 +275,9 @@ public class MoveStaticMemberPlanner
         return FindNameCollision()
             ?? FindLockOnType()
             ?? FindInitializationProblem()
+            ?? FindSkipLocalsInitDifference()
+            ?? FindUnmovableOperation()
+            ?? await FindDynamicUseAsync().ConfigureAwait(false)
             ?? FindPreprocessorDirectiveInDeclaration()
             ?? FindConditionalCompilationAround()
             ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false);
@@ -311,6 +315,31 @@ public class MoveStaticMemberPlanner
             : null;
     }
 
+    /// <summary>`[SkipLocalsInit]` on a type decides whether the locals of its methods start as zero.</summary>
+    RefusalReason? FindSkipLocalsInitDifference()
+        => SkipsLocalsInit(this._source) == SkipsLocalsInit(this._target)
+            ? null
+            : Refuse(RefusalCodes.InvalidTarget, "Only one of the types has `[SkipLocalsInit]`, which decides whether the member's locals are zeroed.", this._member.Locations[0], null);
+
+    static bool SkipsLocalsInit(INamedTypeSymbol type)
+        => type.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.SkipLocalsInitAttribute")
+            || (type.ContainingType is { } container && SkipsLocalsInit(container));
+
+    RefusalReason? FindUnmovableOperation()
+    {
+        var model = this._compilation!.GetSemanticModel(this._declaration.SyntaxTree);
+        var operations = OperationDescriber.Roots(model, this._cancellationToken)
+            .Where(root => this._declaration.Span.Contains(root.Syntax.Span))
+            .SelectMany(OperationDescriber.Flatten);
+        return MovableOperations.FindUnmovableWithMember(operations) is { } unmovable
+            ? Refuse(RefusalCodes.UnsupportedConstruct, $"The member contains `{unmovable.Syntax}`, whose meaning may depend on the type it is in.", unmovable.Syntax.GetLocation(), null)
+            : null;
+    }
+
+    /// <summary>A dynamically bound call picks a member by name at run time, among the members the type then has.</summary>
+    Task<RefusalReason?> FindDynamicUseAsync()
+        => DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken);
+
     /// <summary>
     /// When a type's static state is initialized is observable, so the member's own initializer must be a constant,
     /// and neither type may have a static constructor or a static initializer that isn't a constant.
@@ -322,7 +351,7 @@ public class MoveStaticMemberPlanner
             return null;
         }
 
-        if (InitializerOf(this._declaration) is { } initializer && !IsConstant(initializer))
+        if (InitializerOf(this._declaration) is { } initializer && !StaticInitialization.IsConstant(this._member, initializer, this._compilation!, this._cancellationToken))
         {
             return Refuse(RefusalCodes.InitializationOrder, $"`{this._member.Name}` has an initializer that is not a constant, and it would run at a different time.", initializer.GetLocation(), null);
         }
@@ -347,8 +376,6 @@ public class MoveStaticMemberPlanner
 
     Location? FindNonConstantStaticInitialization(INamedTypeSymbol type)
         => StaticInitialization.FindNonConstant(type, this._member, this._compilation!, this._cancellationToken);
-
-    bool IsConstant(ExpressionSyntax expression) => StaticInitialization.IsConstant(expression, this._compilation!, this._cancellationToken);
 
     RefusalReason? FindPreprocessorDirectiveInDeclaration()
         => this._declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(SyntaxKind.DisabledTextTrivia))
@@ -439,6 +466,11 @@ public class MoveStaticMemberPlanner
 
     RefusalReason? PlanReference(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
+        if (this._checkPreconditions && IsNameInAttribute(name))
+        {
+            return Refuse(RefusalCodes.StringNamesSymbol, $"An attribute is given the name of `{this._member.Name}`, and may look for it in the type it is in, as test data attributes do.", name.GetLocation(), null);
+        }
+
         if (model.GetSymbolInfo(name, this._cancellationToken).Symbol is IMethodSymbol { ReducedFrom: not null })
         {
             return null;
@@ -466,6 +498,10 @@ public class MoveStaticMemberPlanner
         Replace(documentId, qualifier.Span, TargetType(model, qualifier.SpanStart));
         return null;
     }
+
+    static bool IsNameInAttribute(SimpleNameSyntax name)
+        => name.Ancestors().OfType<AttributeSyntax>().Any()
+            && name.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" });
 
     async Task PlanQualifiedNamesInDeclarationAsync()
     {

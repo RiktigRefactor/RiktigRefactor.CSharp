@@ -18,4 +18,14 @@ public class InteropRenameCaseTests
             .RenameTo("MeasureText")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The runtime finds the field by the string in the attribute.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessor()
+        => RenameCase.InDirectory("interop/unsafe-accessor")
+            .RenameTo("code")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

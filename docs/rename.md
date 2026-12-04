@@ -9,13 +9,19 @@ It refuses (exit code 1) when:
 - the symbol is not declared in the workspace, or overrides or implements a member that is not;
 - the rename would introduce a compile error, or collide with an existing declaration;
 - a name would be captured, or an overload resolution would change, in a way that is not fixed by qualifying the name;
-- a dynamically bound member access uses the old or new name;
+- the compiler would choose a different constructor, operator, conversion or member for code that names none;
+- another member would implement an interface member or override a base member, which changes what calls through it run;
+- a dynamically bound member access, call or named argument uses the old or new name;
+- an `[UnsafeAccessor]` method finds a member with the old or new name;
+- the symbol is a tuple element;
 - a conditionally compiled (`#if`) region mentions the old or new name.
 
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
 
 See [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md) for what is out of scope, such as reflection, serialization by name, and updating comments and strings.
 Rename warns when a string literal equals the old name.
+
+See [hazards](hazards.md) for why each known way to change behavior is ruled out.
 
 ## Command
 

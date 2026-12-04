@@ -23,7 +23,7 @@ public static class IifePlanner
         var declaredInside = dataFlow.VariablesDeclared.ToHashSet(SymbolEqualityComparer.Default);
         var fromOutside = dataFlow.ReadInside.Concat(dataFlow.WrittenInside)
             .Distinct(SymbolEqualityComparer.Default)
-            .Where(variable => variable is not null && !declaredInside.Contains(variable) && variable is not IParameterSymbol { IsThis: true })
+            .Where(variable => variable is not null && !declaredInside.Contains(variable) && variable is not IParameterSymbol { IsThis: true } && !IsConstant(variable))
             .Select(variable => variable!)
             .OrderBy(OrderOfUse)
             .ToList();
@@ -60,6 +60,9 @@ public static class IifePlanner
             .Select(node => model.GetOperation(node, cancellationToken))
             .Where(operation => operation is not null)
             .SelectMany(operation => operation!.DescendantsAndSelf());
+
+    /// <summary>A static lambda can use a constant of the method around it, and a parameter in its place would not be a constant.</summary>
+    static bool IsConstant(ISymbol variable) => variable is ILocalSymbol { IsConst: true };
 
     static ITypeSymbol ParameterType(SemanticModel model, ISymbol variable, IdentifierNameSyntax? firstUse, CancellationToken cancellationToken)
     {

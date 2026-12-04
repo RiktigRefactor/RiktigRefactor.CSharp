@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -24,7 +25,7 @@ public static class StaticInitialization
                     PropertyDeclarationSyntax property => property.Initializer?.Value,
                     _ => null,
                 };
-                if (initializer is not null && !IsConstant(initializer, compilation, cancellationToken))
+                if (initializer is not null && !IsConstant(member, initializer, compilation, cancellationToken))
                 {
                     return initializer.GetLocation();
                 }
@@ -34,14 +35,20 @@ public static class StaticInitialization
         return null;
     }
 
-    public static bool IsConstant(ExpressionSyntax expression, Compilation compilation, CancellationToken cancellationToken)
+    /// <summary>
+    /// True if nothing can observe when <paramref name="initializer"/> runs: it is a constant, `null` or `default`, converted without calling any code.
+    /// The initializer of a <c>[ThreadStatic]</c> field runs only for the thread that initializes the type, so when it runs is observable.
+    /// </summary>
+    public static bool IsConstant(ISymbol member, ExpressionSyntax initializer, Compilation compilation, CancellationToken cancellationToken)
     {
-        if (expression is LiteralExpressionSyntax or DefaultExpressionSyntax)
+        var isThreadStatic = member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.ThreadStaticAttribute");
+        var model = compilation.GetSemanticModel(initializer.SyntaxTree);
+        var value = initializer.Parent is { } clause ? (model.GetOperation(clause, cancellationToken) as ISymbolInitializerOperation)?.Value : null;
+        while (value is IConversionOperation { OperatorMethod: null, ConstantValue.HasValue: false } conversion)
         {
-            return true;
+            value = conversion.Operand;
         }
 
-        var model = compilation.GetSemanticModel(expression.SyntaxTree);
-        return model.GetConstantValue(expression, cancellationToken).HasValue;
+        return !isThreadStatic && (value is { ConstantValue.HasValue: true } or IDefaultValueOperation);
     }
 }

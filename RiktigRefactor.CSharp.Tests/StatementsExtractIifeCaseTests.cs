@@ -85,4 +85,12 @@ public class StatementsExtractIifeCaseTests
     [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
     public Task CallerInfoUnchanged()
         => ExtractIifeCase.InDirectory("statements/caller-info-unchanged").RunAsync();
+
+    // The local stays a constant in the lambda, so the compiler still joins the strings into the interned one.
+    [Fact]
+    [Spec("C# spec §12.25 Constant expressions")]
+    public Task ConstantLocalUsedInside()
+        => ExtractIifeCase.InDirectory("statements/constant-local-used-inside")
+
+            .RunAsync();
 }

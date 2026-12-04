@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Rename;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -46,7 +47,8 @@ public static class RenameRefactoring
 
         var earlyRefusal = RenamePreconditions.FindExternalHierarchy(solution, target)
             ?? RenamePreconditions.FindParameterNamedInString(target, unescapedNewName)
-            ?? await RenamePreconditions.FindDynamicAccessAsync(solution, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
+            ?? await RenamePreconditions.FindUnsafeAccessorAsync(solution, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false)
+            ?? await DynamicAccess.FindAsync(solution, [oldName, unescapedNewName], cancellationToken).ConfigureAwait(false);
         if (earlyRefusal is not null)
         {
             return RefactoringResult.Refuse(earlyRefusal);
@@ -100,7 +102,8 @@ public static class RenameRefactoring
         }
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
-        var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false);
+        var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
+            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
             return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
@@ -114,8 +117,15 @@ public static class RenameRefactoring
         }
 
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
-        var warnings = await FindStringsMatchingNameAsync(solution, oldName, cancellationToken).ConfigureAwait(false);
+        var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
         return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution };
+    }
+
+    static async Task<RefusalReason?> FindUnnamedChangeAsync(Solution solution, Solution newSolution, CancellationToken cancellationToken)
+    {
+        var map = await DocumentChangeMap.MapAllAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        return await DispatchVerifier.FindChangeAsync(solution, newSolution, map, cancellationToken).ConfigureAwait(false)
+            ?? await OperationVerifier.FindChangeAsync(solution, newSolution, map, compareStrings: false, cancellationToken).ConfigureAwait(false);
     }
 
     static string DeclaredName(ISymbol symbol) => symbol switch
@@ -163,16 +173,7 @@ public static class RenameRefactoring
             symbol = method.ContainingType;
         }
 
-        var isUnsupportedMethod = symbol is IMethodSymbol
-        {
-            MethodKind: MethodKind.UserDefinedOperator or MethodKind.Conversion or MethodKind.BuiltinOperator
-        };
-        var isUnsupported = isUnsupportedMethod
-            || symbol is IPropertySymbol { IsIndexer: true }
-            || symbol.IsImplicitlyDeclared
-            || symbol is INamespaceSymbol { IsGlobalNamespace: true }
-            || symbol is IAliasSymbol { Name: "global" };
-        if (isUnsupported)
+        if (!IsSupported(symbol))
         {
             return (null, new RefusalReason(RefusalCodes.NotRenameable, $"`{symbol.ToDisplayString()}` can't be renamed.", null, null));
         }
@@ -187,6 +188,23 @@ public static class RenameRefactoring
         }
 
         return (symbol, null);
+    }
+
+    /// <summary>The kinds of declaration whose every use the compiler can find by its name. A tuple element is not one, because tuple types with different element names convert to each other.</summary>
+    static bool IsSupported(ISymbol symbol)
+    {
+        var hasSupportedKind = symbol switch
+        {
+            IMethodSymbol method => method.MethodKind is MethodKind.Ordinary or MethodKind.LocalFunction or MethodKind.ExplicitInterfaceImplementation,
+            IPropertySymbol property => !property.IsIndexer,
+            IFieldSymbol field => field.ContainingType is not { IsTupleType: true },
+            INamedTypeSymbol type => type.TypeKind is TypeKind.Class or TypeKind.Struct or TypeKind.Interface or TypeKind.Enum or TypeKind.Delegate,
+            INamespaceSymbol namespaceSymbol => !namespaceSymbol.IsGlobalNamespace,
+            IAliasSymbol alias => alias.Name != "global",
+            ILocalSymbol or IParameterSymbol or IEventSymbol or ITypeParameterSymbol or IRangeVariableSymbol or ILabelSymbol => true,
+            _ => false,
+        };
+        return hasSupportedKind && !symbol.IsImplicitlyDeclared;
     }
 
     /// <summary>
@@ -271,22 +289,5 @@ public static class RenameRefactoring
         }
 
         return counts;
-    }
-
-    static async Task<List<Warning>> FindStringsMatchingNameAsync(Solution solution, string oldName, CancellationToken cancellationToken)
-    {
-        var warnings = new List<Warning>();
-        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
-        {
-            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
-            var matches = root?.DescendantTokens()
-                .Where(token => token.IsKind(SyntaxKind.StringLiteralToken) && token.ValueText == oldName) ?? [];
-            warnings.AddRange(matches.Select(token => new Warning(
-                WarningCodes.StringMatchesOldName,
-                $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.",
-                Ranges.FromSpan(token.SyntaxTree!, token.Span))));
-        }
-
-        return warnings;
     }
 }

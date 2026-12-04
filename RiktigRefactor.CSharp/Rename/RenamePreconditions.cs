@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -10,6 +11,7 @@ namespace RiktigRefactor.CSharp.Rename;
 public static class RenamePreconditions
 {
     const string CallerArgumentExpressionAttribute = "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute";
+    const string UnsafeAccessorAttribute = "System.Runtime.CompilerServices.UnsafeAccessorAttribute";
 
     static readonly SyntaxKind[] ForEachKinds = [SyntaxKind.ForEachStatement, SyntaxKind.ForEachVariableStatement, SyntaxKind.SpreadElement];
     static readonly SyntaxKind[] DisposeKinds = [SyntaxKind.UsingStatement, SyntaxKind.LocalDeclarationStatement, .. ForEachKinds];
@@ -101,34 +103,24 @@ public static class RenamePreconditions
             : null;
     }
 
-    /// <summary>
-    /// Refuses when a dynamically bound member access or named argument uses the old or new name.
-    /// Those bind by name at run time, so the rename could break them, or make them start binding to the renamed member.
-    /// </summary>
-    public static async Task<RefusalReason?> FindDynamicAccessAsync(
-        Solution solution,
-        string oldName,
-        string newName,
-        CancellationToken cancellationToken)
+    /// <summary>Refuses when an <c>[UnsafeAccessor]</c> method finds a member with the old or new name, which the runtime does by the attribute's string, or by the method's own name.</summary>
+    public static async Task<RefusalReason?> FindUnsafeAccessorAsync(Solution solution, string oldName, string newName, CancellationToken cancellationToken)
     {
-        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        foreach (var project in solution.Projects)
         {
-            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
-            var candidates = root?.DescendantNodes().Where(node => NamesUsedForBinding(node, oldName, newName)).ToList() ?? [];
-            if (candidates.Count == 0)
+            var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
+            foreach (var method in MethodTargets.AllTypes(compilation!.Assembly.GlobalNamespace).SelectMany(type => type.GetMembers()).OfType<IMethodSymbol>())
             {
-                continue;
-            }
-
-            var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-            var dynamicUse = candidates.FirstOrDefault(node => IsBoundDynamically(model!, node, cancellationToken));
-            if (dynamicUse is not null)
-            {
-                return new RefusalReason(
-                    RefusalCodes.DynamicAccessPossible,
-                    $"A dynamically bound expression uses `{oldName}` or `{newName}`, which binds by name at run time and can't be verified.",
-                    Ranges.FromSpan(dynamicUse.SyntaxTree, dynamicUse.Span),
-                    null);
+                var accessor = method.GetAttributes().FirstOrDefault(attribute => attribute.AttributeClass?.ToDisplayString() == UnsafeAccessorAttribute);
+                var writtenName = accessor?.NamedArguments.FirstOrDefault(argument => argument.Key == "Name").Value.Value as string;
+                if (accessor is not null && IsOneOf(writtenName ?? method.Name, oldName, newName))
+                {
+                    return new RefusalReason(
+                        RefusalCodes.StringNamesSymbol,
+                        $"The [UnsafeAccessor] method `{method.Name}` finds a member named `{writtenName ?? method.Name}` at run time, which the rename would not update.",
+                        Ranges.FromLocation(method.Locations[0]),
+                        null);
+                }
             }
         }
 
@@ -220,32 +212,7 @@ public static class RenamePreconditions
         => PatternNames.TryGetValue(name, out var kinds) && kinds.Contains(node.Kind())
             && (node is not LocalDeclarationStatementSyntax declaration || declaration.UsingKeyword != default);
 
-    static bool NamesUsedForBinding(SyntaxNode node, string oldName, string newName) => node switch
-    {
-        MemberAccessExpressionSyntax access => IsOneOf(access.Name.Identifier.ValueText, oldName, newName),
-        MemberBindingExpressionSyntax binding => IsOneOf(binding.Name.Identifier.ValueText, oldName, newName),
-        ArgumentSyntax { NameColon: { } nameColon } => IsOneOf(nameColon.Name.Identifier.ValueText, oldName, newName),
-        _ => false,
-    };
-
     static bool IsOneOf(string text, string first, string second) => text == first || text == second;
-
-    static bool IsBoundDynamically(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
-    {
-        return node switch
-        {
-            MemberAccessExpressionSyntax access => IsDynamic(model, access.Expression, cancellationToken),
-            MemberBindingExpressionSyntax binding => IsDynamic(model, ConditionalReceiver(binding), cancellationToken),
-            ArgumentSyntax { Parent: BaseArgumentListSyntax list } => list.Arguments.Any(argument => IsDynamic(model, argument.Expression, cancellationToken)),
-            _ => false,
-        };
-    }
-
-    static ExpressionSyntax? ConditionalReceiver(MemberBindingExpressionSyntax binding)
-        => binding.Ancestors().OfType<ConditionalAccessExpressionSyntax>().FirstOrDefault()?.Expression;
-
-    static bool IsDynamic(SemanticModel model, ExpressionSyntax? expression, CancellationToken cancellationToken)
-        => expression is not null && model.GetTypeInfo(expression, cancellationToken).Type?.TypeKind == TypeKind.Dynamic;
 
     static IEnumerable<ISymbol> RelatedMembers(ISymbol symbol)
     {

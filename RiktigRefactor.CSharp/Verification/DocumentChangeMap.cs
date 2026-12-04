@@ -28,6 +28,24 @@ public class DocumentChangeMap
     public SyntaxToken? FindNewToken(int oldStart, string expectedValueText)
         => this._newTokensByOldStart.TryGetValue(oldStart, out var token) && token.ValueText == expectedValueText ? token : null;
 
+    /// <summary>The start of the token that corresponds to the one that started at <paramref name="oldStart"/>, whatever it reads now.</summary>
+    public int? FindNewStart(int oldStart)
+        => this._newTokensByOldStart.TryGetValue(oldStart, out var token) ? token.SpanStart : null;
+
+    /// <summary>Maps the tokens of every document of <paramref name="oldSolution"/> to their starts in <paramref name="newSolution"/>.</summary>
+    public static async Task<Func<DocumentId, int, (DocumentId Document, int Start)?>> MapAllAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
+    {
+        var maps = new Dictionary<DocumentId, DocumentChangeMap>();
+        foreach (var documentId in oldSolution.Projects.SelectMany(project => project.DocumentIds))
+        {
+            var oldRoot = await oldSolution.GetDocument(documentId)!.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+            var newRoot = await newSolution.GetDocument(documentId)!.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+            maps[documentId] = new DocumentChangeMap(oldRoot!, newRoot!);
+        }
+
+        return (document, start) => maps.GetValueOrDefault(document)?.FindNewStart(start) is { } newStart ? (document, newStart) : null;
+    }
+
     static SimpleNameSyntax? RightmostName(SyntaxNode node) => node switch
     {
         MemberAccessExpressionSyntax memberAccess => memberAccess.Name,

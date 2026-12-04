@@ -1,0 +1,63 @@
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+/// <summary>Keeps <c>docs/hazards.md</c> complete, and its evidence real.</summary>
+public partial class HazardAnswersTests
+{
+    const int HazardCount = 20;
+
+    public static TheoryData<string, string> Refactorings { get; } = new()
+    {
+        { "Rename", "Rename" },
+        { "Extract IIFE", "ExtractIife" },
+        { "Move static member", "MoveStaticMember" },
+    };
+
+    [Theory]
+    [MemberData(nameof(Refactorings))]
+    public void EveryHazardHasAnAnswer(string refactoring, string caseDirectory)
+    {
+        for (var hazard = 1; hazard <= HazardCount; hazard++)
+        {
+            var answer = FindAnswer(hazard, refactoring);
+            var kind = AnswerKind().Match(answer).Groups[1].Value;
+            var cases = CaseName().Matches(answer).Select(match => match.Groups[1].Value).ToList();
+
+            Assert.True(kind.Length > 0, $"H-{hazard} has no answer for {refactoring}.");
+            Assert.True(kind is not ("Refused" or "Preserved") || cases.Count > 0, $"H-{hazard} for {refactoring} names no test case.");
+            Assert.True(kind != "Limitation" || answer.Contains("limitations.md#", StringComparison.Ordinal), $"H-{hazard} for {refactoring} links no limitation.");
+            Assert.All(cases, name => Assert.True(Directory.Exists(Path.Combine(TestsDirectory(), "Cases", caseDirectory, name, "input")), $"H-{hazard}: {caseDirectory}/{name} does not exist."));
+        }
+    }
+
+    [Fact]
+    public void EveryNamedTestExists()
+    {
+        foreach (Match named in TestName().Matches(ReadDocument()))
+        {
+            var source = File.ReadAllText(Path.Combine(TestsDirectory(), named.Groups[1].Value + ".cs"));
+            Assert.Contains($" {named.Groups[2].Value}(", source);
+        }
+    }
+
+    static string FindAnswer(int hazard, string refactoring)
+    {
+        var section = ReadDocument().Split("\n## ").Single(part => part.StartsWith($"[H-{hazard}]", StringComparison.Ordinal));
+        return section.Split("\n- ").Single(part => part.StartsWith(refactoring + ": ", StringComparison.Ordinal));
+    }
+
+    static string ReadDocument() => File.ReadAllText(Path.Combine(TestsDirectory(), "..", "docs", "hazards.md")).ReplaceLineEndings("\n");
+
+    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+
+    [GeneratedRegex(@"\*\*(Cannot arise|Refused|Preserved|Limitation)\*\*")]
+    private static partial Regex AnswerKind();
+
+    [GeneratedRegex("`([a-z-]+/[a-z-]+)`")]
+    private static partial Regex CaseName();
+
+    [GeneratedRegex(@"`(\w+Tests)\.(\w+)`")]
+    private static partial Regex TestName();
+}

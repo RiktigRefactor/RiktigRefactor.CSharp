@@ -4,7 +4,17 @@ Move static member moves a static method (including an extension method), field,
 
 References written through the source type, a subclass, or `using static`, and unqualified ones inside the source, become `Target.Member`.
 Names in the moved declaration that were found through the source's scope are qualified, such as `Source.Rate`.
-It refuses when it can't prove that the move keeps behavior, including static initialization order.
+It refuses when it can't prove that the move keeps behavior, for example when:
+
+- the source or the target has a static constructor, or a static initializer that is not a constant or whose conversion runs code;
+- the member would fill a slot of an interface that the target implements;
+- a `dynamic` operation uses the member's name, or is in the member;
+- an attribute is given the member's `nameof`, as test data attributes are, because they look for it in the type around them;
+- the compiler would choose a different overload, constructor, operator or conversion anywhere, such as when a private constructor is no longer accessible.
+
+It warns when a string literal equals the member's name.
+Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
+See [hazards](hazards.md) for why each known way to change behavior is ruled out.
 
 With `--widen-accessibility`, the moved member, and members of the source type that it uses, are widened to the least accessibility the move needs, and each is reported as an `accessibility-widened` warning.
 Without it, a move that needs wider accessibility is refused.
