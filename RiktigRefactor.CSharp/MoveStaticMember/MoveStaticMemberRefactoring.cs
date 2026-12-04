@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 
@@ -34,6 +35,11 @@ public static class MoveStaticMemberRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ConditionalSourceFiles.FindProblem(solution) is { } conditional)
+        {
+            return RefactoringResult.Refuse(conditional);
+        }
+
         var (plan, refusal) = await MoveStaticMemberPlanner.PlanAsync(solution, documentId, position, target, checkPreconditions: true, widenAccessibility, createTarget, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

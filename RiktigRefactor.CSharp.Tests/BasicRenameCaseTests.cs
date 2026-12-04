@@ -164,4 +164,20 @@ public class BasicRenameCaseTests
         => RenameCase.InDirectory("basic/using-alias")
             .RenameTo("Numbers")
             .RunAsync();
+
+    // The methods of LINQ do not look at the objects that hold the variables.
+    [Fact]
+    [Spec("C# spec §12.20.3.5 From, let, where, join and orderby clauses")]
+    public Task QueryVariableOfLinq()
+        => RenameCase.InDirectory("basic/query-variable-of-linq")
+            .RenameTo("number")
+            .RunAsync();
+
+    // Another member than the renamed one uses `value` and `field`.
+    [Fact]
+    [Spec("C# 14 The field keyword")]
+    public Task SetterWithFieldKeyword()
+        => RenameCase.InDirectory("basic/setter-with-field-keyword")
+            .RenameTo("Title")
+            .RunAsync();
 }

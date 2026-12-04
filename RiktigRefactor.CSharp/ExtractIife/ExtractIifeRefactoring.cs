@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -19,6 +20,11 @@ public static class ExtractIifeRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ConditionalSourceFiles.FindProblem(solution) is { } conditional)
+        {
+            return RefactoringResult.Refuse(conditional);
+        }
+
         var result = await ExtractInDocumentAsync(solution, documentId, selectedSpan, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
 
         // A file that several projects compile means something in each of them, so the change must be safe, and the same, in all.

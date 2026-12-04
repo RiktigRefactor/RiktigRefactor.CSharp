@@ -138,6 +138,15 @@ public class BindingVerifier
         }
 
         var oldId = SymbolIdentity.Describe(this._oldSolution, oldSymbol);
+        if (definition is IParameterSymbol { IsImplicitlyDeclared: true })
+        {
+            // `value` is declared by no token of that name, but has the location of its accessor or property.
+            var implicitMap = await GetChangeMapAsync(oldDocumentId, cancellationToken).ConfigureAwait(false);
+            return implicitMap.FindNewStart(sourceLocation.SourceSpan.Start) is { } start
+                ? SymbolIdentity.SourceId(definition, oldDocumentId, start)
+                : $"missing-declaration:{oldId}";
+        }
+
         var expectedName = this._renamedSymbolIdsToNewNames.GetValueOrDefault(oldId)
             ?? RenamedTypeNameIfConstructor(definition)
             ?? SymbolIdentity.DeclaringTokenText(definition);

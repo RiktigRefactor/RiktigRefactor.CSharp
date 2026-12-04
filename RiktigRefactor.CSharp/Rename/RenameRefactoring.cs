@@ -46,7 +46,9 @@ public static class RenameRefactoring
             return new RefactoringResult(RefactoringStatus.Success, [], [], []) { NewSolution = solution };
         }
 
-        var unmetPrecondition = await FindUnmetPreconditionAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
+        var compilation = await document.Project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
+        var unmetPrecondition = RenamePreconditions.FindQueryVariableInObject(compilation!, target, cancellationToken)
+            ?? await FindUnmetPreconditionAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
         if (unmetPrecondition is not null)
         {
             return RefactoringResult.Refuse(unmetPrecondition);
@@ -113,7 +115,8 @@ public static class RenameRefactoring
     }
 
     static async Task<RefusalReason?> FindUnmetPreconditionAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
-        => RenamePreconditions.FindExternalHierarchy(solution, target)
+        => ConditionalSourceFiles.FindProblem(solution)
+            ?? RenamePreconditions.FindExternalHierarchy(solution, target)
             ?? RenamePreconditions.FindRecognizedName(target, newName)
             ?? RenamePreconditions.FindParameterNamedInString(target, newName)
             ?? await RenamePreconditions.FindUnsafeAccessorAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)

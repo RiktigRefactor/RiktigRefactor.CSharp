@@ -172,4 +172,14 @@ public class ImplicitNameRenameCaseTests
         => RenameCase.InDirectory("implicit-name/unrelated-foreach")
             .RenameTo("MoveNext")
             .RunAsync();
+
+    // `let` passes an anonymous object to `Select`, with a property for each variable.
+    [Fact]
+    [Spec("C# spec §12.20.3.5 From, let, where, join and orderby clauses")]
+    public Task QueryVariableInObject()
+        => RenameCase.InDirectory("implicit-name/query-variable-in-object")
+            .RenameTo("number")
+            .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

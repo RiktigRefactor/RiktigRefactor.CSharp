@@ -63,6 +63,39 @@ public static class RenamePreconditions
         ["AppendFormatted"] = InterpolationKinds,
     };
 
+    /// <summary>
+    /// Refuses a query variable that the compiler makes a property of an anonymous object, as `let` does, when the object goes to methods that may look at it.
+    /// The methods of LINQ only pass it on.
+    /// </summary>
+    public static RefusalReason? FindQueryVariableInObject(Compilation compilation, ISymbol symbol, CancellationToken cancellationToken)
+    {
+        if (symbol is not IRangeVariableSymbol || symbol.DeclaringSyntaxReferences is not [var reference])
+        {
+            return null;
+        }
+
+        var declaration = reference.GetSyntax(cancellationToken);
+        var body = declaration.Ancestors().OfType<QueryExpressionSyntax>().First().DescendantNodes().OfType<QueryBodySyntax>().ToList();
+        var clauses = body.SelectMany(part => part.Clauses).ToList();
+        if (!clauses.Any(clause => clause is FromClauseSyntax or LetClauseSyntax or JoinClauseSyntax))
+        {
+            return null;
+        }
+
+        var model = compilation.GetSemanticModel(declaration.SyntaxTree);
+        var methods = clauses.Select(clause => model.GetQueryClauseInfo(clause, cancellationToken).OperationInfo.Symbol)
+            .Concat(body.Select(part => model.GetSymbolInfo(part.SelectOrGroup, cancellationToken).Symbol))
+            .Concat(clauses.OfType<OrderByClauseSyntax>().SelectMany(clause => clause.Orderings).Select(ordering => model.GetSymbolInfo(ordering, cancellationToken).Symbol));
+        var other = methods.FirstOrDefault(method => method is not null && method.ContainingType.ToDisplayString() is not ("System.Linq.Enumerable" or "System.Linq.Queryable" or "System.Linq.ParallelEnumerable"));
+        return other is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.NotRenameable,
+                $"The compiler makes `{symbol.Name}` a property of the objects it passes to `{other.ToDisplayString()}`, which may look at them.",
+                Ranges.FromSpan(declaration.SyntaxTree, declaration.Span),
+                null);
+    }
+
     /// <summary>Refuses when the declaration would gain or lose a meaning that its full name has for the compiler or the runtime.</summary>
     public static RefusalReason? FindRecognizedName(ISymbol symbol, string newName)
         => RecognizedNames.MayBeRecognized(symbol, newName)
