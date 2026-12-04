@@ -1,5 +1,7 @@
 # Make method static
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Make method static turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
 
 ```csharp
@@ -20,7 +22,7 @@ It refuses when it can't prove that every call keeps its behavior.
 Make the method at line 5, column 20 static, naming its receiver parameter `self`:
 
 ```shell
-riktig-cs make-method-static --workspace App.sln --file src/Order.cs --at 5:20 --receiver-name self
+riktig-cs make-method-static --workspace App.sln --file src/Order.cs --at 5:20 --receiver-name self --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

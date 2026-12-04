@@ -1,5 +1,7 @@
 # Inline function
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Inline function replaces one call of a static method with the expression the method returns.
 
 ```csharp
@@ -61,7 +63,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 Preview inlining the call whose name starts at line 12, column 19:
 
 ```shell
-riktig-cs inline-function --workspace App.sln --file src/Foo.cs --at 12:19
+riktig-cs inline-function --workspace App.sln --file src/Foo.cs --at 12:19 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

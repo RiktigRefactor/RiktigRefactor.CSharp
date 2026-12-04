@@ -1,5 +1,7 @@
 # Inline variable
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Inline variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
 The cursor can be on the declaration or on any use.
 
@@ -46,7 +48,7 @@ After inlining, it checks that the result compiles and that every name binds as 
 Preview inlining the variable at line 12, column 13:
 
 ```shell
-riktig-cs inline-variable --workspace App.sln --file src/Foo.cs --at 12:13
+riktig-cs inline-variable --workspace App.sln --file src/Foo.cs --at 12:13 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

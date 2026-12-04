@@ -54,6 +54,7 @@ public static class RefusalCodes
     public const string NotEquivalent = "not-equivalent";
     public const string MethodIdentityObservable = "method-identity-observable";
     public const string ParameterNameDiffers = "parameter-name-differs";
+    public const string ExperimentalRefactoring = "experimental-refactoring";
     public const string InternalVerificationFailed = "internal-verification-failed";
     public const string NonContiguousParameters = "non-contiguous-parameters";
     public const string ParameterAssigned = "parameter-assigned";

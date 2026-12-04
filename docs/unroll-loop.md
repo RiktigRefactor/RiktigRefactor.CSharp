@@ -1,5 +1,7 @@
 # Unroll loop
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Unroll loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration.
 
 ```csharp
@@ -61,7 +63,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 Unroll the loop whose header is at line 12, column 9:
 
 ```shell
-riktig-cs unroll-loop --workspace App.sln --file src/Foo.cs --at 12:9
+riktig-cs unroll-loop --workspace App.sln --file src/Foo.cs --at 12:9 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

@@ -1,5 +1,7 @@
 # Remove dead assignment
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Remove dead assignment deletes an assignment statement `name = value;`, or a declaration `T name = value;`, of a local variable that is never read.
 It only does so when evaluating the value has no effect and can't fail.
 
@@ -37,7 +39,7 @@ After deleting, it checks that the result compiles and that every name binds as 
 Preview removing the assignment whose target is at line 12, column 9:
 
 ```shell
-riktig-cs remove-dead-assignment --workspace App.sln --file src/Foo.cs --at 12:9
+riktig-cs remove-dead-assignment --workspace App.sln --file src/Foo.cs --at 12:9 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

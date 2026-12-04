@@ -1,5 +1,7 @@
 # Extract constant
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Extract constant moves a selected number, string, character or boolean literal to a new `private const` field, and writes the constant's name in its place.
 
 ```csharp
@@ -46,7 +48,7 @@ Mutable literals such as arrays are not supported.
 Extract the literal at line 12, columns 19 up to 24 into a constant named `Markup`, and replace the literal at line 20, columns 30 up to 35 too:
 
 ```shell
-riktig-cs extract-constant --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:24 --name Markup --also 20:30-20:35
+riktig-cs extract-constant --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:24 --name Markup --also 20:30-20:35 --experimental
 ```
 
 `--also` can be repeated.

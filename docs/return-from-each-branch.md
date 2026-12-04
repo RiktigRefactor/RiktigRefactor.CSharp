@@ -1,5 +1,7 @@
 # Return from each branch
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Return from each branch turns the assignments at the ends of an `if` / `else if` / `else` chain into `return` statements, when the statement right after the chain returns the assigned variable.
 
 ```csharp
@@ -67,7 +69,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 Preview the change with the cursor on the variable at line 14, column 16:
 
 ```shell
-riktig-cs return-from-each-branch --workspace App.sln --file src/Foo.cs --at 14:16
+riktig-cs return-from-each-branch --workspace App.sln --file src/Foo.cs --at 14:16 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

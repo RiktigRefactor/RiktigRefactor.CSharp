@@ -35,7 +35,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
 
-✅ available · 🚧 in development · ⚪ prototype: may change behavior
+✅ available · 🚧 in development · ⚪ experimental: may change behavior, and needs `--experimental`
 
 <!-- toc -->
 ## Contents

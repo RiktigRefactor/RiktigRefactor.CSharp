@@ -1,5 +1,7 @@
 # Introduce guard clause
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Introduce guard clause inverts an `if` that has no `else` and is the last statement of a body, so it leaves early, and un-nests what was its body.
 
 ```csharp
@@ -71,7 +73,7 @@ Both are refused with `no-guard-form` for now.
 Preview the change with the cursor on the `if` at line 12, column 9:
 
 ```shell
-riktig-cs introduce-guard-clause --workspace App.sln --file src/Foo.cs --at 12:9
+riktig-cs introduce-guard-clause --workspace App.sln --file src/Foo.cs --at 12:9 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

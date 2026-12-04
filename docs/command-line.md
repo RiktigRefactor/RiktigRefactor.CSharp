@@ -14,6 +14,9 @@ Positions are 1-based, and columns count Unicode scalar values.
 
 - `--apply` writes the changes to disk.
 - `--json` prints the result using the shared protocol, without the diff.
+- `--experimental` is needed to run any refactoring other than `rename`, `extract-iife` and `move-static-member`.
+  The others are experimental: they have tests, but have not been shown to keep behavior in every case they accept.
+  Without the option they are refused with `experimental-refactoring`.
 - `--allow-caller-info-changes` (every command except `rename`) makes a change that would pass a different value to a `[CallerFilePath]`, `[CallerMemberName]` or `[CallerArgumentExpression]` parameter, and reports each such call as a `caller-info-changed` warning.
   Without it, such a change is refused with `caller-info`.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.

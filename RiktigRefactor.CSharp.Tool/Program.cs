@@ -324,6 +324,12 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
     cancellationToken));
 
 var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
+List<Command> provenCommands = [renameCommand, extractIifeCommand, moveStaticMemberCommand];
+foreach (var command in rootCommand.Subcommands.Except(provenCommands))
+{
+    ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
+}
+
 var parseResult = rootCommand.Parse(args);
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

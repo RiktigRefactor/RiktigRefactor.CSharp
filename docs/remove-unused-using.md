@@ -1,5 +1,7 @@
 # Remove unused using
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Remove unused using deletes a `using` directive that the compiler reports as unnecessary.
 It works on namespace directives, alias directives and `using static` directives.
 
@@ -33,7 +35,7 @@ It deletes the directive's whole line.
 Remove the `using` directive at line 3, column 1:
 
 ```shell
-riktig-cs remove-unused-using --workspace App.sln --file src/Foo.cs --at 3:1
+riktig-cs remove-unused-using --workspace App.sln --file src/Foo.cs --at 3:1 --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

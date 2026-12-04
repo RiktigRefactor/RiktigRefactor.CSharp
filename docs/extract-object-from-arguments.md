@@ -1,5 +1,7 @@
 # Extract object from arguments
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Extract object from arguments (also called introduce parameter object) groups some of a method's parameters into a new record, and passes the record instead.
 
 ```csharp
@@ -60,7 +62,7 @@ A lambda or local function in the body that uses a grouped parameter reads the r
 Group `x` and `y` of the method at line 12, column 16 into a new record `Point`:
 
 ```shell
-riktig-cs extract-object-from-arguments --workspace App.sln --file src/Foo.cs --at 12:16 --parameters x y --type-name Point
+riktig-cs extract-object-from-arguments --workspace App.sln --file src/Foo.cs --at 12:16 --parameters x y --type-name Point --experimental
 ```
 
 Add `--parameter-name` to name the new parameter, and `--allow-caller-info-changes` to accept changes to caller information.

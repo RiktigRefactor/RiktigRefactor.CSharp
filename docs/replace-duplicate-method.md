@@ -1,5 +1,7 @@
 # Replace duplicate method with call
 
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
 Replace duplicate method with call takes two methods that are identical after binding, retargets every reference to the duplicate to the method to keep, and deletes the duplicate.
 
 ```csharp
@@ -37,7 +39,7 @@ A duplicate that code outside the workspace could use is reported as a `visible-
 Replace the method at line 12, column 23 with the identical one at line 5, column 23:
 
 ```shell
-riktig-cs replace-duplicate-method --workspace App.sln --file src/Order.cs --at 12:23 --keep-file src/Pricing.cs --keep-at 5:23
+riktig-cs replace-duplicate-method --workspace App.sln --file src/Order.cs --at 12:23 --keep-file src/Pricing.cs --keep-at 5:23 --experimental
 ```
 
 `--file` and `--at` name the duplicate, which is deleted; `--keep-file` (by default the same file) and `--keep-at` name the method to keep.

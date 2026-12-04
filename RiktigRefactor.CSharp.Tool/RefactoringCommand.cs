@@ -81,6 +81,12 @@ public static class RefactoringCommand
         return ExitSuccess;
     }
 
+    /// <summary>Prints a refusal that was decided without loading the workspace.</summary>
+    public static Task WriteRefusalAsync(RefactoringResult refusal, bool json, TextWriter standardOutput, TextWriter standardError)
+        => json
+            ? standardOutput.WriteLineAsync(JsonSerializer.Serialize(refusal, JsonOptions))
+            : WriteReasonsAsync(refusal, standardError);
+
     /// <summary>The document at <paramref name="file"/>; throws <see cref="ArgumentException"/> if the workspace has none.</summary>
     public static Document FindDocument(Solution solution, string file)
     {
@@ -110,15 +116,7 @@ public static class RefactoringCommand
         TextWriter standardError,
         CancellationToken cancellationToken)
     {
-        foreach (var reason in result.Reasons)
-        {
-            await standardError.WriteLineAsync($"Refused ({reason.Code}): {reason.Message}{Describe(reason.Location)}").ConfigureAwait(false);
-            if (reason.Suggestion is not null)
-            {
-                await standardError.WriteLineAsync($"  {reason.Suggestion}").ConfigureAwait(false);
-            }
-        }
-
+        await WriteReasonsAsync(result, standardError).ConfigureAwait(false);
         foreach (var warning in result.Warnings)
         {
             await standardError.WriteLineAsync($"Warning ({warning.Code}): {warning.Message}{Describe(warning.Location)}").ConfigureAwait(false);
@@ -140,6 +138,18 @@ public static class RefactoringCommand
         {
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
             await standardOutput.WriteAsync(UnifiedDiff.FormatNewFile(DisplayPath(newDocument), newText)).ConfigureAwait(false);
+        }
+    }
+
+    static async Task WriteReasonsAsync(RefactoringResult result, TextWriter standardError)
+    {
+        foreach (var reason in result.Reasons)
+        {
+            await standardError.WriteLineAsync($"Refused ({reason.Code}): {reason.Message}{Describe(reason.Location)}").ConfigureAwait(false);
+            if (reason.Suggestion is not null)
+            {
+                await standardError.WriteLineAsync($"  {reason.Suggestion}").ConfigureAwait(false);
+            }
         }
     }
 
