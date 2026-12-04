@@ -663,4 +663,14 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The attribute also takes its options as a number; 32 is `Synchronized`.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.MethodImplAttribute")]
+    public Task SynchronizedAsNumber()
+        => MoveStaticMemberCase.InDirectory("refuse/synchronized-as-number")
+            .MoveTo("Target")
+            .ExpectRefusal("lock-on-type")
+            .NaiveShouldFail()
+            .RunAsync();
 }

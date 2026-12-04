@@ -16,8 +16,6 @@ namespace RiktigRefactor.CSharp.MoveStaticMember;
 /// </summary>
 public class MoveStaticMemberPlanner
 {
-    const int MethodImplSynchronized = 0x20;
-
     readonly Solution _solution;
     readonly ISymbol _member;
     readonly INamedTypeSymbol _source;
@@ -262,6 +260,11 @@ public class MoveStaticMemberPlanner
             return Refuse(RefusalCodes.InvalidTarget, "An extension method can only move to a top-level static class, and not when its name is looked up by pattern.", location, null);
         }
 
+        if (RecognizedNames.MayBeRecognized(this._member, this._member.Name) || RecognizedNames.MayBeRecognized(this._target, this._target.Name))
+        {
+            return Refuse(RefusalCodes.NotMovable, $"The compiler or the runtime may recognize `{this._source.Name}`, `{this._target.Name}` or `{this._member.Name}` by its full name.", location, null);
+        }
+
         if (this._member.Name == "Main" && this._member is IMethodSymbol)
         {
             return Refuse(RefusalCodes.NotMovable, "`Main` may be the program's entry point, which is found by its containing type.", location, null);
@@ -305,10 +308,14 @@ public class MoveStaticMemberPlanner
 
     RefusalReason? FindLockOnType()
     {
-        var isSynchronized = this._member.GetAttributes().Any(attribute =>
-            attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.MethodImplAttribute"
-            && attribute.ConstructorArguments is [{ Value: int options }, ..]
-            && (options & MethodImplSynchronized) != 0);
+        IEnumerable<IMethodSymbol?> methods = this._member switch
+        {
+            IMethodSymbol method => [method],
+            IPropertySymbol property => [property.GetMethod, property.SetMethod],
+            IEventSymbol @event => [@event.AddMethod, @event.RemoveMethod],
+            _ => [],
+        };
+        var isSynchronized = methods.Any(method => method is not null && method.MethodImplementationFlags.HasFlag(System.Reflection.MethodImplAttributes.Synchronized));
         var locksType = this._declaration.DescendantNodes().OfType<LockStatementSyntax>().Any(statement => statement.Expression is TypeOfExpressionSyntax);
         return isSynchronized || locksType
             ? Refuse(RefusalCodes.LockOnType, "The member locks on its type object, which would change.", this._member.Locations[0], null)
