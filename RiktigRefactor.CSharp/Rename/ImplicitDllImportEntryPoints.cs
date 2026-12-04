@@ -28,7 +28,7 @@ public static class ImplicitDllImportEntryPoints
             var document = explicitSolution.GetDocument(reference.SyntaxTree);
             var declaration = await reference.GetSyntaxAsync(cancellationToken).ConfigureAwait(false);
             var model = await document!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-            var dllImport = FindDllImportAttribute((MethodDeclarationSyntax)declaration, model!, cancellationToken);
+            var dllImport = FindDllImportAttribute(AttributeListsOf(declaration), model!, cancellationToken);
             if (dllImport is null || HasExplicitEntryPoint(dllImport))
             {
                 continue;
@@ -47,10 +47,17 @@ public static class ImplicitDllImportEntryPoints
         return (explicitSolution, explicitSymbol);
     }
 
-    static AttributeSyntax? FindDllImportAttribute(MethodDeclarationSyntax declaration, SemanticModel model, CancellationToken cancellationToken)
+    static SyntaxList<AttributeListSyntax> AttributeListsOf(SyntaxNode declaration) => declaration switch
+    {
+        MethodDeclarationSyntax method => method.AttributeLists,
+        LocalFunctionStatementSyntax localFunction => localFunction.AttributeLists,
+        _ => default,
+    };
+
+    static AttributeSyntax? FindDllImportAttribute(SyntaxList<AttributeListSyntax> attributeLists, SemanticModel model, CancellationToken cancellationToken)
     {
         var dllImportType = model.Compilation.GetTypeByMetadataName("System.Runtime.InteropServices.DllImportAttribute");
-        return declaration.AttributeLists
+        return attributeLists
             .SelectMany(list => list.Attributes)
             .FirstOrDefault(attribute => SymbolEqualityComparer.Default.Equals(
                 model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType,

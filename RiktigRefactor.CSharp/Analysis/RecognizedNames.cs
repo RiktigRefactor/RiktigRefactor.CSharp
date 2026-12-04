@@ -1,0 +1,41 @@
+using Microsoft.CodeAnalysis;
+
+namespace RiktigRefactor.CSharp.Analysis;
+
+/// <summary>
+/// Names the compiler or the runtime gives a meaning wherever they are declared, without any reference to them.
+/// The compiler finds attributes such as <c>[Conditional]</c>, and types such as <c>System.Threading.Lock</c>, by their full name, also when the workspace declares them.
+/// </summary>
+public static class RecognizedNames
+{
+    static readonly string[] NamespacesWithRecognizedTypes = ["System", "Microsoft.CodeAnalysis", "Microsoft.CSharp", "Microsoft.VisualBasic"];
+
+    /// <summary>The method that a destructor is compiled to, and that the destructors of derived types call.</summary>
+    const string Finalizer = "Finalize";
+
+    /// <summary>True if the compiler or the runtime may recognize a type with this qualified name, or a member of it.</summary>
+    public static bool MayBeRecognized(string qualifiedName)
+        => NamespacesWithRecognizedTypes.Any(recognized => qualifiedName == recognized || qualifiedName.StartsWith(recognized + ".", StringComparison.Ordinal));
+
+    /// <summary>True if <paramref name="symbol"/> is a namespace, type or member that the compiler or the runtime may recognize by its full name, now or when it is named <paramref name="newName"/>.</summary>
+    public static bool MayBeRecognized(ISymbol symbol, string newName)
+    {
+        if (symbol is not INamespaceOrTypeSymbol && symbol.ContainingType is null)
+        {
+            return false;
+        }
+
+        if (symbol is not INamespaceOrTypeSymbol && (symbol.Name == Finalizer || newName == Finalizer))
+        {
+            return true;
+        }
+
+        if (symbol is ITypeParameterSymbol)
+        {
+            return false;
+        }
+
+        var container = symbol.ContainingNamespace is { IsGlobalNamespace: false } containing ? containing.ToDisplayString() + "." : string.Empty;
+        return MayBeRecognized(container + symbol.Name) || MayBeRecognized(container + newName);
+    }
+}

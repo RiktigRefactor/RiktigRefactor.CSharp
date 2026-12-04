@@ -28,4 +28,13 @@ public class InteropRenameCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A local function can be a `[DllImport]` method too.
+    [Fact]
+    [Spec("C# 9 Attributes on local functions")]
+    public Task DllimportLocalFunction()
+        => RenameCase.InDirectory("interop/dllimport-local-function")
+            .RenameTo("MeasureText")
+            .NaiveShouldFail()
+            .RunAsync();
 }

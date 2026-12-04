@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Rename;
+using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
@@ -45,21 +46,10 @@ public static class RenameRefactoring
             return new RefactoringResult(RefactoringStatus.Success, [], [], []) { NewSolution = solution };
         }
 
-        var earlyRefusal = RenamePreconditions.FindExternalHierarchy(solution, target)
-            ?? RenamePreconditions.FindParameterNamedInString(target, unescapedNewName)
-            ?? await RenamePreconditions.FindUnsafeAccessorAsync(solution, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false)
-            ?? await DynamicAccess.FindAsync(solution, [oldName, unescapedNewName], cancellationToken).ConfigureAwait(false);
-        if (earlyRefusal is not null)
+        var unmetPrecondition = await FindUnmetPreconditionAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
+        if (unmetPrecondition is not null)
         {
-            return RefactoringResult.Refuse(earlyRefusal);
-        }
-
-        var preprocessorRefusal = await FindPreprocessorConflictAsync(solution, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false)
-            ?? await RenamePreconditions.FindPatternBasedUseAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false)
-            ?? await RenamePreconditions.FindGeneratedCodeUseAsync(solution, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
-        if (preprocessorRefusal is not null)
-        {
-            return RefactoringResult.Refuse(preprocessorRefusal);
+            return RefactoringResult.Refuse(unmetPrecondition);
         }
 
         var originalSolution = solution;
@@ -83,6 +73,7 @@ public static class RenameRefactoring
         var options = new SymbolRenameOptions(RenameOverloads: false, RenameInStrings: false, RenameInComments: false, RenameFile: false);
         var newSolution = await Renamer.RenameSymbolAsync(solution, target, options, unescapedNewName, cancellationToken).ConfigureAwait(false);
         newSolution = await CapturedStaticMemberReferences.QualifyAsync(solution, newSolution, target, newName, cancellationToken).ConfigureAwait(false);
+        newSolution = await ParsedAgainAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
 
         var errorsAfter = await ErrorCountsAsync(newSolution, cancellationToken).ConfigureAwait(false);
         var newErrors = errorsAfter.Where(pair => pair.Value > errorsBefore.GetValueOrDefault(pair.Key)).Select(pair => pair.Key).ToList();
@@ -119,6 +110,33 @@ public static class RenameRefactoring
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
         return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution };
+    }
+
+    static async Task<RefusalReason?> FindUnmetPreconditionAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
+        => RenamePreconditions.FindExternalHierarchy(solution, target)
+            ?? RenamePreconditions.FindRecognizedName(target, newName)
+            ?? RenamePreconditions.FindParameterNamedInString(target, newName)
+            ?? await RenamePreconditions.FindUnsafeAccessorAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await DynamicAccess.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
+            ?? await FindPreprocessorConflictAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await RenamePreconditions.FindPatternBasedUseAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await RenamePreconditions.FindGeneratedCodeUseAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>
+    /// Roslyn changes the syntax tree, and the same text can be parsed as another tree: `field`, `not` or `_` is a name in one and a keyword in the other.
+    /// Everything after this checks what the compiler will read from the files.
+    /// </summary>
+    static async Task<Solution> ParsedAgainAsync(Solution solution, Solution newSolution, CancellationToken cancellationToken)
+    {
+        var parsed = newSolution;
+        foreach (var documentId in newSolution.GetChanges(solution).GetProjectChanges().SelectMany(changes => changes.GetChangedDocuments()))
+        {
+            var text = await newSolution.GetDocument(documentId)!.GetTextAsync(cancellationToken).ConfigureAwait(false);
+            var withoutTree = SourceText.From(text.ToString(), text.Encoding, text.ChecksumAlgorithm);
+            parsed = parsed.WithDocumentText(documentId, withoutTree, PreservationMode.PreserveIdentity);
+        }
+
+        return parsed;
     }
 
     static async Task<RefusalReason?> FindUnnamedChangeAsync(Solution solution, Solution newSolution, CancellationToken cancellationToken)

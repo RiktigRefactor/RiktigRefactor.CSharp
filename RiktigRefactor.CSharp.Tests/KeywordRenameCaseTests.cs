@@ -22,4 +22,44 @@ public class KeywordRenameCaseTests
             .ExpectRefusal("invalid-identifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // In a property, `field` is the property's own field.
+    [Fact]
+    [Spec("C# 14 The field keyword")]
+    public Task Field()
+        => RenameCase.InDirectory("keyword/field")
+            .RenameTo("field")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In a switch expression, `_` matches everything.
+    [Fact]
+    [Spec("C# spec §11.2.7 Discard pattern")]
+    public Task Discard()
+        => RenameCase.InDirectory("keyword/discard")
+            .RenameTo("_")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `is not lives` compares with the constant instead of declaring a variable of the type.
+    [Fact]
+    [Spec("C# 9 Pattern combinators")]
+    public Task Not()
+        => RenameCase.InDirectory("keyword/not")
+            .RenameTo("not")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `global::` starts at the global namespace, whatever aliases there are.
+    [Fact]
+    [Spec("C# spec §14.8.1 Qualified alias member")]
+    public Task Global()
+        => RenameCase.InDirectory("keyword/global")
+            .RenameTo("global")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

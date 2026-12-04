@@ -63,6 +63,16 @@ public static class RenamePreconditions
         ["AppendFormatted"] = InterpolationKinds,
     };
 
+    /// <summary>Refuses when the declaration would gain or lose a meaning that its full name has for the compiler or the runtime.</summary>
+    public static RefusalReason? FindRecognizedName(ISymbol symbol, string newName)
+        => RecognizedNames.MayBeRecognized(symbol, newName)
+            ? new RefusalReason(
+                RefusalCodes.NotRenameable,
+                $"The compiler or the runtime may recognize `{symbol.ToDisplayString()}` by its full name, or would when it is named `{newName}`.",
+                null,
+                null)
+            : null;
+
     /// <summary>
     /// Refuses when the member overrides or implements a member declared outside the workspace.
     /// Renaming it would silently stop it from overriding or implementing that member.
