@@ -19,9 +19,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-1](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-1-capture-hiding-and-overloads): Capture, hiding and overloads
 
-- Rename: **Refused** by `BindingVerifier`, which re-binds every name in the solution.
+- Rename: **Refused** by `BindingVerifier`, which re-binds every name in the solution, as the compiler will read it from the changed files: names such as `field`, `not` and `_` are keywords in some places.
   Qualifying a name repairs some captures.
-  Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`.
+  Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`, `keyword/field`, `keyword/discard`, `keyword/not`, `keyword/global`.
 - Extract IIFE: **Refused** by `IifeVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
   Cases: `refuse/variable-named-this`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
@@ -47,8 +47,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
-- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, and by `DispatchVerifier`, which compares the entry point.
-  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`.
+- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, and by `DispatchVerifier`, which compares the entry point.
+  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`.
 - Extract IIFE: **Cannot arise** because the extraction declares no member.
 - Move static member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move.
   Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`.
@@ -110,17 +110,17 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-11-copies-of-values): Copies of values
 
 - Rename: **Cannot arise** because no variable is added or removed.
-- Extract IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `ref` variables, variables whose address is taken, `this` of a struct, and struct variables that a member may mutate.
-  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`.
+- Extract IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `ref` variables, variables whose address is taken and `this` of a struct. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns and indices call members too.
+  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`.
 - Move static member: **Cannot arise** because a static field is one variable wherever it is declared.
   A readonly field that a static constructor mutates is refused under H-14.
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
 - Rename: **Cannot arise** because no expression changes.
-- Extract IIFE: **Refused** where the identity can change, which is for constant strings (H-9).
+- Extract IIFE: **Refused** where the identity can change: for constant strings (H-9), and for lambdas and local functions that use `this`, whose delegates are equal when they capture nothing else.
   Other expressions in the selection create their objects as often as before.
-  Cases: `refuse/constant-string-in-constant-concatenation`.
+  Cases: `refuse/constant-string-in-constant-concatenation`, `refuse/delegate-that-captures-this`.
 - Move static member: **Cannot arise** because the compiler caches the delegate of a lambda or method group per place in the code, and the code is still in one place.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-13-lifetime): Lifetime
@@ -153,8 +153,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Extract IIFE: **Refused** for `await` and `yield`, which can't suspend the method from inside the lambda.
   A `lock` around the selection is held by the same thread.
   Cases: `refuse/await-in-selection`.
-- Move static member: **Refused** for a lock on the type the member is in.
-  Cases: `refuse/lock-on-type`.
+- Move static member: **Refused** for a lock on the type the member is in, also by `[MethodImpl]`.
+  Cases: `refuse/lock-on-type`, `refuse/synchronized-as-number`.
 
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
@@ -192,3 +192,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Move static member: **Limitation** see [the container is visible](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#moved-members-the-container-is-visible) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
   Other caller information is refused by `CallerInfoChanges`.
   Cases: `refuse/create-target-caller-file-path`.
+
+## Adversarial passes
+
+A pass is made by a different model than the one that wrote the checks, which sees the specification and the built tool, but not the source, the tests or this page.
+
+| Date | Attacks | Found |
+|---|--:|---|
+| 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
