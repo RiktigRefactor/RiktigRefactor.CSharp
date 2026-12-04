@@ -88,7 +88,7 @@ public class StatementsExtractIifeCaseTests
 
     // The local stays a constant in the lambda, so the compiler still joins the strings into the interned one.
     [Fact]
-    [Spec("C# spec §12.25 Constant expressions")]
+    [Spec("C# spec §12.26 Constant expressions")]
     public Task ConstantLocalUsedInside()
         => ExtractIifeCase.InDirectory("statements/constant-local-used-inside")
 

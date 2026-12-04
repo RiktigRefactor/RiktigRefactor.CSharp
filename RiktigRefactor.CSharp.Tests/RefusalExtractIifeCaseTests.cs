@@ -235,7 +235,7 @@ public class RefusalExtractIifeCaseTests
 
     // The sum is a constant too.
     [Fact]
-    [Spec("C# spec §12.25 Constant expressions")]
+    [Spec("C# spec §12.26 Constant expressions")]
     public Task ConstantSumArgumentOfDynamicCall()
         => ExtractIifeCase.InDirectory("refuse/constant-sum-argument-of-dynamic-call")
             .ExpectRefusal("target-typed-expression")
@@ -244,7 +244,7 @@ public class RefusalExtractIifeCaseTests
 
     // The compiler joins constant strings into one interned string, and a call's result is joined at run time into another object.
     [Fact]
-    [Spec("C# spec §12.25 Constant expressions")]
+    [Spec("C# spec §12.26 Constant expressions")]
     public Task ConstantStringInConstantConcatenation()
         => ExtractIifeCase.InDirectory("refuse/constant-string-in-constant-concatenation")
             .ExpectRefusal("target-typed-expression")
@@ -261,7 +261,7 @@ public class RefusalExtractIifeCaseTests
 
     // The method changes the variable through a pointer, which the lambda's copy would not see.
     [Fact]
-    [Spec("C# spec §23.6.5 The address-of operator")]
+    [Spec("C# spec §24.6.5 The address-of operator")]
     public Task AddressStoredInField()
         => ExtractIifeCase.InDirectory("refuse/address-stored-in-field")
             .ExpectRefusal("ref-or-pointer-across-boundary")
@@ -296,7 +296,7 @@ public class RefusalExtractIifeCaseTests
 
     // The lambda would have two parameters with the same name.
     [Fact]
-    [Spec("C# spec §12.21.3 Anonymous function parameters")]
+    [Spec("C# spec §12.22.2 Anonymous function signatures")]
     public Task VariableNamedThis()
         => ExtractIifeCase.InDirectory("refuse/variable-named-this")
             .ExpectRefusal("would-introduce-errors")
@@ -332,7 +332,7 @@ public class RefusalExtractIifeCaseTests
 
     // `^1` calls `Length`, which changes the variable.
     [Fact]
-    [Spec("C# 8 Implicit Index support")]
+    [Spec("C# feature: implicit index support")]
     public Task StructChangedByIndexFromEnd()
         => ExtractIifeCase.InDirectory("refuse/struct-changed-by-index-from-end")
             .ExpectRefusal("struct-mutation-possible")
@@ -350,7 +350,7 @@ public class RefusalExtractIifeCaseTests
 
     // Unsubscribing needs a delegate equal to the one that subscribed.
     [Fact]
-    [Spec("C# spec §12.12.9 Delegate equality operators")]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
     public Task DelegateThatCapturesThis()
         => ExtractIifeCase.InDirectory("refuse/delegate-that-captures-this")
             .ExpectRefusal("captured-variable")
@@ -386,7 +386,7 @@ public class RefusalExtractIifeCaseTests
 
     // The `ref struct` still refers to the variable that the lambda would only have a copy of.
     [Fact]
-    [Spec("C# 11 ref fields")]
+    [Spec("C# feature: ref fields")]
     public Task ReferenceKeptInRefStruct()
         => ExtractIifeCase.InDirectory("refuse/reference-kept-in-ref-struct")
             .ExpectRefusal("ref-or-pointer-across-boundary")
@@ -395,7 +395,7 @@ public class RefusalExtractIifeCaseTests
 
     // The variable is read only through another name for it.
     [Fact]
-    [Spec("C# spec §13.6.2.4 Ref local variable declarations")]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
     public Task VariableWithRefLocal()
         => ExtractIifeCase.InDirectory("refuse/variable-with-ref-local")
             .ExpectRefusal("ref-or-pointer-across-boundary")

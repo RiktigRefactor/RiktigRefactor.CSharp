@@ -17,7 +17,8 @@ Extract IIFE cases work the same way under `RiktigRefactor.CSharp.Tests/Cases/Ex
 Make method static, Move static member and Convert static method to instance method cases work the same way under `Cases/MakeMethodStatic/`, `Cases/MoveStaticMember/` and `Cases/ConvertToInstanceMethod/`, with one `[Fact]` per case in the matching `*CaseTests.cs` class using its `*Case` record, and the member marked with the cursor `/*|*/`.
 Replace duplicate method with call cases work the same way under `Cases/ReplaceDuplicateMethod/`, with one `[Fact]` per case in `ReplaceDuplicateMethodCaseTests` using `ReplaceDuplicateMethodCase`, the method to keep marked with `/*keep*/` and the duplicate with the cursor `/*|*/`, each on its declaration or a reference.
 Refactorings other than Rename and Extract IIFE rewrite code through `Rewriting/RewrittenSolution`, which maps original text through the edits so `RewriteVerifier` can check every name, and share `CaseRunner` in the tests.
-Every input and expected file set is a complete program that throws if its behavior is wrong.
+Every input and expected file set is a complete program; its output, exit code and unhandled exception must be the same before and after, so print what the case is about.
+`EveryPlaceTests` tries the proven refactorings at a sample of the places in larger programs under `Cases/EveryPlace/`; run it with `RIKTIG_EVERY_PLACE=1` to try all of them after changing one of these refactorings.
 To create the `expected/` directory for a new case, run the tests once with `RIKTIG_WRITE_EXPECTED=1`, then read the output and confirm it is correct and behavior-preserving before keeping it.
 Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect the problem.
 

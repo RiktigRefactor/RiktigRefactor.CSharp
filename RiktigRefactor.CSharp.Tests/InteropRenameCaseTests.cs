@@ -31,7 +31,7 @@ public class InteropRenameCaseTests
 
     // A local function can be a `[DllImport]` method too.
     [Fact]
-    [Spec("C# 9 Attributes on local functions")]
+    [Spec("C# feature: attributes on local functions")]
     public Task DllimportLocalFunction()
         => RenameCase.InDirectory("interop/dllimport-local-function")
             .RenameTo("MeasureText")

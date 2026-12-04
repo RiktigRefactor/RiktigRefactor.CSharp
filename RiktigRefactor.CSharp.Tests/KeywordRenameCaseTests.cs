@@ -25,7 +25,7 @@ public class KeywordRenameCaseTests
 
     // In a property, `field` is the property's own field.
     [Fact]
-    [Spec("C# 14 The field keyword")]
+    [Spec("C# feature: field-backed properties")]
     public Task Field()
         => RenameCase.InDirectory("keyword/field")
             .RenameTo("field")
@@ -45,7 +45,7 @@ public class KeywordRenameCaseTests
 
     // `is not lives` compares with the constant instead of declaring a variable of the type.
     [Fact]
-    [Spec("C# 9 Pattern combinators")]
+    [Spec("C# feature: pattern combinators")]
     public Task Not()
         => RenameCase.InDirectory("keyword/not")
             .RenameTo("not")
@@ -55,7 +55,7 @@ public class KeywordRenameCaseTests
 
     // `global::` starts at the global namespace, whatever aliases there are.
     [Fact]
-    [Spec("C# spec §14.8.1 Qualified alias member")]
+    [Spec("C# spec §14.9 Qualified alias member")]
     public Task Global()
         => RenameCase.InDirectory("keyword/global")
             .RenameTo("global")

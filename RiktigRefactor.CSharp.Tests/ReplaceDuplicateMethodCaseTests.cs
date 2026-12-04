@@ -166,7 +166,7 @@ public class ReplaceDuplicateMethodCaseTests
             .RunAsync();
 
     [Fact]
-    [Spec("C# spec §12.12.9 Delegate equality operators")]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
     public Task DelegatesCompared()
         => ReplaceDuplicateMethodCase.InDirectory("refuse/delegates-compared")
             .ExpectRefusal("method-identity-observable")
