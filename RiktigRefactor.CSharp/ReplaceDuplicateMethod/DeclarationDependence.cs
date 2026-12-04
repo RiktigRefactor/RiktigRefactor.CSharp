@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -21,7 +22,7 @@ public static class DeclarationDependence
             {
                 IInvocationOperation { TargetMethod: { Name: "GetCurrentMethod", ContainingType: var type } } when type.ToDisplayString() == "System.Reflection.MethodBase"
                     => "The body reflects on the method it is in.",
-                IDelegateCreationOperation creation when MayBeCached(creation) && !IsPassedToEnumerable(creation)
+                IDelegateCreationOperation creation when MayBeCached(creation) && !DelegateIdentity.IsPassedToEnumerable(creation)
                     => "The body creates a delegate that the compiler may cache for each method, so callers could see two delegates become one.",
                 _ => null,
             };
@@ -57,9 +58,4 @@ public static class DeclarationDependence
 
     static bool IsDeclaredInside(ISymbol symbol, Microsoft.CodeAnalysis.Text.TextSpan span)
         => symbol.Locations.All(location => location.IsInSource && span.Contains(location.SourceSpan));
-
-    /// <summary>The LINQ to Objects operators use a delegate without comparing it or handing it out.</summary>
-    static bool IsPassedToEnumerable(IDelegateCreationOperation creation)
-        => creation.Parent is IArgumentOperation { Parent: IInvocationOperation invocation }
-            && invocation.TargetMethod.ContainingType.ToDisplayString() == "System.Linq.Enumerable";
 }

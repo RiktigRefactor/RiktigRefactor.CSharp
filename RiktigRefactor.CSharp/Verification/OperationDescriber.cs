@@ -82,6 +82,7 @@ public class OperationDescriber(
     public string Describe(ISymbol? symbol) => symbol switch
     {
         null => "none",
+        IFieldSymbol { ContainingType.IsTupleType: true } element => $"tuple element {(element.CorrespondingTupleField ?? element).Name}",
         ITypeSymbol type => Describe(type),
         IMethodSymbol method => $"{DescribeDeclaration(method)}<{string.Join(',', method.TypeArguments.Select(Describe))}>{DescribeTypeArgumentsOfContainer(method)}",
         _ => DescribeDeclaration(symbol) + DescribeTypeArgumentsOfContainer(symbol),

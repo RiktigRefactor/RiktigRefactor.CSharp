@@ -21,7 +21,38 @@ public static class IifePreconditions
             ?? FindExpressionProblem(model, plan, cancellationToken)
             ?? FindStatementProblem(plan)
             ?? FindVariableProblem(model, plan, cancellationToken)
+            ?? FindComparableDelegate(model, plan, cancellationToken)
             ?? FindUnmovableOperation(model, plan, cancellationToken);
+
+    /// <summary>
+    /// The delegate of a lambda that uses only `this` is equal to another made by the same code, which unsubscribing an event relies on.
+    /// In the extracted lambda it would capture the `@this` parameter, and each call has its own.
+    /// </summary>
+    static RefusalReason? FindComparableDelegate(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    {
+        var lambda = IifePlanner.Operations(model, plan.Selection, cancellationToken)
+            .OfType<IInstanceReferenceOperation>()
+            .Where(reference => reference.ReferenceKind == InstanceReferenceKind.ContainingTypeInstance)
+            .Select(FindFunctionWithIdentity)
+            .FirstOrDefault(function => function is not null);
+        return lambda is null
+            ? null
+            : Refuse(RefusalCodes.CapturedVariable, $"`{Truncate(lambda.Syntax)}` captures `this`, and delegates made from it would no longer be equal to each other.", lambda.Syntax, null);
+    }
+
+    static IOperation? FindFunctionWithIdentity(IInstanceReferenceOperation reference)
+    {
+        for (IOperation? operation = reference; operation is not null; operation = operation.Parent)
+        {
+            var isFunction = operation is ILocalFunctionOperation || (operation is IAnonymousFunctionOperation && !(operation.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation)));
+            if (isFunction)
+            {
+                return operation;
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>The last check, so that everything with a more specific reason is refused with that one.</summary>
     static RefusalReason? FindUnmovableOperation(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
@@ -116,7 +147,7 @@ public static class IifePreconditions
         AccessorDeclarationSyntax or AccessorListSyntax or ArrowExpressionClauseSyntax or ConstructorInitializerSyntax or PrimaryConstructorBaseTypeSyntax or BaseListSyntax => true,
         EqualsValueClauseSyntax clause => clause.Parent is VariableDeclaratorSyntax or PropertyDeclarationSyntax,
         VariableDeclaratorSyntax or VariableDeclarationSyntax or ElseClauseSyntax or CatchClauseSyntax or CatchFilterClauseSyntax or FinallyClauseSyntax => true,
-        SwitchSectionSyntax or SwitchExpressionArmSyntax or WhenClauseSyntax => true,
+        SwitchSectionSyntax or CasePatternSwitchLabelSyntax or SwitchExpressionArmSyntax or WhenClauseSyntax => true,
         ArgumentSyntax or BaseArgumentListSyntax or InterpolationSyntax or ExpressionElementSyntax or SpreadElementSyntax or AnonymousObjectMemberDeclaratorSyntax => true,
         _ => false,
     };
@@ -362,8 +393,7 @@ public static class IifePreconditions
             && method.ContainingType.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal";
 
     /// <summary>
-    /// Finds a use of a variable from outside, of a mutable struct type, that could change it although Roslyn's data-flow analysis did not count a write to it:
-    /// calling a non-readonly member on it (or on a field of it), or assigning a field of it.
+    /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
     /// The lambda would change only its copy, and not return it.
     /// </summary>
     static SyntaxNode? FindPossibleStructMutation(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
@@ -378,18 +408,7 @@ public static class IifePreconditions
                 IParameterReferenceOperation parameter => parameter.Parameter,
                 _ => null,
             };
-            if (variable is null || !fromOutsideAndNotWritten.Contains(variable) || !IsMutableValueType(operation.Type))
-            {
-                continue;
-            }
-
-            var outermost = operation;
-            while (outermost.Parent is IFieldReferenceOperation field && field.Instance == outermost && IsMutableValueType(field.Type))
-            {
-                outermost = field;
-            }
-
-            if (MayMutateThroughReceiver(outermost) || (outermost != operation && IsAssignedTo(outermost)))
+            if (variable is not null && fromOutsideAndNotWritten.Contains(variable) && !StructCopies.OnlyReads(operation))
             {
                 return operation.Syntax.Parent ?? operation.Syntax;
             }
@@ -398,37 +417,10 @@ public static class IifePreconditions
         return null;
     }
 
-    static bool MayMutateThroughReceiver(IOperation receiver) => receiver.Parent switch
-    {
-        IInvocationOperation invocation when invocation.Instance == receiver => !invocation.TargetMethod.IsReadOnly,
-        IPropertyReferenceOperation property when property.Instance == receiver => !IsReadOnlyProperty(property.Property),
-        IEventReferenceOperation eventReference when eventReference.Instance == receiver => true,
-        IFieldReferenceOperation field when field.Instance == receiver => IsAssignedTo(field),
-        _ => false,
-    };
-
     /// <summary>Members of the type can read and write a primary constructor parameter, like a field, so a copy could go stale.</summary>
     static bool IsPrimaryConstructorParameter(ISymbol variable)
         => variable is IParameterSymbol { ContainingSymbol: IMethodSymbol { MethodKind: MethodKind.Constructor } constructor }
             && constructor.DeclaringSyntaxReferences.Any(reference => reference.GetSyntax() is TypeDeclarationSyntax);
-
-    static bool IsReadOnlyProperty(IPropertySymbol property)
-        => (property.GetMethod?.IsReadOnly ?? true) && (property.SetMethod?.IsReadOnly ?? true);
-
-    static bool IsAssignedTo(IOperation operation) => operation.Parent switch
-    {
-        IAssignmentOperation assignment => assignment.Target == operation,
-        IIncrementOrDecrementOperation => true,
-        IArgumentOperation argument => argument.Parameter?.RefKind is RefKind.Ref or RefKind.Out,
-        _ => false,
-    };
-
-    static bool IsMutableValueType(ITypeSymbol? type) => type switch
-    {
-        null => false,
-        ITypeParameterSymbol typeParameter => !typeParameter.IsReferenceType,
-        _ => type.IsValueType && !type.IsReadOnly && type.TypeKind != TypeKind.Enum,
-    };
 
     static bool KeepsConversion(SemanticModel model, ExpressionSyntax expression, TypeInfo typeInfo, CancellationToken cancellationToken)
     {

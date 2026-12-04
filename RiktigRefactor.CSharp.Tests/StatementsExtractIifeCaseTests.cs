@@ -93,4 +93,12 @@ public class StatementsExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("statements/constant-local-used-inside")
 
             .RunAsync();
+
+    // The names of the elements are part of the type the lambda returns.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task TupleUsedAfter()
+        => ExtractIifeCase.InDirectory("statements/tuple-used-after")
+
+            .RunAsync();
 }

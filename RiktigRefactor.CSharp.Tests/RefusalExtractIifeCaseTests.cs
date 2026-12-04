@@ -311,4 +311,49 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("declaration-escapes")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The pattern calls a getter that changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task StructChangedByPropertyPattern()
+        => ExtractIifeCase.InDirectory("refuse/struct-changed-by-property-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls a `Deconstruct` method that changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task StructChangedByPositionalPattern()
+        => ExtractIifeCase.InDirectory("refuse/struct-changed-by-positional-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `^1` calls `Length`, which changes the variable.
+    [Fact]
+    [Spec("C# 8 Implicit Index support")]
+    public Task StructChangedByIndexFromEnd()
+        => ExtractIifeCase.InDirectory("refuse/struct-changed-by-index-from-end")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type argument can be a struct, whose getter changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task TypeParameterChangedByPattern()
+        => ExtractIifeCase.InDirectory("refuse/type-parameter-changed-by-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Unsubscribing needs a delegate equal to the one that subscribed.
+    [Fact]
+    [Spec("C# spec §12.12.9 Delegate equality operators")]
+    public Task DelegateThatCapturesThis()
+        => ExtractIifeCase.InDirectory("refuse/delegate-that-captures-this")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
