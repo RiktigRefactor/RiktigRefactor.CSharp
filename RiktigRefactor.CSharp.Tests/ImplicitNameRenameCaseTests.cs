@@ -242,4 +242,14 @@ public class ImplicitNameRenameCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Patterns on a union call the members with this name.
+    [Fact]
+    [Spec("C# feature: unions")]
+    public Task UnionMember()
+        => RenameCase.InDirectory("implicit-name/union-member")
+            .RenameTo("TryGetValue")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

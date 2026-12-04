@@ -3,6 +3,7 @@
 It renames a symbol and every reference to it across a whole solution or project.
 
 After Roslyn computes the rename, the tool re-binds the result and checks that no reference changed which symbol it binds to.
+It also checks that the compiler writes the same code for every method, apart from names, strings and integers, so that nothing the compiler looks up by itself changed either.
 It refuses (exit code 1) when:
 
 - the new name is not a valid identifier, or is a keyword without an `@` escape;

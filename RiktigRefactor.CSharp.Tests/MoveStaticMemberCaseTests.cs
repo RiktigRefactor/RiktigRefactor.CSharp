@@ -711,4 +711,49 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Target")
             .ExpectRefusal("string-names-symbol")
             .RunAsync();
+
+    // `await using` finds the private method only inside the type.
+    [Fact]
+    [Spec("C# feature: pattern-based disposal")]
+    public Task PrivateDisposeAsync()
+        => MoveStaticMemberCase.InDirectory("refuse/private-dispose-async")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
+
+    // `using` finds the private method only inside the type.
+    [Fact]
+    [Spec("C# feature: pattern-based disposal")]
+    public Task PrivateDisposeRefStruct()
+        => MoveStaticMemberCase.InDirectory("refuse/private-dispose-ref-struct")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
+
+    // The collection expression finds the private method only inside the type.
+    [Fact]
+    [Spec("C# feature: collection expressions")]
+    public Task PrivateAdd()
+        => MoveStaticMemberCase.InDirectory("refuse/private-add")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
+
+    // The spread finds the extension method through the `using` directives of the file.
+    [Fact]
+    [Spec("C# feature: collection expressions")]
+    public Task SpreadWithOtherUsings()
+        => MoveStaticMemberCase.InDirectory("refuse/spread-with-other-usings")
+            .MoveTo("App.Target")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
+
+    // The loop finds `Deconstruct` through the `using` directives of the file.
+    [Fact]
+    [Spec("C# spec §12.7 Deconstruction")]
+    public Task LoopDeconstructionWithOtherUsings()
+        => MoveStaticMemberCase.InDirectory("refuse/loop-deconstruction-with-other-usings")
+            .MoveTo("App.Target")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
 }

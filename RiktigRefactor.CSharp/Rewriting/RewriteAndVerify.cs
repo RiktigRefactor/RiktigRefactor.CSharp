@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.CompiledCode;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -37,6 +38,7 @@ public static class RewriteAndVerify
     static async Task<RefusalReason?> FindUnnamedChangeAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
         => await DispatchVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken).ConfigureAwait(false)
             ?? await OperationVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, compareStrings: true, cancellationToken).ConfigureAwait(false)
+            ?? await CompiledCodeVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken).ConfigureAwait(false)
             ?? await GeneratedFiles.FindEditedAsync(rewrite.OldSolution, rewrite.NewSolution, RefusalCodes.NotMovable, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(rewrite.OldSolution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
 

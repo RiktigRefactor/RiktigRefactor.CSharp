@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Rename;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.CompiledCode;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -33,7 +34,8 @@ public static class RenameRefactoring
         var oldName = DeclaredName(target);
         var unescapedNewName = newName.StartsWith('@') ? newName[1..] : newName;
         var isReservedKeyword = SyntaxFacts.GetKeywordKind(unescapedNewName) != SyntaxKind.None;
-        if (!SyntaxFacts.IsValidIdentifier(unescapedNewName) || (isReservedKeyword && !newName.StartsWith('@')))
+        var hasIgnoredCharacter = unescapedNewName.Any(character => char.GetUnicodeCategory(character) == System.Globalization.UnicodeCategory.Format);
+        if (!SyntaxFacts.IsValidIdentifier(unescapedNewName) || hasIgnoredCharacter || (isReservedKeyword && !newName.StartsWith('@')))
         {
             return RefactoringResult.Refuse(
                 RefusalCodes.InvalidIdentifier,
@@ -94,6 +96,12 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(generatedOutputChange);
         }
 
+        var attributeChange = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        if (attributeChange is not null)
+        {
+            return RefactoringResult.Refuse(attributeChange);
+        }
+
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
             ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
@@ -102,8 +110,7 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
         }
 
-        var otherRefusal = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
-            ?? await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
+        var otherRefusal = await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
             ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, RefusalCodes.NotRenameable, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (otherRefusal is not null)
@@ -148,7 +155,8 @@ public static class RenameRefactoring
     {
         var map = await DocumentChangeMap.MapAllAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         return await DispatchVerifier.FindChangeAsync(solution, newSolution, map, cancellationToken).ConfigureAwait(false)
-            ?? await OperationVerifier.FindChangeAsync(solution, newSolution, map, compareStrings: false, cancellationToken).ConfigureAwait(false);
+            ?? await OperationVerifier.FindChangeAsync(solution, newSolution, map, compareStrings: false, cancellationToken).ConfigureAwait(false)
+            ?? await CompiledCodeVerifier.FindChangeAsync(solution, newSolution, map, cancellationToken).ConfigureAwait(false);
     }
 
     static string DeclaredName(ISymbol symbol) => symbol switch

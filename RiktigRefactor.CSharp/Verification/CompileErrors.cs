@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.CompiledCode;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Verification;
@@ -43,14 +44,10 @@ public static class CompileErrors
         return null;
     }
 
-    static async Task<List<Diagnostic>> EmitErrorsAsync(Project project, CancellationToken cancellationToken)
+    static async Task<IReadOnlyList<Diagnostic>> EmitErrorsAsync(Project project, CancellationToken cancellationToken)
     {
         var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-        var assembly = new MemoryStream();
-        await using (assembly.ConfigureAwait(false))
-        {
-            return [.. compilation!.Emit(assembly, cancellationToken: cancellationToken).Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error)];
-        }
+        return EmittedAssembly.For(compilation!, cancellationToken).Errors;
     }
 
     static async Task<Dictionary<(string File, string Id), (int Count, Diagnostic First)>> CountAsync(Solution solution, CancellationToken cancellationToken)
