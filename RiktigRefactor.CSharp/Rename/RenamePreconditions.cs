@@ -10,8 +10,6 @@ namespace RiktigRefactor.CSharp.Rename;
 /// <summary>Checks that can refuse a rename before any edit is computed, because Roslyn would rename it incorrectly or incompletely.</summary>
 public static class RenamePreconditions
 {
-    const string CallerArgumentExpressionAttribute = "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute";
-
     static readonly SyntaxKind[] ForEachKinds = [SyntaxKind.ForEachStatement, SyntaxKind.ForEachVariableStatement, SyntaxKind.SpreadElement];
     static readonly SyntaxKind[] DisposeKinds = [SyntaxKind.UsingStatement, SyntaxKind.LocalDeclarationStatement, .. ForEachKinds];
     static readonly SyntaxKind[] AwaitKinds = [SyntaxKind.AwaitExpression, .. DisposeKinds];
@@ -119,30 +117,6 @@ public static class RenamePreconditions
                 $"`{symbol.ToDisplayString()}` overrides or implements `{external.ToDisplayString()}`, which is declared outside the workspace.",
                 null,
                 null);
-    }
-
-    /// <summary>
-    /// Refuses when a parameter's name appears in a CallerArgumentExpression attribute string, which names the parameter
-    /// by text and so is not updated by the rename.
-    /// </summary>
-    public static RefusalReason? FindParameterNamedInString(ISymbol symbol, string newName)
-    {
-        if (symbol is not IParameterSymbol { ContainingSymbol: IMethodSymbol method })
-        {
-            return null;
-        }
-
-        var namesParameter = method.Parameters
-            .SelectMany(parameter => parameter.GetAttributes())
-            .Where(attribute => attribute.AttributeClass?.ToDisplayString() == CallerArgumentExpressionAttribute)
-            .Any(attribute => attribute.ConstructorArguments.FirstOrDefault().Value is string named && (named == symbol.Name || named == newName));
-        return namesParameter
-            ? new RefusalReason(
-                RefusalCodes.StringNamesSymbol,
-                $"A CallerArgumentExpression attribute names the parameter `{symbol.Name}` or `{newName}` in a string, which the rename would not update.",
-                null,
-                null)
-            : null;
     }
 
     /// <summary>

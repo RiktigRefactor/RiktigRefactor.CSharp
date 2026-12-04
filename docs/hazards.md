@@ -64,10 +64,10 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-6-names-in-strings): Names in strings
 
-- Rename: **Refused** when the compiler or the runtime itself resolves the string: `[UnsafeAccessor]`, `[CallerArgumentExpression]`.
+- Rename: **Refused** when the compiler or the runtime itself resolves the string: `[UnsafeAccessor]`, `[CallerArgumentExpression]`, `[DllImport]`, `[Conditional]` and their like, also when the string is written with `nameof`, as `AttributeStrings` checks.
   A `[DllImport]` without an entry point gets the old name written out.
   Any other string equal to the old name gets a warning (`RenameWarningTests.WarnsWhenAStringEqualsTheOldName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`.
+  Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`, `interop/dllimport-entry-point-nameof`, `interop/dllimport-entry-point-constant`, `interop/dllimport-library-nameof`, `interop/conditional-nameof`, `caller-info/caller-argument-expression-other-nameof`.
 - Extract IIFE: **Cannot arise** because no declaration changes its name or its container.
 - Move static member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, and when an `[UnsafeAccessor]` names the member.
   A string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
@@ -213,4 +213,4 @@ A pass is made by a different model than the one that wrote the checks, which se
 | 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
 | 2026-12-04 | about 350 | 6 ways to change behavior, one of them in all three refactorings. Each has a case or test above. |
 | 2026-12-04 | 405 | 2 ways to change behavior, a crash, and 4 kinds of edits that no longer build. All but one have a case or test above; what analyzers report is a limitation. |
-| 2026-12-04 | 1975 | 1 way for Rename to change behavior, not fixed yet: see [TODO.md](../TODO.md). Nothing in Extract IIFE and Move static member. |
+| 2026-12-04 | 1975 | 1 way for Rename to change behavior, which has cases above. Nothing in Extract IIFE and Move static member. |

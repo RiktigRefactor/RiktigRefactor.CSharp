@@ -37,4 +37,62 @@ public class InteropRenameCaseTests
             .RenameTo("MeasureText")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The string names the native function, which keeps its name.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.DllImportAttribute")]
+    public Task DllimportEntryPointNameof()
+        => RenameCase.InDirectory("interop/dllimport-entry-point-nameof")
+            .RenameTo("MeasureText")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The string can come from a constant elsewhere.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.DllImportAttribute")]
+    public Task DllimportEntryPointConstant()
+        => RenameCase.InDirectory("interop/dllimport-entry-point-constant")
+            .RenameTo("MeasureText")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The string names the native library.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.DllImportAttribute")]
+    public Task DllimportLibraryNameof()
+        => RenameCase.InDirectory("interop/dllimport-library-nameof")
+            .RenameTo("Runtime")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The string names the compilation symbol; without it, the compiler leaves out the calls and their arguments.
+    [Fact]
+    [Spec("C# spec §23.5.3 The Conditional attribute")]
+    public Task ConditionalNameof()
+        => RenameCase.InDirectory("interop/conditional-nameof")
+            .RenameTo("Verbose")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The string names the parameter, but `nameof` refers to something else with the same name.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.CallerArgumentExpressionAttribute")]
+    public Task CallerArgumentExpressionOtherNameof()
+        => RenameCase.InDirectory("caller-info/caller-argument-expression-other-nameof")
+            .RenameTo("limit")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The attribute still names the same parameter.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.CallerArgumentExpressionAttribute")]
+    public Task CallerArgumentExpressionNameof()
+        => RenameCase.InDirectory("caller-info/caller-argument-expression-nameof")
+            .RenameTo("expected")
+            .RunAsync();
 }

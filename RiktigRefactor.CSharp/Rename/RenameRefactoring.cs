@@ -96,7 +96,8 @@ public static class RenameRefactoring
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
-            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
             return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
@@ -120,7 +121,6 @@ public static class RenameRefactoring
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? RenamePreconditions.FindExternalHierarchy(solution, target)
             ?? RenamePreconditions.FindRecognizedName(target, newName)
-            ?? RenamePreconditions.FindParameterNamedInString(target, newName)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
             ?? await FindPreprocessorConflictAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
