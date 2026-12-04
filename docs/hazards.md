@@ -213,3 +213,4 @@ A pass is made by a different model than the one that wrote the checks, which se
 | 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
 | 2026-12-04 | about 350 | 6 ways to change behavior, one of them in all three refactorings. Each has a case or test above. |
 | 2026-12-04 | 405 | 2 ways to change behavior, a crash, and 4 kinds of edits that no longer build. All but one have a case or test above; what analyzers report is a limitation. |
+| 2026-12-04 | 1975 | 1 way for Rename to change behavior, not fixed yet: see [TODO.md](../TODO.md). Nothing in Extract IIFE and Move static member. |
