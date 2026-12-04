@@ -15,26 +15,28 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 
 | Refactoring | Status |
 |---|:-:|
-| [Rename](docs/rename.md) | ✅ |
-| [Extract IIFE](docs/extract-iife.md) | ✅ |
-| [Make method static](docs/make-method-static.md) | ✅ |
-| [Move static member](docs/move-static-member.md) | ✅ |
-| [Convert to instance method](docs/convert-to-instance-method.md) | ✅ |
-| [Extract object from arguments](docs/extract-object-from-arguments.md) (a record) | ✅ |
-| [Replace duplicate method](docs/replace-duplicate-method.md) | ✅ |
-| [Replace parameter with value](docs/replace-parameter-with-value.md) | ✅ |
-| [Return from each branch](docs/return-from-each-branch.md) | ✅ |
-| [Unroll loop](docs/unroll-loop.md) | ✅ |
-| [Extract constant](docs/extract-constant.md) | ✅ |
-| [Extract variable](docs/extract-variable.md) | ✅ |
-| [Inline function](docs/inline-function.md) (static methods with a single return) | ✅ |
-| [Remove dead assignment](docs/remove-dead-assignment.md) | ✅ |
-| [Inline variable](docs/inline-variable.md) | ✅ |
-| [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | ✅ |
-| [Introduce guard clause](docs/introduce-guard-clause.md) | ✅ |
+| [Rename](docs/rename.md) | 🚧 |
+| [Extract IIFE](docs/extract-iife.md) | 🚧 |
+| [Make method static](docs/make-method-static.md) | ⚪ |
+| [Move static member](docs/move-static-member.md) | 🚧 |
+| [Convert to instance method](docs/convert-to-instance-method.md) | ⚪ |
+| [Extract object from arguments](docs/extract-object-from-arguments.md) (a record) | ⚪ |
+| [Replace duplicate method](docs/replace-duplicate-method.md) | ⚪ |
+| [Replace parameter with value](docs/replace-parameter-with-value.md) | ⚪ |
+| [Return from each branch](docs/return-from-each-branch.md) | ⚪ |
+| [Unroll loop](docs/unroll-loop.md) | ⚪ |
+| [Extract constant](docs/extract-constant.md) | ⚪ |
+| [Extract variable](docs/extract-variable.md) | ⚪ |
+| [Inline function](docs/inline-function.md) (static methods with a single return) | ⚪ |
+| [Remove dead assignment](docs/remove-dead-assignment.md) | ⚪ |
+| [Inline variable](docs/inline-variable.md) | ⚪ |
+| [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | ⚪ |
+| [Introduce guard clause](docs/introduce-guard-clause.md) | ⚪ |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
+
+✅ available · 🚧 in development · ⚪ prototype: may change behavior
 
 <!-- toc -->
 ## Contents
