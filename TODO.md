@@ -2,6 +2,12 @@
 
 ## Remaining work
 
+- Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
+- Accept more where it can be proven. The adversarial tests noted these refusals:
+  - Extract IIFE: every assignment in a `try` to a variable read outside the selection, primary constructor parameters, and closures that only read a variable that never changes.
+  - Move static member: a member whose body uses `typeof` or `nameof` of its own type, a member called in a `let` clause, and `--create-target` when the body needs a `using` alias or `using static`.
+  - Rename: tuple elements.
+
 - Make the tool standalone (see [principles](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/principles.md#standalone)): publish self-contained and single-file, not Native AOT.
   Decide how to load a solution: `MSBuildLocator` against the repo's SDK, or shelling out to `dotnet msbuild` for sources, references and defines.
 - Refuse cleanly when the repo uses a language version the bundled analyzer cannot parse, and when the repo's build tool is missing but needed.
