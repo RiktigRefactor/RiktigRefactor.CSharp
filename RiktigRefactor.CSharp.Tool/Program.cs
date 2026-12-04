@@ -330,6 +330,6 @@ foreach (var command in rootCommand.Subcommands.Except(provenCommands))
     ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
 }
 
-var parseResult = rootCommand.Parse(args);
+var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;
