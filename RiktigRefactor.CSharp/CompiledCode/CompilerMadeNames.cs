@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Reflection.Metadata;
 
 namespace RiktigRefactor.CSharp.CompiledCode;

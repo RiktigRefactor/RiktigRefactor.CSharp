@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.MoveStaticMember;
+﻿using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tests.Infrastructure;
 

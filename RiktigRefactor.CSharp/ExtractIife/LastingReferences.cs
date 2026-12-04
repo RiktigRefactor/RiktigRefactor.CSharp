@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
@@ -17,7 +17,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
             .Select(FindVariable)
             .Where(variable => variable is not null)
             .Select(variable => variable!)
-            .ToHashSet<ISymbol>(SymbolEqualityComparer.Default);
+            .ToHashSet(SymbolEqualityComparer.Default);
 
     ExpressionSyntax? FindReferencedExpression(SyntaxNode node) => node switch
     {

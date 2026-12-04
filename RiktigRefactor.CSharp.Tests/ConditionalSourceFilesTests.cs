@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.ExtractIife;

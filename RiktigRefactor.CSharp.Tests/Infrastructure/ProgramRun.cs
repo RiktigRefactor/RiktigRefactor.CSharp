@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tests.Infrastructure;
+﻿namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>Everything a program did that a user could see. Two runs are equal when the programs behaved the same.</summary>
 /// <param name="CompileErrors">Null if the program compiled.</param>
