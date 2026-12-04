@@ -617,7 +617,7 @@ public class MoveStaticMemberCaseTests
 
     // The method relies on its buffer being zeroed, which the target turns off.
     [Fact]
-    [Spec("C# spec §23.5.8 The SkipLocalsInit attribute")]
+    [Spec("C# feature: SkipLocalsInit")]
     public Task SkipLocalsInit()
         => MoveStaticMemberCase.InDirectory("refuse/skip-locals-init")
             .MoveTo("Target")
@@ -683,5 +683,32 @@ public class MoveStaticMemberCaseTests
             .Widening()
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // Compiled `async` methods call `Create` on the builder, which the compiler checks only when it writes the assembly.
+    [Fact]
+    [Spec("C# feature: async method builders")]
+    public Task AsyncMethodBuilder()
+        => MoveStaticMemberCase.InDirectory("refuse/async-method-builder")
+            .MoveTo("Target")
+            .ExpectRefusal("would-introduce-errors")
+            .RunAsync();
+
+    // Analyzers let the code in the type use preview features, and would report errors in the target.
+    [Fact]
+    [Spec(".NET API System.Runtime.Versioning.RequiresPreviewFeaturesAttribute")]
+    public Task RequiresPreviewFeatures()
+        => MoveStaticMemberCase.InDirectory("refuse/requires-preview-features")
+            .MoveTo("Target")
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // The runtime looks for the method in the type that the accessor names.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessor()
+        => MoveStaticMemberCase.InDirectory("refuse/unsafe-accessor")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
             .RunAsync();
 }

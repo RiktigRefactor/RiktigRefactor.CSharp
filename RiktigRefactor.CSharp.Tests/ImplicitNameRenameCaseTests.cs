@@ -175,11 +175,71 @@ public class ImplicitNameRenameCaseTests
 
     // `let` passes an anonymous object to `Select`, with a property for each variable.
     [Fact]
-    [Spec("C# spec §12.20.3.5 From, let, where, join and orderby clauses")]
+    [Spec("C# spec §12.23.3.5 From, let, where, join and orderby clauses")]
     public Task QueryVariableInObject()
         => RenameCase.InDirectory("implicit-name/query-variable-in-object")
             .RenameTo("number")
             .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Compiled `async` methods call the members of the builder by name, which the compiler checks only when it writes the assembly.
+    [Fact]
+    [Spec("C# feature: async method builders")]
+    public Task AsyncMethodBuilder()
+        => RenameCase.InDirectory("implicit-name/async-method-builder")
+            .RenameTo("Make")
+            .ExpectRefusal("would-introduce-errors")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Deconstruct` reads the property with the name of the parameter; without one, the compiler declares another.
+    [Fact]
+    [Spec("C# feature: positional records")]
+    public Task PositionalProperty()
+        => RenameCase.InDirectory("implicit-name/positional-property")
+            .RenameTo("Z")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Deconstruct` reads the property with the name of the parameter; without one, the compiler declares another.
+    [Fact]
+    [Spec("C# feature: positional records")]
+    public Task PositionalParameter()
+        => RenameCase.InDirectory("implicit-name/positional-parameter")
+            .RenameTo("Z")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The property would take the place of the one that the compiler declares for the parameter.
+    [Fact]
+    [Spec("C# feature: positional records")]
+    public Task PositionalPropertyGained()
+        => RenameCase.InDirectory("implicit-name/positional-property-gained")
+            .RenameTo("X")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A field can hold the positional parameter too.
+    [Fact]
+    [Spec("C# feature: positional records")]
+    public Task PositionalField()
+        => RenameCase.InDirectory("implicit-name/positional-field")
+            .RenameTo("Z")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An inherited property holds the positional parameter too.
+    [Fact]
+    [Spec("C# feature: positional records")]
+    public Task PositionalInheritedProperty()
+        => RenameCase.InDirectory("implicit-name/positional-inherited-property")
+            .RenameTo("Z")
+            .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
 }

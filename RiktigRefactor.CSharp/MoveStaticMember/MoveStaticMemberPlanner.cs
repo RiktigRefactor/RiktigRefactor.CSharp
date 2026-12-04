@@ -16,6 +16,17 @@ namespace RiktigRefactor.CSharp.MoveStaticMember;
 /// </summary>
 public class MoveStaticMemberPlanner
 {
+    static readonly HashSet<string> ContextAttributeNames = new(StringComparer.Ordinal)
+    {
+        "SkipLocalsInitAttribute",
+        "RequiresPreviewFeaturesAttribute",
+        "SupportedOSPlatformAttribute",
+        "UnsupportedOSPlatformAttribute",
+        "RequiresUnreferencedCodeAttribute",
+        "RequiresDynamicCodeAttribute",
+        "RequiresAssemblyFilesAttribute",
+    };
+
     readonly Solution _solution;
     readonly ISymbol _member;
     readonly INamedTypeSymbol _source;
@@ -284,9 +295,10 @@ public class MoveStaticMemberPlanner
         return FindNameCollision()
             ?? FindLockOnType()
             ?? FindInitializationProblem()
-            ?? FindSkipLocalsInitDifference()
+            ?? FindContextAttributeDifference()
             ?? FindUnmovableOperation()
             ?? await FindDynamicUseAsync().ConfigureAwait(false)
+            ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
             ?? FindPreprocessorDirectiveInDeclaration()
             ?? FindConditionalCompilationAround()
             ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false);
@@ -328,15 +340,29 @@ public class MoveStaticMemberPlanner
             : null;
     }
 
-    /// <summary>`[SkipLocalsInit]` on a type decides whether the locals of its methods start as zero.</summary>
-    RefusalReason? FindSkipLocalsInitDifference()
-        => SkipsLocalsInit(this._source) == SkipsLocalsInit(this._target)
+    /// <summary>
+    /// An attribute on a type can say something about the code of its members.
+    /// `[SkipLocalsInit]` decides whether their locals start as zero; the others decide what analyzers let them call, which can be a build error.
+    /// </summary>
+    RefusalReason? FindContextAttributeDifference()
+    {
+        var different = ContextAttributes(this._source).ToHashSet(StringComparer.Ordinal);
+        different.SymmetricExceptWith(ContextAttributes(this._target));
+        return different.Count == 0
             ? null
-            : Refuse(RefusalCodes.InvalidTarget, "Only one of the types has `[SkipLocalsInit]`, which decides whether the member's locals are zeroed.", this._member.Locations[0], null);
+            : Refuse(RefusalCodes.InvalidTarget, $"Only one of the types has `[{different.First()}]`, which says something about the code in it.", this._member.Locations[0], null);
+    }
 
-    static bool SkipsLocalsInit(INamedTypeSymbol type)
-        => type.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.SkipLocalsInitAttribute")
-            || (type.ContainingType is { } container && SkipsLocalsInit(container));
+    static IEnumerable<string> ContextAttributes(INamedTypeSymbol type)
+    {
+        for (INamedTypeSymbol? container = type; container is not null; container = container.ContainingType)
+        {
+            foreach (var attribute in container.GetAttributes().Where(attribute => ContextAttributeNames.Contains(attribute.AttributeClass?.Name ?? string.Empty)))
+            {
+                yield return attribute.ToString()!;
+            }
+        }
+    }
 
     RefusalReason? FindUnmovableOperation()
     {

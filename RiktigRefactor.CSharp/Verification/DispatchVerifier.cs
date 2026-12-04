@@ -1,11 +1,12 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Verification;
 
 /// <summary>
-/// Checks the relationships that no reference names: which member fills each interface slot of each type, which member each member overrides, and which method is the entry point.
+/// Checks the relationships that no reference names: which member fills each interface slot of each type, which member each member overrides, which member of a record holds each of its positional parameters, and which method is the entry point.
 /// They decide what runs at a virtual call, and depend on the names and signatures of members that the call never mentions.
 /// </summary>
 public static class DispatchVerifier
@@ -79,6 +80,30 @@ public static class DispatchVerifier
                 yield return ($"override {describer.Describe(member)}", describer.Describe(overridden), overridden.ToDisplayString());
             }
         }
+
+        foreach (var parameter in PositionalParameters(type))
+        {
+            yield return ($"positional {describer.Describe(parameter)}", describer.Describe(FindPositionalMember(type, parameter)), $"the value of `{parameter.Name}`");
+        }
+    }
+
+    static IEnumerable<IParameterSymbol> PositionalParameters(INamedTypeSymbol type)
+        => type.IsRecord
+            ? type.InstanceConstructors.Where(constructor => constructor.DeclaringSyntaxReferences.Any(reference => reference.GetSyntax() is RecordDeclarationSyntax)).SelectMany(constructor => constructor.Parameters)
+            : [];
+
+    /// <summary>The member that the compiler finds by the parameter's name, or else declares. `Deconstruct` reads it.</summary>
+    static ISymbol? FindPositionalMember(INamedTypeSymbol record, IParameterSymbol parameter)
+    {
+        for (INamedTypeSymbol? type = record; type is not null; type = type.BaseType)
+        {
+            if (type.GetMembers(parameter.Name).FirstOrDefault(member => member is IPropertySymbol or IFieldSymbol) is { } found)
+            {
+                return found;
+            }
+        }
+
+        return null;
     }
 
     static bool IsMemberWithSlot(ISymbol member) => member is IMethodSymbol { AssociatedSymbol: null } or IPropertySymbol or IEventSymbol;

@@ -47,11 +47,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
-- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, by a check for query variables, which become properties of objects that methods other than those of LINQ can look at, and by `DispatchVerifier`, which compares the entry point.
-  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`, `implicit-name/query-variable-in-object`.
+- Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, by a check for query variables, which become properties of objects that methods other than those of LINQ can look at, by `DispatchVerifier`, which compares the entry point and the member that holds each positional parameter of a record, and by `CompileErrors`, which writes the assembly, because the compiler looks up the members of an `async` method builder only then.
+  Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`, `implicit-name/query-variable-in-object`, `implicit-name/async-method-builder`, `implicit-name/positional-property`, `implicit-name/positional-parameter`, `implicit-name/positional-property-gained`, `implicit-name/positional-field`, `implicit-name/positional-inherited-property`.
 - Extract IIFE: **Cannot arise** because the extraction declares no member.
-- Move static member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move.
-  Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`.
+- Move static member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move. `CompileErrors` writes the assembly, because the compiler looks up the members of an `async` method builder only then.
+  Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`, `refuse/async-method-builder`.
 
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-5-binding-at-run-time): Binding at run time
 
@@ -69,9 +69,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Any other string equal to the old name gets a warning (`RenameWarningTests.WarnsWhenAStringEqualsTheOldName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`.
 - Extract IIFE: **Cannot arise** because no declaration changes its name or its container.
-- Move static member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it.
+- Move static member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, and when an `[UnsafeAccessor]` names the member.
   A string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `refuse/name-in-attribute`.
+  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`.
 
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-7-order-and-count): Order and count
 
@@ -171,30 +171,37 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Cannot arise** because attributes stay where they are.
   Attributes that name something in a string are under H-6.
 - Extract IIFE: **Cannot arise** because the attributes that change how a method's code runs, `[SkipLocalsInit]` and `[MethodImpl(Synchronized)]`, also cover the lambdas in it and the calls it makes.
-- Move static member: **Refused** when only one of the types has `[SkipLocalsInit]`, for `[MethodImpl(Synchronized)]`, and for a `[ThreadStatic]` field with an initializer.
-  Cases: `refuse/skip-locals-init`, `refuse/lock-on-type`, `refuse/thread-static-initializer`.
+  What analyzers conclude from an attribute is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#analyzers).
+- Move static member: **Refused** when only one of the types has `[SkipLocalsInit]` or an attribute that lets its code use some APIs, such as `[SupportedOSPlatform]`, for `[MethodImpl(Synchronized)]`, and for a `[ThreadStatic]` field with an initializer.
+  Cases: `refuse/skip-locals-init`, `refuse/lock-on-type`, `refuse/thread-static-initializer`, `refuse/requires-preview-features`.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
 - Rename: **Refused** when a disabled region mentions the old or new name, when generated code would change or uses the name, and when copies of a shared file would differ.
   Every loaded project and target framework is checked.
+  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
   A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `preprocessor/disabled-region-mentions-name`.
 - Extract IIFE: **Refused** when the selection or the method around it is partly compiled conditionally, when generated code would change, and when projects that share the file would need different changes (`ExtractIifeWorkspaceTests.RefusesWhenProjectsSharingTheFileNeedDifferentLambdas`).
+  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
   A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor-directive`, `refuse/variable-read-in-conditional-region`.
 - Move static member: **Refused** when the member or the target is conditionally compiled, when a disabled region mentions the member, and when generated code would change or refers to the member.
+  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
   A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor`, `refuse/create-target-member-in-conditional-region`, `refuse/conditional-usings`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
 - Rename: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change) and [names captured as strings](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#rename-names-captured-as-strings-change), which include caller information.
+  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
 - Extract IIFE: **Limitation** see [stack traces](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
   Other caller information is refused by `CallerInfoChanges`.
+  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
   Cases: `refuse/caller-argument-expression`.
 - Move static member: **Limitation** see [the container is visible](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#moved-members-the-container-is-visible) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
   Other caller information is refused by `CallerInfoChanges`.
+  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
   Cases: `refuse/create-target-caller-file-path`.
 
 ## Adversarial passes
@@ -205,3 +212,4 @@ A pass is made by a different model than the one that wrote the checks, which se
 |---|--:|---|
 | 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
 | 2026-12-04 | about 350 | 6 ways to change behavior, one of them in all three refactorings. Each has a case or test above. |
+| 2026-12-04 | 405 | 2 ways to change behavior, a crash, and 4 kinds of edits that no longer build. All but one have a case or test above; what analyzers report is a limitation. |

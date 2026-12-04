@@ -100,11 +100,13 @@ public class OperationDescriber(
             return SymbolIdentity.Describe(solution, symbol);
         }
 
-        // The compiler declares several members at the name of a type, such as a record's equality members, so their names tell them apart.
-        var isDeclaredAtItsType = definition is IMethodSymbol { IsImplicitlyDeclared: true, AssociatedSymbol: null, ContainingType: { } container } && container.Locations.Contains(location);
+        // The compiler declares several members at the name of a type, such as a record's equality members, so their signatures tell them apart.
+        var signature = definition is IMethodSymbol { IsImplicitlyDeclared: true, AssociatedSymbol: null, ContainingType: { } container } implicitMethod && container.Locations.Contains(location)
+            ? $"{implicitMethod.MetadataName}({string.Join(',', implicitMethod.Parameters.Select(parameter => Describe(parameter.Type)))})"
+            : string.Empty;
         var kind = definition is IMethodSymbol method ? method.MethodKind.ToString() : definition.Kind.ToString();
         return mapDeclaration(document, location.SourceSpan.Start) is { } mapped
-            ? $"{kind}:{mapped.Document.Id}:{mapped.Start}{(isDeclaredAtItsType ? definition.MetadataName : string.Empty)}"
+            ? $"{kind}:{mapped.Document.Id}:{mapped.Start}{signature}"
             : $"gone:{definition}";
     }
 

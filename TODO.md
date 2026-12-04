@@ -7,6 +7,7 @@
   - Extract IIFE: every assignment in a `try` to a variable read outside the selection, primary constructor parameters, and closures that only read a variable that never changes.
   - Move static member: a member whose body uses `typeof` or `nameof` of its own type, a member called in a `let` clause, and `--create-target` when the body needs a `using` alias or `using static`.
   - Rename: tuple elements.
+- Extract IIFE refuses some ordinary expressions with `internal-verification-failed`, which asks the user to report a bug, such as `k switch { 1 => 1, _ => 2.5f }` and `(a: x, b: 2)`.
 
 - Make the tool standalone (see [principles](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/principles.md#standalone)): publish self-contained and single-file, not Native AOT.
   Decide how to load a solution: `MSBuildLocator` against the repo's SDK, or shelling out to `dotnet msbuild` for sources, references and defines.

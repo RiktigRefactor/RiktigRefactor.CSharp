@@ -167,7 +167,7 @@ public class BasicRenameCaseTests
 
     // The methods of LINQ do not look at the objects that hold the variables.
     [Fact]
-    [Spec("C# spec §12.20.3.5 From, let, where, join and orderby clauses")]
+    [Spec("C# spec §12.23.3.5 From, let, where, join and orderby clauses")]
     public Task QueryVariableOfLinq()
         => RenameCase.InDirectory("basic/query-variable-of-linq")
             .RenameTo("number")
@@ -175,9 +175,17 @@ public class BasicRenameCaseTests
 
     // Another member than the renamed one uses `value` and `field`.
     [Fact]
-    [Spec("C# 14 The field keyword")]
+    [Spec("C# feature: field-backed properties")]
     public Task SetterWithFieldKeyword()
         => RenameCase.InDirectory("basic/setter-with-field-keyword")
             .RenameTo("Title")
+            .RunAsync();
+
+    // The compiler declares two `Equals` methods at the name of a derived record, which must not be mistaken for each other.
+    [Fact]
+    [Spec("C# feature: records")]
+    public Task UnrelatedDerivedRecord()
+        => RenameCase.InDirectory("basic/unrelated-derived-record")
+            .RenameTo("Total")
             .RunAsync();
 }

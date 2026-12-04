@@ -11,7 +11,6 @@ namespace RiktigRefactor.CSharp.Rename;
 public static class RenamePreconditions
 {
     const string CallerArgumentExpressionAttribute = "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute";
-    const string UnsafeAccessorAttribute = "System.Runtime.CompilerServices.UnsafeAccessorAttribute";
 
     static readonly SyntaxKind[] ForEachKinds = [SyntaxKind.ForEachStatement, SyntaxKind.ForEachVariableStatement, SyntaxKind.SpreadElement];
     static readonly SyntaxKind[] DisposeKinds = [SyntaxKind.UsingStatement, SyntaxKind.LocalDeclarationStatement, .. ForEachKinds];
@@ -144,30 +143,6 @@ public static class RenamePreconditions
                 null,
                 null)
             : null;
-    }
-
-    /// <summary>Refuses when an <c>[UnsafeAccessor]</c> method finds a member with the old or new name, which the runtime does by the attribute's string, or by the method's own name.</summary>
-    public static async Task<RefusalReason?> FindUnsafeAccessorAsync(Solution solution, string oldName, string newName, CancellationToken cancellationToken)
-    {
-        foreach (var project in solution.Projects)
-        {
-            var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var method in MethodTargets.AllTypes(compilation!.Assembly.GlobalNamespace).SelectMany(type => type.GetMembers()).OfType<IMethodSymbol>())
-            {
-                var accessor = method.GetAttributes().FirstOrDefault(attribute => attribute.AttributeClass?.ToDisplayString() == UnsafeAccessorAttribute);
-                var writtenName = accessor?.NamedArguments.FirstOrDefault(argument => argument.Key == "Name").Value.Value as string;
-                if (accessor is not null && IsOneOf(writtenName ?? method.Name, oldName, newName))
-                {
-                    return new RefusalReason(
-                        RefusalCodes.StringNamesSymbol,
-                        $"The [UnsafeAccessor] method `{method.Name}` finds a member named `{writtenName ?? method.Name}` at run time, which the rename would not update.",
-                        Ranges.FromLocation(method.Locations[0]),
-                        null);
-                }
-            }
-        }
-
-        return null;
     }
 
     /// <summary>

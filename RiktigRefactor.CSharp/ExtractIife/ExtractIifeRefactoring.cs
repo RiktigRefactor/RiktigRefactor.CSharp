@@ -20,9 +20,10 @@ public static class ExtractIifeRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
-        if (ConditionalSourceFiles.FindProblem(solution) is { } conditional)
+        var unsupportedWorkspace = ConditionalSourceFiles.FindProblem(solution) ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false);
+        if (unsupportedWorkspace is not null)
         {
-            return RefactoringResult.Refuse(conditional);
+            return RefactoringResult.Refuse(unsupportedWorkspace);
         }
 
         var result = await ExtractInDocumentAsync(solution, documentId, selectedSpan, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
@@ -105,6 +106,13 @@ public static class ExtractIifeRefactoring
         if (verificationProblem is not null)
         {
             return RefactoringResult.Refuse(RefusalCodes.InternalVerificationFailed, verificationProblem, selectionLocation, "Please report this as a bug.");
+        }
+
+        var fileProblem = await GeneratedFiles.FindEditedAsync(solution, newSolution, RefusalCodes.InvalidSelection, cancellationToken).ConfigureAwait(false)
+            ?? await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        if (fileProblem is not null)
+        {
+            return RefactoringResult.Refuse(fileProblem);
         }
 
         var edit = new FileEdit(
