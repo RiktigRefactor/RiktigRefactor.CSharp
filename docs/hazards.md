@@ -180,16 +180,16 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** when a disabled region mentions the old or new name, when generated code would change or uses the name, and when copies of a shared file would differ.
   Every loaded project and target framework is checked.
-  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
-  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
+  A project is refused when what chooses its files depends on anything but the target framework and values that are the same in every configuration (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `preprocessor/disabled-region-mentions-name`.
 - Extract IIFE: **Refused** when the selection or the method around it is partly compiled conditionally, when generated code would change, and when projects that share the file would need different changes (`ExtractIifeWorkspaceTests.RefusesWhenProjectsSharingTheFileNeedDifferentLambdas`).
-  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
-  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
+  A project is refused when what chooses its files depends on anything but the target framework and values that are the same in every configuration (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor-directive`, `refuse/variable-read-in-conditional-region`.
 - Move static member: **Refused** when the member or the target is conditionally compiled, when a disabled region mentions the member, and when generated code would change or refers to the member.
-  A file in the `obj` directory is not edited (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`).
-  A project that compiles other files in another configuration is refused (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
+  A project is refused when what chooses its files depends on anything but the target framework and values that are the same in every configuration (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor`, `refuse/create-target-member-in-conditional-region`, `refuse/conditional-usings`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
@@ -216,3 +216,4 @@ A pass is made by a different model than the one that wrote the checks, which se
 | 2026-12-04 | 405 | 2 ways to change behavior, a crash, and 4 kinds of edits that no longer build. All but one have a case or test above; what analyzers report is a limitation. |
 | 2026-12-04 | 1975 | 1 way for Rename to change behavior, which has cases above. Nothing in Extract IIFE and Move static member. |
 | 2026-12-04 | about 2000 | 5 ways to change behavior: 3 in Rename and 2 in Move static member, nothing in Extract IIFE. Each has a case above. Most were choices of the compiler that its analysis API does not tell, so the compiled code is compared now. |
+| 2026-12-04 | about 2050 | 2 ways to change behavior, both through project files and in Rename and Move static member: a file that only some configurations compile, and a file that the build writes. Each has a test above. Nothing in Extract IIFE, and nothing through the language. |

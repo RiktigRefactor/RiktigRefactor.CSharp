@@ -1,5 +1,4 @@
 ﻿using System.Text.RegularExpressions;
-using System.Xml;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -7,31 +6,50 @@ using RiktigRefactor.CSharp.Protocol;
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Finds projects that compile other files in another configuration or on another platform.
+/// Finds projects that may compile other files in another configuration or on another platform.
 /// The workspace has the files of one configuration, so code in the others can't be changed or checked.
-/// Files that depend on the target framework are no problem, because every target framework is loaded.
+/// What chooses the files may depend only on what is the same in every configuration, and on the target framework, because every target framework is loaded.
 /// </summary>
 public static class ConditionalSourceFiles
 {
-    static readonly string[] BuildFilesAbove = ["Directory.Build.props", "Directory.Build.targets"];
+    static readonly string[] FixedProperties =
+    [
+        "TargetFramework", "TargetFrameworks", "TargetFrameworkIdentifier", "TargetFrameworkVersion", "TargetPlatformIdentifier", "TargetPlatformVersion",
+        "MSBuildThisFile", "MSBuildThisFileName", "MSBuildThisFileDirectory", "MSBuildThisFileFullPath",
+        "MSBuildProjectFile", "MSBuildProjectName", "MSBuildProjectDirectory", "MSBuildProjectFullPath", "MSBuildProjectExtension", "ProjectDir", "BaseIntermediateOutputPath",
+    ];
 
-    /// <summary>Properties that the same project can be built with different values of, and the function that asks for the operating system.</summary>
-    static readonly string[] VaryingProperties = ["Configuration", "Platform", "PlatformTarget", "OS", "RuntimeIdentifier", "IsOSPlatform"];
+    /// <summary>Properties that the SDK sets by configuration or platform, so that the build files' own definitions don't tell all their values.</summary>
+    static readonly string[] VaryingProperties =
+    [
+        "Configuration", "Platform", "PlatformTarget", "PlatformName", "ConfigurationName", "OS", "RuntimeIdentifier", "NETCoreSdkRuntimeIdentifier",
+        "Optimize", "DebugSymbols", "DebugType", "DefineConstants", "OutputPath", "OutDir", "TargetDir", "TargetPath", "PublishDir", "IntermediateOutputPath",
+    ];
 
-    static readonly Regex Word = new(@"\w+", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+    static readonly string[] FixedFunctions =
+    [
+        "MSBuild.GetTargetFrameworkIdentifier", "MSBuild.GetTargetFrameworkVersion", "MSBuild.GetTargetPlatformIdentifier", "MSBuild.GetTargetPlatformVersion", "MSBuild.IsTargetFrameworkCompatible",
+        "MSBuild.VersionEquals", "MSBuild.VersionNotEquals", "MSBuild.VersionGreaterThan", "MSBuild.VersionGreaterThanOrEquals", "MSBuild.VersionLessThan", "MSBuild.VersionLessThanOrEquals",
+        "MSBuild.EnsureTrailingSlash", "MSBuild.NormalizePath", "MSBuild.NormalizeDirectory", "MSBuild.MakeRelative", "MSBuild.GetPathOfFileAbove", "MSBuild.GetDirectoryNameOfFileAbove",
+        "System.IO.Path.Combine", "System.IO.Path.GetFullPath", "System.IO.Path.GetDirectoryName", "System.IO.Path.GetFileName",
+    ];
+
+    static readonly Regex Property = new(@"\$\(\s*(\w+)", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+    static readonly Regex Item = new(@"@\(\s*(\w+)|%\(\s*(\w+)\.", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+    static readonly Regex Function = new(@"\[([\w.]+)\]::(\w+)", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     public static RefusalReason? FindProblem(Solution solution)
     {
-        foreach (var path in solution.Projects.Select(project => project.FilePath).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase).Where(File.Exists))
+        foreach (var path in solution.Projects.Select(project => project.FilePath).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            var elements = BuildFiles(Path.GetFullPath(path)).SelectMany(file => file.Descendants()).ToList();
-            var varying = VaryingNames(elements);
-            var conditional = elements.FirstOrDefault(element => ChoosesSourceFiles(element) && TextsThatDecide(element).Any(text => Mentions(text, varying)));
+            var elements = BuildFiles.Elements(path);
+            var fixedNames = FixedNames(elements);
+            var conditional = elements.FirstOrDefault(element => ChoosesSourceFiles(element) && !TextsThatDecide(element).SelectMany(MentionedNames).All(fixedNames.Contains));
             if (conditional is not null)
             {
                 return new RefusalReason(
                     RefusalCodes.ConditionalSourceFile,
-                    $"`{Path.GetFileName(path)}` compiles different files in another configuration or on another platform (`{conditional.ToString(SaveOptions.DisableFormatting)}`), and only those of one are loaded.",
+                    $"`{Path.GetFileName(path)}` may compile different files in another configuration or on another platform (`{conditional.ToString(SaveOptions.DisableFormatting)}`), and only those of one are loaded.",
                     null,
                     null);
             }
@@ -40,81 +58,59 @@ public static class ConditionalSourceFiles
         return null;
     }
 
-    static bool ChoosesSourceFiles(XElement element) => element.Name.LocalName is "Compile" or "EnableDefaultCompileItems" or "EnableDefaultItems" or "DefaultItemExcludes";
+    static bool ChoosesSourceFiles(XElement element) => element.Name.LocalName switch
+    {
+        "Compile" => element.Attribute("Update") is null,
+        "EnableDefaultCompileItems" or "EnableDefaultItems" or "DefaultItemExcludes" => true,
+        "Output" => DefinedName(element) == "@Compile",
+        _ => false,
+    };
 
     /// <summary>What the element says, and the conditions on it and around it, including those of the other branches of a `Choose`.</summary>
     static IEnumerable<string> TextsThatDecide(XElement element)
-        => element.Attributes().Select(attribute => attribute.Value)
-            .Append(element.Value)
-            .Concat(element.Ancestors().Attributes("Condition").Select(condition => condition.Value))
-            .Concat(element.Ancestors().Where(ancestor => ancestor.Name.LocalName == "Choose").Elements().Attributes("Condition").Select(condition => condition.Value));
-
-    /// <summary>The varying properties, and the properties whose values are decided by them.</summary>
-    static HashSet<string> VaryingNames(List<XElement> elements)
     {
-        var names = VaryingProperties.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var properties = elements.Where(element => element.Parent?.Name.LocalName == "PropertyGroup").ToList();
-        while (properties.Where(property => !names.Contains(property.Name.LocalName) && TextsThatDecide(property).Any(text => Mentions(text, names))).ToList() is { Count: > 0 } dependent)
+        var conditions = element.AncestorsAndSelf().Concat(element.Ancestors().Where(ancestor => ancestor.Name.LocalName == "Choose").Elements()).Attributes("Condition");
+        var contents = element.Name.LocalName == "Output"
+            ? element.Parent!.Attributes()
+            : element.Attributes().Where(attribute => attribute.Name.LocalName is "Include" or "Exclude" or "Remove");
+
+        // The directory has another name in each configuration, but the build fills it with the same files.
+        return conditions.Select(condition => condition.Value)
+            .Concat(contents.Select(content => content.Value.Replace("$(IntermediateOutputPath)", string.Empty, StringComparison.OrdinalIgnoreCase)))
+            .Concat(element.Parent?.Name.LocalName == "PropertyGroup" ? [element.Value] : []);
+    }
+
+    /// <summary>The properties, items (with an `@`) and functions that have the same value in every configuration and on every platform.</summary>
+    static HashSet<string> FixedNames(List<XElement> elements)
+    {
+        var names = FixedProperties.Concat(FixedFunctions).Append("@Compile").ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var undecided = elements.Where(element => DefinedName(element) is not null)
+            .GroupBy(element => DefinedName(element)!, StringComparer.OrdinalIgnoreCase)
+            .Where(definitions => !VaryingProperties.Contains(definitions.Key, StringComparer.OrdinalIgnoreCase))
+            .ToDictionary(
+                definitions => definitions.Key,
+                definitions => definitions.SelectMany(TextsThatDecide).SelectMany(MentionedNames).Where(name => !name.Equals(definitions.Key, StringComparison.OrdinalIgnoreCase)).ToList(),
+                StringComparer.OrdinalIgnoreCase);
+        while (undecided.Where(definition => definition.Value.All(names.Contains)).Select(definition => definition.Key).ToList() is { Count: > 0 } decided)
         {
-            names.UnionWith(dependent.Select(property => property.Name.LocalName));
+            names.UnionWith(decided);
+            decided.ForEach(name => undecided.Remove(name));
         }
 
         return names;
     }
 
-    static bool Mentions(string text, HashSet<string> properties)
-        => text.Contains("$(", StringComparison.Ordinal) && Word.Matches(text).Any(word => properties.Contains(word.Value));
-
-    static IEnumerable<XElement> BuildFiles(string projectPath)
+    static string? DefinedName(XElement element) => element switch
     {
-        var pending = new Queue<string>([projectPath]);
-        for (var directory = Directory.GetParent(projectPath); directory is not null; directory = directory.Parent)
-        {
-            foreach (var name in BuildFilesAbove)
-            {
-                pending.Enqueue(Path.Combine(directory.FullName, name));
-            }
-        }
+        { Parent.Name.LocalName: "PropertyGroup" } => element.Name.LocalName,
+        { Parent.Name.LocalName: "ItemGroup" } => "@" + element.Name.LocalName,
+        { Name.LocalName: "Output" } when element.Attribute("ItemName") is { } item => "@" + item.Value,
+        { Name.LocalName: "Output" } => element.Attribute("PropertyName")?.Value,
+        _ => null,
+    };
 
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        while (pending.TryDequeue(out var path))
-        {
-            if (!seen.Add(path) || Load(path) is not { } root)
-            {
-                continue;
-            }
-
-            yield return root;
-            foreach (var imported in root.Descendants().Where(element => element.Name.LocalName == "Import").Attributes("Project"))
-            {
-                pending.Enqueue(ImportedPath(path, imported.Value));
-            }
-        }
-    }
-
-    static string ImportedPath(string importingFile, string imported)
-    {
-        var directory = Path.GetDirectoryName(importingFile)!;
-        var expanded = imported.Replace("$(MSBuildThisFileDirectory)", directory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
-            .Replace("$(MSBuildProjectDirectory)", directory, StringComparison.OrdinalIgnoreCase)
-            .Replace('\\', Path.DirectorySeparatorChar);
-        return Path.GetFullPath(Path.Combine(directory, expanded));
-    }
-
-    static XElement? Load(string path)
-    {
-        if (!File.Exists(path))
-        {
-            return null;
-        }
-
-        try
-        {
-            return XDocument.Load(path).Root;
-        }
-        catch (XmlException)
-        {
-            return null;
-        }
-    }
+    static IEnumerable<string> MentionedNames(string text)
+        => Property.Matches(text).Select(match => match.Groups[1].Value)
+            .Concat(Item.Matches(text).Select(match => "@" + match.Groups[1].Value + match.Groups[2].Value))
+            .Concat(Function.Matches(text).Select(match => $"{match.Groups[1].Value}.{match.Groups[2].Value}"));
 }

@@ -25,6 +25,28 @@ public class EditedFilesTests
         Assert.All(results, result => Assert.Contains("generated code", Assert.Single(result.Reasons).Message, StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("""<Target Name="Generate" BeforeTargets="CoreCompile"><WriteLinesToFile File="Program.cs" Lines="class Program;" Overwrite="true" /></Target>""")]
+    [InlineData("""<Target Name="Generate" BeforeTargets="CoreCompile"><Copy SourceFiles="Program.txt" DestinationFiles="Code/Program.cs" /></Target>""")]
+    [InlineData("""<PropertyGroup><GeneratedFile>Program.cs</GeneratedFile></PropertyGroup>""")]
+    [InlineData("""<ItemGroup><None Update="Program.tt"><LastGenOutput>Program.cs</LastGenOutput></None></ItemGroup>""")]
+    public async Task EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite(string projectContent)
+    {
+        var results = await RefactorInProjectAsync(projectContent);
+
+        Assert.All(results, result => Assert.Contains("generated code", Assert.Single(result.Reasons).Message, StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("""<ItemGroup><Compile Update="Program.cs" /></ItemGroup>""")]
+    [InlineData("""<PropertyGroup><Template>Old.Program.cs</Template></PropertyGroup>""")]
+    public async Task EditsAFileThatTheBuildOnlyReads(string projectContent)
+    {
+        var results = await RefactorInProjectAsync(projectContent);
+
+        Assert.All(results, result => Assert.Empty(result.Reasons));
+    }
+
     // The interceptor names a call by line and column, which every one of these edits can shift.
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor()
@@ -38,6 +60,22 @@ public class EditedFilesTests
         var results = await RefactorAsync(solution);
 
         Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
+    }
+
+    static async Task<RefactoringResult[]> RefactorInProjectAsync(string projectContent)
+    {
+        var directory = Directory.CreateTempSubdirectory("riktig-cs-");
+        try
+        {
+            var projectPath = Path.Combine(directory.FullName, "App.csproj");
+            await File.WriteAllTextAsync(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk">{projectContent}</Project>""", TestContext.Current.CancellationToken);
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = Code });
+            return await RefactorAsync(solution.WithProjectFilePath(solution.ProjectIds[0], projectPath));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
     static async Task<RefactoringResult[]> RefactorAsync(Solution solution)

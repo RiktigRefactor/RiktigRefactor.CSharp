@@ -27,6 +27,13 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<ItemGroup><Compile Include="../$(Configuration)/Settings.cs" /></ItemGroup>""")]
     [InlineData("""<PropertyGroup><Extra Condition="'$(Configuration)' == 'Debug'">true</Extra></PropertyGroup><ItemGroup Condition="'$(Extra)' == 'true'"><Compile Include="../Extra.cs" /></ItemGroup>""")]
     [InlineData("""<Choose><When Condition="'$(Configuration)' == 'Debug'" /><Otherwise><ItemGroup><Compile Include="../Release.cs" /></ItemGroup></Otherwise></Choose>""")]
+    [InlineData("""<ItemGroup><Compile Remove="Debug.cs" Condition="'$(Optimize)' != 'true'" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup Condition="'$(DebugSymbols)' == 'true'"><Compile Remove="Debug.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup Condition="$(DefineConstants.Contains('DEBUG'))"><Compile Remove="Debug.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup><Compile Remove="Debug.cs" /></ItemGroup><Target Name="Add" BeforeTargets="CoreCompile" Condition="'$(Optimize)' == 'true'"><ItemGroup><Compile Include="Debug.cs" /></ItemGroup></Target>""")]
+    [InlineData("""<ItemGroup><Extra Include="Debug.cs" Condition="'$(Optimize)' == 'true'" /><Compile Include="@(Extra)" /></ItemGroup>""")]
+    [InlineData("""<Target Name="Add"><CreateItem Include="$(Configuration).cs"><Output TaskParameter="Include" ItemName="Compile" /></CreateItem></Target>""")]
+    [InlineData("""<ItemGroup Condition="'$([System.Environment]::GetEnvironmentVariable(CI))' == ''"><Compile Remove="Debug.cs" /></ItemGroup>""")]
     public void Refuses(string content)
         => Assert.Equal("conditional-source-file", FindProblemInProject(content)?.Code);
 
@@ -35,6 +42,10 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<ItemGroup><Compile Include="../Shared.cs" /></ItemGroup>""")]
     [InlineData("""<ItemGroup Condition="'$(TargetFramework)' == 'net8.0'"><Compile Include="../Old.cs" /></ItemGroup>""")]
     [InlineData("""<PropertyGroup Condition="'$(Configuration)' == 'Release'"><Optimize>true</Optimize></PropertyGroup>""")]
+    [InlineData("""<PropertyGroup><Shared>../Shared</Shared></PropertyGroup><ItemGroup><Compile Include="$(Shared)/*.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))"><Compile Remove="Old.cs" /></ItemGroup>""")]
+    [InlineData("""<PropertyGroup><DefaultItemExcludes>$(DefaultItemExcludes);samples/**</DefaultItemExcludes></PropertyGroup>""")]
+    [InlineData("""<Target Name="Add"><ItemGroup><Compile Include="$(IntermediateOutputPath)Version.cs" /></ItemGroup></Target>""")]
     public void Accepts(string content)
         => Assert.Null(FindProblemInProject(content));
 
@@ -45,6 +56,15 @@ public class ConditionalSourceFilesTests : IDisposable
         File.WriteAllText(Path.Combine(this._directory, "Files.props"), """<Project><ItemGroup><Compile Remove="Debug.cs" Condition="'$(Configuration)' != 'Debug'" /></ItemGroup></Project>""");
 
         Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    [Fact]
+    public void RefusesWhenAFileIsImportedInOneConfiguration()
+    {
+        Directory.CreateDirectory(Path.Combine(this._directory, "App"));
+        File.WriteAllText(Path.Combine(this._directory, "App", "Files.props"), """<Project><ItemGroup><Compile Remove="Debug.cs" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject("""<Import Project="Files.props" Condition="'$(Optimize)' == 'true'" />""")?.Code);
     }
 
     [Fact]
