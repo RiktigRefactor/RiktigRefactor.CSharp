@@ -673,4 +673,15 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("lock-on-type")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Run-time binding chooses between the accessible overloads, so it would choose the widened one.
+    [Fact]
+    [Spec("C# spec §12.3.2 Binding-time")]
+    public Task WidenedOverloadFoundByDynamic()
+        => MoveStaticMemberCase.InDirectory("refuse/widened-overload-found-by-dynamic")
+            .MoveTo("Target")
+            .Widening()
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

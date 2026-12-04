@@ -12,6 +12,7 @@ public static class DynamicAccess
     /// Refuses when a dynamically bound member access, call or named argument uses one of <paramref name="names"/>.
     /// Those bind by name at run time, so a change to which members have the name could break them, or make them bind to another member.
     /// </summary>
+    /// <param name="names">Names of members, as `ISymbol.Name` has them, so a constructor is `.ctor` and an indexer `this[]`.</param>
     public static async Task<RefusalReason?> FindAsync(
         Solution solution,
         IReadOnlyList<string> names,
@@ -47,6 +48,8 @@ public static class DynamicAccess
         MemberBindingExpressionSyntax binding => names.Contains(binding.Name.Identifier.ValueText),
         InvocationExpressionSyntax { Expression: SimpleNameSyntax invoked } => names.Contains(invoked.Identifier.ValueText),
         ArgumentSyntax { NameColon: { } nameColon } => names.Contains(nameColon.Name.Identifier.ValueText),
+        BaseObjectCreationExpressionSyntax => names.Contains(WellKnownMemberNames.InstanceConstructorName),
+        ElementAccessExpressionSyntax => names.Contains("this[]"),
         _ => false,
     };
 
@@ -56,6 +59,7 @@ public static class DynamicAccess
         {
             MemberAccessExpressionSyntax access => IsDynamic(model, access.Expression, cancellationToken) || IsDynamicOperation(model, access.Parent, cancellationToken),
             MemberBindingExpressionSyntax binding => IsDynamic(model, ConditionalReceiver(binding), cancellationToken) || IsDynamicOperation(model, binding.Parent, cancellationToken),
+            BaseObjectCreationExpressionSyntax or ElementAccessExpressionSyntax => IsDynamicOperation(model, node, cancellationToken),
             InvocationExpressionSyntax invocation => IsDynamicOperation(model, invocation, cancellationToken),
             ArgumentSyntax { Parent: BaseArgumentListSyntax list } => IsDynamicOperation(model, list.Parent, cancellationToken) || list.Arguments.Any(argument => IsDynamic(model, argument.Expression, cancellationToken)),
             _ => false,

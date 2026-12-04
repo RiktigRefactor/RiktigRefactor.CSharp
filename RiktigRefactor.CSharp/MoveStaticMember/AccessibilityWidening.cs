@@ -41,6 +41,8 @@ public class AccessibilityWidening
 
     public List<Warning> Warnings { get; } = [];
 
+    public List<string> WidenedNames { get; } = [];
+
     /// <summary>Widens a member that moves to <paramref name="target"/>, and the members of its type that its declaration uses.</summary>
     public static async Task<(AccessibilityWidening Widening, RefusalReason? Refusal)> PlanAsync(
         Solution solution,
@@ -157,6 +159,7 @@ public class AccessibilityWidening
         }
 
         WriteAccessibility(declaration, needed);
+        WidenedNames.Add(member.Name);
         Warnings.Add(new Warning(WarningCodes.AccessibilityWidened, $"`{member.Name}` is widened from `{Keywords(current)}` to `{Keywords(needed)}`.", Ranges.FromLocation(member.Locations[0])));
         return null;
     }

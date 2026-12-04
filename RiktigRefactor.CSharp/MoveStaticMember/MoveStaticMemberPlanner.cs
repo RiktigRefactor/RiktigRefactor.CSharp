@@ -206,6 +206,12 @@ public class MoveStaticMemberPlanner
         // First, so that a keyword written where a qualifier is also inserted comes before it.
         this._edits.InsertRange(0, widening.Edits);
         this._warnings.AddRange(widening.Warnings);
+        if (refusal is null && this._checkPreconditions)
+        {
+            // Run-time binding finds only accessible members, so it would start to find the widened ones.
+            refusal = await DynamicAccess.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false);
+        }
+
         return refusal;
     }
 
