@@ -96,19 +96,19 @@ public static class RenameRefactoring
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
-            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
-            ?? await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
             return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
         }
 
-        var fileRefusal = await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
+        var otherRefusal = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
             ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, RefusalCodes.NotRenameable, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
-        if (fileRefusal is not null)
+        if (otherRefusal is not null)
         {
-            return RefactoringResult.Refuse(fileRefusal);
+            return RefactoringResult.Refuse(otherRefusal);
         }
 
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
