@@ -188,4 +188,12 @@ public class BasicRenameCaseTests
         => RenameCase.InDirectory("basic/unrelated-derived-record")
             .RenameTo("Total")
             .RunAsync();
+
+    // The lambdas have delegate types that the compiler makes, and that no token declares.
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task LambdaWithDefaultParameter()
+        => RenameCase.InDirectory("basic/lambda-with-default-parameter")
+            .RenameTo("Doubled")
+            .RunAsync();
 }
