@@ -756,4 +756,13 @@ public class MoveStaticMemberCaseTests
             .MoveTo("App.Target")
             .ExpectRefusal("binding-would-change")
             .RunAsync();
+
+    // The escape is an `o`, so a build that compiles the region calls the moved method.
+    [Fact]
+    [Spec("§6.4.3 Identifiers")]
+    public Task EscapedNameInDisabledRegion()
+        => MoveStaticMemberCase.InDirectory("refuse/escaped-name-in-disabled-region")
+            .MoveTo("Target")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

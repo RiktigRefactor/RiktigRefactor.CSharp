@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -6,24 +7,30 @@ namespace RiktigRefactor.CSharp.Analysis;
 
 public static class UnsafeAccessors
 {
-    const string UnsafeAccessorAttribute = "System.Runtime.CompilerServices.UnsafeAccessorAttribute";
+    const string AccessorAttribute = "System.Runtime.CompilerServices.UnsafeAccessorAttribute";
+    const string AccessorTypeAttribute = "System.Runtime.CompilerServices.UnsafeAccessorTypeAttribute";
 
-    /// <summary>Refuses when an <c>[UnsafeAccessor]</c> method finds a member with the old or new name, which the runtime does by the attribute's string, or by the method's own name.</summary>
+    /// <summary>
+    /// Refuses when the runtime finds a member or type with the old or new name for an <c>[UnsafeAccessor]</c> method.
+    /// It does so by the attribute's string, by the method's own name, or by the type name in an <c>[UnsafeAccessorType]</c>.
+    /// </summary>
     public static async Task<RefusalReason?> FindAsync(Solution solution, string oldName, string newName, CancellationToken cancellationToken)
     {
         foreach (var project in solution.Projects)
         {
-            var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var method in MethodTargets.AllTypes(compilation!.Assembly.GlobalNamespace).SelectMany(type => type.GetMembers()).OfType<IMethodSymbol>())
+            var generated = await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false);
+            foreach (var document in project.Documents.Concat(generated))
             {
-                var accessor = method.GetAttributes().FirstOrDefault(attribute => attribute.AttributeClass?.ToDisplayString() == UnsafeAccessorAttribute);
-                var writtenName = accessor?.NamedArguments.FirstOrDefault(argument => argument.Key == "Name").Value.Value as string;
-                if (accessor is not null && (writtenName ?? method.Name) is { } name && (name == oldName || name == newName))
+                var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+                var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
+                var found = root.DescendantNodes().OfType<AttributeSyntax>()
+                    .FirstOrDefault(attribute => NamesFoundAtRunTime(model, attribute, cancellationToken).Any(text => IdentifierText.Mentions(text, oldName) || IdentifierText.Mentions(text, newName)));
+                if (found is not null)
                 {
                     return new RefusalReason(
                         RefusalCodes.StringNamesSymbol,
-                        $"The [UnsafeAccessor] method `{method.Name}` finds a member named `{name}` at run time, which the change would not update.",
-                        Ranges.FromLocation(method.Locations[0]),
+                        $"`[{found}]` makes the runtime find a declaration by its name, which the change would not update.",
+                        Ranges.FromSpan(found.SyntaxTree, found.Span),
                         null);
                 }
             }
@@ -31,4 +38,23 @@ public static class UnsafeAccessors
 
         return null;
     }
+
+    static IEnumerable<string> NamesFoundAtRunTime(SemanticModel model, AttributeSyntax attribute, CancellationToken cancellationToken)
+    {
+        var type = model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString();
+        if (type is not (AccessorAttribute or AccessorTypeAttribute))
+        {
+            return [];
+        }
+
+        var written = attribute.ArgumentList?.Arguments.Select(argument => model.GetConstantValue(argument.Expression, cancellationToken).Value).OfType<string>().ToList() ?? [];
+        return written.Count > 0 || type == AccessorTypeAttribute ? written : [NameOfMethod(attribute)];
+    }
+
+    static string NameOfMethod(AttributeSyntax attribute) => attribute.Parent?.Parent switch
+    {
+        MethodDeclarationSyntax method => method.Identifier.ValueText,
+        LocalFunctionStatementSyntax function => function.Identifier.ValueText,
+        _ => string.Empty,
+    };
 }

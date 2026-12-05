@@ -87,7 +87,7 @@ public static class MethodTargets
         {
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
             var disabled = root?.DescendantTrivia(descendIntoTrivia: true)
-                .FirstOrDefault(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia) && MentionsWord(trivia.ToString(), name));
+                .FirstOrDefault(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia) && IdentifierText.Mentions(trivia.ToString(), name));
             if (disabled is { } trivia && trivia != default)
             {
                 return trivia.GetLocation();
@@ -109,21 +109,6 @@ public static class MethodTargets
     {
         var unescaped = name.StartsWith('@') ? name[1..] : name;
         return SyntaxFacts.IsValidIdentifier(unescaped) && (name.StartsWith('@') || SyntaxFacts.GetKeywordKind(unescaped) == SyntaxKind.None);
-    }
-
-    static bool MentionsWord(string text, string word)
-    {
-        for (var index = text.IndexOf(word, StringComparison.Ordinal); index >= 0; index = text.IndexOf(word, index + 1, StringComparison.Ordinal))
-        {
-            var startsWord = index == 0 || !SyntaxFacts.IsIdentifierPartCharacter(text[index - 1]);
-            var endsWord = index + word.Length == text.Length || !SyntaxFacts.IsIdentifierPartCharacter(text[index + word.Length]);
-            if (startsWord && endsWord)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     static IEnumerable<INamedTypeSymbol> AllTypesAndNested(INamedTypeSymbol type)

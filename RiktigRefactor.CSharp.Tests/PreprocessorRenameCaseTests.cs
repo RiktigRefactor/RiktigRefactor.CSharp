@@ -13,4 +13,22 @@ public class PreprocessorRenameCaseTests
             .RenameTo("counter")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The escape is an `a`, so a build that compiles the region calls the renamed method.
+    [Fact]
+    [Spec("§6.4.3 Identifiers")]
+    public Task EscapedNameInDisabledRegion()
+        => RenameCase.InDirectory("preprocessor/escaped-name-in-disabled-region")
+            .RenameTo("Title")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The region uses the attribute without the suffix of its name.
+    [Fact]
+    [Spec("§22.3 Attribute specification")]
+    public Task AttributeInDisabledRegion()
+        => RenameCase.InDirectory("preprocessor/attribute-in-disabled-region")
+            .RenameTo("LabelAttribute")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

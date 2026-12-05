@@ -12,6 +12,8 @@ public static class BuildFiles
 {
     static readonly string[] NamesAbove = ["Directory.Build.props", "Directory.Build.targets"];
 
+    static readonly Regex InstalledFile = new(@"^\$\((MSBuildExtensionsPath\w*|MSBuildToolsPath\w*|MSBuildBinPath|MSBuildSDKsPath|VSToolsPath|MicrosoftNET\w*|NuGetPackageRoot|Pkg\w+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+
     /// <returns>All elements of the files. The contents of an imported file are inside its `Import` element, so the conditions around an element are those of its ancestors.</returns>
     public static List<XElement> Elements(string? projectPath)
     {
@@ -39,6 +41,9 @@ public static class BuildFiles
             .Any(name.IsMatch);
     }
 
+    /// <summary>Whether the element imports files that this class can't find, so that what they say is unknown.</summary>
+    public static bool IsUnknownImport(XElement element) => element.Annotation<UnknownFiles>() is not null;
+
     static bool OnlyReadsFiles(XElement element)
         => element.Name.LocalName == "DependentUpon"
             || (element.Name.LocalName is "Compile" or "None" or "Content" or "EmbeddedResource" or "AdditionalFiles"
@@ -56,9 +61,18 @@ public static class BuildFiles
             var root = XDocument.Load(path).Root!;
             foreach (var import in root.Descendants().Where(element => element.Name.LocalName == "Import").ToList())
             {
-                if (import.Attribute("Project") is { } imported)
+                if (import.Attribute("Project") is not { } imported || import.Attribute("Sdk") is not null)
                 {
-                    import.Add(Load(ImportedPath(path, projectDirectory, imported.Value), projectDirectory, [.. importedBy, path]));
+                    continue;
+                }
+
+                if (ImportedPaths(path, projectDirectory, imported.Value) is { } importedPaths)
+                {
+                    import.Add(importedPaths.Select(importedPath => Load(importedPath, projectDirectory, [.. importedBy, path])));
+                }
+                else
+                {
+                    import.AddAnnotation(new UnknownFiles());
                 }
             }
 
@@ -70,12 +84,38 @@ public static class BuildFiles
         }
     }
 
-    static string ImportedPath(string importingFile, string projectDirectory, string imported)
+    /// <returns>The files; empty if they belong to the SDK or a package, or are read anyway; null if they can't be found out.</returns>
+    static List<string>? ImportedPaths(string importingFile, string projectDirectory, string imported)
     {
         var directory = Path.GetDirectoryName(importingFile)!;
-        var expanded = imported.Replace("$(MSBuildThisFileDirectory)", directory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
-            .Replace("$(MSBuildProjectDirectory)", projectDirectory, StringComparison.OrdinalIgnoreCase)
-            .Replace('\\', Path.DirectorySeparatorChar);
-        return Path.GetFullPath(Path.Combine(directory, expanded));
+        var paths = new List<string>();
+        foreach (var part in imported.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var expanded = part.Replace("$(MSBuildThisFileDirectory)", directory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                .Replace("$(MSBuildThisFile)", Path.GetFileName(importingFile), StringComparison.OrdinalIgnoreCase)
+                .Replace("$(MSBuildProjectDirectory)", projectDirectory, StringComparison.OrdinalIgnoreCase)
+                .Replace('\\', Path.DirectorySeparatorChar);
+            var isReadAnyway = expanded.Contains("GetPathOfFileAbove", StringComparison.OrdinalIgnoreCase) && NamesAbove.Any(name => expanded.Contains(name, StringComparison.OrdinalIgnoreCase));
+            if (isReadAnyway || InstalledFile.IsMatch(expanded))
+            {
+                continue;
+            }
+
+            var pattern = Path.GetFileName(expanded);
+            var parent = Path.Combine(directory, Path.GetDirectoryName(expanded) ?? string.Empty);
+            if (expanded.Contains("$(", StringComparison.Ordinal) || parent.Contains('*', StringComparison.Ordinal) || parent.Contains('?', StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            if (Directory.Exists(parent))
+            {
+                paths.AddRange(Directory.EnumerateFiles(Path.GetFullPath(parent), pattern));
+            }
+        }
+
+        return paths;
     }
+
+    class UnknownFiles;
 }

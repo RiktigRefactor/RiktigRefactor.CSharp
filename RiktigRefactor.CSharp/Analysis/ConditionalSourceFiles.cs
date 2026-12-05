@@ -6,8 +6,8 @@ using RiktigRefactor.CSharp.Protocol;
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Finds projects that may compile other files in another configuration or on another platform.
-/// The workspace has the files of one configuration, so code in the others can't be changed or checked.
+/// Finds projects that may compile other files than the loaded ones, in another configuration, on another platform, or because of a target that loading doesn't run.
+/// Code in those files can't be changed or checked.
 /// What chooses the files may depend only on what is the same in every configuration, and on the target framework, because every target framework is loaded.
 /// </summary>
 public static class ConditionalSourceFiles
@@ -26,6 +26,13 @@ public static class ConditionalSourceFiles
         "Optimize", "DebugSymbols", "DebugType", "DefineConstants", "OutputPath", "OutDir", "TargetDir", "TargetPath", "PublishDir", "IntermediateOutputPath",
     ];
 
+    /// <summary>What decides, besides the source files, how the compiler understands them. A target that changes it may run in a build and not when the workspace is loaded.</summary>
+    static readonly string[] CompilerInputs =
+    [
+        "DefineConstants", "LangVersion", "Nullable", "ImplicitUsings", "CheckForOverflowUnderflow", "AllowUnsafeBlocks", "CodePage", "StartupObject", "Features", "InterceptorsNamespaces",
+        "@Using", "@Reference", "@ReferencePath", "@ReferencePathWithRefAssemblies", "@ProjectReference", "@PackageReference", "@Analyzer", "@AdditionalFiles", "@EditorConfigFiles",
+    ];
+
     static readonly string[] FixedFunctions =
     [
         "MSBuild.GetTargetFrameworkIdentifier", "MSBuild.GetTargetFrameworkVersion", "MSBuild.GetTargetPlatformIdentifier", "MSBuild.GetTargetPlatformVersion", "MSBuild.IsTargetFrameworkCompatible",
@@ -40,9 +47,20 @@ public static class ConditionalSourceFiles
 
     public static RefusalReason? FindProblem(Solution solution)
     {
-        foreach (var path in solution.Projects.Select(project => project.FilePath).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
+        foreach (var projects in solution.Projects.Where(project => project.FilePath is not null).GroupBy(project => project.FilePath!, StringComparer.OrdinalIgnoreCase))
         {
+            var path = projects.Key;
             var elements = BuildFiles.Elements(path);
+            var loaded = projects.SelectMany(project => project.Documents).Select(document => Path.GetFileName(document.FilePath ?? document.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (elements.FirstOrDefault(element => BuildFiles.IsUnknownImport(element) || MayAddUnloadedCode(element, loaded)) is { } hidden)
+            {
+                return new RefusalReason(
+                    RefusalCodes.ConditionalSourceFile,
+                    $"`{Path.GetFileName(path)}` may give the compiler files or options that are not loaded (`{hidden.ToString(SaveOptions.DisableFormatting)}`).",
+                    null,
+                    null);
+            }
+
             var fixedNames = FixedNames(elements);
             var conditional = elements.FirstOrDefault(element => ChoosesSourceFiles(element) && !TextsThatDecide(element).SelectMany(MentionedNames).All(fixedNames.Contains));
             if (conditional is not null)
@@ -57,6 +75,26 @@ public static class ConditionalSourceFiles
 
         return null;
     }
+
+    static bool MayAddUnloadedCode(XElement element, HashSet<string> loaded)
+    {
+        if (element.Name.LocalName is "CompilerResponseFile" or "Csc")
+        {
+            return true;
+        }
+
+        if (!element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "Target") || DefinedName(element) is not { } name)
+        {
+            return false;
+        }
+
+        return name.Equals("@Compile", StringComparison.OrdinalIgnoreCase)
+            ? element.Attribute("Update") is null && !(element.Attribute("Include") is { } include && include.Value.Split(';').All(file => loaded.Contains(Path.GetFileName(WithoutIntermediateDirectory(file).Trim()))))
+            : CompilerInputs.Contains(name, StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>The directory has another name in each configuration, but the build fills it with the same files.</summary>
+    static string WithoutIntermediateDirectory(string text) => text.Replace("$(IntermediateOutputPath)", string.Empty, StringComparison.OrdinalIgnoreCase);
 
     static bool ChoosesSourceFiles(XElement element) => element.Name.LocalName switch
     {
@@ -74,9 +112,8 @@ public static class ConditionalSourceFiles
             ? element.Parent!.Attributes()
             : element.Attributes().Where(attribute => attribute.Name.LocalName is "Include" or "Exclude" or "Remove");
 
-        // The directory has another name in each configuration, but the build fills it with the same files.
         return conditions.Select(condition => condition.Value)
-            .Concat(contents.Select(content => content.Value.Replace("$(IntermediateOutputPath)", string.Empty, StringComparison.OrdinalIgnoreCase)))
+            .Concat(contents.Select(content => WithoutIntermediateDirectory(content.Value)))
             .Concat(element.Parent?.Name.LocalName == "PropertyGroup" ? [element.Value] : []);
     }
 

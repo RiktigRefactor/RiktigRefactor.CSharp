@@ -95,4 +95,14 @@ public class InteropRenameCaseTests
         => RenameCase.InDirectory("caller-info/caller-argument-expression-nameof")
             .RenameTo("expected")
             .RunAsync();
+
+    // The runtime finds the type by the name in the string.
+    [Fact]
+    [Spec("§22 Attributes")]
+    public Task UnsafeAccessorTypeNamesNamespace()
+        => RenameCase.InDirectory("interop/unsafe-accessor-type-names-namespace")
+            .RenameTo("Core")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

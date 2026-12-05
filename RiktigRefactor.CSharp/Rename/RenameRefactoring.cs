@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Rename;
@@ -244,12 +243,13 @@ public static class RenameRefactoring
         string newName,
         CancellationToken cancellationToken)
     {
-        var names = new Regex($@"\b({Regex.Escape(oldName)}|{Regex.Escape(newName)})\b", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+        // An attribute can be used without the suffix of its name.
+        var names = new[] { oldName, newName }.SelectMany(name => new[] { name, name.EndsWith("Attribute", StringComparison.Ordinal) ? name[..^"Attribute".Length] : name }).Where(name => name.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         foreach (var document in solution.Projects.SelectMany(project => project.Documents))
         {
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
             var disabled = root?.DescendantTrivia(descendIntoTrivia: true)
-                .FirstOrDefault(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia) && names.IsMatch(trivia.ToString()));
+                .FirstOrDefault(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia) && names.Any(name => IdentifierText.Mentions(trivia.ToString(), name)));
             if (disabled is { } trivia && trivia != default)
             {
                 return new RefusalReason(

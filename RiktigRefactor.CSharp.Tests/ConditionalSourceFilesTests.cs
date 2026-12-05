@@ -34,6 +34,11 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<ItemGroup><Extra Include="Debug.cs" Condition="'$(Optimize)' == 'true'" /><Compile Include="@(Extra)" /></ItemGroup>""")]
     [InlineData("""<Target Name="Add"><CreateItem Include="$(Configuration).cs"><Output TaskParameter="Include" ItemName="Compile" /></CreateItem></Target>""")]
     [InlineData("""<ItemGroup Condition="'$([System.Environment]::GetEnvironmentVariable(CI))' == ''"><Compile Remove="Debug.cs" /></ItemGroup>""")]
+    [InlineData("""<Target Name="Add" BeforeTargets="BeforeBuild"><ItemGroup><Compile Include="Extra.txt" /></ItemGroup></Target>""")]
+    [InlineData("""<Target Name="Add" BeforeTargets="BeforeBuild"><ItemGroup><Compile Remove="Program.cs" /></ItemGroup></Target>""")]
+    [InlineData("""<Target Name="Define" BeforeTargets="BeforeBuild"><PropertyGroup><DefineConstants>$(DefineConstants);FOO</DefineConstants></PropertyGroup></Target>""")]
+    [InlineData("""<PropertyGroup><CompilerResponseFile>extra.rsp</CompilerResponseFile></PropertyGroup>""")]
+    [InlineData("""<Import Project="$(BuildDirectory)common.targets" />""")]
     public void Refuses(string content)
         => Assert.Equal("conditional-source-file", FindProblemInProject(content)?.Code);
 
@@ -45,7 +50,9 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<PropertyGroup><Shared>../Shared</Shared></PropertyGroup><ItemGroup><Compile Include="$(Shared)/*.cs" /></ItemGroup>""")]
     [InlineData("""<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))"><Compile Remove="Old.cs" /></ItemGroup>""")]
     [InlineData("""<PropertyGroup><DefaultItemExcludes>$(DefaultItemExcludes);samples/**</DefaultItemExcludes></PropertyGroup>""")]
-    [InlineData("""<Target Name="Add"><ItemGroup><Compile Include="$(IntermediateOutputPath)Version.cs" /></ItemGroup></Target>""")]
+    [InlineData("""<Target Name="Add"><ItemGroup><Compile Include="$(IntermediateOutputPath)Program.cs" /></ItemGroup></Target>""")]
+    [InlineData("""<Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />""")]
+    [InlineData("""<Import Project="missing.props" Condition="Exists('missing.props')" />""")]
     public void Accepts(string content)
         => Assert.Null(FindProblemInProject(content));
 
@@ -58,13 +65,15 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
     }
 
-    [Fact]
-    public void RefusesWhenAFileIsImportedInOneConfiguration()
+    [Theory]
+    [InlineData("Files.props")]
+    [InlineData("*.props")]
+    public void RefusesWhenAFileIsImportedInOneConfiguration(string imported)
     {
         Directory.CreateDirectory(Path.Combine(this._directory, "App"));
         File.WriteAllText(Path.Combine(this._directory, "App", "Files.props"), """<Project><ItemGroup><Compile Remove="Debug.cs" /></ItemGroup></Project>""");
 
-        Assert.Equal("conditional-source-file", FindProblemInProject("""<Import Project="Files.props" Condition="'$(Optimize)' == 'true'" />""")?.Code);
+        Assert.Equal("conditional-source-file", FindProblemInProject($"""<Import Project="{imported}" Condition="'$(Optimize)' == 'true'" />""")?.Code);
     }
 
     [Fact]
