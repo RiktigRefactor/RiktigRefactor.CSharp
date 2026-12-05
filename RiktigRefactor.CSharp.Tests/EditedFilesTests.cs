@@ -70,6 +70,33 @@ public class EditedFilesTests
         }
     }
 
+    // The build names the resources `App.Target.resources` and `App.Data.txt`, and code can find them by the type `App.Target` and its namespace.
+    [Theory]
+    [InlineData("Target.resx", "Target", true)]
+    [InlineData("Data.txt", "App", true)]
+    [InlineData("Other.resx", "Target", false)]
+    public async Task RenameRefusesWhenAnEmbeddedResourceIsNamedLikeTheTypeOrNamespace(string resource, string renamed, bool refused)
+    {
+        const string code = "namespace App { class Target { static void Main() { } } }";
+        var directory = Directory.CreateTempSubdirectory("riktig-cs-");
+        try
+        {
+            var projectPath = Path.Combine(directory.FullName, "App.csproj");
+            await File.WriteAllTextAsync(projectPath, """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><EmbeddedResource Include="Data.txt" /></ItemGroup></Project>""", TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(directory.FullName, resource), "<root />", TestContext.Current.CancellationToken);
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = code });
+            solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
+
+            var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf(renamed, StringComparison.Ordinal), "Renamed", TestContext.Current.CancellationToken);
+
+            Assert.Equal(refused, result.Reasons.Any(reason => reason.Code == "string-names-symbol"));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     // The interceptor names a call by line and column, which every one of these edits can shift.
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor()

@@ -129,6 +129,7 @@ public static class RenameRefactoring
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? RenamePreconditions.FindExternalHierarchy(solution, target)
             ?? RenamePreconditions.FindRecognizedName(target, newName)
+            ?? ResourceNames.FindNamedAfter(solution, target)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
             ?? await FindPreprocessorConflictAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)

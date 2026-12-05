@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -28,6 +29,48 @@ public static class ResourceNames
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Refuses to rename a type or namespace whose name begins the name of an embedded resource, which code finds by the type, as `new ResourceManager(typeof(Texts))` does.
+    /// The build names a resource after the project's root namespace and the path of the file, so that name doesn't change with the type.
+    /// </summary>
+    public static RefusalReason? FindNamedAfter(Solution solution, ISymbol target)
+    {
+        if (target is not (INamedTypeSymbol or INamespaceSymbol))
+        {
+            return null;
+        }
+
+        var fullName = target.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", string.Empty, StringComparison.Ordinal);
+        var resource = solution.Projects.SelectMany(EmbeddedResourceNames)
+            .FirstOrDefault(name => name.StartsWith(fullName + ".", StringComparison.Ordinal));
+        return resource is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.StringNamesSymbol,
+                $"The embedded resource `{resource}` is named like `{fullName}`, and code may find it by the type, which the rename would not update.",
+                null,
+                null);
+    }
+
+    /// <summary>The names the build gives the project's resource files, by its default convention or by `LogicalName`.</summary>
+    static IEnumerable<string> EmbeddedResourceNames(Project project)
+    {
+        if (project.FilePath is not { } projectPath || Path.GetDirectoryName(projectPath) is not { } directory || !Directory.Exists(directory))
+        {
+            return [];
+        }
+
+        var elements = BuildFiles.Elements(projectPath);
+        var included = elements.Where(element => element.Name.LocalName == "EmbeddedResource").Attributes("Include").SelectMany(include => include.Value.Split(';'))
+            .Where(file => file.IndexOfAny(['$', '@', '%', '*', '?']) < 0)
+            .Select(file => Path.GetFullPath(Path.Combine(directory, file.Trim())));
+        var resx = Directory.EnumerateFiles(directory, "*.resx", SearchOption.AllDirectories)
+            .Where(file => !Path.GetRelativePath(directory, file).Split('/', '\\').Any(part => part.Equals("bin", StringComparison.OrdinalIgnoreCase) || part.Equals("obj", StringComparison.OrdinalIgnoreCase)));
+        var root = project.DefaultNamespace ?? Path.GetFileNameWithoutExtension(projectPath);
+        var conventional = resx.Concat(included).Select(file => root + "." + Path.GetRelativePath(directory, Path.ChangeExtension(file, Path.GetExtension(file).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? ".resources" : Path.GetExtension(file))).Replace('/', '.').Replace('\\', '.'));
+        return conventional.Concat(elements.Where(element => element.Name.LocalName == "LogicalName").Select(element => element.Value.Trim()));
     }
 
     static bool NamesResource(Document document)
