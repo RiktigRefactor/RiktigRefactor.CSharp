@@ -14,10 +14,10 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 
 | Refactoring | Status |
 |---|:-:|
-| [Rename](docs/rename.md) | 🚧 |
-| [Extract IIFE](docs/extract-iife.md) | 🚧 |
+| [Rename](docs/rename.md) | ✅ |
+| [Extract IIFE](docs/extract-iife.md) | ✅ |
 | [Make method static](docs/make-method-static.md) | ⚪ |
-| [Move static member](docs/move-static-member.md) | 🚧 |
+| [Move static member](docs/move-static-member.md) | ✅ |
 | [Convert to instance method](docs/convert-to-instance-method.md) | ⚪ |
 | [Extract object from arguments](docs/extract-object-from-arguments.md) (a record) | ⚪ |
 | [Replace duplicate method](docs/replace-duplicate-method.md) | ⚪ |
@@ -36,6 +36,8 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
 
 ✅ available · 🚧 in development · ⚪ experimental: may change behavior, and needs `--experimental`
+
+The last adversarial pass over the ✅ refactorings found nothing; it was run by Sonnet, a weaker attacker than Fable, so it is weaker evidence (see [docs/hazards.md](docs/hazards.md)).
 
 <!-- toc -->
 ## Contents
