@@ -196,4 +196,21 @@ public class BasicRenameCaseTests
         => RenameCase.InDirectory("basic/lambda-with-default-parameter")
             .RenameTo("Doubled")
             .RunAsync();
+
+    // No token declares the tuple element `Name`.
+    [Fact]
+    [Spec("§12.8.6 Tuple literals")]
+    public Task TupleElementNamedByMemberAccess()
+        => RenameCase.InDirectory("basic/tuple-element-named-by-member-access")
+            .RenameTo("Twofold")
+            .RunAsync();
+
+    // The tuple element `Name` would get the new name, too.
+    [Fact]
+    [Spec("§12.8.6 Tuple literals")]
+    public Task TupleElementNamedByRenamedMember()
+        => RenameCase.InDirectory("basic/tuple-element-named-by-renamed-member")
+            .RenameTo("Title")
+            .ExpectRefusal("would-introduce-errors")
+            .RunAsync();
 }

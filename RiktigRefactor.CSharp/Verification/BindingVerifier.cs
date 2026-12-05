@@ -138,9 +138,9 @@ public class BindingVerifier
         }
 
         var oldId = SymbolIdentity.Describe(this._oldSolution, oldSymbol);
-        if (definition is IParameterSymbol { IsImplicitlyDeclared: true } or INamedTypeSymbol { IsAnonymousType: true, TypeKind: TypeKind.Delegate })
+        if (definition is IParameterSymbol { IsImplicitlyDeclared: true } or INamedTypeSymbol { IsAnonymousType: true, TypeKind: TypeKind.Delegate } || IsNamedByMemberAccess(definition, sourceLocation))
         {
-            // `value` is declared by no token of that name, but has the location of its accessor or property; the delegate type of a lambda has that of the lambda.
+            // `value` is declared by no token of that name, but has the location of its accessor or property; the delegate type of a lambda has that of the lambda, and the `Name` of `(person.Name, 1)` that of the expression.
             var implicitMap = await GetChangeMapAsync(oldDocumentId, cancellationToken).ConfigureAwait(false);
             return implicitMap.FindNewStart(sourceLocation.SourceSpan.Start) is { } start
                 ? SymbolIdentity.SourceId(definition, oldDocumentId, start)
@@ -156,6 +156,9 @@ public class BindingVerifier
             ? SymbolIdentity.SourceId(definition, oldDocumentId, token.SpanStart)
             : $"missing-declaration:{oldId}";
     }
+
+    static bool IsNamedByMemberAccess(ISymbol definition, Location location)
+        => definition is IFieldSymbol { ContainingType.IsTupleType: true } && location.SourceSpan.Length != definition.Name.Length;
 
     /// <summary>The namespace's qualified name after the change, in which a renamed namespace, or one containing it, has its new name.</summary>
     string ExpectedNamespaceId(INamespaceSymbol oldNamespace)
