@@ -195,7 +195,8 @@ public static class RefactoringCommand
         {
             var path = oldDocument.FilePath ?? throw new ArgumentException($"{oldDocument.Name} has no file path.");
             var text = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
-            writes[path] = (text.ToString(), DetectEncoding(path));
+            var oldText = await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
+            writes[path] = (text.ToString(), DetectEncoding(path, oldText.ToString()));
         }
 
         // Opening each file for writing finds one that is read-only or locked before anything is written.
@@ -218,10 +219,10 @@ public static class RefactoringCommand
     }
 
     /// <summary>Finds the encoding to write back with, so that a file keeps its byte order mark (or lack of one). Only Unicode encodings are supported.</summary>
-    static Encoding DetectEncoding(string path)
+    static Encoding DetectEncoding(string path, string loadedText)
     {
         var bytes = File.ReadAllBytes(path);
-        return bytes switch
+        Encoding encoding = bytes switch
         {
             [0xEF, 0xBB, 0xBF, ..] => new UTF8Encoding(encoderShouldEmitUTF8Identifier: true),
             [0xFF, 0xFE, ..] => new UnicodeEncoding(bigEndian: false, byteOrderMark: true),
@@ -230,6 +231,12 @@ public static class RefactoringCommand
                 ? new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)
                 : throw new ArgumentException($"`{path}` is not UTF-8 or UTF-16, so it can't be rewritten safely."),
         };
+
+        // The compiler reads a file with the project's `CodePage`, which need not be the encoding that the bytes look like.
+        var preamble = encoding.GetPreamble().Length;
+        return encoding.GetString(bytes, preamble, bytes.Length - preamble) == loadedText
+            ? encoding
+            : throw new ArgumentException($"`{path}` is read by the compiler in another encoding than the one it seems to have, or changed while the tool ran, so it can't be rewritten safely.");
     }
 
     static bool IsValidUtf8(byte[] bytes)

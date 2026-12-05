@@ -100,6 +100,23 @@ public class RenameCommandTests : IDisposable
         Assert.Contains("Double", File.ReadAllText(PathOf("A.cs")));
     }
 
+    // The compiler reads each byte of the `é` as a character of its own, so writing the file as UTF-8 would change the string.
+    [Fact]
+    public async Task ApplyWritesNothingWhenTheProjectReadsTheFileInAnotherEncoding()
+    {
+        WriteProject();
+        var projectPath = Directory.EnumerateFiles(Path.GetDirectoryName(PathOf("Calculator.cs"))!, "*.csproj").Single();
+        File.WriteAllText(projectPath, File.ReadAllText(projectPath).Replace("</PropertyGroup>", "<CodePage>1252</CodePage></PropertyGroup>", StringComparison.Ordinal));
+        var source = CalculatorSource + "static class Word { public const string Accented = \"é\"; }\n";
+        File.WriteAllText(PathOf("Calculator.cs"), source);
+
+        var (exitCode, _, error) = await RunAsync(newName: "Twice", apply: true, json: false);
+
+        Assert.Equal(RenameCommand.ExitError, exitCode);
+        Assert.Contains("another encoding", error);
+        Assert.Equal(source, File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
     [Fact]
     public async Task UnknownFileExitsWithTwo()
     {
