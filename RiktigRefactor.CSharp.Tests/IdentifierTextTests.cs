@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.Analysis;
+﻿using RiktigRefactor.CSharp.Analysis;
 
 namespace RiktigRefactor.CSharp.Tests;
 
