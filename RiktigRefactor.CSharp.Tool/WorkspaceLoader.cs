@@ -26,6 +26,22 @@ public static class WorkspaceLoader
             _ => throw new WorkspaceLoadException($"Unsupported workspace `{path}`. Use a .sln, .slnx or .csproj."),
         };
 
+        if (solution.Projects.FirstOrDefault(project => project.Language != LanguageNames.CSharp) is { } other)
+        {
+            throw new WorkspaceLoadException($"`{path}` has the {other.Language} project `{other.Name}`, which the tool can't change or check.");
+        }
+
+        // Roslyn reads a file when its text is first needed, and gives a file that can't be read empty text, so each one is read here first.
+        foreach (var document in solution.Projects.SelectMany(project => project.Documents.Concat(project.AdditionalDocuments).Concat(project.AnalyzerConfigDocuments)))
+        {
+            if (document.FilePath is { } file && File.Exists(file))
+            {
+                await using var readable = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            }
+
+            await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        }
+
         if (failures.Count > 0)
         {
             throw new WorkspaceLoadException($"Failed to load `{path}`:\n{string.Join("\n", failures.Distinct())}");

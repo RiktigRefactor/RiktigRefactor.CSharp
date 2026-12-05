@@ -117,6 +117,44 @@ public class RenameCommandTests : IDisposable
         Assert.Equal(source, File.ReadAllText(PathOf("Calculator.cs")));
     }
 
+    // An editor or a virus scanner can hold a file open, and a file that isn't read can't be changed.
+    [Fact]
+    public async Task AFileThatCannotBeReadExitsWithTwoAndWritesNothing()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows keeps other processes from reading a file that one holds open.");
+        WriteProject();
+        File.WriteAllText(PathOf("A.cs"), "static class A\n{\n    static int Use() => Calculator.Double(1);\n}\n");
+        int exitCode;
+        string error;
+        using (new FileStream(PathOf("A.cs"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            (exitCode, _, error) = await RunAsync(newName: "Twice", apply: true, json: false);
+        }
+
+        Assert.Equal(RenameCommand.ExitError, exitCode);
+        Assert.Contains("A.cs", error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
+    // The tool can't change the Visual Basic code, which may call what it renames.
+    [Fact]
+    public async Task ASolutionWithAVisualBasicProjectExitsWithTwo()
+    {
+        WriteProject();
+        var directory = Path.GetDirectoryName(PathOf("Calculator.cs"))!;
+        var projectFile = Directory.EnumerateFiles(directory, "*.csproj").Single();
+        Directory.CreateDirectory(Path.Combine(directory, "Basic"));
+        File.WriteAllText(Path.Combine(directory, "Basic", "Basic.vbproj"), """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>""");
+        File.WriteAllText(Path.Combine(directory, "Basic", "Module1.vb"), "Module Module1\nEnd Module\n");
+        File.WriteAllText(Path.Combine(directory, "All.slnx"), $"""<Solution><Project Path="{Path.GetFileName(projectFile)}" /><Project Path="Basic/Basic.vbproj" /></Solution>""");
+
+        var (exitCode, _, error) = await RunAsync(newName: "Twice", apply: true, json: false, workspace: Path.Combine(directory, "All.slnx"));
+
+        Assert.Equal(RenameCommand.ExitError, exitCode);
+        Assert.Contains("Visual Basic", error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
     [Fact]
     public async Task UnknownFileExitsWithTwo()
     {
