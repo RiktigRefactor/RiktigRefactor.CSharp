@@ -95,10 +95,12 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(generatedOutputChange);
         }
 
-        var attributeChange = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
-        if (attributeChange is not null)
+        var nameChange = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await AnonymousMemberNames.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await ResourceNames.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        if (nameChange is not null)
         {
-            return RefactoringResult.Refuse(attributeChange);
+            return RefactoringResult.Refuse(nameChange);
         }
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);

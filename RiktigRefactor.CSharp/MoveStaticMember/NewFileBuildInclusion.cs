@@ -66,6 +66,11 @@ public static class NewFileBuildInclusion
             return $"`{responseFile}` can set properties on MSBuild's command line.";
         }
 
+        if (File.Exists(Path.ChangeExtension(newFilePath, ".resx")))
+        {
+            return "it would change the name of the embedded resource next to it, which the build takes from the first class in a source file of the same name.";
+        }
+
         var userFile = projectPath + ".user";
         IEnumerable<string> buildFiles = [.. File.Exists(userFile) ? [userFile] : Array.Empty<string>(), .. AncestorBuildFiles.SelectMany(name => FilesAbove(projectDirectory, name))];
         return FindProblemInBuildFile(projectPath, projectDirectory, isProjectFile: true)

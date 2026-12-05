@@ -47,6 +47,29 @@ public class EditedFilesTests
         Assert.All(results, result => Assert.Empty(result.Reasons));
     }
 
+    // The build names the resource `Program.resources` after the first class in the file.
+    [Fact]
+    public async Task RenameRefusesWhenAResourceFileIsNamedAfterAClass()
+    {
+        var directory = Directory.CreateTempSubdirectory("riktig-cs-");
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(directory.FullName, "Program.resx"), "<root />", TestContext.Current.CancellationToken);
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = Code });
+            var document = solution.Projects.Single().DocumentIds[0];
+
+            var rename = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Target", StringComparison.Ordinal), "Goal", TestContext.Current.CancellationToken);
+            var renameOfMember = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Two", StringComparison.Ordinal), "Second", TestContext.Current.CancellationToken);
+
+            Assert.Equal("string-names-symbol", Assert.Single(rename.Reasons).Code);
+            Assert.Empty(renameOfMember.Reasons);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     // The interceptor names a call by line and column, which every one of these edits can shift.
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor()

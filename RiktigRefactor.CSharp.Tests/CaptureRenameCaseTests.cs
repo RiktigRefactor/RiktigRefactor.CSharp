@@ -191,4 +191,14 @@ public class CaptureRenameCaseTests
             .RenameTo("Bar")
             .NaiveShouldFail()
             .RunAsync();
+
+    // With the same member names, the two objects have the same type.
+    [Fact]
+    [Spec("§12.8.17.3 Anonymous object creation expressions")]
+    public Task AnonymousTypesBecomeEqual()
+        => RenameCase.InDirectory("capture/anonymous-types-become-equal")
+            .RenameTo("Z")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

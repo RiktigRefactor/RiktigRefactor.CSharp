@@ -67,6 +67,20 @@ public class NewFileBuildInclusionTests : IDisposable
         await ExpectAsync(compiled: true);
     }
 
+    // The build would compile the file, and name the resource `Billing.resources` after the class in it instead of `Sample.Billing.resources`.
+    [Fact]
+    public async Task RefusesWhenAResourceFileHasTheNameOfTheNewFile()
+    {
+        WriteProject();
+        File.WriteAllText(Path.Combine(ProjectDirectory, "Billing.resx"), "<root />");
+        await RestoreAsync();
+
+        var (status, output) = await CreateTargetAsync();
+
+        Assert.Equal("refused", status);
+        Assert.Contains("embedded resource", output, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task CompileRemoveInTheProjectFile()
     {

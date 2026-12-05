@@ -67,6 +67,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** when the compiler or the runtime itself resolves the string: `[UnsafeAccessor]`, `[UnsafeAccessorType]`, `[CallerArgumentExpression]`, `[DllImport]`, `[Conditional]` and their like, also when the string is written with `nameof`, as `AttributeStrings` checks.
   A `[DllImport]` without an entry point gets the old name written out.
+  A type is not renamed if the build names an embedded resource after it (`EditedFilesTests.RenameRefusesWhenAResourceFileIsNamedAfterAClass`).
   Any other string equal to the old name gets a warning (`RenameWarningTests.WarnsWhenAStringEqualsTheOldName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`, `interop/dllimport-entry-point-nameof`, `interop/dllimport-entry-point-constant`, `interop/dllimport-library-nameof`, `interop/conditional-nameof`, `caller-info/caller-argument-expression-other-nameof`, `interop/unsafe-accessor-type-names-namespace`.
 - Extract IIFE: **Cannot arise** because no declaration changes its name or its container.
@@ -119,7 +120,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
-- Rename: **Cannot arise** because no expression changes.
+- Rename: **Refused** when a member of an anonymous type would get another name, by `AnonymousMemberNames`: two objects of anonymous types can be equal only if the types have the same member names.
+  No other expression changes.
+  Cases: `capture/anonymous-types-become-equal`.
 - Extract IIFE: **Refused** where the identity can change: for constant strings (H-9), and for lambdas and local functions that use `this`, whose delegates are equal when they capture nothing else.
   Other expressions in the selection create their objects as often as before.
   Cases: `refuse/constant-string-in-constant-concatenation`, `refuse/delegate-that-captures-this`.
