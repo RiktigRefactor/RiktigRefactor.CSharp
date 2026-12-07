@@ -11,7 +11,7 @@ public partial class HazardAnswersTests
     public static TheoryData<string, string> Refactorings { get; } = new()
     {
         { "Rename", "Rename" },
-        { "Extract IIFE", "ExtractIife" },
+        { "Extract Non-capturing Lambda / IIFE", "ExtractIife" },
         { "Move static member", "MoveStaticMember" },
     };
 

@@ -22,7 +22,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `BindingVerifier`, which re-binds every name in the solution, as the compiler will read it from the changed files: names such as `field`, `not` and `_` are keywords in some places.
   Qualifying a name repairs some captures.
   Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`, `keyword/field`, `keyword/discard`, `keyword/not`, `keyword/global`.
-- Extract IIFE: **Refused** by `IifeVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
+- Extract Non-capturing Lambda / IIFE: **Refused** by `IifeVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
   Cases: `refuse/variable-named-this`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
@@ -31,7 +31,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** by `OperationVerifier`, by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell, and by `RenamePreconditions` when the old or new name is one that a language construct looks up.
   Cases: `implicit-name/get-enumerator`, `implicit-name/deconstruct`, `capture/collection-initializer-add`, `implicit-name/namespace-spread`, `implicit-name/namespace-loop-deconstruction`, `implicit-name/namespace-tuple-equality`, `implicit-name/namespace-fixed`.
-- Extract IIFE: **Preserved** as `IifeOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
+- Extract Non-capturing Lambda / IIFE: **Preserved** as `IifeOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
   Cases: `expression/whole-argument`, `expression/implicit-numeric-conversion`.
 - Move static member: **Refused** by `OperationVerifier`, which compares them in the whole solution, and by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell.
   Cases: `refuse/private-constructor-overload`, `refuse/spread-with-other-usings`, `refuse/loop-deconstruction-with-other-usings`, `refuse/private-add`, `refuse/private-dispose-async`, `refuse/private-dispose-ref-struct`.
@@ -41,7 +41,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `DispatchVerifier`, which compares the member that fills every interface slot of every type, and what every member overrides.
   A member that implements one outside the workspace is not renamed.
   Cases: `dispatch/default-interface-method`, `dispatch/default-interface-property`, `dispatch/reimplemented-interface`, `dispatch/inherited-implementation-hidden`, `interface/implements-framework-interface`.
-- Extract IIFE: **Cannot arise** because the extraction declares no member and changes no signature.
+- Extract Non-capturing Lambda / IIFE: **Cannot arise** because the extraction declares no member and changes no signature.
 - Move static member: **Refused** by `DispatchVerifier`.
   Cases: `refuse/static-virtual-slot`, `refuse/widening-implements-interface`.
 
@@ -50,7 +50,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `RenamePreconditions`, which knows the names each construct looks up, by `RecognizedNames`, which refuses `Finalize` and everything in `System` and the other namespaces where the compiler finds types by name, by a check for query variables, which become properties of objects that methods other than those of LINQ can look at, by `DispatchVerifier`, which compares the entry point and the member that holds each positional parameter of a record, and by `CompileErrors`, which writes the assembly, because the compiler looks up the members of an `async` method builder only then. `CompiledCodeVerifier` finds the constructs that use another member than before.
   A new name with a formatting character, which the compiler ignores, is refused.
   Cases: `implicit-name/dispose`, `implicit-name/record-equals`, `virtual/override-of-framework-member`, `recognized-name/conditional-attribute`, `recognized-name/namespace`, `recognized-name/finalize`, `implicit-name/query-variable-in-object`, `implicit-name/async-method-builder`, `implicit-name/positional-property`, `implicit-name/positional-parameter`, `implicit-name/positional-property-gained`, `implicit-name/positional-field`, `implicit-name/positional-inherited-property`, `implicit-name/union-member`, `invalid-identifier/formatting-character`.
-- Extract IIFE: **Cannot arise** because the extraction declares no member.
+- Extract Non-capturing Lambda / IIFE: **Cannot arise** because the extraction declares no member.
 - Move static member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move. `CompileErrors` writes the assembly, because the compiler looks up the members of an `async` method builder only then.
   Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`, `refuse/async-method-builder`.
 
@@ -58,7 +58,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** by `DynamicAccess`, which finds `dynamic` calls, accesses and named arguments that use the old or new name.
   Cases: `dynamic/member-accessed-by-name`, `dynamic/named-argument-of-dynamic-receiver`, `dynamic/overload-chosen-by-dynamic-argument`, `dynamic/overload-added-to-unqualified-call`.
-- Extract IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
+- Extract Non-capturing Lambda / IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.
 - Move static member: **Refused** by `DynamicAccess` for uses of the member and of every member that is made more accessible, and by `MovableOperations` for the member's own code.
   Cases: `refuse/overload-chosen-by-dynamic-argument`, `refuse/dynamic-access-to-private-member`, `refuse/widened-overload-found-by-dynamic`.
@@ -70,7 +70,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A type or namespace is not renamed if the build names an embedded resource after it or like it (`EditedFilesTests.RenameRefusesWhenAResourceFileIsNamedAfterAClass`, `EditedFilesTests.RenameRefusesWhenAnEmbeddedResourceIsNamedLikeTheTypeOrNamespace`).
   Any other string equal to the old name gets a warning (`RenameWarningTests.WarnsWhenAStringEqualsTheOldName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`, `interop/dllimport-entry-point-nameof`, `interop/dllimport-entry-point-constant`, `interop/dllimport-library-nameof`, `interop/conditional-nameof`, `caller-info/caller-argument-expression-other-nameof`, `interop/unsafe-accessor-type-names-namespace`.
-- Extract IIFE: **Cannot arise** because no declaration changes its name or its container.
+- Extract Non-capturing Lambda / IIFE: **Cannot arise** because no declaration changes its name or its container.
 - Move static member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, and when an `[UnsafeAccessor]` names the member.
   A string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`.
@@ -78,7 +78,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-7-order-and-count): Order and count
 
 - Rename: **Cannot arise** because no expression moves; `DocumentChangeMap` refuses any other change of shape.
-- Extract IIFE: **Preserved** because the selection runs where it was, once each time it did.
+- Extract Non-capturing Lambda / IIFE: **Preserved** because the selection runs where it was, once each time it did.
   Passing variables and `this` runs no code, as `IifeOperationVerifier` checks.
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`.
 - Move static member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
@@ -88,7 +88,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Cannot arise** because no expression moves.
   A change of the interpolated-string handler or the called method is under H-2.
-- Extract IIFE: **Preserved** because the call is evaluated under the same conditions as the selection was.
+- Extract Non-capturing Lambda / IIFE: **Preserved** because the call is evaluated under the same conditions as the selection was.
   Cases: `expression/short-circuit`.
 - Move static member: **Refused** when the member's or the target's file has `#define` or `#undef`, which decide whether calls to `[Conditional]` methods are compiled.
   Cases: `refuse/conditional-call-in-target-file`, `refuse/create-target-conditional-call`.
@@ -96,7 +96,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-9](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-9-constants): Constants
 
 - Rename: **Cannot arise** because an expression changes its constant value only by binding to something else (H-1), except `nameof`, which is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#rename-names-captured-as-strings-change).
-- Extract IIFE: **Refused** for a constant expression, and for a constant declared in the selection and used after it.
+- Extract Non-capturing Lambda / IIFE: **Refused** for a constant expression, and for a constant declared in the selection and used after it.
   Constants from outside stay constants in the lambda.
   Cases: `refuse/constant-sum-argument-of-dynamic-call`, `refuse/constant-string-in-constant-concatenation`, `refuse/constant-local-used-after`, `statements/constant-local-used-inside`.
 - Move static member: **Preserved** because a moved constant is still a constant, as `OperationVerifier` checks at every use.
@@ -105,14 +105,14 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-10-arithmetic-context): Arithmetic context
 
 - Rename: **Cannot arise** because no expression moves.
-- Extract IIFE: **Preserved** because a lambda inherits the `checked` or `unchecked` context around it, as `IifeOperationVerifier` checks at every operator and conversion.
+- Extract Non-capturing Lambda / IIFE: **Preserved** because a lambda inherits the `checked` or `unchecked` context around it, as `IifeOperationVerifier` checks at every operator and conversion.
   Cases: `expression/checked-context`.
 - Move static member: **Cannot arise** because a `checked` statement moves with the member, and the target is in the same project, which has one overflow option. `OperationVerifier` compares every operator.
 
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-11-copies-of-values): Copies of values
 
 - Rename: **Cannot arise** because no variable is added or removed.
-- Extract IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `this` of a struct, `ref` variables, and variables that `LastingReferences` finds a pointer or a reference to. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns, loops and indices call members too.
+- Extract Non-capturing Lambda / IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `this` of a struct, `ref` variables, and variables that `LastingReferences` finds a pointer or a reference to. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns, loops and indices call members too.
   In a constructor that includes readonly fields, which a lambda can only copy.
   Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/static-readonly-struct-field-in-static-constructor`, `refuse/reference-kept-in-ref-struct`, `refuse/variable-with-ref-local`.
 - Move static member: **Cannot arise** because a static field is one variable wherever it is declared.
@@ -123,7 +123,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** when a member of an anonymous type would get another name, by `AnonymousMemberNames`: two objects of anonymous types can be equal only if the types have the same member names.
   No other expression changes.
   Cases: `capture/anonymous-types-become-equal`.
-- Extract IIFE: **Refused** where the identity can change: for constant strings (H-9), and for lambdas and local functions that use `this`, whose delegates are equal when they capture nothing else.
+- Extract Non-capturing Lambda / IIFE: **Refused** where the identity can change: for constant strings (H-9), and for lambdas and local functions that use `this`, whose delegates are equal when they capture nothing else.
   Other expressions in the selection create their objects as often as before.
   Cases: `refuse/constant-string-in-constant-concatenation`, `refuse/delegate-that-captures-this`.
 - Move static member: **Cannot arise** because the compiler caches the delegate of a lambda or method group per place in the code, and the code is still in one place.
@@ -131,7 +131,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-13-lifetime): Lifetime
 
 - Rename: **Cannot arise** because no variable changes scope.
-- Extract IIFE: **Refused** for a `using` declaration, whose resource would be disposed when the lambda returns.
+- Extract Non-capturing Lambda / IIFE: **Refused** for a `using` declaration, whose resource would be disposed when the lambda returns.
   When garbage is collected is out of scope.
   Cases: `refuse/using-declaration`.
 - Move static member: **Cannot arise** because static state lives as long as before.
@@ -139,7 +139,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved
 
 - Rename: **Cannot arise** because no declaration changes its place in its file, and the compiler orders files by the project, not by name.
-- Extract IIFE: **Cannot arise** because the lambda's code uses the same types at the same points, and the class the compiler puts the lambda in initializes only itself.
+- Extract Non-capturing Lambda / IIFE: **Cannot arise** because the lambda's code uses the same types at the same points, and the class the compiler puts the lambda in initializes only itself.
 - Move static member: **Refused** by `StaticInitialization`, unless neither type has a static constructor and every static initializer is a constant that converts without running code.
   Base types are not involved: using a static member initializes only the type that declares it.
   Cases: `refuse/source-static-constructor`, `refuse/target-static-constructor`, `refuse/non-constant-initializer`, `refuse/converted-initializer`, `refuse/converted-initializer-in-target`, `refuse/thread-static-initializer`.
@@ -147,7 +147,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-15-failure): Failure
 
 - Rename: **Cannot arise** because no expression moves.
-- Extract IIFE: **Refused** inside a `try`, when the selection writes a variable that is read anywhere outside it, because the lambda returns new values only when it completes.
+- Extract Non-capturing Lambda / IIFE: **Refused** inside a `try`, when the selection writes a variable that is read anywhere outside it, because the lambda returns new values only when it completes.
   Cases: `refuse/writes-lost-on-exception`, `refuse/write-read-only-in-catch`.
 - Move static member: **Cannot arise** because the same code runs.
   Exceptions from static initialization are under H-14.
@@ -155,7 +155,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-16](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-16-suspension-and-concurrency): Suspension and concurrency
 
 - Rename: **Cannot arise** because no expression moves.
-- Extract IIFE: **Refused** for `await` and `yield`, which can't suspend the method from inside the lambda.
+- Extract Non-capturing Lambda / IIFE: **Refused** for `await` and `yield`, which can't suspend the method from inside the lambda.
   A `lock` around the selection is held by the same thread.
   Cases: `refuse/await-in-selection`.
 - Move static member: **Refused** for a lock on the type the member is in, also by `[MethodImpl]`.
@@ -164,7 +164,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
 - Rename: **Cannot arise** because no code moves.
-- Extract IIFE: **Refused** for what a static lambda can't contain: `base`, `ref struct` and pointer variables, and types that can't be written.
+- Extract Non-capturing Lambda / IIFE: **Refused** for what a static lambda can't contain: `base`, `ref struct` and pointer variables, and types that can't be written.
   The lambda is in the same type, so access is the same.
   Cases: `refuse/base-access`, `refuse/anonymous-type`, `statements/instance-members`.
 - Move static member: **Refused** when the member or something it uses would not be accessible, and for generic types, whose type parameters and state belong to the type.
@@ -174,7 +174,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Cannot arise** because attributes stay where they are.
   Attributes that name something in a string are under H-6.
-- Extract IIFE: **Cannot arise** because the attributes that change how a method's code runs, `[SkipLocalsInit]` and `[MethodImpl(Synchronized)]`, also cover the lambdas in it and the calls it makes.
+- Extract Non-capturing Lambda / IIFE: **Cannot arise** because the attributes that change how a method's code runs, `[SkipLocalsInit]` and `[MethodImpl(Synchronized)]`, also cover the lambdas in it and the calls it makes.
   What analyzers conclude from an attribute is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#analyzers).
 - Move static member: **Refused** when only one of the types has `[SkipLocalsInit]` or an attribute that lets its code use some APIs, such as `[SupportedOSPlatform]`, for `[MethodImpl(Synchronized)]`, and for a `[ThreadStatic]` field with an initializer.
   Cases: `refuse/skip-locals-init`, `refuse/lock-on-type`, `refuse/thread-static-initializer`, `refuse/requires-preview-features`.
@@ -186,7 +186,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
   A project is refused when what chooses its files depends on anything but the target framework and values that are the same in every configuration (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`), and so is one whose targets may give the compiler files or options that are not loaded (`ConditionalSourceFilesTests.Refuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `preprocessor/disabled-region-mentions-name`, `preprocessor/escaped-name-in-disabled-region`, `preprocessor/attribute-in-disabled-region`.
-- Extract IIFE: **Refused** when the selection or the method around it is partly compiled conditionally, when generated code would change, and when projects that share the file would need different changes (`ExtractIifeWorkspaceTests.RefusesWhenProjectsSharingTheFileNeedDifferentLambdas`).
+- Extract Non-capturing Lambda / IIFE: **Refused** when the selection or the method around it is partly compiled conditionally, when generated code would change, and when projects that share the file would need different changes (`ExtractIifeWorkspaceTests.RefusesWhenProjectsSharingTheFileNeedDifferentLambdas`).
   A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
   A project is refused when what chooses its files depends on anything but the target framework and values that are the same in every configuration (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`), and so is one whose targets may give the compiler files or options that are not loaded (`ConditionalSourceFilesTests.Refuses`); what else depends on the configuration is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/preprocessor-directive`, `refuse/variable-read-in-conditional-region`.
@@ -199,7 +199,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change) and [names captured as strings](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#rename-names-captured-as-strings-change), which include caller information.
   An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
-- Extract IIFE: **Limitation** see [stack traces](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+- Extract Non-capturing Lambda / IIFE: **Limitation** see [stack traces](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
   Other caller information is refused by `CallerInfoChanges`.
   An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
   Cases: `refuse/caller-argument-expression`.
@@ -217,9 +217,9 @@ A pass is made by a different model than the one that wrote the checks, which se
 | 2026-12-04 | 459 | 7 ways to change behavior and a crash, in all three refactorings. Each has a case above or in `interop/dllimport-local-function`. |
 | 2026-12-04 | about 350 | 6 ways to change behavior, one of them in all three refactorings. Each has a case or test above. |
 | 2026-12-04 | 405 | 2 ways to change behavior, a crash, and 4 kinds of edits that no longer build. All but one have a case or test above; what analyzers report is a limitation. |
-| 2026-12-04 | 1975 | 1 way for Rename to change behavior, which has cases above. Nothing in Extract IIFE and Move static member. |
-| 2026-12-04 | about 2000 | 5 ways to change behavior: 3 in Rename and 2 in Move static member, nothing in Extract IIFE. Each has a case above. Most were choices of the compiler that its analysis API does not tell, so the compiled code is compared now. |
-| 2026-12-04 | about 2050 | 2 ways to change behavior, both through project files and in Rename and Move static member: a file that only some configurations compile, and a file that the build writes. Each has a test above. Nothing in Extract IIFE, and nothing through the language. |
+| 2026-12-04 | 1975 | 1 way for Rename to change behavior, which has cases above. Nothing in Extract Non-capturing Lambda / IIFE and Move static member. |
+| 2026-12-04 | about 2000 | 5 ways to change behavior: 3 in Rename and 2 in Move static member, nothing in Extract Non-capturing Lambda / IIFE. Each has a case above. Most were choices of the compiler that its analysis API does not tell, so the compiled code is compared now. |
+| 2026-12-04 | about 2050 | 2 ways to change behavior, both through project files and in Rename and Move static member: a file that only some configurations compile, and a file that the build writes. Each has a test above. Nothing in Extract Non-capturing Lambda / IIFE, and nothing through the language. |
 | 2026-12-04 | 440 | 5 ways to change behavior: files and options that only a build gives the compiler (Rename, Move static member), a project file imported by a wildcard or a property (Rename), an escaped name in a disabled region (Rename, Move static member), a type named in an `[UnsafeAccessorType]` (Rename), and a file that the project reads in another encoding (all three). Each has a case or test above, or in `RenameCommandTests`. |
 | 2026-12-05 | about 160 of an interrupted pass | 2 ways for Rename to change behavior: the member names of anonymous types, and a resource that the build names after a class. Each has a case or test above. |
 | 2026-12-05 | about 340, by Sonnet instead of Fable | Nothing through the language. 3 ways for Rename to change behavior through names that libraries derive from a type: resources named like a type or namespace are refused now; an `EventSource` named after its class is reflection, a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access). |

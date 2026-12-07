@@ -8,7 +8,7 @@ using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
 
-/// <summary>Extract IIFE in workspaces the case format can't express: source generators, and files that several projects compile.</summary>
+/// <summary>Extract Non-capturing Lambda / IIFE in workspaces the case format can't express: source generators, and files that several projects compile.</summary>
 public class ExtractIifeWorkspaceTests
 {
     // Only the selection is rewritten, so generated code that calls the method around it needs no edit.

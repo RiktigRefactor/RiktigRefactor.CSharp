@@ -6,7 +6,7 @@ using RiktigRefactor.CSharp.Protocol;
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Extract IIFE test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractIife</c>.
+/// An Extract Non-capturing Lambda / IIFE test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractIife</c>.
 /// The input marks the selection with <c>/*[*/</c> and <c>/*]*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractIife</c>, such as <c>expression/arithmetic</c>.</param>

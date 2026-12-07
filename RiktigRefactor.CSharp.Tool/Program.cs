@@ -42,7 +42,7 @@ renameCommand.SetAction((parseResult, cancellationToken) => RenameCommand.RunAsy
 
 var fromOption = new Option<string>("--from") { Description = "The start of the selection as line:column, both 1-based.", Required = true };
 var toOption = new Option<string>("--to") { Description = "The end of the selection (exclusive) as line:column, both 1-based.", Required = true };
-var extractIifeCommand = new Command("extract-iife", "Wrap the selected expression or statements in an immediately-invoked static lambda. Exits 0 on success, 1 when refused, 2 on error.")
+var extractIifeCommand = new Command("extract-iife", "Extract Non-capturing Lambda / IIFE: wrap the selected expression or statements in an immediately-invoked static lambda. Exits 0 on success, 1 when refused, 2 on error.")
 {
     workspaceOption,
     fileOption,

@@ -1,6 +1,6 @@
-# Extract IIFE
+# Extract Non-capturing Lambda / IIFE
 
-Extract IIFE (also called extract static lambda) wraps a selected expression, or whole statements of one block, in an immediately-invoked `static` lambda.
+Extract Non-capturing Lambda / IIFE (also called extract static lambda) wraps a selected expression, or whole statements of one block, in an immediately-invoked `static` lambda.
 
 ```csharp
 // Before
@@ -25,7 +25,7 @@ See [hazards](hazards.md) for why each known way to change behavior is ruled out
 
 ## Command
 
-Preview an Extract IIFE of the text from line 12, column 19 up to (not including) column 30:
+Preview an Extract Non-capturing Lambda / IIFE of the text from line 12, column 19 up to (not including) column 30:
 
 ```shell
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30

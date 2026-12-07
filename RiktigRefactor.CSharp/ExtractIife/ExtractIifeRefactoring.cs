@@ -7,7 +7,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ExtractIife;
 
 /// <summary>
-/// Extract IIFE (also called extract static lambda): wraps a selected expression or statements in an immediately-invoked static lambda.
+/// Extract Non-capturing Lambda / IIFE (also called extract static lambda): wraps a selected expression or statements in an immediately-invoked static lambda.
 /// Variables from outside are passed in as parameters, and those the selection assigns and the code after it reads are returned.
 /// </summary>
 public static class ExtractIifeRefactoring
