@@ -39,7 +39,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
 
-✅ available · 🚧 in development · 🟡 experimental: may change behavior, and needs `--experimental`
+✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
 The last adversarial pass over the ✅ refactorings found nothing; it was run by Sonnet, a weaker attacker than Fable, so it is weaker evidence (see [docs/hazards.md](docs/hazards.md)).
 
