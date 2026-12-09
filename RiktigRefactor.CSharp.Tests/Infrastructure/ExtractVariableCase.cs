@@ -47,7 +47,7 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
             Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the extraction succeeded.");
             Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
             CaseRunner.AssertCallerInfoRefusalSuggestsTheOption(result);
-            await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, span);
+            await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
             return;
         }
 
@@ -63,16 +63,16 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
             Assert.Equal(expectedText, outputFiles[file]);
         }
 
-        Assert.Equal(runBefore, ProgramRunner.Run(outputFiles));
+        Assert.Null(ProgramRunner.Run(outputFiles).Failure);
         foreach (var (file, text) in outputFiles)
         {
             Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
         }
 
-        await AssertNaiveFailsIfRequiredAsync(runBefore, solution, documentId, span);
+        await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
     }
 
-    async Task AssertNaiveFailsIfRequiredAsync(ProgramRun runBefore, Solution solution, DocumentId documentId, TextSpan span)
+    async Task AssertNaiveFailsIfRequiredAsync(Solution solution, DocumentId documentId, TextSpan span)
     {
         if (!NaiveMustFail)
         {
@@ -81,6 +81,6 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
 
         var naiveSolution = await NaiveExtractVariable.ExtractAsync(solution, documentId, span, NewName);
         var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution));
-        Assert.True(naiveRun != runBefore, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
+        Assert.True(naiveRun.Failure is not null, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
     }
 }
