@@ -26,5 +26,7 @@ class Program
         GC.Collect();
         GC.WaitForPendingFinalizers();
         Console.WriteLine(Log);
+        if (Log != "finalized ")
+            throw new Exception("Log was: " + Log);
     }
 }

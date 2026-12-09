@@ -9,7 +9,12 @@ namespace System.Runtime./*|*/Compatibility
 
 class Program
 {
-    static void Log([System.Runtime.Compatibility.CallerMemberName] string caller = "none") => Console.WriteLine(caller);
+    static void Log([System.Runtime.Compatibility.CallerMemberName] string caller = "none")
+    {
+        Console.WriteLine(caller);
+        if (caller != "none")
+            throw new Exception("caller info supplied: " + caller);
+    }
 
     static void Main() => Log();
 }

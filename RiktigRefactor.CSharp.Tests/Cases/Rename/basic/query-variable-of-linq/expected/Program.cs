@@ -10,5 +10,6 @@ class Program
                    orderby second descending
                    select number + second;
         Console.WriteLine(string.Join(" ", sums));
+        if (string.Join(" ", sums) != "5 3") throw new Exception("Unexpected query result.");
     }
 }

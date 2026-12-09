@@ -9,7 +9,10 @@ class Program
         ((Action<object>)(static (whole) =>
         {
             object joined = prefix + "b";
-            Console.WriteLine(ReferenceEquals(whole, joined));
+            if (!ReferenceEquals(whole, joined))
+            {
+                throw new Exception("The constant concatenation should be the same string object");
+            }
         }))(whole);
     }
 }

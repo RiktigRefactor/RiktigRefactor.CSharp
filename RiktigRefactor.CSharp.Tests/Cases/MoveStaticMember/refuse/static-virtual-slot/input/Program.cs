@@ -24,5 +24,9 @@ class Program
     {
         Console.WriteLine(NameOf<Target>());
         Console.WriteLine(Source.Name());
+        if (NameOf<Target>() != "default" || Source.Name() != "source")
+        {
+            throw new Exception("Expected default and source but was " + NameOf<Target>() + " and " + Source.Name());
+        }
     }
 }

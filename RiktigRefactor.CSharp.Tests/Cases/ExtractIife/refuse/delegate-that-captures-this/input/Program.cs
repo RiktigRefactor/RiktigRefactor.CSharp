@@ -16,5 +16,6 @@ class Button
         button.Clicked += button.Handler();
         button.Clicked -= button.Handler();
         Console.WriteLine(button.Clicked == null ? "unsubscribed" : "subscribed");
+        if (button.Clicked != null) throw new Exception("The two handlers must be equal so that unsubscribing works.");
     }
 }

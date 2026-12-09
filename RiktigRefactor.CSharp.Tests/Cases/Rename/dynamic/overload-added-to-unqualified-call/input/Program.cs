@@ -9,7 +9,10 @@ class Program
     static void Main()
     {
         dynamic person = "Ada";
-        Console.WriteLine(Greet(person));
+        string viaDynamic = Greet(person);
+        Console.WriteLine(viaDynamic);
+        if (viaDynamic != "someone")
+            throw new Exception("Dynamic call must still bind to the object overload, got " + viaDynamic);
         Console.WriteLine(GreetByName("Bo"));
     }
 }

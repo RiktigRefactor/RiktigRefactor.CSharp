@@ -16,5 +16,7 @@ unsafe class Program
         stored = &level;
         int sum = /*[*/SetThroughPointer() + level/*]*/;
         Console.WriteLine(sum);
+        if (sum != 5)
+            throw new Exception("write through pointer not seen: " + sum);
     }
 }

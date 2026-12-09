@@ -21,5 +21,6 @@ class Program
         var person = new Person();
         Console.WriteLine(person.Title);
         Console.WriteLine(NameOf(person));
+        if (NameOf(person) != "default") throw new Exception("INamed.Name must still resolve to the interface default.");
     }
 }

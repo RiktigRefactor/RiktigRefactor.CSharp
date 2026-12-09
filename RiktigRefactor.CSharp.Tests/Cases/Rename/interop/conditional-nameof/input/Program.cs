@@ -18,5 +18,7 @@ class Program
     {
         Log(++calls);
         Console.WriteLine(calls);
+        if (calls != 1)
+            throw new Exception("Log was called " + calls + " times");
     }
 }

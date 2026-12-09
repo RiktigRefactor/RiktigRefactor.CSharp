@@ -11,5 +11,6 @@ class Program
     {
         var (x, y) = new Point(1, 2);
         Console.WriteLine(x + " " + y);
+        if (x != 2 || y != 2) throw new Exception("Deconstruct must return the explicit property X, not the constructor argument.");
     }
 }

@@ -17,5 +17,6 @@ class Program
         int last = /*[*/counter[^1] + 1/*]*/;
         Console.WriteLine(last);
         Console.WriteLine(counter.Count);
+        if (last != 1 || counter.Count != 1) throw new Exception("Index from end must call Length once on the original counter.");
     }
 }

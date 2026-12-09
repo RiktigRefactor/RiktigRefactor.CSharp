@@ -19,5 +19,9 @@ class Program
     static void Main()
     {
         Console.WriteLine(I::Helper.Name);
+        if (I::Helper.Name != "inner")
+        {
+            throw new Exception("Expected inner but was " + I::Helper.Name);
+        }
     }
 }

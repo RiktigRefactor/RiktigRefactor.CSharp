@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace System.Diagnostics
 {
@@ -11,12 +12,19 @@ namespace System.Diagnostics
 
 class Program
 {
+    static readonly List<string> trace = new();
+
     [System.Diagnostics.OnlyWhen("NEVER_DEFINED")]
-    static void Log() => Console.WriteLine("logged");
+    static void Log()
+    {
+        trace.Add("logged");
+        Console.WriteLine("logged");
+    }
 
     static void Main()
     {
         Log();
         Console.WriteLine("end");
+        if (trace.Count != 1) throw new Exception("Log must still run: the attribute must not become Conditional.");
     }
 }

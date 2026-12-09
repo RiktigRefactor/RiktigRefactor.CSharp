@@ -26,7 +26,11 @@ class Program
 {
     static void Main()
     {
-        Console.WriteLine(Source.Get(new Source()));
-        Console.WriteLine(Other.Probe());
+        var bound = Source.Get(new Source());
+        var dynamicBound = Other.Probe();
+        Console.WriteLine(bound);
+        Console.WriteLine(dynamicBound);
+        if (bound != "int" || dynamicBound != "object")
+            throw new Exception("Overloads must bind as before: " + bound + ", " + dynamicBound);
     }
 }

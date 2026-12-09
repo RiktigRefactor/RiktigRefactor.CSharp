@@ -17,5 +17,6 @@ class Program
         var watcher = new Watcher(ref level);
         /*[*/level = 2;/*]*/
         Console.WriteLine(watcher.Value);
+        if (watcher.Value != 2) throw new Exception("The watcher must observe the assignment to level.");
     }
 }

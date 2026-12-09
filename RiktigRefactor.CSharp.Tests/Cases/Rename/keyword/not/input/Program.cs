@@ -11,6 +11,8 @@ class Program
     static void Main()
     {
         object animal = "text";
-        Console.WriteLine(animal is Cat lives ? "yes" : "no");
+        var answer = animal is Cat lives ? "yes" : "no";
+        Console.WriteLine(answer);
+        if (answer != "no") throw new Exception("A string is not a Cat.");
     }
 }

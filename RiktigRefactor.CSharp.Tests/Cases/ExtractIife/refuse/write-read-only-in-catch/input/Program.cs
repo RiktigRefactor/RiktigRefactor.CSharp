@@ -16,6 +16,10 @@ class Program
         catch (InvalidOperationException)
         {
             Console.WriteLine(step);
+            if (step != 2)
+            {
+                throw new Exception("Expected step 2 but was " + step);
+            }
         }
     }
 }

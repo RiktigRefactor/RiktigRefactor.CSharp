@@ -20,5 +20,7 @@ class Program
 
     static void Main()
     {
+        if (counter.Count != 1)
+            throw new Exception("counter not incremented in place: " + counter.Count);
     }
 }

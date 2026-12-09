@@ -10,5 +10,7 @@ class Program
             return size;
         }))();
         Console.WriteLine(size.width * size.height);
+        if (size.width * size.height != 6)
+            throw new Exception("Wrong size");
     }
 }

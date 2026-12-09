@@ -11,6 +11,9 @@ class Program
 {
     static void Main()
     {
-        Console.WriteLine(new Account().Balance);
+        var value = new Account().Balance;
+        Console.WriteLine(value);
+        if (value != 3)
+            throw new Exception("Balance must still read the declared field, got " + value);
     }
 }

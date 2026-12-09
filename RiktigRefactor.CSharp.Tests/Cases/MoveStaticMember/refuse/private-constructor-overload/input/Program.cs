@@ -19,5 +19,10 @@ class Target
 
 class Program
 {
-    static void Main() => Console.WriteLine(Source.Describe());
+    static void Main()
+    {
+        var kind = Source.Describe();
+        Console.WriteLine(kind);
+        if (kind != "private") throw new Exception("Describe must call the private constructor.");
+    }
 }

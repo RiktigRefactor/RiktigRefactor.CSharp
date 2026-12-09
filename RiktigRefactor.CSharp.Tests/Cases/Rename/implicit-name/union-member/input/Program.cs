@@ -35,7 +35,10 @@ class Program
     static void Main()
     {
         Pet pet = new Cat("Tom");
-        Console.WriteLine(pet is Cat cat ? cat.Name : "not a cat");
+        string text = pet is Cat cat ? cat.Name : "not a cat";
+        Console.WriteLine(text);
+        if (text != "Tom")
+            throw new Exception("union pattern changed: " + text);
     }
 }
 

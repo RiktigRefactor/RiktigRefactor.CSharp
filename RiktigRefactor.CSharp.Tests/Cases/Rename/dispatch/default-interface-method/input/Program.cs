@@ -16,6 +16,9 @@ class Program
     {
         var greeter = new Greeter();
         Console.WriteLine(greeter.Hello());
-        Console.WriteLine(((IGreeter)greeter).Greet());
+        var viaInterface = ((IGreeter)greeter).Greet();
+        Console.WriteLine(viaInterface);
+        if (viaInterface != "default")
+            throw new Exception("Interface call must still run the default method, got " + viaInterface);
     }
 }

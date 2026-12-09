@@ -4,7 +4,13 @@ using System.Runtime.CompilerServices;
 class Source
 {
     [MethodImpl((short)32)]
-    public static void /*|*/Work() => Console.WriteLine(System.Threading.Monitor.IsEntered(Program.Lock));
+    public static void /*|*/Work()
+    {
+        bool entered = System.Threading.Monitor.IsEntered(Program.Lock);
+        Console.WriteLine(entered);
+        if (!entered)
+            throw new Exception("not synchronized on the type");
+    }
 }
 
 class Target

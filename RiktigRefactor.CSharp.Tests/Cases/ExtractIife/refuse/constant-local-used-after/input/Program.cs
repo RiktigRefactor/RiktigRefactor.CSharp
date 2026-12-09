@@ -9,5 +9,7 @@ class Program
         object whole = "ab";
         object joined = prefix + "b";
         Console.WriteLine(ReferenceEquals(whole, joined));
+        if (!ReferenceEquals(whole, joined))
+            throw new Exception("Constant strings were not joined at compile time");
     }
 }

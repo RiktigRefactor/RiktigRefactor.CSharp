@@ -11,5 +11,7 @@ class Program
     {
         var (x, y) = new Point(1, 2);
         Console.WriteLine(x + " " + y);
+        if (x != 2 || y != 2)
+            throw new Exception("Deconstruct changed: " + x + " " + y);
     }
 }

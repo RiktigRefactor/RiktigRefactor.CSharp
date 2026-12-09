@@ -2,5 +2,11 @@ using System;
 
 class Program
 {
-    static void Main() => Console.WriteLine(App.Inner.Source.Use(new Model.Bag()));
+    static void Main()
+    {
+        int result = App.Inner.Source.Use(new Model.Bag());
+        Console.WriteLine(result);
+        if (result != 1)
+            throw new Exception("extension method changed: " + result);
+    }
 }

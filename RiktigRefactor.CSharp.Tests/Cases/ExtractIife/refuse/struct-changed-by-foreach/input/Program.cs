@@ -23,5 +23,7 @@ class Program
         }/*]*/
 
         Console.WriteLine(numbers.Enumerations);
+        if (numbers.Enumerations != 1)
+            throw new Exception("Enumerations was " + numbers.Enumerations);
     }
 }

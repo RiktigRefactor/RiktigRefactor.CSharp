@@ -19,5 +19,7 @@ class Program
         bool isFirst = /*[*/counter is (1, _)/*]*/;
         Console.WriteLine(isFirst);
         Console.WriteLine(counter.Count);
+        if (!isFirst || counter.Count != 1)
+            throw new Exception("Counter was " + counter.Count);
     }
 }
