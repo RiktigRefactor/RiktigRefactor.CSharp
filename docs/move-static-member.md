@@ -13,6 +13,10 @@ It refuses when it can't prove that the move keeps behavior, for example when:
 - the compiler would choose a different overload, constructor, operator or conversion anywhere, such as when a private constructor is no longer accessible.
 
 It warns when a string literal equals the member's name.
+Attributes on the moved member whose meaning depends on the type that contains it are moved with it and are not checked.
+Test framework lifecycle attributes are the main case, such as MSTest's `[ClassInitialize]`, `[ClassCleanup]`, `[AssemblyInitialize]` and `[AssemblyCleanup]` (found only in a `[TestClass]`), as is any attribute that a framework finds by scanning the members of a type.
+After such a move the framework may silently stop running the method, so the caller must check these attributes.
+`[ModuleInitializer]` is not affected, because the module initializer calls it wherever it is declared, and a target that is generic or less accessible than it requires fails to compile.
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
 See [hazards](hazards.md) for why each known way to change behavior is ruled out.
 

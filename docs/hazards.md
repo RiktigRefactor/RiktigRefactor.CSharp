@@ -14,6 +14,9 @@ The other refactorings are experimental and have no answers here.
 1. The program has no data races on the state the refactoring touches.
 1. Safe code does not keep a reference to a local variable after the call it was passed to returns.
    The methods of `Unsafe` and `MemoryMarshal` can, so a variable passed to them by reference counts as having its address taken.
+   So can code that uses `unsafe`, `extern` methods, `Unsafe` or `MemoryMarshal`, and compiled assemblies outside the .NET libraries, which can't be read.
+   So a variable passed by reference to a method of an assembly that has such code, or references one that does, counts as having its address taken, and so does a variable of a struct from such an assembly, whose members get a reference to it.
+   An implementation chosen at run time, such as an override, an interface member or the target of a delegate, is taken to be in the assembly that calls it or one it references.
 
 The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/principles.md#verification-after-transformation) are a backstop for the answers, not a replacement.
 
@@ -114,7 +117,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Cannot arise** because no variable is added or removed.
 - Extract Non-capturing Lambda / IIFE: **Refused** for a variable that something other than the selected code can change or see while the lambda runs: captured variables, `this` of a struct, `ref` variables, and variables that `LastingReferences` finds a pointer or a reference to. `StructCopies` accepts only uses of a mutable struct that are known to read it, because patterns, loops and indices call members too.
   In a constructor that includes readonly fields, which a lambda can only copy.
-  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/static-readonly-struct-field-in-static-constructor`, `refuse/reference-kept-in-ref-struct`, `refuse/variable-with-ref-local`.
+  A variable pinned by `fixed`, or whose fixed-size buffer is read as a pointer, counts as having its address taken.
+  Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/address-from-unsafe-class`, `refuse/address-kept-by-callee`, `refuse/address-returned-by-callee`, `refuse/address-kept-by-struct-member`, `refuse/address-kept-by-operator`, `refuse/address-pinned-through-get-pinnable-reference`, `refuse/fixed-size-buffer-read-as-pointer`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/static-readonly-struct-field-in-static-constructor`, `refuse/reference-kept-in-ref-struct`, `refuse/variable-with-ref-local`.
 - Move static member: **Cannot arise** because a static field is one variable wherever it is declared.
   A readonly field that a static constructor mutates is refused under H-14.
 
@@ -178,6 +182,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   What analyzers conclude from an attribute is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#analyzers).
 - Move static member: **Refused** when only one of the types has `[SkipLocalsInit]` or an attribute that lets its code use some APIs, such as `[SupportedOSPlatform]`, for `[MethodImpl(Synchronized)]`, and for a `[ThreadStatic]` field with an initializer.
   Cases: `refuse/skip-locals-init`, `refuse/lock-on-type`, `refuse/thread-static-initializer`, `refuse/requires-preview-features`.
+  Attributes whose meaning depends on the containing type, such as test framework lifecycle attributes like MSTest's `[ClassInitialize]`, are moved with the member and not checked, so the caller must check them; this is a limitation.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 

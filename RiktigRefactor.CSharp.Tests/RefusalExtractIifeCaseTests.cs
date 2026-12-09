@@ -401,4 +401,58 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The caller is safe code, but the method it passes the variable to by `ref` keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §24.7 The fixed statement")]
+    public Task AddressKeptByCallee()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method the variable is passed to by `ref` returns a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressReturnedByCallee()
+        => ExtractIifeCase.InDirectory("refuse/address-returned-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A fixed-size buffer read without an index is a pointer into the variable, with no address-of operator.
+    [Fact]
+    [Spec("C# spec §24.8.3 Fixed-size buffers in expressions")]
+    public Task FixedSizeBufferReadAsPointer()
+        => ExtractIifeCase.InDirectory("refuse/fixed-size-buffer-read-as-pointer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `fixed` pins the variable through its `GetPinnableReference`, with no address-of operator.
+    [Fact]
+    [Spec("C# feature: pattern-based fixed statement")]
+    public Task AddressPinnedThroughGetPinnableReference()
+        => ExtractIifeCase.InDirectory("refuse/address-pinned-through-get-pinnable-reference")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A member of the struct keeps a pointer to `this`, which is the variable it is called on.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByStructMember()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-struct-member")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A user-defined operator takes the variable by `in` and keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.10 Operators")]
+    public Task AddressKeptByOperator()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-operator")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }
