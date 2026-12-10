@@ -127,7 +127,7 @@ public class IifeOperationVerifier
 
     List<ISymbol?> AssignedVariables(ExpressionSyntax target, CancellationToken cancellationToken)
     {
-        IEnumerable<ExpressionSyntax> targets = target is TupleExpressionSyntax tuple ? tuple.Arguments.Select(argument => argument.Expression) : [target];
+        var targets = target is TupleExpressionSyntax tuple ? tuple.Arguments.Select(argument => argument.Expression) : [target];
         return [.. targets.OfType<IdentifierNameSyntax>().Select(name => this._newModel.GetSymbolInfo(name, cancellationToken).Symbol)];
     }
 

@@ -346,7 +346,7 @@ public class MakeMethodStaticPlanner
     {
         var document = this._solution.GetDocument(this._declarationDocument)!;
         var model = (await document.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
-        SyntaxNode body = (SyntaxNode?)this._declaration.Body ?? this._declaration.ExpressionBody!;
+        var body = (SyntaxNode?)this._declaration.Body ?? this._declaration.ExpressionBody!;
         foreach (var node in body.DescendantNodes())
         {
             switch (node)

@@ -116,7 +116,7 @@ public static class ReturnFromEachBranchRefactoring
     static List<BranchAssignment>? FindBranchAssignments(IfStatementSyntax ifChain, SemanticModel model, ISymbol variable, CancellationToken cancellationToken)
     {
         var assignments = new List<BranchAssignment>();
-        IfStatementSyntax current = ifChain;
+        var current = ifChain;
         while (true)
         {
             if (LastAssignment(current.Statement, model, variable, cancellationToken) is not { } thenAssignment)

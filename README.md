@@ -17,7 +17,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 ## Status
 
 | Refactoring | Status |
-|---|:-:|
+| --- | :-: |
 | [Rename](docs/rename.md) | ✅ |
 | [Extract Non-capturing Lambda / IIFE](docs/extract-iife.md) | ✅ |
 | [Make method static](docs/make-method-static.md) | 🟡 |
@@ -46,26 +46,26 @@ The last adversarial pass over the ✅ refactorings found nothing; it was run by
 <!-- toc -->
 ## Contents
 
-  * [What it can do](#what-it-can-do)
-    * [Rename](#rename)
-    * [Extract Non-capturing Lambda / IIFE](#extract-non-capturing-lambda--iife)
-    * [Make method static](#make-method-static)
-    * [Move static member](#move-static-member)
-    * [Convert static method to instance method](#convert-static-method-to-instance-method)
-    * [Replace duplicate method with call](#replace-duplicate-method-with-call)
-    * [Extract object from arguments](#extract-object-from-arguments)
-    * [Replace parameter with value](#replace-parameter-with-value)
-    * [Return from each branch](#return-from-each-branch)
-    * [Unroll loop](#unroll-loop)
-    * [Extract constant](#extract-constant)
-    * [Extract variable](#extract-variable)
-    * [Inline function](#inline-function)
-    * [Remove dead assignment](#remove-dead-assignment)
-    * [Inline variable](#inline-variable)
-    * [Remove unused using](#remove-unused-using)
-    * [Introduce guard clause](#introduce-guard-clause)
-  * [Using it](#using-it)
-  * [Building and testing](#building-and-testing)<!-- endToc -->
+* [What it can do](#what-it-can-do)
+  * [Rename](#rename)
+  * [Extract Non-capturing Lambda / IIFE](#extract-non-capturing-lambda--iife)
+  * [Make method static](#make-method-static)
+  * [Move static member](#move-static-member)
+  * [Convert static method to instance method](#convert-static-method-to-instance-method)
+  * [Replace duplicate method with call](#replace-duplicate-method-with-call)
+  * [Extract object from arguments](#extract-object-from-arguments)
+  * [Replace parameter with value](#replace-parameter-with-value)
+  * [Return from each branch](#return-from-each-branch)
+  * [Unroll loop](#unroll-loop)
+  * [Extract constant](#extract-constant)
+  * [Extract variable](#extract-variable)
+  * [Inline function](#inline-function)
+  * [Remove dead assignment](#remove-dead-assignment)
+  * [Inline variable](#inline-variable)
+  * [Remove unused using](#remove-unused-using)
+  * [Introduce guard clause](#introduce-guard-clause)
+* [Using it](#using-it)
+* [Building and testing](#building-and-testing)<!-- endToc -->
 
 ## What it can do
 

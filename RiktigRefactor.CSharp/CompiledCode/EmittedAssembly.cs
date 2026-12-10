@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.CompiledCode;
 /// <summary>The assembly that the compiler writes for a project, or the errors that stop it.</summary>
 public class EmittedAssembly
 {
-    static readonly ConditionalWeakTable<Compilation, EmittedAssembly> Emitted = new();
+    static readonly ConditionalWeakTable<Compilation, EmittedAssembly> Emitted = [];
 
     EmittedAssembly(ImmutableArray<byte>? image, IReadOnlyList<Diagnostic> errors)
     {

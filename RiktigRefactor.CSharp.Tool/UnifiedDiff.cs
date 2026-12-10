@@ -31,8 +31,5 @@ public static class UnifiedDiff
     }
 
     /// <remarks>The renderer counts the empty text after a final newline as an extra line, which would make hunk headers wrong.</remarks>
-    static string NormalizeLineEndingsAndRemoveTrailingNewline(string text)
-    {
-        return text.Replace("\r\n", "\n").TrimEnd('\n');
-    }
+    static string NormalizeLineEndingsAndRemoveTrailingNewline(string text) => text.Replace("\r\n", "\n").TrimEnd('\n');
 }

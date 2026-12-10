@@ -142,7 +142,7 @@ public class TargetCreation
     /// <summary>A refusal if a type or namespace, in the project or what it references, has the name or a containing type's name.</summary>
     static RefusalReason? FindExisting(Compilation compilation, string[] parts)
     {
-        INamespaceSymbol? current = compilation.GlobalNamespace;
+        var current = compilation.GlobalNamespace;
         for (var index = 0; index < parts.Length && current is not null; index++)
         {
             var name = string.Join(".", parts[..(index + 1)]);
@@ -181,7 +181,7 @@ public class TargetCreation
     /// <summary>The names the new type declares: its own, and those of the namespaces in its qualifier that don't exist yet.</summary>
     static IEnumerable<string> NewNames(Compilation compilation, string[] parts)
     {
-        INamespaceSymbol? current = compilation.GlobalNamespace;
+        var current = compilation.GlobalNamespace;
         for (var index = 0; index < parts.Length - 1; index++)
         {
             current = current?.GetNamespaceMembers().FirstOrDefault(child => child.Name == parts[index]);

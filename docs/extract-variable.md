@@ -28,7 +28,7 @@ After extracting, it checks that the result compiles and that every name binds a
 | `target-typed-expression` | The expression's meaning depends on where it is used: a lambda, `default`, a `throw` or `switch` expression, an expression with no type, or one converted to another type where it is used. |
 | `selection-is-variable` | The expression is a variable of a struct type, which a local would copy. |
 | `ref-or-pointer-across-boundary` | The expression returns a `ref`, which a local would copy. |
-| `evaluation-order` | The expression might run zero or several times (after `&&`, `||` or `??`, in a branch of `?:`, after `?.`, in an initializer), or something the statement evaluates before it is not stable. |
+| `evaluation-order` | The expression might run zero or several times (after `&&`, ` | | ` or `??`, in a branch of`?:`, after`?.`, in an initializer), or something the statement evaluates before it is not stable. |
 | `expression-tree-or-query` | The expression is inside a lambda, an expression tree or a query expression. |
 | `would-introduce-errors` | The result would not compile, such as when the name is already declared, or the expression is in `checked(...)`. |
 | `binding-would-change` | The new name would hide or capture another name. |

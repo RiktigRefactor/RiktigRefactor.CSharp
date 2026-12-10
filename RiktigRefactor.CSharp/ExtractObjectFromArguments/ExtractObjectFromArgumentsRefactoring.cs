@@ -219,7 +219,7 @@ public static class ExtractObjectFromArgumentsRefactoring
 
     static (string Code, string Message)? ReplaceBodyUses(SemanticModel model, MethodDeclarationSyntax declaration, List<IParameterSymbol> grouped, string parameterName, string parameterAnchor, Func<IParameterSymbol, string> memberAnchor, DocumentId documentId, List<SourceEdit> edits, List<(SyntaxTree Tree, TextSpan Span)> removed, CancellationToken cancellationToken)
     {
-        SyntaxNode? body = declaration.Body ?? (SyntaxNode?)declaration.ExpressionBody;
+        var body = declaration.Body ?? (SyntaxNode?)declaration.ExpressionBody;
         foreach (var name in body?.DescendantNodes().OfType<IdentifierNameSyntax>() ?? [])
         {
             var parameter = grouped.FirstOrDefault(candidate => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, candidate));

@@ -95,7 +95,7 @@ public static class DispatchVerifier
     /// <summary>The member that the compiler finds by the parameter's name, or else declares. `Deconstruct` reads it.</summary>
     static ISymbol? FindPositionalMember(INamedTypeSymbol record, IParameterSymbol parameter)
     {
-        for (INamedTypeSymbol? type = record; type is not null; type = type.BaseType)
+        for (var type = record; type is not null; type = type.BaseType)
         {
             if (type.GetMembers(parameter.Name).FirstOrDefault(member => member is IPropertySymbol or IFieldSymbol) is { } found)
             {

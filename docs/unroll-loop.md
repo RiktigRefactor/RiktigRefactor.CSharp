@@ -48,7 +48,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 ## Refusals
 
 | Code | When |
-|---|---|
+| --- | --- |
 | `no-symbol` | The cursor is not on the header of a `for` or `foreach`. |
 | `unsupported-loop` | The loop is not one of the shapes above: elements that are not literals, a list or a variable instead of an array creation, `await foreach`, a loop variable of another type than the elements, other `for` shapes, or a labeled loop. |
 | `iteration-count` | The loop runs 0 times or more than 10 times; a loop that never runs is refused rather than deleted. |

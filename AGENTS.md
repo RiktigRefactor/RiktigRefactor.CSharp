@@ -1,5 +1,5 @@
 ﻿This repo implements the C# side of RiktigRefactor.
-The specification is the source of truth: https://github.com/RiktigRefactor/riktigrefactor.spec
+The specification is the source of truth: <https://github.com/RiktigRefactor/riktigrefactor.spec>
 Read its `README.md`, `principles.md`, and the page for the refactoring you are changing before you change behavior.
 Soundness comes before completeness: refusing is always acceptable, and wrong output never is.
 
@@ -26,7 +26,7 @@ Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect
 
 Always obscure API keys and other secrets, especially in saved screenshots.
 
-## C#
+## C #
 
 A `switch` should only ever have a single statement in a case.
 If it's going to be more than that, extract.
@@ -58,6 +58,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
 ## After every task
 
 At the end of every task report on all of these, briefly:
+
 - Skills used: name them.
 - Skill gaps: if a skill you wished existed would have helped, propose one, even briefly.
 - Prompt feedback: one concrete way the request could have been made more effectively this time — skip it only if there's genuinely nothing worth saying.
@@ -72,7 +73,8 @@ Durable guidance (conventions, process corrections, preferences) belongs in-repo
 ## Decisions
 
 When you need input on a decision:
-- First, pick the option you think is best and propose it. Start that message with `⭐ 1: `
+
+- First, pick the option you think is best and propose it. Start that message with `⭐ 1:`
 - Also list the alternatives you rejected, each with a brief reason why. Start each with `❌ n:`
 
 Then have a discussion.

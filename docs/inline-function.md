@@ -38,7 +38,7 @@ It refuses when it can't prove that inlining keeps behavior.
 After rewriting, it checks that the result compiles and that every name binds as before.
 
 | Code | Reason |
-|---|---|
+| --- | --- |
 | `no-symbol` | The cursor is not on the name of a call of a method. |
 | `not-static-method` | The method is not an ordinary static, non-generic, non-async method that returns a value, or it is an extension method, extern, partial, has attributes or is not declared once in the workspace. |
 | `unsupported-body` | The body is not just `return expression;` or an expression body. |
@@ -53,7 +53,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `name-collision` | The caller already uses the name of a new local. |
 | `binding-would-change` | A name in the expression would bind to something else at the call. |
 | `inaccessible` | The expression uses a member the caller can't reach. |
-| `evaluation-order` | The call is not always evaluated exactly once (after `&&`, `||` or `??`, in a conditional branch, in an initializer), or something unstable is evaluated before it in its statement. |
+| `evaluation-order` | The call is not always evaluated exactly once (after `&&`, ` | | ` or `??`, in a conditional branch, in an initializer), or something unstable is evaluated before it in its statement. |
 | `invalid-selection` | The call has no statement to put the locals before, such as in a field initializer or a loop condition. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | The result would change caller information, unless `--allow-caller-info-changes` is given. |

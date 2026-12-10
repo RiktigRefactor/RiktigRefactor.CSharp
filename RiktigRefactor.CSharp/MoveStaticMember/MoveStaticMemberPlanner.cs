@@ -355,7 +355,7 @@ public class MoveStaticMemberPlanner
 
     static IEnumerable<string> ContextAttributes(INamedTypeSymbol type)
     {
-        for (INamedTypeSymbol? container = type; container is not null; container = container.ContainingType)
+        for (var container = type; container is not null; container = container.ContainingType)
         {
             foreach (var attribute in container.GetAttributes().Where(attribute => ContextAttributeNames.Contains(attribute.AttributeClass?.Name ?? string.Empty)))
             {

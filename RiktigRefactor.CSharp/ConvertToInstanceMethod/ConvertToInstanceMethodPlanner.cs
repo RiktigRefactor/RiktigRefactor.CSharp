@@ -209,7 +209,7 @@ public class ConvertToInstanceMethodPlanner
     /// <summary>Every use of the receiver parameter in the body becomes <c>this</c>.</summary>
     RefusalReason? PlanBody(SemanticModel model)
     {
-        SyntaxNode body = (SyntaxNode?)this._declaration.Body ?? this._declaration.ExpressionBody!;
+        var body = (SyntaxNode?)this._declaration.Body ?? this._declaration.ExpressionBody!;
         foreach (var name in body.DescendantNodes(descendIntoTrivia: true).OfType<IdentifierNameSyntax>())
         {
             if (name.Identifier.ValueText != this._receiver.Name
