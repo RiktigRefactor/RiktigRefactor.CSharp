@@ -346,6 +346,31 @@ dotnet_diagnostic.SA1216.severity = warning
 # SA1217: Using static directives should be ordered alphabetically
 dotnet_diagnostic.SA1217.severity = warning
 
+dotnet_diagnostic.CA1002.severity = none
+dotnet_diagnostic.CA1034.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1307.severity = none
+dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1849.severity = none
+dotnet_diagnostic.CA1852.severity = none
+dotnet_diagnostic.CA1859.severity = none
+
+dotnet_diagnostic.CA1308.severity = none
+
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.IDE0290.severity = none
+
+dotnet_diagnostic.CA1032.severity = none
+dotnet_diagnostic.CA1515.severity = none
+
+dotnet_diagnostic.CA1063.severity = none
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA2213.severity = none
+dotnet_diagnostic.CA5394.severity = none
+
+dotnet_diagnostic.CA1813.severity = none
+dotnet_diagnostic.IDE0042.severity = none
+
 # Test cases are inputs to the refactoring tools, so their exact bytes matter.
 [RiktigRefactor.CSharp.Tests/Cases/**]
 charset = unset
@@ -353,3 +378,4 @@ end_of_line = unset
 insert_final_newline = unset
 trim_trailing_whitespace = unset
 indent_size = unset
+

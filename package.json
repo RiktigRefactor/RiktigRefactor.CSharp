@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "riktigrefactor-csharp-tools",
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2"
+  }
+}

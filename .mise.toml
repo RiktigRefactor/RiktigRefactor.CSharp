@@ -1,9 +1,14 @@
 [tools]
 dotnet = "11.0.100"
+node = "24.24.0"
 
 [tasks.mdsnippets]
 description = "Update snippets and the table of contents in markdown files"
 run = ["dotnet tool restore", "dotnet mdsnippets"]
+
+[tasks.npm-ci]
+description = "Install the npm tools"
+run = "npm ci"
 
 [tasks.build-and-test]
 description = "Build and run all tests"
