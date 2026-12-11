@@ -11,13 +11,14 @@ public static class RenameCommand
 
     public static Task<int> RunAsync(RenameArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
-            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json),
+            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
             (document, text, token) => RenameRefactoring.RenameAsync(
                 document.Project.Solution,
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.NewName,
                 token),
+            (document, text, token) => CommitDescriptions.RenameAsync(document, text, arguments, token),
             standardOutput,
             standardError,
             cancellationToken);

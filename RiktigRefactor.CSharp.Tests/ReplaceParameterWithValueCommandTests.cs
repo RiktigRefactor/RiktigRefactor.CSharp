@@ -125,7 +125,7 @@ public class ReplaceParameterWithValueCommandTests : IDisposable
         using var output = new StringWriter();
         using var error = new StringWriter();
         var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json);
-        var exitCode = await CursorCommand.RunAsync(arguments, ReplaceParameterWithValueRefactoring.ReplaceAsync, output, error, TestContext.Current.CancellationToken);
+        var exitCode = await CursorCommand.RunAsync(arguments, ReplaceParameterWithValueRefactoring.ReplaceAsync, CommitDescriptions.ReplaceParameterWithValueAsync, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
 }

@@ -111,7 +111,7 @@ public class ReturnFromEachBranchCommandTests : IDisposable
         using var output = new StringWriter();
         using var error = new StringWriter();
         var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json);
-        var exitCode = await CursorCommand.RunAsync(arguments, ReturnFromEachBranchRefactoring.ReturnAsync, output, error, TestContext.Current.CancellationToken);
+        var exitCode = await CursorCommand.RunAsync(arguments, ReturnFromEachBranchRefactoring.ReturnAsync, CommitDescriptions.InMember("return-from-each-branch", "return from each branch"), output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
 }

@@ -22,16 +22,18 @@ public static class RefactoringCommand
     };
 
     /// <param name="refactor">Runs the refactoring on the document named by <paramref name="arguments"/>, given its text.</param>
+    /// <param name="describe">Names what the refactoring did, for the commit message.</param>
     public static async Task<int> RunAsync(
         CommonArguments arguments,
         Func<Document, SourceText, CancellationToken, Task<RefactoringResult>> refactor,
+        Func<Document, SourceText, CancellationToken, Task<CommitDescription>> describe,
         TextWriter standardOutput,
         TextWriter standardError,
         CancellationToken cancellationToken)
     {
         try
         {
-            return await RunCoreAsync(arguments, refactor, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
+            return await RunCoreAsync(arguments, refactor, describe, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception exception) when (exception is WorkspaceLoadException or ArgumentException or IOException or UnauthorizedAccessException)
         {
@@ -49,6 +51,7 @@ public static class RefactoringCommand
     static async Task<int> RunCoreAsync(
         CommonArguments arguments,
         Func<Document, SourceText, CancellationToken, Task<RefactoringResult>> refactor,
+        Func<Document, SourceText, CancellationToken, Task<CommitDescription>> describe,
         TextWriter standardOutput,
         TextWriter standardError,
         CancellationToken cancellationToken)
@@ -58,10 +61,19 @@ public static class RefactoringCommand
 
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var result = await refactor(document, text, cancellationToken).ConfigureAwait(false);
+        var workspaceRoot = WorkspaceRootOf(arguments.Workspace);
+
+        if (result.Status == RefactoringStatus.Success && arguments.Commit != CommitRequest.None)
+        {
+            var editedFiles = EditedFiles(solution, result.NewSolution!);
+            var description = await describe(document, text, cancellationToken).ConfigureAwait(false);
+            var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
+            result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count) };
+        }
 
         if (arguments.Json)
         {
-            await standardOutput.WriteLineAsync(JsonSerializer.Serialize(result.WithWorkspaceRelativePaths(WorkspaceRootOf(arguments.Workspace)), JsonOptions)).ConfigureAwait(false);
+            await standardOutput.WriteLineAsync(JsonSerializer.Serialize(result.WithWorkspaceRelativePaths(workspaceRoot), JsonOptions)).ConfigureAwait(false);
         }
         else
         {
@@ -79,6 +91,14 @@ public static class RefactoringCommand
         }
 
         return ExitSuccess;
+    }
+
+    /// <summary>The files that applying <paramref name="newSolution"/> would change or create.</summary>
+    static IReadOnlyList<string> EditedFiles(Solution oldSolution, Solution newSolution)
+    {
+        var changed = ChangedDocuments(oldSolution, newSolution).Select(documents => documents.Old);
+        var paths = changed.Concat(AddedDocuments(oldSolution, newSolution)).Select(edited => edited.FilePath ?? throw new ArgumentException($"{edited.Name} has no file path."));
+        return [.. paths.Distinct()];
     }
 
     /// <summary>Prints a refusal that was decided without loading the workspace.</summary>
@@ -138,6 +158,12 @@ public static class RefactoringCommand
         {
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
             await standardOutput.WriteAsync(UnifiedDiff.FormatNewFile(DisplayPath(newDocument), newText)).ConfigureAwait(false);
+        }
+
+        if (result.Commit is not null)
+        {
+            await standardOutput.WriteLineAsync().ConfigureAwait(false);
+            await standardOutput.WriteAsync(result.Commit.ToString()).ConfigureAwait(false);
         }
     }
 

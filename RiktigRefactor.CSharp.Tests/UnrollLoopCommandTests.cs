@@ -113,7 +113,7 @@ public class UnrollLoopCommandTests : IDisposable
         using var output = new StringWriter();
         using var error = new StringWriter();
         var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json);
-        var exitCode = await CursorCommand.RunAsync(arguments, UnrollLoopRefactoring.UnrollAsync, output, error, TestContext.Current.CancellationToken);
+        var exitCode = await CursorCommand.RunAsync(arguments, UnrollLoopRefactoring.UnrollAsync, CommitDescriptions.InMember("unroll-loop", "unroll loop"), output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
 }

@@ -7,7 +7,7 @@ public static class ExtractObjectCommand
 {
     public static Task<int> RunAsync(ExtractObjectArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
-            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json),
+            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
             (document, text, token) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(
                 document.Project.Solution,
                 document.Id,
@@ -17,6 +17,7 @@ public static class ExtractObjectCommand
                 arguments.ParameterName,
                 arguments.AllowCallerInfoChanges,
                 token),
+            (document, text, token) => CommitDescriptions.ExtractObjectAsync(document, text, arguments, token),
             standardOutput,
             standardError,
             cancellationToken);

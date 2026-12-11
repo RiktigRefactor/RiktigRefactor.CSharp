@@ -16,6 +16,9 @@ public record RefactoringResult(
     /// <summary>Gets the absolute directory that every <c>file</c> in this result is relative to, or null while paths are still absolute.</summary>
     public string? WorkspaceRoot { get; init; }
 
+    /// <summary>Gets the suggested commit message, or null when none was asked for.</summary>
+    public CommitMessage? Commit { get; init; }
+
     /// <summary>Returns a copy whose file paths are relative to <paramref name="workspaceRoot"/> and use <c>/</c> on every OS.</summary>
     public RefactoringResult WithWorkspaceRelativePaths(string workspaceRoot)
     {

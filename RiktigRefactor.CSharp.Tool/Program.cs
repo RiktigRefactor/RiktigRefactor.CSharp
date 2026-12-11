@@ -1,5 +1,6 @@
 ﻿using System.CommandLine;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
@@ -17,6 +18,7 @@ var atOption = new Option<string>("--at") { Description = "The cursor position a
 var newNameOption = new Option<string>("--new-name") { Description = "The new identifier.", Required = true };
 var applyOption = new Option<bool>("--apply") { Description = "Write the changes to disk instead of only previewing them." };
 var jsonOption = new Option<bool>("--json") { Description = "Print the result as JSON, using the shared protocol." };
+var commitMessageOption = new Option<bool>("--commit-message") { Description = "Include the generated commit message: printed after the diff, and as `commit` in the JSON result." };
 var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
 
 var renameCommand = new Command("rename", "Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.")
@@ -27,6 +29,7 @@ var renameCommand = new Command("rename", "Rename a symbol and every reference t
     newNameOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 renameCommand.SetAction((parseResult, cancellationToken) => RenameCommand.RunAsync(
     new RenameArguments(
@@ -35,7 +38,8 @@ renameCommand.SetAction((parseResult, cancellationToken) => RenameCommand.RunAsy
         parseResult.GetRequiredValue(atOption),
         parseResult.GetRequiredValue(newNameOption),
         parseResult.GetValue(applyOption),
-        parseResult.GetValue(jsonOption)),
+        parseResult.GetValue(jsonOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -51,6 +55,7 @@ var extractIifeCommand = new Command("extract-iife", "Extract Non-capturing Lamb
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 extractIifeCommand.SetAction((parseResult, cancellationToken) => ExtractIifeCommand.RunAsync(
     new ExtractIifeArguments(
@@ -60,7 +65,8 @@ extractIifeCommand.SetAction((parseResult, cancellationToken) => ExtractIifeComm
         parseResult.GetRequiredValue(toOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -75,6 +81,7 @@ var makeMethodStaticCommand = new Command("make-method-static", "Turn the instan
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 makeMethodStaticCommand.SetAction((parseResult, cancellationToken) => MakeMethodStaticCommand.RunAsync(
     new MakeMethodStaticArguments(
@@ -84,7 +91,8 @@ makeMethodStaticCommand.SetAction((parseResult, cancellationToken) => MakeMethod
         parseResult.GetValue(receiverNameOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -103,6 +111,7 @@ var moveStaticMemberCommand = new Command("move-static-member", "Move the static
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStaticMemberCommand.RunAsync(
     new MoveStaticMemberArguments(
@@ -114,7 +123,8 @@ moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStatic
         parseResult.GetValue(jsonOption),
         parseResult.GetValue(widenAccessibilityOption),
         parseResult.GetValue(createTargetOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -129,6 +139,7 @@ var convertToInstanceMethodCommand = new Command("convert-to-instance-method", "
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 convertToInstanceMethodCommand.SetAction((parseResult, cancellationToken) => ConvertToInstanceMethodCommand.RunAsync(
     new ConvertToInstanceMethodArguments(
@@ -138,7 +149,8 @@ convertToInstanceMethodCommand.SetAction((parseResult, cancellationToken) => Con
         parseResult.GetRequiredValue(receiverOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -157,6 +169,7 @@ var replaceDuplicateMethodCommand = new Command("replace-duplicate-method", "Ret
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => ReplaceDuplicateMethodCommand.RunAsync(
     new ReplaceDuplicateMethodArguments(
@@ -168,7 +181,8 @@ replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => Repl
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
         parseResult.GetValue(widenKeptAccessibilityOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -184,6 +198,7 @@ var extractVariableCommand = new Command("extract-variable", "Assign the selecte
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVariableCommand.RunAsync(
     new ExtractVariableArguments(
@@ -194,7 +209,8 @@ extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVari
         parseResult.GetRequiredValue(variableNameOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
@@ -211,6 +227,7 @@ var extractConstantCommand = new Command("extract-constant", "Move the selected 
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractConstantCommand.RunAsync(
     new ExtractConstantArguments(
@@ -222,12 +239,16 @@ extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractCons
         parseResult.GetValue(additionalOption) ?? [],
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));
 
-Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor)
+CommitRequest CommitRequestOf(ParseResult parseResult)
+    => parseResult.GetValue(commitMessageOption) ? CommitRequest.MessageOnly : CommitRequest.None;
+
+Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor, Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> describe)
 {
     var command = new Command(name, description + " Exits 0 on success, 1 when refused, 2 on error.")
     {
@@ -237,7 +258,8 @@ Command CursorCommandOf(string name, string description, Func<Solution, Document
         allowCallerInfoChangesOption,
         applyOption,
         jsonOption,
-    };
+        commitMessageOption,
+        };
     command.SetAction((parseResult, cancellationToken) => CursorCommand.RunAsync(
         new CursorArguments(
             parseResult.GetRequiredValue(workspaceOption),
@@ -245,8 +267,10 @@ Command CursorCommandOf(string name, string description, Func<Solution, Document
             parseResult.GetRequiredValue(atOption),
             parseResult.GetValue(applyOption),
             parseResult.GetValue(jsonOption),
-            parseResult.GetValue(allowCallerInfoChangesOption)),
+            parseResult.GetValue(allowCallerInfoChangesOption),
+            CommitRequestOf(parseResult)),
         refactor,
+        describe,
         Console.Out,
         Console.Error,
         cancellationToken));
@@ -256,42 +280,50 @@ Command CursorCommandOf(string name, string description, Func<Solution, Document
 var returnFromEachBranchCommand = CursorCommandOf(
     "return-from-each-branch",
     "Return the value from each branch of the if chain that assigns the variable returned right after it.",
-    ReturnFromEachBranchRefactoring.ReturnAsync);
+    ReturnFromEachBranchRefactoring.ReturnAsync,
+    CommitDescriptions.InMember("return-from-each-branch", "return from each branch"));
 
 var unrollLoopCommand = CursorCommandOf(
     "unroll-loop",
     "Replace the for or foreach loop at the cursor, which runs a small known number of times, with one copy of its body per iteration.",
-    UnrollLoopRefactoring.UnrollAsync);
+    UnrollLoopRefactoring.UnrollAsync,
+    CommitDescriptions.InMember("unroll-loop", "unroll loop"));
 
 var replaceParameterWithValueCommand = CursorCommandOf(
     "replace-parameter-with-value",
     "Move the literal that every call passes for the parameter at the cursor into the method as a local, and drop the parameter and the arguments.",
-    ReplaceParameterWithValueRefactoring.ReplaceAsync);
+    ReplaceParameterWithValueRefactoring.ReplaceAsync,
+    CommitDescriptions.ReplaceParameterWithValueAsync);
 
 var inlineVariableCommand = CursorCommandOf(
     "inline-variable",
     "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",
-    InlineVariableRefactoring.InlineAsync);
+    InlineVariableRefactoring.InlineAsync,
+    CommitDescriptions.InMember("inline-variable", "inline variable"));
 
 var removeDeadAssignmentCommand = CursorCommandOf(
     "remove-dead-assignment",
     "Delete the assignment to the local variable at the cursor, which is never read, when evaluating its value does nothing.",
-    RemoveDeadAssignmentRefactoring.RemoveAsync);
+    RemoveDeadAssignmentRefactoring.RemoveAsync,
+    CommitDescriptions.InMember("remove-dead-assignment", "remove dead assignment"));
 
 var removeUnusedUsingCommand = CursorCommandOf(
     "remove-unused-using",
     "Delete the using directive at the cursor, when the compiler reports it as unnecessary and no name would bind differently.",
-    RemoveUnusedUsingRefactoring.RemoveAsync);
+    RemoveUnusedUsingRefactoring.RemoveAsync,
+    CommitDescriptions.InMember("remove-unused-using", "remove unused using"));
 
 var introduceGuardClauseCommand = CursorCommandOf(
     "introduce-guard-clause",
     "Invert the if without else at the cursor, which ends a void method or a loop body, so that it leaves early, and un-nest what was its body.",
-    IntroduceGuardClauseRefactoring.IntroduceAsync);
+    IntroduceGuardClauseRefactoring.IntroduceAsync,
+    CommitDescriptions.InMember("introduce-guard-clause", "introduce guard clause"));
 
 var inlineFunctionCommand = CursorCommandOf(
     "inline-function",
     "Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first.",
-    InlineFunctionRefactoring.InlineAsync);
+    InlineFunctionRefactoring.InlineAsync,
+    CommitDescriptions.InlineFunctionAsync);
 
 var parametersOption = new Option<string[]>("--parameters") { Description = "The names of the contiguous parameters to group into the new record, in order.", AllowMultipleArgumentsPerToken = true, Required = true };
 var typeNameOption = new Option<string>("--type-name") { Description = "The name of the new record type.", Required = true };
@@ -307,6 +339,7 @@ var extractObjectCommand = new Command("extract-object-from-arguments", "Group c
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
+    commitMessageOption,
 };
 extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObjectCommand.RunAsync(
     new ExtractObjectArguments(
@@ -318,7 +351,8 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
         parseResult.GetValue(parameterNameOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
-        parseResult.GetValue(allowCallerInfoChangesOption)),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
     cancellationToken));

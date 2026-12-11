@@ -7,7 +7,7 @@ public static class MoveStaticMemberCommand
 {
     public static Task<int> RunAsync(MoveStaticMemberArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
-            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json),
+            new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
             (document, text, token) => MoveStaticMemberRefactoring.MoveAsync(
                 document.Project.Solution,
                 document.Id,
@@ -17,6 +17,7 @@ public static class MoveStaticMemberCommand
                 arguments.CreateTarget,
                 arguments.AllowCallerInfoChanges,
                 token),
+            (document, text, token) => CommitDescriptions.MoveStaticMemberAsync(document, text, arguments, token),
             standardOutput,
             standardError,
             cancellationToken);

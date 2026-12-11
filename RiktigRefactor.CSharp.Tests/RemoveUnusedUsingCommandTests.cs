@@ -109,7 +109,7 @@ public class RemoveUnusedUsingCommandTests : IDisposable
         using var output = new StringWriter();
         using var error = new StringWriter();
         var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json);
-        var exitCode = await CursorCommand.RunAsync(arguments, RemoveUnusedUsingRefactoring.RemoveAsync, output, error, TestContext.Current.CancellationToken);
+        var exitCode = await CursorCommand.RunAsync(arguments, RemoveUnusedUsingRefactoring.RemoveAsync, CommitDescriptions.InMember("remove-unused-using", "remove unused using"), output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
 }

@@ -1,4 +1,4 @@
----
+﻿---
 name: riktig-cs
 description: Use when renaming, extracting, inlining, or moving C# code. riktig-cs makes behavior-preserving refactorings, or refuses.
 ---
@@ -64,3 +64,4 @@ Do not make the same change by hand to get around a refusal without telling the 
 ## Commits
 
 Commit refactorings separately from behavior changes.
+`--commit-message` prints a ready commit message for the change.
