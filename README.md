@@ -67,6 +67,7 @@ The last adversarial pass over the ✅ refactorings found nothing; it was run by
   * [Remove unused using](#remove-unused-using)
   * [Introduce guard clause](#introduce-guard-clause)
 * [Using it](#using-it)
+* [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
 
 ## Install
@@ -496,6 +497,11 @@ riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --new-name coun
 ```
 
 See [the command line](docs/command-line.md) for the options, exit codes and refusal codes.
+
+## Reporting issues
+
+Report a problem at <https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose>, or run `riktig-cs report-issue` to print a draft issue to fill in and file.
+The command only prints; you decide what leaves your machine.
 
 ## Building and testing
 

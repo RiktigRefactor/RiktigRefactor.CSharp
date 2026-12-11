@@ -61,6 +61,16 @@ Change the selection or the code as it says, then retry.
 Do not make the same change by hand to get around a refusal without telling the user that it is not verified.
 `--allow-caller-info-changes` can change behavior; ask the user before using it.
 
+## Reporting an issue
+
+Report an issue when the output changed behavior or didn't compile, when the tool crashed, or when a refusal looks wrong or its suggested next step didn't help.
+
+1. Cut the case down to a minimal standalone program that still shows the problem, without the user's own code.
+2. Run `riktig-cs report-issue` and fill in the draft.
+3. Show the person the complete text.
+4. Only after they approve, file it: `gh issue create --repo RiktigRefactor/RiktigRefactor.CSharp --title "..." --body-file FILE`.
+   Otherwise give them <https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose>.
+
 ## Commits
 
 Commit refactorings separately from behavior changes.

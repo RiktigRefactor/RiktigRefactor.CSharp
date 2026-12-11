@@ -24,4 +24,8 @@ Positions are 1-based, and columns count Unicode scalar values.
   Without it, such a change is refused with `caller-info`.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 
+`riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file, and exits 0.
+It never sends anything itself.
+When the tool crashes, it ends its error output with how to run it.
+
 The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.
