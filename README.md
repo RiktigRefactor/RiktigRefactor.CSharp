@@ -4,6 +4,7 @@
 
 [![Build and test](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/workflows/build-and-test.yml)
 ![Status: early development](https://img.shields.io/badge/status-early%20development-orange)
+[![npm](https://img.shields.io/npm/v/riktig-cs)](https://www.npmjs.com/package/riktig-cs)
 
 *Riktig* means "correct" in Swedish/Norwegian.
 
@@ -46,6 +47,7 @@ The last adversarial pass over the ✅ refactorings found nothing; it was run by
 <!-- toc -->
 ## Contents
 
+* [Install](#install)
 * [What it can do](#what-it-can-do)
   * [Rename](#rename)
   * [Extract Non-capturing Lambda / IIFE](#extract-non-capturing-lambda--iife)
@@ -66,6 +68,22 @@ The last adversarial pass over the ✅ refactorings found nothing; it was run by
   * [Introduce guard clause](#introduce-guard-clause)
 * [Using it](#using-it)
 * [Building and testing](#building-and-testing)<!-- endToc -->
+
+## Install
+
+It needs Node.js 22 or later, to install it, and the .NET SDK 10 or later, to run it.
+
+```shell
+npm install -g riktig-cs
+riktig-cs skill
+```
+
+`riktig-cs skill` prints the instructions for AI agents (`SKILL.md`); have your agent run it before it uses the tool.
+
+Every change to `main` is published as a prerelease; to try the latest, run `npm install -g riktig-cs@next`.
+
+`riktig-cs` runs with `dotnet` on the `PATH`, or `RIKTIG_DOTNET` if it is set.
+It loads your solution with that SDK's MSBuild, so use one that builds your project.
 
 ## What it can do
 
@@ -470,10 +488,10 @@ See more details in [docs/introduce-guard-clause.md](docs/introduce-guard-clause
 
 ## Using it
 
-The package is not published yet; run it from a clone:
+Install it (see [Install](#install)), then:
 
 ```shell
-dotnet run --project RiktigRefactor.CSharp.Tool -- rename --workspace App.sln --file src/Foo.cs --at 12:5 --new-name count
+riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --new-name count
 ```
 
 See [the command line](docs/command-line.md) for the options, exit codes and refusal codes.

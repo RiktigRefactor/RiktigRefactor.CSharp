@@ -1,13 +1,7 @@
 # Command line
 
-Install the tool:
-
-```shell
-dotnet tool install --global RiktigRefactor.CSharp.Tool
-```
-
-The package is not published yet.
-Until then, run it from a clone with `dotnet run --project RiktigRefactor.CSharp.Tool --`.
+Install it with `npm install -g riktig-cs`; see [Install](../README.md#install) for how it finds the .NET SDK.
+To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.Tool --` in place of `riktig-cs`.
 
 Positions are 1-based, and columns count Unicode scalar values.
 `--workspace` accepts a `.sln`, `.slnx`, or `.csproj`.

@@ -1,6 +1,27 @@
 {
-  "private": true,
-  "name": "riktigrefactor-csharp-tools",
+  "name": "riktig-cs",
+  "version": "0.0.0",
+  "description": "Behavior-preserving refactorings for C#, built for AI agents. Refuses when it cannot prove a change is safe. Needs the .NET SDK 10 or later.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RiktigRefactor/RiktigRefactor.CSharp.git"
+  },
+  "homepage": "https://github.com/RiktigRefactor/RiktigRefactor.CSharp#readme",
+  "bin": {
+    "riktig-cs": "npm/riktig-cs.js"
+  },
+  "files": [
+    "npm/riktig-cs.js",
+    "npm/tool/",
+    "RiktigRefactor.CSharp.Tool/SKILL.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepack": "dotnet publish RiktigRefactor.CSharp.Tool --configuration Release --output npm/tool -p:UseAppHost=false"
+  },
   "devDependencies": {
     "markdownlint-cli2": "0.24.2"
   }
