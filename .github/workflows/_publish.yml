@@ -1,10 +1,5 @@
 name: Publish
 
-# Publishes to NuGet, and to npm as riktig-cs: a prerelease X.Y.Z-ci.N from MinVer is published to npm as X.Y.Z-main.N
-# under the "next" tag, and a release (from a v*.*.* tag) under "latest".
-# Publishing to npm is skipped until the repository variable NPM_PUBLISH_ENABLED is true (set after npm trusted
-# publishing is configured for the Prerelease and Release workflows).
-
 on:
   workflow_call:
 
@@ -31,29 +26,3 @@ jobs:
           --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
-
-  npm:
-    needs: publish
-    if: vars.NPM_PUBLISH_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
-      - name: Set version
-        run: |
-          version=$(dotnet build RiktigRefactor.CSharp.Tool -t:MinVer -getProperty:MinVerVersion)
-          case "$version" in
-            *-*) version=$(echo "$version" | sed -E 's/-ci\./-main./'); dist_tag=next ;;
-            *) dist_tag=latest ;;
-          esac
-          npm version "$version" --no-git-tag-version
-          echo "DIST_TAG=$dist_tag" >> "$GITHUB_ENV"
-      # Trusted publishing needs npm 11.5.1 or later.
-      - run: npm install --global npm@11
-      # prepack publishes the tool into the package.
-      - run: npm publish --tag "$DIST_TAG"
