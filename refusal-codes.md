@@ -87,4 +87,6 @@ A new code is listed in the release notes.
 | `unsupported-layout` | Introduce guard clause: the `if` has a comment in its header or next to its braces, a brace shares a line with the `if` or a statement, the body has no braces or is empty, or the `if` does not start its line. |
 | `conditional-source-file` | A project may compile different files in another configuration or on another platform, and only those of one are loaded. What chooses the files may depend only on the target framework and on properties and items that the build files define the same way for every configuration. Or the build files may give the compiler files or options that are not loaded: through a target, a response file, or an import that the tool can't find. |
 | `experimental-refactoring` | The refactoring is experimental: it has not been shown to keep behavior in every case it accepts. Pass `--experimental` to run it. |
+| `not-a-git-repository` | `--commit`: the workspace is not in a git repository, or git can't tell whether a file the refactoring edits is in it. |
+| `uncommitted-changes` | `--commit`: a file the refactoring would edit has staged or unstaged changes, which would mix them into the commit. |
 | `internal-verification-failed` | The tool's own check of its result failed. This is a bug in the tool; please report it. |

@@ -5,7 +5,7 @@ using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
 
-/// <summary>Runs rename with <c>--commit-message</c> against a small project in a temporary git repository.</summary>
+/// <summary>Runs rename with <c>--commit-message</c> and <c>--commit</c> against a small project in a temporary git repository.</summary>
 public partial class RenameCommitTests : IDisposable
 {
     const string ProjectFile = """
@@ -68,6 +68,90 @@ public partial class RenameCommitTests : IDisposable
 
         Assert.Contains("+    public static int Twice(int value) => value * 2;", output);
         Assert.Contains(ExpectedMessage.Split('\n')[0], output);
+    }
+
+    [Fact]
+    public async Task CommitContainsOnlyTheEditedFilesAndTheMessage()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf("Notes.txt"), "changed, and unrelated\n");
+        File.WriteAllText(PathOf("Scratch.txt"), "untracked\n");
+
+        var (exitCode, _, _) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+        Assert.Equal(ExpectedMessage, WithoutVersion(await GitAsync("log", "-1", "--format=%B")).TrimEnd());
+        Assert.Equal("Calculator.cs\nProgram.cs\n", await GitAsync("show", "--name-only", "--format="));
+        Assert.Equal(" M Notes.txt\n?? Scratch.txt\n", await GitAsync("status", "--porcelain"));
+        Assert.Equal(CalculatorSource.Replace("Double", "Twice", StringComparison.Ordinal), File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
+    [Fact]
+    public async Task EditedFileWithUncommittedChangesIsRefusedAndNothingIsTouched()
+    {
+        await CreateRepositoryWithProjectAsync();
+        var dirtyCalculator = CalculatorSource + "// not committed\n";
+        File.WriteAllText(PathOf("Calculator.cs"), dirtyCalculator);
+        var headBefore = await GitAsync("rev-parse", "HEAD");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (uncommitted-changes)", error);
+        Assert.Equal(dirtyCalculator, File.ReadAllText(PathOf("Calculator.cs")));
+        Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
+        Assert.Equal(headBefore, await GitAsync("rev-parse", "HEAD"));
+    }
+
+    [Fact]
+    public async Task EditedFileWithStagedChangesIsRefused()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf("Program.cs"), ProgramSource + "// staged\n");
+        await GitAsync("add", "Program.cs");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (uncommitted-changes)", error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
+    [Fact]
+    public async Task OutsideAGitRepositoryIsRefusedAndNothingIsTouched()
+    {
+        WriteProject();
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (not-a-git-repository)", error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+        Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
+    }
+
+    [Fact]
+    public async Task FailingHookLeavesTheEditsAppliedAndWarnsThatTheCommitFailed()
+    {
+        await CreateRepositoryWithProjectAsync();
+        var headBefore = await GitAsync("rev-parse", "HEAD");
+        var hook = PathOf(".git/hooks/pre-commit");
+        File.WriteAllText(hook, "#!/bin/sh\necho hook says no >&2\nexit 1\n");
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(hook, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
+        var (exitCode, output, _) = await RunAsync(CommitRequest.Commit, json: true);
+
+        Assert.Equal(RefactoringCommand.ExitCommitFailed, exitCode);
+        using var document = JsonDocument.Parse(output);
+        Assert.Equal("success", document.RootElement.GetProperty("status").GetString());
+        var warning = Assert.Single(document.RootElement.GetProperty("warnings").EnumerateArray());
+        Assert.Equal("commit-failed", warning.GetProperty("code").GetString());
+        Assert.Contains("hook says no", warning.GetProperty("message").GetString());
+        Assert.Equal(CalculatorSource.Replace("Double", "Twice", StringComparison.Ordinal), File.ReadAllText(PathOf("Calculator.cs")));
+        Assert.Equal(headBefore, await GitAsync("rev-parse", "HEAD"));
     }
 
     [GeneratedRegex("riktig-cs .*")]

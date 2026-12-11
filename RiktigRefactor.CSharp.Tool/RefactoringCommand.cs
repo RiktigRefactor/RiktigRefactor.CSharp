@@ -14,6 +14,9 @@ public static class RefactoringCommand
     public const int ExitRefused = 1;
     public const int ExitError = 2;
 
+    /// <summary>The change is applied, but <c>--commit</c> could not commit it.</summary>
+    public const int ExitCommitFailed = 3;
+
     static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
@@ -63,12 +66,31 @@ public static class RefactoringCommand
         var result = await refactor(document, text, cancellationToken).ConfigureAwait(false);
         var workspaceRoot = WorkspaceRootOf(arguments.Workspace);
 
+        GitRepository? repository = null;
+        IReadOnlyList<string> editedFiles = [];
         if (result.Status == RefactoringStatus.Success && arguments.Commit != CommitRequest.None)
         {
-            var editedFiles = EditedFiles(solution, result.NewSolution!);
+            editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await describe(document, text, cancellationToken).ConfigureAwait(false);
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
             result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count) };
+        }
+
+        if (result.Status == RefactoringStatus.Success && arguments.Commit == CommitRequest.Commit)
+        {
+            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles).ConfigureAwait(false);
+        }
+
+        var commitFailed = false;
+        if (result.Status == RefactoringStatus.Success && (arguments.Apply || arguments.Commit == CommitRequest.Commit))
+        {
+            await ApplyAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false);
+            if (repository is not null)
+            {
+                var failure = await repository.CommitAsync(editedFiles, result.Commit!.ToString()).ConfigureAwait(false);
+                commitFailed = failure is not null;
+                result = failure is null ? result : result with { Warnings = [.. result.Warnings, new Warning(WarningCodes.CommitFailed, $"The change is applied, but git did not commit it: {failure}", null)] };
+            }
         }
 
         if (arguments.Json)
@@ -85,12 +107,34 @@ public static class RefactoringCommand
             return ExitRefused;
         }
 
-        if (arguments.Apply)
+        return commitFailed ? ExitCommitFailed : ExitSuccess;
+    }
+
+    /// <summary>Decides, before anything is applied, whether the edited files can be committed alone.</summary>
+    static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles)
+    {
+        var repository = await GitRepository.FindAsync(workspaceRoot).ConfigureAwait(false);
+        if (repository is null)
         {
-            await ApplyAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false);
+            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, "`--commit` needs the workspace to be in a git repository."));
         }
 
-        return ExitSuccess;
+        IReadOnlyList<string> changed;
+        try
+        {
+            changed = await repository.FilesWithUncommittedChangesAsync(editedFiles).ConfigureAwait(false);
+        }
+        catch (IOException exception)
+        {
+            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, $"Git can't tell whether the files that the refactoring edits are in the repository: {exception.Message}"));
+        }
+
+        return changed.Count == 0
+            ? (repository, result)
+            : (null, RefactoringResult.Refuse(
+                RefusalCodes.UncommittedChanges,
+                $"The refactoring would edit files that have uncommitted changes, which a commit would mix with it: {string.Join(", ", changed)}.",
+                suggestion: "Commit or stash those changes first."));
     }
 
     /// <summary>The files that applying <paramref name="newSolution"/> would change or create.</summary>

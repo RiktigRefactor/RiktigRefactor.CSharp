@@ -11,6 +11,11 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
   The subject starts with `. r`, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
   The specification has subjects for the refactorings it lists; for Inline variable, Remove dead assignment, Remove unused using and Introduce guard clause the subject is `{refactoring} in `Member``.
+- `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
+  It stages and commits only the files the refactoring edited, and never amends, pushes or skips hooks.
+  It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when a file the refactoring would edit has staged or unstaged changes.
+  If the change is applied but git does not commit it, such as when a hook fails, the edits stay and the result has a `commit-failed` warning holding git's output; the exit code is then 3.
+  `batch` does not exist yet, so `commit-unsupported-for-batch` is not used.
 - `--experimental` is needed to run any refactoring other than `rename`, `extract-iife` and `move-static-member`.
   The others are experimental: they have tests, but have not been shown to keep behavior in every case they accept.
   Without the option they are refused with `experimental-refactoring`.
@@ -18,4 +23,4 @@ Positions are 1-based, and columns count Unicode scalar values.
   Without it, such a change is refused with `caller-info`.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 
-The exit code is 0 on success, 1 when the refactoring is refused, and 2 on an error such as an unknown file.
+The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.

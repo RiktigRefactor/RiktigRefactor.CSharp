@@ -1,0 +1,94 @@
+﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.Text;
+
+namespace RiktigRefactor.CSharp.Tool;
+
+/// <summary>The git working tree that contains a directory. Runs the <c>git</c> executable, never through a shell.</summary>
+public class GitRepository
+{
+    readonly string _directory;
+
+    GitRepository(string directory)
+    {
+        this._directory = directory;
+    }
+
+    /// <summary>Returns the repository containing <paramref name="directory"/>, or null if it is not in one or git is not installed.</summary>
+    public static async Task<GitRepository?> FindAsync(string directory)
+    {
+        var (exitCode, output) = await RunAsync(directory, ["rev-parse", "--is-inside-work-tree"], standardInput: null).ConfigureAwait(false);
+        return exitCode == 0 && output.Trim() == "true" ? new GitRepository(directory) : null;
+    }
+
+    /// <summary>Returns the files of <paramref name="files"/> that have staged or unstaged changes, or throws <see cref="IOException"/> if git can't tell, such as for a file outside the repository.</summary>
+    public async Task<IReadOnlyList<string>> FilesWithUncommittedChangesAsync(IReadOnlyList<string> files)
+    {
+        var existing = files.Where(File.Exists).Select(RelativePath).ToList();
+        if (existing.Count == 0)
+        {
+            return [];
+        }
+
+        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "--untracked-files=no", "--", .. existing], standardInput: null).ConfigureAwait(false);
+        return exitCode == 0
+            ? [.. output.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => line[3..])]
+            : throw new IOException($"`git status` failed: {output.Trim()}");
+    }
+
+    /// <summary>Stages <paramref name="files"/> and commits just them, with hooks. Returns git's output when it fails, otherwise null.</summary>
+    public async Task<string?> CommitAsync(IReadOnlyList<string> files, string message)
+    {
+        var relative = files.Select(RelativePath).ToList();
+        var (addExitCode, addOutput) = await RunAsync(this._directory, ["add", "--", .. relative], standardInput: null).ConfigureAwait(false);
+        if (addExitCode != 0)
+        {
+            return addOutput.Trim();
+        }
+
+        // Naming the paths again commits only them, even if something else was already staged.
+        var (commitExitCode, commitOutput) = await RunAsync(this._directory, ["commit", "--file", "-", "--", .. relative], message).ConfigureAwait(false);
+        return commitExitCode == 0 ? null : commitOutput.Trim();
+    }
+
+    string RelativePath(string file) => Path.GetRelativePath(this._directory, file).Replace('\\', '/');
+
+    static async Task<(int ExitCode, string Output)> RunAsync(string workingDirectory, IEnumerable<string> arguments, string? standardInput)
+    {
+        var start = new ProcessStartInfo("git")
+        {
+            WorkingDirectory = workingDirectory,
+            RedirectStandardInput = standardInput is not null,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        if (standardInput is not null)
+        {
+            start.StandardInputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+        }
+
+        foreach (var argument in arguments)
+        {
+            start.ArgumentList.Add(argument);
+        }
+
+        try
+        {
+            using var process = Process.Start(start)!;
+            if (standardInput is not null)
+            {
+                await process.StandardInput.WriteAsync(standardInput).ConfigureAwait(false);
+                process.StandardInput.Close();
+            }
+
+            var output = process.StandardOutput.ReadToEndAsync();
+            var error = process.StandardError.ReadToEndAsync();
+            await process.WaitForExitAsync().ConfigureAwait(false);
+            return (process.ExitCode, await output.ConfigureAwait(false) + await error.ConfigureAwait(false));
+        }
+        catch (Win32Exception exception)
+        {
+            return (-1, $"Could not run git: {exception.Message}");
+        }
+    }
+}

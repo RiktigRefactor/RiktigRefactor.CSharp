@@ -19,6 +19,7 @@ var newNameOption = new Option<string>("--new-name") { Description = "The new id
 var applyOption = new Option<bool>("--apply") { Description = "Write the changes to disk instead of only previewing them." };
 var jsonOption = new Option<bool>("--json") { Description = "Print the result as JSON, using the shared protocol." };
 var commitMessageOption = new Option<bool>("--commit-message") { Description = "Include the generated commit message: printed after the diff, and as `commit` in the JSON result." };
+var commitOption = new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file has uncommitted changes." };
 var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
 
 var renameCommand = new Command("rename", "Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.")
@@ -30,6 +31,7 @@ var renameCommand = new Command("rename", "Rename a symbol and every reference t
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 renameCommand.SetAction((parseResult, cancellationToken) => RenameCommand.RunAsync(
     new RenameArguments(
@@ -56,6 +58,7 @@ var extractIifeCommand = new Command("extract-iife", "Extract Non-capturing Lamb
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 extractIifeCommand.SetAction((parseResult, cancellationToken) => ExtractIifeCommand.RunAsync(
     new ExtractIifeArguments(
@@ -82,6 +85,7 @@ var makeMethodStaticCommand = new Command("make-method-static", "Turn the instan
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 makeMethodStaticCommand.SetAction((parseResult, cancellationToken) => MakeMethodStaticCommand.RunAsync(
     new MakeMethodStaticArguments(
@@ -112,6 +116,7 @@ var moveStaticMemberCommand = new Command("move-static-member", "Move the static
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStaticMemberCommand.RunAsync(
     new MoveStaticMemberArguments(
@@ -140,6 +145,7 @@ var convertToInstanceMethodCommand = new Command("convert-to-instance-method", "
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 convertToInstanceMethodCommand.SetAction((parseResult, cancellationToken) => ConvertToInstanceMethodCommand.RunAsync(
     new ConvertToInstanceMethodArguments(
@@ -170,6 +176,7 @@ var replaceDuplicateMethodCommand = new Command("replace-duplicate-method", "Ret
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => ReplaceDuplicateMethodCommand.RunAsync(
     new ReplaceDuplicateMethodArguments(
@@ -199,6 +206,7 @@ var extractVariableCommand = new Command("extract-variable", "Assign the selecte
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVariableCommand.RunAsync(
     new ExtractVariableArguments(
@@ -228,6 +236,7 @@ var extractConstantCommand = new Command("extract-constant", "Move the selected 
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractConstantCommand.RunAsync(
     new ExtractConstantArguments(
@@ -246,7 +255,7 @@ extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractCons
     cancellationToken));
 
 CommitRequest CommitRequestOf(ParseResult parseResult)
-    => parseResult.GetValue(commitMessageOption) ? CommitRequest.MessageOnly : CommitRequest.None;
+    => parseResult.GetValue(commitOption) ? CommitRequest.Commit : parseResult.GetValue(commitMessageOption) ? CommitRequest.MessageOnly : CommitRequest.None;
 
 Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor, Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> describe)
 {
@@ -259,7 +268,8 @@ Command CursorCommandOf(string name, string description, Func<Solution, Document
         applyOption,
         jsonOption,
         commitMessageOption,
-        };
+        commitOption,
+    };
     command.SetAction((parseResult, cancellationToken) => CursorCommand.RunAsync(
         new CursorArguments(
             parseResult.GetRequiredValue(workspaceOption),
@@ -340,6 +350,7 @@ var extractObjectCommand = new Command("extract-object-from-arguments", "Group c
     applyOption,
     jsonOption,
     commitMessageOption,
+    commitOption,
 };
 extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObjectCommand.RunAsync(
     new ExtractObjectArguments(

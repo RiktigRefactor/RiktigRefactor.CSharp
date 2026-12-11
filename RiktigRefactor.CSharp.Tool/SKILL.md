@@ -54,7 +54,7 @@ Check the diff changes the code you meant before passing `--apply`.
 ## Results
 
 By default the command prints a diff and writes nothing; `--apply` writes the files, and `--json` prints the result as JSON.
-The exit code is 0 on success, 1 on a refusal, and 2 on an error.
+The exit code is 0 on success, 1 on a refusal, 2 on an error, and 3 when `--commit` applied the change but could not commit it.
 
 A refusal has a code, a message, usually a location, and sometimes a suggestion.
 Change the selection or the code as it says, then retry.
@@ -65,3 +65,5 @@ Do not make the same change by hand to get around a refusal without telling the 
 
 Commit refactorings separately from behavior changes.
 `--commit-message` prints a ready commit message for the change.
+`--commit` applies the change and commits just the edited files with that message; it refuses when an edited file already has uncommitted changes.
+Exit code 3 means the change is applied but the commit failed.
