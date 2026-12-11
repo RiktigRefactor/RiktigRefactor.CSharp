@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Tests;
 /// <summary>Runs the built command-line tool, because which commands are experimental is decided where it defines them.</summary>
 public class ExperimentalRefactoringsTests
 {
-    static readonly string[] ProvenCommands = ["rename", "extract-iife", "move-static-member"];
+    static readonly string[] CommandsThatRunWithoutTheOption = ["skill", "rename", "extract-iife", "move-static-member"];
 
     [Fact]
     public async Task EveryCommandButTheProvenOnesNeedsTheOption()
@@ -22,7 +22,7 @@ public class ExperimentalRefactoringsTests
         foreach (var command in commands)
         {
             var (_, help, _) = await RunToolAsync(command, "--help");
-            Assert.Equal(!ProvenCommands.Contains(command), help.Contains("--experimental", StringComparison.Ordinal));
+            Assert.Equal(!CommandsThatRunWithoutTheOption.Contains(command), help.Contains("--experimental", StringComparison.Ordinal));
         }
     }
 
@@ -57,7 +57,7 @@ public class ExperimentalRefactoringsTests
         Assert.Contains("Missing.csproj", error);
     }
 
-    static async Task<(int ExitCode, string Output, string Error)> RunToolAsync(params string[] arguments)
+    internal static async Task<(int ExitCode, string Output, string Error)> RunToolAsync(params string[] arguments)
     {
         var start = new ProcessStartInfo("dotnet", [typeof(RefactoringCommand).Assembly.Location, .. arguments]) { RedirectStandardOutput = true, RedirectStandardError = true };
         using var process = Process.Start(start)!;

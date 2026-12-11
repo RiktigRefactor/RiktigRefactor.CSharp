@@ -1,0 +1,66 @@
+---
+name: riktig-cs
+description: Use when renaming, extracting, inlining, or moving C# code. riktig-cs makes behavior-preserving refactorings, or refuses.
+---
+
+# riktig-cs
+
+For the refactorings below, prefer this tool over editing by hand.
+Its output preserves behavior (unless you pass an `--allow-...` option or `--experimental`); a hand edit might not.
+
+## Refactorings
+
+| Command | Location | What it does |
+| --- | --- | --- |
+| `rename --new-name NAME` | cursor | Renames a symbol and every reference to it across the solution. |
+| `extract-iife` | range | Wraps an expression or whole statements of one block in an immediately-invoked `static` lambda. |
+| `move-static-member --target NAMESPACE.TYPE [--create-target] [--widen-accessibility]` | cursor on the member | Moves a static member to another type in the same project and updates every reference; `--create-target` creates the target as a static class. |
+
+## Experimental refactorings
+
+These might change behavior in cases that nobody has found yet, so they are refused unless you pass `--experimental`.
+Review the diff and run the tests after using one.
+
+| Command | Location | What it does |
+| --- | --- | --- |
+| `make-method-static [--receiver-name NAME]` | cursor on the method | Makes an instance method static, taking its receiver as the first parameter. |
+| `convert-to-instance-method --receiver NAME` | cursor on the method | Makes a static method an instance method on the type of its parameter `NAME`. |
+| `replace-duplicate-method --keep-at LINE:COLUMN [--keep-file FILE]` | cursor on the duplicate | Calls the identical method at `--keep-at` instead, and deletes the duplicate. |
+| `extract-variable --name NAME` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place. |
+| `extract-constant --name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
+| `inline-variable` | cursor on the variable | Replaces the uses of a local that is assigned once with its value. |
+| `inline-function` | cursor on the call | Replaces a call of a static method that returns one expression with that expression. |
+| `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
+| `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
+| `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early. |
+| `replace-parameter-with-value` | cursor on the parameter | Drops a parameter that every call passes the same literal, and assigns the literal in the body. |
+| `return-from-each-branch` | cursor | Returns the value from each branch instead of assigning a variable that is then returned. |
+| `unroll-loop` | cursor on `for` or `foreach` | Replaces a small loop with a copy of its body per iteration. |
+| `extract-object-from-arguments --parameters A B --type-name NAME` | cursor on the method | Groups parameters into a new record and updates the calls. |
+
+## Locations
+
+```shell
+riktig-cs rename --workspace App.sln --file src/Order.cs --at 12:5 --new-name total
+riktig-cs extract-iife --workspace App.sln --file src/Order.cs --from 12:19 --to 12:30
+```
+
+`--workspace` is a `.sln`, `.slnx`, or `.csproj`; loading it needs the .NET SDK.
+Lines and columns are 1-based; columns count Unicode scalar values.
+`--to` is the position just after the selection.
+Line and column numbers are easy to get wrong, and a wrong location can still succeed, preserving behavior while changing the wrong code.
+Check the diff changes the code you meant before passing `--apply`.
+
+## Results
+
+By default the command prints a diff and writes nothing; `--apply` writes the files, and `--json` prints the result as JSON.
+The exit code is 0 on success, 1 on a refusal, and 2 on an error.
+
+A refusal has a code, a message, usually a location, and sometimes a suggestion.
+Change the selection or the code as it says, then retry.
+Do not make the same change by hand to get around a refusal without telling the user that it is not verified.
+`--allow-caller-info-changes` can change behavior; ask the user before using it.
+
+## Commits
+
+Commit refactorings separately from behavior changes.

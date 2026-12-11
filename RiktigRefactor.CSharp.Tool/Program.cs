@@ -330,6 +330,15 @@ foreach (var command in rootCommand.Subcommands.Except(provenCommands))
     ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
 }
 
+var skillCommand = new Command("skill", "Print the instructions for AI agents (SKILL.md). AI agents: run this before using the tool.");
+skillCommand.SetAction(_ =>
+{
+    using var skill = new StreamReader(typeof(RefactoringCommand).Assembly.GetManifestResourceStream("SKILL.md")!);
+    Console.Out.Write(skill.ReadToEnd());
+    return RefactoringCommand.ExitSuccess;
+});
+rootCommand.Subcommands.Insert(0, skillCommand);
+
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;
