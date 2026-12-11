@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tests;
+﻿namespace RiktigRefactor.CSharp.Tests;
 
 public class SkillCommandTests
 {
