@@ -39,4 +39,5 @@ jobs:
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install --global npm@11
       # prepack publishes the tool into the package.
-      - run: npm publish --tag "$DIST_TAG"
+      # Verbose, so a failed trusted-publishing token exchange says why.
+      - run: npm publish --tag "$DIST_TAG" --loglevel verbose
