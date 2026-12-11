@@ -10,7 +10,7 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--json` prints the result using the shared protocol, without the diff.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
   The subject starts with `. r`, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
-  The specification has subjects for the refactorings it lists; for Inline variable, Remove dead assignment, Remove unused using and Introduce guard clause the subject is `{refactoring} in `Member``.
+  The specification has subjects for the refactorings it lists; for Inline variable, Remove dead assignment, Remove unused using and Introduce guard clause the subject is `{refactoring} in`Member``.
 - `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
   It stages and commits only the files the refactoring edited, and never amends, pushes or skips hooks.
   It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when a file the refactoring would edit has staged or unstaged changes.
