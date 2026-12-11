@@ -1,6 +1,7 @@
 ﻿# Command line
 
 Install it with `npm install -g riktig-cs`; see [Install](../README.md#install) for how it finds the .NET SDK.
+`riktig-cs install` prints instructions for an AI agent to install a `riktig-cs` skill that runs `riktig-cs skill`.
 To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.Tool --` in place of `riktig-cs`.
 
 Positions are 1-based, and columns count Unicode scalar values.

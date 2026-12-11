@@ -75,10 +75,11 @@ It needs Node.js 22 or later, to install it, and the .NET SDK 10 or later, to ru
 
 ```shell
 npm install -g riktig-cs
-riktig-cs skill
+riktig-cs install
 ```
 
-`riktig-cs skill` prints the instructions for AI agents (`SKILL.md`); have your agent run it before it uses the tool.
+`riktig-cs install` prints instructions for your AI agent to install a `riktig-cs` skill, so it knows to use the tool; give them to your agent.
+The skill runs `riktig-cs skill`, which prints the instructions for AI agents (`SKILL.md`) that match the installed version.
 
 Every change to `main` is published as a prerelease; to try the latest, run `npm install -g riktig-cs@next`.
 

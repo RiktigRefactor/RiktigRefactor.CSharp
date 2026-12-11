@@ -384,6 +384,15 @@ skillCommand.SetAction(_ =>
 });
 rootCommand.Subcommands.Insert(0, skillCommand);
 
+var installCommand = new Command("install", "Print instructions for an AI agent to install a riktig-cs skill. Installs nothing itself.");
+installCommand.SetAction(_ =>
+{
+    using var skill = new StreamReader(typeof(RefactoringCommand).Assembly.GetManifestResourceStream("SKILL.md")!);
+    Console.Out.Write(InstallInstructions.From(skill.ReadToEnd()));
+    return RefactoringCommand.ExitSuccess;
+});
+rootCommand.Subcommands.Insert(1, installCommand);
+
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;
