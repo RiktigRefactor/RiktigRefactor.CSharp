@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Tests;
 /// <summary>Runs the built command-line tool, because which commands are experimental is decided where it defines them.</summary>
 public class ExperimentalRefactoringsTests
 {
-    static readonly string[] CommandsThatRunWithoutTheOption = ["skill", "install", "rename", "extract-iife", "move-static-member"];
+    static readonly string[] CommandsThatRunWithoutTheOption = ["skill", "install", "report-issue", "rename", "extract-iife", "move-static-member"];
 
     [Fact]
     public async Task EveryCommandButTheProvenOnesNeedsTheOption()

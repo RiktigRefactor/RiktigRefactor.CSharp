@@ -393,6 +393,10 @@ installCommand.SetAction(_ =>
 });
 rootCommand.Subcommands.Insert(1, installCommand);
 
+var reportIssueCommand = new Command("report-issue", "Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.");
+reportIssueCommand.SetAction(_ => ReportIssueCommand.Run(Console.Out));
+rootCommand.Subcommands.Insert(2, reportIssueCommand);
+
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

@@ -46,9 +46,16 @@ public static class RefactoringCommand
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             // Without this, System.CommandLine's default handler exits with 1, which means "refused".
-            await standardError.WriteLineAsync($"Internal error: {exception}").ConfigureAwait(false);
+            await WriteInternalErrorAsync(exception, standardError).ConfigureAwait(false);
             return ExitError;
         }
+    }
+
+    /// <summary>Prints a crash, ending with how to report it.</summary>
+    public static async Task WriteInternalErrorAsync(Exception exception, TextWriter standardError)
+    {
+        await standardError.WriteLineAsync($"Internal error: {exception}").ConfigureAwait(false);
+        await standardError.WriteLineAsync(ReportIssueCommand.CrashNotice(ReportIssueCommand.ToolVersion())).ConfigureAwait(false);
     }
 
     static async Task<int> RunCoreAsync(
