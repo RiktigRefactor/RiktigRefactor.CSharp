@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Extraction;
+﻿namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>What kind of function the selected code becomes, which decides what the code may contain and how it reaches <c>this</c>.</summary>
 /// <param name="Noun">What refusal messages call the function.</param>
