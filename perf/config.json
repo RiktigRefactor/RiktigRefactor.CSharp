@@ -24,6 +24,17 @@
       "setup": ["dotnet restore MediatR.slnx"],
       "workspace": "MediatR.slnx",
       "rename": { "description": "interface IRequestHandler<TRequest, TResponse>", "file": "src/MediatR/IRequestHandler.cs", "line": 11, "column": 18, "newName": "IRequestProcessor" }
+    },
+    {
+      "id": "100k",
+      "name": "Radarr core",
+      "repo": "Radarr/Radarr",
+      "commit": "277246931d0aafd5142db4c25652f2b2b1ddcac4",
+      "sparse": ["src"],
+      "setup": ["rm global.json", "dotnet restore src/NzbDrone.Core/Radarr.Core.csproj"],
+      "countPaths": ["src/NzbDrone.Common", "src/NzbDrone.Core"],
+      "workspace": "src/NzbDrone.Core/Radarr.Core.csproj",
+      "rename": { "description": "interface IMovieService", "file": "src/NzbDrone.Core/Movies/MovieService.cs", "line": 18, "column": 22, "newName": "IFilmService" }
     }
   ]
 }
