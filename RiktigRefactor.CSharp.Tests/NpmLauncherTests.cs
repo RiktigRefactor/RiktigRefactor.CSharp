@@ -31,6 +31,7 @@ public class NpmLauncherTests
     {
         var start = new ProcessStartInfo("node", [Path.Combine(Repository, "npm", "riktig-cs.js"), .. arguments]) { RedirectStandardOutput = true, RedirectStandardError = true };
         start.Environment["RIKTIG_DOTNET"] = dotnet;
+        start.Environment["RIKTIG_NO_UPDATE_CHECK"] = "1";
         using var process = Process.Start(start)!;
         var output = process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
         var error = process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);

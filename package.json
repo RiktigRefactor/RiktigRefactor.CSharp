@@ -13,6 +13,7 @@
   },
   "files": [
     "npm/riktig-cs.js",
+    "npm/newer-version.js",
     "npm/tool/",
     "RiktigRefactor.CSharp.Tool/SKILL.md"
   ],

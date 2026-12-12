@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Runs riktig-cs with a .NET SDK found on this machine; loading a workspace needs the SDK's MSBuild.
 "use strict";
-const { spawnSync } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
+const { startCheckingForNewerVersion } = require("./newer-version.js");
+const { version } = require("../package.json");
 
 const packageDirectory = path.join(__dirname, "..");
 const toolDll = path.join(__dirname, "tool", "RiktigRefactor.CSharp.Tool.dll");
@@ -20,7 +22,15 @@ function sdkMajorVersionsOf(dotnet) {
         .map((match) => Number(match[1]));
 }
 
-function main(argumentsForTool) {
+function runTool(program, toolArguments) {
+    return new Promise((resolve) => {
+        const child = spawn(program, toolArguments, { stdio: "inherit" });
+        child.on("error", (error) => resolve({ error }));
+        child.on("close", (status) => resolve({ status }));
+    });
+}
+
+async function main(argumentsForTool) {
     if (argumentsForTool[0] === "skill") {
         process.stdout.write(fs.readFileSync(path.join(packageDirectory, "RiktigRefactor.CSharp.Tool", "SKILL.md"), "utf8"));
         return 0;
@@ -37,7 +47,9 @@ function main(argumentsForTool) {
         );
         return exitError;
     }
-    const result = spawnSync(dotnet, [toolDll, ...argumentsForTool], { stdio: "inherit" });
+    const tellAboutNewerVersion = startCheckingForNewerVersion("riktig-cs", version);
+    const result = await runTool(dotnet, [toolDll, ...argumentsForTool]);
+    tellAboutNewerVersion();
     if (result.error) {
         process.stderr.write(`riktig-cs could not run ${dotnet}: ${result.error.message}\n`);
         return exitError;
@@ -46,4 +58,6 @@ function main(argumentsForTool) {
     return result.status;
 }
 
-process.exitCode = main(process.argv.slice(2));
+main(process.argv.slice(2)).then((exitCode) => {
+    process.exitCode = exitCode;
+});

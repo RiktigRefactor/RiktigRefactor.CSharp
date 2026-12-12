@@ -84,6 +84,9 @@ The skill runs `riktig-cs skill`, which prints the instructions for AI agents (`
 
 Every change to `main` is published as a prerelease; to try the latest, run `npm install -g riktig-cs@next`.
 
+When npm has a newer version, `riktig-cs` says so on stderr after it runs; it checks at most once a day.
+Set `RIKTIG_NO_UPDATE_CHECK=1` to turn that off.
+
 `riktig-cs` runs with `dotnet` on the `PATH`, or `RIKTIG_DOTNET` if it is set.
 It loads your solution with that SDK's MSBuild, so use one that builds your project.
 
