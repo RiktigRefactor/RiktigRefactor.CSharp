@@ -1,0 +1,59 @@
+﻿using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class ExpressionExtractMethodCaseTests
+{
+    // The example from the specification: locals become parameters of the new method.
+    [Fact]
+    [Spec("C# spec §12.13.2 Multiplication operator")]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task Arithmetic()
+        => ExtractMethodCase.InDirectory("expression/arithmetic").RunAsync();
+
+    // With the option, the changed argument text is reported at the call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpressionAllowed()
+        => ExtractMethodCase.InDirectory("expression/caller-argument-expression-allowed")
+            .AllowingCallerInfoChanges()
+            .ExpectCallerInfoWarningsAt("Program.cs:6")
+            .RunAsync();
+
+    // The trace shows the extracted operands still run between the ones before and after them.
+    [Fact]
+    [Spec("C# spec §12.4.2 Operator precedence and associativity")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrder()
+        => ExtractMethodCase.InDirectory("expression/evaluation-order").RunAsync();
+
+    // The method returns int, and the int-to-long conversion still happens after it.
+    [Fact]
+    [Spec("C# spec §10.2.3 Implicit numeric conversions")]
+    public Task ImplicitNumericConversion()
+        => ExtractMethodCase.InDirectory("expression/implicit-numeric-conversion").RunAsync();
+
+    // A property, through implicit `this`, and a field, through explicit `this`, are both reached through the `this` of the instance method.
+    [Fact]
+    [Spec("C# spec §12.8.14 This access")]
+    [Spec("C# spec §12.8.4 Simple names")]
+    public Task InstanceMembers()
+        => ExtractMethodCase.InDirectory("expression/instance-members").RunAsync();
+
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task NoVariables()
+        => ExtractMethodCase.InDirectory("expression/no-variables").RunAsync();
+
+    // The call replaces the right operand, so it still runs only when the left operand is true.
+    [Fact]
+    [Spec("C# spec §12.17.2 Boolean conditional logical operators")]
+    public Task ShortCircuit()
+        => ExtractMethodCase.InDirectory("expression/short-circuit").RunAsync();
+
+    // The selection is a whole argument, which has the same span as the argument itself.
+    [Fact]
+    [Spec("C# spec §12.6.2 Argument lists")]
+    public Task WholeArgument()
+        => ExtractMethodCase.InDirectory("expression/whole-argument").RunAsync();
+}

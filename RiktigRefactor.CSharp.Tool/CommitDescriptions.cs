@@ -23,6 +23,14 @@ public static class CommitDescriptions
     public static async Task<CommitDescription> ExtractIifeAsync(Document document, SourceText text, ExtractIifeArguments arguments, CancellationToken cancellationToken)
         => new("extract-iife", $"extract iife in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Flag(arguments.AllowCallerInfoChanges));
 
+    public static async Task<CommitDescription> ExtractMethodAsync(Document document, SourceText text, ExtractMethodArguments arguments, CancellationToken cancellationToken)
+    {
+        var model = await SemanticModelOf(document, cancellationToken).ConfigureAwait(false);
+        var type = Qualified(EnclosingType(model, Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.From)), cancellationToken));
+        var member = await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false);
+        return new("extract-method", $"extract method `{type}.{arguments.NewName}` from `{member}`", Range(arguments.From, arguments.To), Join("--new-name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges)));
+    }
+
     public static async Task<CommitDescription> ExtractVariableAsync(Document document, SourceText text, ExtractVariableArguments arguments, CancellationToken cancellationToken)
         => new("extract-variable", $"extract variable `{arguments.NewName}` in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Join("--name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges)));
 

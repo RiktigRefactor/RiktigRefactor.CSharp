@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.ExtractIife;
+using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
@@ -89,6 +90,7 @@ public class ConditionalSourceFilesTests : IDisposable
         [
             await RenameRefactoring.RenameAsync(solution, document, method, "Second", TestContext.Current.CancellationToken),
             await ExtractIifeRefactoring.ExtractAsync(solution, document, selection, cancellationToken: TestContext.Current.CancellationToken),
+            await ExtractMethodRefactoring.ExtractAsync(solution, document, selection, "Parsed", cancellationToken: TestContext.Current.CancellationToken),
             await MoveStaticMemberRefactoring.MoveAsync(solution, document, method, "Target", cancellationToken: TestContext.Current.CancellationToken),
         ];
 

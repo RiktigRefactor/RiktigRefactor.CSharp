@@ -1,0 +1,26 @@
+class Program
+{
+    static void Main()
+    {
+        var total = 0;
+        for (var index = 0; index < 3; index++)
+        {
+            if (index > 0)
+            {
+                /*[*/if (index % 2 == 0)
+                {
+                    total += 10;
+                }
+                else
+                {
+                    total += 1;
+                }/*]*/
+            }
+        }
+
+        if (total != 11)
+        {
+            throw new System.Exception("The total should be 11.");
+        }
+    }
+}

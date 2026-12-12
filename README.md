@@ -31,6 +31,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Unroll loop](docs/unroll-loop.md) | 🟡 |
 | [Extract constant](docs/extract-constant.md) | 🟡 |
 | [Extract variable](docs/extract-variable.md) | 🟡 |
+| [Extract Method](docs/extract-method.md) | 🟡 |
 | [Inline function](docs/inline-function.md) (static methods with a single return) | 🟡 |
 | [Remove dead assignment](docs/remove-dead-assignment.md) | 🟡 |
 | [Inline variable](docs/inline-variable.md) | 🟡 |
@@ -61,6 +62,7 @@ The last adversarial pass over the ✅ refactorings found nothing; it was run by
   * [Unroll loop](#unroll-loop)
   * [Extract constant](#extract-constant)
   * [Extract variable](#extract-variable)
+  * [Extract Method](#extract-method)
   * [Inline function](#inline-function)
   * [Remove dead assignment](#remove-dead-assignment)
   * [Inline variable](#inline-variable)
@@ -363,6 +365,35 @@ return subtotal + shipping;
 ```
 
 See more details in [docs/extract-variable.md](docs/extract-variable.md).
+
+### Extract Method
+
+Extract Method moves a selected expression, or whole statements of one block, into a new private method declared right after the member that holds them, and calls it in their place.
+It is Extract Non-capturing Lambda / IIFE with a name and a new home: it refuses what that refuses, and also a name that is used anywhere the new method would be visible.
+
+#### Before
+
+```csharp
+public decimal Total(decimal price, int qty)
+{
+    var total = price * qty;
+    return total;
+}
+```
+
+#### After
+
+```csharp
+public decimal Total(decimal price, int qty)
+{
+    var total = Subtotal(price, qty);
+    return total;
+}
+
+private static decimal Subtotal(decimal price, int qty) => price * qty;
+```
+
+See more details in [docs/extract-method.md](docs/extract-method.md).
 
 ### Inline function
 

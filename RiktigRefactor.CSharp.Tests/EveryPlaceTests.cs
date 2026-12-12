@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractIife;
+using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
@@ -11,7 +12,7 @@ using RiktigRefactor.CSharp.Tests.Infrastructure;
 namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>
-/// Tries the proven refactorings at every place of larger programs, where features meet that no test case combines,
+/// Tries the proven refactorings and Extract Method at every place of larger programs, where features meet that no test case combines,
 /// and checks that every program they accept to change still compiles and prints the same.
 /// By default it tries a sample of the places; with <c>RIKTIG_EVERY_PLACE=1</c> it tries all.
 /// </summary>
@@ -28,6 +29,11 @@ public class EveryPlaceTests
     [MemberData(nameof(Programs))]
     public Task ExtractIife(string program)
         => CheckAsync(program, Selections, (solution, document, span) => ExtractIifeRefactoring.ExtractAsync(solution, document, span, cancellationToken: TestContext.Current.CancellationToken));
+
+    [Theory]
+    [MemberData(nameof(Programs))]
+    public Task ExtractMethod(string program)
+        => CheckAsync(program, Selections, (solution, document, span) => ExtractMethodRefactoring.ExtractAsync(solution, document, span, "Extracted", cancellationToken: TestContext.Current.CancellationToken));
 
     [Theory]
     [MemberData(nameof(Programs))]
