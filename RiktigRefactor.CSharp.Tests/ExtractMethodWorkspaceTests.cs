@@ -38,6 +38,20 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.NameCollision, Assert.Single(result.Reasons).Code);
     }
 
+    // Generated code that looks a private method up by the name is not in any file the user sees.
+    [Fact]
+    public async Task RefusesANameThatAStringInGeneratedCodeEquals()
+    {
+        var solution = ProjectWithGenerator("Generated.txt", "static class Lookup { public static bool HasQuarter() => typeof(Order).GetMethod(\"Quarter\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static) is not null; }");
+        solution = AddDocument(solution, "Order.cs", "static class Order { public static int Tax(int amount) => amount / 4; }");
+        solution = AddDocument(solution, "Program.cs", "class Program { static void Main() { if (Lookup.HasQuarter() || Order.Tax(8) != 2) throw new System.Exception(); } }");
+
+        var result = await ExtractAsync(solution, "Order.cs", "amount / 4", "Quarter");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.StringNamesSymbol, Assert.Single(result.Reasons).Code);
+    }
+
     // The variable is an int in one project and a long in the other, so each would need another method.
     [Fact]
     public async Task RefusesWhenProjectsSharingTheFileNeedDifferentMethods()

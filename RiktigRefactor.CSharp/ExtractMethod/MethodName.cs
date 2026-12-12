@@ -117,7 +117,7 @@ public static class MethodName
     /// </summary>
     static async Task<Location?> FindStringEqualToAsync(Solution solution, string name, CancellationToken cancellationToken)
     {
-        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        foreach (var document in await DocumentsWithGeneratedOnesAsync(solution, cancellationToken).ConfigureAwait(false))
         {
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
             var literal = root?.DescendantTokens().FirstOrDefault(token => IsStringLiteral(token) && token.ValueText == name) ?? default;
@@ -140,6 +140,18 @@ public static class MethodName
         }
 
         return null;
+    }
+
+    static async Task<List<Document>> DocumentsWithGeneratedOnesAsync(Solution solution, CancellationToken cancellationToken)
+    {
+        var documents = new List<Document>();
+        foreach (var project in solution.Projects)
+        {
+            documents.AddRange(project.Documents);
+            documents.AddRange(await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false));
+        }
+
+        return documents;
     }
 
     static bool IsNameofOf(InvocationExpressionSyntax invocation, string name)

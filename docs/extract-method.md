@@ -57,7 +57,7 @@ Extract Method also refuses:
 | `uses-local-declaration` | The selection uses a local function or a local constant declared outside it, names a local only in `nameof`, or uses `field`. |
 | `assigns-readonly-member` | The selection assigns a `readonly` field, or a property with no setter or an `init` one, which only a constructor or an `init` accessor may do. |
 | `unsupported-construct` | The selection needs type parameters that one method can't declare, such as two with the same name, or one that `allows ref struct`. Also a whole `checked` or `unchecked` statement or expression, which the shared analysis can't compare. |
-| `string-names-symbol` | An `[UnsafeAccessor]` method names the new name, by its attribute or by its own name, or a string constant anywhere in the workspace equals it, whether a literal, a `nameof` or constant strings joined together, so the runtime or reflection could find the new method. |
+| `string-names-symbol` | An `[UnsafeAccessor]` method names the new name, by its attribute or by its own name, or a string constant anywhere in the workspace, generated code included, equals it, whether a literal, a `nameof` or constant strings joined together, so the runtime or reflection could find the new method. |
 | `caller-info` | A call in the selection would receive another `[CallerMemberName]`, because it moves into the new method. This includes the calls the compiler makes with no call in the code: `Dispose` at the end of `using`, `foreach` or a spread element, and the constructor and `Add` of a collection expression. |
 
 With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success that warns at each affected call.
