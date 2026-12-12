@@ -1,0 +1,133 @@
+using System.Globalization;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Extraction;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Verification;
+
+namespace RiktigRefactor.CSharp.ExtractMethod;
+
+/// <summary>
+/// Checks that a new private method can take a name without changing what any existing name means.
+/// It refuses a name that is declared or written anywhere the method would be visible, so the method can't hide, overload or be chosen instead of anything.
+/// </summary>
+public static class MethodName
+{
+    /// <summary>Names that the compiler, the runtime or a common framework looks up without the code naming them, beyond <see cref="MethodTargets.PatternNames"/>.</summary>
+    static readonly HashSet<string> ConventionNames = new(StringComparer.Ordinal)
+    {
+        "Main", "Configure", "ConfigureServices", "ConfigureContainer", "InvokeAsync", "Clone", "CompareTo", "InitializeComponent",
+        "SetResult", "SetException", "SetStateMachine", "Start", "AwaitOnCompleted", "AwaitUnsafeOnCompleted", "Task",
+    };
+
+    /// <summary>Words that mean something to the compiler where a name can stand, and that Roslyn does not list as contextual keywords.</summary>
+    static readonly HashSet<string> WordsWithMeaning = new(StringComparer.Ordinal) { "dynamic", "nint", "nuint", "notnull", "unmanaged", "field", "value", "extension", "allows", "var", "nameof", "_" };
+
+    static readonly string[] ConventionPrefixes = ["get_", "set_", "add_", "remove_", "op_", "ShouldSerialize", "Reset"];
+
+    /// <summary>Game engines call methods of the types that derive from theirs by name, private ones too: `Awake`, `Update`, `OnEnable`, `_Ready` and many more.</summary>
+    static readonly string[] NamespacesOfEnginesThatCallByName = ["UnityEngine", "UnityEditor", "Godot"];
+
+    /// <summary>Checks the name alone, before anything is known about where the method goes.</summary>
+    public static RefusalReason? FindProblem(string name)
+    {
+        var isWrittenAsItIsRead = name.All(character => char.GetUnicodeCategory(character) != UnicodeCategory.Format) && name.IsNormalized();
+        var isIdentifier = SyntaxFacts.IsValidIdentifier(name)
+            && SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None
+            && SyntaxFacts.GetContextualKeywordKind(name) == SyntaxKind.None
+            && !WordsWithMeaning.Contains(name);
+        if (!isIdentifier || !isWrittenAsItIsRead)
+        {
+            return new RefusalReason(RefusalCodes.InvalidIdentifier, $"`{name}` is not a valid name for a method: it is not an identifier, or it is a keyword.", null, "Choose another name.");
+        }
+
+        var hasConventionPrefix = ConventionPrefixes.Any(prefix => name.StartsWith(prefix, StringComparison.Ordinal) && name.Length > prefix.Length && !char.IsLower(name[prefix.Length]));
+        return MethodTargets.PatternNames.Contains(name) || ConventionNames.Contains(name) || hasConventionPrefix
+            ? new RefusalReason(
+                RefusalCodes.ImplicitReference,
+                $"The compiler, the runtime or a framework may look for a method named `{name}` without the code naming it.",
+                null,
+                "Choose another name.")
+            : null;
+    }
+
+    public static async Task<RefusalReason?> FindCollisionAsync(Solution solution, SemanticModel model, ExtractionPlan plan, MethodHome home, string name, CancellationToken cancellationToken)
+    {
+        var engineType = BaseTypesAndInterfaces(home.Type).FirstOrDefault(type => NamespacesOfEnginesThatCallByName.Contains(RootNamespace(type), StringComparer.Ordinal));
+        if (engineType is not null)
+        {
+            return new RefusalReason(
+                RefusalCodes.ImplicitReference,
+                $"`{home.Type.Name}` derives from `{engineType.Name}`, whose engine calls methods it finds by name, and the tool does not know which names.",
+                null,
+                null);
+        }
+
+        foreach (var part in home.Type.DeclaringSyntaxReferences)
+        {
+            var declaration = await part.GetSyntaxAsync(cancellationToken).ConfigureAwait(false);
+            var written = declaration.DescendantTokens(descendIntoTrivia: true).FirstOrDefault(token => token.IsKind(SyntaxKind.IdentifierToken) && token.ValueText == name);
+            if (written != default)
+            {
+                return Collision(name, $"`{home.Type.Name}` already uses the name `{name}`.", written.GetLocation());
+            }
+        }
+
+        var visible = model.LookupSymbols(plan.Selection.Span.Start, name: name).FirstOrDefault()
+            ?? model.LookupNamespacesAndTypes(plan.Selection.Span.Start, name: name).FirstOrDefault()
+            ?? BaseTypesAndInterfaces(home.Type).SelectMany(type => type.GetMembers(name)).FirstOrDefault()
+            ?? ContainingTypes(home.Type).SelectMany(type => type.GetMembers(name)).FirstOrDefault();
+        if (visible is not null)
+        {
+            return Collision(name, $"The name `{name}` already means `{visible.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat)}` where the new method would be.", visible.Locations.FirstOrDefault(location => location.IsInSource));
+        }
+
+        return await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
+            ? new RefusalReason(
+                RefusalCodes.PreprocessorRegion,
+                $"Code that is conditionally compiled out mentions `{name}`, and can't be checked.",
+                Ranges.FromLocation(disabled),
+                "Choose another name.")
+            : null;
+    }
+
+    static string RootNamespace(INamedTypeSymbol type)
+    {
+        var current = type.ContainingNamespace;
+        while (current is { IsGlobalNamespace: false, ContainingNamespace.IsGlobalNamespace: false })
+        {
+            current = current.ContainingNamespace;
+        }
+
+        return current?.Name ?? string.Empty;
+    }
+
+    static RefusalReason Collision(string name, string message, Location? location)
+        => new(RefusalCodes.NameCollision, message, location is null ? null : Ranges.FromLocation(location), $"Choose another name than `{name}`.");
+
+    static IEnumerable<INamedTypeSymbol> BaseTypesAndInterfaces(INamedTypeSymbol type)
+    {
+        for (var current = type.BaseType; current is not null; current = current.BaseType)
+        {
+            yield return current;
+        }
+
+        foreach (var implemented in type.AllInterfaces)
+        {
+            yield return implemented;
+        }
+    }
+
+    static IEnumerable<INamedTypeSymbol> ContainingTypes(INamedTypeSymbol type)
+    {
+        for (var current = type.ContainingType; current is not null; current = current.ContainingType)
+        {
+            yield return current;
+            foreach (var inherited in BaseTypesAndInterfaces(current))
+            {
+                yield return inherited;
+            }
+        }
+    }
+}

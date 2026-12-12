@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractIife;
+using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
@@ -137,6 +138,7 @@ public class EditedFilesTests
         [
             await RenameRefactoring.RenameAsync(solution, document, method, "Second", TestContext.Current.CancellationToken),
             await ExtractIifeRefactoring.ExtractAsync(solution, document, selection, cancellationToken: TestContext.Current.CancellationToken),
+            await ExtractMethodRefactoring.ExtractAsync(solution, document, selection, "Parsed", cancellationToken: TestContext.Current.CancellationToken),
             await MoveStaticMemberRefactoring.MoveAsync(solution, document, method, "Target", widenAccessibility: true, cancellationToken: TestContext.Current.CancellationToken),
         ];
     }

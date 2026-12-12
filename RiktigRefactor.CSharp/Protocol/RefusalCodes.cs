@@ -85,4 +85,9 @@ public static class RefusalCodes
     public const string LiteralInConstantExpression = "literal-in-constant-expression";
     public const string NotAGitRepository = "not-a-git-repository";
     public const string UncommittedChanges = "uncommitted-changes";
+    public const string UnsupportedPlace = "unsupported-place";
+    public const string ArithmeticContext = "arithmetic-context";
+    public const string UnsupportedAttributeOrModifier = "unsupported-attribute-or-modifier";
+    public const string UsesLocalDeclaration = "uses-local-declaration";
+    public const string AssignsReadonlyMember = "assigns-readonly-member";
 }

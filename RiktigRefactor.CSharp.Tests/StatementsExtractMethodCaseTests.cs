@@ -1,0 +1,85 @@
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class StatementsExtractMethodCaseTests
+{
+    // Variables the selection declares and the code after it uses are declared at the call site.
+    [Fact]
+    [Spec("C# spec §12.24.3 Deconstructing assignment")]
+    [Spec("C# spec §7.6 Scopes")]
+    public Task DeclaredVariableUsedAfter()
+        => ExtractMethodCase.InDirectory("statements/declared-variable-used-after").RunAsync();
+
+    // The instance method calls run in an instance method, on the same object.
+    [Fact]
+    [Spec("C# spec §12.8.14 This access")]
+    public Task InstanceMembers()
+        => ExtractMethodCase.InDirectory("statements/instance-members").RunAsync();
+
+    [Fact]
+    [Spec("C# spec §6.4.3 Identifiers")]
+    public Task KeywordNamedVariable()
+        => ExtractMethodCase.InDirectory("statements/keyword-named-variable").RunAsync();
+
+    // The value written in one iteration is read by the next, so it must be returned.
+    [Fact]
+    [Spec("C# spec §9.4 Definite assignment")]
+    [Spec("C# spec §12.24.5 Compound assignment")]
+    public Task LoopCarriedWrite()
+        => ExtractMethodCase.InDirectory("statements/loop-carried-write").RunAsync();
+
+    // An assigned outer variable and a newly declared one are returned together and deconstructed.
+    [Fact]
+    [Spec("C# spec §12.24.3 Deconstructing assignment")]
+    public Task MixedAssignedAndDeclared()
+        => ExtractMethodCase.InDirectory("statements/mixed-assigned-and-declared").RunAsync();
+
+    // Indenting the second line of a verbatim string would change the string, so the body keeps its indentation.
+    [Fact]
+    [Spec("C# spec §6.4.5.6 String literals")]
+    public Task MultiLineVerbatimString()
+        => ExtractMethodCase.InDirectory("statements/multi-line-verbatim-string").RunAsync();
+
+    // The nested lambda captures only `scale`, which is declared inside the selection, so the capture moves with it.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task NestedLambdaDeclaredInside()
+        => ExtractMethodCase.InDirectory("statements/nested-lambda-declared-inside").RunAsync();
+
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task NoOutputs()
+        => ExtractMethodCase.InDirectory("statements/no-outputs").RunAsync();
+
+    // Roslyn's data flow counts calling a mutating method on a struct local as a write, so the method returns the changed struct.
+    [Fact]
+    [Spec("C# spec §16.8 Class and struct differences")]
+    public Task StructLocalMutatedByMethod()
+        => ExtractMethodCase.InDirectory("statements/struct-local-mutated-by-method").RunAsync();
+
+    // `result` is not definitely assigned before the selection, so it can't be passed in; the method declares its own and returns it.
+    [Fact]
+    [Spec("C# spec §9.4 Definite assignment")]
+    public Task UnassignedVariableAssignedInside()
+        => ExtractMethodCase.InDirectory("statements/unassigned-variable-assigned-inside").RunAsync();
+
+    // The spec's example: assigned variables that are read afterwards come back in a tuple.
+    [Fact]
+    [Spec("C# spec §12.24.3 Deconstructing assignment")]
+    [Spec("C# spec §12.8.16 Postfix increment and decrement operators")]
+    public Task WritesReturnedInTuple()
+        => ExtractMethodCase.InDirectory("statements/writes-returned-in-tuple").RunAsync();
+
+    // `scratch` is written and used only inside, so the method declares its own and returns nothing.
+    [Fact]
+    [Spec("C# spec §9.4 Definite assignment")]
+    public Task WriteNotReadAfter()
+        => ExtractMethodCase.InDirectory("statements/write-not-read-after").RunAsync();
+
+    // The names of the elements are part of the type the method returns.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task TupleUsedAfter()
+        => ExtractMethodCase.InDirectory("statements/tuple-used-after").RunAsync();
+}

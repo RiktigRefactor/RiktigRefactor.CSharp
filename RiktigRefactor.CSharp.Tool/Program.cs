@@ -223,6 +223,34 @@ extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVari
     Console.Error,
     cancellationToken));
 
+var extractMethodCommand = new Command("extract-method", "Move the selected expression or statements into a new private method declared after the enclosing member, and call it in their place. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    fromOption,
+    toOption,
+    newNameOption,
+    allowCallerInfoChangesOption,
+    applyOption,
+    jsonOption,
+    commitMessageOption,
+    commitOption,
+};
+extractMethodCommand.SetAction((parseResult, cancellationToken) => ExtractMethodCommand.RunAsync(
+    new ExtractMethodArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(fromOption),
+        parseResult.GetRequiredValue(toOption),
+        parseResult.GetRequiredValue(newNameOption),
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
 var additionalOption = new Option<string[]>("--also") { Description = "A further occurrence of the same literal in the same file, as line:column-line:column. Repeat for several.", AllowMultipleArgumentsPerToken = false };
 var extractConstantCommand = new Command("extract-constant", "Move the selected literal to a new private const field of the innermost type that holds every occurrence, and use the constant in its place. Exits 0 on success, 1 when refused, 2 on error.")
 {
@@ -368,7 +396,7 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
     Console.Error,
     cancellationToken));
 
-var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
+var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
 List<Command> provenCommands = [renameCommand, extractIifeCommand, moveStaticMemberCommand];
 foreach (var command in rootCommand.Subcommands.Except(provenCommands))
 {

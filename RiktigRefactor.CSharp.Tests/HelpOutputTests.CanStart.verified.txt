@@ -17,6 +17,7 @@ Commands:
   report-issue                   Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.
   rename                         Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.
   extract-iife                   Extract Non-capturing Lambda / IIFE: wrap the selected expression or statements in an immediately-invoked static lambda. Exits 0 on success, 1 when refused, 2 on error.
+  extract-method                 Experimental, needs --experimental. Move the selected expression or statements into a new private method declared after the enclosing member, and call it in their place. Exits 0 on success, 1 when refused, 2 on error.
   make-method-static             Experimental, needs --experimental. Turn the instance method at the cursor into a static method that takes the receiver as its first parameter. Exits 0 on success, 1 when refused, 2 on error.
   move-static-member             Move the static member at the cursor to another type, and update every reference. Exits 0 on success, 1 when refused, 2 on error.
   convert-to-instance-method     Experimental, needs --experimental. Turn the static method at the cursor into an instance method on the type of one of its parameters. Exits 0 on success, 1 when refused, 2 on error.

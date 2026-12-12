@@ -42,6 +42,7 @@ public class CaseCoverageTests
     }
 
     [Theory]
+    [InlineData("ExtractMethod")]
     [InlineData("MakeMethodStatic")]
     [InlineData("MoveStaticMember")]
     [InlineData("ConvertToInstanceMethod")]

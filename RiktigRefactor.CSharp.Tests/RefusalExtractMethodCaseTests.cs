@@ -1,0 +1,412 @@
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+public class RefusalExtractMethodCaseTests
+{
+    [Fact]
+    [Spec("C# spec §12.8.17.3 Anonymous object creation expressions")]
+    public Task AnonymousType()
+        => ExtractMethodCase.InDirectory("refuse/anonymous-type")
+            .ExpectRefusal("type-not-nameable")
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task AwaitInSelection()
+        => ExtractMethodCase.InDirectory("refuse/await-in-selection")
+            .ExpectRefusal("contains-await")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §13.10.2 The break statement")]
+    public Task BreakInSelection()
+        => ExtractMethodCase.InDirectory("refuse/break-in-selection")
+            .ExpectRefusal("non-local-control-flow")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The lambda stored in the list would capture the new method's parameter, a copy, instead of the outer `count`.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturedInsideSelection()
+        => ExtractMethodCase.InDirectory("refuse/captured-inside-selection")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `print` reads the outer `n`, which the call would only update when the method returns, after `print` ran.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturedVariable()
+        => ExtractMethodCase.InDirectory("refuse/captured-variable")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The nested lambda would capture the new method's parameter, a copy, and miss the later change to `factor`.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturedByEscapingLambda()
+        => ExtractMethodCase.InDirectory("refuse/captured-by-escaping-lambda")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Calling the local function reads and writes `total`, which it captures.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturingLocalFunction()
+        => ExtractMethodCase.InDirectory("refuse/capturing-local-function")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantConversion()
+        => ExtractMethodCase.InDirectory("refuse/constant-conversion")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §9.4 Definite assignment")]
+    public Task DeclaredButUnassigned()
+        => ExtractMethodCase.InDirectory("refuse/declared-but-unassigned")
+            .ExpectRefusal("declaration-escapes")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A method call inside an expression tree would become part of the tree.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTree()
+        => ExtractMethodCase.InDirectory("refuse/expression-tree")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `x++` would increment the method's copy, and the `x` after it would read the old value.
+    [Fact]
+    [Spec("C# spec §12.8.16 Postfix increment and decrement operators")]
+    public Task ExpressionWritesVariable()
+        => ExtractMethodCase.InDirectory("refuse/expression-writes-variable")
+            .ExpectRefusal("expression-writes-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §13.5 Labeled statements")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task GotoLabel()
+        => ExtractMethodCase.InDirectory("refuse/goto-label")
+            .ExpectRefusal("non-local-control-flow")
+            .RunAsync();
+
+    // As a string, the method's result could not convert to FormattableString.
+    [Fact]
+    [Spec("C# spec §10.2.5 Implicit interpolated string conversions")]
+    public Task InterpolatedStringTargetTyped()
+        => ExtractMethodCase.InDirectory("refuse/interpolated-string-target-typed")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task LambdaTargetTyped()
+        => ExtractMethodCase.InDirectory("refuse/lambda-target-typed")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
+    [Fact]
+    public Task PartialToken()
+        => ExtractMethodCase.InDirectory("refuse/partial-token")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task PreprocessorDirective()
+        => ExtractMethodCase.InDirectory("refuse/preprocessor-directive")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The method would copy `first` on entry and not see the write through the array.
+    // `count` is shared with Bump like a field, so the method's copy would miss Bump's increment.
+    [Fact]
+    [Spec("C# spec §15.11.6 Primary constructors")]
+    public Task PrimaryConstructorParameter()
+        => ExtractMethodCase.InDirectory("refuse/primary-constructor-parameter")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
+    public Task RefLocal()
+        => ExtractMethodCase.InDirectory("refuse/ref-local")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §13.10.5 The return statement")]
+    public Task ReturnInSelection()
+        => ExtractMethodCase.InDirectory("refuse/return-in-selection")
+            .ExpectRefusal("non-local-control-flow")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Move would run on the copy the method returns.
+    [Fact]
+    [Spec("C# spec §12.2 Expression classifications")]
+    public Task StructVariableReceiver()
+        => ExtractMethodCase.InDirectory("refuse/struct-variable-receiver")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The resource would be disposed when the method returns, before "after" is logged.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingDeclaration()
+        => ExtractMethodCase.InDirectory("refuse/using-declaration")
+            .ExpectRefusal("disposal-would-move")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method returns `step` only when it completes, so the exception would lose the assignment the catch block's code relies on.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task WritesLostOnException()
+        => ExtractMethodCase.InDirectory("refuse/writes-lost-on-exception")
+            .ExpectRefusal("writes-lost-on-exception")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler passes the argument's text, which would become the call.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerArgumentExpression()
+        => ExtractMethodCase.InDirectory("refuse/caller-argument-expression")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // At run time a constant int converts to byte, and the int a method returns does not.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantArgumentOfDynamicCall()
+        => ExtractMethodCase.InDirectory("refuse/constant-argument-of-dynamic-call")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The sum is a constant too.
+    [Fact]
+    [Spec("C# spec §12.26 Constant expressions")]
+    public Task ConstantSumArgumentOfDynamicCall()
+        => ExtractMethodCase.InDirectory("refuse/constant-sum-argument-of-dynamic-call")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler joins constant strings into one interned string, and a call's result is joined at run time into another object.
+    [Fact]
+    [Spec("C# spec §12.26 Constant expressions")]
+    public Task ConstantStringInConstantConcatenation()
+        => ExtractMethodCase.InDirectory("refuse/constant-string-in-constant-concatenation")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // What a dynamic call binds to depends on the code around it, which the call would change.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicOperation()
+        => ExtractMethodCase.InDirectory("refuse/dynamic-operation")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // The method changes the variable through a pointer, which the method's copy would not see.
+    [Fact]
+    [Spec("C# spec §24.6.5 The address-of operator")]
+    public Task AddressStoredInField()
+        => ExtractMethodCase.InDirectory("refuse/address-stored-in-field")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Unsafe.AsPointer` takes the address without an address-of operator.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.Unsafe.AsPointer")]
+    public Task AddressFromUnsafeClass()
+        => ExtractMethodCase.InDirectory("refuse/address-from-unsafe-class")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only the handler reads the assigned value, after an exception the method does not return from.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task WriteReadOnlyInCatch()
+        => ExtractMethodCase.InDirectory("refuse/write-read-only-in-catch")
+            .ExpectRefusal("writes-lost-on-exception")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In the configuration that compiles the region, the assignment would be lost.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task VariableReadInConditionalRegion()
+        => ExtractMethodCase.InDirectory("refuse/variable-read-in-conditional-region")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // As an ordinary variable it would no longer be joined with the literal at compile time.
+    [Fact]
+    [Spec("C# spec §13.6.3 Local constant declarations")]
+    public Task ConstantLocalUsedAfter()
+        => ExtractMethodCase.InDirectory("refuse/constant-local-used-after")
+            .ExpectRefusal("declaration-escapes")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls a getter that changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task StructChangedByPropertyPattern()
+        => ExtractMethodCase.InDirectory("refuse/struct-changed-by-property-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls a `Deconstruct` method that changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task StructChangedByPositionalPattern()
+        => ExtractMethodCase.InDirectory("refuse/struct-changed-by-positional-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `^1` calls `Length`, which changes the variable.
+    [Fact]
+    [Spec("C# feature: implicit index support")]
+    public Task StructChangedByIndexFromEnd()
+        => ExtractMethodCase.InDirectory("refuse/struct-changed-by-index-from-end")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type argument can be a struct, whose getter changes the variable.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task TypeParameterChangedByPattern()
+        => ExtractMethodCase.InDirectory("refuse/type-parameter-changed-by-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only a constructor calls the method on the field itself; a method it calls calls it on a copy.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task ReadonlyStructFieldInConstructor()
+        => ExtractMethodCase.InDirectory("refuse/readonly-struct-field-in-constructor")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only a static constructor calls the method on the field itself; a method it calls calls it on a copy.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task StaticReadonlyStructFieldInStaticConstructor()
+        => ExtractMethodCase.InDirectory("refuse/static-readonly-struct-field-in-static-constructor")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The loop calls `GetEnumerator`, which changes the variable.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task StructChangedByForeach()
+        => ExtractMethodCase.InDirectory("refuse/struct-changed-by-foreach")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `ref struct` still refers to the variable that the method would only have a copy of.
+    [Fact]
+    [Spec("C# feature: ref fields")]
+    public Task ReferenceKeptInRefStruct()
+        => ExtractMethodCase.InDirectory("refuse/reference-kept-in-ref-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variable is read only through another name for it.
+    [Fact]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
+    public Task VariableWithRefLocal()
+        => ExtractMethodCase.InDirectory("refuse/variable-with-ref-local")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The caller is safe code, but the method it passes the variable to by `ref` keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §24.7 The fixed statement")]
+    public Task AddressKeptByCallee()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method the variable is passed to by `ref` returns a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressReturnedByCallee()
+        => ExtractMethodCase.InDirectory("refuse/address-returned-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A fixed-size buffer read without an index is a pointer into the variable, with no address-of operator.
+    [Fact]
+    [Spec("C# spec §24.8.3 Fixed-size buffers in expressions")]
+    public Task FixedSizeBufferReadAsPointer()
+        => ExtractMethodCase.InDirectory("refuse/fixed-size-buffer-read-as-pointer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `fixed` pins the variable through its `GetPinnableReference`, with no address-of operator.
+    [Fact]
+    [Spec("C# feature: pattern-based fixed statement")]
+    public Task AddressPinnedThroughGetPinnableReference()
+        => ExtractMethodCase.InDirectory("refuse/address-pinned-through-get-pinnable-reference")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A member of the struct keeps a pointer to `this`, which is the variable it is called on.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByStructMember()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-struct-member")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A user-defined operator takes the variable by `in` and keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.10 Operators")]
+    public Task AddressKeptByOperator()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-operator")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+}
