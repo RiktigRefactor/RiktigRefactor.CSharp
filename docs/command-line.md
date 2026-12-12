@@ -28,4 +28,7 @@ Positions are 1-based, and columns count Unicode scalar values.
 It never sends anything itself.
 When the tool crashes, it ends its error output with how to run it.
 
+`riktig-cs doctor [--workspace App.sln] [--json]` reports whether the tool can refactor in a workspace: the tool, OS and runtime, whether npm has a newer version, whether the workspace loads, the refactorings (marked when experimental), git, and, under Claude Code, whether the skill can be found.
+It changes nothing, and exits 2 only when the workspace does not load.
+
 The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.

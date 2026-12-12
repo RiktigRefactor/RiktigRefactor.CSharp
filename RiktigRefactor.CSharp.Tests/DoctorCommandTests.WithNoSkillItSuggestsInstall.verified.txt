@@ -1,0 +1,20 @@
+﻿Tool
+  riktig-cs 0.1.1
+  TestOS 1.0
+  .NET 10.0.1
+
+Newer version
+  no newer version on npm
+
+Workspace
+  no --workspace given, so the workspace and git checks were skipped
+
+Refactorings
+  rename
+  unroll-loop (experimental, needs --experimental)
+
+Git
+  not checked: no --workspace given
+
+Skill
+  no skill found; Claude Code may still have it from a place doctor cannot see, such as a plugin. To install one, run: riktig-cs install
