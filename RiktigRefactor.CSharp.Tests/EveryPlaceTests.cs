@@ -84,7 +84,7 @@ public class EveryPlaceTests
         Assert.Empty(changed);
     }
 
-    static IEnumerable<TextSpan> Selections(SyntaxNode root)
+    internal static IEnumerable<TextSpan> Selections(SyntaxNode root)
     {
         var expressions = root.DescendantNodes().OfType<ExpressionSyntax>().Select(expression => expression.Span);
         var statementLists = root.DescendantNodes().Select(node => node switch

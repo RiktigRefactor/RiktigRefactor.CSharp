@@ -21,6 +21,7 @@ Replace duplicate method with call cases work the same way under `Cases/ReplaceD
 Refactorings other than Rename and Extract Non-capturing Lambda / IIFE rewrite code through `Rewriting/RewrittenSolution`, which maps original text through the edits so `RewriteVerifier` can check every name, and share `CaseRunner` in the tests.
 Every input and expected file set is a complete program that asserts something about the code being refactored, so the assertion fails if the refactoring changes that code's behavior; printing is not an assertion, and the runner does not compare output before and after (only `EveryPlaceTests` does).
 `EveryPlaceTests` tries the proven refactorings at a sample of the places in larger programs under `Cases/EveryPlace/`; run it with `RIKTIG_EVERY_PLACE=1` to try all of them after changing one of these refactorings.
+`ExtractMethodFuzzTests` tries Extract Method at every place of every case input that is one runnable file, and is skipped unless `RIKTIG_FUZZ_EXTRACT_METHOD=1`; run it after changing Extract Method or the extraction it shares.
 To create the `expected/` directory for a new case, run the tests once with `RIKTIG_WRITE_EXPECTED=1`, then read the output and confirm it is correct and behavior-preserving before keeping it.
 Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect the problem.
 
