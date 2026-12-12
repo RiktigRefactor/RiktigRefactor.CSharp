@@ -1,9 +1,9 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>Whether npm has a newer version of this tool, by the rules of npm/newer-version.js.</summary>
-public static class NewerVersion
+public static partial class NewerVersion
 {
     /// <summary>The newest of the tags that apply to <paramref name="installedVersion"/> that is newer than it, or null.</summary>
     public static Release? Of(string installedVersion, IReadOnlyDictionary<string, string> distTags)
@@ -60,7 +60,7 @@ public static class NewerVersion
 
     static Parsed? Parse(string text)
     {
-        var match = System.Text.RegularExpressions.Regex.Match(text, @"^(\d+)\.(\d+)\.(\d+)(?:-main\.(\d+))?$");
+        var match = MyRegex().Match(text);
         if (!match.Success)
         {
             return null;
@@ -100,4 +100,7 @@ public static class NewerVersion
     public record Release(string Tag, string Version);
 
     record Parsed(int Major, int Minor, int Patch, bool IsPrerelease, int PrereleaseNumber);
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(\d+)\.(\d+)\.(\d+)(?:-main\.(\d+))?$")]
+    private static partial System.Text.RegularExpressions.Regex MyRegex();
 }
