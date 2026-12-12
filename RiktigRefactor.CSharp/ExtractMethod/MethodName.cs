@@ -83,6 +83,15 @@ public static class MethodName
             return Collision(name, $"The name `{name}` already means `{visible.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat)}` where the new method would be.", visible.Locations.FirstOrDefault(location => location.IsInSource));
         }
 
+        if (await UnsafeAccessors.FindAsync(solution, name, name, cancellationToken).ConfigureAwait(false) is { } accessor)
+        {
+            return accessor with
+            {
+                Message = $"An `[UnsafeAccessor]` makes the runtime look for a member named `{name}`, and it could find the new method.",
+                Suggestion = $"Choose another name than `{name}`.",
+            };
+        }
+
         return await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
             ? new RefusalReason(
                 RefusalCodes.PreprocessorRegion,

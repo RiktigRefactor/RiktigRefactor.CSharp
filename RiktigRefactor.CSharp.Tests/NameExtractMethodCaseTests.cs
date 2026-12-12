@@ -298,4 +298,24 @@ public class NameExtractMethodCaseTests
             .Named("nameof")
             .ExpectRefusal("invalid-identifier")
             .RunAsync();
+
+    // The runtime looks for a private method named by the attribute, and would find the new one.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessorNamesTheName()
+        => ExtractMethodCase.InDirectory("name/unsafe-accessor-names-the-name")
+            .Named("Subtotal")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Without a name in the attribute, the runtime looks for a method named like the accessor.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessorNamedLikeTheName()
+        => ExtractMethodCase.InDirectory("name/unsafe-accessor-named-like-the-name")
+            .Named("Subtotal")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }
