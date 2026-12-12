@@ -32,6 +32,46 @@ public class ContextExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler calls the collection's `Add` for each element, with no call in the code, and would pass the new method's name.
+    [Fact]
+    [Spec("C# spec §12.8.25 Collection expressions")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameOfCollectionExpressionAdd()
+        => ExtractMethodCase.InDirectory("context/caller-member-name-of-collection-expression-add")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler calls the collection's constructor, with no `new` in the code, and would pass the new method's name.
+    [Fact]
+    [Spec("C# spec §12.8.25 Collection expressions")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameOfCollectionExpressionConstructor()
+        => ExtractMethodCase.InDirectory("context/caller-member-name-of-collection-expression-constructor")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler calls the enumerator's `Dispose` after the loop, with no call in the code, and would pass the new method's name.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameOfForeachDispose()
+        => ExtractMethodCase.InDirectory("context/caller-member-name-of-foreach-dispose")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler calls a ref struct's `Dispose` at the end of `using`, with no call in the code, and would pass the new method's name.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameOfUsingDispose()
+        => ExtractMethodCase.InDirectory("context/caller-member-name-of-using-dispose")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The overflow check applies to code textually inside `checked(...)`, which the new method is not: it would wrap around instead of throwing.
     [Fact]
     [Spec("C# spec §12.8.20 The checked and unchecked operators")]

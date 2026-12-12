@@ -1,4 +1,7 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Collections.Immutable;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Protocol;
 
@@ -156,30 +159,88 @@ public static class CallerInfoChanges
                 continue;
             }
 
-            calls.AddRange(operation.DescendantsAndSelf().Select(Describe).OfType<CallWithCallerInfo>());
+            calls.AddRange(operation.DescendantsAndSelf().Select(descendant => Describe(model, descendant, cancellationToken)).OfType<CallWithCallerInfo>());
         }
 
         return calls;
     }
 
-    static CallWithCallerInfo? Describe(IOperation operation)
+    static CallWithCallerInfo? Describe(SemanticModel model, IOperation operation, CancellationToken cancellationToken)
     {
-        var arguments = operation switch
+        var values = operation switch
         {
-            IInvocationOperation invocation => invocation.Arguments,
-            IObjectCreationOperation creation => creation.Arguments,
-            IPropertyReferenceOperation property => property.Arguments,
-            _ => [],
+            IInvocationOperation invocation => ValuesOfOmittedArguments(invocation.Arguments),
+            IObjectCreationOperation creation => ValuesOfOmittedArguments(creation.Arguments),
+            IPropertyReferenceOperation property => ValuesOfOmittedArguments(property.Arguments),
+            _ => ValuesForMethodsCalledWithoutACall(model, operation, cancellationToken),
         };
-        var values = arguments
-            .Where(argument => argument.ArgumentKind == ArgumentKind.DefaultValue)
-            .Select(argument => (argument, attribute: argument.Parameter?.GetAttributes()
-                .Select(attribute => ComparedAttributes.GetValueOrDefault(attribute.AttributeClass?.ToDisplayString() ?? string.Empty))
-                .FirstOrDefault(name => name is not null)))
-            .Where(pair => pair.attribute is not null)
-            .Select(pair => new CallerInfoValue(pair.argument.Parameter!.Name, pair.attribute!, pair.argument.Value.ConstantValue is { HasValue: true } constant ? constant.Value?.ToString() : null))
-            .ToList();
         return values.Count == 0 ? null : new CallWithCallerInfo(operation.Syntax, operation.Syntax.GetLastToken().SpanStart, operation.Kind, values);
+    }
+
+    static List<CallerInfoValue> ValuesOfOmittedArguments(ImmutableArray<IArgumentOperation> arguments)
+        => [.. arguments
+            .Where(argument => argument.ArgumentKind == ArgumentKind.DefaultValue)
+            .Select(argument => (argument, attribute: argument.Parameter is { } parameter ? ComparedAttributeOf(parameter) : null))
+            .Where(pair => pair.attribute is not null)
+            .Select(pair => new CallerInfoValue(pair.argument.Parameter!.Name, pair.attribute!, pair.argument.Value.ConstantValue is { HasValue: true } constant ? constant.Value?.ToString() : null))];
+
+    static string? ComparedAttributeOf(IParameterSymbol parameter)
+        => parameter.GetAttributes()
+            .Select(attribute => ComparedAttributes.GetValueOrDefault(attribute.AttributeClass?.ToDisplayString() ?? string.Empty))
+            .FirstOrDefault(name => name is not null);
+
+    /// <summary>
+    /// The caller information the compiler passes to methods it calls for a statement or expression that has no call in the operation tree,
+    /// such as `Dispose` at the end of `using` or `foreach`, and the constructor and `Add` of a collection expression.
+    /// Every candidate method counts, since the operation tree does not say which one the compiler chose.
+    /// </summary>
+    static List<CallerInfoValue> ValuesForMethodsCalledWithoutACall(SemanticModel model, IOperation operation, CancellationToken cancellationToken)
+        => [.. MethodsCalledWithoutACall(model, operation)
+            .SelectMany(method => method.Parameters)
+            .Select(parameter => (parameter, attribute: ComparedAttributeOf(parameter)))
+            .Where(pair => pair.attribute is not null)
+            .Select(pair => new CallerInfoValue($"{pair.parameter.ContainingSymbol.Name}.{pair.parameter.Name}", pair.attribute!, ValuePassedWithoutACall(model, operation, pair.attribute!, cancellationToken)))];
+
+    static IEnumerable<IMethodSymbol> MethodsCalledWithoutACall(SemanticModel model, IOperation operation) => operation switch
+    {
+        IForEachLoopOperation { Syntax: CommonForEachStatementSyntax forEach } => MethodsOfForEach(model.GetForEachStatementInfo(forEach)),
+        IUsingOperation usingStatement => DisposeMethods(model, usingStatement.Syntax.SpanStart, usingStatement.Resources),
+        IUsingDeclarationOperation usingDeclaration => DisposeMethods(model, usingDeclaration.Syntax.SpanStart, usingDeclaration.DeclarationGroup),
+        ICollectionExpressionOperation { Type: { } type } collection => MethodsNamed(model, collection.Syntax.SpanStart, type, "Add").Concat(collection.ConstructMethod is { } construct ? [construct] : []),
+        _ => [],
+    };
+
+    static IEnumerable<IMethodSymbol> MethodsOfForEach(ForEachStatementInfo info)
+        => new[] { info.GetEnumeratorMethod, info.MoveNextMethod, info.CurrentProperty?.GetMethod, info.DisposeMethod }.OfType<IMethodSymbol>();
+
+    static IEnumerable<IMethodSymbol> DisposeMethods(SemanticModel model, int position, IOperation resources)
+    {
+        var types = resources is IVariableDeclarationGroupOperation group
+            ? group.Declarations.SelectMany(declaration => declaration.Declarators).Select(declarator => (ITypeSymbol?)declarator.Symbol.Type)
+            : [resources.Type];
+        return types.OfType<ITypeSymbol>().SelectMany(type => MethodsNamed(model, position, type, "Dispose"));
+    }
+
+    static IEnumerable<IMethodSymbol> MethodsNamed(SemanticModel model, int position, ITypeSymbol type, string name)
+        => model.LookupSymbols(position, type, name, includeReducedExtensionMethods: true).OfType<IMethodSymbol>();
+
+    /// <summary>The value the compiler passes for a parameter with <paramref name="attribute"/> when it calls a method for <paramref name="operation"/>.</summary>
+    static string? ValuePassedWithoutACall(SemanticModel model, IOperation operation, string attribute, CancellationToken cancellationToken) => attribute switch
+    {
+        "[CallerMemberName]" => NameOfMemberAround(model, operation.Syntax.SpanStart, cancellationToken),
+        "[CallerFilePath]" => operation.Syntax.SyntaxTree.FilePath,
+        _ => operation.Syntax.ToString(),
+    };
+
+    static string? NameOfMemberAround(SemanticModel model, int position, CancellationToken cancellationToken)
+    {
+        var symbol = model.GetEnclosingSymbol(position, cancellationToken);
+        while (symbol is IMethodSymbol { MethodKind: MethodKind.AnonymousFunction or MethodKind.LocalFunction })
+        {
+            symbol = symbol.ContainingSymbol;
+        }
+
+        return symbol is IMethodSymbol { AssociatedSymbol: { } property } ? property.Name : symbol?.Name;
     }
 
     record CallerInfoValue(string Parameter, string Attribute, string? Value);
