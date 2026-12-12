@@ -15,4 +15,5 @@ fi
 dotnet build RiktigRefactor.CSharp.Tool --configuration Release --output "$PWD/.ignore/perf-tool" --verbosity quiet
 tool="dotnet $PWD/.ignore/perf-tool/RiktigRefactor.CSharp.Tool.dll"
 
-python3 "$RIKTIG_SPEC/perf/benchmark.py" --config perf/config.json --tool "$tool" --out perf/results.json "$@"
+# The projects are checked out outside this repo, whose Directory.Build.props and Directory.Packages.props would apply to them.
+python3 "$RIKTIG_SPEC/perf/benchmark.py" --config perf/config.json --tool "$tool" --out perf/results.json --work-directory "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/riktig-cs-perf-work" "$@"
