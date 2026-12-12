@@ -32,11 +32,6 @@ public static class ExtractMethodRefactoring
     static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
-        if (await FindInputErrorAsync(document, cancellationToken).ConfigureAwait(false) is { } inputError)
-        {
-            return RefactoringResult.Refuse(inputError);
-        }
-
         var (plan, problem) = await ExtractionSteps.AnalyzeAsync(
             document,
             selectedSpan,
@@ -46,6 +41,11 @@ public static class ExtractMethodRefactoring
         if (plan is null)
         {
             return RefactoringResult.Refuse(problem!);
+        }
+
+        if (await FindInputErrorAsync(document, cancellationToken).ConfigureAwait(false) is { } inputError)
+        {
+            return RefactoringResult.Refuse(inputError);
         }
 
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
