@@ -25,7 +25,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `BindingVerifier`, which re-binds every name in the solution, as the compiler will read it from the changed files: names such as `field`, `not` and `_` are keywords in some places.
   Qualifying a name repairs some captures.
   Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`, `keyword/field`, `keyword/discard`, `keyword/not`, `keyword/global`.
-- Extract Non-capturing Lambda / IIFE: **Refused** by `IifeVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
+- Extract Non-capturing Lambda / IIFE: **Refused** by `ExtractedNameVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
   Cases: `refuse/variable-named-this`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
@@ -34,7 +34,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** by `OperationVerifier`, by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell, and by `RenamePreconditions` when the old or new name is one that a language construct looks up.
   Cases: `implicit-name/get-enumerator`, `implicit-name/deconstruct`, `capture/collection-initializer-add`, `implicit-name/namespace-spread`, `implicit-name/namespace-loop-deconstruction`, `implicit-name/namespace-tuple-equality`, `implicit-name/namespace-fixed`.
-- Extract Non-capturing Lambda / IIFE: **Preserved** as `IifeOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
+- Extract Non-capturing Lambda / IIFE: **Preserved** as `ExtractedOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
   Cases: `expression/whole-argument`, `expression/implicit-numeric-conversion`.
 - Move static member: **Refused** by `OperationVerifier`, which compares them in the whole solution, and by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell.
   Cases: `refuse/private-constructor-overload`, `refuse/spread-with-other-usings`, `refuse/loop-deconstruction-with-other-usings`, `refuse/private-add`, `refuse/private-dispose-async`, `refuse/private-dispose-ref-struct`.
@@ -82,7 +82,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Cannot arise** because no expression moves; `DocumentChangeMap` refuses any other change of shape.
 - Extract Non-capturing Lambda / IIFE: **Preserved** because the selection runs where it was, once each time it did.
-  Passing variables and `this` runs no code, as `IifeOperationVerifier` checks.
+  Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`.
 - Move static member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
   Initializers are under H-14.
@@ -108,7 +108,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-10-arithmetic-context): Arithmetic context
 
 - Rename: **Cannot arise** because no expression moves.
-- Extract Non-capturing Lambda / IIFE: **Preserved** because a lambda inherits the `checked` or `unchecked` context around it, as `IifeOperationVerifier` checks at every operator and conversion.
+- Extract Non-capturing Lambda / IIFE: **Preserved** because a lambda inherits the `checked` or `unchecked` context around it, as `ExtractedOperationVerifier` checks at every operator and conversion.
   Cases: `expression/checked-context`.
 - Move static member: **Cannot arise** because a `checked` statement moves with the member, and the target is in the same project, which has one overflow option. `OperationVerifier` compares every operator.
 

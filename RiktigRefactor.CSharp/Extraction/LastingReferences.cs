@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Finds the variables that code may use through a pointer or a reference, which data flow analysis doesn't count as a use:

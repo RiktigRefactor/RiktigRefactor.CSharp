@@ -1,6 +1,6 @@
 ﻿using Microsoft.CodeAnalysis.Text;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>The text that replaces the selection, and how offsets in the selection map into it.</summary>
 /// <param name="ReplacedSpan">The span of the original document that <paramref name="NewText"/> replaces.</param>
@@ -9,7 +9,7 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 /// <param name="DeclarationsSpan">The span, relative to the new document, holding the lambda's parameters and the locals it declares for variables from outside.</param>
 /// <param name="BodyStart">The offset, in the new document, where the selection's own text starts.</param>
 /// <param name="BodyEdits">Edits applied to the selection's text, as offsets relative to the selection's start.</param>
-public record IifeText(TextSpan ReplacedSpan, string NewText, TextSpan CallSiteDeclarationsSpan, TextSpan DeclarationsSpan, int BodyStart, IReadOnlyList<ThisRewrite> BodyEdits)
+public record ExtractedText(TextSpan ReplacedSpan, string NewText, TextSpan CallSiteDeclarationsSpan, TextSpan DeclarationsSpan, int BodyStart, IReadOnlyList<SelectionEdit> BodyEdits)
 {
     public int Delta => NewText.Length - ReplacedSpan.Length;
 

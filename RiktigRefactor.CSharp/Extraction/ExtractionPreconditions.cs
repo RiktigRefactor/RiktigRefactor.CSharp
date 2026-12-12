@@ -6,14 +6,14 @@ using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>The conditions under which wrapping the selection in a static lambda is known to keep behavior.</summary>
-public static class IifePreconditions
+public static class ExtractionPreconditions
 {
     const int MaxDelegateParameters = 16;
 
-    public static RefusalReason? FindProblem(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
         => FindSyntaxProblem(plan.Selection)
             ?? FindContextProblem(model, plan.Selection, cancellationToken)
             ?? FindControlFlowProblem(model, plan.Selection)
@@ -28,9 +28,9 @@ public static class IifePreconditions
     /// The delegate of a lambda that uses only `this` is equal to another made by the same code, which unsubscribing an event relies on.
     /// In the extracted lambda it would capture the `@this` parameter, and each call has its own.
     /// </summary>
-    static RefusalReason? FindComparableDelegate(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindComparableDelegate(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
-        var lambda = IifePlanner.Operations(model, plan.Selection, cancellationToken)
+        var lambda = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken)
             .OfType<IInstanceReferenceOperation>()
             .Where(reference => reference.ReferenceKind == InstanceReferenceKind.ContainingTypeInstance)
             .Select(FindFunctionWithIdentity)
@@ -55,16 +55,16 @@ public static class IifePreconditions
     }
 
     /// <summary>The last check, so that everything with a more specific reason is refused with that one.</summary>
-    static RefusalReason? FindUnmovableOperation(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindUnmovableOperation(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
         var meaningless = plan.Selection.TopLevelNodes.FirstOrDefault(node => model.GetOperation(node, cancellationToken) is null);
-        var unmovable = meaningless ?? MovableOperations.FindUnmovable(IifePlanner.Operations(model, plan.Selection, cancellationToken))?.Syntax;
+        var unmovable = meaningless ?? MovableOperations.FindUnmovable(ExtractionPlanner.Operations(model, plan.Selection, cancellationToken))?.Syntax;
         return unmovable is null
             ? null
             : Refuse(RefusalCodes.UnsupportedConstruct, $"`{Truncate(unmovable)}` may mean something else in a lambda.", unmovable, null);
     }
 
-    static RefusalReason? FindSyntaxProblem(IifeSelection selection)
+    static RefusalReason? FindSyntaxProblem(SelectedCode selection)
     {
         var nodes = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf()).ToList();
         var directive = selection.TopLevelNodes
@@ -115,7 +115,7 @@ public static class IifePreconditions
     static SyntaxNode OutermostFunctionAround(SyntaxNode node)
         => node.Ancestors().FirstOrDefault(ancestor => ancestor is MemberDeclarationSyntax and not GlobalStatementSyntax) ?? node.SyntaxTree.GetRoot();
 
-    static RefusalReason? FindContextProblem(SemanticModel model, IifeSelection selection, CancellationToken cancellationToken)
+    static RefusalReason? FindContextProblem(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
     {
         var first = selection.TopLevelNodes.First();
         foreach (var ancestor in first.Ancestors())
@@ -152,7 +152,7 @@ public static class IifePreconditions
         _ => false,
     };
 
-    static RefusalReason? FindControlFlowProblem(SemanticModel model, IifeSelection selection)
+    static RefusalReason? FindControlFlowProblem(SemanticModel model, SelectedCode selection)
     {
         if (selection.IsExpression)
         {
@@ -182,7 +182,7 @@ public static class IifePreconditions
         return null;
     }
 
-    static RefusalReason? FindThisProblem(IifePlan plan)
+    static RefusalReason? FindThisProblem(ExtractionPlan plan)
     {
         if (plan.UnrewritableThisUses is [var unrewritable, ..])
         {
@@ -201,7 +201,7 @@ public static class IifePreconditions
         return null;
     }
 
-    static RefusalReason? FindExpressionProblem(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindExpressionProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
         if (plan.Selection.Expression is not { } expression)
         {
@@ -264,7 +264,7 @@ public static class IifePreconditions
         return null;
     }
 
-    static RefusalReason? FindStatementProblem(IifePlan plan)
+    static RefusalReason? FindStatementProblem(ExtractionPlan plan)
     {
         var selection = plan.Selection;
         if (selection.IsExpression)
@@ -312,7 +312,7 @@ public static class IifePreconditions
         return null;
     }
 
-    static RefusalReason? FindVariableProblem(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindVariableProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
         var at = plan.Selection.TopLevelNodes.First();
         var captured = plan.DataFlow.CapturedInside.Concat(plan.DataFlow.CapturedOutside).ToHashSet(SymbolEqualityComparer.Default);
@@ -343,7 +343,7 @@ public static class IifePreconditions
                 return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the lambda's copy.", at, null);
             }
 
-            if (UnnameableTypePart(IifePlan.TypeOf(variable)) is { } unnameable)
+            if (UnnameableTypePart(ExtractionPlan.TypeOf(variable)) is { } unnameable)
             {
                 var code = IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
                 return Refuse(code, $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a lambda.", at, null);
@@ -373,12 +373,12 @@ public static class IifePreconditions
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
     /// The lambda would change only its copy, and not return it.
     /// </summary>
-    static SyntaxNode? FindPossibleStructMutation(SemanticModel model, IifePlan plan, CancellationToken cancellationToken)
+    static SyntaxNode? FindPossibleStructMutation(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
         var written = plan.DataFlow.WrittenInside.ToHashSet(SymbolEqualityComparer.Default);
         var fromOutsideAndNotWritten = plan.VariablesFromOutside.Where(variable => !written.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
         var canChangeReadonlyFields = IsInitializing(model.GetEnclosingSymbol(plan.Selection.Span.Start, cancellationToken));
-        foreach (var operation in IifePlanner.Operations(model, plan.Selection, cancellationToken))
+        foreach (var operation in ExtractionPlanner.Operations(model, plan.Selection, cancellationToken))
         {
             var variable = operation switch
             {

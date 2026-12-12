@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Decides whether a use of a variable only reads it, so that a copy of the variable does as well.

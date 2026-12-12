@@ -4,18 +4,18 @@ using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Verification;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Compares everything the compiler bound before and after the extraction, in order:
 /// the code around the selection, which must not notice that a lambda call replaced it, and the selected code, which is now the lambda's body.
 /// The only differences it accepts are that a variable from outside is now a parameter or local of the lambda, and `this` is its `@this` parameter.
 /// </summary>
-public class IifeOperationVerifier
+public class ExtractedOperationVerifier
 {
     readonly SemanticModel _oldModel;
     readonly SemanticModel _newModel;
-    readonly IifePlan _plan;
+    readonly ExtractionPlan _plan;
     readonly InvocationExpressionSyntax _call;
     readonly LambdaExpressionSyntax _lambda;
     readonly OperationDescriber _outsideBefore;
@@ -23,7 +23,7 @@ public class IifeOperationVerifier
     readonly OperationDescriber _insideBefore;
     readonly OperationDescriber _insideAfter;
 
-    IifeOperationVerifier(Solution oldSolution, Solution newSolution, SemanticModel oldModel, SemanticModel newModel, IifePlan plan, IifeText text, InvocationExpressionSyntax call, LambdaExpressionSyntax lambda)
+    ExtractedOperationVerifier(Solution oldSolution, Solution newSolution, SemanticModel oldModel, SemanticModel newModel, ExtractionPlan plan, ExtractedText text, InvocationExpressionSyntax call, LambdaExpressionSyntax lambda)
     {
         this._oldModel = oldModel;
         this._newModel = newModel;
@@ -49,7 +49,7 @@ public class IifeOperationVerifier
         this._insideAfter = new OperationDescriber(newSolution, KeepNew, operation => DescribeIfDeclaredIn(text.DeclarationsSpan, operation));
     }
 
-    public static async Task<string?> FindProblemAsync(Document oldDocument, Document newDocument, IifePlan plan, IifeText text, CancellationToken cancellationToken)
+    public static async Task<string?> FindProblemAsync(Document oldDocument, Document newDocument, ExtractionPlan plan, ExtractedText text, CancellationToken cancellationToken)
     {
         var oldModel = (await oldDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var newModel = (await newDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
@@ -62,7 +62,7 @@ public class IifeOperationVerifier
             return "The lambda call could not be found after the change.";
         }
 
-        var verifier = new IifeOperationVerifier(oldDocument.Project.Solution, newDocument.Project.Solution, oldModel, newModel, plan, text, call, lambda);
+        var verifier = new ExtractedOperationVerifier(oldDocument.Project.Solution, newDocument.Project.Solution, oldModel, newModel, plan, text, call, lambda);
         return verifier.FindProblemInside(cancellationToken) ?? verifier.FindProblemAtCall(cancellationToken) ?? verifier.FindProblemOutside(cancellationToken);
     }
 

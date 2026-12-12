@@ -1,10 +1,10 @@
 ﻿using Microsoft.CodeAnalysis;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// The facts about a selection needed to write it as an immediately-invoked static lambda.
-/// Computing a plan never refuses; <see cref="IifePreconditions"/> decides whether the plan is safe.
+/// Computing a plan never refuses; <see cref="ExtractionPreconditions"/> decides whether the plan is safe.
 /// </summary>
 /// <param name="Selection">The selected code.</param>
 /// <param name="DataFlow">Roslyn's data-flow analysis of the selection.</param>
@@ -16,8 +16,8 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 /// <param name="InstanceType">The type of <c>this</c> when the selection uses it, or null.</param>
 /// <param name="ThisRewrites">Edits that make the selection use the <c>@this</c> parameter instead of <c>this</c>.</param>
 /// <param name="ExpressionType">For an expression, its type; null for statements or an expression without a type.</param>
-public record IifePlan(
-    IifeSelection Selection,
+public record ExtractionPlan(
+    SelectedCode Selection,
     DataFlowAnalysis DataFlow,
     IReadOnlyList<ISymbol> VariablesFromOutside,
     IReadOnlyList<ISymbol> VariablesPassedIn,
@@ -25,7 +25,7 @@ public record IifePlan(
     IReadOnlyList<ISymbol> VariablesReturned,
     IReadOnlySet<ISymbol> VariablesDeclaredInSelectionAndReturned,
     ITypeSymbol? InstanceType,
-    IReadOnlyList<ThisRewrite> ThisRewrites,
+    IReadOnlyList<SelectionEdit> ThisRewrites,
     ITypeSymbol? ExpressionType)
 {
     /// <summary>

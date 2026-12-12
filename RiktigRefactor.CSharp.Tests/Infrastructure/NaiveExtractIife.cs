@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractIife;
+using RiktigRefactor.CSharp.Extraction;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
@@ -16,8 +17,8 @@ public static class NaiveExtractIife
         var root = await document.GetSyntaxRootAsync().ConfigureAwait(false);
         var model = await document.GetSemanticModelAsync().ConfigureAwait(false);
         var text = await document.GetTextAsync().ConfigureAwait(false);
-        var selection = IifeSelection.Find(root!, selectedSpan) ?? throw new InvalidOperationException("The selection is not an expression or statements.");
-        var plan = IifePlanner.Plan(model!, selection, CancellationToken.None) ?? throw new InvalidOperationException("No data flow for the selection.");
+        var selection = SelectedCode.Find(root!, selectedSpan) ?? throw new InvalidOperationException("The selection is not an expression or statements.");
+        var plan = ExtractionPlanner.Plan(model!, selection, CancellationToken.None) ?? throw new InvalidOperationException("No data flow for the selection.");
         var fallbackType = selection.Expression is { } expression ? model!.GetTypeInfo(expression).ConvertedType ?? model!.Compilation.ObjectType : null;
         var iife = IifeWriter.Write(model!, text, plan, fallbackType) ?? throw new InvalidOperationException("Too many variables.");
         return document.WithText(text.WithChanges(new TextChange(iife.ReplacedSpan, iife.NewText))).Project.Solution;

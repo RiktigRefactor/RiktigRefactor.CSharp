@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -57,7 +58,7 @@ public static class ExtractIifeRefactoring
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var selectionLocation = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
 
-        var selection = IifeSelection.Find(root!, selectedSpan);
+        var selection = SelectedCode.Find(root!, selectedSpan);
         if (selection is null)
         {
             return RefactoringResult.Refuse(
@@ -67,13 +68,13 @@ public static class ExtractIifeRefactoring
                 "Select a complete expression, or complete statements.");
         }
 
-        var plan = IifePlanner.Plan(model!, selection, cancellationToken);
+        var plan = ExtractionPlanner.Plan(model!, selection, cancellationToken);
         if (plan is null)
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "Roslyn could not analyze the data flow of the selection.", selectionLocation);
         }
 
-        if (IifePreconditions.FindProblem(model!, plan, cancellationToken) is { } problem)
+        if (ExtractionPreconditions.FindProblem(model!, plan, cancellationToken) is { } problem)
         {
             return RefactoringResult.Refuse(problem);
         }
@@ -101,8 +102,8 @@ public static class ExtractIifeRefactoring
             return RefactoringResult.Refuse(generatedChange);
         }
 
-        var verificationProblem = await IifeVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false)
-            ?? await IifeOperationVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false);
+        var verificationProblem = await ExtractedNameVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false)
+            ?? await ExtractedOperationVerifier.FindProblemAsync(document, newDocument, plan, iife, cancellationToken).ConfigureAwait(false);
         if (verificationProblem is not null)
         {
             return RefactoringResult.Refuse(RefusalCodes.InternalVerificationFailed, verificationProblem, selectionLocation, "Please report this as a bug.");

@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// What the user selected: one expression, or a contiguous run of whole statements in one block.
@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 /// <param name="Span">The selection without surrounding whitespace and comments: from the first selected token to the last.</param>
 /// <param name="Expression">The selected expression, or null when statements are selected.</param>
 /// <param name="Statements">The selected statements, or empty when an expression is selected.</param>
-public record IifeSelection(TextSpan Span, ExpressionSyntax? Expression, IReadOnlyList<StatementSyntax> Statements)
+public record SelectedCode(TextSpan Span, ExpressionSyntax? Expression, IReadOnlyList<StatementSyntax> Statements)
 {
     public bool IsExpression => Expression is not null;
 
@@ -19,7 +19,7 @@ public record IifeSelection(TextSpan Span, ExpressionSyntax? Expression, IReadOn
 
     /// <summary>Finds the expression or statements that <paramref name="span"/> covers exactly, ignoring whitespace and comments at its ends.</summary>
     /// <returns>Null when the span cuts through a token, or does not cover exactly one expression or whole statements of one block.</returns>
-    public static IifeSelection? Find(SyntaxNode root, TextSpan span)
+    public static SelectedCode? Find(SyntaxNode root, TextSpan span)
     {
         if (TrimToTokens(root, span) is not var (first, last))
         {
@@ -31,21 +31,21 @@ public record IifeSelection(TextSpan Span, ExpressionSyntax? Expression, IReadOn
         var statement = sameSpan.OfType<StatementSyntax>().FirstOrDefault(candidate => candidate.Parent is BlockSyntax);
         if (statement is not null)
         {
-            return new IifeSelection(trimmed, null, [statement]);
+            return new SelectedCode(trimmed, null, [statement]);
         }
 
         var expression = sameSpan.OfType<ExpressionSyntax>().LastOrDefault();
         if (expression is not null)
         {
             return expression.Parent is ExpressionStatementSyntax { Parent: BlockSyntax } expressionStatement
-                ? new IifeSelection(expressionStatement.Span, null, [expressionStatement])
-                : new IifeSelection(trimmed, expression, []);
+                ? new SelectedCode(expressionStatement.Span, null, [expressionStatement])
+                : new SelectedCode(trimmed, expression, []);
         }
 
         return FindStatementRun(first, last, trimmed);
     }
 
-    static IifeSelection? FindStatementRun(SyntaxToken first, SyntaxToken last, TextSpan trimmed)
+    static SelectedCode? FindStatementRun(SyntaxToken first, SyntaxToken last, TextSpan trimmed)
     {
         var firstStatement = first.Parent!.AncestorsAndSelf().OfType<StatementSyntax>()
             .FirstOrDefault(candidate => candidate.SpanStart == trimmed.Start && candidate.Parent is BlockSyntax);
@@ -64,7 +64,7 @@ public record IifeSelection(TextSpan Span, ExpressionSyntax? Expression, IReadOn
             return null;
         }
 
-        return new IifeSelection(trimmed, null, [.. statements.Skip(firstIndex).Take(lastIndex - firstIndex + 1)]);
+        return new SelectedCode(trimmed, null, [.. statements.Skip(firstIndex).Take(lastIndex - firstIndex + 1)]);
     }
 
     static (SyntaxToken First, SyntaxToken Last)? TrimToTokens(SyntaxNode root, TextSpan span)

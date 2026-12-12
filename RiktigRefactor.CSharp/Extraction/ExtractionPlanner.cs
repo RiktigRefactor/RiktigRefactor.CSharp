@@ -2,12 +2,12 @@
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
-public static class IifePlanner
+public static class ExtractionPlanner
 {
     /// <returns>Null when Roslyn can't analyze the data flow of the selection.</returns>
-    public static IifePlan? Plan(SemanticModel model, IifeSelection selection, CancellationToken cancellationToken)
+    public static ExtractionPlan? Plan(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
     {
         var dataFlow = selection.Expression is { } expression
             ? model.AnalyzeDataFlow(expression)
@@ -47,7 +47,7 @@ public static class IifePlanner
             variable => ParameterType(model, variable, firstUse.GetValueOrDefault(variable), cancellationToken),
             SymbolEqualityComparer.Default);
 
-        return new IifePlan(selection, dataFlow, fromOutside, passedIn, declaredInLambda, returned, declaredAndReturned, instanceType, rewrites, expressionType)
+        return new ExtractionPlan(selection, dataFlow, fromOutside, passedIn, declaredInLambda, returned, declaredAndReturned, instanceType, rewrites, expressionType)
         {
             UnrewritableThisUses = unrewritable,
             ParameterTypes = parameterTypes,
@@ -55,7 +55,7 @@ public static class IifePlanner
     }
 
     /// <summary>All operations in the selection, including those in nested lambdas and local functions.</summary>
-    public static IEnumerable<IOperation> Operations(SemanticModel model, IifeSelection selection, CancellationToken cancellationToken)
+    public static IEnumerable<IOperation> Operations(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
         => selection.TopLevelNodes
             .Select(node => model.GetOperation(node, cancellationToken))
             .Where(operation => operation is not null)
@@ -66,12 +66,12 @@ public static class IifePlanner
 
     static ITypeSymbol ParameterType(SemanticModel model, ISymbol variable, IdentifierNameSyntax? firstUse, CancellationToken cancellationToken)
     {
-        var declaredType = IifePlan.TypeOf(variable);
+        var declaredType = ExtractionPlan.TypeOf(variable);
         var isKnownNotNull = firstUse is not null && model.GetTypeInfo(firstUse, cancellationToken).Nullability.FlowState == NullableFlowState.NotNull;
         return declaredType.IsReferenceType && isKnownNotNull ? declaredType.WithNullableAnnotation(NullableAnnotation.NotAnnotated) : declaredType;
     }
 
-    static Dictionary<ISymbol, IdentifierNameSyntax> FirstUses(SemanticModel model, IifeSelection selection, CancellationToken cancellationToken)
+    static Dictionary<ISymbol, IdentifierNameSyntax> FirstUses(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
     {
         var offsets = new Dictionary<ISymbol, IdentifierNameSyntax>(SymbolEqualityComparer.Default);
         var names = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf()).OfType<IdentifierNameSyntax>();
@@ -86,13 +86,13 @@ public static class IifePlanner
         return offsets;
     }
 
-    static (ITypeSymbol? InstanceType, List<ThisRewrite> Rewrites, List<SyntaxNode> Unrewritable) FindThisUses(
+    static (ITypeSymbol? InstanceType, List<SelectionEdit> Rewrites, List<SyntaxNode> Unrewritable) FindThisUses(
         SemanticModel model,
-        IifeSelection selection,
+        SelectedCode selection,
         CancellationToken cancellationToken)
     {
         ITypeSymbol? instanceType = null;
-        var rewrites = new Dictionary<int, ThisRewrite>();
+        var rewrites = new Dictionary<int, SelectionEdit>();
         var unrewritable = new List<SyntaxNode>();
         var thisReferences = Operations(model, selection, cancellationToken)
             .OfType<IInstanceReferenceOperation>()
@@ -114,12 +114,12 @@ public static class IifePlanner
         return (instanceType, [.. rewrites.Values.OrderBy(rewrite => rewrite.Start)], unrewritable);
     }
 
-    static ThisRewrite? RewriteFor(IInstanceReferenceOperation reference)
+    static SelectionEdit? RewriteFor(IInstanceReferenceOperation reference)
     {
         if (!reference.IsImplicit)
         {
             return reference.Syntax is ThisExpressionSyntax explicitThis
-                ? new ThisRewrite(explicitThis.SpanStart, explicitThis.Span.Length, "@this")
+                ? new SelectionEdit(explicitThis.SpanStart, explicitThis.Span.Length, "@this")
                 : null;
         }
 
@@ -134,6 +134,6 @@ public static class IifePlanner
             return null;
         }
 
-        return new ThisRewrite(name.SpanStart, 0, "@this.");
+        return new SelectionEdit(name.SpanStart, 0, "@this.");
     }
 }

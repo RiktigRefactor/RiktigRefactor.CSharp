@@ -3,14 +3,14 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Verification;
 
-namespace RiktigRefactor.CSharp.ExtractIife;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Re-binds the document after extraction and checks that every name binds as before:
 /// variables from outside bind to the lambda's parameters or locals, and everything else to the same declaration.
 /// For an expression, also checks that its type, conversion, and every enclosing expression's type and symbol are unchanged.
 /// </summary>
-public class IifeVerifier
+public class ExtractedNameVerifier
 {
     static readonly SymbolDisplayFormat SignatureFormat = SymbolDisplayFormat.FullyQualifiedFormat
         .WithMemberOptions(SymbolDisplayMemberOptions.IncludeContainingType | SymbolDisplayMemberOptions.IncludeParameters | SymbolDisplayMemberOptions.IncludeType | SymbolDisplayMemberOptions.IncludeRef)
@@ -20,12 +20,12 @@ public class IifeVerifier
     readonly Solution _newSolution;
     readonly SemanticModel _oldModel;
     readonly SemanticModel _newModel;
-    readonly IifePlan _plan;
-    readonly IifeText _text;
+    readonly ExtractionPlan _plan;
+    readonly ExtractedText _text;
     readonly HashSet<ISymbol> _variablesFromOutside;
     readonly HashSet<ISymbol> _variablesDeclaredInSelectionAndUsedAfter;
 
-    IifeVerifier(Solution oldSolution, Solution newSolution, SemanticModel oldModel, SemanticModel newModel, IifePlan plan, IifeText text)
+    ExtractedNameVerifier(Solution oldSolution, Solution newSolution, SemanticModel oldModel, SemanticModel newModel, ExtractionPlan plan, ExtractedText text)
     {
         this._oldSolution = oldSolution;
         this._newSolution = newSolution;
@@ -40,13 +40,13 @@ public class IifeVerifier
     public static async Task<string?> FindProblemAsync(
         Document oldDocument,
         Document newDocument,
-        IifePlan plan,
-        IifeText text,
+        ExtractionPlan plan,
+        ExtractedText text,
         CancellationToken cancellationToken)
     {
         var oldModel = await oldDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
         var newModel = await newDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-        var verifier = new IifeVerifier(oldDocument.Project.Solution, newDocument.Project.Solution, oldModel!, newModel!, plan, text);
+        var verifier = new ExtractedNameVerifier(oldDocument.Project.Solution, newDocument.Project.Solution, oldModel!, newModel!, plan, text);
         return verifier.FindNameProblem(cancellationToken) ?? verifier.FindExpressionProblem(cancellationToken);
     }
 
