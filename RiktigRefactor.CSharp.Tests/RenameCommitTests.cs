@@ -135,6 +135,7 @@ public partial class RenameCommitTests : IDisposable
     {
         await CreateRepositoryWithProjectAsync();
         var headBefore = await GitAsync("rev-parse", "HEAD");
+        Directory.CreateDirectory(PathOf(".git/hooks"));
         var hook = PathOf(".git/hooks/pre-commit");
         File.WriteAllText(hook, "#!/bin/sh\necho hook says no >&2\nexit 1\n");
         if (!OperatingSystem.IsWindows())
