@@ -100,9 +100,6 @@ public static partial class NewerVersion
         return candidate.IsPrerelease != installed.IsPrerelease ? installed.IsPrerelease : candidate.PrereleaseNumber > installed.PrereleaseNumber;
     }
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"^(\d+)\.(\d+)\.(\d+)(?:-main\.(\d+))?$")]
-    private static partial System.Text.RegularExpressions.Regex MyRegex();
-
     public record Release(string Tag, string Version);
 
     record Parsed(int Major, int Minor, int Patch, bool IsPrerelease, int PrereleaseNumber);
