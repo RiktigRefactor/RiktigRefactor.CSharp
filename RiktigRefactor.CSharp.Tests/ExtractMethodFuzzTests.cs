@@ -16,6 +16,9 @@ public class ExtractMethodFuzzTests
 
     static readonly string[] Markers = ["/*[*/", "/*]*/", "/*|*/", "/*keep*/", "/*(*/", "/*)*/"];
 
+    /// <summary>Programs that look at the method or the line they run in, which Extract Method changes as a documented limitation.</summary>
+    static readonly string[] NamesThatObserveWhereCodeRuns = ["GetCurrentMethod", "StackTrace", "StackFrame", "CallerLineNumber"];
+
     public static TheoryData<string> Refactorings { get; } = [.. Directory.EnumerateDirectories(CasesDirectory()).Select(path => Path.GetFileName(path)).Order(StringComparer.Ordinal)];
 
     [Theory]
@@ -46,7 +49,7 @@ public class ExtractMethodFuzzTests
         var code = Markers.Aggregate(text, (stripped, marker) => stripped.Replace(marker, string.Empty, StringComparison.Ordinal));
         var files = new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = code };
         var runBefore = ProgramRunner.Run(files);
-        if (runBefore.Failure is not null)
+        if (runBefore.Failure is not null || NamesThatObserveWhereCodeRuns.Any(name => code.Contains(name, StringComparison.Ordinal)))
         {
             return ([], 0);
         }
