@@ -58,9 +58,12 @@ public static partial class NewerVersion
             : throw new HttpRequestException("registry answered no dist-tags");
     }
 
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(\d+)\.(\d+)\.(\d+)(?:-main\.(\d+))?$")]
+    private static partial System.Text.RegularExpressions.Regex VersionPattern();
+
     static Parsed? Parse(string text)
     {
-        var match = MyRegex().Match(text);
+        var match = VersionPattern().Match(text);
         if (!match.Success)
         {
             return null;
