@@ -506,6 +506,9 @@ See [the command line](docs/command-line.md) for the options, exit codes and ref
 Report a problem at <https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose>, or run `riktig-cs report-issue` to print a draft issue to fill in and file.
 The command only prints; you decide what leaves your machine.
 
+Run `riktig-cs doctor --workspace App.sln` to check that the tool can work in a workspace, and why not.
+It changes nothing, and asks the npm registry whether a newer version exists.
+
 ## Building and testing
 
 ```shell
