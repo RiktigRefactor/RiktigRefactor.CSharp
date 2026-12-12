@@ -84,6 +84,24 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(texts[0], texts[1]);
     }
 
+    // Errors elsewhere would hide those the change adds, since the check after extracting compares the errors before and after.
+    [Theory]
+    [InlineData("static void Other() { if (true { } }")]
+    [InlineData("static void Other() { int b = ; }")]
+    [InlineData("static void Other() { Undeclared(); }")]
+    public async Task RefusesWhenTheProjectDoesNotCompile(string otherMethod)
+    {
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["Program.cs"] = "class Program { static void Main() { int a = 1; System.Console.WriteLine(a + 2); } " + otherMethod + " }",
+        });
+
+        var result = await ExtractAsync(solution, "Program.cs", "a + 2", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.InputHasErrors, Assert.Single(result.Reasons).Code);
+    }
+
     static async Task<RefactoringResult> ExtractFromSharedFileAsync(params string[] usingsOfProjects)
     {
         const string Shared = "static class Order { public static Number Tax(Number amount) { var tax = amount / 4; return tax; } }";

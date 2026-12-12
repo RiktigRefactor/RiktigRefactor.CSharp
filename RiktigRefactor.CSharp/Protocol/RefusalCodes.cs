@@ -10,6 +10,7 @@ public static class RefusalCodes
     public const string StringNamesSymbol = "string-names-symbol";
     public const string BindingWouldChange = "binding-would-change";
     public const string WouldIntroduceErrors = "would-introduce-errors";
+    public const string InputHasErrors = "input-has-errors";
     public const string PreprocessorRegion = "preprocessor-region";
     public const string InvalidSelection = "invalid-selection";
     public const string NonLocalControlFlow = "non-local-control-flow";

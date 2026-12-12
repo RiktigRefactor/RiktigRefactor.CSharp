@@ -1,7 +1,9 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Globalization;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.ExtractMethod;
 
@@ -30,6 +32,11 @@ public static class ExtractMethodRefactoring
     static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
+        if (await FindInputErrorAsync(document, cancellationToken).ConfigureAwait(false) is { } inputError)
+        {
+            return RefactoringResult.Refuse(inputError);
+        }
+
         var (plan, problem) = await ExtractionSteps.AnalyzeAsync(
             document,
             selectedSpan,
@@ -60,5 +67,22 @@ public static class ExtractMethodRefactoring
             allowCallerInfoChanges,
             (newDocument, token) => MethodVerifier.FindProblemAsync(document, newDocument, plan, home, extracted, token),
             cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Code that does not compile has no certain meaning, and its errors hide those the change would add,
+    /// since the check after extracting can only compare errors before and after.
+    /// </summary>
+    static async Task<RefusalReason?> FindInputErrorAsync(Document document, CancellationToken cancellationToken)
+    {
+        var compilation = await document.Project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
+        var error = compilation?.GetDiagnostics(cancellationToken).FirstOrDefault(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
+        return error is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.InputHasErrors,
+                $"The project does not compile, so the meaning of its code can't be known: {error.Id}: {error.GetMessage(CultureInfo.InvariantCulture)}",
+                error.Location.IsInSource ? Ranges.FromLocation(error.Location) : null,
+                "Fix the compile errors first.");
     }
 }

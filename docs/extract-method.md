@@ -45,6 +45,7 @@ Extract Method also refuses:
 
 | Code | Refused when |
 | --- | --- |
+| `input-has-errors` | The project that compiles the file has a compile error, anywhere, so the meaning of its code can't be known, and the check after extracting could not tell its errors from new ones. |
 | `unsupported-place` | The selection is not in the body of a method, constructor, accessor, operator or local function of a class, struct or record, or in a lambda in one: it is in a field or property initializer, a constructor initializer, a default parameter value, top-level statements, an interface, an extension block or a finalizer. |
 | `invalid-identifier` | The name is not an identifier, has a character that the compiler ignores, or is a keyword, a contextual keyword or another word that means something to the compiler, such as `nameof` or `var`. |
 | `implicit-reference` | The compiler, the runtime or a framework may look for a method with the name, such as `Main`, `Dispose`, `GetEnumerator` or `ShouldSerialize…`, or the type derives from a game engine's type, whose methods the engine calls by name. |
