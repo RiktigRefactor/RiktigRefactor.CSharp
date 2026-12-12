@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "language": "csharp",
   "refactoring": "rename",
-  "generatedAt": "2026-12-12T16:03:12Z",
+  "generatedAt": "2026-12-12T16:23:14Z",
   "tool": {
     "name": "riktig-cs",
     "repository": "RiktigRefactor/RiktigRefactor.CSharp",
-    "commit": "d920833b2f99ca2b6823457da0abcc0f2b493ba5",
-    "version": "0.0.0-ci+d920833b2f99ca2b6823457da0abcc0f2b493ba5"
+    "commit": "277fa95f3ba90364559869ca31e2c375fb20da0a",
+    "version": "0.0.0-ci+277fa95f3ba90364559869ca31e2c375fb20da0a"
   },
   "environment": {
-    "os": "Linux 7.0.0-1020-azure",
-    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "os": "Linux 7.0.0-1018-aws",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
     "cores": 4,
     "runner": "GitHub Actions",
-    "runUrl": "https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/48995079503"
+    "runUrl": "https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/48997147757"
   },
   "projects": [
     {
@@ -28,13 +28,13 @@
       "status": "ok",
       "runs": 5,
       "seconds": [
-        4.759,
-        3.868,
-        3.795,
-        3.829,
-        3.767
+        3.323,
+        2.68,
+        2.67,
+        2.607,
+        2.642
       ],
-      "medianSeconds": 3.829
+      "medianSeconds": 2.67
     },
     {
       "id": "10k",
@@ -47,13 +47,32 @@
       "status": "ok",
       "runs": 5,
       "seconds": [
-        34.496,
-        33.449,
-        33.599,
-        33.774,
-        34.089
+        26.242,
+        25.861,
+        25.566,
+        25.589,
+        26.505
       ],
-      "medianSeconds": 33.774
+      "medianSeconds": 25.861
+    },
+    {
+      "id": "100k",
+      "name": "Radarr core",
+      "repository": "Radarr/Radarr",
+      "commit": "277246931d0aafd5142db4c25652f2b2b1ddcac4",
+      "lines": 97714,
+      "symbol": "interface IMovieService",
+      "filesEdited": 37,
+      "status": "ok",
+      "runs": 5,
+      "seconds": [
+        37.337,
+        37.434,
+        37.003,
+        37.136,
+        37.029
+      ],
+      "medianSeconds": 37.136
     }
   ]
 }
