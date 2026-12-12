@@ -217,6 +217,28 @@ public class NameExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `nameof` is a string constant too, here naming a member of another type.
+    [Fact]
+    [Spec("C# spec §12.8.23 The nameof operator")]
+    [Spec(".NET API System.Type.GetMethod")]
+    public Task NameInNameof()
+        => ExtractMethodCase.InDirectory("name/name-in-nameof")
+            .Named("Scale")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler joins constant strings into one constant, which is the name.
+    [Fact]
+    [Spec("C# spec §12.23 Constant expressions")]
+    [Spec(".NET API System.Type.GetMethod")]
+    public Task NameInConstantConcatenation()
+        => ExtractMethodCase.InDirectory("name/name-in-constant-concatenation")
+            .Named("Scale")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The name is used only where a private method is not visible, so nothing there can come to mean it.
     [Fact]
     [Spec("C# spec §7.5.3 Accessibility domains")]

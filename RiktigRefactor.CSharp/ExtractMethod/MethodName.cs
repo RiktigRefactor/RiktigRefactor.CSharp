@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
@@ -110,6 +111,10 @@ public static class MethodName
             : null;
     }
 
+    /// <summary>
+    /// Finds a string constant equal to <paramref name="name"/>: a literal, a `nameof` of something with the name, or constant strings joined with `+` or interpolation.
+    /// A joined constant is only evaluated when one of its literals is part of the name.
+    /// </summary>
     static async Task<Location?> FindStringEqualToAsync(Solution solution, string name, CancellationToken cancellationToken)
     {
         foreach (var document in solution.Projects.SelectMany(project => project.Documents))
@@ -120,9 +125,35 @@ public static class MethodName
             {
                 return literal.GetLocation();
             }
+
+            var nameofArgument = root?.DescendantNodes().OfType<InvocationExpressionSyntax>().FirstOrDefault(invocation => IsNameofOf(invocation, name));
+            if (nameofArgument is not null)
+            {
+                return nameofArgument.GetLocation();
+            }
+
+            var joined = root?.DescendantNodes().OfType<ExpressionSyntax>().Where(expression => MayJoinInto(expression, name)).ToList() ?? [];
+            if (joined.Count > 0 && await FindConstantEqualToAsync(document, joined, name, cancellationToken).ConfigureAwait(false) is { } constant)
+            {
+                return constant.GetLocation();
+            }
         }
 
         return null;
+    }
+
+    static bool IsNameofOf(InvocationExpressionSyntax invocation, string name)
+        => invocation is { Expression: IdentifierNameSyntax { Identifier.ValueText: "nameof" }, ArgumentList.Arguments: [{ Expression: var argument }] }
+            && argument.DescendantTokens().LastOrDefault(token => token.IsKind(SyntaxKind.IdentifierToken)).ValueText == name;
+
+    static bool MayJoinInto(ExpressionSyntax expression, string name)
+        => expression.Kind() is SyntaxKind.AddExpression or SyntaxKind.InterpolatedStringExpression
+            && expression.DescendantTokens().Any(token => token.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.InterpolatedStringTextToken && token.ValueText.Length > 0 && name.Contains(token.ValueText, StringComparison.Ordinal));
+
+    static async Task<ExpressionSyntax?> FindConstantEqualToAsync(Document document, List<ExpressionSyntax> expressions, string name, CancellationToken cancellationToken)
+    {
+        var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+        return expressions.FirstOrDefault(expression => model?.GetConstantValue(expression, cancellationToken) is { HasValue: true, Value: string value } && value == name);
     }
 
     static bool IsStringLiteral(SyntaxToken token) => token.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.SingleLineRawStringLiteralToken or SyntaxKind.MultiLineRawStringLiteralToken
