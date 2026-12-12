@@ -28,7 +28,7 @@ public static class ExtractIifeRefactoring
     static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
-        var (plan, problem) = await ExtractionSteps.AnalyzeAsync(document, selectedSpan, ExtractionForm.StaticLambda, cancellationToken).ConfigureAwait(false);
+        var (plan, problem) = await ExtractionSteps.AnalyzeAsync(document, selectedSpan, ExtractionForm.StaticLambda, findPlaceProblem: null, cancellationToken).ConfigureAwait(false);
         if (plan is null)
         {
             return RefactoringResult.Refuse(problem!);

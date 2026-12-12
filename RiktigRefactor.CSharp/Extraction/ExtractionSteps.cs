@@ -44,7 +44,13 @@ public static class ExtractionSteps
     }
 
     /// <summary>Finds what is selected and how its variables flow, and checks the preconditions every form of function shares.</summary>
-    public static async Task<(ExtractionPlan? Plan, RefusalReason? Problem)> AnalyzeAsync(Document document, TextSpan selectedSpan, ExtractionForm form, CancellationToken cancellationToken)
+    /// <param name="findPlaceProblem">A check of where the selection is that only this form of function needs; it runs first, because it explains a refusal better than what follows from it.</param>
+    public static async Task<(ExtractionPlan? Plan, RefusalReason? Problem)> AnalyzeAsync(
+        Document document,
+        TextSpan selectedSpan,
+        ExtractionForm form,
+        Func<SemanticModel, ExtractionPlan, RefusalReason?>? findPlaceProblem,
+        CancellationToken cancellationToken)
     {
         var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
         var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
@@ -67,7 +73,8 @@ public static class ExtractionSteps
             return (null, new RefusalReason(RefusalCodes.InvalidSelection, "Roslyn could not analyze the data flow of the selection.", selectionLocation, null));
         }
 
-        return ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken) is { } problem ? (null, problem) : (plan, null);
+        var problem = findPlaceProblem?.Invoke(model!, plan) ?? ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken);
+        return problem is null ? (plan, null) : (null, problem);
     }
 
     /// <summary>Applies <paramref name="extracted"/> to the document, and refuses unless the result compiles and everything in it means what it did.</summary>
