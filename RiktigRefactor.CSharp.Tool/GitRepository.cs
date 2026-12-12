@@ -21,6 +21,13 @@ public class GitRepository
         return exitCode == 0 && output.Trim() == "true" ? new GitRepository(directory) : null;
     }
 
+    /// <summary>Whether the <c>git</c> executable can be run.</summary>
+    public static async Task<bool> IsOnPathAsync()
+    {
+        var (exitCode, _) = await RunAsync(Environment.CurrentDirectory, ["--version"], standardInput: null).ConfigureAwait(false);
+        return exitCode == 0;
+    }
+
     /// <summary>Returns the files of <paramref name="files"/> that have staged or unstaged changes, or throws <see cref="IOException"/> if git can't tell, such as for a file outside the repository.</summary>
     public async Task<IReadOnlyList<string>> FilesWithUncommittedChangesAsync(IReadOnlyList<string> files)
     {

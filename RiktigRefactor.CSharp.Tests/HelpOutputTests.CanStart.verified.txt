@@ -15,6 +15,7 @@ Commands:
   skill                          Print the instructions for AI agents (SKILL.md). AI agents: run this before using the tool.
   install                        Print instructions for an AI agent to install a riktig-cs skill. Installs nothing itself.
   report-issue                   Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.
+  doctor                         Check whether riktig-cs can refactor in a workspace, and why not. Changes nothing. Exits 0, or 2 when the workspace does not load.
   rename                         Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.
   extract-iife                   Extract Non-capturing Lambda / IIFE: wrap the selected expression or statements in an immediately-invoked static lambda. Exits 0 on success, 1 when refused, 2 on error.
   make-method-static             Experimental, needs --experimental. Turn the instance method at the cursor into a static method that takes the receiver as its first parameter. Exits 0 on success, 1 when refused, 2 on error.

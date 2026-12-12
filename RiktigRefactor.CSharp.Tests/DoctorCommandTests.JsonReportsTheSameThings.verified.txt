@@ -1,0 +1,36 @@
+﻿{
+  "tool": {
+    "name": "riktig-cs",
+    "version": "0.1.1",
+    "operatingSystem": "TestOS 1.0",
+    "runtime": ".NET 10.0.1"
+  },
+  "newerVersion": {
+    "status": "current",
+    "detail": "no newer version on npm"
+  },
+  "workspace": {
+    "status": "loaded",
+    "path": "<root>/project/App.csproj",
+    "loadedWith": ".NET SDK 10.0.100"
+  },
+  "refactorings": [
+    {
+      "name": "rename",
+      "experimental": false
+    },
+    {
+      "name": "unroll-loop",
+      "experimental": true
+    }
+  ],
+  "git": {
+    "status": "not-a-repository",
+    "detail": "`<root>/project` is not in a git repository; --commit would refuse with not-a-git-repository"
+  },
+  "skill": {
+    "status": "skipped",
+    "detail": "not checked: not running under Claude Code (CLAUDECODE is not 1)",
+    "locations": []
+  }
+}

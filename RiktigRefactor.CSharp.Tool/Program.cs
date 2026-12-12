@@ -375,6 +375,16 @@ foreach (var command in rootCommand.Subcommands.Except(provenCommands))
     ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
 }
 
+var doctorWorkspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to check. Without it, the workspace and git checks are skipped." };
+var doctorCommand = new Command("doctor", "Check whether riktig-cs can refactor in a workspace, and why not. Changes nothing. Exits 0, or 2 when the workspace does not load.") { doctorWorkspaceOption, jsonOption };
+var refactorings = rootCommand.Subcommands.Select(command => new DoctorCommand.Refactoring(command.Name, !provenCommands.Contains(command))).ToList();
+doctorCommand.SetAction((parseResult, cancellationToken) => DoctorCommand.RunAsync(
+    parseResult.GetValue(doctorWorkspaceOption),
+    parseResult.GetValue(jsonOption),
+    DoctorCommand.CurrentEnvironment(refactorings),
+    Console.Out,
+    cancellationToken));
+
 var skillCommand = new Command("skill", "Print the instructions for AI agents (SKILL.md). AI agents: run this before using the tool.");
 skillCommand.SetAction(_ =>
 {
@@ -396,6 +406,7 @@ rootCommand.Subcommands.Insert(1, installCommand);
 var reportIssueCommand = new Command("report-issue", "Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.");
 reportIssueCommand.SetAction(_ => ReportIssueCommand.Run(Console.Out));
 rootCommand.Subcommands.Insert(2, reportIssueCommand);
+rootCommand.Subcommands.Insert(3, doctorCommand);
 
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
