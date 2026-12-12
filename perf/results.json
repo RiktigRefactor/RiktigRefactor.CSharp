@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "language": "csharp",
+  "refactoring": "rename",
+  "generatedAt": "2026-12-12T08:35:53Z",
+  "tool": {
+    "name": "riktig-cs",
+    "repository": "RiktigRefactor/RiktigRefactor.CSharp",
+    "commit": "6da5d607a7ccd2e0a62501092118a9e51e0faec0",
+    "version": "0.0.0-ci+6da5d607a7ccd2e0a62501092118a9e51e0faec0"
+  },
+  "environment": {
+    "os": "Linux 6.18.44-fc-v1607",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "runner": "local",
+    "runUrl": null
+  },
+  "projects": [
+    {
+      "id": "1-line",
+      "name": "One line of C#",
+      "repository": null,
+      "commit": null,
+      "lines": 1,
+      "symbol": "class Greeter",
+      "filesEdited": 1,
+      "status": "ok",
+      "runs": 5,
+      "seconds": [
+        3.579,
+        3.464,
+        3.336,
+        3.387,
+        3.446
+      ],
+      "medianSeconds": 3.446
+    },
+    {
+      "id": "10k",
+      "name": "MediatR",
+      "repository": "jbogard/MediatR",
+      "commit": "1fad4c7a35c8dd4e733a0f8d43e28eddc1aa5f5b",
+      "lines": 11752,
+      "symbol": "interface IRequestHandler<TRequest, TResponse>",
+      "filesEdited": 31,
+      "status": "ok",
+      "runs": 5,
+      "seconds": [
+        29.868,
+        31.07,
+        33.03,
+        31.984,
+        30.897
+      ],
+      "medianSeconds": 31.07
+    }
+  ]
+}
