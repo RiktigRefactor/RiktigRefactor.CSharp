@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Finds the variables that code may use through a pointer or a reference, which data flow analysis doesn't count as a use:
-/// the operands of <c>&amp;</c> and <c>ref</c>, the variables passed by reference to something that can keep the reference after the call,
+/// the operands of <c>&amp;</c>, <c>ref</c> and <c>__makeref</c>, the variables passed by reference to something that can keep the reference after the call,
 /// the variables a <c>fixed</c> statement pins, and the variables whose fixed-size buffers are read as pointers.
 /// </summary>
 public class LastingReferences(SemanticModel model, CancellationToken cancellationToken)
@@ -26,6 +26,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     {
         PrefixUnaryExpressionSyntax prefix when prefix.IsKind(SyntaxKind.AddressOfExpression) => [prefix.Operand],
         RefExpressionSyntax reference => [reference.Expression],
+        MakeRefExpressionSyntax typedReference => [typedReference.Expression],
         ArgumentSyntax argument when IsKeptByCall(argument) => [argument.Expression],
         MemberAccessExpressionSyntax access when IsReceiverKept(access) || IsFixedSizeBuffer(access) => [access.Expression],
         FixedStatementSyntax statement => statement.Declaration.Variables.Select(variable => variable.Initializer?.Value).OfType<ExpressionSyntax>(),

@@ -231,6 +231,15 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("unsupported-construct")
             .RunAsync();
 
+    // `__makeref` keeps a reference to the variable, which would not see the method's copy.
+    [Fact]
+    [Spec(".NET API System.TypedReference")]
+    public Task ReferenceKeptByMakeref()
+        => ExtractMethodCase.InDirectory("refuse/reference-kept-by-makeref")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The method changes the variable through a pointer, which the method's copy would not see.
     [Fact]
     [Spec("C# spec §24.6.5 The address-of operator")]
