@@ -1,0 +1,29 @@
+{
+  "language": "csharp",
+  "toolName": "riktig-cs",
+  "repository": "RiktigRefactor/RiktigRefactor.CSharp",
+  "extensions": [".cs"],
+  "runs": 5,
+  "projects": [
+    {
+      "id": "1-line",
+      "name": "One line of C#",
+      "files": {
+        "App.csproj": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Library</OutputType>\n    <TargetFramework>net10.0</TargetFramework>\n  </PropertyGroup>\n</Project>\n",
+        "C.cs": "public class Greeter { }\n"
+      },
+      "setup": ["dotnet restore App.csproj"],
+      "workspace": "App.csproj",
+      "rename": { "description": "class Greeter", "file": "C.cs", "line": 1, "column": 14, "newName": "Welcomer" }
+    },
+    {
+      "id": "10k",
+      "name": "MediatR",
+      "repo": "jbogard/MediatR",
+      "commit": "1fad4c7a35c8dd4e733a0f8d43e28eddc1aa5f5b",
+      "setup": ["dotnet restore MediatR.slnx"],
+      "workspace": "MediatR.slnx",
+      "rename": { "description": "interface IRequestHandler<TRequest, TResponse>", "file": "src/MediatR/IRequestHandler.cs", "line": 11, "column": 18, "newName": "IRequestProcessor" }
+    }
+  ]
+}
