@@ -110,6 +110,17 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.Contains("is before", error);
     }
 
+    [Fact]
+    public async Task EndPastTheLastLineSaysSo()
+    {
+        WriteProject();
+
+        var (exitCode, _, error) = await RunAsync(from: "6:21", to: "40:1", apply: false, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitError, exitCode);
+        Assert.Contains("Line 40 is past the end of the file", error);
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject()

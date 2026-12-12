@@ -33,6 +33,11 @@ public static class Ranges
 
     public static int ToOffset(SourceText text, Position position)
     {
+        if (position.Line > text.Lines.Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(position), $"Line {position.Line} is past the end of the file, which has {text.Lines.Count} lines.");
+        }
+
         var line = text.Lines[position.Line - 1];
         var offset = line.Start;
         for (var scalars = 1; scalars < position.Column; scalars++)
