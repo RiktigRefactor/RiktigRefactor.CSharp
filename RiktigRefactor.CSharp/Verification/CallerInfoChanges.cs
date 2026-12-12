@@ -206,12 +206,20 @@ public static class CallerInfoChanges
         IForEachLoopOperation { Syntax: CommonForEachStatementSyntax forEach } => MethodsOfForEach(model.GetForEachStatementInfo(forEach)),
         IUsingOperation usingStatement => DisposeMethods(model, usingStatement.Syntax.SpanStart, usingStatement.Resources),
         IUsingDeclarationOperation usingDeclaration => DisposeMethods(model, usingDeclaration.Syntax.SpanStart, usingDeclaration.DeclarationGroup),
+        ISpreadOperation { Operand.Type: { } spread } => EnumeratorMethods(model, operation.Syntax.SpanStart, spread),
         ICollectionExpressionOperation { Type: { } type } collection => MethodsNamed(model, collection.Syntax.SpanStart, type, "Add").Concat(collection.ConstructMethod is { } construct ? [construct] : []),
         _ => [],
     };
 
     static IEnumerable<IMethodSymbol> MethodsOfForEach(ForEachStatementInfo info)
         => new[] { info.GetEnumeratorMethod, info.MoveNextMethod, info.CurrentProperty?.GetMethod, info.DisposeMethod }.OfType<IMethodSymbol>();
+
+    /// <summary>The methods of the enumerators of <paramref name="type"/>, which the operation tree of a spread element does not name.</summary>
+    static IEnumerable<IMethodSymbol> EnumeratorMethods(SemanticModel model, int position, ITypeSymbol type)
+        => MethodsNamed(model, position, type, "GetEnumerator")
+            .SelectMany(getEnumerator => MethodsNamed(model, position, getEnumerator.ReturnType, "MoveNext")
+                .Concat(MethodsNamed(model, position, getEnumerator.ReturnType, "Dispose"))
+                .Prepend(getEnumerator));
 
     static IEnumerable<IMethodSymbol> DisposeMethods(SemanticModel model, int position, IOperation resources)
     {

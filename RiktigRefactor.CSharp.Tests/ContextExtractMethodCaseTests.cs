@@ -62,6 +62,16 @@ public class ContextExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler calls the enumerator's `Dispose` after it spreads the elements, with no call in the code, and would pass the new method's name.
+    [Fact]
+    [Spec("C# spec §12.8.25 Collection expressions")]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerMemberNameOfSpreadDispose()
+        => ExtractMethodCase.InDirectory("context/caller-member-name-of-spread-dispose")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The compiler calls a ref struct's `Dispose` at the end of `using`, with no call in the code, and would pass the new method's name.
     [Fact]
     [Spec("C# spec §13.14 The using statement")]
