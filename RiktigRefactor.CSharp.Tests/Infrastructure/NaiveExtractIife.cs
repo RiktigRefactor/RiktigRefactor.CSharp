@@ -21,6 +21,6 @@ public static class NaiveExtractIife
         var plan = ExtractionPlanner.Plan(model!, selection, CancellationToken.None) ?? throw new InvalidOperationException("No data flow for the selection.");
         var fallbackType = selection.Expression is { } expression ? model!.GetTypeInfo(expression).ConvertedType ?? model!.Compilation.ObjectType : null;
         var iife = IifeWriter.Write(model!, text, plan, fallbackType) ?? throw new InvalidOperationException("Too many variables.");
-        return document.WithText(text.WithChanges(new TextChange(iife.ReplacedSpan, iife.NewText))).Project.Solution;
+        return document.WithText(text.WithChanges(iife.Changes)).Project.Solution;
     }
 }

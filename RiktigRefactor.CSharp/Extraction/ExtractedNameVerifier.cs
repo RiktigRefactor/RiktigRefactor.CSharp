@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Re-binds the document after extraction and checks that every name binds as before:
-/// variables from outside bind to the lambda's parameters or locals, and everything else to the same declaration.
+/// variables from outside bind to the function's parameters or locals, type parameters that the function declares again to those, and everything else to the same declaration.
 /// For an expression, also checks that its type, conversion, and every enclosing expression's type and symbol are unchanged.
 /// </summary>
 public class ExtractedNameVerifier
@@ -82,6 +82,13 @@ public class ExtractedNameVerifier
             return IsVariableDeclaredIn(newSymbol, oldSymbol.Name, this._text.DeclarationsSpan);
         }
 
+        if (isInsideSelection && IsRepeatedInFunction(oldSymbol))
+        {
+            return newSymbol.Kind == oldSymbol.Kind
+                && newSymbol.Name == oldSymbol.Name
+                && newSymbol.Locations.Any(location => location.SourceTree == this._newModel.SyntaxTree && this._text.DeclarationsSpan.Contains(location.SourceSpan));
+        }
+
         if (!isInsideSelection && this._variablesDeclaredInSelectionAndUsedAfter.Contains(oldSymbol))
         {
             return IsVariableDeclaredIn(newSymbol, oldSymbol.Name, this._text.CallSiteDeclarationsSpan);
@@ -108,6 +115,9 @@ public class ExtractedNameVerifier
         return SymbolIdentity.Describe(this._oldSolution, oldSymbol) == SymbolIdentity.Describe(this._newSolution, newSymbol);
     }
 
+    bool IsRepeatedInFunction(ISymbol oldSymbol)
+        => oldSymbol.Locations.Any(location => location.SourceTree == this._oldModel.SyntaxTree && this._text.DeclarationsRepeatedInFunction.ContainsKey(location.SourceSpan.Start));
+
     bool IsVariableDeclaredIn(ISymbol symbol, string name, Microsoft.CodeAnalysis.Text.TextSpan span)
         => symbol is IParameterSymbol or ILocalSymbol
             && symbol.Name == name
@@ -121,14 +131,14 @@ public class ExtractedNameVerifier
         }
 
         var newRoot = this._newModel.SyntaxTree.GetRoot(cancellationToken);
-        var newSpan = new Microsoft.CodeAnalysis.Text.TextSpan(this._text.ReplacedSpan.Start, this._text.NewText.Length);
+        var newSpan = this._text.CallSpan;
         var newExpression = newRoot.FindNode(newSpan, getInnermostNodeForTie: true)
             .AncestorsAndSelf()
             .OfType<InvocationExpressionSyntax>()
             .FirstOrDefault(node => node.Span == newSpan);
         if (newExpression is null)
         {
-            return "The lambda call could not be found after the change.";
+            return "The call could not be found after the change.";
         }
 
         SyntaxNode oldNode = oldExpression;
@@ -157,10 +167,10 @@ public class ExtractedNameVerifier
         }
     }
 
-    /// <summary>Roslyn reports the symbol of the expression inside parentheses or <c>checked(...)</c> as theirs, and that expression is the selection, now a delegate invocation.</summary>
+    /// <summary>Roslyn reports the symbol of the expression inside parentheses or <c>checked(...)</c> as theirs, and that expression is the selection, now a call.</summary>
     static bool MirrorsItsOperand(SyntaxNode node) => node is ParenthesizedExpressionSyntax or CheckedExpressionSyntax;
 
-    /// <param name="includeSymbol">False for the selected expression itself, which becomes a delegate invocation.</param>
+    /// <param name="includeSymbol">False for the selected expression itself, which becomes a call.</param>
     static string Describe(SemanticModel model, SyntaxNode node, bool includeSymbol, CancellationToken cancellationToken)
     {
         var typeInfo = model.GetTypeInfo(node, cancellationToken);

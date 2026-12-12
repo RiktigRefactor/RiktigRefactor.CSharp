@@ -1,0 +1,92 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+namespace RiktigRefactor.CSharp.Extraction;
+
+/// <summary>The text every form of extracted function shares: how variables are named, returned and assigned at the call, and how the selection's own text is edited.</summary>
+public static class ExtractedCodeText
+{
+    public static readonly SymbolDisplayFormat TypeFormat = SymbolDisplayFormat.MinimallyQualifiedFormat
+        .AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+
+    public static string Escape(string name) => SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None ? name : "@" + name;
+
+    /// <summary>The type the function returns for statements: nothing, the one returned variable's type, or a tuple of them.</summary>
+    public static ITypeSymbol? ReturnedType(Compilation compilation, ExtractionPlan plan) => plan.VariablesReturned switch
+    {
+        [] => null,
+        [var single] => ExtractionPlan.TypeOf(single),
+        var several => compilation.CreateTupleTypeSymbol(
+            [.. several.Select(ExtractionPlan.TypeOf)],
+            elementNullableAnnotations: [.. several.Select(variable => ExtractionPlan.TypeOf(variable).NullableAnnotation)]),
+    };
+
+    /// <summary>What the call's result is assigned to, ending with <c>=</c>: the returned variables, declared there when the selection declared them.</summary>
+    public static string Assignment(ExtractionPlan plan, Func<ITypeSymbol, string> display)
+    {
+        string Target(ISymbol variable) => plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)
+            ? $"{display(ExtractionPlan.TypeOf(variable))} {Escape(variable.Name)}"
+            : Escape(variable.Name);
+
+        return plan.VariablesReturned switch
+        {
+            [] => string.Empty,
+            [var single] => $"{Target(single)} = ",
+            var several => $"({string.Join(", ", several.Select(Target))}) = ",
+        };
+    }
+
+    public static string? ReturnStatement(ExtractionPlan plan) => plan.VariablesReturned switch
+    {
+        [] => null,
+        [var single] => $"return {Escape(single.Name)};",
+        var several => $"return ({string.Join(", ", several.Select(variable => Escape(variable.Name)))});",
+    };
+
+    /// <param name="edits">Edits with offsets relative to the start of <paramref name="selectedText"/>.</param>
+    public static string ApplyRelative(string selectedText, IReadOnlyList<SelectionEdit> edits)
+    {
+        var result = selectedText;
+        foreach (var edit in edits.OrderByDescending(edit => edit.Start))
+        {
+            result = result.Remove(edit.Start, edit.RemovedLength).Insert(edit.Start, edit.Replacement);
+        }
+
+        return result;
+    }
+
+    /// <summary>Offsets of the starts of every non-blank line after the first.</summary>
+    public static IEnumerable<int> LineStartsAfterTheFirst(string selectedText)
+    {
+        for (var index = 0; index < selectedText.Length; index++)
+        {
+            var isLineStart = selectedText[index] == '\n';
+            var next = index + 1;
+            if (isLineStart && next < selectedText.Length && selectedText[next] is not ('\r' or '\n'))
+            {
+                yield return next;
+            }
+        }
+    }
+
+    /// <summary>Indenting a line inside a multi-line string would change the string, so such selections keep their indentation.</summary>
+    public static bool HasMultiLineLiteral(ExtractionPlan plan)
+        => plan.Selection.TopLevelNodes
+            .SelectMany(node => node.DescendantTokens())
+            .Any(token => token.Text.Contains('\n', StringComparison.Ordinal) && !token.IsKind(SyntaxKind.XmlTextLiteralNewLineToken));
+
+    public static string NewLineAt(SourceText text, int position)
+    {
+        var line = text.Lines.GetLineFromPosition(position);
+        var lineBreak = text.ToString(TextSpan.FromBounds(line.End, line.EndIncludingLineBreak));
+        return lineBreak.Length > 0 ? lineBreak : Environment.NewLine;
+    }
+
+    public static string IndentationAt(SourceText text, int position)
+    {
+        var line = text.Lines.GetLineFromPosition(position);
+        var lineText = text.ToString(line.Span);
+        return lineText[..(lineText.Length - lineText.TrimStart().Length)];
+    }
+}

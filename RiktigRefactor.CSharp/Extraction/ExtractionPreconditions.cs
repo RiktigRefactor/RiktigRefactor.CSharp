@@ -8,28 +8,31 @@ using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Extraction;
 
-/// <summary>The conditions under which wrapping the selection in a static lambda is known to keep behavior.</summary>
+/// <summary>The conditions under which running the selection in a function that is called where the selection was, with its variables copied in and out, is known to keep behavior.</summary>
 public static class ExtractionPreconditions
 {
-    const int MaxDelegateParameters = 16;
-
-    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
-        => FindSyntaxProblem(plan.Selection)
-            ?? FindContextProblem(model, plan.Selection, cancellationToken)
-            ?? FindControlFlowProblem(model, plan.Selection)
-            ?? FindThisProblem(plan)
-            ?? FindExpressionProblem(model, plan, cancellationToken)
-            ?? FindStatementProblem(plan)
-            ?? FindVariableProblem(model, plan, cancellationToken)
-            ?? FindComparableDelegate(model, plan, cancellationToken)
-            ?? FindUnmovableOperation(model, plan, cancellationToken);
+    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+        => FindSyntaxProblem(plan.Selection, form)
+            ?? FindContextProblem(model, plan.Selection, form, cancellationToken)
+            ?? FindControlFlowProblem(model, plan.Selection, form)
+            ?? FindThisProblem(plan, form)
+            ?? FindExpressionProblem(model, plan, form, cancellationToken)
+            ?? FindStatementProblem(plan, form)
+            ?? FindVariableProblem(model, plan, form, cancellationToken)
+            ?? FindComparableDelegate(model, plan, form, cancellationToken)
+            ?? FindUnmovableOperation(model, plan, form, cancellationToken);
 
     /// <summary>
     /// The delegate of a lambda that uses only `this` is equal to another made by the same code, which unsubscribing an event relies on.
     /// In the extracted lambda it would capture the `@this` parameter, and each call has its own.
     /// </summary>
-    static RefusalReason? FindComparableDelegate(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindComparableDelegate(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
+        if (!form.PassesThisAsParameter)
+        {
+            return null;
+        }
+
         var lambda = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken)
             .OfType<IInstanceReferenceOperation>()
             .Where(reference => reference.ReferenceKind == InstanceReferenceKind.ContainingTypeInstance)
@@ -55,16 +58,16 @@ public static class ExtractionPreconditions
     }
 
     /// <summary>The last check, so that everything with a more specific reason is refused with that one.</summary>
-    static RefusalReason? FindUnmovableOperation(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindUnmovableOperation(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
         var meaningless = plan.Selection.TopLevelNodes.FirstOrDefault(node => model.GetOperation(node, cancellationToken) is null);
         var unmovable = meaningless ?? MovableOperations.FindUnmovable(ExtractionPlanner.Operations(model, plan.Selection, cancellationToken))?.Syntax;
         return unmovable is null
             ? null
-            : Refuse(RefusalCodes.UnsupportedConstruct, $"`{Truncate(unmovable)}` may mean something else in a lambda.", unmovable, null);
+            : Refuse(RefusalCodes.UnsupportedConstruct, $"`{Truncate(unmovable)}` may mean something else in a {form.Noun}.", unmovable, null);
     }
 
-    static RefusalReason? FindSyntaxProblem(SelectedCode selection)
+    static RefusalReason? FindSyntaxProblem(SelectedCode selection, ExtractionForm form)
     {
         var nodes = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf()).ToList();
         var directive = selection.TopLevelNodes
@@ -77,35 +80,35 @@ public static class ExtractionPreconditions
 
         if (FindConditionalCompilationAround(selection.TopLevelNodes.First()) is { } conditional)
         {
-            return Refuse(RefusalCodes.PreprocessorRegion, "The method around the selection is partly compiled conditionally, so in another configuration it may use variables that the lambda would not return.", conditional, "Extract the selection into a method without `#if` first.");
+            return Refuse(RefusalCodes.PreprocessorRegion, $"The method around the selection is partly compiled conditionally, so in another configuration it may use variables that the {form.Noun} would not return.", conditional, "Extract the selection into a method without `#if` first.");
         }
 
-        if (nodes.OfType<BaseExpressionSyntax>().FirstOrDefault() is { } baseAccess)
+        if (form.PassesThisAsParameter && nodes.OfType<BaseExpressionSyntax>().FirstOrDefault() is { } baseAccess)
         {
             return Refuse(RefusalCodes.BaseAccess, "The selection uses `base`, which a static lambda can't.", baseAccess, "Shrink the selection to exclude the `base` access.");
         }
 
         if (nodes.FirstOrDefault(IsUnsafeOrRefOnly) is { } unsafeNode)
         {
-            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection uses `{Truncate(unsafeNode)}`, which can't move into a lambda safely.", unsafeNode, null);
+            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection uses `{Truncate(unsafeNode)}`, which can't move into a {form.Noun} safely.", unsafeNode, null);
         }
 
         var outsideNestedFunctions = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf(descendIntoChildren: child => !IsFunction(child) || child == node)).ToList();
         if (outsideNestedFunctions.FirstOrDefault(IsAwait) is { } awaitNode)
         {
-            return Refuse(RefusalCodes.ContainsAwait, "The selection contains `await`, which a non-async lambda can't.", awaitNode, null);
+            return Refuse(RefusalCodes.ContainsAwait, $"The selection contains `await`, which a {form.Noun} that is not async can't.", awaitNode, null);
         }
 
         var jump = outsideNestedFunctions.FirstOrDefault(node => node is YieldStatementSyntax or LabeledStatementSyntax || node.IsKind(SyntaxKind.GotoStatement));
         if (jump is not null)
         {
-            return Refuse(RefusalCodes.NonLocalControlFlow, $"The selection contains `{Truncate(jump)}`, which can't move into a lambda.", jump, null);
+            return Refuse(RefusalCodes.NonLocalControlFlow, $"The selection contains `{Truncate(jump)}`, which can't move into a {form.Noun}.", jump, null);
         }
 
         return null;
     }
 
-    /// <summary>The code around the selection decides which variables the lambda returns, so all of that code must be visible.</summary>
+    /// <summary>The code around the selection decides which variables the extracted function returns, so all of that code must be visible.</summary>
     static SyntaxNode? FindConditionalCompilationAround(SyntaxNode node)
         => OutermostFunctionAround(node).DescendantTrivia(descendIntoTrivia: true)
             .Select(trivia => trivia.GetStructure())
@@ -115,7 +118,7 @@ public static class ExtractionPreconditions
     static SyntaxNode OutermostFunctionAround(SyntaxNode node)
         => node.Ancestors().FirstOrDefault(ancestor => ancestor is MemberDeclarationSyntax and not GlobalStatementSyntax) ?? node.SyntaxTree.GetRoot();
 
-    static RefusalReason? FindContextProblem(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
+    static RefusalReason? FindContextProblem(SemanticModel model, SelectedCode selection, ExtractionForm form, CancellationToken cancellationToken)
     {
         var first = selection.TopLevelNodes.First();
         foreach (var ancestor in first.Ancestors())
@@ -126,14 +129,14 @@ public static class ExtractionPreconditions
             {
                 return Refuse(
                     RefusalCodes.ExpressionTreeOrQuery,
-                    "The selection is inside a query expression or an expression tree, where a lambda call would change what the query or tree contains.",
+                    $"The selection is inside a query expression or an expression tree, where a {form.Noun} call would change what the query or tree contains.",
                     ancestor,
                     "Select the whole query or expression tree lambda instead.");
             }
 
-            if (!CanHoldLambdaCall(ancestor))
+            if (!CanHoldCall(ancestor))
             {
-                return Refuse(RefusalCodes.UnsupportedConstruct, $"The selection is part of `{Truncate(ancestor)}`, which may not allow a lambda call, or treat it differently.", ancestor, null);
+                return Refuse(RefusalCodes.UnsupportedConstruct, $"The selection is part of `{Truncate(ancestor)}`, which may not allow a {form.Noun} call, or treat it differently.", ancestor, null);
             }
         }
 
@@ -141,7 +144,7 @@ public static class ExtractionPreconditions
     }
 
     /// <summary>The code in which a call runs exactly when and as often as any other expression or statement in its place.</summary>
-    static bool CanHoldLambdaCall(SyntaxNode node) => node switch
+    static bool CanHoldCall(SyntaxNode node) => node switch
     {
         StatementSyntax or ExpressionSyntax or MemberDeclarationSyntax or CompilationUnitSyntax => true,
         AccessorDeclarationSyntax or AccessorListSyntax or ArrowExpressionClauseSyntax or ConstructorInitializerSyntax or PrimaryConstructorBaseTypeSyntax or BaseListSyntax => true,
@@ -152,7 +155,7 @@ public static class ExtractionPreconditions
         _ => false,
     };
 
-    static RefusalReason? FindControlFlowProblem(SemanticModel model, SelectedCode selection)
+    static RefusalReason? FindControlFlowProblem(SemanticModel model, SelectedCode selection, ExtractionForm form)
     {
         if (selection.IsExpression)
         {
@@ -169,7 +172,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.NonLocalControlFlow,
-                $"`{Truncate(exit)}` leaves the selection, which it could not do from inside a lambda.",
+                $"`{Truncate(exit)}` leaves the selection, which it could not do from inside a {form.Noun}.",
                 exit,
                 "Shrink the selection to exclude it, or restructure the code so control leaves only at the end.");
         }
@@ -182,8 +185,13 @@ public static class ExtractionPreconditions
         return null;
     }
 
-    static RefusalReason? FindThisProblem(ExtractionPlan plan)
+    static RefusalReason? FindThisProblem(ExtractionPlan plan, ExtractionForm form)
     {
+        if (!form.PassesThisAsParameter)
+        {
+            return null;
+        }
+
         if (plan.UnrewritableThisUses is [var unrewritable, ..])
         {
             return Refuse(RefusalCodes.ThisNotRewritable, $"`{Truncate(unrewritable)}` uses `this` in a way that can't be passed to a static lambda.", unrewritable, null);
@@ -201,7 +209,7 @@ public static class ExtractionPreconditions
         return null;
     }
 
-    static RefusalReason? FindExpressionProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindExpressionProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
         if (plan.Selection.Expression is not { } expression)
         {
@@ -210,7 +218,7 @@ public static class ExtractionPreconditions
 
         if (IsNotAValue(model, expression, cancellationToken))
         {
-            return Refuse(RefusalCodes.InvalidSelection, $"`{Truncate(expression)}` is not a value that a lambda could return.", expression, null);
+            return Refuse(RefusalCodes.InvalidSelection, $"`{Truncate(expression)}` is not a value that a {form.Noun} could return.", expression, null);
         }
 
         var operation = model.GetOperation(expression, cancellationToken);
@@ -218,7 +226,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.SelectionIsVariable,
-                $"`{Truncate(expression)}` denotes a variable; a lambda would return a copy of its value instead.",
+                $"`{Truncate(expression)}` denotes a variable; a {form.Noun} would return a copy of its value instead.",
                 expression,
                 "Select a larger expression.");
         }
@@ -227,7 +235,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
-                $"`{Truncate(expression)}` is a constant, which converts and combines in ways that the value a lambda returns doesn't.",
+                $"`{Truncate(expression)}` is a constant, which converts and combines in ways that the value a {form.Noun} returns doesn't.",
                 expression,
                 "Select a larger expression.");
         }
@@ -236,7 +244,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.ExpressionWritesVariable,
-                $"The expression assigns `{written.Name}`, which the lambda would only change in its own copy.",
+                $"The expression assigns `{written.Name}`, which the {form.Noun} would only change in its own copy.",
                 expression,
                 "Select whole statements instead, so the new value can be returned.");
         }
@@ -251,20 +259,20 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
-                $"The meaning of `{Truncate(expression)}` depends on where it is used, so returning it from a lambda could change it.",
+                $"The meaning of `{Truncate(expression)}` depends on where it is used, so returning it from a {form.Noun} could change it.",
                 expression,
                 "Select a larger expression.");
         }
 
         if (UnnameableTypePart(typeInfo.Type) is { } unnameable)
         {
-            return Refuse(RefusalCodes.TypeNotNameable, $"The expression's type `{unnameable.ToDisplayString()}` can't be written as a delegate type argument.", expression, null);
+            return Refuse(RefusalCodes.TypeNotNameable, $"The expression's type `{unnameable.ToDisplayString()}` can't be written as the type a {form.Noun} returns.", expression, null);
         }
 
         return null;
     }
 
-    static RefusalReason? FindStatementProblem(ExtractionPlan plan)
+    static RefusalReason? FindStatementProblem(ExtractionPlan plan, ExtractionForm form)
     {
         var selection = plan.Selection;
         if (selection.IsExpression)
@@ -277,14 +285,14 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.DisposalWouldMove,
-                "A `using` declaration in the selection would be disposed at the end of the lambda instead of the end of its block.",
+                $"A `using` declaration in the selection would be disposed at the end of the {form.Noun} instead of the end of its block.",
                 usingDeclaration,
                 "Extend the selection to the end of the block, or use a `using` statement.");
         }
 
         if (plan.VariablesDeclaredInSelectionAndReturned.FirstOrDefault(variable => variable is ILocalSymbol { IsConst: true }) is { } constant)
         {
-            return Refuse(RefusalCodes.DeclarationEscapes, $"The constant `{constant.Name}` is declared in the selection and used after it, and the lambda can't return a constant.", selection.Statements[0], null);
+            return Refuse(RefusalCodes.DeclarationEscapes, $"The constant `{constant.Name}` is declared in the selection and used after it, and the {form.Noun} can't return a constant.", selection.Statements[0], null);
         }
 
         var assignedOnExit = plan.DataFlow.DefinitelyAssignedOnExit.ToHashSet(SymbolEqualityComparer.Default);
@@ -292,7 +300,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.DeclarationEscapes,
-                $"`{unassigned.Name}` is declared in the selection and used after it, but is not definitely assigned at its end, so the lambda can't return it.",
+                $"`{unassigned.Name}` is declared in the selection and used after it, but is not definitely assigned at its end, so the {form.Noun} can't return it.",
                 selection.Statements[0],
                 null);
         }
@@ -304,7 +312,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.WritesLostOnException,
-                $"The selection assigns `{writesOutside[0].Name}`, which is read elsewhere. Inside a `try`, an exception thrown after that assignment would lose it, because the lambda returns new values only when it completes.",
+                $"The selection assigns `{writesOutside[0].Name}`, which is read elsewhere. Inside a `try`, an exception thrown after that assignment would lose it, because the {form.Noun} returns new values only when it completes.",
                 selection.Statements[0],
                 null);
         }
@@ -312,7 +320,7 @@ public static class ExtractionPreconditions
         return null;
     }
 
-    static RefusalReason? FindVariableProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
+    static RefusalReason? FindVariableProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
         var at = plan.Selection.TopLevelNodes.First();
         var captured = plan.DataFlow.CapturedInside.Concat(plan.DataFlow.CapturedOutside).ToHashSet(SymbolEqualityComparer.Default);
@@ -321,12 +329,12 @@ public static class ExtractionPreconditions
         {
             if (variable is not (ILocalSymbol or IParameterSymbol))
             {
-                return Refuse(RefusalCodes.ExpressionTreeOrQuery, $"`{variable.Name}` is not a local or parameter, so it can't be passed to a lambda.", at, null);
+                return Refuse(RefusalCodes.ExpressionTreeOrQuery, $"`{variable.Name}` is not a local or parameter, so it can't be passed to a {form.Noun}.", at, null);
             }
 
             if (variable is ILocalSymbol { RefKind: not RefKind.None } or IParameterSymbol { RefKind: not RefKind.None } or ILocalSymbol { IsFixed: true })
             {
-                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` is a reference to another variable; a lambda would copy its value instead.", at, null);
+                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` is a reference to another variable; a {form.Noun} would copy its value instead.", at, null);
             }
 
             if (captured.Contains(variable) || IsPrimaryConstructorParameter(variable))
@@ -340,13 +348,13 @@ public static class ExtractionPreconditions
 
             if (addressTaken.Contains(variable))
             {
-                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the lambda's copy.", at, null);
+                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the {form.Noun}'s copy.", at, null);
             }
 
             if (UnnameableTypePart(ExtractionPlan.TypeOf(variable)) is { } unnameable)
             {
                 var code = IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
-                return Refuse(code, $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a lambda.", at, null);
+                return Refuse(code, $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a {form.Noun}.", at, null);
             }
         }
 
@@ -354,16 +362,15 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.StructMutationPossible,
-                $"`{Truncate(mutation)}` may change a struct that the lambda would only have a copy of.",
+                $"`{Truncate(mutation)}` may change a struct that the {form.Noun} would only have a copy of.",
                 mutation,
                 null);
         }
 
-        var parameterCount = plan.VariablesPassedIn.Count + (plan.InstanceType is null ? 0 : 1);
-        var needsReturnSlot = plan.Selection.IsExpression || plan.VariablesReturned.Count > 0;
-        if (parameterCount > MaxDelegateParameters || (parameterCount == MaxDelegateParameters + 1 && needsReturnSlot))
+        var parameterCount = plan.VariablesPassedIn.Count + (form.PassesThisAsParameter && plan.InstanceType is not null ? 1 : 0);
+        if (form.MaxParameters is { } maxParameters && parameterCount > maxParameters)
         {
-            return Refuse(RefusalCodes.TooManyVariables, $"The lambda would need {parameterCount} parameters; `Func` and `Action` allow at most {MaxDelegateParameters}.", at, "Select less code.");
+            return Refuse(RefusalCodes.TooManyVariables, $"The {form.Noun} would need {parameterCount} parameters; `Func` and `Action` allow at most {maxParameters}.", at, "Select less code.");
         }
 
         return null;
@@ -371,7 +378,7 @@ public static class ExtractionPreconditions
 
     /// <summary>
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
-    /// The lambda would change only its copy, and not return it.
+    /// The extracted function would change only its copy, and not return it.
     /// </summary>
     static SyntaxNode? FindPossibleStructMutation(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
@@ -397,7 +404,7 @@ public static class ExtractionPreconditions
         return null;
     }
 
-    /// <summary>Code that can change readonly fields. In a lambda inside it they are readonly, so calling a member of one calls it on a copy.</summary>
+    /// <summary>Code that can change readonly fields. In a lambda inside it, and in any method it calls, they are readonly, so calling a member of one calls it on a copy.</summary>
     static bool IsInitializing(ISymbol? member)
         => member is IFieldSymbol or IPropertySymbol or IMethodSymbol { MethodKind: MethodKind.Constructor or MethodKind.StaticConstructor } or IMethodSymbol { IsInitOnly: true };
 
