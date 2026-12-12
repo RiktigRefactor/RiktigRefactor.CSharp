@@ -92,6 +92,15 @@ public static class MethodName
             };
         }
 
+        if (await FindStringEqualToAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } literal)
+        {
+            return new RefusalReason(
+                RefusalCodes.StringNamesSymbol,
+                $"A string equals `{name}`, and reflection that looks a method up by it would find the new method.",
+                Ranges.FromLocation(literal),
+                $"Choose another name than `{name}`.");
+        }
+
         return await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
             ? new RefusalReason(
                 RefusalCodes.PreprocessorRegion,
@@ -100,6 +109,24 @@ public static class MethodName
                 "Choose another name.")
             : null;
     }
+
+    static async Task<Location?> FindStringEqualToAsync(Solution solution, string name, CancellationToken cancellationToken)
+    {
+        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        {
+            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+            var literal = root?.DescendantTokens().FirstOrDefault(token => IsStringLiteral(token) && token.ValueText == name) ?? default;
+            if (literal != default)
+            {
+                return literal.GetLocation();
+            }
+        }
+
+        return null;
+    }
+
+    static bool IsStringLiteral(SyntaxToken token) => token.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.SingleLineRawStringLiteralToken or SyntaxKind.MultiLineRawStringLiteralToken
+        or SyntaxKind.Utf8StringLiteralToken or SyntaxKind.Utf8SingleLineRawStringLiteralToken or SyntaxKind.Utf8MultiLineRawStringLiteralToken;
 
     static string RootNamespace(INamedTypeSymbol type)
     {

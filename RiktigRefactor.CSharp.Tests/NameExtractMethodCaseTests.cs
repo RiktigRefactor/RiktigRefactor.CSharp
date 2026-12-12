@@ -206,12 +206,15 @@ public class NameExtractMethodCaseTests
             .ExpectRefusal("name-collision")
             .RunAsync();
 
-    // A string is not a name.
+    // Reflection can look a method up by a string, and would find the new one.
     [Fact]
     [Spec("C# spec §6.4.5.6 String literals")]
+    [Spec(".NET API System.Type.GetMethod")]
     public Task NameInString()
         => ExtractMethodCase.InDirectory("name/name-in-string")
             .Named("Scale")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
             .RunAsync();
 
     // The name is used only where a private method is not visible, so nothing there can come to mean it.

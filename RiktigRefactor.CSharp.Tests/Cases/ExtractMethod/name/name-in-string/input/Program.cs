@@ -1,3 +1,5 @@
+using System.Reflection;
+
 class Program
 {
     static int Twice(int value)
@@ -7,10 +9,10 @@ class Program
 
     static void Main()
     {
-        var text = "Scale";
-        if (Twice(4) != 8 || text.Length != 5)
+        var scale = typeof(Program).GetMethod("Scale", BindingFlags.NonPublic | BindingFlags.Static);
+        if (Twice(4) != 8 || scale is not null)
         {
-            throw new System.Exception("The result should be 8.");
+            throw new System.Exception("The result should be 8, and Program should have no method named Scale.");
         }
     }
 }
