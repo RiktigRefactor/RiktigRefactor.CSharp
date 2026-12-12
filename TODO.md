@@ -2,9 +2,8 @@
 
 ## Remaining work
 
-- Performance benchmark (`perf/`): add the 100k project.
-  Rename refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` (`conditional-source-file`: OpenRA, NServiceBus), and nearly everything in a multi-target project (Polly, Humanizer, NodaTime, Serilog).
-  Find a single-target project of about 100,000 lines, or relax the refusal.
+- Rename refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` (`conditional-source-file`: OpenRA, NServiceBus), and nearly everything in a multi-target project (Polly, Humanizer, NodaTime, Serilog).
+  A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, primary constructor parameters, and closures that only read a variable that never changes.
