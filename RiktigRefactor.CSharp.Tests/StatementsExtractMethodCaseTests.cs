@@ -71,6 +71,13 @@ public class StatementsExtractMethodCaseTests
     public Task UnbracedIfBody()
         => ExtractMethodCase.InDirectory("statements/unbraced-if-body").RunAsync();
 
+    // A pattern variable in an unbraced body is scoped to that statement, so it moves with it, and the call declares none.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    [Spec("C# spec §7.7.1 Scopes")]
+    public Task UnbracedIfBodyWithPatternVariable()
+        => ExtractMethodCase.InDirectory("statements/unbraced-if-body-with-pattern-variable").RunAsync();
+
     // The call runs once for each time the loop ran its body.
     [Fact]
     [Spec("C# spec §13.9.4 The for statement")]

@@ -164,8 +164,15 @@ public class ExtractedOperationVerifier
             newRoots,
             this._outsideBefore,
             this._outsideAfter,
-            (root, isOld) => FlattenAround(root, operation => isOld ? selected.Contains(operation) : operation == replacementOperation));
+            (root, isOld) => FlattenAround(root, operation => isOld ? IsSelectedOrScopeOfSelected(operation, selected) : operation == replacementOperation));
     }
+
+    /// <summary>
+    /// An embedded statement that is not a block, such as the body of an `if`, is the scope of the variables it declares, which the compiler gives an implicit block of its own.
+    /// When the statement is selected, those variables move with it, and the call that replaces it declares none, so it has no such block.
+    /// </summary>
+    static bool IsSelectedOrScopeOfSelected(IOperation operation, List<IOperation?> selected)
+        => selected.Contains(operation) || (operation is IBlockOperation { IsImplicit: true, Operations: [var only] } && selected.Contains(only));
 
     /// <summary>The operations of <paramref name="operation"/> without those that <paramref name="isReplaced"/> finds and everything in them.</summary>
     static IEnumerable<IOperation> FlattenAround(IOperation operation, Func<IOperation, bool> isReplaced)
