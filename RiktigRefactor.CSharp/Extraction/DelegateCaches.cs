@@ -49,6 +49,27 @@ public static class DelegateCaches
     }
 
     /// <summary>
+    /// The compiler keeps the delegates of the lambdas that capture nothing in a generic method in an object for that method alone, their <c>Target</c>,
+    /// so a lambda in the new method would no longer share it with the lambdas left in &lt;paramref name="member"/&gt;.
+    /// </summary>
+    /// <param name="isGeneric">True when the new method declares type parameters of the methods around the selection again.</param>
+    public static RefusalReason? FindLambdaSharedWithTheMember(SemanticModel model, ExtractionPlan plan, MemberDeclarationSyntax member, bool isGeneric, CancellationToken cancellationToken)
+    {
+        if (!isGeneric)
+        {
+            return null;
+        }
+
+        var selected = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken).FirstOrDefault(operation => operation is IAnonymousFunctionOperation);
+        var isAnotherOutside = member.DescendantNodes().Any(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax && !plan.Selection.Span.Contains(node.Span) && !node.Span.Contains(plan.Selection.Span));
+        return selected is not null && isAnotherOutside
+            ? Refuse(
+                $"`{Truncate(selected.Syntax)}` is in a generic method, where the compiler keeps the delegates of lambdas in an object for that method alone, which the lambdas outside the selection would no longer share.",
+                selected.Syntax)
+            : null;
+    }
+
+    /// <summary>
     /// Code that initializes a type, which runs once, makes a new delegate each time it converts a lambda or method group.
     /// In a new function the compiler may make it once and reuse it.
     /// </summary>

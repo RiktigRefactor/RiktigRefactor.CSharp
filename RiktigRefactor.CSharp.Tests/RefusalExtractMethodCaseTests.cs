@@ -511,6 +511,16 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("initialization-order")
             .RunAsync();
 
+    // The compiler keeps the lambdas of a generic method in an object for that method alone, the `Target` of their delegates.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    public Task LambdaSharedInGenericMethod()
+        => ExtractMethodCase.InDirectory("refuse/lambda-shared-in-generic-method")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A static constructor makes a new delegate each time, but a method keeps the one it makes.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]
