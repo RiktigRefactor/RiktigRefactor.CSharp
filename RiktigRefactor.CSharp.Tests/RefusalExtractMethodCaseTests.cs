@@ -72,6 +72,26 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("invalid-selection")
             .RunAsync();
 
+    // Jumping back to the declaration assigns the same `limit` again, which the deferred query would not see in the method's copy.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedVariableDeclaredAgainByGoto()
+        => ExtractMethodCase.InDirectory("refuse/captured-variable-declared-again-by-goto")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `limit` never changes, but the lambda in the method would capture the method's copy, in another object than the one `below` captures.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    public Task CapturedVariableNeverChangedByStoredLambda()
+        => ExtractMethodCase.InDirectory("refuse/captured-variable-never-changed-by-stored-lambda")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Calling the local function reads and writes `total`, which it captures.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

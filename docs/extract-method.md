@@ -44,7 +44,7 @@ A compiler warning that the change still adds, such as for a nullable value type
 
 ## What is refused
 
-Everything that Extract Non-capturing Lambda / IIFE refuses is refused with the same code, except `base`, `this` of a struct, and a variable named `@this`.
+Everything that Extract Non-capturing Lambda / IIFE refuses is refused with the same code, except `base`, `this` of a struct, a variable named `@this`, and a captured variable that is only read and assigned only where it is declared, unless a lambda in the selection that LINQ to Objects does not take captures it.
 Extract Method also refuses:
 
 | Code | Refused when |

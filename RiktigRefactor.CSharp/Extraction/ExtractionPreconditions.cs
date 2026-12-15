@@ -340,7 +340,8 @@ public static class ExtractionPreconditions
                 return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` is a reference to another variable; a {form.Noun} would copy its value instead.", at, null);
             }
 
-            if (captured.Contains(variable) || IsPrimaryConstructorParameter(variable))
+            var isCopyOfCapturedVariableTheSame = form.PassesCapturedVariablesThatNeverChange && NeverChangesAndOnlyLinqCapturesItInside(model, plan, variable, cancellationToken);
+            if ((captured.Contains(variable) && !isCopyOfCapturedVariableTheSame) || IsPrimaryConstructorParameter(variable))
             {
                 return Refuse(
                     RefusalCodes.CapturedVariable,
@@ -377,6 +378,49 @@ public static class ExtractionPreconditions
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// A variable that is only read, and assigned only where it is declared, before the selection, has the same value in the function's copy as everywhere else while the copy exists,
+    /// so code that captures it can't see the difference.
+    /// Without `goto`, a declaration runs once for each time its block or `switch` is entered, and each time is a new variable.
+    /// A lambda in the selection would capture the copy, in an object of its own, so only one whose delegate is passed to LINQ to Objects, which never compares it, may capture it there.
+    /// </summary>
+    static bool NeverChangesAndOnlyLinqCapturesItInside(SemanticModel model, ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
+    {
+        var isOnlyPassedIn = plan.VariablesPassedIn.Contains(variable, SymbolEqualityComparer.Default)
+            && !plan.VariablesReturned.Contains(variable, SymbolEqualityComparer.Default)
+            && !plan.DataFlow.WrittenInside.Contains(variable, SymbolEqualityComparer.Default);
+        var isAssignedOnlyWhereDeclared = variable switch
+        {
+            IParameterSymbol { RefKind: RefKind.None } => true,
+            ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
+                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax },
+            _ => false,
+        };
+        if (!isOnlyPassedIn || !isAssignedOnlyWhereDeclared)
+        {
+            return false;
+        }
+
+        var function = OutermostFunctionAround(plan.Selection.TopLevelNodes.First());
+        if (function.DescendantNodes().Any(node => node is GotoStatementSyntax))
+        {
+            return false;
+        }
+
+        var uses = function.DescendantNodes()
+            .OfType<IdentifierNameSyntax>()
+            .Where(name => name.Identifier.ValueText == variable.Name && SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, variable))
+            .Select(name => model.GetOperation(name, cancellationToken));
+        if (uses.Any(use => use is not (ILocalReferenceOperation or IParameterReferenceOperation) || StructCopies.MayWrite(use)))
+        {
+            return false;
+        }
+
+        return ExtractionPlanner.Operations(model, plan.Selection, cancellationToken)
+            .Where(operation => operation is IAnonymousFunctionOperation or ILocalFunctionOperation && operation.Descendants().Any(use => ReferencedVariable(use) is { } used && SymbolEqualityComparer.Default.Equals(used, variable)))
+            .All(capturing => capturing.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation));
     }
 
     /// <summary>

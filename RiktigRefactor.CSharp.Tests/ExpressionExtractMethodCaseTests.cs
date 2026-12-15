@@ -81,4 +81,17 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §12.22 Anonymous function expressions")]
     public Task LambdaArgumentOfOneOverload()
         => ExtractMethodCase.InDirectory("expression/lambda-argument-of-one-overload").RunAsync();
+
+    // `limit` is assigned only where it is declared, so the lambda that captures it sees the same value as the method's copy.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturedVariableNeverChanged()
+        => ExtractMethodCase.InDirectory("expression/captured-variable-never-changed").RunAsync();
+
+    // The deferred query captures the method's copy of `limit`, which has the value `limit` keeps.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    public Task CapturedByLinqLambda()
+        => ExtractMethodCase.InDirectory("expression/captured-by-linq-lambda").RunAsync();
 }
