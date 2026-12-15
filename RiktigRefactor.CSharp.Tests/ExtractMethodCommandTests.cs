@@ -121,6 +121,28 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.Contains("Line 40 is past the end of the file", error);
     }
 
+    // Another project, not in the workspace, may compile a file that the project links from outside its directory.
+    [Fact]
+    public async Task EditOfALinkedFileOutsideTheWorkspaceIsRefused()
+    {
+        const string sharedSource = "static class Shared\n{\n    public static int Twice(int a) => a * 2;\n}\n";
+        Directory.CreateDirectory(PathOf("App"));
+        Directory.CreateDirectory(PathOf("Shared"));
+        File.WriteAllText(PathOf("App/Sample.csproj"), ProjectFile.Replace("</Project>", "  <ItemGroup><Compile Include=\"../Shared/Shared.cs\" /></ItemGroup>\n</Project>", StringComparison.Ordinal));
+        File.WriteAllText(PathOf("App/Program.cs"), "class Program\n{\n    static void Main() => System.Console.WriteLine(Shared.Twice(2));\n}\n");
+        File.WriteAllText(PathOf("Shared/Shared.cs"), sharedSource);
+        await RestoreAsync("App/Sample.csproj");
+
+        using var output = new StringWriter();
+        using var error = new StringWriter();
+        var arguments = new ExtractMethodArguments(PathOf("App/Sample.csproj"), PathOf("Shared/Shared.cs"), "3:39", "3:44", "Product", Apply: true, Json: false);
+        var exitCode = await ExtractMethodCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("file-outside-workspace", error.ToString());
+        Assert.Equal(sharedSource, File.ReadAllText(PathOf("Shared/Shared.cs")));
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject()
@@ -129,10 +151,10 @@ public class ExtractMethodCommandTests : IDisposable
         File.WriteAllText(PathOf("Program.cs"), ProgramSource);
     }
 
-    async Task RestoreAsync()
+    async Task RestoreAsync(string project = "Sample.csproj")
     {
         var dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
-        var startInfo = new ProcessStartInfo(dotnet, ["restore", PathOf("Sample.csproj")])
+        var startInfo = new ProcessStartInfo(dotnet, ["restore", PathOf(project)])
         {
             RedirectStandardOutput = true,
             RedirectStandardError = true,

@@ -72,6 +72,10 @@ public static class RefactoringCommand
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var result = await refactor(document, text, cancellationToken).ConfigureAwait(false);
         var workspaceRoot = WorkspaceRootOf(arguments.Workspace);
+        if (result.Status == RefactoringStatus.Success)
+        {
+            result = RefuseEditsOutside(workspaceRoot, EditedFiles(solution, result.NewSolution!)) ?? result;
+        }
 
         GitRepository? repository = null;
         IReadOnlyList<string> editedFiles = [];
@@ -142,6 +146,27 @@ public static class RefactoringCommand
                 RefusalCodes.UncommittedChanges,
                 $"The refactoring would edit files that have uncommitted changes, which a commit would mix with it: {string.Join(", ", changed)}.",
                 suggestion: "Commit or stash those changes first."));
+    }
+
+    /// <summary>
+    /// A file outside the workspace's directory may be compiled by projects that are not loaded, such as a file that another project links,
+    /// so the change could not be checked against them.
+    /// </summary>
+    static RefactoringResult? RefuseEditsOutside(string workspaceRoot, IReadOnlyList<string> editedFiles)
+    {
+        var outside = editedFiles.FirstOrDefault(file => !IsInside(workspaceRoot, file));
+        return outside is null
+            ? null
+            : RefactoringResult.Refuse(
+                RefusalCodes.FileOutsideWorkspace,
+                $"The refactoring would edit `{outside}`, which is outside the directory of the workspace, `{workspaceRoot}`, so projects that are not loaded may compile it too.",
+                suggestion: "Use a workspace in a directory that holds the file and every project that compiles it, such as a solution.");
+    }
+
+    static bool IsInside(string directory, string file)
+    {
+        var relative = Path.GetRelativePath(directory, Path.GetFullPath(file));
+        return !Path.IsPathRooted(relative) && !relative.StartsWith("..", StringComparison.Ordinal);
     }
 
     /// <summary>The files that applying <paramref name="newSolution"/> would change or create.</summary>
