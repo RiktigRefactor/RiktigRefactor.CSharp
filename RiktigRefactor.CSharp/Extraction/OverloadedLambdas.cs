@@ -78,12 +78,27 @@ public static class OverloadedLambdas
     /// <summary>
     /// The innermost call, object creation, indexer access, collection initializer or user-defined operator around the lambda that has more than one candidate that the lambda could fit.
     /// A lambda can only be an operand of a user-defined operator, which is chosen among the operators of both operands' types.
+    /// Once the lambda is in a call, an object creation of a written type, an indexer access or a cast that has one candidate, which binds the same,
+    /// what is around that binds the same too, since such an expression has one type wherever it is;
+    /// unless it is in the body of another lambda, whose parameters can get other types from the candidates around it.
     /// </summary>
     static SyntaxNode? FindOverloadedCall(SemanticModel model, AnonymousFunctionExpressionSyntax lambda, SyntaxNode? member, CancellationToken cancellationToken)
     {
         SyntaxNode child = lambda;
+        var bindsAloneHere = false;
         foreach (var ancestor in lambda.Ancestors().TakeWhile(ancestor => ancestor != member))
         {
+            if (ancestor is AnonymousFunctionExpressionSyntax)
+            {
+                bindsAloneHere = false;
+            }
+
+            if (bindsAloneHere)
+            {
+                child = ancestor;
+                continue;
+            }
+
             var isOverloaded = ancestor switch
             {
                 InvocationExpressionSyntax invocation when child == invocation.ArgumentList => IsOverloaded(InvocationCandidates(model, invocation, cancellationToken), invocation.ArgumentList.Arguments, lambda),
@@ -99,11 +114,22 @@ public static class OverloadedLambdas
                 return ancestor;
             }
 
+            bindsAloneHere = HasTypeWhereverItIs(ancestor, child);
             child = ancestor;
         }
 
         return null;
     }
+
+    /// <summary>True when <paramref name="child"/> is in the arguments of a call, an object creation of a written type or an indexer access, or is the operand of a cast, whose type does not depend on where it is.</summary>
+    static bool HasTypeWhereverItIs(SyntaxNode ancestor, SyntaxNode child) => ancestor switch
+    {
+        InvocationExpressionSyntax invocation => child == invocation.ArgumentList,
+        ObjectCreationExpressionSyntax creation => child == creation.ArgumentList,
+        ElementAccessExpressionSyntax access => child == access.ArgumentList,
+        CastExpressionSyntax cast => child == cast.Expression,
+        _ => false,
+    };
 
     /// <summary>A compound assignment adds a lambda to an event or a delegate without choosing among overloads, but a user-defined operator is chosen among several.</summary>
     static bool IsUserDefinedOrUnknown(IOperation? assignment) => assignment switch

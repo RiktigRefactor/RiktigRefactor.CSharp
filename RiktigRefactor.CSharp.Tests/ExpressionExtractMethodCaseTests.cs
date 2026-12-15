@@ -82,6 +82,13 @@ public class ExpressionExtractMethodCaseTests
     public Task LambdaArgumentOfOneOverload()
         => ExtractMethodCase.InDirectory("expression/lambda-argument-of-one-overload").RunAsync();
 
+    // Only `Apply` gives the lambda's parameter its type, and it has one candidate; `Describe` chooses by the type of the call, which does not depend on the lambda's body.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task LambdaInOneOverloadInsideOverloadedCall()
+        => ExtractMethodCase.InDirectory("expression/lambda-in-one-overload-inside-overloaded-call").RunAsync();
+
     // `limit` is assigned only where it is declared, so the lambda that captures it sees the same value as the method's copy.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]
