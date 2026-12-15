@@ -9,6 +9,7 @@ Let `./tidy-code` handle that as needed.
 When asked to "build" or "test", run `./build-and-test`.
 Also run it automatically before each commit.
 Run `./run ARGS` to build the command line from source and run it with those arguments, in the current directory.
+For a quick run while working, pass a filter to `./build-and-test`, which hands it to `dotnet test`: `./build-and-test --filter-class "*ExtractMethod*"` runs every test class whose name contains `ExtractMethod` (about 1½ minutes instead of 5), and `--filter-method "*Lambda*"` selects by test name.
 
 ## Test cases
 
