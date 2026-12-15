@@ -559,6 +559,36 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler gives a lambda in a generic local function a generic method, and makes a new delegate for it each time; in the new method it keeps one.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LambdaInGenericLocalFunction()
+        => ExtractMethodCase.InDirectory("refuse/lambda-in-generic-local-function")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A lambda passed on from a generic local function registers a new delegate each time; from the new method it would register the same one again.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LambdaArgumentInGenericLocalFunction()
+        => ExtractMethodCase.InDirectory("refuse/lambda-argument-in-generic-local-function")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The lambda's method gets the type parameters of every local function around it, so a local function that is not generic does not make the compiler keep it.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LambdaInLocalFunctionInGenericLocalFunction()
+        => ExtractMethodCase.InDirectory("refuse/lambda-in-local-function-in-generic-local-function")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A `dynamic` call looks the name up when it runs; it would find the new private method, and fail with another message.
     [Fact]
     [Spec("C# spec §12.8.10 Invocation expressions")]

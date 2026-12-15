@@ -59,7 +59,8 @@ public static class MethodPreconditions
             ?? OverloadedLambdas.FindProblem(model, plan, home, cancellationToken)
             ?? FindTypeParameterProblem(plan, home)
             ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken)
-            ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken);
+            ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken)
+            ?? DelegateCaches.FindLambdaInGenericLocalFunction(model, plan, home.NestedFunctions, cancellationToken);
 
     /// <param name="home">Null when no member of a type holds the selection.</param>
     public static RefusalReason? FindPlaceProblem(ExtractionPlan plan, MethodHome? home)

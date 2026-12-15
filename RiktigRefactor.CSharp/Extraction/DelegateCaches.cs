@@ -70,6 +70,32 @@ public static class DelegateCaches
     }
 
     /// <summary>
+    /// The compiler gives the method it makes for a lambda the type parameters of the local functions around the lambda, and does not keep the delegate of a lambda whose method is generic,
+    /// so a lambda in a generic local function, or in a function nested in one, makes a new delegate each time it runs.
+    /// The new method is not a local function, and there the compiler keeps the delegate of a lambda that captures nothing, so delegates that were different would be the same one.
+    /// A lambda in a generic local function that the selection declares makes a new delegate in both places.
+    /// </summary>
+    /// <param name="functionsAroundTheSelection">The lambdas and local functions around the selection.</param>
+    public static RefusalReason? FindLambdaInGenericLocalFunction(SemanticModel model, ExtractionPlan plan, IReadOnlyList<SyntaxNode> functionsAroundTheSelection, CancellationToken cancellationToken)
+    {
+        if (!functionsAroundTheSelection.Any(IsGenericLocalFunction))
+        {
+            return null;
+        }
+
+        var lambda = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken)
+            .OfType<IAnonymousFunctionOperation>()
+            .FirstOrDefault(lambda => !lambda.Syntax.Ancestors().TakeWhile(ancestor => plan.Selection.Span.Contains(ancestor.Span)).Any(IsGenericLocalFunction));
+        return lambda is null
+            ? null
+            : Refuse(
+                $"`{Truncate(lambda.Syntax)}` is in a generic local function, where the compiler makes a new delegate each time a lambda runs; in the new method it may make one and keep it, so delegates that were different would be the same one.",
+                lambda.Syntax);
+    }
+
+    static bool IsGenericLocalFunction(SyntaxNode node) => node is LocalFunctionStatementSyntax { TypeParameterList: not null };
+
+    /// <summary>
     /// Code that initializes a type, which runs once, makes a new delegate each time it converts a lambda or method group.
     /// In a new function the compiler may make it once and reuse it.
     /// </summary>

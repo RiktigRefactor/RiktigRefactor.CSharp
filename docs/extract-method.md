@@ -39,6 +39,7 @@ A compiler warning that the change still adds, such as for a nullable value type
 - In a class with a static constructor, a selection directly in an instance member, not in a lambda or local function, becomes an instance method, whose call does not start the static constructor or wait for it.
 - Type parameters of the method and local functions around the selection that it mentions are declared again, with their constraints, and the call names them.
   A selection with a lambda, a local function or a method group gets all of them, because the compiler keeps one delegate for each set of type arguments.
+  A lambda in a generic local function is the exception: the compiler makes a new delegate for it each time, so it is refused.
 - It is `unsafe` when a member, a local function or a statement around the selection is.
 - Its name is the one you give with `--new-name`.
 
@@ -65,6 +66,7 @@ Extract Method also refuses:
 | `unsupported-construct` | The selection needs type parameters that one method can't declare, such as two with the same name, or one that `allows ref struct`. Also a whole `checked` or `unchecked` statement or expression, which the shared analysis can't compare. |
 | `string-names-symbol` | An `[UnsafeAccessor]` method names the new name, by its attribute or by its own name, or a string constant anywhere in the workspace, generated code included, equals it, whether a literal, a `nameof` or constant strings joined together, so the runtime or reflection could find the new method. |
 | `conditional-call` | A call of a `[Conditional]` method in the selection may change a variable from outside through its arguments, or one outside the selection uses a variable that the selection assigns. Where such a call is left out, data-flow analysis sees nothing its arguments do, and another configuration may compile it, so the method might not return the variable. |
+| `method-identity-observable` | The compiler would keep a delegate differently in the new method: a static method group that depends on a type parameter of a method, when the member converts the same method elsewhere; a lambda in a generic method, when the member has another lambda or local function outside the selection; or a lambda in a generic local function, or in a function nested in one, which makes a new delegate each time it runs there, while the new method would keep one. |
 | `caller-info` | A call in the selection would receive another `[CallerMemberName]`, because it moves into the new method. This includes the calls the compiler makes with no call in the code: `Dispose` at the end of `using`, `foreach` or a spread element, and the constructor and `Add` of a collection expression. |
 
 With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success that warns at each affected call.

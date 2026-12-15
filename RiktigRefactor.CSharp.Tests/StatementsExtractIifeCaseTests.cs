@@ -22,6 +22,13 @@ public class StatementsExtractIifeCaseTests
     public Task KeywordNamedVariable()
         => ExtractIifeCase.InDirectory("statements/keyword-named-variable").RunAsync();
 
+    // The lambda stays in the generic local function, inside the new one, so the compiler still makes a new delegate for it each time.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LambdaInGenericLocalFunction()
+        => ExtractIifeCase.InDirectory("statements/lambda-in-generic-local-function").RunAsync();
+
     // The value written in one iteration is read by the next, so it must be returned.
     [Fact]
     [Spec("C# spec §9.4 Definite assignment")]
