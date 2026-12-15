@@ -285,19 +285,19 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
 - Rename: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change) and [names captured as strings](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#rename-names-captured-as-strings-change), which include caller information.
-  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
+  An interceptor, which names a call by its position, is refused, also when an alias names its attribute (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`, `EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias`).
 - Extract Non-capturing Lambda / IIFE: **Limitation** see [stack traces](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior), [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change) and [reflection](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access): `MethodBase.GetCurrentMethod()` in the selection gives the lambda's method.
   Other caller information is refused by `CallerInfoChanges`.
-  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
+  An interceptor, which names a call by its position, is refused, also when an alias names its attribute (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`, `EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias`).
   Cases: `refuse/caller-argument-expression`.
 - Extract Method: **Limitation** see [stack traces](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior), [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change) and [reflection](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access), which includes `MethodBase.GetCurrentMethod`: in the selection, it gives the new method, so `GetCurrentMethod()!.Name` is the new method's name.
   It is not refused, as a stack frame is not behavior; only the caller information that the compiler writes into the code is.
   Other caller information is refused by `CallerInfoChanges`: a `[CallerMemberName]` in the selection would be the new method's name.
-  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
+  An interceptor, which names a call by its position, is refused, also when an alias names its attribute (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`, `EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias`).
   Cases: `context/caller-member-name`, `refuse/caller-argument-expression`.
 - Move static member: **Limitation** see [the container is visible](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#moved-members-the-container-is-visible) and [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
   Other caller information is refused by `CallerInfoChanges`.
-  An interceptor, which names a call by its position, is refused (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`).
+  An interceptor, which names a call by its position, is refused, also when an alias names its attribute (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`, `EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias`).
   Cases: `refuse/create-target-caller-file-path`.
 
 ## Adversarial passes

@@ -113,6 +113,21 @@ public class EditedFilesTests
         Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
     }
 
+    // The alias hides the attribute's name where it is applied.
+    [Fact]
+    public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias()
+    {
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>
+        {
+            ["Program.cs"] = Code,
+            ["Zero.cs"] = "using At = System.Runtime.CompilerServices.InterceptsLocationAttribute;\nstatic class Zero { [At(\"Program.cs\", 1, 82)] public static int Two() => 0; }",
+        });
+
+        var results = await RefactorAsync(solution);
+
+        Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
+    }
+
     static async Task<RefactoringResult[]> RefactorInProjectAsync(string projectContent)
     {
         var directory = Directory.CreateTempSubdirectory("riktig-cs-");
