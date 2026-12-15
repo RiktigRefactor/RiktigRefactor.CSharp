@@ -114,7 +114,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`.
 - Extract Method: **Preserved** because the call is where the selection was, and runs it once each time it ran.
   Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
-  Cases: `expression/evaluation-order`, `statements/loop-carried-write`.
+  The call is one statement, so it can also replace statements of a `switch` section, or a statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces; where it would have to declare a variable there, the result does not compile, and is refused.
+  Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `statements/switch-section`, `statements/unbraced-if-body`, `statements/unbraced-loop-body`, `refuse/break-in-switch-section`, `refuse/braced-if-body`.
 - Move static member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
   Initializers are under H-14.
 

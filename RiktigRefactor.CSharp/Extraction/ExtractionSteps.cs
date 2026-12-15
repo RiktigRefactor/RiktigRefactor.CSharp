@@ -58,7 +58,7 @@ public static class ExtractionSteps
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var selectionLocation = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
 
-        var selection = SelectedCode.Find(root!, selectedSpan);
+        var selection = SelectedCode.Find(root!, selectedSpan, form.ExtractsStatementsOutsideBlocks);
         if (selection is null)
         {
             return (null, new RefusalReason(

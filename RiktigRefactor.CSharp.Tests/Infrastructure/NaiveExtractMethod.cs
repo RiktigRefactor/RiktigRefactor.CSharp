@@ -17,7 +17,7 @@ public static class NaiveExtractMethod
         var root = await document.GetSyntaxRootAsync().ConfigureAwait(false);
         var model = await document.GetSemanticModelAsync().ConfigureAwait(false);
         var text = await document.GetTextAsync().ConfigureAwait(false);
-        var selection = SelectedCode.Find(root!, selectedSpan) ?? throw new InvalidOperationException("The selection is not an expression or statements.");
+        var selection = SelectedCode.Find(root!, selectedSpan, ExtractionForm.Method.ExtractsStatementsOutsideBlocks) ?? throw new InvalidOperationException("The selection is not an expression or statements.");
         var plan = ExtractionPlanner.Plan(model!, selection, CancellationToken.None) ?? throw new InvalidOperationException("No data flow for the selection.");
         var home = MethodHome.Find(model!, plan, CancellationToken.None) ?? throw new InvalidOperationException("The selection is not in a member of a type.");
         var fallbackType = selection.Expression is { } expression ? model!.GetTypeInfo(expression).ConvertedType ?? model!.Compilation.ObjectType : null;

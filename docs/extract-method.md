@@ -2,7 +2,8 @@
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Extract Method moves a selected expression, or whole statements of one block, into a new private method, and calls it where the selection was.
+Extract Method moves a selected expression, or whole statements of one block or `switch` section, into a new private method, and calls it where the selection was.
+It can also move the one statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces.
 The method is declared right after the member that holds the selection.
 
 ```csharp

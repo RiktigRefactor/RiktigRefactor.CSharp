@@ -54,6 +54,24 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The `break` ends the `switch` section, and can't from inside a method.
+    [Fact]
+    [Spec("C# spec §13.8.3 The switch statement")]
+    [Spec("C# spec §13.10.2 The break statement")]
+    public Task BreakInSwitchSection()
+        => ExtractMethodCase.InDirectory("refuse/break-in-switch-section")
+            .ExpectRefusal("non-local-control-flow")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A block that is the body of an `if` is selected by the statements in it, not by its braces.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task BracedIfBody()
+        => ExtractMethodCase.InDirectory("refuse/braced-if-body")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
     // Calling the local function reads and writes `total`, which it captures.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

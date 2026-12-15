@@ -18,8 +18,11 @@ public record SelectedCode(TextSpan Span, ExpressionSyntax? Expression, IReadOnl
     public IEnumerable<SyntaxNode> TopLevelNodes => Expression is { } expression ? [expression] : Statements;
 
     /// <summary>Finds the expression or statements that <paramref name="span"/> covers exactly, ignoring whitespace and comments at its ends.</summary>
-    /// <returns>Null when the span cuts through a token, or does not cover exactly one expression or whole statements of one block.</returns>
-    public static SelectedCode? Find(SyntaxNode root, TextSpan span)
+    /// <param name="outsideBlocks">
+    /// True to also find statements of a `switch` section, and a statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces, which a single statement can replace.
+    /// </param>
+    /// <returns>Null when the span cuts through a token, or does not cover exactly one expression or whole statements of one statement list.</returns>
+    public static SelectedCode? Find(SyntaxNode root, TextSpan span, bool outsideBlocks = false)
     {
         if (TrimToTokens(root, span) is not var (first, last))
         {
@@ -28,7 +31,7 @@ public record SelectedCode(TextSpan Span, ExpressionSyntax? Expression, IReadOnl
 
         var trimmed = TextSpan.FromBounds(first.SpanStart, last.Span.End);
         var sameSpan = first.Parent!.AncestorsAndSelf().Where(node => node.Span == trimmed).ToList();
-        var statement = sameSpan.OfType<StatementSyntax>().FirstOrDefault(candidate => candidate.Parent is BlockSyntax);
+        var statement = sameSpan.OfType<StatementSyntax>().FirstOrDefault(candidate => IsInStatementList(candidate, outsideBlocks));
         if (statement is not null)
         {
             return new SelectedCode(trimmed, null, [statement]);
@@ -37,26 +40,46 @@ public record SelectedCode(TextSpan Span, ExpressionSyntax? Expression, IReadOnl
         var expression = sameSpan.OfType<ExpressionSyntax>().LastOrDefault();
         if (expression is not null)
         {
-            return expression.Parent is ExpressionStatementSyntax { Parent: BlockSyntax } expressionStatement
+            return expression.Parent is ExpressionStatementSyntax expressionStatement && IsInStatementList(expressionStatement, outsideBlocks)
                 ? new SelectedCode(expressionStatement.Span, null, [expressionStatement])
                 : new SelectedCode(trimmed, expression, []);
         }
 
-        return FindStatementRun(first, last, trimmed);
+        return FindStatementRun(first, last, trimmed, outsideBlocks);
     }
 
-    static SelectedCode? FindStatementRun(SyntaxToken first, SyntaxToken last, TextSpan trimmed)
+    /// <summary>
+    /// True when a call statement can replace <paramref name="statement"/> and the statements next to it.
+    /// A block of its own as the body of an `if` or a loop is not one, because the braces are not part of the statements it holds.
+    /// </summary>
+    static bool IsInStatementList(StatementSyntax statement, bool outsideBlocks) => statement.Parent switch
+    {
+        BlockSyntax => true,
+        SwitchSectionSyntax => outsideBlocks,
+        IfStatementSyntax or ElseClauseSyntax or WhileStatementSyntax or DoStatementSyntax or ForStatementSyntax or CommonForEachStatementSyntax or UsingStatementSyntax or LockStatementSyntax
+            => outsideBlocks && statement is not BlockSyntax,
+        _ => false,
+    };
+
+    static SyntaxList<StatementSyntax> StatementsAround(StatementSyntax statement) => statement.Parent switch
+    {
+        BlockSyntax block => block.Statements,
+        SwitchSectionSyntax section => section.Statements,
+        _ => SyntaxFactory.SingletonList(statement),
+    };
+
+    static SelectedCode? FindStatementRun(SyntaxToken first, SyntaxToken last, TextSpan trimmed, bool outsideBlocks)
     {
         var firstStatement = first.Parent!.AncestorsAndSelf().OfType<StatementSyntax>()
-            .FirstOrDefault(candidate => candidate.SpanStart == trimmed.Start && candidate.Parent is BlockSyntax);
+            .FirstOrDefault(candidate => candidate.SpanStart == trimmed.Start && IsInStatementList(candidate, outsideBlocks));
         var lastStatement = last.Parent!.AncestorsAndSelf().OfType<StatementSyntax>()
-            .FirstOrDefault(candidate => candidate.Span.End == trimmed.End && candidate.Parent is BlockSyntax);
-        if (firstStatement is null || lastStatement is null || firstStatement.Parent != lastStatement.Parent)
+            .FirstOrDefault(candidate => candidate.Span.End == trimmed.End && IsInStatementList(candidate, outsideBlocks));
+        if (firstStatement is null || lastStatement is null || firstStatement.Parent != lastStatement.Parent || firstStatement.Parent is not (BlockSyntax or SwitchSectionSyntax))
         {
             return null;
         }
 
-        var statements = ((BlockSyntax)firstStatement.Parent!).Statements;
+        var statements = StatementsAround(firstStatement);
         var firstIndex = statements.IndexOf(firstStatement);
         var lastIndex = statements.IndexOf(lastStatement);
         if (firstIndex > lastIndex)

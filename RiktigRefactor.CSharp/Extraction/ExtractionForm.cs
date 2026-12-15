@@ -7,11 +7,12 @@
 /// False when the function runs on the same <c>this</c> as the selection did.
 /// </param>
 /// <param name="MaxParameters">The most parameters the function can have, or null when there is no limit.</param>
-public record ExtractionForm(string Noun, bool PassesThisAsParameter, int? MaxParameters)
+/// <param name="ExtractsStatementsOutsideBlocks">True when statements of a `switch` section, or the body of an `if` or a loop without braces, may be selected.</param>
+public record ExtractionForm(string Noun, bool PassesThisAsParameter, int? MaxParameters, bool ExtractsStatementsOutsideBlocks)
 {
     /// <summary>An immediately-invoked <c>static</c> lambda, converted to <c>Func</c> or <c>Action</c>.</summary>
-    public static ExtractionForm StaticLambda { get; } = new("lambda", PassesThisAsParameter: true, MaxParameters: 16);
+    public static ExtractionForm StaticLambda { get; } = new("lambda", PassesThisAsParameter: true, MaxParameters: 16, ExtractsStatementsOutsideBlocks: false);
 
     /// <summary>A method of the type that holds the selection.</summary>
-    public static ExtractionForm Method { get; } = new("method", PassesThisAsParameter: false, MaxParameters: null);
+    public static ExtractionForm Method { get; } = new("method", PassesThisAsParameter: false, MaxParameters: null, ExtractsStatementsOutsideBlocks: true);
 }

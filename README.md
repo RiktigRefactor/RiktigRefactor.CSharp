@@ -368,7 +368,7 @@ See more details in [docs/extract-variable.md](docs/extract-variable.md).
 
 ### Extract Method
 
-Extract Method moves a selected expression, or whole statements of one block, into a new private method declared right after the member that holds them, and calls it in their place.
+Extract Method moves a selected expression, or whole statements of one block or `switch` section, into a new private method declared right after the member that holds them, and calls it in their place.
 It is Extract Non-capturing Lambda / IIFE with a name and a new home: it refuses what that refuses, and also a name that is used anywhere the new method would be visible.
 
 #### Before

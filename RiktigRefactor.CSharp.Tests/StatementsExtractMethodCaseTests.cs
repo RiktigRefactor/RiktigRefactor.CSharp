@@ -58,6 +58,25 @@ public class StatementsExtractMethodCaseTests
     public Task StructLocalMutatedByMethod()
         => ExtractMethodCase.InDirectory("statements/struct-local-mutated-by-method").RunAsync();
 
+    // A local declared in a `switch` section is in scope in the whole `switch` block, so the one that the next section assigns is declared at the call.
+    [Fact]
+    [Spec("C# spec §13.8.3 The switch statement")]
+    [Spec("C# spec §7.6 Scopes")]
+    public Task SwitchSection()
+        => ExtractMethodCase.InDirectory("statements/switch-section").RunAsync();
+
+    // A call statement can be the body of an `if` or an `else` without braces, as the selected statement was.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task UnbracedIfBody()
+        => ExtractMethodCase.InDirectory("statements/unbraced-if-body").RunAsync();
+
+    // The call runs once for each time the loop ran its body.
+    [Fact]
+    [Spec("C# spec §13.9.4 The for statement")]
+    public Task UnbracedLoopBody()
+        => ExtractMethodCase.InDirectory("statements/unbraced-loop-body").RunAsync();
+
     // `result` is not definitely assigned before the selection, so it can't be passed in; the method declares its own and returns it.
     [Fact]
     [Spec("C# spec §9.4 Definite assignment")]
