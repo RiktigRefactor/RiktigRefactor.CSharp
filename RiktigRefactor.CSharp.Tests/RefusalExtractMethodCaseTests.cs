@@ -63,6 +63,14 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The lambda has a natural type, `Func<int>`, but the conversion to `Delegate` makes its delegate where it is used.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task LambdaNaturalType()
+        => ExtractMethodCase.InDirectory("refuse/lambda-natural-type")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
     [Fact]
     [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
     public Task ConstantConversion()

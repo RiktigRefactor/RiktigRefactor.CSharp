@@ -257,7 +257,8 @@ public static class ExtractionPreconditions
         }
 
         var typeInfo = model.GetTypeInfo(expression, cancellationToken);
-        if (typeInfo.Type is null || typeInfo.Type.SpecialType == SpecialType.System_Void || !KeepsConversion(model, expression, typeInfo, cancellationToken))
+        var isFunction = operation is IAnonymousFunctionOperation or IDelegateCreationOperation or IMethodReferenceOperation;
+        if (typeInfo.Type is null || typeInfo.Type.SpecialType == SpecialType.System_Void || isFunction || !KeepsConversion(model, expression, typeInfo, cancellationToken))
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
