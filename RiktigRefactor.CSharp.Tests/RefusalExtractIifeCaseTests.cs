@@ -479,4 +479,23 @@ public class RefusalExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("refuse/conditional-type-outside-member")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // A static constructor makes a new delegate each time, but the compiler keeps the one that a lambda inside it makes.
+    [Fact]
+    [Spec("C# spec §15.12 Static constructors")]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task DelegateInStaticConstructor()
+        => ExtractIifeCase.InDirectory("refuse/delegate-in-static-constructor")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Both lambdas capture variables of one scope, which the compiler keeps in one object, their `Target`.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task ClosureSharedWithCodeOutside()
+        => ExtractIifeCase.InDirectory("refuse/closure-shared-with-code-outside")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

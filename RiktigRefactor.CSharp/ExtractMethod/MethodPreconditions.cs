@@ -56,7 +56,8 @@ public static class MethodPreconditions
             ?? FindMarkerProblem(model, plan, home, cancellationToken)
             ?? FindLocalDeclarationProblem(model, plan, cancellationToken)
             ?? FindReadonlyWrite(model, plan, cancellationToken)
-            ?? FindTypeParameterProblem(plan, home);
+            ?? FindTypeParameterProblem(plan, home)
+            ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken);
 
     /// <param name="home">Null when no member of a type holds the selection.</param>
     public static RefusalReason? FindPlaceProblem(ExtractionPlan plan, MethodHome? home)

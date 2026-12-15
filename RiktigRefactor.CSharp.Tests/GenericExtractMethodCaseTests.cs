@@ -38,6 +38,12 @@ public class GenericExtractMethodCaseTests
     public Task LambdaTakesEveryTypeParameter()
         => ExtractMethodCase.InDirectory("generic/lambda-takes-every-type-parameter").RunAsync();
 
+    // No other place in the method converts `Make<T>`, so the delegate that the new method keeps for each type argument is shared with nothing.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    public Task MethodGroupAloneInGenericMethod()
+        => ExtractMethodCase.InDirectory("generic/method-group-alone-in-generic-method").RunAsync();
+
     // The type parameters are declared outermost first, each with its constraint.
     [Fact]
     [Spec("C# spec §13.6.4 Local function declarations")]

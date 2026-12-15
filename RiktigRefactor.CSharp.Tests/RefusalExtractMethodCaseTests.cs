@@ -483,4 +483,33 @@ public class RefusalExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("refuse/conditional-overload-in-other-file")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The compiler keeps a static method group's delegate for the method alone when it depends on the method's type parameter, so the conversion in the new method would get another one.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    public Task MethodGroupSharedInGenericMethod()
+        => ExtractMethodCase.InDirectory("refuse/method-group-shared-in-generic-method")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A static constructor makes a new delegate each time, but a method keeps the one it makes.
+    [Fact]
+    [Spec("C# spec §15.12 Static constructors")]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task DelegateInStaticConstructor()
+        => ExtractMethodCase.InDirectory("refuse/delegate-in-static-constructor")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Both lambdas capture variables of one scope, which the compiler keeps in one object, their `Target`.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task ClosureSharedWithTheMethod()
+        => ExtractMethodCase.InDirectory("refuse/closure-shared-with-the-method")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

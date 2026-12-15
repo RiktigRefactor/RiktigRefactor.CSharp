@@ -167,11 +167,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   No other expression changes.
   Cases: `capture/anonymous-types-become-equal`.
 - Extract Non-capturing Lambda / IIFE: **Refused** where the identity can change: for constant strings (H-9), and for lambdas and local functions that use `this`, whose delegates are equal when they capture nothing else.
+  Also refused (`method-identity-observable`): a lambda or method group in a static constructor or the initializer of a static field or property, which makes a new delegate each time it runs there, while the compiler keeps the delegate that a lambda inside it makes; and a variable that the selection declares and a lambda captures while code outside the selection captures another, as the compiler may keep them in one object, the `Target` of the delegates.
   Other expressions in the selection create their objects as often as before.
-  Cases: `refuse/constant-string-in-constant-concatenation`, `refuse/delegate-that-captures-this`.
+  Cases: `refuse/constant-string-in-constant-concatenation`, `refuse/delegate-that-captures-this`, `refuse/delegate-in-static-constructor`, `refuse/closure-shared-with-code-outside`.
 - Extract Method: **Preserved** for delegates: a lambda that uses `this` still captures the same `this`, and the method declares every type parameter around a lambda, local function or method group again, so the compiler still keeps one delegate for each set of type arguments.
+  **Refused** (`method-identity-observable`) where the compiler keeps delegates differently in the new method: a static method group that depends on a type parameter of a method, when the member converts the same method elsewhere, as the compiler then keeps the delegate for each method alone; a lambda or method group in a static constructor or static initializer, which makes a new delegate each time there; and a variable that the selection declares and a lambda captures while code outside the selection captures another, as the compiler may keep them in one object, the `Target` of the delegates.
   Constant strings are refused (H-9), and other expressions create their objects as often as before.
-  Cases: `this/delegate-that-captures-this`, `generic/lambda-takes-every-type-parameter`, `refuse/constant-string-in-constant-concatenation`.
+  Cases: `this/delegate-that-captures-this`, `generic/lambda-takes-every-type-parameter`, `generic/method-group-alone-in-generic-method`, `refuse/method-group-shared-in-generic-method`, `refuse/delegate-in-static-constructor`, `refuse/closure-shared-with-the-method`, `refuse/constant-string-in-constant-concatenation`.
 - Move static member: **Cannot arise** because the compiler caches the delegate of a lambda or method group per place in the code, and the code is still in one place.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-13-lifetime): Lifetime
