@@ -43,6 +43,13 @@ public static class ExtractIifeRefactoring
             return RefactoringResult.Refuse(RefusalCodes.TooManyVariables, "The lambda would need more parameters than `Func` and `Action` allow.", selectionLocation);
         }
 
+        var keepingNotNull = await ExtractionSteps.KeepingNotNullReturnsAsync(document, plan, iife, cancellationToken).ConfigureAwait(false);
+        if (keepingNotNull != plan)
+        {
+            plan = keepingNotNull;
+            iife = IifeWriter.Write(model!, text, plan)!;
+        }
+
         return await ExtractionSteps.ApplyAndVerifyAsync(document, plan, ExtractionForm.StaticLambda, iife, allowCallerInfoChanges, findFurtherProblem: null, cancellationToken).ConfigureAwait(false);
     }
 }

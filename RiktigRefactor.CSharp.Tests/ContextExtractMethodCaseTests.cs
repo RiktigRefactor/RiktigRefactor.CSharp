@@ -254,4 +254,29 @@ public class ContextExtractMethodCaseTests
     [Spec("C# spec §24.2 Unsafe contexts")]
     public Task UnsafeType()
         => ExtractMethodCase.InDirectory("context/unsafe-type").RunAsync();
+
+    // The `var` local is a nullable `StringBuilder?`, but not null at the end of the selection; the method returns `StringBuilder`, so the code after the call still knows that, and gets no warning.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task NotNullVarReturned()
+        => ExtractMethodCase.InDirectory("context/not-null-var-returned").RunAsync();
+
+    // A `string?` that the selection assigns a value that is not null is returned as `string`.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task NotNullAssignedReturned()
+        => ExtractMethodCase.InDirectory("context/not-null-assigned-returned").RunAsync();
+
+    // In a returned tuple, the element of the nullable `var` local that is not null is not nullable.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task NotNullTupleReturned()
+        => ExtractMethodCase.InDirectory("context/not-null-tuple-returned").RunAsync();
+
+    // A nullable value type has no type that says it is not null, so the code after the call gets a warning; a warning changes nothing the program does, so it is extracted anyway.
+    [Fact]
+    [Spec("C# spec §8.3.12 Nullable value types")]
+    public Task NullableValueReturnedWithWarning()
+        => ExtractMethodCase.InDirectory("context/nullable-value-returned-with-warning").RunAsync();
 }

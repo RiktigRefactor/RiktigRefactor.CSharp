@@ -26,8 +26,22 @@ public class EmittedAssembly
     static EmittedAssembly Emit(Compilation compilation, CancellationToken cancellationToken)
     {
         using var stream = new MemoryStream();
-        var result = compilation.Emit(stream, cancellationToken: cancellationToken);
+        var result = WithoutWarningsAsErrors(compilation).Emit(stream, cancellationToken: cancellationToken);
         var errors = result.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error).ToList();
         return new EmittedAssembly(result.Success ? ImmutableArray.Create(stream.ToArray()) : null, errors);
+    }
+
+    /// <summary>A warning changes nothing the program does, so one that the project's options make an error must not stop the assembly from being written and compared.</summary>
+    static Compilation WithoutWarningsAsErrors(Compilation compilation)
+    {
+        var options = compilation.Options;
+        var hasWarningsAsErrors = options.GeneralDiagnosticOption == ReportDiagnostic.Error || options.SpecificDiagnosticOptions.ContainsValue(ReportDiagnostic.Error);
+        if (!hasWarningsAsErrors)
+        {
+            return compilation;
+        }
+
+        var specific = options.SpecificDiagnosticOptions.ToDictionary(pair => pair.Key, pair => pair.Value == ReportDiagnostic.Error ? ReportDiagnostic.Warn : pair.Value);
+        return compilation.WithOptions(options.WithGeneralDiagnosticOption(ReportDiagnostic.Default).WithSpecificDiagnosticOptions(specific));
     }
 }

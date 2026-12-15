@@ -277,7 +277,7 @@ public static class RenameRefactoring
                 continue;
             }
 
-            foreach (var error in compilation.GetDiagnostics(cancellationToken).Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error))
+            foreach (var error in compilation.GetDiagnostics(cancellationToken).Where(CompileErrors.IsError))
             {
                 var key = (error.Location.SourceTree?.FilePath ?? project.Name, error.Id);
                 counts[key] = counts.GetValueOrDefault(key) + 1;

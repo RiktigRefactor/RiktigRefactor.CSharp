@@ -101,4 +101,10 @@ public class StatementsExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("statements/tuple-used-after")
 
             .RunAsync();
+
+    // The `var` local is a nullable `StringBuilder?`, but not null at the end of the selection, so the lambda returns `StringBuilder`.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task NotNullVarReturned()
+        => ExtractIifeCase.InDirectory("statements/not-null-var-returned").RunAsync();
 }

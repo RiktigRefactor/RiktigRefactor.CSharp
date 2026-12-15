@@ -10,7 +10,7 @@ class Program
         }
     }
 
-    private static string? Extracted(int price)
+    private static string Extracted(int price)
     {
         var text = nameof(price) + price;
         return text;

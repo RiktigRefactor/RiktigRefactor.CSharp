@@ -34,8 +34,20 @@ public record ExtractionPlan(
     /// </summary>
     public IReadOnlyDictionary<ISymbol, ITypeSymbol> ParameterTypes { get; init; } = new Dictionary<ISymbol, ITypeSymbol>(SymbolEqualityComparer.Default);
 
+    /// <summary>
+    /// The types the function returns for those of <see cref="VariablesReturned"/> whose own type would lose what is known about them:
+    /// a nullable reference that is not null where the function returns it is returned as not nullable, so the code after the call still knows it is not null.
+    /// </summary>
+    public IReadOnlyDictionary<ISymbol, ITypeSymbol> ReturnedTypes { get; init; } = new Dictionary<ISymbol, ITypeSymbol>(SymbolEqualityComparer.Default);
+
     /// <summary>Uses of <c>this</c> that can't be rewritten to <c>@this</c>, such as the <c>field</c> keyword.</summary>
     public IReadOnlyList<SyntaxNode> UnrewritableThisUses { get; init; } = [];
+
+    public ITypeSymbol ReturnedTypeOf(ISymbol variable) => ReturnedTypes.GetValueOrDefault(variable) ?? TypeOf(variable);
+
+    /// <summary>A reference type known not to be null where its value is, written so that the code receiving the value knows it too.</summary>
+    public static ITypeSymbol KeepingNotNull(ITypeSymbol type, NullableFlowState flowState)
+        => type.IsReferenceType && flowState == NullableFlowState.NotNull ? type.WithNullableAnnotation(NullableAnnotation.NotAnnotated) : type;
 
     public static ITypeSymbol TypeOf(ISymbol variable) => variable switch
     {

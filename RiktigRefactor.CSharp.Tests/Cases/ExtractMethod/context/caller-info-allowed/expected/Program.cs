@@ -20,7 +20,7 @@ class Order
         }
     }
 
-    private static (string?, int, string?) Extracted()
+    private static (string, int, string) Extracted()
     {
         var member = Log.Member();
         var line = Log.Line();

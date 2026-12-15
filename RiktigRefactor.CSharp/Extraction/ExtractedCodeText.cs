@@ -16,10 +16,10 @@ public static class ExtractedCodeText
     public static ITypeSymbol? ReturnedType(Compilation compilation, ExtractionPlan plan) => plan.VariablesReturned switch
     {
         [] => null,
-        [var single] => ExtractionPlan.TypeOf(single),
+        [var single] => plan.ReturnedTypeOf(single),
         var several => compilation.CreateTupleTypeSymbol(
-            [.. several.Select(ExtractionPlan.TypeOf)],
-            elementNullableAnnotations: [.. several.Select(variable => ExtractionPlan.TypeOf(variable).NullableAnnotation)]),
+            [.. several.Select(plan.ReturnedTypeOf)],
+            elementNullableAnnotations: [.. several.Select(variable => plan.ReturnedTypeOf(variable).NullableAnnotation)]),
     };
 
     /// <summary>What the call's result is assigned to, ending with <c>=</c>: the returned variables, declared there when the selection declared them.</summary>

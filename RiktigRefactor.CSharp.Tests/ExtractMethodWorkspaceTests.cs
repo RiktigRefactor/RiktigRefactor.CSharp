@@ -102,6 +102,48 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.InputHasErrors, Assert.Single(result.Reasons).Code);
     }
 
+    // A warning changes nothing the program does, so one that the change adds is no reason to refuse, even where the project makes warnings errors.
+    [Fact]
+    public async Task ExtractsWhenTheChangeAddsAWarningThatTheProjectMakesAnError()
+    {
+        var solution = WarningsAsErrors("class Program { static void Main() { int? count = null; count = 5; System.Console.WriteLine(count.Value); } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "count = 5;", "Five");
+
+        Assert.Equal(RefactoringStatus.Success, result.Status);
+    }
+
+    // A warning that the project makes an error before the change is not a compile error of the input.
+    [Fact]
+    public async Task ExtractsWhenTheProjectHasAWarningThatItMakesAnError()
+    {
+        var solution = WarningsAsErrors("class Program { static void Main() { string? text = null; System.Console.WriteLine(text.Length + 1); int a = 1; System.Console.WriteLine(a + 2); } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "a + 2", "Sum");
+
+        Assert.Equal(RefactoringStatus.Success, result.Status);
+    }
+
+    // The `var` local is not null where it is returned, so the method returns the type that is not nullable, and the code after the call gets no warning.
+    [Fact]
+    public async Task ReturnsTheTypeThatIsNotNullableWhereTheProjectMakesWarningsErrors()
+    {
+        var solution = WarningsAsErrors("class Program { static void Main() { var builder = new System.Text.StringBuilder(); builder.Append(1); System.Console.WriteLine(builder.Length); } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "var builder = new System.Text.StringBuilder();", "NewBuilder");
+
+        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
+        var text = (await result.NewSolution!.Projects.Single().Documents.Single().GetTextAsync(TestContext.Current.CancellationToken)).ToString();
+        Assert.Contains("private static System.Text.StringBuilder NewBuilder()", text);
+    }
+
+    static Solution WarningsAsErrors(string program)
+    {
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = program });
+        var project = solution.Projects.Single();
+        return solution.WithProjectCompilationOptions(project.Id, project.CompilationOptions!.WithGeneralDiagnosticOption(ReportDiagnostic.Error));
+    }
+
     static async Task<RefactoringResult> ExtractFromSharedFileAsync(params string[] usingsOfProjects)
     {
         const string Shared = "static class Order { public static Number Tax(Number amount) { var tax = amount / 4; return tax; } }";

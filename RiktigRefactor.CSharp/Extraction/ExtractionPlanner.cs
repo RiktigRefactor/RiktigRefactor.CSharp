@@ -40,7 +40,8 @@ public static class ExtractionPlanner
             .ToList();
 
         var (instanceType, rewrites, unrewritable) = FindThisUses(model, selection, cancellationToken);
-        var expressionType = selection.Expression is { } selected ? model.GetTypeInfo(selected, cancellationToken).Type : null;
+        var expressionTypeInfo = selection.Expression is { } selected ? model.GetTypeInfo(selected, cancellationToken) : default;
+        var expressionType = expressionTypeInfo.Type is { } type ? ExtractionPlan.KeepingNotNull(type, expressionTypeInfo.Nullability.FlowState) : null;
 
         var parameterTypes = passedIn.ToDictionary(
             variable => variable,
@@ -67,8 +68,7 @@ public static class ExtractionPlanner
     static ITypeSymbol ParameterType(SemanticModel model, ISymbol variable, IdentifierNameSyntax? firstUse, CancellationToken cancellationToken)
     {
         var declaredType = ExtractionPlan.TypeOf(variable);
-        var isKnownNotNull = firstUse is not null && model.GetTypeInfo(firstUse, cancellationToken).Nullability.FlowState == NullableFlowState.NotNull;
-        return declaredType.IsReferenceType && isKnownNotNull ? declaredType.WithNullableAnnotation(NullableAnnotation.NotAnnotated) : declaredType;
+        return firstUse is null ? declaredType : ExtractionPlan.KeepingNotNull(declaredType, model.GetTypeInfo(firstUse, cancellationToken).Nullability.FlowState);
     }
 
     static Dictionary<ISymbol, IdentifierNameSyntax> FirstUses(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)

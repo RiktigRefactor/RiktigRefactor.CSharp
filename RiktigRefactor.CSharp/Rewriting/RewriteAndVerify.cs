@@ -106,7 +106,6 @@ public static class RewriteAndVerify
                 $"The change would not compile: {string.Join("; ", newErrors.Select(error => $"{error.Id}: {error.GetMessage(System.Globalization.CultureInfo.InvariantCulture)}"))}",
                 Ranges.FromLocation(newErrors[0].Location));
         }
-
         var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
             ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, reboundSymbols, cancellationToken).ConfigureAwait(false)
             ?? await findFurtherProblemAsync(rewrite, cancellationToken).ConfigureAwait(false);

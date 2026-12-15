@@ -59,6 +59,13 @@ public static class ExtractMethodRefactoring
         }
 
         var extracted = MethodWriter.Write(model, text, plan, home, newName);
+        var keepingNotNull = await ExtractionSteps.KeepingNotNullReturnsAsync(document, plan, extracted, cancellationToken).ConfigureAwait(false);
+        if (keepingNotNull != plan)
+        {
+            plan = keepingNotNull;
+            extracted = MethodWriter.Write(model, text, plan, home, newName);
+        }
+
         return await ExtractionSteps.ApplyAndVerifyAsync(
             document,
             plan,
@@ -76,7 +83,7 @@ public static class ExtractMethodRefactoring
     static async Task<RefusalReason?> FindInputErrorAsync(Document document, CancellationToken cancellationToken)
     {
         var compilation = await document.Project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-        var error = compilation?.GetDiagnostics(cancellationToken).FirstOrDefault(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
+        var error = compilation?.GetDiagnostics(cancellationToken).FirstOrDefault(CompileErrors.IsError);
         return error is null
             ? null
             : new RefusalReason(

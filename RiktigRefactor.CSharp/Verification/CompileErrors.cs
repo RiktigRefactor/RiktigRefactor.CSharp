@@ -8,6 +8,9 @@ namespace RiktigRefactor.CSharp.Verification;
 public static class CompileErrors
 {
     /// <returns>The first new error of each kind and file, or an empty list.</returns>
+    /// <remarks>
+    /// A warning is not counted, even where the project treats it as an error: adding or removing one changes nothing the program does, so it is no reason to refuse.
+    /// </remarks>
     public static async Task<List<Diagnostic>> FindNewAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
     {
         var before = await CountAsync(oldSolution, cancellationToken).ConfigureAwait(false);
@@ -56,7 +59,7 @@ public static class CompileErrors
         foreach (var project in solution.Projects)
         {
             var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var error in compilation?.GetDiagnostics(cancellationToken).Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error) ?? [])
+            foreach (var error in compilation?.GetDiagnostics(cancellationToken).Where(IsError) ?? [])
             {
                 var key = (error.Location.SourceTree?.FilePath ?? project.Name, error.Id);
                 var existing = counts.TryGetValue(key, out var found) ? found : (Count: 0, First: error);
@@ -66,4 +69,7 @@ public static class CompileErrors
 
         return counts;
     }
+
+    /// <summary>An error, and not a warning that the project's options make one.</summary>
+    public static bool IsError(Diagnostic diagnostic) => diagnostic.Severity == DiagnosticSeverity.Error && !diagnostic.IsWarningAsError;
 }

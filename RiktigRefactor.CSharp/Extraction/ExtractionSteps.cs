@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -77,6 +78,49 @@ public static class ExtractionSteps
         return problem is null ? (plan, null) : (null, problem);
     }
 
+    /// <summary>
+    /// The plan, with the types the function returns for nullable references that are not null where it returns them, as written in <paramref name="extracted"/>, made not nullable.
+    /// Returned with their declared types, they would make the code after the call warn that they may be null, which a build that treats warnings as errors fails on.
+    /// </summary>
+    public static async Task<ExtractionPlan> KeepingNotNullReturnsAsync(Document document, ExtractionPlan plan, ExtractedText extracted, CancellationToken cancellationToken)
+    {
+        if (!plan.VariablesReturned.Any(variable => ExtractionPlan.TypeOf(variable) is { IsReferenceType: true, NullableAnnotation: NullableAnnotation.Annotated }))
+        {
+            return plan;
+        }
+
+        var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        var newDocument = document.WithText(text.WithChanges(extracted.Changes));
+        var root = await newDocument.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+        var model = await newDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+        var functionBody = root!.FindToken(extracted.BodyStart).Parent!.AncestorsAndSelf()
+            .OfType<BlockSyntax>()
+            .FirstOrDefault(block => block.Parent is BaseMethodDeclarationSyntax or AnonymousFunctionExpressionSyntax);
+        var returnedNames = (functionBody?.Statements.LastOrDefault() as ReturnStatementSyntax)?.Expression switch
+        {
+            IdentifierNameSyntax name => [name],
+            TupleExpressionSyntax tuple => tuple.Arguments.Select(argument => argument.Expression).OfType<IdentifierNameSyntax>().ToList(),
+            _ => [],
+        };
+        if (returnedNames.Count != plan.VariablesReturned.Count)
+        {
+            return plan;
+        }
+
+        var returnedTypes = new Dictionary<ISymbol, ITypeSymbol>(SymbolEqualityComparer.Default);
+        foreach (var (variable, name) in plan.VariablesReturned.Zip(returnedNames))
+        {
+            var declaredType = ExtractionPlan.TypeOf(variable);
+            var returnedType = ExtractionPlan.KeepingNotNull(declaredType, model!.GetTypeInfo(name, cancellationToken).Nullability.FlowState);
+            if (!SymbolEqualityComparer.IncludeNullability.Equals(returnedType, declaredType))
+            {
+                returnedTypes[variable] = returnedType;
+            }
+        }
+
+        return returnedTypes.Count == 0 ? plan : plan with { ReturnedTypes = returnedTypes };
+    }
+
     /// <summary>Applies <paramref name="extracted"/> to the document, and refuses unless the result compiles and everything in it means what it did.</summary>
     /// <param name="findFurtherProblem">A check of the changed document that only this form of function needs, run once the result compiles.</param>
     public static async Task<RefactoringResult> ApplyAndVerifyAsync(
@@ -94,7 +138,7 @@ public static class ExtractionSteps
         var newDocument = document.WithText(text.WithChanges(extracted.Changes));
         var newSolution = newDocument.Project.Solution;
 
-        var newErrors = await NewErrorsAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        var newErrors = await CompileErrors.FindNewAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (newErrors.Count > 0)
         {
             return RefactoringResult.Refuse(
@@ -102,7 +146,6 @@ public static class ExtractionSteps
                 $"The extracted code would not compile: {string.Join("; ", newErrors)}",
                 selectionLocation);
         }
-
         if (await GeneratedSources.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false) is { } generatedChange)
         {
             return RefactoringResult.Refuse(generatedChange);
@@ -128,29 +171,5 @@ public static class ExtractionSteps
         var edits = extracted.Changes.Select(change => new FileEdit(file, Ranges.ToPosition(text, change.Span.Start), Ranges.ToPosition(text, change.Span.End), change.NewText!)).ToList();
         var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, [document.Id], newSolution, [document.Id], (changed, start) => (changed, extracted.MapOffset(start)), cancellationToken).ConfigureAwait(false);
         return CallerInfoChanges.Apply(new RefactoringResult(RefactoringStatus.Success, edits, [], []) { NewSolution = newSolution }, callerInfoChanges, allowCallerInfoChanges);
-    }
-
-    static async Task<List<string>> NewErrorsAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
-    {
-        var before = await ErrorCountsAsync(oldSolution, cancellationToken).ConfigureAwait(false);
-        var after = await ErrorCountsAsync(newSolution, cancellationToken).ConfigureAwait(false);
-        return [.. after.Where(pair => pair.Value.Count > (before.TryGetValue(pair.Key, out var old) ? old.Count : 0)).Select(pair => pair.Value.First)];
-    }
-
-    static async Task<Dictionary<(string File, string Id), (int Count, string First)>> ErrorCountsAsync(Solution solution, CancellationToken cancellationToken)
-    {
-        var counts = new Dictionary<(string File, string Id), (int Count, string First)>();
-        foreach (var project in solution.Projects)
-        {
-            var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var error in compilation?.GetDiagnostics(cancellationToken).Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error) ?? [])
-            {
-                var key = (error.Location.SourceTree?.FilePath ?? project.Name, error.Id);
-                var existing = counts.TryGetValue(key, out var found) ? found : (Count: 0, First: error.ToString());
-                counts[key] = (existing.Count + 1, existing.First);
-            }
-        }
-
-        return counts;
     }
 }

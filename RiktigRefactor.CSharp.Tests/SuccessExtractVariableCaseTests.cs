@@ -113,4 +113,12 @@ public class SuccessExtractVariableCaseTests
     }
 
     static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+
+    // A `var` local takes the flow state of its value, so the new local is known not to be null, as the expression was.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task NotNullNullableReference()
+        => ExtractVariableCase.InDirectory("success/not-null-nullable-reference")
+            .Named("picked")
+            .RunAsync();
 }

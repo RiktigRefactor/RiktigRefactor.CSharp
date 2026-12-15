@@ -56,4 +56,10 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §12.6.2 Argument lists")]
     public Task WholeArgument()
         => ExtractMethodCase.InDirectory("expression/whole-argument").RunAsync();
+
+    // The expression has the type `StringBuilder?` of its `var` operands, but is not null, so the method returns `StringBuilder`.
+    [Fact]
+    [Spec("C# spec §8.9 Reference types and nullability")]
+    public Task NotNullNullableExpression()
+        => ExtractMethodCase.InDirectory("expression/not-null-nullable-expression").RunAsync();
 }

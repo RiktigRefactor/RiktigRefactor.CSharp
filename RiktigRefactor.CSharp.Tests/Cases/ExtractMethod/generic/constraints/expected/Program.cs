@@ -21,7 +21,7 @@ class Program
         return text;
     }
 
-    private static string? Extracted<TItem, TValue, TKey, TOther, TBase>(TItem item, TValue value, TKey key, TOther other, TBase parent) where TItem : class, IComparable<TItem>, new() where TValue : struct, IComparable<TValue> where TKey : notnull where TOther : unmanaged where TBase : List<TItem>
+    private static string Extracted<TItem, TValue, TKey, TOther, TBase>(TItem item, TValue value, TKey key, TOther other, TBase parent) where TItem : class, IComparable<TItem>, new() where TValue : struct, IComparable<TValue> where TKey : notnull where TOther : unmanaged where TBase : List<TItem>
     {
         var fresh = new TItem();
         var text = $"{item.CompareTo(fresh)} {Text(value)} {Text(key)} {Text(other)} {parent.Count}";

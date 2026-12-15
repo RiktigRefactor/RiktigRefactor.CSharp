@@ -27,6 +27,8 @@ It is [Extract Non-capturing Lambda / IIFE](extract-iife.md) with a name and a n
 Variables from outside become parameters, in the order the selection first uses them.
 Variables the statements assign and the code after them reads, or declare and the code after them uses, are returned in a tuple and assigned at the call.
 It never uses `ref` or `out` parameters.
+A nullable reference that is not null where the method returns it, such as a `var` local or an expression of `var` locals, is returned as not nullable, so the code after the call still knows it is not null and gets no warning.
+A compiler warning that the change still adds, such as for a nullable value type that is not null, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.
 
 ## The method
 
@@ -45,7 +47,7 @@ Extract Method also refuses:
 
 | Code | Refused when |
 | --- | --- |
-| `input-has-errors` | The project that compiles the file has a compile error, anywhere, so the meaning of its code can't be known, and the check after extracting could not tell its errors from new ones. |
+| `input-has-errors` | The project that compiles the file has a compile error, anywhere (a warning that the project treats as an error is not one), so the meaning of its code can't be known, and the check after extracting could not tell its errors from new ones. |
 | `unsupported-place` | The selection is not in the body of a method, constructor, accessor, operator or local function of a class, struct or record, or in a lambda in one: it is in a field or property initializer, a constructor initializer, a default parameter value, top-level statements, an interface, an extension block or a finalizer. |
 | `invalid-identifier` | The name is not an identifier, has a character that the compiler ignores, or is a keyword, a contextual keyword or another word that means something to the compiler, such as `nameof` or `var`. |
 | `implicit-reference` | The compiler, the runtime or a framework may look for a method with the name, such as `Main`, `Dispose`, `GetEnumerator` or `ShouldSerialize…`, or the type derives from a game engine's type, whose methods the engine calls by name. |
