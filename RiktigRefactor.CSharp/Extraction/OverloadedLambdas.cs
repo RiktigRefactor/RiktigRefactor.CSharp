@@ -1,11 +1,10 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
-namespace RiktigRefactor.CSharp.ExtractMethod;
+namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// A lambda whose parameter types are not written gets them from the delegate type of the overload that the compiler chose for it, and its body decides which overloads it fits.
@@ -14,13 +13,16 @@ namespace RiktigRefactor.CSharp.ExtractMethod;
 /// </summary>
 public static class OverloadedLambdas
 {
-    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
+        var first = plan.Selection.TopLevelNodes.First();
+        var member = first.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault();
+        var lambdasAround = first.AncestorsAndSelf().TakeWhile(ancestor => ancestor != member).OfType<AnonymousFunctionExpressionSyntax>().ToList();
         var crossing = plan.VariablesFromOutside.Concat(plan.VariablesReturned).ToList();
-        foreach (var lambda in home.NestedFunctions.OfType<AnonymousFunctionExpressionSyntax>().Where(HasParametersWithoutTypes))
+        foreach (var lambda in lambdasAround.Where(HasParametersWithoutTypes))
         {
             var typedByTheLambda = crossing.FirstOrDefault(variable => variable.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == lambda.SyntaxTree && lambda.Span.Contains(reference.Span)));
-            if (typedByTheLambda is not null && FindOverloadedCall(model, lambda, home.Member, cancellationToken) is { } call)
+            if (typedByTheLambda is not null && FindOverloadedCall(model, lambda, member, cancellationToken) is { } call)
             {
                 return new RefusalReason(
                     RefusalCodes.BindingWouldChange,
@@ -41,7 +43,7 @@ public static class OverloadedLambdas
     };
 
     /// <summary>The innermost call, object creation, indexer access or collection initializer around the lambda that has more than one candidate that the lambda could fit.</summary>
-    static SyntaxNode? FindOverloadedCall(SemanticModel model, AnonymousFunctionExpressionSyntax lambda, SyntaxNode member, CancellationToken cancellationToken)
+    static SyntaxNode? FindOverloadedCall(SemanticModel model, AnonymousFunctionExpressionSyntax lambda, SyntaxNode? member, CancellationToken cancellationToken)
     {
         SyntaxNode child = lambda;
         foreach (var ancestor in lambda.Ancestors().TakeWhile(ancestor => ancestor != member))
