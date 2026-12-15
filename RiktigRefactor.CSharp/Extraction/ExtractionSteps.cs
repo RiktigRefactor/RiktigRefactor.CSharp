@@ -51,6 +51,7 @@ public static class ExtractionSteps
         TextSpan selectedSpan,
         ExtractionForm form,
         Func<SemanticModel, ExtractionPlan, RefusalReason?>? findPlaceProblem,
+        DelegateIdentityChanges delegateIdentityChanges,
         CancellationToken cancellationToken)
     {
         var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
@@ -75,7 +76,7 @@ public static class ExtractionSteps
         }
 
         var problem = findPlaceProblem?.Invoke(model!, plan)
-            ?? ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken)
+            ?? ExtractionPreconditions.FindProblem(model!, plan, form, delegateIdentityChanges, cancellationToken)
             ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, $"the {form.Noun} might convert or lose a value there", cancellationToken).ConfigureAwait(false);
         return problem is null ? (plan, null) : (null, problem);
     }
@@ -131,6 +132,7 @@ public static class ExtractionSteps
         ExtractionForm form,
         ExtractedText extracted,
         bool allowCallerInfoChanges,
+        DelegateIdentityChanges delegateIdentityChanges,
         Func<Document, CancellationToken, Task<RefusalReason?>>? findFurtherProblem,
         CancellationToken cancellationToken)
     {
@@ -172,6 +174,7 @@ public static class ExtractionSteps
         var file = document.FilePath ?? document.Name;
         var edits = extracted.Changes.Select(change => new FileEdit(file, Ranges.ToPosition(text, change.Span.Start), Ranges.ToPosition(text, change.Span.End), change.NewText!)).ToList();
         var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, [document.Id], newSolution, [document.Id], (changed, start) => (changed, extracted.MapOffset(start)), cancellationToken).ConfigureAwait(false);
-        return CallerInfoChanges.Apply(new RefactoringResult(RefactoringStatus.Success, edits, [], []) { NewSolution = newSolution }, callerInfoChanges, allowCallerInfoChanges);
+        var result = CallerInfoChanges.Apply(new RefactoringResult(RefactoringStatus.Success, edits, [], []) { NewSolution = newSolution }, callerInfoChanges, allowCallerInfoChanges);
+        return delegateIdentityChanges.Warn(result, selectionLocation);
     }
 }

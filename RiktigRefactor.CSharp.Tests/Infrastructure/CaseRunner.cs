@@ -90,6 +90,9 @@ public static class CaseRunner
     public static IReadOnlyList<string> CallerInfoWarnings(RefactoringResult result)
         => [.. result.Warnings.Where(warning => warning.Code == WarningCodes.CallerInfoChanged).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}")];
 
+    public static IReadOnlyList<string> DelegateIdentityWarnings(RefactoringResult result)
+        => [.. result.Warnings.Where(warning => warning.Code == WarningCodes.DelegateIdentityChanged).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}")];
+
     /// <summary>A caller-info refusal must tell the user how to make the change anyway.</summary>
     public static void AssertCallerInfoRefusalSuggestsTheOption(RefactoringResult result)
     {

@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// <summary>The conditions under which running the selection in a function that is called where the selection was, with its variables copied in and out, is known to keep behavior.</summary>
 public static class ExtractionPreconditions
 {
-    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, DelegateIdentityChanges delegateIdentityChanges, CancellationToken cancellationToken)
         => FindSyntaxProblem(plan.Selection, form)
             ?? FindContextProblem(model, plan.Selection, form, cancellationToken)
             ?? FindControlFlowProblem(model, plan.Selection, form)
@@ -22,7 +22,7 @@ public static class ExtractionPreconditions
             ?? FindConditionalCallProblem(model, plan, form, cancellationToken)
             ?? OverloadedLambdas.FindProblem(model, plan, cancellationToken)
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
-            ?? DelegateCaches.FindProblem(model, plan, form, cancellationToken)
+            ?? delegateIdentityChanges.RefuseUnlessAllowed(DelegateCaches.FindProblem(model, plan, form, cancellationToken))
             ?? FindUnmovableOperation(model, plan, form, cancellationToken);
 
     /// <summary>

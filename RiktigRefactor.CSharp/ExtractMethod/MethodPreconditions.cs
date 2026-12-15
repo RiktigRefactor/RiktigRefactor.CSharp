@@ -49,7 +49,7 @@ public static class MethodPreconditions
 
     const string SkipLocalsInit = "System.Runtime.CompilerServices.SkipLocalsInitAttribute";
 
-    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+    public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, DelegateIdentityChanges delegateIdentityChanges, CancellationToken cancellationToken)
         => FindThisProblem(plan, home)
             ?? FindInitializationProblem(plan, home)
             ?? FindContextProblem(plan, home)
@@ -57,9 +57,9 @@ public static class MethodPreconditions
             ?? FindLocalDeclarationProblem(model, plan, cancellationToken)
             ?? FindReadonlyWrite(model, plan, cancellationToken)
             ?? FindTypeParameterProblem(plan, home)
-            ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken)
-            ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken)
-            ?? DelegateCaches.FindLambdaInGenericLocalFunction(model, plan, home.NestedFunctions, cancellationToken);
+            ?? delegateIdentityChanges.RefuseUnlessAllowed(DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken))
+            ?? delegateIdentityChanges.RefuseUnlessAllowed(DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken))
+            ?? delegateIdentityChanges.RefuseUnlessAllowed(DelegateCaches.FindLambdaInGenericLocalFunction(model, plan, home.NestedFunctions, cancellationToken));
 
     /// <param name="home">Null when no member of a type holds the selection.</param>
     public static RefusalReason? FindPlaceProblem(ExtractionPlan plan, MethodHome? home)

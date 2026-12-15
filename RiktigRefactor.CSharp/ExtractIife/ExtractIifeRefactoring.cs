@@ -13,22 +13,25 @@ namespace RiktigRefactor.CSharp.ExtractIife;
 public static class ExtractIifeRefactoring
 {
     /// <param name="allowCallerInfoChanges">True to extract, with a warning at each call, when a call would receive different caller information.</param>
+    /// <param name="allowDelegateIdentityChanges">True to extract, with a warning at the selection, when only the reference identity of a delegate or its <c>Target</c> could change, while they compare equal as before.</param>
     public static Task<RefactoringResult> ExtractAsync(
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
         bool allowCallerInfoChanges = false,
+        bool allowDelegateIdentityChanges = false,
         CancellationToken cancellationToken = default)
         => ExtractionSteps.ExtractInEveryProjectAsync(
             solution,
             documentId,
-            sharingDocument => ExtractInDocumentAsync(solution, sharingDocument, selectedSpan, allowCallerInfoChanges, cancellationToken),
+            sharingDocument => ExtractInDocumentAsync(solution, sharingDocument, selectedSpan, allowCallerInfoChanges, allowDelegateIdentityChanges, cancellationToken),
             cancellationToken);
 
-    static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, bool allowCallerInfoChanges, bool allowDelegateIdentityChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
-        var (plan, problem) = await ExtractionSteps.AnalyzeAsync(document, selectedSpan, ExtractionForm.StaticLambda, findPlaceProblem: null, cancellationToken).ConfigureAwait(false);
+        var delegateIdentityChanges = new DelegateIdentityChanges(allowDelegateIdentityChanges);
+        var (plan, problem) = await ExtractionSteps.AnalyzeAsync(document, selectedSpan, ExtractionForm.StaticLambda, findPlaceProblem: null, delegateIdentityChanges, cancellationToken).ConfigureAwait(false);
         if (plan is null)
         {
             return RefactoringResult.Refuse(problem!);
@@ -50,6 +53,6 @@ public static class ExtractIifeRefactoring
             iife = IifeWriter.Write(model!, text, plan)!;
         }
 
-        return await ExtractionSteps.ApplyAndVerifyAsync(document, plan, ExtractionForm.StaticLambda, iife, allowCallerInfoChanges, findFurtherProblem: null, cancellationToken).ConfigureAwait(false);
+        return await ExtractionSteps.ApplyAndVerifyAsync(document, plan, ExtractionForm.StaticLambda, iife, allowCallerInfoChanges, delegateIdentityChanges, findFurtherProblem: null, cancellationToken).ConfigureAwait(false);
     }
 }
