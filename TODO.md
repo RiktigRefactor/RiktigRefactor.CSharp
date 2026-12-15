@@ -10,6 +10,8 @@
   - Move static member: a member whose body uses `typeof` or `nameof` of its own type, a member called in a `let` clause, and `--create-target` when the body needs a `using` alias or `using static`.
   - Rename: tuple elements, and any name when the program calls a record's synthesized `Equals`, `Deconstruct`, `GetHashCode` or `ToString`.
   - All three: nearly all changes in multi-target projects and linked files.
+  - Extract Method: any input that a lambda captures, even if never written; an iterator local function wholly in the selection; `goto case` in a selected `switch`; `var (a, b) = o;` with a user `Deconstruct`; a finalizer body; and an instance member of a class with a static constructor.
+- Extract Method refuses `Delegate d = () => 1;`, whose lambda has a natural type, with `internal-verification-failed`; it should refuse with a precondition.
 - Extract Non-capturing Lambda / IIFE refuses some ordinary expressions with `internal-verification-failed`, which asks the user to report a bug, such as `k switch { 1 => 1, _ => 2.5f }`, `(a: x, b: 2)`, and a call that returns `(dynamic a, int b)`.
 
 - Make the tool standalone (see [principles](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/principles.md#standalone)): publish self-contained and single-file, not Native AOT.
