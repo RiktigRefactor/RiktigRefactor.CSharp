@@ -56,7 +56,6 @@ public static class MethodPreconditions
             ?? FindMarkerProblem(model, plan, home, cancellationToken)
             ?? FindLocalDeclarationProblem(model, plan, cancellationToken)
             ?? FindReadonlyWrite(model, plan, cancellationToken)
-            ?? OverloadedLambdas.FindProblem(model, plan, cancellationToken)
             ?? FindTypeParameterProblem(plan, home)
             ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken)
             ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken)

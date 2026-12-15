@@ -666,4 +666,34 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A property read can't be the body of a lambda that returns nothing, but a call can, and the instance method that takes an `Action` comes before the extension.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task LambdaExpressionBodyBecomesCall()
+        => ExtractMethodCase.InDirectory("refuse/lambda-expression-body-becomes-call")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A lambda whose end can't be reached fits a delegate that returns a value; after the call that replaces the `throw`, its end can be reached, and it fits only `Action`.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task LambdaThrowOnlyBody()
+        => ExtractMethodCase.InDirectory("refuse/lambda-throw-only-body")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler chooses among the user-defined operators of both operands, and the new method's parameter would make the derived one applicable.
+    [Fact]
+    [Spec("C# spec §12.4.5 Binary operator overload resolution")]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task LambdaOperandOfUserDefinedOperator()
+        => ExtractMethodCase.InDirectory("refuse/lambda-operand-of-user-defined-operator")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

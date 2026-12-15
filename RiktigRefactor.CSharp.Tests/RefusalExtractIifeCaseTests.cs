@@ -498,4 +498,34 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A binary expression can't be the body of a lambda that returns nothing, but the call of the new lambda can, and the instance method that takes an `Action` comes before the extension.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task LambdaExpressionBodyBecomesCall()
+        => ExtractIifeCase.InDirectory("refuse/lambda-expression-body-becomes-call")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A lambda whose end can't be reached fits a delegate that returns a value; after the call that replaces the `throw`, its end can be reached, and it fits only `Action`.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task LambdaThrowOnlyBody()
+        => ExtractIifeCase.InDirectory("refuse/lambda-throw-only-body")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The new lambda's parameter has the type that `x` has under the extension, which also lets the outer lambda fit the instance method, which comes first.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.10.3 Extension method invocations")]
+    public Task LambdaOverloadInstanceAndExtension()
+        => ExtractIifeCase.InDirectory("refuse/lambda-overload-instance-and-extension")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

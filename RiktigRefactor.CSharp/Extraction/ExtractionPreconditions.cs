@@ -20,6 +20,7 @@ public static class ExtractionPreconditions
             ?? FindStatementProblem(plan, form)
             ?? FindVariableProblem(model, plan, form, cancellationToken)
             ?? FindConditionalCallProblem(model, plan, form, cancellationToken)
+            ?? OverloadedLambdas.FindProblem(model, plan, cancellationToken)
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
             ?? DelegateCaches.FindProblem(model, plan, form, cancellationToken)
             ?? FindUnmovableOperation(model, plan, form, cancellationToken);

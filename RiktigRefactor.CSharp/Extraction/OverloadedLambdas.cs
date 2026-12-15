@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -10,6 +11,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// A lambda whose parameter types are not written gets them from the delegate type of the overload that the compiler chose for it, and its body decides which overloads it fits.
 /// The new method's parameter has the type the variable had in the chosen overload, and may accept the types it has in another one,
 /// so after the change the lambda could fit an overload it did not, and the compiler could choose that one.
+/// A call in place of the selection can also let the lambda around it fit delegates that return nothing, which it did not.
 /// </summary>
 public static class OverloadedLambdas
 {
@@ -26,14 +28,45 @@ public static class OverloadedLambdas
             {
                 return new RefusalReason(
                     RefusalCodes.BindingWouldChange,
-                    $"`{typedByTheLambda.Name}` gets its type from a lambda that is an argument of `{Truncate(call)}`, which has other overloads; with the new method, the lambda could fit another one, and the compiler could choose it.",
+                    $"`{typedByTheLambda.Name}` gets its type from a lambda that is an argument or operand of `{Truncate(call)}`, which has other overloads; with the new method, the lambda could fit another one, and the compiler could choose it.",
                     Ranges.FromSpan(call.SyntaxTree, call.Span),
                     "Give the lambda's parameters their types, or select the whole lambda.");
             }
         }
 
+        if (FindLambdaThatCouldReturnNothing(model, plan, first) is { } changed && FindOverloadedCall(model, changed, member, cancellationToken) is { } overloaded)
+        {
+            return new RefusalReason(
+                RefusalCodes.BindingWouldChange,
+                $"`{Truncate(changed)}` is an argument or operand of `{Truncate(overloaded)}`, which has other overloads; with a call in place of the selection, the lambda could also fit a delegate that returns nothing, and the compiler could choose another one.",
+                Ranges.FromSpan(overloaded.SyntaxTree, overloaded.Span),
+                null);
+        }
+
         return null;
     }
+
+    /// <summary>
+    /// The lambda around the selection when, with a call in its place, the lambda could fit a delegate that returns nothing although it did not:
+    /// an expression body that is not a statement expression, such as `s.Length`, becomes a call, which is one;
+    /// and statements whose end can't be reached, such as a `throw`, become a call whose end can, so the end of the lambda's body may become reachable.
+    /// </summary>
+    static AnonymousFunctionExpressionSyntax? FindLambdaThatCouldReturnNothing(SemanticModel model, ExtractionPlan plan, SyntaxNode first)
+    {
+        if (first.Ancestors().FirstOrDefault(ExtractionPreconditions.IsFunction) is not AnonymousFunctionExpressionSyntax lambda)
+        {
+            return null;
+        }
+
+        var selection = plan.Selection;
+        var becomesStatementExpression = selection.Expression is { } expression && lambda.ExpressionBody == expression && !IsStatementExpression(expression);
+        var endBecomesReachable = !selection.IsExpression && model.AnalyzeControlFlow(selection.Statements[0], selection.Statements[^1]) is { Succeeded: true, EndPointIsReachable: false };
+        return becomesStatementExpression || endBecomesReachable ? lambda : null;
+    }
+
+    static bool IsStatementExpression(ExpressionSyntax expression)
+        => expression is InvocationExpressionSyntax or ObjectCreationExpressionSyntax or AssignmentExpressionSyntax or AwaitExpressionSyntax
+            || expression.Kind() is SyntaxKind.PreIncrementExpression or SyntaxKind.PreDecrementExpression or SyntaxKind.PostIncrementExpression or SyntaxKind.PostDecrementExpression;
 
     static bool HasParametersWithoutTypes(AnonymousFunctionExpressionSyntax function) => function switch
     {
@@ -42,7 +75,10 @@ public static class OverloadedLambdas
         _ => false,
     };
 
-    /// <summary>The innermost call, object creation, indexer access or collection initializer around the lambda that has more than one candidate that the lambda could fit.</summary>
+    /// <summary>
+    /// The innermost call, object creation, indexer access, collection initializer or user-defined operator around the lambda that has more than one candidate that the lambda could fit.
+    /// A lambda can only be an operand of a user-defined operator, which is chosen among the operators of both operands' types.
+    /// </summary>
     static SyntaxNode? FindOverloadedCall(SemanticModel model, AnonymousFunctionExpressionSyntax lambda, SyntaxNode? member, CancellationToken cancellationToken)
     {
         SyntaxNode child = lambda;
@@ -54,7 +90,8 @@ public static class OverloadedLambdas
                 BaseObjectCreationExpressionSyntax creation when child == creation.ArgumentList => IsOverloaded(ConstructorCandidates(model, creation, cancellationToken), creation.ArgumentList.Arguments, lambda),
                 ElementAccessExpressionSyntax access when child == access.ArgumentList => IsOverloaded(IndexerCandidates(model, access, cancellationToken), access.ArgumentList.Arguments, lambda),
                 InitializerExpressionSyntax initializer when initializer.IsKind(SyntaxKind.CollectionInitializerExpression) => IsOverloadedAdd(model, initializer, child, lambda, cancellationToken),
-                ElementBindingExpressionSyntax or CollectionExpressionSyntax => true,
+                ElementBindingExpressionSyntax or CollectionExpressionSyntax or BinaryExpressionSyntax => true,
+                AssignmentExpressionSyntax assignment when child == assignment.Right && !assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) => IsUserDefinedOrUnknown(model.GetOperation(assignment, cancellationToken)),
                 _ => false,
             };
             if (isOverloaded)
@@ -67,6 +104,14 @@ public static class OverloadedLambdas
 
         return null;
     }
+
+    /// <summary>A compound assignment adds a lambda to an event or a delegate without choosing among overloads, but a user-defined operator is chosen among several.</summary>
+    static bool IsUserDefinedOrUnknown(IOperation? assignment) => assignment switch
+    {
+        IEventAssignmentOperation => false,
+        ICompoundAssignmentOperation { OperatorMethod: null } => false,
+        _ => true,
+    };
 
     /// <returns>Null when the candidates can't be known, such as for a call through `?.`.</returns>
     static List<ISymbol>? InvocationCandidates(SemanticModel model, InvocationExpressionSyntax invocation, CancellationToken cancellationToken)

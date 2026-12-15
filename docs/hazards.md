@@ -27,6 +27,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`, `keyword/field`, `keyword/discard`, `keyword/not`, `keyword/global`.
 - Extract Non-capturing Lambda / IIFE: **Refused** by `ExtractedNameVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
   Cases: `refuse/variable-named-this`.
+  A lambda around the selection that does not write its parameters' types, or whose body becomes a call, could fit other overloads after the change; `OverloadedLambdas` refuses it as in Extract Method below.
+  Cases: `refuse/lambda-overload-instance-and-extension`, `refuse/lambda-expression-body-becomes-call`, `refuse/lambda-throw-only-body`.
   A named tuple literal declares its tuple type, which the lambda's return type then declares instead, so `ExtractedNameVerifier` compares a tuple type and its elements by type and names.
   Cases: `expression/named-tuple-literal`, `statements/named-tuple-literal-declared`.
 - Extract Method: **Refused** by `MethodName`: the new name may not be written anywhere in the containing type, in any part or nested type, where a private method is visible, and may not already mean anything where the method would be.
@@ -36,8 +38,10 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A named tuple literal declares its tuple type, which the method's return type then declares instead, so `ExtractedNameVerifier` compares a tuple type and its elements by type and names.
   Cases: `expression/named-tuple-literal`, `expression/inferred-tuple-name`, `statements/named-tuple-literal-declared`.
   A lambda that does not write its parameters' types gets them from the overload the compiler chose, and its body decides which overloads it fits, so a new method's parameter that accepts more types could make it fit another one.
-  `OverloadedLambdas` refuses (`binding-would-change`) when the selection uses a variable declared in such a lambda, and the lambda is in an argument of a call, object creation, indexer or collection initializer that has another candidate with as many parameters, through base types and extension methods, or in a collection expression or a call or indexer after `?.`.
-  Cases: `refuse/lambda-overload-in-base-type`, `refuse/lambda-overload-instance-and-extension`, `refuse/lambda-overload-constructor`, `refuse/lambda-overload-indexer`, `refuse/lambda-overload-collection-initializer-add`, `expression/lambda-argument-of-one-overload`.
+  `OverloadedLambdas` refuses (`binding-would-change`) when the selection uses a variable declared in such a lambda, and the lambda is in an argument of a call, object creation, indexer or collection initializer that has another candidate with as many parameters, through base types and extension methods, in an operand of a user-defined operator, or in a collection expression or a call or indexer after `?.`.
+  The call in place of the selection can also let the lambda around it fit a delegate that returns nothing: an expression body such as `s.Length`, which is not a statement, becomes a call, which is; and statements whose end can't be reached, such as a `throw`, become a call whose end can.
+  So `OverloadedLambdas` refuses those too when the lambda is in such a place, as an instance method that takes an `Action` is chosen before an extension that takes a `Func<int>`.
+  Cases: `refuse/lambda-expression-body-becomes-call`, `refuse/lambda-throw-only-body`, `refuse/lambda-operand-of-user-defined-operator`, `refuse/lambda-overload-in-base-type`, `refuse/lambda-overload-instance-and-extension`, `refuse/lambda-overload-constructor`, `refuse/lambda-overload-indexer`, `refuse/lambda-overload-collection-initializer-add`, `expression/lambda-argument-of-one-overload`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
 
