@@ -521,6 +521,15 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // A `dynamic` call looks the name up when it runs; it would find the new private method, and fail with another message.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task NameUsedByDynamicCall()
+        => ExtractMethodCase.InDirectory("refuse/name-used-by-dynamic-call")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A static constructor makes a new delegate each time, but a method keeps the one it makes.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]

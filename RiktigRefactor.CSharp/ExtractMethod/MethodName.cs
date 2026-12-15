@@ -93,6 +93,15 @@ public static class MethodName
             };
         }
 
+        if (await FindDynamicMemberNamedAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } dynamicMember)
+        {
+            return new RefusalReason(
+                RefusalCodes.DynamicAccessPossible,
+                $"A `dynamic` operation looks up a member named `{name}` when it runs, and it could find the new method, or fail with another message.",
+                Ranges.FromLocation(dynamicMember),
+                $"Choose another name than `{name}`.");
+        }
+
         if (await FindStringEqualToAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } literal)
         {
             return new RefusalReason(
@@ -136,6 +145,29 @@ public static class MethodName
             if (joined.Count > 0 && await FindConstantEqualToAsync(document, joined, name, cancellationToken).ConfigureAwait(false) is { } constant)
             {
                 return constant.GetLocation();
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>A member named &lt;paramref name="name"/&gt; that nothing binds to when the code compiles, which a `dynamic` operation looks up when it runs.</summary>
+    static async Task<Location?> FindDynamicMemberNamedAsync(Solution solution, string name, CancellationToken cancellationToken)
+    {
+        foreach (var document in await DocumentsWithGeneratedOnesAsync(solution, cancellationToken).ConfigureAwait(false))
+        {
+            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+            var candidates = root?.DescendantNodes().OfType<SimpleNameSyntax>().Where(simpleName => simpleName.Identifier.ValueText == name).ToList() ?? [];
+            if (candidates.Count == 0)
+            {
+                continue;
+            }
+
+            var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+            var unbound = candidates.FirstOrDefault(simpleName => model?.GetSymbolInfo(simpleName, cancellationToken) is { Symbol: null, CandidateSymbols.Length: 0 });
+            if (unbound is not null)
+            {
+                return unbound.GetLocation();
             }
         }
 

@@ -82,6 +82,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.
 - Extract Method: **Refused** by `MovableOperations`, which has no dynamic operation, for the selection.
   A dynamic call binds to a private method only from inside its type, where the new name may not be written.
+  From outside, it fails with another message when it finds the private method, so a member name that nothing binds to anywhere in the workspace refuses the new name too (`dynamic-access-possible`).
+  Cases: `refuse/name-used-by-dynamic-call`.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`, `name/dynamic-call-with-the-name`.
 - Move static member: **Refused** by `DynamicAccess` for uses of the member and of every member that is made more accessible, and by `MovableOperations` for the member's own code.
   Cases: `refuse/overload-chosen-by-dynamic-argument`, `refuse/dynamic-access-to-private-member`, `refuse/widened-overload-found-by-dynamic`.
