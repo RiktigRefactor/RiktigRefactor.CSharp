@@ -100,7 +100,8 @@ public static class MethodPreconditions
     /// <summary>
     /// Calling a static method waits for the type's static constructor.
     /// Code in a static member runs after that started, on the same thread or after it finished.
-    /// An instance member, a lambda, a local function, and the rest of an async method or iterator, which runs in a type of its own, can run on another thread while it still runs, so a call from them could wait forever.
+    /// A lambda, a local function, and the rest of an async method or iterator, which runs in a type of its own, can run on another thread while it still runs, so a call from them could wait forever.
+    /// An instance member can too, but there the new method is an instance method, whose call does not wait.
     /// </summary>
     static RefusalReason? FindInitializationProblem(ExtractionPlan plan, MethodHome home)
     {

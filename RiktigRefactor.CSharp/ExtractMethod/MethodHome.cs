@@ -15,7 +15,10 @@ namespace RiktigRefactor.CSharp.ExtractMethod;
 /// <param name="NestedFunctions">The lambdas and local functions around the selection, innermost first.</param>
 /// <param name="IsInBody">False when the selection is in a part of the member that is not a body, such as a constructor initializer or a property initializer.</param>
 /// <param name="UsesThis">True when the selection uses <c>this</c>, <c>base</c> or an instance member.</param>
-/// <param name="IsStatic">False when the new method must be an instance method: the selection uses <c>this</c>, or it is in an instance member of a struct.</param>
+/// <param name="IsStatic">
+/// False when the new method must be an instance method: the selection uses <c>this</c>, or it is in an instance member of a struct,
+/// or directly in an instance member of a class with a static constructor, where a call of a static method could start the static constructor or wait for it.
+/// </param>
 /// <param name="IsUnsafe">True when a member, a local function or a statement around the selection makes its context unsafe.</param>
 /// <param name="TypeParameters">The type parameters of the methods and local functions around the selection that the new method declares again, outermost first.</param>
 /// <param name="InsertionPosition">The offset in the original document where the new method's text is inserted.</param>
@@ -53,7 +56,8 @@ public record MethodHome(
 
         var nestedFunctions = path.Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax).ToList();
         var usesThis = plan.InstanceType is not null || plan.Selection.TopLevelNodes.Any(node => node.DescendantNodesAndSelf().Any(descendant => descendant is BaseExpressionSyntax or ThisExpressionSyntax));
-        var isStatic = !usesThis && (enclosingMethod.IsStatic || type.TypeKind != TypeKind.Struct);
+        var callOfStaticMethodMayInitializeType = type.TypeKind == TypeKind.Struct || (type.StaticConstructors.Any(constructor => !constructor.IsImplicitlyDeclared) && nestedFunctions.Count == 0);
+        var isStatic = !usesThis && (enclosingMethod.IsStatic || !callOfStaticMethodMayInitializeType);
         var isUnsafe = path.Append(member).Any(MakesContextUnsafe);
         var typeParameters = MethodTypeParameters.Find(model, plan, enclosingMethod, nestedFunctions, cancellationToken);
         return new MethodHome(member, enclosingMethod, type, nestedFunctions, IsBody(member, path), usesThis, isStatic, isUnsafe, typeParameters, FindInsertionPosition(member));

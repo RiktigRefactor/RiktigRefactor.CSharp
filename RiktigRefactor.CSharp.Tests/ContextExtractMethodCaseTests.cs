@@ -173,14 +173,12 @@ public class ContextExtractMethodCaseTests
             .RunAsync();
 
     // The static constructor waits for another thread that calls the instance member.
-    // A call of a static method there would wait for the static constructor, and neither would finish.
+    // A call of a static method there would wait for the static constructor, and neither would finish, so the method is an instance method, whose call does not start the static constructor.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]
+    [Spec("C# spec §15.3.8 Static and instance members")]
     public Task StaticConstructorInstanceMember()
-        => ExtractMethodCase.InDirectory("context/static-constructor-instance-member")
-            .ExpectRefusal("initialization-order")
-            .NaiveShouldFail()
-            .RunAsync();
+        => ExtractMethodCase.InDirectory("context/static-constructor-instance-member").RunAsync();
 
     // The lambda runs on another thread while the static constructor waits for it.
     // It is compiled into another class, so it runs without waiting; a call of a static method of this class would wait forever.
