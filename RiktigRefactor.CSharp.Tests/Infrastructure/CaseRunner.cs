@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -92,6 +93,25 @@ public static class CaseRunner
 
     public static IReadOnlyList<string> DelegateIdentityWarnings(RefactoringResult result)
         => [.. result.Warnings.Where(warning => warning.Code == WarningCodes.DelegateIdentityChanged).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}")];
+
+    /// <summary>
+    /// A refusal of extraction that only the reference identity of delegates could see must tell the user how to make the change anyway,
+    /// and no other refusal may suggest it.
+    /// </summary>
+    public static void AssertOnlyDelegateIdentityRefusalSuggestsTheOption(RefactoringResult result)
+    {
+        foreach (var reason in result.Reasons)
+        {
+            if (reason.Code == RefusalCodes.MethodIdentityObservable)
+            {
+                Assert.Equal(DelegateIdentityChanges.Suggestion, reason.Suggestion);
+            }
+            else
+            {
+                Assert.DoesNotContain("--allow-delegate-identity-changes", reason.Message + reason.Suggestion, StringComparison.Ordinal);
+            }
+        }
+    }
 
     /// <summary>A caller-info refusal must tell the user how to make the change anyway.</summary>
     public static void AssertCallerInfoRefusalSuggestsTheOption(RefactoringResult result)

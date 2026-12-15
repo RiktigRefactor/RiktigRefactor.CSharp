@@ -21,6 +21,8 @@ public class ExtractIifeCommandTests : IDisposable
 
     const string ProgramSource = "class Program\n{\n    static void Main()\n    {\n        var a = 20;\n        var total = a * 2 + 2;\n        System.Console.WriteLine(total);\n    }\n}\n";
 
+    const string LambdaInStaticConstructorSource = "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static readonly List<Action> Handlers = new();\n\n    static Program()\n    {\n        Handlers.Add(() => { });\n    }\n\n    static void Main() => Console.WriteLine(Handlers.Count);\n}\n";
+
     readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
 
     public void Dispose()
@@ -79,12 +81,39 @@ public class ExtractIifeCommandTests : IDisposable
         Assert.Contains("is before", error);
     }
 
+    [Fact]
+    public async Task DelegateIdentityChangeIsRefusedWithASuggestion()
+    {
+        WriteProject(LambdaInStaticConstructorSource);
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(from: "10:9", to: "10:33", apply: true, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (method-identity-observable): `() => { }`", error);
+        Assert.Contains("--allow-delegate-identity-changes", error);
+        Assert.Equal(LambdaInStaticConstructorSource, File.ReadAllText(PathOf("Program.cs")));
+    }
+
+    [Fact]
+    public async Task AllowedDelegateIdentityChangeIsReportedAsAWarning()
+    {
+        WriteProject(LambdaInStaticConstructorSource);
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(from: "10:9", to: "10:33", apply: true, json: false, allowDelegateIdentityChanges: true);
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains("Warning (delegate-identity-changed): `() => { }`", error);
+        Assert.Contains("static () =>", File.ReadAllText(PathOf("Program.cs")));
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
-    void WriteProject()
+    void WriteProject(string source = ProgramSource)
     {
         File.WriteAllText(PathOf("Sample.csproj"), ProjectFile);
-        File.WriteAllText(PathOf("Program.cs"), ProgramSource);
+        File.WriteAllText(PathOf("Program.cs"), source);
     }
 
     async Task RestoreAsync()
@@ -101,11 +130,11 @@ public class ExtractIifeCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, bool allowDelegateIdentityChanges = false)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ExtractIifeArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, apply, json);
+        var arguments = new ExtractIifeArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, apply, json, AllowDelegateIdentityChanges: allowDelegateIdentityChanges);
         var exitCode = await ExtractIifeCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

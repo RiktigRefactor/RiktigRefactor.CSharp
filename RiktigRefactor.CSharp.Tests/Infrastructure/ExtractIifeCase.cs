@@ -49,6 +49,7 @@ public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, 
             Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the extraction succeeded.");
             Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
             CaseRunner.AssertCallerInfoRefusalSuggestsTheOption(result);
+            CaseRunner.AssertOnlyDelegateIdentityRefusalSuggestsTheOption(result);
             await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
             return;
         }

@@ -166,5 +166,5 @@ public static class DelegateCaches
     }
 
     static RefusalReason Refuse(string message, SyntaxNode at)
-        => new(RefusalCodes.MethodIdentityObservable, message, Ranges.FromSpan(at.SyntaxTree, at.Span), null);
+        => new(RefusalCodes.MethodIdentityObservable, message, Ranges.FromSpan(at.SyntaxTree, at.Span), DelegateIdentityChanges.Suggestion);
 }

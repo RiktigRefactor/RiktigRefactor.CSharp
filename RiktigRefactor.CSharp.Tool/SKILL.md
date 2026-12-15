@@ -61,6 +61,7 @@ A refusal has a code, a message, usually a location, and sometimes a suggestion.
 Change the selection or the code as it says, then retry.
 Do not make the same change by hand to get around a refusal without telling the user that it is not verified.
 `--allow-caller-info-changes` can change behavior; ask the user before using it.
+`--allow-delegate-identity-changes` can too, for code that compares delegates or their `Target` with `ReferenceEquals`; ask the user before using it.
 
 ## Reporting an issue
 

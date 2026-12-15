@@ -9,6 +9,8 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// </summary>
 public class DelegateIdentityChanges(bool isAllowed)
 {
+    public const string Suggestion = "Allow the reference identity of delegates to change (`--allow-delegate-identity-changes`).";
+
     readonly List<RefusalReason> _allowed = [];
 
     /// <summary>Gets <paramref name="change"/> to refuse, or null when the caller allows it, which is then remembered for a warning.</summary>
