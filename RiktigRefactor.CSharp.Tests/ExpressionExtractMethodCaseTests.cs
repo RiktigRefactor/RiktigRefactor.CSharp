@@ -62,4 +62,16 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §8.9 Reference types and nullability")]
     public Task NotNullNullableExpression()
         => ExtractMethodCase.InDirectory("expression/not-null-nullable-expression").RunAsync();
+
+    // `var` binds to the tuple type, which the literal declares with its element names, so after extracting, the method's return type declares it instead.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task NamedTupleLiteral()
+        => ExtractMethodCase.InDirectory("expression/named-tuple-literal").RunAsync();
+
+    // An element name inferred from a variable is kept in the return type.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task InferredTupleName()
+        => ExtractMethodCase.InDirectory("expression/inferred-tuple-name").RunAsync();
 }

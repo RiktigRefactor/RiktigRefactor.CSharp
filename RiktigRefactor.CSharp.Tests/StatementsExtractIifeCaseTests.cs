@@ -107,4 +107,10 @@ public class StatementsExtractIifeCaseTests
     [Spec("C# spec §8.9 Reference types and nullability")]
     public Task NotNullVarReturned()
         => ExtractIifeCase.InDirectory("statements/not-null-var-returned").RunAsync();
+
+    // The tuple local is returned, and `var` at the call binds to the tuple type that the lambda's return type declares.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task NamedTupleLiteralDeclared()
+        => ExtractIifeCase.InDirectory("statements/named-tuple-literal-declared").RunAsync();
 }

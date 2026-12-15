@@ -129,4 +129,12 @@ public class SuccessExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("success/conditional-type-elsewhere")
             .Named("big")
             .RunAsync();
+
+    // The local's `var` takes the literal's tuple type with its element names, so `t.a` and `t.b` still bind.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task NamedTupleLiteral()
+        => ExtractVariableCase.InDirectory("success/named-tuple-literal")
+            .Named("pair")
+            .RunAsync();
 }

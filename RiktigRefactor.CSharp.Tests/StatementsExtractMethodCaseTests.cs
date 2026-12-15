@@ -100,4 +100,10 @@ public class StatementsExtractMethodCaseTests
     [Spec("C# spec §6.5.5 Conditional compilation directives")]
     public Task FileDefinedSymbolElsewhere()
         => ExtractMethodCase.InDirectory("statements/file-defined-symbol-elsewhere").RunAsync();
+
+    // The tuple local is returned, and `var` at the call binds to the tuple type that the method's return type declares.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task NamedTupleLiteralDeclared()
+        => ExtractMethodCase.InDirectory("statements/named-tuple-literal-declared").RunAsync();
 }

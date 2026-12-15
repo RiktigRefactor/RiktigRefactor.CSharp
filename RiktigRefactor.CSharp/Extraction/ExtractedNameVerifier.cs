@@ -99,8 +99,8 @@ public class ExtractedNameVerifier
             return false;
         }
 
-        // A tuple element is declared wherever its tuple type is written, so its type and name, compared above, are all it is.
-        if (oldSymbol is IFieldSymbol { ContainingType.IsTupleType: true })
+        // A tuple type and its elements are declared wherever the tuple is written, as a literal or as a type, so their types and names, compared above, are all they are.
+        if (oldSymbol is IFieldSymbol { ContainingType.IsTupleType: true } or INamedTypeSymbol { IsTupleType: true })
         {
             return true;
         }

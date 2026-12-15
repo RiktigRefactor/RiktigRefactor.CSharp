@@ -27,10 +27,14 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `capture/type-captured-by-field`, `capture/local-renamed-to-field-name`, `overloads/rename-joins-overload-set`, `keyword/field`, `keyword/discard`, `keyword/not`, `keyword/global`.
 - Extract Non-capturing Lambda / IIFE: **Refused** by `ExtractedNameVerifier` and the compiler: the only new names are the lambda's parameters, which have the names of the variables they replace, and `@this`.
   Cases: `refuse/variable-named-this`.
+  A named tuple literal declares its tuple type, which the lambda's return type then declares instead, so `ExtractedNameVerifier` compares a tuple type and its elements by type and names.
+  Cases: `expression/named-tuple-literal`, `statements/named-tuple-literal-declared`.
 - Extract Method: **Refused** by `MethodName`: the new name may not be written anywhere in the containing type, in any part or nested type, where a private method is visible, and may not already mean anything where the method would be.
   So the method hides nothing, overloads nothing, and no existing name can come to mean it. `MethodVerifier` checks that the new call is the only reference to the method, and `ExtractedNameVerifier` re-binds every other name in the file.
   The parameters have the names of the variables they replace.
   Cases: `name/local-in-enclosing-method`, `name/overload`, `name/name-used-in-nested-type`, `name/member-of-enclosing-type`, `name/inherited-member`, `name/type-in-namespace`, `name/using-static-member`, `name/alias`, `name/name-in-another-part`, `name/name-in-documentation-comment`.
+  A named tuple literal declares its tuple type, which the method's return type then declares instead, so `ExtractedNameVerifier` compares a tuple type and its elements by type and names.
+  Cases: `expression/named-tuple-literal`, `expression/inferred-tuple-name`, `statements/named-tuple-literal-declared`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
 

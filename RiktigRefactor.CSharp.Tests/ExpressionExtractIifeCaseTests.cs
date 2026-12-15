@@ -62,4 +62,10 @@ public class ExpressionExtractIifeCaseTests
     [Spec("C# spec §12.6.2 Argument lists")]
     public Task WholeArgument()
         => ExtractIifeCase.InDirectory("expression/whole-argument").RunAsync();
+
+    // `var` binds to the tuple type, which the literal declares with its element names, so after extracting, the lambda's return type declares it instead.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task NamedTupleLiteral()
+        => ExtractIifeCase.InDirectory("expression/named-tuple-literal").RunAsync();
 }
