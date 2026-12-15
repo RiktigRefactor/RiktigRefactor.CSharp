@@ -98,12 +98,12 @@ public static class MethodPreconditions
     /// <summary>
     /// Calling a static method waits for the type's static constructor.
     /// Code in a static member runs after that started, on the same thread or after it finished.
-    /// An instance member, a lambda and a local function can run on another thread while it still runs, so a call from them could wait forever.
+    /// An instance member, a lambda, a local function, and the rest of an async method or iterator, which runs in a type of its own, can run on another thread while it still runs, so a call from them could wait forever.
     /// </summary>
     static RefusalReason? FindInitializationProblem(ExtractionPlan plan, MethodHome home)
     {
         var hasStaticConstructor = home.Type.StaticConstructors.Any(constructor => !constructor.IsImplicitlyDeclared);
-        var canRunWhileTheTypeInitializes = !home.EnclosingMethod.IsStatic || home.NestedFunctions.Count > 0;
+        var canRunWhileTheTypeInitializes = !home.EnclosingMethod.IsStatic || home.NestedFunctions.Count > 0 || home.EnclosingMethod.IsAsync || home.EnclosingMethod.IsIterator;
         return home.IsStatic && hasStaticConstructor && canRunWhileTheTypeInitializes
             ? Refuse(
                 RefusalCodes.InitializationOrder,

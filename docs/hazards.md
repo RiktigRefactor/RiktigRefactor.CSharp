@@ -191,7 +191,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Cannot arise** because no declaration changes its place in its file, and the compiler orders files by the project, not by name.
 - Extract Non-capturing Lambda / IIFE: **Cannot arise** because the lambda's code uses the same types at the same points, and the class the compiler puts the lambda in initializes only itself.
-- Extract Method: **Refused** when the call could start or wait for static initialization that the selection did not: the method would be static, the type has a static constructor, and the selection is in an instance member, a lambda or a local function, which can run while the static constructor does.
+- Extract Method: **Refused** when the call could start or wait for static initialization that the selection did not: the method would be static, the type has a static constructor, and the selection is in an instance member, a lambda, a local function, or an async method or iterator, whose code after it suspends runs in a type of its own, all of which can run while the static constructor does.
   In a struct, an instance member gets an instance method.
   A static member runs only once the static constructor has started, and declaring a method runs nothing.
   Cases: `context/static-constructor-instance-member`, `context/static-constructor-lambda`, `context/static-constructor-static-member`, `this/struct-static-constructor-no-member`.

@@ -502,6 +502,15 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The rest of an async method runs in a type of its own, so on another thread it does not wait for the static constructor; a call of a static method of the class would.
+    [Fact]
+    [Spec("C# spec §15.12 Static constructors")]
+    [Spec("C# spec §15.14 Async functions")]
+    public Task StaticAsyncMethodInClassWithStaticConstructor()
+        => ExtractMethodCase.InDirectory("refuse/static-async-method-in-class-with-static-constructor")
+            .ExpectRefusal("initialization-order")
+            .RunAsync();
+
     // A static constructor makes a new delegate each time, but a method keeps the one it makes.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]
