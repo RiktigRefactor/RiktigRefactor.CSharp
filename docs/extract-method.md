@@ -39,7 +39,7 @@ A compiler warning that the change still adds, such as for a nullable value type
 - In a class with a static constructor, a selection directly in an instance member, not in a lambda or local function, becomes an instance method, whose call does not start the static constructor or wait for it.
 - Type parameters of the method and local functions around the selection that it mentions are declared again, with their constraints, and the call names them.
   A selection with a lambda, a local function or a method group gets all of them, because the compiler keeps one delegate for each set of type arguments.
-  A lambda in a generic local function is the exception: the compiler makes a new delegate for it each time, so it is refused.
+  A lambda in a generic local function is the exception: the compiler makes a new delegate for it each time, so it is refused, unless `--allow-delegate-identity-changes` is given.
 - It is `unsafe` when a member, a local function or a statement around the selection is.
 - Its name is the one you give with `--new-name`.
 
@@ -70,6 +70,7 @@ Extract Method also refuses:
 | `caller-info` | A call in the selection would receive another `[CallerMemberName]`, because it moves into the new method. This includes the calls the compiler makes with no call in the code: `Dispose` at the end of `using`, `foreach` or a spread element, and the constructor and `Add` of a collection expression. |
 
 With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success that warns at each affected call.
+With `--allow-delegate-identity-changes`, a `method-identity-observable` refusal becomes a success with a `delegate-identity-changed` warning at the selection: each of them is about delegates that could become the same object, or another one, while they still compare equal, so only `ReferenceEquals` could tell.
 
 After extracting, it checks that the result compiles, that every name binds as before, that the compiler makes the same choices for everything without a name, that the new method is the private method that was planned, and that the new call is the only thing that refers to it.
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
