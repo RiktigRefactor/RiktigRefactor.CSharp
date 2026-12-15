@@ -455,4 +455,20 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Where the call is left out, data-flow analysis does not see its argument change `count`, so the lambda would not return it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallWritesArgument()
+        => ExtractIifeCase.InDirectory("refuse/conditional-call-writes-argument")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // The call after the selection is left out, so data-flow analysis does not see it read `count`, and the lambda would not return it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallReadsAfter()
+        => ExtractIifeCase.InDirectory("refuse/conditional-call-reads-after")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
 }

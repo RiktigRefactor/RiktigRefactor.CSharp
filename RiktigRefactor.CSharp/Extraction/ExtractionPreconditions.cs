@@ -19,6 +19,7 @@ public static class ExtractionPreconditions
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
             ?? FindVariableProblem(model, plan, form, cancellationToken)
+            ?? FindConditionalCallProblem(model, plan, form, cancellationToken)
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
             ?? FindUnmovableOperation(model, plan, form, cancellationToken);
 
@@ -375,6 +376,62 @@ public static class ExtractionPreconditions
 
         return null;
     }
+
+    /// <summary>
+    /// A call of a <c>[Conditional]</c> method is compiled only where its symbol is defined, which can differ between configurations,
+    /// and where it is left out, data-flow analysis sees nothing that its arguments do.
+    /// So in another configuration, its arguments could change a variable that the function changes only in its copy,
+    /// or read one that the selection assigns and the function does not return.
+    /// </summary>
+    static RefusalReason? FindConditionalCallProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    {
+        var selection = plan.Selection;
+        var crossing = plan.VariablesFromOutside.Concat(plan.VariablesReturned).ToHashSet(SymbolEqualityComparer.Default);
+        foreach (var call in ExtractionPlanner.Operations(model, selection, cancellationToken).OfType<IInvocationOperation>().Where(call => ConditionalMethods.IsConditional(call.TargetMethod)))
+        {
+            var written = ArgumentOperations(call).FirstOrDefault(operation => ReferencedVariable(operation) is { } variable && crossing.Contains(variable) && StructCopies.MayWrite(operation));
+            if (written is not null)
+            {
+                return Refuse(
+                    RefusalCodes.ConditionalCall,
+                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it may change `{ReferencedVariable(written)!.Name}`, which the {form.Noun} would change only in its copy.",
+                    call.Syntax,
+                    null);
+            }
+        }
+
+        var assigned = plan.DataFlow.WrittenInside.Concat(plan.DataFlow.VariablesDeclared).ToHashSet(SymbolEqualityComparer.Default);
+        var callsOutside = OutermostFunctionAround(selection.TopLevelNodes.First()).DescendantNodes()
+            .OfType<InvocationExpressionSyntax>()
+            .Where(invocation => !selection.Span.Contains(invocation.Span))
+            .Select(invocation => model.GetOperation(invocation, cancellationToken))
+            .OfType<IInvocationOperation>()
+            .Where(call => ConditionalMethods.IsConditional(call.TargetMethod));
+        foreach (var call in callsOutside)
+        {
+            var read = ArgumentOperations(call).Select(ReferencedVariable).FirstOrDefault(variable => variable is not null && assigned.Contains(variable));
+            if (read is not null)
+            {
+                return Refuse(
+                    RefusalCodes.ConditionalCall,
+                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it uses `{read.Name}`, which the selection assigns, so the {form.Noun} may have to return it.",
+                    call.Syntax,
+                    null);
+            }
+        }
+
+        return null;
+    }
+
+    static IEnumerable<IOperation> ArgumentOperations(IInvocationOperation call)
+        => call.Arguments.SelectMany(argument => argument.Value.DescendantsAndSelf());
+
+    static ISymbol? ReferencedVariable(IOperation operation) => operation switch
+    {
+        ILocalReferenceOperation local => local.Local,
+        IParameterReferenceOperation parameter => parameter.Parameter,
+        _ => null,
+    };
 
     /// <summary>
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.

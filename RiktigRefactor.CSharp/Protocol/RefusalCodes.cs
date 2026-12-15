@@ -91,4 +91,5 @@ public static class RefusalCodes
     public const string UnsupportedAttributeOrModifier = "unsupported-attribute-or-modifier";
     public const string UsesLocalDeclaration = "uses-local-declaration";
     public const string AssignsReadonlyMember = "assigns-readonly-member";
+    public const string ConditionalCall = "conditional-call";
 }

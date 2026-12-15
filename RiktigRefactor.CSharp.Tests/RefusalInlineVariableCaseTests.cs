@@ -223,4 +223,13 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // `Next` is called in the declaration; inlined into the argument of a call that is left out, it would not be.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallArgument()
+        => InlineVariableCase.InDirectory("refuse/conditional-call-argument")
+            .ExpectRefusal("conditional-call")
+            .NaiveShouldFail()
+            .RunAsync();
 }

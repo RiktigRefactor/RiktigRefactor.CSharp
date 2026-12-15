@@ -114,9 +114,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Cannot arise** because no expression moves.
   A change of the interpolated-string handler or the called method is under H-2.
 - Extract Non-capturing Lambda / IIFE: **Preserved** because the call is evaluated under the same conditions as the selection was.
-  Cases: `expression/short-circuit`.
+  **Refused** when a call of a `[Conditional]` method in the selection may change a variable from outside through its arguments, or one outside the selection uses a variable that the selection assigns: where the call is left out, data-flow analysis sees nothing its arguments do, and another configuration may compile it.
+  Cases: `expression/short-circuit`, `refuse/conditional-call-writes-argument`, `refuse/conditional-call-reads-after`.
 - Extract Method: **Preserved** because the call is evaluated under the same conditions as the selection was, and the method is declared in the same file, with the same `#define` symbols.
-  Cases: `expression/short-circuit`.
+  **Refused** when a call of a `[Conditional]` method in the selection may change a variable from outside through its arguments, by assigning it, passing it by `ref` or calling a member of a struct, or one outside the selection uses a variable that the selection assigns: where the call is left out, data-flow analysis sees nothing its arguments do, and another configuration may compile it, so the method would not return the variable.
+  Cases: `expression/short-circuit`, `refuse/conditional-call-writes-argument`, `refuse/conditional-call-ref-argument`, `refuse/conditional-call-mutates-struct`, `refuse/conditional-call-reads-after`, `refuse/conditional-call-debug-assert`, `statements/conditional-call-reads-only`.
 - Move static member: **Refused** when the member's or the target's file has `#define` or `#undef`, which decide whether calls to `[Conditional]` methods are compiled.
   Cases: `refuse/conditional-call-in-target-file`, `refuse/create-target-conditional-call`.
 

@@ -418,4 +418,44 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Where the call is left out, data-flow analysis does not see its argument change `count`, so the method would not return it. AUDIT is not defined here, so the call is left out before and after, and the change shows only in a configuration that defines it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallWritesArgument()
+        => ExtractMethodCase.InDirectory("refuse/conditional-call-writes-argument")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // A `ref` argument of a call that is left out here changes `count` in a configuration that compiles it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallRefArgument()
+        => ExtractMethodCase.InDirectory("refuse/conditional-call-ref-argument")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // The argument calls a member that changes the struct, which the method would change only in its copy.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallMutatesStruct()
+        => ExtractMethodCase.InDirectory("refuse/conditional-call-mutates-struct")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // The call after the selection is left out, so data-flow analysis does not see it read `count`, and the method would not return it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallReadsAfter()
+        => ExtractMethodCase.InDirectory("refuse/conditional-call-reads-after")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // `Debug.Assert` is `[Conditional("DEBUG")]`, and its argument changes `checks`.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallDebugAssert()
+        => ExtractMethodCase.InDirectory("refuse/conditional-call-debug-assert")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
 }

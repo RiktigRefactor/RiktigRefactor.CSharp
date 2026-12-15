@@ -44,6 +44,13 @@ public static class StructCopies
         return !IsAssigned(part) && !MakesReference(part) && TakesValue(part);
     }
 
+    /// <param name="reference">A reference to a local, a parameter or a field.</param>
+    /// <returns>True if the use may assign the variable or a part of it, or change it through one of its members.</returns>
+    public static bool MayWrite(IOperation reference)
+        => IsAssigned(reference)
+            || (reference.Parent is ITupleOperation tuple && tuple.Parent is IDeconstructionAssignmentOperation deconstruction && deconstruction.Target == tuple)
+            || !OnlyReads(reference);
+
     /// <summary>The uses that copy the value, or call only members that can't change it.</summary>
     static bool TakesValue(IOperation value) => value.Parent switch
     {

@@ -53,6 +53,11 @@ public static class ExtractVariableRefactoring
             return RefactoringResult.Refuse(placementProblem);
         }
 
+        if (PlacementChecks.FindConditionalCall(model, expression, location) is { } conditionalCall)
+        {
+            return RefactoringResult.Refuse(conditionalCall);
+        }
+
         var statement = placement.Statement!;
         var stable = new StableExpressions(model, statement.AncestorsAndSelf().Last());
         if (PlacementChecks.FindOrderProblem(model, stable, expression, expression, statement, location) is { } orderProblem)

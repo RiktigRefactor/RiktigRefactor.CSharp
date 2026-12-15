@@ -36,6 +36,7 @@ After inlining, it checks that the result compiles and that every name binds as 
 | `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct. |
 | `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement. |
 | `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. |
+| `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the initializer would not run where it did. |
 | `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
 | `comment-would-be-lost` | The declaration shares its line with other code, or has a comment that would be deleted. |
 | `unsupported-construct` | The initializer has a construct that can't be copied and checked. |

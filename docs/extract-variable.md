@@ -29,6 +29,7 @@ After extracting, it checks that the result compiles and that every name binds a
 | `selection-is-variable` | The expression is a variable of a struct type, which a local would copy. |
 | `ref-or-pointer-across-boundary` | The expression returns a `ref`, which a local would copy. |
 | `evaluation-order` | The expression might run zero or several times (after `&&`, ` | | ` or `??`, in a branch of`?:`, after`?.`, in an initializer), or something the statement evaluates before it is not stable. |
+| `conditional-call` | The expression is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the expression would run where it did not. |
 | `expression-tree-or-query` | The expression is inside a lambda, an expression tree or a query expression. |
 | `would-introduce-errors` | The result would not compile, such as when the name is already declared, or the expression is in `checked(...)`. |
 | `binding-would-change` | The new name would hide or capture another name. |

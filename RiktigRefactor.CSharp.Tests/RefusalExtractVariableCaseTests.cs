@@ -310,4 +310,14 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("would-introduce-errors")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The call is left out with its argument, so `Next` is not called; before the statement, it would be.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallArgument()
+        => ExtractVariableCase.InDirectory("refuse/conditional-call-argument")
+            .Named("next")
+            .ExpectRefusal("conditional-call")
+            .NaiveShouldFail()
+            .RunAsync();
 }

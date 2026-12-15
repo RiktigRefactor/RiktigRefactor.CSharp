@@ -82,4 +82,10 @@ public class StatementsExtractMethodCaseTests
     [Spec("C# spec §8.3.11 Tuple types")]
     public Task TupleUsedAfter()
         => ExtractMethodCase.InDirectory("statements/tuple-used-after").RunAsync();
+
+    // The argument of the `[Conditional]` call only reads `count`, so the method is the same whether the call is compiled or not.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallReadsOnly()
+        => ExtractMethodCase.InDirectory("statements/conditional-call-reads-only").RunAsync();
 }

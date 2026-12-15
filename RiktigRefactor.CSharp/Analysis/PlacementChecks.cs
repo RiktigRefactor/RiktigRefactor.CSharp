@@ -15,7 +15,7 @@ public static class PlacementChecks
     public static RefusalReason? Find(SemanticModel model, StableExpressions stable, ExpressionSyntax position, SyntaxNode evaluated, FileRange location)
     {
         var placement = FindPlacement(position, location);
-        return placement.Problem ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
+        return placement.Problem ?? FindConditionalCall(model, position, location) ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
     }
 
     /// <summary>Walks up to the statement, refusing where the expression might be evaluated zero or several times, or where the statement can't take a statement before it.</summary>
@@ -78,6 +78,25 @@ public static class PlacementChecks
             _ => Refuse($"The expression is in a {statement.Kind()}, which this refactoring does not support."),
         };
         return problem is null ? new Placement(statement, null) : new Placement(null, problem);
+    }
+
+    /// <summary>
+    /// A call of a <c>[Conditional]</c> method, and its arguments with it, is left out where its symbol is not defined, which can differ between configurations.
+    /// An expression evaluated in its arguments instead of elsewhere, or elsewhere instead of in them, would run where it did not, or not run where it did.
+    /// </summary>
+    public static RefusalReason? FindConditionalCall(SemanticModel model, ExpressionSyntax position, FileRange location)
+    {
+        var call = position.Ancestors()
+            .TakeWhile(ancestor => ancestor is not StatementSyntax)
+            .OfType<InvocationExpressionSyntax>()
+            .FirstOrDefault(invocation => invocation.ArgumentList.Span.Contains(position.Span) && model.GetSymbolInfo(invocation).Symbol is IMethodSymbol method && ConditionalMethods.IsConditional(method));
+        return call is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.ConditionalCall,
+                $"The expression is an argument of `{call.Expression}`, a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the expression would run where it did not, or not run where it did.",
+                location,
+                null);
     }
 
     /// <summary>Everything the statement evaluates before the expression must be stable, so that evaluating the expression first changes nothing.</summary>
