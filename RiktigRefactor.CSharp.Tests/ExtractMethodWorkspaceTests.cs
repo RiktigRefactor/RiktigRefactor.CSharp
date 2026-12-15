@@ -137,6 +137,27 @@ public class ExtractMethodWorkspaceTests
         Assert.Contains("private static System.Text.StringBuilder NewBuilder()", text);
     }
 
+    // A project that the project uses compiles other code with DEBUG, which could change the selection's types there.
+    [Fact]
+    public async Task RefusesWhenAReferencedProjectHasCodeThatAnotherConfigurationCompiles()
+    {
+        var solution = TestWorkspace.CreateSolution(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Lib/Numbers.cs"] = "public static class Numbers {\n#if DEBUG\n public static long Big() => 4000000000;\n#else\n public static int Big() => 2000000000;\n#endif\n}",
+                ["App/Program.cs"] = "class Program { static void Main() { var sum = Numbers.Big() + 1; System.Console.WriteLine(sum); } }",
+            },
+            new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal) { ["Lib"] = [], ["App"] = ["Lib"] });
+        var document = solution.Projects.Single(project => project.Name == "App").Documents.Single();
+        var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
+        var selected = "Numbers.Big() + 1";
+
+        var result = await ExtractMethodRefactoring.ExtractAsync(solution, document.Id, new TextSpan(text.IndexOf(selected, StringComparison.Ordinal), selected.Length), "Sum", cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.PreprocessorRegion, Assert.Single(result.Reasons).Code);
+    }
+
     static Solution WarningsAsErrors(string program)
     {
         var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = program });

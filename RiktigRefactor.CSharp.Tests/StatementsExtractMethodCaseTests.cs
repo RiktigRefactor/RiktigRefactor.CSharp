@@ -88,4 +88,16 @@ public class StatementsExtractMethodCaseTests
     [Spec("C# spec §23.5.3.2 Conditional methods")]
     public Task ConditionalCallReadsOnly()
         => ExtractMethodCase.InDirectory("statements/conditional-call-reads-only").RunAsync();
+
+    // A target framework's symbols are the same in every configuration, and every target framework is loaded, so code under them is checked.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task FrameworkConditionalElsewhere()
+        => ExtractMethodCase.InDirectory("statements/framework-conditional-elsewhere").RunAsync();
+
+    // A symbol that the file defines itself is the same in every configuration.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task FileDefinedSymbolElsewhere()
+        => ExtractMethodCase.InDirectory("statements/file-defined-symbol-elsewhere").RunAsync();
 }

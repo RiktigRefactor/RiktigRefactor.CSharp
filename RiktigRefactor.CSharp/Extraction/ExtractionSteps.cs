@@ -74,13 +74,15 @@ public static class ExtractionSteps
             return (null, new RefusalReason(RefusalCodes.InvalidSelection, "Roslyn could not analyze the data flow of the selection.", selectionLocation, null));
         }
 
-        var problem = findPlaceProblem?.Invoke(model!, plan) ?? ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken);
+        var problem = findPlaceProblem?.Invoke(model!, plan)
+            ?? ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken)
+            ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, $"the {form.Noun} might convert or lose a value there", cancellationToken).ConfigureAwait(false);
         return problem is null ? (plan, null) : (null, problem);
     }
 
     /// <summary>
     /// The plan, with the types the function returns for nullable references that are not null where it returns them, as written in <paramref name="extracted"/>, made not nullable.
-    /// Returned with their declared types, they would make the code after the call warn that they may be null, which a build that treats warnings as errors fails on.
+    /// Returned with their declared types, they would make the code after the call warn that they may be null.
     /// </summary>
     public static async Task<ExtractionPlan> KeepingNotNullReturnsAsync(Document document, ExtractionPlan plan, ExtractedText extracted, CancellationToken cancellationToken)
     {

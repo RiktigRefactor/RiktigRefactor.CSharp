@@ -81,6 +81,11 @@ public static class InlineVariableRefactoring
 
         var tree = root.SyntaxTree;
         var useSpans = uses.Select(use => use.Identifier.Span).ToHashSet();
+        if (await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined value might convert differently there", cancellationToken).ConfigureAwait(false) is { } configurationProblem)
+        {
+            return RefactoringResult.Refuse(configurationProblem);
+        }
+
         return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && (useSpans.Contains(name.Identifier.Span) || declarationSpan.Contains(name.Identifier.Span)), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
 

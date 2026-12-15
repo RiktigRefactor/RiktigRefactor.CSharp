@@ -471,4 +471,12 @@ public class RefusalExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("refuse/conditional-call-reads-after")
             .ExpectRefusal("conditional-call")
             .RunAsync();
+
+    // With DEBUG, `Numbers.Big` returns a long, and the lambda would return a long where the code around it adds two ints.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalTypeOutsideMember()
+        => ExtractIifeCase.InDirectory("refuse/conditional-type-outside-member")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

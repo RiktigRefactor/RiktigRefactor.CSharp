@@ -458,4 +458,29 @@ public class RefusalExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("refuse/conditional-call-debug-assert")
             .ExpectRefusal("conditional-call")
             .RunAsync();
+
+    // With DEBUG, `Numbers.Big` returns a long, and the method would return a long where the code around it adds two ints. Only the loaded configuration can be checked, so code that another one compiles anywhere in the project is refused.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalTypeOutsideMember()
+        => ExtractMethodCase.InDirectory("refuse/conditional-type-outside-member")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // With DEBUG, `Peek` only reads the struct, so data-flow analysis there would not return it, although here it changes it.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalStructMember()
+        => ExtractMethodCase.InDirectory("refuse/conditional-struct-member")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // An overload in another file is compiled only without DEBUG, so the type the method returns would differ between configurations.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task ConditionalOverloadInOtherFile()
+        => ExtractMethodCase.InDirectory("refuse/conditional-overload-in-other-file")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

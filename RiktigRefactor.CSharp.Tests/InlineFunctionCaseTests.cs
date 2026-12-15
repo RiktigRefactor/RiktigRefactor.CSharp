@@ -281,4 +281,12 @@ public class InlineFunctionCaseTests
         => InlineFunctionCase.InDirectory("refuse/invalid-selection-field-initializer")
             .ExpectRefusal("invalid-selection")
             .RunAsync();
+
+    // With DEBUG, `Numbers.Big` returns an int, which `Wide` converts to long; inlined, `wide` would be an int.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalTypeElsewhere()
+        => InlineFunctionCase.InDirectory("refuse/conditional-type-elsewhere")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

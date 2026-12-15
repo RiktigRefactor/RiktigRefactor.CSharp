@@ -41,6 +41,7 @@ After inlining, it checks that the result compiles and that every name binds as 
 | `comment-would-be-lost` | The declaration shares its line with other code, or has a comment that would be deleted. |
 | `unsupported-construct` | The initializer has a construct that can't be copied and checked. |
 | `binding-would-change` | A name in the copied initializer would bind to something else at a use. |
+| `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so the initializer could have another type there, and convert differently where it is inlined. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | A use is an argument whose text a `[CallerArgumentExpression]` parameter receives, which would change; `--allow-caller-info-changes` allows it with a warning. |
 

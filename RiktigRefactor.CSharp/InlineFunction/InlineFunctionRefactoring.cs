@@ -80,6 +80,11 @@ public static class InlineFunctionRefactoring
 
         var tree = root.SyntaxTree;
         var calleeName = call.Expression.Span;
+        if (await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined body might convert differently there", cancellationToken).ConfigureAwait(false) is { } configurationProblem)
+        {
+            return RefactoringResult.Refuse(configurationProblem);
+        }
+
         return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && calleeName.Contains(name.Identifier.Span), RefusalCodesForErrors, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
 

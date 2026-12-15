@@ -121,4 +121,12 @@ public class SuccessExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("success/not-null-nullable-reference")
             .Named("picked")
             .RunAsync();
+
+    // A `var` local takes the expression's type in every configuration, so code that another configuration compiles elsewhere changes nothing.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalTypeElsewhere()
+        => ExtractVariableCase.InDirectory("success/conditional-type-elsewhere")
+            .Named("big")
+            .RunAsync();
 }

@@ -18,7 +18,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - `return`, `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;
-- a selection in a method that is partly inside `#if`;
+- a selection in a method that is partly inside `#if`, or in a project that has, or uses one that has, an `#if` anywhere that depends on a symbol another configuration may define differently, such as `DEBUG`;
 - a selection whose `[Conditional]` calls may change a variable through their arguments, or that assigns a variable that a `[Conditional]` call outside it uses: where such a call is left out, data-flow analysis sees nothing its arguments do, and another configuration may compile it.
 
 A compiler warning that the change adds, such as for a nullable value type the lambda returns, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.

@@ -232,4 +232,12 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("conditional-call")
             .NaiveShouldFail()
             .RunAsync();
+
+    // With DEBUG, `Numbers.Big` returns an int, which the declaration converted to long before multiplying; inlined, the product would be an int.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalTypeElsewhere()
+        => InlineVariableCase.InDirectory("refuse/conditional-type-elsewhere")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }
