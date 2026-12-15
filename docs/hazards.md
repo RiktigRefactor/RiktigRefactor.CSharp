@@ -35,6 +35,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `name/local-in-enclosing-method`, `name/overload`, `name/name-used-in-nested-type`, `name/member-of-enclosing-type`, `name/inherited-member`, `name/type-in-namespace`, `name/using-static-member`, `name/alias`, `name/name-in-another-part`, `name/name-in-documentation-comment`.
   A named tuple literal declares its tuple type, which the method's return type then declares instead, so `ExtractedNameVerifier` compares a tuple type and its elements by type and names.
   Cases: `expression/named-tuple-literal`, `expression/inferred-tuple-name`, `statements/named-tuple-literal-declared`.
+  A lambda that does not write its parameters' types gets them from the overload the compiler chose, and its body decides which overloads it fits, so a new method's parameter that accepts more types could make it fit another one.
+  `OverloadedLambdas` refuses (`binding-would-change`) when the selection uses a variable declared in such a lambda, and the lambda is in an argument of a call, object creation, indexer or collection initializer that has another candidate with as many parameters, through base types and extension methods, or in a collection expression or a call or indexer after `?.`.
+  Cases: `refuse/lambda-overload-in-base-type`, `refuse/lambda-overload-instance-and-extension`, `refuse/lambda-overload-constructor`, `refuse/lambda-overload-indexer`, `refuse/lambda-overload-collection-initializer-add`, `expression/lambda-argument-of-one-overload`.
 - Move static member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
 

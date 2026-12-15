@@ -548,4 +548,54 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Overload resolution chose Base.M because the lambda's body only binds with `x` as an `A`; with a parameter of type `A`, the new method would accept a `B` too, and Derived.M would be chosen.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task LambdaOverloadInBaseType()
+        => ExtractMethodCase.InDirectory("refuse/lambda-overload-in-base-type")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An applicable instance method hides every extension method, and the new method's parameter would make the instance method applicable.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.10.3 Extension method invocations")]
+    public Task LambdaOverloadInstanceAndExtension()
+        => ExtractMethodCase.InDirectory("refuse/lambda-overload-instance-and-extension")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The constructor that needs no default argument is better, and the new method's parameter would make it applicable.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task LambdaOverloadConstructor()
+        => ExtractMethodCase.InDirectory("refuse/lambda-overload-constructor")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The indexer that needs no default argument is better, and the new method's parameter would make it applicable.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.12.3 Indexer access")]
+    public Task LambdaOverloadIndexer()
+        => ExtractMethodCase.InDirectory("refuse/lambda-overload-indexer")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The collection initializer calls `Add` by overload resolution, and the new method's parameter would make the better `Add` applicable.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.8.17.4 Collection initializers")]
+    public Task LambdaOverloadCollectionInitializerAdd()
+        => ExtractMethodCase.InDirectory("refuse/lambda-overload-collection-initializer-add")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

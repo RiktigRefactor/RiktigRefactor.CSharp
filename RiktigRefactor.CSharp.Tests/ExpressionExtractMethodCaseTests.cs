@@ -74,4 +74,11 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §12.8.6 Tuple expressions")]
     public Task InferredTupleName()
         => ExtractMethodCase.InDirectory("expression/inferred-tuple-name").RunAsync();
+
+    // Of the two `Select` methods, only one takes a delegate with one parameter, so the lambda's parameter type can't choose another.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task LambdaArgumentOfOneOverload()
+        => ExtractMethodCase.InDirectory("expression/lambda-argument-of-one-overload").RunAsync();
 }
