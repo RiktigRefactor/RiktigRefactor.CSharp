@@ -209,11 +209,14 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Cannot arise** because no variable changes scope.
 - Extract Non-capturing Lambda / IIFE: **Refused** for a `using` declaration, whose resource would be disposed when the lambda returns.
+  Also for a local that the selection declares and that `LastingReferences` finds a pointer or a reference to that may be kept, as through `Unsafe.AsPointer`, a span over it, or a callee that may use pointers: it lives until the method around it returns, and in the lambda only until the lambda returns.
+  Locals of lambdas and local functions in the selection move with them, so they are not refused.
   When garbage is collected is out of scope.
-  Cases: `refuse/using-declaration`.
+  Cases: `refuse/using-declaration`, `refuse/address-of-selection-local-kept-by-unsafe`, `refuse/address-of-selection-local-kept-by-callee`.
 - Extract Method: **Refused** for a `using` declaration, whose resource would be disposed when the method returns, and for `stackalloc`, whose memory would be freed then.
+  Also for a local that the selection declares and whose address may be kept, as for Extract Non-capturing Lambda / IIFE.
   When garbage is collected is out of scope.
-  Cases: `refuse/using-declaration`.
+  Cases: `refuse/using-declaration`, `refuse/address-of-selection-local-kept-by-unsafe`, `refuse/address-of-selection-local-kept-by-callee`, `refuse/address-of-selection-local-kept-through-span`.
 - Move static member: **Cannot arise** because static state lives as long as before.
 
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved

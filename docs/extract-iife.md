@@ -16,6 +16,7 @@ A nullable reference that is not null where the lambda returns it, such as a `va
 It accepts only kinds of code that are known to mean the same in a lambda, and refuses everything else, for example:
 
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
+- a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`: it would stop existing when the lambda returns;
 - `return`, `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
 - a variable that the selection declares and a lambda or local function in it captures, when a `goto` to a label before the selection in its block can run the selection again: that does not make a new variable, so the lambdas of both runs share one, while each call of the lambda would make its own;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;

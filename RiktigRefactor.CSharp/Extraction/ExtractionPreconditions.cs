@@ -364,6 +364,15 @@ public static class ExtractionPreconditions
             }
         }
 
+        if (FindDeclaredInsideWhoseAddressMayBeKept(model, plan, addressTaken, cancellationToken) is { } kept)
+        {
+            return Refuse(
+                RefusalCodes.RefOrPointerAcrossBoundary,
+                $"`{kept.Name}` is declared in the selection, and its address may be kept, but in the {form.Noun} it would stop existing when the {form.Noun} returns.",
+                at,
+                null);
+        }
+
         if (FindPossibleStructMutation(model, plan, cancellationToken) is { } mutation)
         {
             return Refuse(
@@ -380,6 +389,17 @@ public static class ExtractionPreconditions
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// A local of the function around the selection lives in that function's frame until the function returns, so a pointer or reference to it can be used after the selection.
+    /// Declared in the selection, it would live only as long as the call of the extracted function.
+    /// Locals of lambdas and local functions inside the selection move with them, so their lifetime doesn't change.
+    /// </summary>
+    static ISymbol? FindDeclaredInsideWhoseAddressMayBeKept(SemanticModel model, ExtractionPlan plan, HashSet<ISymbol> addressTaken, CancellationToken cancellationToken)
+    {
+        var function = model.GetEnclosingSymbol(plan.Selection.Span.Start, cancellationToken);
+        return plan.DataFlow.VariablesDeclared.FirstOrDefault(variable => addressTaken.Contains(variable) && SymbolEqualityComparer.Default.Equals(variable.ContainingSymbol, function));
     }
 
     /// <summary>

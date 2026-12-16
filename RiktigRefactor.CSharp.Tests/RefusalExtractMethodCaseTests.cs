@@ -486,6 +486,36 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The local is declared in the selection, so in the method it stops existing when the method returns, while the pointer `Unsafe.AsPointer` made is still used.
+    [Fact]
+    [Spec("C# spec §9.2.9 Local variables")]
+    [Spec(".NET API System.Runtime.CompilerServices.Unsafe.AsPointer")]
+    public Task AddressOfSelectionLocalKeptByUnsafe()
+        => ExtractMethodCase.InDirectory("refuse/address-of-selection-local-kept-by-unsafe")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The local is passed by `in` without any syntax at the call, and the callee keeps a pointer to it, which outlives the method's frame.
+    [Fact]
+    [Spec("C# spec §9.2.9 Local variables")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressOfSelectionLocalKeptByCallee()
+        => ExtractMethodCase.InDirectory("refuse/address-of-selection-local-kept-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A span made over the local is passed to a method that keeps a pointer to what it spans, which outlives the method's frame.
+    [Fact]
+    [Spec("C# spec §9.2.9 Local variables")]
+    [Spec(".NET API System.ReadOnlySpan<T>(in T)")]
+    public Task AddressOfSelectionLocalKeptThroughSpan()
+        => ExtractMethodCase.InDirectory("refuse/address-of-selection-local-kept-through-span")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Where the call is left out, data-flow analysis does not see its argument change `count`, so the method would not return it. AUDIT is not defined here, so the call is left out before and after, and the change shows only in a configuration that defines it.
     [Fact]
     [Spec("C# spec §23.5.3.2 Conditional methods")]
