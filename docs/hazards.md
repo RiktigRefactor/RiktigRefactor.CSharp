@@ -1,7 +1,6 @@
 # Hazards
 
-How the three refactorings that claim to keep behavior answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md), and how Extract Method does.
-Extract Method is experimental until an adversarial pass by someone else has found nothing; the other experimental refactorings have no answers here.
+How the four refactorings that claim to keep behavior answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md); the experimental refactorings have no answers here.
 
 - **Cannot arise**, **Refused**, **Preserved** and **Limitation** are the kinds of answer the catalogue defines.
 - Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring.

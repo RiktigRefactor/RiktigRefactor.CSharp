@@ -15,6 +15,7 @@ Its output preserves behavior (unless you pass an `--allow-...` option or `--exp
 | `rename --new-name NAME` | cursor | Renames a symbol and every reference to it across the solution. |
 | `extract-iife` | range | Wraps an expression or whole statements of one block in an immediately-invoked `static` lambda. |
 | `move-static-member --target NAMESPACE.TYPE [--create-target] [--widen-accessibility]` | cursor on the member | Moves a static member to another type in the same project and updates every reference; `--create-target` creates the target as a static class. |
+| `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |
 
 ## Experimental refactorings
 
@@ -27,7 +28,6 @@ Review the diff and run the tests after using one.
 | `convert-to-instance-method --receiver NAME` | cursor on the method | Makes a static method an instance method on the type of its parameter `NAME`. |
 | `replace-duplicate-method --keep-at LINE:COLUMN [--keep-file FILE]` | cursor on the duplicate | Calls the identical method at `--keep-at` instead, and deletes the duplicate. |
 | `extract-variable --name NAME` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place. |
-| `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |
 | `extract-constant --name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
 | `inline-variable` | cursor on the variable | Replaces the uses of a local that is assigned once with its value. |
 | `inline-function` | cursor on the call | Replaces a call of a static method that returns one expression with that expression. |

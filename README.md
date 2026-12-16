@@ -31,7 +31,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Unroll loop](docs/unroll-loop.md) | 🟡 |
 | [Extract constant](docs/extract-constant.md) | 🟡 |
 | [Extract variable](docs/extract-variable.md) | 🟡 |
-| [Extract Method](docs/extract-method.md) | 🟡 |
+| [Extract Method](docs/extract-method.md) | ✅ |
 | [Inline function](docs/inline-function.md) (static methods with a single return) | 🟡 |
 | [Remove dead assignment](docs/remove-dead-assignment.md) | 🟡 |
 | [Inline variable](docs/inline-variable.md) | 🟡 |

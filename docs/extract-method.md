@@ -1,7 +1,5 @@
 # Extract Method
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
-
 Extract Method moves a selected expression, or whole statements of one block or `switch` section, into a new private method, and calls it where the selection was.
 It can also move the one statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces.
 The method is declared right after the member that holds the selection.
@@ -87,7 +85,7 @@ See [hazards](hazards.md) for why each known way to change behavior is ruled out
 Preview an Extract Method of the text from line 12, column 19 up to (not including) column 30, naming the method `Subtotal`:
 
 ```shell
-riktig-cs extract-method --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --new-name Subtotal --experimental
+riktig-cs extract-method --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --new-name Subtotal
 ```
 
 See [the command line](command-line.md) for the options every command accepts.
