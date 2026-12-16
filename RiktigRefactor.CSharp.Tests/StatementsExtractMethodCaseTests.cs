@@ -4,6 +4,20 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class StatementsExtractMethodCaseTests
 {
+    // A `goto` forward can't run the selection again, so the lambda's `value` is made once either way.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedDeclarationBeforeForwardGoto()
+        => ExtractMethodCase.InDirectory("statements/captured-declaration-before-forward-goto").RunAsync();
+
+    // The label is outside the block that declares `value`, so jumping back enters the block again and makes a new `value`, as each call of the new method does.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedDeclarationInBlockEnteredAgainByGoto()
+        => ExtractMethodCase.InDirectory("statements/captured-declaration-in-block-entered-again-by-goto").RunAsync();
+
     // Variables the selection declares and the code after it uses are declared at the call site.
     [Fact]
     [Spec("C# spec §12.24.3 Deconstructing assignment")]

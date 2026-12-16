@@ -4,6 +4,13 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class StatementsExtractIifeCaseTests
 {
+    // A `goto` forward can't run the selection again, so the lambda's `value` is made once either way.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedDeclarationBeforeForwardGoto()
+        => ExtractIifeCase.InDirectory("statements/captured-declaration-before-forward-goto").RunAsync();
+
     // Variables the selection declares and the code after it uses are declared at the call site.
     [Fact]
     [Spec("C# spec §12.24.3 Deconstructing assignment")]
