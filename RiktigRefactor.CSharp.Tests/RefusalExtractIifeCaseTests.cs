@@ -261,6 +261,24 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // A tuple literal converts each element as soon as it is evaluated, so `Read()` converts before `Count()` runs; the tuple the lambda returns would convert after both.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task TupleLiteralConvertedToNullableTuple()
+        => ExtractIifeCase.InDirectory("refuse/tuple-literal-converted-to-nullable-tuple")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The tuple literal takes the element names of the parameter, and the tuple the lambda returns keeps its own; names change nothing at run time, but the check after the change would see them differ.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task TupleLiteralTakesParameterNames()
+        => ExtractIifeCase.InDirectory("refuse/tuple-literal-takes-parameter-names")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
     // What a dynamic call binds to depends on the code around it, which the lambda would change.
     [Fact]
     [Spec("C# spec §12.3.3 Dynamic binding")]

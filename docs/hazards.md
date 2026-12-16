@@ -116,11 +116,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Cannot arise** because no expression moves; `DocumentChangeMap` refuses any other change of shape.
 - Extract Non-capturing Lambda / IIFE: **Preserved** because the selection runs where it was, once each time it did.
   Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
-  Cases: `expression/evaluation-order`, `statements/loop-carried-write`.
+  A tuple literal that converts to another tuple type, also inside a nullable conversion, is refused (`target-typed-expression`): it converts each element as soon as that is evaluated, while the tuple the lambda returns would convert after all of them.
+  Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `refuse/tuple-literal-converted-to-nullable-tuple`.
 - Extract Method: **Preserved** because the call is where the selection was, and runs it once each time it ran.
   Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
   The call is one statement, so it can also replace statements of a `switch` section, or a statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces; where it would have to declare a variable there, the result does not compile, and is refused.
-  Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `statements/switch-section`, `statements/unbraced-if-body`, `statements/unbraced-loop-body`, `refuse/break-in-switch-section`, `refuse/braced-if-body`.
+  A tuple literal that converts to another tuple type is refused, as for Extract Non-capturing Lambda / IIFE.
+  Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `refuse/tuple-literal-converted-to-nullable-tuple`, `statements/switch-section`, `statements/unbraced-if-body`, `statements/unbraced-loop-body`, `refuse/break-in-switch-section`, `refuse/braced-if-body`.
 - Move static member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
   Initializers are under H-14.
 
