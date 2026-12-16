@@ -1,8 +1,5 @@
 # Extract Method
 
-This refactoring is in development and hardening: it runs without `--experimental`, but it has not been shown to keep behavior in every case it accepts, so review the change.
-It becomes ✅ when an adversarial pass by someone else finds nothing.
-
 Extract Method moves a selected expression, or whole statements of one block or `switch` section, into a new private method, and calls it where the selection was.
 It can also move the one statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces.
 The method is declared right after the member that holds the selection.

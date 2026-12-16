@@ -15,7 +15,7 @@ Its output preserves behavior (unless you pass an `--allow-...` option or `--exp
 | `rename --new-name NAME` | cursor | Renames a symbol and every reference to it across the solution. |
 | `extract-iife` | range | Wraps an expression or whole statements of one block in an immediately-invoked `static` lambda. |
 | `move-static-member --target NAMESPACE.TYPE [--create-target] [--widen-accessibility]` | cursor on the member | Moves a static member to another type in the same project and updates every reference; `--create-target` creates the target as a static class. |
-| `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. Still in development and hardening: it has not been shown to keep behavior in every case it accepts, so review the diff and run the tests. |
+| `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |
 
 ## Experimental refactorings
 
