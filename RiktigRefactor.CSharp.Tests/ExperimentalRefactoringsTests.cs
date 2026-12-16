@@ -10,7 +10,7 @@ public class ExperimentalRefactoringsTests
     static readonly string[] CommandsThatRunWithoutTheOption = ["skill", "install", "report-issue", "doctor", "rename", "extract-iife", "move-static-member"];
 
     [Fact]
-    public async Task EveryCommandButTheProvenOnesNeedsTheOption()
+    public async Task EveryCommandButTheOnesThatRunWithoutTheOptionNeedsIt()
     {
         var (_, rootHelp, _) = await RunToolAsync("--help");
         var commands = rootHelp[rootHelp.IndexOf("Commands:", StringComparison.Ordinal)..].Split('\n').Skip(1)

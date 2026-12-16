@@ -402,15 +402,15 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
     cancellationToken));
 
 var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
-List<Command> provenCommands = [renameCommand, extractIifeCommand, moveStaticMemberCommand];
-foreach (var command in rootCommand.Subcommands.Except(provenCommands))
+List<Command> commandsWithoutTheOption = [renameCommand, extractIifeCommand, moveStaticMemberCommand];
+foreach (var command in rootCommand.Subcommands.Except(commandsWithoutTheOption))
 {
     ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
 }
 
 var doctorWorkspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to check. Without it, the workspace and git checks are skipped." };
 var doctorCommand = new Command("doctor", "Check whether riktig-cs can refactor in a workspace, and why not. Changes nothing. Exits 0, or 2 when the workspace does not load.") { doctorWorkspaceOption, jsonOption };
-var refactorings = rootCommand.Subcommands.Select(command => new DoctorCommand.Refactoring(command.Name, !provenCommands.Contains(command))).ToList();
+var refactorings = rootCommand.Subcommands.Select(command => new DoctorCommand.Refactoring(command.Name, !commandsWithoutTheOption.Contains(command))).ToList();
 doctorCommand.SetAction((parseResult, cancellationToken) => DoctorCommand.RunAsync(
     parseResult.GetValue(doctorWorkspaceOption),
     parseResult.GetValue(jsonOption),
