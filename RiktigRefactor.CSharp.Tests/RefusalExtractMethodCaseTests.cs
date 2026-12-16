@@ -72,6 +72,27 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("invalid-selection")
             .RunAsync();
 
+    // Jumping back to a label in the same block runs the selection again without making a new `value`, so both lambdas share it; in the new method each run would have its own.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedDeclarationRunAgainByGoto()
+        => ExtractMethodCase.InDirectory("refuse/captured-declaration-run-again-by-goto")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `goto case` runs the selection again in the same `switch`, without making a new `value`, so both lambdas share it; in the new method each run would have its own.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    [Spec("C# spec §13.8.3 The switch statement")]
+    public Task CapturedDeclarationRunAgainByGotoCase()
+        => ExtractMethodCase.InDirectory("refuse/captured-declaration-run-again-by-goto-case")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Jumping back to the declaration assigns the same `limit` again, which the deferred query would not see in the method's copy.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

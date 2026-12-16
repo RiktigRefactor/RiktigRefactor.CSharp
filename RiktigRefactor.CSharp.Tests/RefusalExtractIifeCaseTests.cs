@@ -35,6 +35,16 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Jumping back to a label in the same block runs the selection again without making a new `value`, so both lambdas share it; in the lambda each run would have its own.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task CapturedDeclarationRunAgainByGoto()
+        => ExtractIifeCase.InDirectory("refuse/captured-declaration-run-again-by-goto")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The lambda stored in the list would capture the static lambda's parameter, a copy, instead of the outer `count`.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

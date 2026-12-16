@@ -19,6 +19,7 @@ public static class ExtractionPreconditions
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
             ?? FindVariableProblem(model, plan, form, cancellationToken)
+            ?? FindCaptureSharedByRunsAfterGoto(plan, form)
             ?? FindConditionalCallProblem(model, plan, form, cancellationToken)
             ?? OverloadedLambdas.FindProblem(model, plan, cancellationToken)
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
@@ -380,6 +381,53 @@ public static class ExtractionPreconditions
 
         return null;
     }
+
+    /// <summary>
+    /// A variable is made when its scope is entered, and a `goto` back to a label in that scope runs the selection again without entering it,
+    /// so lambdas made by both runs capture one variable, and each run's assignment changes what the earlier lambda sees.
+    /// In the function, each run would declare a variable of its own.
+    /// A label before the selection in the block that holds it, or another section of its `switch`, is where such a `goto` would go.
+    /// </summary>
+    static RefusalReason? FindCaptureSharedByRunsAfterGoto(ExtractionPlan plan, ExtractionForm form)
+    {
+        var declaredInside = plan.DataFlow.VariablesDeclared.ToHashSet(SymbolEqualityComparer.Default);
+        if (plan.DataFlow.CapturedInside.FirstOrDefault(declaredInside.Contains) is not { } captured)
+        {
+            return null;
+        }
+
+        var first = plan.Selection.TopLevelNodes.First();
+        var blockAroundSelection = BlockOrSwitchAround(first);
+        var function = OutermostFunctionAround(first);
+        var labelsBefore = function.DescendantNodes()
+            .OfType<LabeledStatementSyntax>()
+            .Where(label => label.SpanStart < plan.Selection.Span.Start && BlockOrSwitchAround(label) == blockAroundSelection)
+            .Select(label => label.Identifier.ValueText)
+            .ToHashSet();
+        var jumpBack = function.DescendantNodes()
+            .OfType<GotoStatementSyntax>()
+            .FirstOrDefault(jump => IsGotoToLabel(jump, labelsBefore) || (IsGotoCaseOrDefault(jump) && blockAroundSelection is SwitchStatementSyntax));
+        return jumpBack is null
+            ? null
+            : Refuse(
+                RefusalCodes.CapturedVariable,
+                $"`{Truncate(jumpBack)}` can run the selection again without entering the scope of `{captured.Name}` again, so the lambdas or local functions that capture it would share it; in the {form.Noun} each run would have its own.",
+                first,
+                null);
+    }
+
+    static bool IsGotoToLabel(GotoStatementSyntax jump, HashSet<string> labels)
+        => jump.IsKind(SyntaxKind.GotoStatement) && jump.Expression is IdentifierNameSyntax name && labels.Contains(name.Identifier.ValueText);
+
+    static bool IsGotoCaseOrDefault(GotoStatementSyntax jump) => jump.IsKind(SyntaxKind.GotoCaseStatement) || jump.IsKind(SyntaxKind.GotoDefaultStatement);
+
+    /// <summary>The block whose labels a `goto` in it can reach, which for a `switch` section is the whole `switch`.</summary>
+    static SyntaxNode? BlockOrSwitchAround(SyntaxNode node)
+        => node.Ancestors().FirstOrDefault(ancestor => ancestor is BlockSyntax or SwitchSectionSyntax) switch
+        {
+            SwitchSectionSyntax section => section.Parent,
+            var block => block,
+        };
 
     /// <summary>
     /// A variable that is only read, and assigned only where it is declared, before the selection, has the same value in the function's copy as everywhere else while the copy exists,

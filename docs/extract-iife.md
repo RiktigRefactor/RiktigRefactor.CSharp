@@ -17,6 +17,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - `return`, `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
+- a variable that the selection declares and a lambda or local function in it captures, when a `goto` to a label before the selection in its block can run the selection again: that does not make a new variable, so the lambdas of both runs share one, while each call of the lambda would make its own;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;
 - a selection in a method that is partly inside `#if`, or in a project that has, or uses one that has, an `#if` anywhere that depends on a symbol another configuration may define differently, such as `DEBUG`;
 - a selection in a lambda that is an argument or operand where overloads are chosen, when the selection uses a parameter of the lambda that does not write its type, or when the call in its place would let the lambda fit a delegate that returns nothing;
