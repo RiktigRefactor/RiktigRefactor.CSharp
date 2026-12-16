@@ -17,7 +17,7 @@ Positions are 1-based, and columns count Unicode scalar values.
   It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when a file the refactoring would edit has staged or unstaged changes.
   If the change is applied but git does not commit it, such as when a hook fails, the edits stay and the result has a `commit-failed` warning holding git's output; the exit code is then 3.
   `batch` does not exist yet, so `commit-unsupported-for-batch` is not used.
-- `--experimental` is needed to run any refactoring other than `rename`, `extract-iife` and `move-static-member`.
+- `--experimental` is needed to run any refactoring other than `rename`, `extract-iife`, `extract-method` and `move-static-member`.
   The others are experimental: they have tests, but have not been shown to keep behavior in every case they accept.
   Without the option they are refused with `experimental-refactoring`.
 - `--allow-caller-info-changes` (every command except `rename`) makes a change that would pass a different value to a `[CallerFilePath]`, `[CallerMemberName]` or `[CallerArgumentExpression]` parameter, and reports each such call as a `caller-info-changed` warning.

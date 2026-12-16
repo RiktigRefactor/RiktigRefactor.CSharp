@@ -31,7 +31,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Unroll loop](docs/unroll-loop.md) | 🟡 |
 | [Extract constant](docs/extract-constant.md) | 🟡 |
 | [Extract variable](docs/extract-variable.md) | 🟡 |
-| [Extract Method](docs/extract-method.md) | 🟡 |
+| [Extract Method](docs/extract-method.md) | 🚧 |
 | [Inline function](docs/inline-function.md) (static methods with a single return) | 🟡 |
 | [Remove dead assignment](docs/remove-dead-assignment.md) | 🟡 |
 | [Inline variable](docs/inline-variable.md) | 🟡 |
@@ -41,7 +41,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
 
-✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
+✅ available · 🚧 in development and hardening: runs without `--experimental`, but has not been shown to keep behavior in every case it accepts · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
 The last adversarial pass over the ✅ refactorings found nothing; it was run by Sonnet, a weaker attacker than Fable, so it is weaker evidence (see [docs/hazards.md](docs/hazards.md)).
 
