@@ -6,6 +6,10 @@ updates:
       interval: daily
     commit-message:
       prefix: "^ r "
+    groups:
+      roslyn:
+        patterns:
+          - "Microsoft.CodeAnalysis.*"
 
   - package-ecosystem: dotnet-sdk
     directory: /
