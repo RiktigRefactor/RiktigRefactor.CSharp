@@ -20,9 +20,8 @@ After such a move the framework may silently stop running the method, so the cal
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
 See [hazards](hazards.md) for why each known way to change behavior is ruled out.
 
-With `--widen-accessibility`, the moved member, and members of the source type that it uses, are widened to the least accessibility the move needs, and each is reported as an `accessibility-widened` warning.
+With `--widen-accessibility`, the moved member, and members of the source type that it uses, including constructors, are widened to the least accessibility the move needs, and each is reported as an `accessibility-widened` warning.
 Without it, a move that needs wider accessibility is refused.
-Constructors are not widened.
 
 With `--create-target`, a target that no type has the name of is created, and the member moves into it; without it, a missing target is refused, so a misspelled name can't create a type.
 If the target exists, the option has no effect.

@@ -116,15 +116,15 @@ public class AccessibilityWidening
         return types;
     }
 
-    /// <summary>The members of the source type that the moved declaration names.</summary>
+    /// <summary>The members of the source type that the moved declaration names, and the constructors it calls.</summary>
     async Task<List<ISymbol>> FindUsedSourceMembersAsync(ISymbol movedMember, MemberDeclarationSyntax movedDeclaration)
     {
         var model = (await this._solution.GetDocument(movedDeclaration.SyntaxTree)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         return [.. movedDeclaration.DescendantNodes()
-            .OfType<SimpleNameSyntax>()
-            .SelectMany(name =>
+            .Where(node => node is SimpleNameSyntax or BaseObjectCreationExpressionSyntax)
+            .SelectMany(node =>
             {
-                var info = model.GetSymbolInfo(name, this._cancellationToken);
+                var info = model.GetSymbolInfo(node, this._cancellationToken);
                 return info.Symbol is { } symbol ? [symbol] : info.CandidateSymbols;
             })
             .Select(symbol => symbol.OriginalDefinition)
@@ -148,7 +148,7 @@ public class AccessibilityWidening
 
         if (this._checkPreconditions && FindWideningProblem(member, container, needed) is { } problem)
         {
-            return new RefusalReason(RefusalCodes.Inaccessible, $"`{member.Name}` can't be widened: {problem}", Ranges.FromLocation(member.Locations[0]), null);
+            return new RefusalReason(RefusalCodes.Inaccessible, $"{Description(member)} can't be widened: {problem}", Ranges.FromLocation(member.Locations[0]), null);
         }
 
         var declaration = DeclarationOf(member);
@@ -160,7 +160,7 @@ public class AccessibilityWidening
 
         WriteAccessibility(declaration, needed);
         WidenedNames.Add(member.Name);
-        Warnings.Add(new Warning(WarningCodes.AccessibilityWidened, $"`{member.Name}` is widened from `{Keywords(current)}` to `{Keywords(needed)}`.", Ranges.FromLocation(member.Locations[0])));
+        Warnings.Add(new Warning(WarningCodes.AccessibilityWidened, $"{Description(member)} is widened from `{Keywords(current)}` to `{Keywords(needed)}`.", Ranges.FromLocation(member.Locations[0])));
         return null;
     }
 
@@ -194,6 +194,8 @@ public class AccessibilityWidening
         return reference.GetSyntax(this._cancellationToken) switch
         {
             VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Variables.Count: 1, Parent: BaseFieldDeclarationSyntax field } } => field,
+            // A record declares its implicit copy constructor, which has no accessibility of its own to write.
+            BaseTypeDeclarationSyntax => null,
             MemberDeclarationSyntax declaration => declaration,
             _ => null,
         };
@@ -214,6 +216,11 @@ public class AccessibilityWidening
         Edits.Add(SourceEdit.Replace(document, written[0].Span, new LiteralPiece(Keywords(level))));
         Edits.AddRange(written.Skip(1).Select(modifier => SourceEdit.Delete(document, Microsoft.CodeAnalysis.Text.TextSpan.FromBounds(modifier.SpanStart, modifier.FullSpan.End))));
     }
+
+    static string Description(ISymbol member)
+        => member is IMethodSymbol { MethodKind: MethodKind.Constructor }
+            ? $"The constructor `{member.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat)}`"
+            : $"`{member.Name}`";
 
     static string Keywords(Accessibility level) => SyntaxFacts.GetText(level);
 

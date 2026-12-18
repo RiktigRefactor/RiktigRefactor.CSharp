@@ -107,6 +107,37 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The body calls two private constructors, one without naming the type, where a public one would also accept the argument.
+    [Fact]
+    [Spec("C# spec §7.5 Member access")]
+    public Task WidenConstructor()
+        => MoveStaticMemberCase.InDirectory("basic/widen-constructor")
+            .MoveTo("Pricing")
+            .Widening()
+            .RunAsync();
+
+    // Once widened, `Order(int)` would capture `new Order(1)` in another class.
+    [Fact]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task WideningConstructorChangesOverload()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-constructor-changes-overload")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Run-time binding chooses between the accessible constructors, so it would choose the widened one.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task WidenedConstructorFoundByDynamic()
+        => MoveStaticMemberCase.InDirectory("refuse/widened-constructor-found-by-dynamic")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A public `Name` would implement `INamed.Name` in place of the interface's default.
     [Fact]
     [Spec("C# spec §18.6.5 Interface mapping")]
