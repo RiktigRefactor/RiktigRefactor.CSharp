@@ -1,12 +1,14 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.MoveStaticMember;
 
 /// <summary>
-/// Writes the `using` directives the target's file lacks for the types and extension methods the moved declaration names without qualification.
+/// Writes the `using` directives the target's file lacks for the types and extension methods the moved declaration names without qualification, and the extension methods that its queries, loops and other syntax call without naming them.
 /// Whether adding them changes what another name in the file binds to is left to the verifier.
 /// </summary>
 public static class ImportsForMovedDeclaration
@@ -19,6 +21,7 @@ public static class ImportsForMovedDeclaration
             .OfType<SimpleNameSyntax>()
             .Select(name => NamespaceNeededBy(sourceModel, name, cancellationToken))
             .OfType<INamespaceSymbol>()
+            .Concat(ImplicitlyCalledExtensions(sourceModel, declaration, cancellationToken).Select(extension => extension.ContainingNamespace).Where(needed => !needed.IsGlobalNamespace))
             .Where(needed => !inScope.Contains(needed.ToDisplayString()))
             .DistinctBy(needed => needed.ToDisplayString(), StringComparer.Ordinal)
             .OrderBy(needed => needed.ToDisplayString(), StringComparer.Ordinal)];
@@ -101,6 +104,38 @@ public static class ImportsForMovedDeclaration
 
         return type.ContainingNamespace;
     }
+
+    /// <summary>The extension methods that the declaration calls through syntax that doesn't name them.</summary>
+    static IEnumerable<IMethodSymbol> ImplicitlyCalledExtensions(SemanticModel model, MemberDeclarationSyntax declaration, CancellationToken cancellationToken)
+        => OperationDescriber.Roots(model, cancellationToken)
+            .Where(root => declaration.Span.Contains(root.Syntax.Span))
+            .SelectMany(root => root.DescendantsAndSelf())
+            .SelectMany(operation => ImplicitlyCalledMethods(model, operation))
+            .OfType<IMethodSymbol>()
+            .Select(method => method.ReducedFrom ?? method)
+            .Where(method => method.IsExtensionMethod);
+
+    static IEnumerable<IMethodSymbol?> ImplicitlyCalledMethods(SemanticModel model, IOperation operation) => operation switch
+    {
+        // The clauses of a query, and the `Add` calls of a collection initializer.
+        IInvocationOperation { IsImplicit: true } invocation => [invocation.TargetMethod],
+        IForEachLoopOperation { Syntax: CommonForEachStatementSyntax loop } => MethodsOfLoop(model, loop),
+        IAwaitOperation { Syntax: AwaitExpressionSyntax awaited } => [model.GetAwaitExpressionInfo(awaited).GetAwaiterMethod],
+        IDeconstructionAssignmentOperation { Syntax: AssignmentExpressionSyntax assignment } => DeconstructMethods(model.GetDeconstructionInfo(assignment)),
+        IRecursivePatternOperation pattern => [pattern.DeconstructSymbol as IMethodSymbol],
+        _ => [],
+    };
+
+    static IEnumerable<IMethodSymbol?> MethodsOfLoop(SemanticModel model, CommonForEachStatementSyntax loop)
+    {
+        var getEnumerator = model.GetForEachStatementInfo(loop).GetEnumeratorMethod;
+        return loop is ForEachVariableStatementSyntax deconstructing
+            ? [getEnumerator, .. DeconstructMethods(model.GetDeconstructionInfo(deconstructing))]
+            : [getEnumerator];
+    }
+
+    static IEnumerable<IMethodSymbol?> DeconstructMethods(DeconstructionInfo deconstruction)
+        => [deconstruction.Method, .. deconstruction.Nested.SelectMany(DeconstructMethods)];
 
     /// <summary>True for a name found through what is written to its left.</summary>
     static bool IsQualified(SimpleNameSyntax name)

@@ -4,6 +4,8 @@ Move static member moves a static method (including an extension method), field,
 
 References written through the source type, a subclass, or `using static`, and unqualified ones inside the source, become `Target.Member`.
 Names in the moved declaration that were found through the source's scope are qualified, such as `Source.Rate`.
+The target's file gets the `using`s that the declaration needs, including for extension methods that a query, `foreach`, `await`, deconstruction, positional pattern or collection initializer calls without naming them.
+The exception is the extension methods that a collection expression or `fixed` calls; if the target's file lacks a `using` for one, the move is refused.
 It refuses when it can't prove that the move keeps behavior, for example when:
 
 - the source or the target has a static constructor, or a static initializer that is not a constant or whose conversion runs code;

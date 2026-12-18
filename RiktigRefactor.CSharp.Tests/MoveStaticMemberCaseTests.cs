@@ -60,6 +60,14 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Shop.Pricing")
             .RunAsync();
 
+    // The body calls each extension method through syntax that doesn't name it, and the target file imports none of their namespaces.
+    [Fact]
+    [Spec("C# spec §12.20.3 Query expression translation")]
+    public Task BodyNeedsImportForImplicitCalls()
+        => MoveStaticMemberCase.InDirectory("basic/body-needs-import-for-implicit-calls")
+            .MoveTo("App.Target")
+            .RunAsync();
+
     // The `using Other;` the body needs would make `"x".Kind()` in the target file bind to a different extension method.
     [Fact]
     [Spec("C# spec §12.8.10.3 Extension method invocations")]
@@ -779,13 +787,13 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("binding-would-change")
             .RunAsync();
 
-    // The loop finds `Deconstruct` through the `using` directives of the file.
+    // The loop finds `Deconstruct` through the `using` directives of the file. The `using` added for it makes the call ambiguous with the one the target file imports.
     [Fact]
     [Spec("C# spec §12.7 Deconstruction")]
     public Task LoopDeconstructionWithOtherUsings()
         => MoveStaticMemberCase.InDirectory("refuse/loop-deconstruction-with-other-usings")
             .MoveTo("App.Target")
-            .ExpectRefusal("binding-would-change")
+            .ExpectRefusal("would-introduce-errors")
             .RunAsync();
 
     // The escape is an `o`, so a build that compiles the region calls the moved method.
