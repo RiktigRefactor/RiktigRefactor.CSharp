@@ -173,6 +173,13 @@ public class ReplaceDuplicateMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Without a static constructor, only an access to a static field initializes a type, so calling either method does not.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task StaticInitializersInBothTypes()
+        => ReplaceDuplicateMethodCase.InDirectory("basic/static-initializers-in-both-types")
+            .RunAsync();
+
     // Calling `Order.One()` runs `Order`'s static constructor; `Pricing.Single()` would not.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]

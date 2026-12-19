@@ -142,7 +142,7 @@ public class ReplaceDuplicateMethodPlanner
             ?? MethodEquivalence.FindDifference(this._duplicate, this._keep, this._cancellationToken)
             ?? DeclarationDependence.Find(this._duplicate, this._cancellationToken)
             ?? DeclarationDependence.Find(this._keep, this._cancellationToken)
-            ?? await FindContainerProblemAsync().ConfigureAwait(false);
+            ?? FindContainerProblem();
 
     static RefusalReason? FindUnsupportedMethod(MethodSide side)
     {
@@ -219,7 +219,7 @@ public class ReplaceDuplicateMethodPlanner
             : null;
 
     /// <summary>Calls that move to another type run that type's static initialization instead, and lock a different type object.</summary>
-    async Task<RefusalReason?> FindContainerProblemAsync()
+    RefusalReason? FindContainerProblem()
     {
         if (IsSameContainingType)
         {
@@ -248,12 +248,11 @@ public class ReplaceDuplicateMethodPlanner
             return Refuse(RefusalCodes.NotEquivalent, "The body uses `dynamic`, which the runtime binds with the accessibility of the type the code is in, and the types differ.", dynamicOperation, null);
         }
 
-        var compilation = (await this._solution.GetDocument(this._duplicateDocument)!.Project.GetCompilationAsync(this._cancellationToken).ConfigureAwait(false))!;
         foreach (var type in types)
         {
-            if (StaticInitialization.FindNonConstant(type, null, compilation, this._cancellationToken) is { } initialization)
+            if (StaticInitialization.FindStaticConstructor(type) is { } constructor)
             {
-                return Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor or a static initializer that is not a constant, so calling the other type's method would run static initialization at a different time.", initialization, null);
+                return Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so calling the other type's method would run static initialization at a different time.", constructor, null);
             }
         }
 
