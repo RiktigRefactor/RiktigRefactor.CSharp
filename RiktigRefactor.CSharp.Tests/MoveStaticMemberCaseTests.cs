@@ -249,6 +249,58 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("initialization-order")
             .RunAsync();
 
+    // Without a static constructor, only an access to a static field initializes a type, so a call does not.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task MethodBesideStaticInitializers()
+        => MoveStaticMemberCase.InDirectory("basic/method-beside-static-initializers")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // The moved method still starts `Order`'s initialization where it reads `Rate`, and not before.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task MethodReadsStaticInitializer()
+        => MoveStaticMemberCase.InDirectory("basic/method-reads-static-initializer")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // The property has no backing field, so reading it initializes neither type.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task ComputedPropertyBesideStaticInitializers()
+        => MoveStaticMemberCase.InDirectory("basic/computed-property-beside-static-initializers")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // The event has no backing field, so subscribing to it initializes neither type.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task EventAccessorsBesideStaticInitializers()
+        => MoveStaticMemberCase.InDirectory("basic/event-accessors-beside-static-initializers")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // Reading `Order.Minimum` initializes `Order`; reading `Pricing.Minimum` would not.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task FieldBesideStaticInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/field-beside-static-initializer")
+            .MoveTo("Pricing")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The accessors are written out, but `field` gives the property storage, so reading it initializes `Order`.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task FieldBackedPropertyBesideStaticInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/field-backed-property-beside-static-initializer")
+            .MoveTo("Pricing")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Each constructed `Box<T>` has its own `Count`; moving it would share one field.
     [Fact]
     [Spec("C# spec §15.5.2 Static and instance fields")]

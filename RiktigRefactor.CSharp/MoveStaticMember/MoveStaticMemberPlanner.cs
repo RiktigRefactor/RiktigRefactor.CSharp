@@ -381,7 +381,7 @@ public class MoveStaticMemberPlanner
 
     /// <summary>
     /// When a type's static state is initialized is observable, so the member's own initializer must be a constant,
-    /// and neither type may have a static constructor or a static initializer that isn't a constant.
+    /// and neither type may have a static constructor or, when the member has storage, a static initializer that isn't a constant.
     /// </summary>
     RefusalReason? FindInitializationProblem()
     {
@@ -395,16 +395,29 @@ public class MoveStaticMemberPlanner
             return Refuse(RefusalCodes.InitializationOrder, $"`{this._member.Name}` has an initializer that is not a constant, and it would run at a different time.", initializer.GetLocation(), null);
         }
 
-        foreach (var type in new[] { this._source, this._target })
-        {
-            if (FindNonConstantStaticInitialization(type) is { } initialization)
-            {
-                return Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor or a static initializer that is not a constant, so using the member there would run it at a different time.", initialization, null);
-            }
-        }
-
-        return null;
+        var types = new[] { this._source, this._target };
+        return MemberHasNoStorage()
+            ? types.Select(FindStaticConstructorProblem).FirstOrDefault(problem => problem is not null)
+            : types.Select(FindStaticInitializationProblem).FirstOrDefault(problem => problem is not null);
     }
+
+    static RefusalReason? FindStaticConstructorProblem(INamedTypeSymbol type)
+        => StaticInitialization.FindStaticConstructor(type) is { } constructor
+            ? Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so using the member there would run it at a different time.", constructor, null)
+            : null;
+
+    RefusalReason? FindStaticInitializationProblem(INamedTypeSymbol type)
+        => StaticInitialization.FindNonConstant(type, this._member, this._compilation!, this._cancellationToken) is { } initialization
+            ? Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor or a static initializer that is not a constant, so using the member there would run it at a different time.", initialization, null)
+            : null;
+
+    bool MemberHasNoStorage() => this._member switch
+    {
+        IMethodSymbol => true,
+        IPropertySymbol property => !property.ContainingType.GetMembers().OfType<IFieldSymbol>().Any(field => SymbolEqualityComparer.Default.Equals(field.AssociatedSymbol, property)),
+        IEventSymbol => this._declaration is EventDeclarationSyntax,
+        _ => false,
+    };
 
     static ExpressionSyntax? InitializerOf(MemberDeclarationSyntax declaration) => declaration switch
     {
@@ -412,9 +425,6 @@ public class MoveStaticMemberPlanner
         PropertyDeclarationSyntax property => property.Initializer?.Value,
         _ => null,
     };
-
-    Location? FindNonConstantStaticInitialization(INamedTypeSymbol type)
-        => StaticInitialization.FindNonConstant(type, this._member, this._compilation!, this._cancellationToken);
 
     RefusalReason? FindPreprocessorDirectiveInDeclaration()
         => this._declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(SyntaxKind.DisabledTextTrivia))

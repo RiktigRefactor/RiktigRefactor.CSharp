@@ -8,7 +8,8 @@ The target's file gets the `using`s that the declaration needs, including for ex
 The exception is the extension methods that a collection expression or `fixed` calls; if the target's file lacks a `using` for one, the move is refused.
 It refuses when it can't prove that the move keeps behavior, for example when:
 
-- the source or the target has a static constructor, or a static initializer that is not a constant or whose conversion runs code;
+- the source or the target has a static constructor;
+- the member is a field, or a property or event that the compiler stores in a field, and the source or the target has a static initializer that is not a constant or whose conversion runs code;
 - the member would fill a slot of an interface that the target implements;
 - a `dynamic` operation uses the member's name, or is in the member;
 - an attribute is given the member's `nameof`, as test data attributes are, because they look for it in the type around them;

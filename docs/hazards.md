@@ -229,9 +229,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A lambda or local function in an instance member does not get one, because using `this` would change what its delegate captures.
   A static member runs only once the static constructor has started, and declaring a method runs nothing.
   Cases: `context/static-constructor-instance-member`, `context/static-constructor-lambda`, `context/static-constructor-static-member`, `this/struct-static-constructor-no-member`.
-- Move static member: **Refused** by `StaticInitialization`, unless neither type has a static constructor and every static initializer is a constant that converts without running code.
+- Move static member: **Refused** by `StaticInitialization` when either type has a static constructor.
+  Also refused, when the member is stored in a field, unless every static initializer is a constant that converts without running code.
+  A method, or a property or event with written accessors that don't use `field`, is not stored in a field: without a static constructor, only an access to a static field starts a type's initializers (ECMA-335 §II.10.5.3.1), and the member's body accesses the same fields at the same points.
   Base types are not involved: using a static member initializes only the type that declares it.
-  Cases: `refuse/source-static-constructor`, `refuse/target-static-constructor`, `refuse/non-constant-initializer`, `refuse/converted-initializer`, `refuse/converted-initializer-in-target`, `refuse/thread-static-initializer`.
+  Cases: `refuse/source-static-constructor`, `refuse/target-static-constructor`, `refuse/non-constant-initializer`, `refuse/converted-initializer`, `refuse/converted-initializer-in-target`, `refuse/thread-static-initializer`, `refuse/field-beside-static-initializer`, `refuse/field-backed-property-beside-static-initializer`, `basic/method-beside-static-initializers`, `basic/method-reads-static-initializer`, `basic/computed-property-beside-static-initializers`, `basic/event-accessors-beside-static-initializers`.
 
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hazards.md#h-15-failure): Failure
 
