@@ -7,12 +7,19 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// <summary>When a type's static state is initialized is observable unless it has no static constructor and every static initializer is a constant.</summary>
 public static class StaticInitialization
 {
+    /// <summary>
+    /// Finds what makes calling a static method of <paramref name="type"/> initialize it.
+    /// Without a static constructor, only an access to a static field starts the static initializers (ECMA-335 §II.10.5.3.1), so a call can't.
+    /// </summary>
+    public static Location? FindStaticConstructor(INamedTypeSymbol type)
+        => type.StaticConstructors.FirstOrDefault(constructor => !constructor.IsImplicitlyDeclared)?.Locations[0];
+
     /// <returns>The type's static constructor, or a static initializer that is not a constant, other than the initializer of <paramref name="excluded"/>; null if there is none.</returns>
     public static Location? FindNonConstant(INamedTypeSymbol type, ISymbol? excluded, Compilation compilation, CancellationToken cancellationToken)
     {
-        if (type.StaticConstructors.FirstOrDefault(constructor => !constructor.IsImplicitlyDeclared) is { } constructor)
+        if (FindStaticConstructor(type) is { } constructor)
         {
-            return constructor.Locations[0];
+            return constructor;
         }
 
         foreach (var member in type.GetMembers().Where(member => member.IsStatic && !SymbolEqualityComparer.Default.Equals(member, excluded)))
