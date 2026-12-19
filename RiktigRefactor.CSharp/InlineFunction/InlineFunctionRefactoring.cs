@@ -165,9 +165,9 @@ public static class InlineFunctionRefactoring
         }
 
         var callerType = call.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault() is { } typeSyntax ? model.GetDeclaredSymbol(typeSyntax, cancellationToken) : null;
-        if (!SymbolEqualityComparer.Default.Equals(callerType, method.ContainingType) && StaticInitialization.FindNonConstant(method.ContainingType, null, model.Compilation, cancellationToken) is not null)
+        if (!SymbolEqualityComparer.Default.Equals(callerType, method.ContainingType) && StaticInitialization.FindStaticConstructor(method.ContainingType) is not null)
         {
-            return new Problem(RefusalCodes.InitializationOrder, "The method's type has a static constructor or a static initializer that is not a constant, and the call is what starts it.");
+            return new Problem(RefusalCodes.InitializationOrder, "The method's type has a static constructor, and the call is what starts it.");
         }
 
         return HasComment(call.ArgumentList) || HasComment(call.Expression) || HasComment(declaration.ParameterList)

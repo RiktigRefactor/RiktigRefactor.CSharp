@@ -205,10 +205,16 @@ public class InlineFunctionCaseTests
             .ExpectRefusal("expression-tree-or-query")
             .RunAsync();
 
+    // Without a static constructor, only an access to a static field initializes a type, so the call does not.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task StaticInitializerInMethodType()
+        => InlineFunctionCase.InDirectory("success/static-initializer-in-method-type")
+            .RunAsync();
+
     // The call is what starts the type's initialization, which logs.
     [Fact]
     [Spec("C# spec §15.12 Static constructors")]
-    [Spec("C# spec §15.5.6.2 Static field initialization")]
     public Task InitializationOrder()
         => InlineFunctionCase.InDirectory("refuse/initialization-order")
             .ExpectRefusal("initialization-order")

@@ -48,7 +48,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `method-identity-observable` | The expression looks at the current method or the call stack, such as `MethodBase.GetCurrentMethod()`. |
 | `target-typed-expression` | The expression is converted to the return type, or is not of the return type, so it would mean something else at the call. |
 | `expression-tree-or-query` | The call is inside a `checked` or `unchecked` region, an expression tree or a query. |
-| `initialization-order` | The method's type has a static constructor or a static initializer that isn't constant, and the call, in another type, is what starts it. |
+| `initialization-order` | The method's type has a static constructor, and the call, in another type, is what starts it. |
 | `comment-would-be-lost` | A comment in the call or in the method's parameters would be deleted. |
 | `name-collision` | The caller already uses the name of a new local. |
 | `binding-would-change` | A name in the expression would bind to something else at the call. |
