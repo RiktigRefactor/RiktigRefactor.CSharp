@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "language": "csharp",
   "refactoring": "rename",
-  "generatedAt": "2026-12-18T08:16:29Z",
+  "generatedAt": "2026-12-19T07:55:16Z",
   "tool": {
     "name": "riktig-cs",
     "repository": "RiktigRefactor/RiktigRefactor.CSharp",
-    "commit": "c33910e1a91f28b27ba097d199ecd111e0078e09",
-    "version": "0.0.0-ci+c33910e1a91f28b27ba097d199ecd111e0078e09"
+    "commit": "923940c1aca2b0ff96ac244427256960c85b3d3a",
+    "version": "0.0.0-ci+923940c1aca2b0ff96ac244427256960c85b3d3a"
   },
   "environment": {
     "os": "Linux 7.0.0-1021-aws",
     "cpu": "Intel(R) Xeon(R) 6975P-C",
     "cores": 4,
     "runner": "GitHub Actions",
-    "runUrl": "https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/50255140329"
+    "runUrl": "https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/50462265250"
   },
   "projects": [
     {
@@ -28,13 +28,13 @@
       "status": "ok",
       "runs": 5,
       "seconds": [
-        3.002,
+        3.455,
+        2.739,
         2.725,
-        2.704,
-        2.625,
-        2.662
+        2.636,
+        2.665
       ],
-      "medianSeconds": 2.704
+      "medianSeconds": 2.725
     },
     {
       "id": "10k",
@@ -47,13 +47,13 @@
       "status": "ok",
       "runs": 5,
       "seconds": [
-        27.179,
-        26.572,
-        26.81,
-        26.22,
-        26.575
+        27.249,
+        26.649,
+        26.467,
+        25.896,
+        26.424
       ],
-      "medianSeconds": 26.575
+      "medianSeconds": 26.467
     },
     {
       "id": "100k",
@@ -66,13 +66,13 @@
       "status": "ok",
       "runs": 5,
       "seconds": [
-        38.461,
-        37.766,
-        38.595,
-        38.231,
-        38.298
+        37.969,
+        37.942,
+        37.74,
+        38.371,
+        38.287
       ],
-      "medianSeconds": 38.298
+      "medianSeconds": 37.969
     }
   ]
 }
