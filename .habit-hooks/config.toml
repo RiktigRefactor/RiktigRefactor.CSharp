@@ -1,0 +1,11 @@
+plugins = ["csharp", "generic"]
+# The programs under Cases/ that the refactorings run on are odd on purpose.
+files = [
+  "**/*.cs",
+  "!**/bin/**",
+  "!**/obj/**",
+  "!RiktigRefactor.CSharp.Tests/Cases/**",
+]
+
+[sensors.roslyn]
+args = ["--project", "RiktigRefactor.CSharp.slnx"]

@@ -1,0 +1,8 @@
+{
+  "path": ["RiktigRefactor.CSharp", "RiktigRefactor.CSharp.Tool", "RiktigRefactor.CSharp.Tests"],
+  "format": ["csharp"],
+  "ignore": ["**/bin/**", "**/obj/**", "**/Cases/**"],
+  "threshold": 0,
+  "minLines": 5,
+  "minTokens": 50
+}

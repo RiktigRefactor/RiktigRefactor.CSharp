@@ -14,6 +14,12 @@ CI formats the code and updates the Markdown snippets in separate workflows.
 Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-format.md).
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 
+## Code smells
+
+`mise run habit-hooks` reports code smells with [Habit Hooks](https://github.com/habit-hooks/habit-hooks), configured in `.habit-hooks/config.toml`.
+Pass options after `--`, for example `mise run habit-hooks -- --branch main` for only the files that changed since `main`.
+On Windows it needs the Visual C++ runtime; without it, the `jscpd` sensor fails and the run is reported as incomplete.
+
 ## Publishing
 
 Every push to `main` publishes a prerelease such as `0.1.1-ci.9`.

@@ -1,6 +1,8 @@
 [tools]
 dotnet = "11.0.101"
 node = "24.24.0"
+"npm:jscpd" = "5.4.4"
+uv = "0.14.0"
 
 [tasks.mdsnippets]
 description = "Update snippets and the table of contents in markdown files"
@@ -16,3 +18,9 @@ run = [
   "dotnet build",
   "dotnet test",
 ]
+
+[tasks.habit-hooks]
+description = "Report code smells, with guidance for fixing each one"
+run = "uvx --from habit-hooks==1.5.0 --with habit-hooks-csharp==0.1.0 habit-hooks"
+# The C# plugin targets .NET 8; run it on the newer runtime that the pinned SDK brings.
+env = { DOTNET_ROLL_FORWARD = "Major" }
