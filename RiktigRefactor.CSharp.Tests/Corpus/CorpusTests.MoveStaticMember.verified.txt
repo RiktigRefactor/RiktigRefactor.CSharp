@@ -573,6 +573,1767 @@ m03_file_local 1: accepted
 m03_file_local 2: refused, would-introduce-errors
 m03_file_local 3: refused, binding-would-change
 m03_file_local 4: refused, would-introduce-errors
+move-2026-12-22b-acc-await-using a: refused, binding-would-change
+move-2026-12-22b-acc-await-using b: refused, binding-would-change
+move-2026-12-22b-acc-await-using c: accepted
+move-2026-12-22b-acc-await-using d: refused, binding-would-change
+move-2026-12-22b-acc-await-using e: refused, binding-would-change
+move-2026-12-22b-acc-await-using f: accepted
+move-2026-12-22b-acc-handler a: refused, binding-would-change
+move-2026-12-22b-acc-handler b: refused, binding-would-change
+move-2026-12-22b-acc-handler c: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested a: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested b: accepted
+move-2026-12-22b-acc-implicit-nested c: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested d: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested e: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested f: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested g: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested h: refused, binding-would-change
+move-2026-12-22b-acc-implicit-nested i: refused, would-introduce-errors
+move-2026-12-22b-acc-implicit-protected a: refused, binding-would-change
+move-2026-12-22b-acc-implicit-protected b: refused, binding-would-change
+move-2026-12-22b-acc-implicit-protected c: refused, binding-would-change
+move-2026-12-22b-acc-implicit-protected d: refused, binding-would-change
+move-2026-12-22b-acc-implicit-protected e: accepted
+move-2026-12-22b-acc-implicit-protected f: refused, binding-would-change
+move-2026-12-22b-alias-nameof a: refused, unsupported-construct
+move-2026-12-22b-alias-nameof b: refused, unsupported-construct
+move-2026-12-22b-alias-nameof c: refused, unsupported-construct
+move-2026-12-22b-alias-nameof d: refused, unsupported-construct
+move-2026-12-22b-alias-nameof e: refused, unsupported-construct
+move-2026-12-22b-alias-nameof f: refused, unsupported-construct
+move-2026-12-22b-alias-nameof g: refused, unsupported-construct
+move-2026-12-22b-alias-nameof h: refused, would-introduce-errors
+move-2026-12-22b-alias-same-name-target a: refused, binding-would-change
+move-2026-12-22b-alias-same-name-target b: refused, binding-would-change
+move-2026-12-22b-alias-same-name-target c: refused, binding-would-change
+move-2026-12-22b-alias-same-name-target d: refused, binding-would-change
+move-2026-12-22b-alias-same-name-target e: refused, binding-would-change
+move-2026-12-22b-alias-same-name-target f: refused, binding-would-change
+move-2026-12-22b-body-qualify-all a: refused, unsupported-construct
+move-2026-12-22b-body-qualify-all b: refused, would-introduce-errors
+move-2026-12-22b-body-qualify-all c: refused, would-introduce-errors
+move-2026-12-22b-caller-expr-implicit a: refused, caller-info
+move-2026-12-22b-caller-expr-implicit b: refused, caller-info
+move-2026-12-22b-caller-expr-implicit c: refused, caller-info
+move-2026-12-22b-caller-expr-implicit d: refused, caller-info
+move-2026-12-22b-caller-implicit2 a: refused, method-identity-observable
+move-2026-12-22b-caller-implicit2 b: refused, method-identity-observable
+move-2026-12-22b-caller-implicit2 c: refused, caller-info
+move-2026-12-22b-caller-implicit2 d: refused, caller-info
+move-2026-12-22b-caller-implicit2 e: refused, caller-info
+move-2026-12-22b-caller-implicit2 f: refused, caller-info
+move-2026-12-22b-caller-implicit2 g: refused, caller-info
+move-2026-12-22b-caller-implicit2 h: refused, caller-info
+move-2026-12-22b-caller-implicit2 i: refused, caller-info
+move-2026-12-22b-caller-implicit2 j: refused, caller-info
+move-2026-12-22b-caller-implicit2 k: refused, method-identity-observable
+move-2026-12-22b-caller-path-implicit a: refused, caller-info
+move-2026-12-22b-caller-path-implicit b: refused, caller-info
+move-2026-12-22b-caller-path-implicit c: refused, caller-info
+move-2026-12-22b-caller-path-implicit d: refused, caller-info
+move-2026-12-22b-caller-path-implicit e: refused, caller-info
+move-2026-12-22b-callerpat-aforeach-dispose a: refused, caller-info
+move-2026-12-22b-callerpat-aforeach-movenext a: refused, caller-info
+move-2026-12-22b-callerpat-attr-ctor a: refused, caller-info
+move-2026-12-22b-callerpat-await-using-configure a: refused, caller-info
+move-2026-12-22b-callerpat-await-using-decl a: refused, caller-info
+move-2026-12-22b-callerpat-await-using-multi a: refused, caller-info
+move-2026-12-22b-callerpat-await-using-stmt a: refused, caller-info
+move-2026-12-22b-callerpat-await-using-struct a: refused, caller-info
+move-2026-12-22b-callerpat-base-init a: refused, inaccessible
+move-2026-12-22b-callerpat-callermember-prop a: accepted
+move-2026-12-22b-callerpat-collexpr-ctor a: refused, caller-info
+move-2026-12-22b-callerpat-delegate-default a: refused, caller-info
+move-2026-12-22b-callerpat-event-acc a: refused, caller-info
+move-2026-12-22b-callerpat-fnptr a: accepted
+move-2026-12-22b-callerpat-foreach-dispose a: refused, caller-info
+move-2026-12-22b-callerpat-implicit-new a: refused, caller-info
+move-2026-12-22b-callerpat-lambda-default a: refused, caller-info
+move-2026-12-22b-callerpat-nested-lambda a: refused, caller-info
+move-2026-12-22b-callerpat-objinit-indexer a: refused, caller-info
+move-2026-12-22b-callerpat-op-arg a: refused, caller-info
+move-2026-12-22b-callerpat-params-coll a: refused, caller-info
+move-2026-12-22b-callerpat-struct-new a: accepted
+move-2026-12-22b-callerpat-switch-expr a: refused, caller-info
+move-2026-12-22b-callerpat-using-stmt-refstruct a: refused, caller-info
+move-2026-12-22b-cond-attr-class a: refused, preprocessor-region
+move-2026-12-22b-cond-define-file a: refused, preprocessor-region
+move-2026-12-22b-cond-define-file b: refused, preprocessor-region
+move-2026-12-22b-cond-moved-is-conditional a: refused, preprocessor-region
+move-2026-12-22b-cond-moved-is-conditional b: refused, preprocessor-region
+move-2026-12-22b-cond-partial-target a: refused, preprocessor-region
+move-2026-12-22b-cond-partial-target b: refused, preprocessor-region
+move-2026-12-22b-cond-undef a: refused, preprocessor-region
+move-2026-12-22b-cond-undef b: refused, preprocessor-region
+move-2026-12-22b-const-vs-type-pattern a: refused, binding-would-change
+move-2026-12-22b-const-vs-type-pattern b: refused, binding-would-change
+move-2026-12-22b-const-vs-type-pattern c: accepted
+move-2026-12-22b-const-vs-type-pattern d: accepted
+move-2026-12-22b-create-target-variants a: accepted
+move-2026-12-22b-create-target-variants b: accepted
+move-2026-12-22b-create-target-variants c: accepted
+move-2026-12-22b-create-target-variants d: refused, would-introduce-errors
+move-2026-12-22b-create-target-variants e: refused, not-movable
+move-2026-12-22b-create-target-variants f: refused, target-file-exists
+move-2026-12-22b-create-target-variants g: refused, invalid-target
+move-2026-12-22b-create-target-variants h: accepted
+move-2026-12-22b-create-target-variants i: refused, would-introduce-errors
+move-2026-12-22b-create-target-variants j: refused, target-file-exists
+move-2026-12-22b-create-target-variants k: accepted
+move-2026-12-22b-create-target-variants l: refused, would-introduce-errors
+move-2026-12-22b-create-target-variants m: accepted
+move-2026-12-22b-create-target-variants n: refused, invalid-identifier
+move-2026-12-22b-create-target-variants o: accepted
+move-2026-12-22b-create-target-variants p: refused, would-introduce-errors
+move-2026-12-22b-cursor-places a: refused, no-symbol
+move-2026-12-22b-cursor-places aa: refused, not-movable
+move-2026-12-22b-cursor-places ab: refused, not-movable
+move-2026-12-22b-cursor-places ac: refused, not-movable
+move-2026-12-22b-cursor-places ad: refused, not-movable
+move-2026-12-22b-cursor-places ae: refused, no-symbol
+move-2026-12-22b-cursor-places af: refused, not-movable
+move-2026-12-22b-cursor-places ag: refused, no-symbol
+move-2026-12-22b-cursor-places ah: refused, no-symbol
+move-2026-12-22b-cursor-places ai: refused, not-movable
+move-2026-12-22b-cursor-places aj: refused, not-movable
+move-2026-12-22b-cursor-places ak: refused, not-movable
+move-2026-12-22b-cursor-places al: refused, no-symbol
+move-2026-12-22b-cursor-places am: refused, initialization-order
+move-2026-12-22b-cursor-places an: refused, initialization-order
+move-2026-12-22b-cursor-places b: refused, not-movable
+move-2026-12-22b-cursor-places c: refused, no-symbol
+move-2026-12-22b-cursor-places d: refused, no-symbol
+move-2026-12-22b-cursor-places e: refused, no-symbol
+move-2026-12-22b-cursor-places f: refused, no-symbol
+move-2026-12-22b-cursor-places g: refused, not-movable
+move-2026-12-22b-cursor-places h: refused, no-symbol
+move-2026-12-22b-cursor-places i: refused, no-symbol
+move-2026-12-22b-cursor-places j: refused, not-movable
+move-2026-12-22b-cursor-places k: refused, not-movable
+move-2026-12-22b-cursor-places l: refused, not-movable
+move-2026-12-22b-cursor-places m: refused, not-movable
+move-2026-12-22b-cursor-places n: refused, no-symbol
+move-2026-12-22b-cursor-places o: refused, no-symbol
+move-2026-12-22b-cursor-places p: accepted
+move-2026-12-22b-cursor-places q: refused, initialization-order
+move-2026-12-22b-cursor-places r: refused, no-symbol
+move-2026-12-22b-cursor-places s: refused, no-symbol
+move-2026-12-22b-cursor-places t: refused, no-symbol
+move-2026-12-22b-cursor-places u: refused, no-symbol
+move-2026-12-22b-cursor-places v: refused, no-symbol
+move-2026-12-22b-cursor-places w: refused, no-symbol
+move-2026-12-22b-cursor-places x: refused, not-movable
+move-2026-12-22b-cursor-places y: refused, not-movable
+move-2026-12-22b-cursor-places z: refused, not-movable
+move-2026-12-22b-deleg-escape a: refused, method-identity-observable
+move-2026-12-22b-deleg-escape b: refused, method-identity-observable
+move-2026-12-22b-deleg-escape c: refused, method-identity-observable
+move-2026-12-22b-deleg-escape d: refused, method-identity-observable
+move-2026-12-22b-deleg-escape e: refused, method-identity-observable
+move-2026-12-22b-deleg-escape f: refused, method-identity-observable
+move-2026-12-22b-deleg-escape g: refused, method-identity-observable
+move-2026-12-22b-deleg-escape h: refused, method-identity-observable
+move-2026-12-22b-deleg-escape i: refused, method-identity-observable
+move-2026-12-22b-deleg-escape j: refused, method-identity-observable
+move-2026-12-22b-deleg-escape k: refused, method-identity-observable
+move-2026-12-22b-deleg-escape l: refused, method-identity-observable
+move-2026-12-22b-deleg-escape m: refused, method-identity-observable
+move-2026-12-22b-deleg-escape n: refused, method-identity-observable
+move-2026-12-22b-deleg-escape o: refused, method-identity-observable
+move-2026-12-22b-deleg-escape p: refused, method-identity-observable
+move-2026-12-22b-deleg-escape q: refused, method-identity-observable
+move-2026-12-22b-deleg-escape r: refused, method-identity-observable
+move-2026-12-22b-deleg-identity a: refused, method-identity-observable
+move-2026-12-22b-deleg-identity b: refused, method-identity-observable
+move-2026-12-22b-deleg-identity c: refused, method-identity-observable
+move-2026-12-22b-deleg-identity d: accepted
+move-2026-12-22b-deleg-identity e: refused, method-identity-observable
+move-2026-12-22b-deleg-identity f: refused, method-identity-observable
+move-2026-12-22b-deleg-identity g: refused, method-identity-observable
+move-2026-12-22b-deleg-identity h: refused, method-identity-observable
+move-2026-12-22b-deleg-identity i: accepted
+move-2026-12-22b-deleg-identity j: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms a: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms b: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms c: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms d: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms e: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms f: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms g: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms h: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms i: refused, method-identity-observable
+move-2026-12-22b-deleg-implicit-forms j: refused, method-identity-observable
+move-2026-12-22b-discard-name a: refused, binding-would-change
+move-2026-12-22b-discard-name b: refused, binding-would-change
+move-2026-12-22b-discard-name c: refused, binding-would-change
+move-2026-12-22b-discard-name d: accepted
+move-2026-12-22b-discard-name e: refused, binding-would-change
+move-2026-12-22b-discard-name f: refused, would-introduce-errors
+move-2026-12-22b-dynamic-implicit a: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit b: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit c: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit d: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit e: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit f: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit g: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit h: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit2 a: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit2 b: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit2 c: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit2 d: refused, unsupported-construct
+move-2026-12-22b-dynamic-implicit2 e: refused, unsupported-construct
+move-2026-12-22b-dynamic-overloads a: refused, dynamic-access-possible
+move-2026-12-22b-dynamic-overloads b: refused, dynamic-access-possible
+move-2026-12-22b-dynamic-overloads c: refused, dynamic-access-possible
+move-2026-12-22b-dynamic-overloads d: refused, dynamic-access-possible
+move-2026-12-22b-event-init-hook a: refused, initialization-order
+move-2026-12-22b-event-init-hook b: refused, initialization-order
+move-2026-12-22b-event-init-hook c: refused, initialization-order
+move-2026-12-22b-event-init-hook d: refused, initialization-order
+move-2026-12-22b-experimental a: refused, would-introduce-errors
+move-2026-12-22b-experimental b: refused, would-introduce-errors
+move-2026-12-22b-experimental c: accepted
+move-2026-12-22b-experimental d: refused, would-introduce-errors
+move-2026-12-22b-experimental e: refused, would-introduce-errors
+move-2026-12-22b-experimental f: accepted
+move-2026-12-22b-ext-block-move a: refused, not-movable
+move-2026-12-22b-ext-block-move b: refused, not-movable
+move-2026-12-22b-ext-block-move c: refused, not-movable
+move-2026-12-22b-ext-block-move d: refused, not-movable
+move-2026-12-22b-ext-block-move e: refused, not-movable
+move-2026-12-22b-ext-block-move f: accepted
+move-2026-12-22b-ext-block-move g: accepted
+move-2026-12-22b-ext-block-move h: accepted
+move-2026-12-22b-ext-implicit-gained a: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained b: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained c: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained d: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained e: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained f: refused, invalid-target
+move-2026-12-22b-ext-implicit-gained g: refused, binding-would-change
+move-2026-12-22b-ext-implicit-moved a: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved b: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved c: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved d: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved e: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved f: refused, invalid-target
+move-2026-12-22b-ext-implicit-moved g: refused, invalid-target
+move-2026-12-22b-ext-operator-ns a: refused, binding-would-change
+move-2026-12-22b-ext-operator-ns b: refused, binding-would-change
+move-2026-12-22b-ext-operator-ns c: refused, binding-would-change
+move-2026-12-22b-ext-operator-ns d: refused, binding-would-change
+move-2026-12-22b-ext-operator-ns e: refused, binding-would-change
+move-2026-12-22b-ext-using-add a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-add b: accepted
+move-2026-12-22b-ext-using-await a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-await b: accepted
+move-2026-12-22b-ext-using-decon a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-decon b: accepted
+move-2026-12-22b-ext-using-fixed a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-fixed b: accepted
+move-2026-12-22b-ext-using-foreach a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-foreach b: accepted
+move-2026-12-22b-ext-using-op a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-op b: accepted
+move-2026-12-22b-ext-using-plain a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-plain b: accepted
+move-2026-12-22b-ext-using-prop a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-prop b: accepted
+move-2026-12-22b-ext-using-query a: refused, would-introduce-errors
+move-2026-12-22b-ext-using-query b: accepted
+move-2026-12-22b-field-cctor-compare a: accepted
+move-2026-12-22b-field-cctor-compare b: accepted
+move-2026-12-22b-field-cctor-compare c: accepted
+move-2026-12-22b-field-cctor-compare d: accepted
+move-2026-12-22b-field-cctor-compare e: accepted
+move-2026-12-22b-field-cctor-compare f: accepted
+move-2026-12-22b-field-cctor-compare2 a: accepted
+move-2026-12-22b-field-cctor-compare2 b: accepted
+move-2026-12-22b-field-cctor-compare2 c: accepted
+move-2026-12-22b-field-cctor-compare2 d: accepted
+move-2026-12-22b-field-cctor-compare2 e: accepted
+move-2026-12-22b-field-cycle a: refused, initialization-order
+move-2026-12-22b-field-cycle b: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a0: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a10: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a11: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a12: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a13: accepted
+move-2026-12-22b-field-keyword-storage a14: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a15: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a16: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a1: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a2: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a3: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a4: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a5: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a6: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a7: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a8: refused, initialization-order
+move-2026-12-22b-field-keyword-storage a9: accepted
+move-2026-12-22b-field-keyword-storage b0: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b10: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b11: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b12: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b13: accepted
+move-2026-12-22b-field-keyword-storage b14: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b15: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b16: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b1: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b2: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b3: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b4: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b5: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b6: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b7: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b8: refused, initialization-order
+move-2026-12-22b-field-keyword-storage b9: accepted
+move-2026-12-22b-field-order-read a: refused, initialization-order
+move-2026-12-22b-field-order-read b: refused, initialization-order
+move-2026-12-22b-field-order-read c: refused, initialization-order
+move-2026-12-22b-field-order-read d: refused, initialization-order
+move-2026-12-22b-file-types a: refused, would-introduce-errors
+move-2026-12-22b-file-types b: refused, conflicting-declaration
+move-2026-12-22b-file-types c: accepted
+move-2026-12-22b-file-types d: accepted
+move-2026-12-22b-file-types e: refused, conflicting-declaration
+move-2026-12-22b-file-types f: refused, conflicting-declaration
+move-2026-12-22b-generic-nested-source a: refused, generic-type
+move-2026-12-22b-generic-nested-source b: refused, generic-type
+move-2026-12-22b-generic-nested-source c: refused, generic-type
+move-2026-12-22b-generic-nested-source d: refused, generic-type
+move-2026-12-22b-generic-nested-source e: refused, generic-type
+move-2026-12-22b-generic-nested-source f: refused, generic-type
+move-2026-12-22b-generic-nested-source g: refused, generic-type
+move-2026-12-22b-generic-source-deleg a: refused, generic-type
+move-2026-12-22b-generic-source-deleg b: refused, generic-type
+move-2026-12-22b-generic-source-deleg c: refused, generic-type
+move-2026-12-22b-generic-source-deleg d: refused, generic-type
+move-2026-12-22b-generic-source-deleg e: refused, generic-type
+move-2026-12-22b-generic-source-deleg f: refused, generic-type
+move-2026-12-22b-generic-source-deleg g: refused, generic-type
+move-2026-12-22b-generic-source-deleg h: refused, generic-type
+move-2026-12-22b-generic-source-deleg i: refused, generic-type
+move-2026-12-22b-generic-target a: refused, generic-type
+move-2026-12-22b-generic-target b: refused, invalid-target
+move-2026-12-22b-generic-target c: refused, invalid-target
+move-2026-12-22b-generic-target d: refused, invalid-target
+move-2026-12-22b-generic-target e: refused, generic-type
+move-2026-12-22b-generic-target f: refused, invalid-target
+move-2026-12-22b-generic-target g: refused, invalid-target
+move-2026-12-22b-generic-target h: refused, invalid-target
+move-2026-12-22b-generic-target i: refused, invalid-target
+move-2026-12-22b-generic-target j: refused, invalid-target
+move-2026-12-22b-generic-target k: refused, generic-type
+move-2026-12-22b-generic-target l: refused, generic-type
+move-2026-12-22b-init-anon a: refused, initialization-order
+move-2026-12-22b-init-anon b: refused, initialization-order
+move-2026-12-22b-init-anon c: refused, initialization-order
+move-2026-12-22b-init-anon d: refused, initialization-order
+move-2026-12-22b-init-anon e: refused, initialization-order
+move-2026-12-22b-init-array a: refused, initialization-order
+move-2026-12-22b-init-array b: refused, initialization-order
+move-2026-12-22b-init-array c: refused, initialization-order
+move-2026-12-22b-init-array d: refused, initialization-order
+move-2026-12-22b-init-array e: refused, initialization-order
+move-2026-12-22b-init-arrayempty a: refused, initialization-order
+move-2026-12-22b-init-arrayempty b: refused, initialization-order
+move-2026-12-22b-init-arrayempty c: refused, initialization-order
+move-2026-12-22b-init-arrayempty d: refused, initialization-order
+move-2026-12-22b-init-arrayempty e: refused, initialization-order
+move-2026-12-22b-init-await a: refused, initialization-order
+move-2026-12-22b-init-await b: refused, initialization-order
+move-2026-12-22b-init-await c: refused, initialization-order
+move-2026-12-22b-init-await d: refused, initialization-order
+move-2026-12-22b-init-await e: refused, initialization-order
+move-2026-12-22b-init-box a: refused, initialization-order
+move-2026-12-22b-init-box b: refused, initialization-order
+move-2026-12-22b-init-box c: refused, initialization-order
+move-2026-12-22b-init-box d: refused, initialization-order
+move-2026-12-22b-init-box e: refused, initialization-order
+move-2026-12-22b-init-cctor-type a: refused, initialization-order
+move-2026-12-22b-init-cctor-type b: refused, initialization-order
+move-2026-12-22b-init-cctor-type c: refused, initialization-order
+move-2026-12-22b-init-cctor-type d: refused, initialization-order
+move-2026-12-22b-init-cctor-type e: refused, initialization-order
+move-2026-12-22b-init-coalesce a: refused, initialization-order
+move-2026-12-22b-init-coalesce b: refused, initialization-order
+move-2026-12-22b-init-coalesce c: refused, initialization-order
+move-2026-12-22b-init-coalesce d: refused, initialization-order
+move-2026-12-22b-init-coalesce e: refused, initialization-order
+move-2026-12-22b-init-collexpr a: refused, initialization-order
+move-2026-12-22b-init-collexpr b: refused, initialization-order
+move-2026-12-22b-init-collexpr c: refused, initialization-order
+move-2026-12-22b-init-collexpr d: refused, initialization-order
+move-2026-12-22b-init-collexpr e: refused, initialization-order
+move-2026-12-22b-init-concat a: refused, initialization-order
+move-2026-12-22b-init-concat b: refused, initialization-order
+move-2026-12-22b-init-concat c: refused, initialization-order
+move-2026-12-22b-init-concat d: refused, initialization-order
+move-2026-12-22b-init-concat e: refused, initialization-order
+move-2026-12-22b-init-cond a: refused, initialization-order
+move-2026-12-22b-init-cond b: refused, initialization-order
+move-2026-12-22b-init-cond c: refused, initialization-order
+move-2026-12-22b-init-cond d: refused, initialization-order
+move-2026-12-22b-init-cond e: refused, initialization-order
+move-2026-12-22b-init-const a: accepted
+move-2026-12-22b-init-const b: accepted
+move-2026-12-22b-init-const c: accepted
+move-2026-12-22b-init-const d: accepted
+move-2026-12-22b-init-const e: accepted
+move-2026-12-22b-init-ctor a: refused, initialization-order
+move-2026-12-22b-init-ctor b: refused, initialization-order
+move-2026-12-22b-init-ctor c: refused, initialization-order
+move-2026-12-22b-init-ctor d: refused, initialization-order
+move-2026-12-22b-init-ctor e: refused, initialization-order
+move-2026-12-22b-init-ctor-field a: refused, initialization-order
+move-2026-12-22b-init-ctor-field b: refused, initialization-order
+move-2026-12-22b-init-ctor-field c: refused, initialization-order
+move-2026-12-22b-init-ctor-field d: refused, initialization-order
+move-2026-12-22b-init-ctor-field e: refused, initialization-order
+move-2026-12-22b-init-ctor-tt a: refused, initialization-order
+move-2026-12-22b-init-ctor-tt b: refused, initialization-order
+move-2026-12-22b-init-ctor-tt c: refused, initialization-order
+move-2026-12-22b-init-ctor-tt d: refused, initialization-order
+move-2026-12-22b-init-ctor-tt e: refused, initialization-order
+move-2026-12-22b-init-decimal a: accepted
+move-2026-12-22b-init-decimal b: accepted
+move-2026-12-22b-init-decimal c: accepted
+move-2026-12-22b-init-decimal d: accepted
+move-2026-12-22b-init-decimal e: accepted
+move-2026-12-22b-init-default-ci a: refused, binding-would-change
+move-2026-12-22b-init-default-ci b: accepted
+move-2026-12-22b-init-default-ci c: refused, binding-would-change
+move-2026-12-22b-init-default-ci d: refused, binding-would-change
+move-2026-12-22b-init-default-ci e: refused, binding-would-change
+move-2026-12-22b-init-deleg a: refused, initialization-order
+move-2026-12-22b-init-deleg b: refused, initialization-order
+move-2026-12-22b-init-deleg c: refused, initialization-order
+move-2026-12-22b-init-deleg d: refused, initialization-order
+move-2026-12-22b-init-deleg e: refused, initialization-order
+move-2026-12-22b-init-double a: accepted
+move-2026-12-22b-init-double b: accepted
+move-2026-12-22b-init-double c: accepted
+move-2026-12-22b-init-double d: accepted
+move-2026-12-22b-init-double e: accepted
+move-2026-12-22b-init-dynamic a: accepted
+move-2026-12-22b-init-dynamic b: accepted
+move-2026-12-22b-init-dynamic c: refused, unsupported-construct
+move-2026-12-22b-init-dynamic d: accepted
+move-2026-12-22b-init-dynamic e: refused, unsupported-construct
+move-2026-12-22b-init-elem a: refused, initialization-order
+move-2026-12-22b-init-elem b: refused, initialization-order
+move-2026-12-22b-init-elem c: refused, initialization-order
+move-2026-12-22b-init-elem d: refused, initialization-order
+move-2026-12-22b-init-elem e: refused, initialization-order
+move-2026-12-22b-init-emptyarr a: refused, initialization-order
+move-2026-12-22b-init-emptyarr b: refused, initialization-order
+move-2026-12-22b-init-emptyarr c: refused, initialization-order
+move-2026-12-22b-init-emptyarr d: refused, initialization-order
+move-2026-12-22b-init-emptyarr e: refused, initialization-order
+move-2026-12-22b-init-enumcast a: refused, initialization-order
+move-2026-12-22b-init-enumcast b: refused, initialization-order
+move-2026-12-22b-init-enumcast c: refused, initialization-order
+move-2026-12-22b-init-enumcast d: refused, initialization-order
+move-2026-12-22b-init-enumcast e: refused, initialization-order
+move-2026-12-22b-init-enumconst a: accepted
+move-2026-12-22b-init-enumconst b: accepted
+move-2026-12-22b-init-enumconst c: accepted
+move-2026-12-22b-init-enumconst d: accepted
+move-2026-12-22b-init-enumconst e: accepted
+move-2026-12-22b-init-field a: refused, initialization-order
+move-2026-12-22b-init-field b: refused, initialization-order
+move-2026-12-22b-init-field c: refused, initialization-order
+move-2026-12-22b-init-field d: refused, initialization-order
+move-2026-12-22b-init-field e: refused, initialization-order
+move-2026-12-22b-init-generic a: refused, initialization-order
+move-2026-12-22b-init-generic b: refused, initialization-order
+move-2026-12-22b-init-generic c: refused, initialization-order
+move-2026-12-22b-init-generic d: refused, initialization-order
+move-2026-12-22b-init-generic e: refused, initialization-order
+move-2026-12-22b-init-ifmt a: refused, initialization-order
+move-2026-12-22b-init-ifmt b: refused, initialization-order
+move-2026-12-22b-init-ifmt c: refused, initialization-order
+move-2026-12-22b-init-ifmt d: refused, initialization-order
+move-2026-12-22b-init-ifmt e: refused, initialization-order
+move-2026-12-22b-init-increment a: refused, initialization-order
+move-2026-12-22b-init-increment b: refused, initialization-order
+move-2026-12-22b-init-increment c: refused, initialization-order
+move-2026-12-22b-init-increment d: refused, initialization-order
+move-2026-12-22b-init-increment e: refused, initialization-order
+move-2026-12-22b-init-index a: refused, initialization-order
+move-2026-12-22b-init-index b: refused, initialization-order
+move-2026-12-22b-init-index c: refused, initialization-order
+move-2026-12-22b-init-index d: refused, initialization-order
+move-2026-12-22b-init-index e: refused, initialization-order
+move-2026-12-22b-init-interp a: refused, initialization-order
+move-2026-12-22b-init-interp b: refused, initialization-order
+move-2026-12-22b-init-interp c: refused, initialization-order
+move-2026-12-22b-init-interp d: refused, initialization-order
+move-2026-12-22b-init-interp e: refused, initialization-order
+move-2026-12-22b-init-interp-const a: accepted
+move-2026-12-22b-init-interp-const b: accepted
+move-2026-12-22b-init-interp-const c: accepted
+move-2026-12-22b-init-interp-const d: accepted
+move-2026-12-22b-init-interp-const e: accepted
+move-2026-12-22b-init-interp-fs a: refused, initialization-order
+move-2026-12-22b-init-interp-fs b: refused, initialization-order
+move-2026-12-22b-init-interp-fs c: refused, initialization-order
+move-2026-12-22b-init-interp-fs d: refused, initialization-order
+move-2026-12-22b-init-interp-fs e: refused, initialization-order
+move-2026-12-22b-init-intmax a: accepted
+move-2026-12-22b-init-intmax b: accepted
+move-2026-12-22b-init-intmax c: accepted
+move-2026-12-22b-init-intmax d: accepted
+move-2026-12-22b-init-intmax e: accepted
+move-2026-12-22b-init-ispattern a: refused, initialization-order
+move-2026-12-22b-init-ispattern b: refused, initialization-order
+move-2026-12-22b-init-ispattern c: refused, initialization-order
+move-2026-12-22b-init-ispattern d: refused, initialization-order
+move-2026-12-22b-init-ispattern e: refused, initialization-order
+move-2026-12-22b-init-jit-shapes a0: accepted
+move-2026-12-22b-init-jit-shapes a10: accepted
+move-2026-12-22b-init-jit-shapes a11: accepted
+move-2026-12-22b-init-jit-shapes a12: accepted
+move-2026-12-22b-init-jit-shapes a13: accepted
+move-2026-12-22b-init-jit-shapes a14: accepted
+move-2026-12-22b-init-jit-shapes a15: accepted
+move-2026-12-22b-init-jit-shapes a16: accepted
+move-2026-12-22b-init-jit-shapes a17: accepted
+move-2026-12-22b-init-jit-shapes a1: accepted
+move-2026-12-22b-init-jit-shapes a2: accepted
+move-2026-12-22b-init-jit-shapes a3: accepted
+move-2026-12-22b-init-jit-shapes a4: accepted
+move-2026-12-22b-init-jit-shapes a5: accepted
+move-2026-12-22b-init-jit-shapes a6: accepted
+move-2026-12-22b-init-jit-shapes a7: accepted
+move-2026-12-22b-init-jit-shapes a8: accepted
+move-2026-12-22b-init-jit-shapes a9: accepted
+move-2026-12-22b-init-lambda a: refused, initialization-order
+move-2026-12-22b-init-lambda b: refused, initialization-order
+move-2026-12-22b-init-lambda c: refused, initialization-order
+move-2026-12-22b-init-lambda d: refused, initialization-order
+move-2026-12-22b-init-lambda e: refused, initialization-order
+move-2026-12-22b-init-lambda-invoked a: refused, initialization-order
+move-2026-12-22b-init-lambda-invoked b: refused, initialization-order
+move-2026-12-22b-init-lambda-invoked c: refused, initialization-order
+move-2026-12-22b-init-lambda-invoked d: refused, initialization-order
+move-2026-12-22b-init-lambda-invoked e: refused, initialization-order
+move-2026-12-22b-init-lazy a: refused, initialization-order
+move-2026-12-22b-init-lazy b: refused, initialization-order
+move-2026-12-22b-init-lazy c: refused, initialization-order
+move-2026-12-22b-init-lazy d: refused, initialization-order
+move-2026-12-22b-init-lazy e: refused, initialization-order
+move-2026-12-22b-init-list a: refused, initialization-order
+move-2026-12-22b-init-list b: refused, initialization-order
+move-2026-12-22b-init-list c: refused, initialization-order
+move-2026-12-22b-init-list d: refused, initialization-order
+move-2026-12-22b-init-list e: refused, initialization-order
+move-2026-12-22b-init-mathmax a: refused, initialization-order
+move-2026-12-22b-init-mathmax b: refused, initialization-order
+move-2026-12-22b-init-mathmax c: refused, initialization-order
+move-2026-12-22b-init-mathmax d: refused, initialization-order
+move-2026-12-22b-init-mathmax e: refused, initialization-order
+move-2026-12-22b-init-mathpi a: accepted
+move-2026-12-22b-init-mathpi b: accepted
+move-2026-12-22b-init-mathpi c: accepted
+move-2026-12-22b-init-mathpi d: accepted
+move-2026-12-22b-init-mathpi e: accepted
+move-2026-12-22b-init-method a: refused, initialization-order
+move-2026-12-22b-init-method b: refused, initialization-order
+move-2026-12-22b-init-method c: refused, initialization-order
+move-2026-12-22b-init-method d: refused, initialization-order
+move-2026-12-22b-init-method e: refused, initialization-order
+move-2026-12-22b-init-nameof a: accepted
+move-2026-12-22b-init-nameof b: accepted
+move-2026-12-22b-init-nameof c: accepted
+move-2026-12-22b-init-nameof d: accepted
+move-2026-12-22b-init-nameof e: accepted
+move-2026-12-22b-init-nintconv a: accepted
+move-2026-12-22b-init-nintconv b: accepted
+move-2026-12-22b-init-nintconv c: accepted
+move-2026-12-22b-init-nintconv d: accepted
+move-2026-12-22b-init-nintconv e: accepted
+move-2026-12-22b-init-nullable a: refused, initialization-order
+move-2026-12-22b-init-nullable b: refused, initialization-order
+move-2026-12-22b-init-nullable c: refused, initialization-order
+move-2026-12-22b-init-nullable d: refused, initialization-order
+move-2026-12-22b-init-nullable e: refused, initialization-order
+move-2026-12-22b-init-nullable-const a: accepted
+move-2026-12-22b-init-nullable-const b: accepted
+move-2026-12-22b-init-nullable-const c: accepted
+move-2026-12-22b-init-nullable-const d: accepted
+move-2026-12-22b-init-nullable-const e: accepted
+move-2026-12-22b-init-nullableconv a: refused, binding-would-change
+move-2026-12-22b-init-nullableconv b: accepted
+move-2026-12-22b-init-nullableconv c: refused, binding-would-change
+move-2026-12-22b-init-nullableconv d: refused, binding-would-change
+move-2026-12-22b-init-nullableconv e: refused, binding-would-change
+move-2026-12-22b-init-objinit a: refused, initialization-order
+move-2026-12-22b-init-objinit b: refused, initialization-order
+move-2026-12-22b-init-objinit c: refused, initialization-order
+move-2026-12-22b-init-objinit d: refused, initialization-order
+move-2026-12-22b-init-objinit e: refused, initialization-order
+move-2026-12-22b-init-prop a: refused, initialization-order
+move-2026-12-22b-init-prop b: refused, initialization-order
+move-2026-12-22b-init-prop c: refused, initialization-order
+move-2026-12-22b-init-prop d: refused, initialization-order
+move-2026-12-22b-init-prop e: refused, initialization-order
+move-2026-12-22b-init-readonly a: refused, initialization-order
+move-2026-12-22b-init-readonly b: refused, initialization-order
+move-2026-12-22b-init-readonly c: refused, initialization-order
+move-2026-12-22b-init-readonly d: refused, initialization-order
+move-2026-12-22b-init-readonly e: refused, initialization-order
+move-2026-12-22b-init-record a: refused, initialization-order
+move-2026-12-22b-init-record b: refused, initialization-order
+move-2026-12-22b-init-record c: refused, initialization-order
+move-2026-12-22b-init-record d: refused, initialization-order
+move-2026-12-22b-init-record e: refused, initialization-order
+move-2026-12-22b-init-sizeof a: accepted
+move-2026-12-22b-init-sizeof b: accepted
+move-2026-12-22b-init-sizeof c: accepted
+move-2026-12-22b-init-sizeof d: accepted
+move-2026-12-22b-init-sizeof e: accepted
+move-2026-12-22b-init-spanconv a: refused, initialization-order
+move-2026-12-22b-init-spanconv b: refused, initialization-order
+move-2026-12-22b-init-spanconv c: refused, initialization-order
+move-2026-12-22b-init-spanconv d: refused, initialization-order
+move-2026-12-22b-init-spanconv e: refused, initialization-order
+move-2026-12-22b-init-stackalloc a: refused, initialization-order
+move-2026-12-22b-init-stackalloc b: refused, initialization-order
+move-2026-12-22b-init-stackalloc c: refused, initialization-order
+move-2026-12-22b-init-stackalloc d: refused, initialization-order
+move-2026-12-22b-init-stackalloc e: refused, initialization-order
+move-2026-12-22b-init-str a: refused, initialization-order
+move-2026-12-22b-init-str b: refused, initialization-order
+move-2026-12-22b-init-str c: refused, initialization-order
+move-2026-12-22b-init-str d: refused, initialization-order
+move-2026-12-22b-init-str e: refused, initialization-order
+move-2026-12-22b-init-stringctor a: accepted
+move-2026-12-22b-init-stringctor b: accepted
+move-2026-12-22b-init-stringctor c: accepted
+move-2026-12-22b-init-stringctor d: accepted
+move-2026-12-22b-init-stringctor e: accepted
+move-2026-12-22b-init-stringempty a: refused, initialization-order
+move-2026-12-22b-init-stringempty b: refused, initialization-order
+move-2026-12-22b-init-stringempty c: refused, initialization-order
+move-2026-12-22b-init-stringempty d: refused, initialization-order
+move-2026-12-22b-init-stringempty e: refused, initialization-order
+move-2026-12-22b-init-strlen a: refused, initialization-order
+move-2026-12-22b-init-strlen b: refused, initialization-order
+move-2026-12-22b-init-strlen c: refused, initialization-order
+move-2026-12-22b-init-strlen d: refused, initialization-order
+move-2026-12-22b-init-strlen e: refused, initialization-order
+move-2026-12-22b-init-structctor a: refused, initialization-order
+move-2026-12-22b-init-structctor b: refused, initialization-order
+move-2026-12-22b-init-structctor c: refused, initialization-order
+move-2026-12-22b-init-structctor d: refused, initialization-order
+move-2026-12-22b-init-structctor e: refused, initialization-order
+move-2026-12-22b-init-structdefault a: accepted
+move-2026-12-22b-init-structdefault b: refused, binding-would-change
+move-2026-12-22b-init-structdefault c: refused, binding-would-change
+move-2026-12-22b-init-structdefault d: accepted
+move-2026-12-22b-init-structdefault e: refused, binding-would-change
+move-2026-12-22b-init-structdefault-fieldinit a: accepted
+move-2026-12-22b-init-structdefault-fieldinit b: refused, binding-would-change
+move-2026-12-22b-init-structdefault-fieldinit c: refused, binding-would-change
+move-2026-12-22b-init-structdefault-fieldinit d: accepted
+move-2026-12-22b-init-structdefault-fieldinit e: refused, binding-would-change
+move-2026-12-22b-init-structfield a: refused, initialization-order
+move-2026-12-22b-init-structfield b: refused, initialization-order
+move-2026-12-22b-init-structfield c: refused, initialization-order
+move-2026-12-22b-init-structfield d: refused, initialization-order
+move-2026-12-22b-init-structfield e: refused, initialization-order
+move-2026-12-22b-init-structnew-fieldinit a: refused, initialization-order
+move-2026-12-22b-init-structnew-fieldinit b: refused, initialization-order
+move-2026-12-22b-init-structnew-fieldinit c: refused, initialization-order
+move-2026-12-22b-init-structnew-fieldinit d: refused, initialization-order
+move-2026-12-22b-init-structnew-fieldinit e: refused, initialization-order
+move-2026-12-22b-init-structnew-noctor a: refused, initialization-order
+move-2026-12-22b-init-structnew-noctor b: refused, initialization-order
+move-2026-12-22b-init-structnew-noctor c: refused, initialization-order
+move-2026-12-22b-init-structnew-noctor d: refused, initialization-order
+move-2026-12-22b-init-structnew-noctor e: refused, initialization-order
+move-2026-12-22b-init-switch a: refused, initialization-order
+move-2026-12-22b-init-switch b: refused, initialization-order
+move-2026-12-22b-init-switch c: refused, initialization-order
+move-2026-12-22b-init-switch d: refused, initialization-order
+move-2026-12-22b-init-switch e: refused, initialization-order
+move-2026-12-22b-init-tostring a: refused, initialization-order
+move-2026-12-22b-init-tostring b: refused, initialization-order
+move-2026-12-22b-init-tostring c: refused, initialization-order
+move-2026-12-22b-init-tostring d: refused, initialization-order
+move-2026-12-22b-init-tostring e: refused, initialization-order
+move-2026-12-22b-init-tuple a: refused, initialization-order
+move-2026-12-22b-init-tuple b: refused, initialization-order
+move-2026-12-22b-init-tuple c: refused, initialization-order
+move-2026-12-22b-init-tuple d: refused, initialization-order
+move-2026-12-22b-init-tuple e: refused, initialization-order
+move-2026-12-22b-init-tupleconv a: refused, initialization-order
+move-2026-12-22b-init-tupleconv b: refused, initialization-order
+move-2026-12-22b-init-tupleconv c: refused, initialization-order
+move-2026-12-22b-init-tupleconv d: refused, initialization-order
+move-2026-12-22b-init-tupleconv e: refused, initialization-order
+move-2026-12-22b-init-typeof a: refused, initialization-order
+move-2026-12-22b-init-typeof b: refused, initialization-order
+move-2026-12-22b-init-typeof c: refused, initialization-order
+move-2026-12-22b-init-typeof d: refused, initialization-order
+move-2026-12-22b-init-typeof e: refused, initialization-order
+move-2026-12-22b-init-userconv-const a: refused, initialization-order
+move-2026-12-22b-init-userconv-const b: refused, initialization-order
+move-2026-12-22b-init-userconv-const c: refused, initialization-order
+move-2026-12-22b-init-userconv-const d: refused, initialization-order
+move-2026-12-22b-init-userconv-const e: refused, initialization-order
+move-2026-12-22b-init-userconv-explicit a: refused, initialization-order
+move-2026-12-22b-init-userconv-explicit b: refused, initialization-order
+move-2026-12-22b-init-userconv-explicit c: refused, initialization-order
+move-2026-12-22b-init-userconv-explicit d: refused, initialization-order
+move-2026-12-22b-init-userconv-explicit e: refused, initialization-order
+move-2026-12-22b-init-userconv-implicit a: refused, initialization-order
+move-2026-12-22b-init-userconv-implicit b: refused, initialization-order
+move-2026-12-22b-init-userconv-implicit c: refused, initialization-order
+move-2026-12-22b-init-userconv-implicit d: refused, initialization-order
+move-2026-12-22b-init-userconv-implicit e: refused, initialization-order
+move-2026-12-22b-init-userop a: refused, initialization-order
+move-2026-12-22b-init-userop b: refused, initialization-order
+move-2026-12-22b-init-userop c: refused, initialization-order
+move-2026-12-22b-init-userop d: refused, initialization-order
+move-2026-12-22b-init-userop e: refused, initialization-order
+move-2026-12-22b-init-utf8 a: refused, initialization-order
+move-2026-12-22b-init-utf8 b: refused, initialization-order
+move-2026-12-22b-init-utf8 c: refused, initialization-order
+move-2026-12-22b-init-utf8 d: refused, initialization-order
+move-2026-12-22b-init-utf8 e: refused, initialization-order
+move-2026-12-22b-init-volatile a: refused, initialization-order
+move-2026-12-22b-init-volatile b: refused, initialization-order
+move-2026-12-22b-init-volatile c: refused, initialization-order
+move-2026-12-22b-init-volatile d: refused, initialization-order
+move-2026-12-22b-init-volatile e: refused, initialization-order
+move-2026-12-22b-init-with a: refused, initialization-order
+move-2026-12-22b-init-with b: refused, initialization-order
+move-2026-12-22b-init-with c: refused, initialization-order
+move-2026-12-22b-init-with d: refused, initialization-order
+move-2026-12-22b-init-with e: refused, initialization-order
+move-2026-12-22b-interp-global-alias a: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias b: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias c: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias2 a: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias2 b: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias2 c: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias2 d: refused, internal-verification-failed
+move-2026-12-22b-interp-global-body a: refused, would-introduce-errors
+move-2026-12-22b-interp-global-body b: refused, would-introduce-errors
+move-2026-12-22b-interp-global-body c: accepted
+move-2026-12-22b-interp-global-body d: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more a: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more b: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more c: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more d: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more e: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more f: accepted
+move-2026-12-22b-kw-field-value a: refused, binding-would-change
+move-2026-12-22b-kw-field-value b: accepted
+move-2026-12-22b-kw-field-value c: refused, invalid-target
+move-2026-12-22b-kw-field-value d: refused, invalid-target
+move-2026-12-22b-local-func-checks a: refused, caller-info
+move-2026-12-22b-local-func-checks b: refused, method-identity-observable
+move-2026-12-22b-local-func-checks c: refused, caller-info
+move-2026-12-22b-local-func-checks d: refused, method-identity-observable
+move-2026-12-22b-local-func-checks e: refused, would-introduce-errors
+move-2026-12-22b-local-func-checks f: refused, would-introduce-errors
+move-2026-12-22b-local-func-checks g: refused, unsupported-construct
+move-2026-12-22b-local-func-checks h: refused, lock-on-type
+move-2026-12-22b-local-func-checks i: refused, string-names-symbol
+move-2026-12-22b-modinit-order a: refused, not-movable
+move-2026-12-22b-modinit-order b: refused, not-movable
+move-2026-12-22b-multi-declarator a: refused, not-movable
+move-2026-12-22b-multi-declarator b: refused, not-movable
+move-2026-12-22b-multi-declarator c: refused, not-movable
+move-2026-12-22b-multi-declarator d: refused, not-movable
+move-2026-12-22b-multi-declarator e: refused, not-movable
+move-2026-12-22b-nested-attr-inherit a: refused, invalid-target
+move-2026-12-22b-nested-attr-inherit b: refused, invalid-target
+move-2026-12-22b-nested-attr-inherit c: refused, unsupported-construct
+move-2026-12-22b-nested-attr-inherit d: refused, invalid-target
+move-2026-12-22b-nested-attr-inherit e: refused, invalid-target
+move-2026-12-22b-nested-source-qualify a: refused, would-introduce-errors
+move-2026-12-22b-nested-source-qualify b: accepted
+move-2026-12-22b-nested-source-qualify c: refused, would-introduce-errors
+move-2026-12-22b-ns-implicit-body a: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body b: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body c: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body d: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body e: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body f: refused, unsupported-construct
+move-2026-12-22b-ns-implicit-body g: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body h: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body i: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body j: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body k: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body l: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body m: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body n: refused, binding-would-change
+move-2026-12-22b-ns-implicit-body o: refused, binding-would-change
+move-2026-12-22b-partial-init-parts a: refused, initialization-order
+move-2026-12-22b-partial-init-parts b: refused, initialization-order
+move-2026-12-22b-partial-init-parts c: refused, initialization-order
+move-2026-12-22b-partial-init-parts d: refused, initialization-order
+move-2026-12-22b-partial-init-parts e: refused, initialization-order
+move-2026-12-22b-partial-init-parts f: refused, initialization-order
+move-2026-12-22b-partial-members a: refused, not-movable
+move-2026-12-22b-partial-members b: refused, would-introduce-errors
+move-2026-12-22b-partial-members c: refused, not-movable
+move-2026-12-22b-partial-members d: refused, not-movable
+move-2026-12-22b-partial-members e: refused, not-movable
+move-2026-12-22b-partial-members f: accepted
+move-2026-12-22b-partial-members g: accepted
+move-2026-12-22b-partial-members h: accepted
+move-2026-12-22b-query-static a: refused, binding-would-change
+move-2026-12-22b-query-static b: accepted
+move-2026-12-22b-record-synth a: refused, name-collision
+move-2026-12-22b-record-synth b: refused, name-collision
+move-2026-12-22b-record-synth c: refused, name-collision
+move-2026-12-22b-record-synth d: refused, would-introduce-errors
+move-2026-12-22b-record-synth e: refused, would-introduce-errors
+move-2026-12-22b-record-synth f: refused, name-collision
+move-2026-12-22b-record-synth g: refused, name-collision
+move-2026-12-22b-record-synth h: refused, name-collision
+move-2026-12-22b-record-synth i: refused, name-collision
+move-2026-12-22b-record-synth j: refused, name-collision
+move-2026-12-22b-record-synth k: accepted
+move-2026-12-22b-record-synth l: accepted
+move-2026-12-22b-record-synth m: refused, invalid-target
+move-2026-12-22b-record-synth n: refused, invalid-target
+move-2026-12-22b-record-synth o: refused, binding-would-change
+move-2026-12-22b-record-synth p: refused, would-introduce-errors
+move-2026-12-22b-reflection-nameof b: refused, binding-would-change
+move-2026-12-22b-refs-alias a0: accepted
+move-2026-12-22b-refs-alias a10: accepted
+move-2026-12-22b-refs-alias a11: accepted
+move-2026-12-22b-refs-alias a12: accepted
+move-2026-12-22b-refs-alias a13: accepted
+move-2026-12-22b-refs-alias a14: accepted
+move-2026-12-22b-refs-alias a15: accepted
+move-2026-12-22b-refs-alias a16: refused, string-names-symbol
+move-2026-12-22b-refs-alias a17: accepted
+move-2026-12-22b-refs-alias a18: accepted
+move-2026-12-22b-refs-alias a19: accepted
+move-2026-12-22b-refs-alias a1: accepted
+move-2026-12-22b-refs-alias a20: accepted
+move-2026-12-22b-refs-alias a21: accepted
+move-2026-12-22b-refs-alias a22: accepted
+move-2026-12-22b-refs-alias a23: accepted
+move-2026-12-22b-refs-alias a24: accepted
+move-2026-12-22b-refs-alias a25: accepted
+move-2026-12-22b-refs-alias a26: accepted
+move-2026-12-22b-refs-alias a27: refused, binding-would-change
+move-2026-12-22b-refs-alias a28: refused, binding-would-change
+move-2026-12-22b-refs-alias a29: refused, binding-would-change
+move-2026-12-22b-refs-alias a2: accepted
+move-2026-12-22b-refs-alias a30: refused, binding-would-change
+move-2026-12-22b-refs-alias a31: refused, binding-would-change
+move-2026-12-22b-refs-alias a32: refused, binding-would-change
+move-2026-12-22b-refs-alias a33: refused, binding-would-change
+move-2026-12-22b-refs-alias a34: refused, binding-would-change
+move-2026-12-22b-refs-alias a35: refused, binding-would-change
+move-2026-12-22b-refs-alias a36: refused, binding-would-change
+move-2026-12-22b-refs-alias a37: refused, binding-would-change
+move-2026-12-22b-refs-alias a38: refused, binding-would-change
+move-2026-12-22b-refs-alias a39: refused, binding-would-change
+move-2026-12-22b-refs-alias a3: accepted
+move-2026-12-22b-refs-alias a40: refused, binding-would-change
+move-2026-12-22b-refs-alias a41: accepted
+move-2026-12-22b-refs-alias a42: accepted
+move-2026-12-22b-refs-alias a43: accepted
+move-2026-12-22b-refs-alias a44: accepted
+move-2026-12-22b-refs-alias a45: accepted
+move-2026-12-22b-refs-alias a46: accepted
+move-2026-12-22b-refs-alias a47: accepted
+move-2026-12-22b-refs-alias a48: accepted
+move-2026-12-22b-refs-alias a49: accepted
+move-2026-12-22b-refs-alias a4: accepted
+move-2026-12-22b-refs-alias a50: refused, binding-would-change
+move-2026-12-22b-refs-alias a51: accepted
+move-2026-12-22b-refs-alias a52: accepted
+move-2026-12-22b-refs-alias a53: accepted
+move-2026-12-22b-refs-alias a54: accepted
+move-2026-12-22b-refs-alias a55: accepted
+move-2026-12-22b-refs-alias a56: accepted
+move-2026-12-22b-refs-alias a57: accepted
+move-2026-12-22b-refs-alias a58: accepted
+move-2026-12-22b-refs-alias a59: accepted
+move-2026-12-22b-refs-alias a5: accepted
+move-2026-12-22b-refs-alias a6: accepted
+move-2026-12-22b-refs-alias a7: accepted
+move-2026-12-22b-refs-alias a8: accepted
+move-2026-12-22b-refs-alias a9: accepted
+move-2026-12-22b-refs-global a0: accepted
+move-2026-12-22b-refs-global a10: accepted
+move-2026-12-22b-refs-global a11: accepted
+move-2026-12-22b-refs-global a12: accepted
+move-2026-12-22b-refs-global a13: accepted
+move-2026-12-22b-refs-global a14: accepted
+move-2026-12-22b-refs-global a15: accepted
+move-2026-12-22b-refs-global a16: refused, string-names-symbol
+move-2026-12-22b-refs-global a17: accepted
+move-2026-12-22b-refs-global a18: accepted
+move-2026-12-22b-refs-global a19: accepted
+move-2026-12-22b-refs-global a1: accepted
+move-2026-12-22b-refs-global a20: accepted
+move-2026-12-22b-refs-global a21: accepted
+move-2026-12-22b-refs-global a22: accepted
+move-2026-12-22b-refs-global a23: accepted
+move-2026-12-22b-refs-global a24: accepted
+move-2026-12-22b-refs-global a25: accepted
+move-2026-12-22b-refs-global a26: accepted
+move-2026-12-22b-refs-global a27: refused, binding-would-change
+move-2026-12-22b-refs-global a28: refused, binding-would-change
+move-2026-12-22b-refs-global a29: refused, binding-would-change
+move-2026-12-22b-refs-global a2: accepted
+move-2026-12-22b-refs-global a30: refused, binding-would-change
+move-2026-12-22b-refs-global a31: refused, binding-would-change
+move-2026-12-22b-refs-global a32: refused, binding-would-change
+move-2026-12-22b-refs-global a33: refused, binding-would-change
+move-2026-12-22b-refs-global a34: refused, binding-would-change
+move-2026-12-22b-refs-global a35: refused, binding-would-change
+move-2026-12-22b-refs-global a36: refused, binding-would-change
+move-2026-12-22b-refs-global a37: refused, binding-would-change
+move-2026-12-22b-refs-global a38: refused, binding-would-change
+move-2026-12-22b-refs-global a39: refused, binding-would-change
+move-2026-12-22b-refs-global a3: accepted
+move-2026-12-22b-refs-global a40: refused, binding-would-change
+move-2026-12-22b-refs-global a41: accepted
+move-2026-12-22b-refs-global a42: accepted
+move-2026-12-22b-refs-global a43: accepted
+move-2026-12-22b-refs-global a44: accepted
+move-2026-12-22b-refs-global a45: accepted
+move-2026-12-22b-refs-global a46: accepted
+move-2026-12-22b-refs-global a47: accepted
+move-2026-12-22b-refs-global a48: accepted
+move-2026-12-22b-refs-global a49: accepted
+move-2026-12-22b-refs-global a4: accepted
+move-2026-12-22b-refs-global a50: refused, binding-would-change
+move-2026-12-22b-refs-global a51: accepted
+move-2026-12-22b-refs-global a52: accepted
+move-2026-12-22b-refs-global a53: accepted
+move-2026-12-22b-refs-global a54: accepted
+move-2026-12-22b-refs-global a55: accepted
+move-2026-12-22b-refs-global a56: accepted
+move-2026-12-22b-refs-global a57: accepted
+move-2026-12-22b-refs-global a58: accepted
+move-2026-12-22b-refs-global a59: accepted
+move-2026-12-22b-refs-global a5: accepted
+move-2026-12-22b-refs-global a6: accepted
+move-2026-12-22b-refs-global a7: accepted
+move-2026-12-22b-refs-global a8: accepted
+move-2026-12-22b-refs-global a9: accepted
+move-2026-12-22b-refs-ns-shadowed a0: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a10: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a11: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a12: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a13: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a14: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a15: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a16: refused, string-names-symbol
+move-2026-12-22b-refs-ns-shadowed a17: accepted
+move-2026-12-22b-refs-ns-shadowed a18: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a19: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a1: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a20: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a21: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a22: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a23: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a24: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a25: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a26: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a27: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a28: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a29: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a2: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a30: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a31: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a32: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a33: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a34: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a35: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a36: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a37: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a38: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a39: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a3: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a41: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a42: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a43: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a44: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a45: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a46: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a47: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a48: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a49: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a4: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a50: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a51: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a52: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a53: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a54: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a55: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a57: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a58: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a59: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a5: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a6: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a7: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-shadowed a8: accepted
+move-2026-12-22b-refs-ns-shadowed a9: refused, would-introduce-errors
+move-2026-12-22b-refs-ns-target a0: accepted
+move-2026-12-22b-refs-ns-target a10: accepted
+move-2026-12-22b-refs-ns-target a11: accepted
+move-2026-12-22b-refs-ns-target a12: accepted
+move-2026-12-22b-refs-ns-target a13: accepted
+move-2026-12-22b-refs-ns-target a14: accepted
+move-2026-12-22b-refs-ns-target a15: accepted
+move-2026-12-22b-refs-ns-target a16: refused, string-names-symbol
+move-2026-12-22b-refs-ns-target a17: accepted
+move-2026-12-22b-refs-ns-target a18: accepted
+move-2026-12-22b-refs-ns-target a19: accepted
+move-2026-12-22b-refs-ns-target a1: accepted
+move-2026-12-22b-refs-ns-target a20: accepted
+move-2026-12-22b-refs-ns-target a21: accepted
+move-2026-12-22b-refs-ns-target a22: accepted
+move-2026-12-22b-refs-ns-target a23: accepted
+move-2026-12-22b-refs-ns-target a24: accepted
+move-2026-12-22b-refs-ns-target a25: accepted
+move-2026-12-22b-refs-ns-target a26: accepted
+move-2026-12-22b-refs-ns-target a27: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a28: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a29: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a2: accepted
+move-2026-12-22b-refs-ns-target a30: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a31: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a32: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a33: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a34: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a35: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a36: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a37: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a38: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a39: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a3: accepted
+move-2026-12-22b-refs-ns-target a40: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a41: accepted
+move-2026-12-22b-refs-ns-target a42: accepted
+move-2026-12-22b-refs-ns-target a43: accepted
+move-2026-12-22b-refs-ns-target a44: accepted
+move-2026-12-22b-refs-ns-target a45: accepted
+move-2026-12-22b-refs-ns-target a46: accepted
+move-2026-12-22b-refs-ns-target a47: accepted
+move-2026-12-22b-refs-ns-target a48: accepted
+move-2026-12-22b-refs-ns-target a49: accepted
+move-2026-12-22b-refs-ns-target a4: accepted
+move-2026-12-22b-refs-ns-target a50: refused, binding-would-change
+move-2026-12-22b-refs-ns-target a51: accepted
+move-2026-12-22b-refs-ns-target a52: accepted
+move-2026-12-22b-refs-ns-target a53: accepted
+move-2026-12-22b-refs-ns-target a54: accepted
+move-2026-12-22b-refs-ns-target a55: accepted
+move-2026-12-22b-refs-ns-target a56: accepted
+move-2026-12-22b-refs-ns-target a57: accepted
+move-2026-12-22b-refs-ns-target a58: accepted
+move-2026-12-22b-refs-ns-target a59: accepted
+move-2026-12-22b-refs-ns-target a5: accepted
+move-2026-12-22b-refs-ns-target a6: accepted
+move-2026-12-22b-refs-ns-target a7: accepted
+move-2026-12-22b-refs-ns-target a8: accepted
+move-2026-12-22b-refs-ns-target a9: accepted
+move-2026-12-22b-refs-qualified a0: accepted
+move-2026-12-22b-refs-qualified a10: accepted
+move-2026-12-22b-refs-qualified a11: accepted
+move-2026-12-22b-refs-qualified a12: accepted
+move-2026-12-22b-refs-qualified a13: accepted
+move-2026-12-22b-refs-qualified a14: accepted
+move-2026-12-22b-refs-qualified a15: accepted
+move-2026-12-22b-refs-qualified a16: refused, string-names-symbol
+move-2026-12-22b-refs-qualified a17: accepted
+move-2026-12-22b-refs-qualified a18: accepted
+move-2026-12-22b-refs-qualified a19: accepted
+move-2026-12-22b-refs-qualified a1: accepted
+move-2026-12-22b-refs-qualified a20: accepted
+move-2026-12-22b-refs-qualified a21: accepted
+move-2026-12-22b-refs-qualified a22: accepted
+move-2026-12-22b-refs-qualified a23: accepted
+move-2026-12-22b-refs-qualified a24: accepted
+move-2026-12-22b-refs-qualified a25: accepted
+move-2026-12-22b-refs-qualified a26: accepted
+move-2026-12-22b-refs-qualified a27: refused, binding-would-change
+move-2026-12-22b-refs-qualified a28: refused, binding-would-change
+move-2026-12-22b-refs-qualified a29: refused, binding-would-change
+move-2026-12-22b-refs-qualified a2: accepted
+move-2026-12-22b-refs-qualified a30: refused, binding-would-change
+move-2026-12-22b-refs-qualified a31: refused, binding-would-change
+move-2026-12-22b-refs-qualified a32: refused, binding-would-change
+move-2026-12-22b-refs-qualified a33: refused, binding-would-change
+move-2026-12-22b-refs-qualified a34: refused, binding-would-change
+move-2026-12-22b-refs-qualified a35: refused, binding-would-change
+move-2026-12-22b-refs-qualified a36: refused, binding-would-change
+move-2026-12-22b-refs-qualified a37: refused, binding-would-change
+move-2026-12-22b-refs-qualified a38: refused, binding-would-change
+move-2026-12-22b-refs-qualified a39: refused, binding-would-change
+move-2026-12-22b-refs-qualified a3: accepted
+move-2026-12-22b-refs-qualified a40: refused, binding-would-change
+move-2026-12-22b-refs-qualified a41: accepted
+move-2026-12-22b-refs-qualified a42: accepted
+move-2026-12-22b-refs-qualified a43: accepted
+move-2026-12-22b-refs-qualified a44: accepted
+move-2026-12-22b-refs-qualified a45: accepted
+move-2026-12-22b-refs-qualified a46: accepted
+move-2026-12-22b-refs-qualified a47: accepted
+move-2026-12-22b-refs-qualified a48: accepted
+move-2026-12-22b-refs-qualified a49: accepted
+move-2026-12-22b-refs-qualified a4: accepted
+move-2026-12-22b-refs-qualified a50: refused, binding-would-change
+move-2026-12-22b-refs-qualified a51: accepted
+move-2026-12-22b-refs-qualified a52: accepted
+move-2026-12-22b-refs-qualified a53: accepted
+move-2026-12-22b-refs-qualified a54: accepted
+move-2026-12-22b-refs-qualified a55: accepted
+move-2026-12-22b-refs-qualified a56: accepted
+move-2026-12-22b-refs-qualified a57: accepted
+move-2026-12-22b-refs-qualified a58: accepted
+move-2026-12-22b-refs-qualified a59: accepted
+move-2026-12-22b-refs-qualified a5: accepted
+move-2026-12-22b-refs-qualified a6: accepted
+move-2026-12-22b-refs-qualified a7: accepted
+move-2026-12-22b-refs-qualified a8: accepted
+move-2026-12-22b-refs-qualified a9: accepted
+move-2026-12-22b-refs-shadowed a0: accepted
+move-2026-12-22b-refs-shadowed a10: accepted
+move-2026-12-22b-refs-shadowed a11: accepted
+move-2026-12-22b-refs-shadowed a12: accepted
+move-2026-12-22b-refs-shadowed a13: accepted
+move-2026-12-22b-refs-shadowed a14: accepted
+move-2026-12-22b-refs-shadowed a15: accepted
+move-2026-12-22b-refs-shadowed a16: refused, string-names-symbol
+move-2026-12-22b-refs-shadowed a17: accepted
+move-2026-12-22b-refs-shadowed a18: accepted
+move-2026-12-22b-refs-shadowed a19: accepted
+move-2026-12-22b-refs-shadowed a1: accepted
+move-2026-12-22b-refs-shadowed a20: accepted
+move-2026-12-22b-refs-shadowed a21: accepted
+move-2026-12-22b-refs-shadowed a22: accepted
+move-2026-12-22b-refs-shadowed a23: accepted
+move-2026-12-22b-refs-shadowed a24: accepted
+move-2026-12-22b-refs-shadowed a25: accepted
+move-2026-12-22b-refs-shadowed a26: accepted
+move-2026-12-22b-refs-shadowed a27: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a28: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a29: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a2: accepted
+move-2026-12-22b-refs-shadowed a30: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a31: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a32: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a33: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a34: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a35: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a36: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a37: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a38: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a39: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a3: refused, would-introduce-errors
+move-2026-12-22b-refs-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs-shadowed a41: accepted
+move-2026-12-22b-refs-shadowed a42: accepted
+move-2026-12-22b-refs-shadowed a43: accepted
+move-2026-12-22b-refs-shadowed a44: accepted
+move-2026-12-22b-refs-shadowed a45: accepted
+move-2026-12-22b-refs-shadowed a46: accepted
+move-2026-12-22b-refs-shadowed a47: accepted
+move-2026-12-22b-refs-shadowed a48: accepted
+move-2026-12-22b-refs-shadowed a49: accepted
+move-2026-12-22b-refs-shadowed a4: accepted
+move-2026-12-22b-refs-shadowed a50: refused, binding-would-change
+move-2026-12-22b-refs-shadowed a51: accepted
+move-2026-12-22b-refs-shadowed a52: accepted
+move-2026-12-22b-refs-shadowed a53: accepted
+move-2026-12-22b-refs-shadowed a54: accepted
+move-2026-12-22b-refs-shadowed a55: accepted
+move-2026-12-22b-refs-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs-shadowed a57: accepted
+move-2026-12-22b-refs-shadowed a58: accepted
+move-2026-12-22b-refs-shadowed a59: accepted
+move-2026-12-22b-refs-shadowed a5: accepted
+move-2026-12-22b-refs-shadowed a6: accepted
+move-2026-12-22b-refs-shadowed a7: accepted
+move-2026-12-22b-refs-shadowed a8: accepted
+move-2026-12-22b-refs-shadowed a9: accepted
+move-2026-12-22b-refs-usingstatic a0: accepted
+move-2026-12-22b-refs-usingstatic a10: accepted
+move-2026-12-22b-refs-usingstatic a11: accepted
+move-2026-12-22b-refs-usingstatic a12: accepted
+move-2026-12-22b-refs-usingstatic a13: accepted
+move-2026-12-22b-refs-usingstatic a14: accepted
+move-2026-12-22b-refs-usingstatic a15: accepted
+move-2026-12-22b-refs-usingstatic a16: refused, string-names-symbol
+move-2026-12-22b-refs-usingstatic a17: accepted
+move-2026-12-22b-refs-usingstatic a18: accepted
+move-2026-12-22b-refs-usingstatic a19: accepted
+move-2026-12-22b-refs-usingstatic a1: accepted
+move-2026-12-22b-refs-usingstatic a20: accepted
+move-2026-12-22b-refs-usingstatic a21: accepted
+move-2026-12-22b-refs-usingstatic a22: accepted
+move-2026-12-22b-refs-usingstatic a23: accepted
+move-2026-12-22b-refs-usingstatic a24: accepted
+move-2026-12-22b-refs-usingstatic a25: accepted
+move-2026-12-22b-refs-usingstatic a26: accepted
+move-2026-12-22b-refs-usingstatic a27: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a28: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a29: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a2: accepted
+move-2026-12-22b-refs-usingstatic a30: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a31: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a32: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a33: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a34: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a35: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a36: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a37: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a38: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a39: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a3: accepted
+move-2026-12-22b-refs-usingstatic a40: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a41: accepted
+move-2026-12-22b-refs-usingstatic a42: accepted
+move-2026-12-22b-refs-usingstatic a43: accepted
+move-2026-12-22b-refs-usingstatic a44: accepted
+move-2026-12-22b-refs-usingstatic a45: accepted
+move-2026-12-22b-refs-usingstatic a46: accepted
+move-2026-12-22b-refs-usingstatic a47: accepted
+move-2026-12-22b-refs-usingstatic a48: accepted
+move-2026-12-22b-refs-usingstatic a49: accepted
+move-2026-12-22b-refs-usingstatic a4: accepted
+move-2026-12-22b-refs-usingstatic a50: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic a51: accepted
+move-2026-12-22b-refs-usingstatic a52: accepted
+move-2026-12-22b-refs-usingstatic a53: accepted
+move-2026-12-22b-refs-usingstatic a54: accepted
+move-2026-12-22b-refs-usingstatic a55: accepted
+move-2026-12-22b-refs-usingstatic a56: accepted
+move-2026-12-22b-refs-usingstatic a57: accepted
+move-2026-12-22b-refs-usingstatic a58: accepted
+move-2026-12-22b-refs-usingstatic a59: accepted
+move-2026-12-22b-refs-usingstatic a5: accepted
+move-2026-12-22b-refs-usingstatic a6: accepted
+move-2026-12-22b-refs-usingstatic a7: accepted
+move-2026-12-22b-refs-usingstatic a8: accepted
+move-2026-12-22b-refs-usingstatic a9: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a0: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a10: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a11: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a12: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a13: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a14: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a15: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a16: refused, string-names-symbol
+move-2026-12-22b-refs-usingstatic-shadowed a17: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a18: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a19: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a1: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a20: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a21: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a22: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a23: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a24: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a25: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a26: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a27: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a28: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a29: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a2: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a30: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a31: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a32: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a33: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a34: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a35: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a36: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a37: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a38: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a39: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a3: refused, would-introduce-errors
+move-2026-12-22b-refs-usingstatic-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs-usingstatic-shadowed a41: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a42: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a43: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a44: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a45: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a46: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a47: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a48: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a49: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a4: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a50: refused, binding-would-change
+move-2026-12-22b-refs-usingstatic-shadowed a51: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a52: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a53: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a54: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a55: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs-usingstatic-shadowed a57: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a58: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a59: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a5: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a6: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a7: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a8: accepted
+move-2026-12-22b-refs-usingstatic-shadowed a9: accepted
+move-2026-12-22b-refs2-global a0: accepted
+move-2026-12-22b-refs2-global a10: accepted
+move-2026-12-22b-refs2-global a11: accepted
+move-2026-12-22b-refs2-global a12: accepted
+move-2026-12-22b-refs2-global a13: accepted
+move-2026-12-22b-refs2-global a14: accepted
+move-2026-12-22b-refs2-global a15: accepted
+move-2026-12-22b-refs2-global a16: refused, string-names-symbol
+move-2026-12-22b-refs2-global a17: accepted
+move-2026-12-22b-refs2-global a18: accepted
+move-2026-12-22b-refs2-global a19: accepted
+move-2026-12-22b-refs2-global a1: accepted
+move-2026-12-22b-refs2-global a20: accepted
+move-2026-12-22b-refs2-global a21: accepted
+move-2026-12-22b-refs2-global a22: accepted
+move-2026-12-22b-refs2-global a23: accepted
+move-2026-12-22b-refs2-global a24: accepted
+move-2026-12-22b-refs2-global a25: accepted
+move-2026-12-22b-refs2-global a26: accepted
+move-2026-12-22b-refs2-global a27: accepted
+move-2026-12-22b-refs2-global a28: accepted
+move-2026-12-22b-refs2-global a29: accepted
+move-2026-12-22b-refs2-global a2: accepted
+move-2026-12-22b-refs2-global a30: accepted
+move-2026-12-22b-refs2-global a31: accepted
+move-2026-12-22b-refs2-global a32: accepted
+move-2026-12-22b-refs2-global a33: accepted
+move-2026-12-22b-refs2-global a34: accepted
+move-2026-12-22b-refs2-global a35: accepted
+move-2026-12-22b-refs2-global a36: accepted
+move-2026-12-22b-refs2-global a37: accepted
+move-2026-12-22b-refs2-global a38: accepted
+move-2026-12-22b-refs2-global a39: accepted
+move-2026-12-22b-refs2-global a3: accepted
+move-2026-12-22b-refs2-global a40: accepted
+move-2026-12-22b-refs2-global a41: accepted
+move-2026-12-22b-refs2-global a42: accepted
+move-2026-12-22b-refs2-global a43: accepted
+move-2026-12-22b-refs2-global a44: accepted
+move-2026-12-22b-refs2-global a45: accepted
+move-2026-12-22b-refs2-global a46: accepted
+move-2026-12-22b-refs2-global a47: accepted
+move-2026-12-22b-refs2-global a48: accepted
+move-2026-12-22b-refs2-global a49: accepted
+move-2026-12-22b-refs2-global a4: accepted
+move-2026-12-22b-refs2-global a50: refused, binding-would-change
+move-2026-12-22b-refs2-global a51: accepted
+move-2026-12-22b-refs2-global a52: accepted
+move-2026-12-22b-refs2-global a53: accepted
+move-2026-12-22b-refs2-global a54: accepted
+move-2026-12-22b-refs2-global a55: accepted
+move-2026-12-22b-refs2-global a56: accepted
+move-2026-12-22b-refs2-global a57: accepted
+move-2026-12-22b-refs2-global a58: accepted
+move-2026-12-22b-refs2-global a59: accepted
+move-2026-12-22b-refs2-global a5: accepted
+move-2026-12-22b-refs2-global a6: accepted
+move-2026-12-22b-refs2-global a7: accepted
+move-2026-12-22b-refs2-global a8: accepted
+move-2026-12-22b-refs2-global a9: accepted
+move-2026-12-22b-refs2-ns-target a0: accepted
+move-2026-12-22b-refs2-ns-target a10: accepted
+move-2026-12-22b-refs2-ns-target a11: accepted
+move-2026-12-22b-refs2-ns-target a12: accepted
+move-2026-12-22b-refs2-ns-target a13: accepted
+move-2026-12-22b-refs2-ns-target a14: accepted
+move-2026-12-22b-refs2-ns-target a15: accepted
+move-2026-12-22b-refs2-ns-target a16: refused, string-names-symbol
+move-2026-12-22b-refs2-ns-target a17: accepted
+move-2026-12-22b-refs2-ns-target a18: accepted
+move-2026-12-22b-refs2-ns-target a19: accepted
+move-2026-12-22b-refs2-ns-target a1: accepted
+move-2026-12-22b-refs2-ns-target a20: accepted
+move-2026-12-22b-refs2-ns-target a21: accepted
+move-2026-12-22b-refs2-ns-target a22: accepted
+move-2026-12-22b-refs2-ns-target a23: accepted
+move-2026-12-22b-refs2-ns-target a24: accepted
+move-2026-12-22b-refs2-ns-target a25: accepted
+move-2026-12-22b-refs2-ns-target a26: accepted
+move-2026-12-22b-refs2-ns-target a27: accepted
+move-2026-12-22b-refs2-ns-target a28: accepted
+move-2026-12-22b-refs2-ns-target a29: accepted
+move-2026-12-22b-refs2-ns-target a2: accepted
+move-2026-12-22b-refs2-ns-target a30: accepted
+move-2026-12-22b-refs2-ns-target a31: accepted
+move-2026-12-22b-refs2-ns-target a32: accepted
+move-2026-12-22b-refs2-ns-target a33: accepted
+move-2026-12-22b-refs2-ns-target a34: accepted
+move-2026-12-22b-refs2-ns-target a35: accepted
+move-2026-12-22b-refs2-ns-target a36: accepted
+move-2026-12-22b-refs2-ns-target a37: accepted
+move-2026-12-22b-refs2-ns-target a38: accepted
+move-2026-12-22b-refs2-ns-target a39: accepted
+move-2026-12-22b-refs2-ns-target a3: accepted
+move-2026-12-22b-refs2-ns-target a40: accepted
+move-2026-12-22b-refs2-ns-target a41: accepted
+move-2026-12-22b-refs2-ns-target a42: accepted
+move-2026-12-22b-refs2-ns-target a43: accepted
+move-2026-12-22b-refs2-ns-target a44: accepted
+move-2026-12-22b-refs2-ns-target a45: accepted
+move-2026-12-22b-refs2-ns-target a46: accepted
+move-2026-12-22b-refs2-ns-target a47: accepted
+move-2026-12-22b-refs2-ns-target a48: accepted
+move-2026-12-22b-refs2-ns-target a49: accepted
+move-2026-12-22b-refs2-ns-target a4: accepted
+move-2026-12-22b-refs2-ns-target a50: refused, binding-would-change
+move-2026-12-22b-refs2-ns-target a51: accepted
+move-2026-12-22b-refs2-ns-target a52: accepted
+move-2026-12-22b-refs2-ns-target a53: accepted
+move-2026-12-22b-refs2-ns-target a54: accepted
+move-2026-12-22b-refs2-ns-target a55: accepted
+move-2026-12-22b-refs2-ns-target a56: accepted
+move-2026-12-22b-refs2-ns-target a57: accepted
+move-2026-12-22b-refs2-ns-target a58: accepted
+move-2026-12-22b-refs2-ns-target a59: accepted
+move-2026-12-22b-refs2-ns-target a5: accepted
+move-2026-12-22b-refs2-ns-target a6: accepted
+move-2026-12-22b-refs2-ns-target a7: accepted
+move-2026-12-22b-refs2-ns-target a8: accepted
+move-2026-12-22b-refs2-ns-target a9: accepted
+move-2026-12-22b-refs2-qualified a0: accepted
+move-2026-12-22b-refs2-qualified a10: accepted
+move-2026-12-22b-refs2-qualified a11: accepted
+move-2026-12-22b-refs2-qualified a12: accepted
+move-2026-12-22b-refs2-qualified a13: accepted
+move-2026-12-22b-refs2-qualified a14: accepted
+move-2026-12-22b-refs2-qualified a15: accepted
+move-2026-12-22b-refs2-qualified a16: refused, string-names-symbol
+move-2026-12-22b-refs2-qualified a17: accepted
+move-2026-12-22b-refs2-qualified a18: accepted
+move-2026-12-22b-refs2-qualified a19: accepted
+move-2026-12-22b-refs2-qualified a1: accepted
+move-2026-12-22b-refs2-qualified a20: accepted
+move-2026-12-22b-refs2-qualified a21: accepted
+move-2026-12-22b-refs2-qualified a22: accepted
+move-2026-12-22b-refs2-qualified a23: accepted
+move-2026-12-22b-refs2-qualified a24: accepted
+move-2026-12-22b-refs2-qualified a25: accepted
+move-2026-12-22b-refs2-qualified a26: accepted
+move-2026-12-22b-refs2-qualified a27: accepted
+move-2026-12-22b-refs2-qualified a28: accepted
+move-2026-12-22b-refs2-qualified a29: accepted
+move-2026-12-22b-refs2-qualified a2: accepted
+move-2026-12-22b-refs2-qualified a30: accepted
+move-2026-12-22b-refs2-qualified a31: accepted
+move-2026-12-22b-refs2-qualified a32: accepted
+move-2026-12-22b-refs2-qualified a33: accepted
+move-2026-12-22b-refs2-qualified a34: accepted
+move-2026-12-22b-refs2-qualified a35: accepted
+move-2026-12-22b-refs2-qualified a36: accepted
+move-2026-12-22b-refs2-qualified a37: accepted
+move-2026-12-22b-refs2-qualified a38: accepted
+move-2026-12-22b-refs2-qualified a39: accepted
+move-2026-12-22b-refs2-qualified a3: accepted
+move-2026-12-22b-refs2-qualified a40: accepted
+move-2026-12-22b-refs2-qualified a41: accepted
+move-2026-12-22b-refs2-qualified a42: accepted
+move-2026-12-22b-refs2-qualified a43: accepted
+move-2026-12-22b-refs2-qualified a44: accepted
+move-2026-12-22b-refs2-qualified a45: accepted
+move-2026-12-22b-refs2-qualified a46: accepted
+move-2026-12-22b-refs2-qualified a47: accepted
+move-2026-12-22b-refs2-qualified a48: accepted
+move-2026-12-22b-refs2-qualified a49: accepted
+move-2026-12-22b-refs2-qualified a4: accepted
+move-2026-12-22b-refs2-qualified a50: refused, binding-would-change
+move-2026-12-22b-refs2-qualified a51: accepted
+move-2026-12-22b-refs2-qualified a52: accepted
+move-2026-12-22b-refs2-qualified a53: accepted
+move-2026-12-22b-refs2-qualified a54: accepted
+move-2026-12-22b-refs2-qualified a55: accepted
+move-2026-12-22b-refs2-qualified a56: accepted
+move-2026-12-22b-refs2-qualified a57: accepted
+move-2026-12-22b-refs2-qualified a58: accepted
+move-2026-12-22b-refs2-qualified a59: accepted
+move-2026-12-22b-refs2-qualified a5: accepted
+move-2026-12-22b-refs2-qualified a6: accepted
+move-2026-12-22b-refs2-qualified a7: accepted
+move-2026-12-22b-refs2-qualified a8: accepted
+move-2026-12-22b-refs2-qualified a9: accepted
+move-2026-12-22b-refs2-shadowed a0: accepted
+move-2026-12-22b-refs2-shadowed a10: accepted
+move-2026-12-22b-refs2-shadowed a11: accepted
+move-2026-12-22b-refs2-shadowed a12: accepted
+move-2026-12-22b-refs2-shadowed a13: accepted
+move-2026-12-22b-refs2-shadowed a14: accepted
+move-2026-12-22b-refs2-shadowed a15: accepted
+move-2026-12-22b-refs2-shadowed a16: refused, string-names-symbol
+move-2026-12-22b-refs2-shadowed a17: accepted
+move-2026-12-22b-refs2-shadowed a18: accepted
+move-2026-12-22b-refs2-shadowed a19: accepted
+move-2026-12-22b-refs2-shadowed a1: accepted
+move-2026-12-22b-refs2-shadowed a20: accepted
+move-2026-12-22b-refs2-shadowed a21: accepted
+move-2026-12-22b-refs2-shadowed a22: accepted
+move-2026-12-22b-refs2-shadowed a23: accepted
+move-2026-12-22b-refs2-shadowed a24: accepted
+move-2026-12-22b-refs2-shadowed a25: accepted
+move-2026-12-22b-refs2-shadowed a26: accepted
+move-2026-12-22b-refs2-shadowed a27: accepted
+move-2026-12-22b-refs2-shadowed a28: accepted
+move-2026-12-22b-refs2-shadowed a29: accepted
+move-2026-12-22b-refs2-shadowed a2: accepted
+move-2026-12-22b-refs2-shadowed a30: accepted
+move-2026-12-22b-refs2-shadowed a31: accepted
+move-2026-12-22b-refs2-shadowed a32: accepted
+move-2026-12-22b-refs2-shadowed a33: accepted
+move-2026-12-22b-refs2-shadowed a34: accepted
+move-2026-12-22b-refs2-shadowed a35: accepted
+move-2026-12-22b-refs2-shadowed a36: accepted
+move-2026-12-22b-refs2-shadowed a37: accepted
+move-2026-12-22b-refs2-shadowed a38: accepted
+move-2026-12-22b-refs2-shadowed a39: accepted
+move-2026-12-22b-refs2-shadowed a3: refused, would-introduce-errors
+move-2026-12-22b-refs2-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs2-shadowed a41: accepted
+move-2026-12-22b-refs2-shadowed a42: accepted
+move-2026-12-22b-refs2-shadowed a43: accepted
+move-2026-12-22b-refs2-shadowed a44: accepted
+move-2026-12-22b-refs2-shadowed a45: accepted
+move-2026-12-22b-refs2-shadowed a46: accepted
+move-2026-12-22b-refs2-shadowed a47: accepted
+move-2026-12-22b-refs2-shadowed a48: accepted
+move-2026-12-22b-refs2-shadowed a49: accepted
+move-2026-12-22b-refs2-shadowed a4: accepted
+move-2026-12-22b-refs2-shadowed a50: refused, binding-would-change
+move-2026-12-22b-refs2-shadowed a51: accepted
+move-2026-12-22b-refs2-shadowed a52: accepted
+move-2026-12-22b-refs2-shadowed a53: accepted
+move-2026-12-22b-refs2-shadowed a54: accepted
+move-2026-12-22b-refs2-shadowed a55: accepted
+move-2026-12-22b-refs2-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs2-shadowed a57: accepted
+move-2026-12-22b-refs2-shadowed a58: accepted
+move-2026-12-22b-refs2-shadowed a59: accepted
+move-2026-12-22b-refs2-shadowed a5: accepted
+move-2026-12-22b-refs2-shadowed a6: accepted
+move-2026-12-22b-refs2-shadowed a7: accepted
+move-2026-12-22b-refs2-shadowed a8: accepted
+move-2026-12-22b-refs2-shadowed a9: accepted
+move-2026-12-22b-related-types a: accepted
+move-2026-12-22b-related-types b: refused, name-collision
+move-2026-12-22b-related-types c: accepted
+move-2026-12-22b-related-types d: accepted
+move-2026-12-22b-related-types e: accepted
+move-2026-12-22b-related-types f: refused, inaccessible
+move-2026-12-22b-related-types g: accepted
+move-2026-12-22b-related-types h: refused, name-collision
+move-2026-12-22b-related-types i: accepted
+move-2026-12-22b-related-types j: refused, inaccessible
+move-2026-12-22b-related-types k: refused, name-collision
+move-2026-12-22b-related-types l: accepted
+move-2026-12-22b-skiplocals a: refused, invalid-target
+move-2026-12-22b-skiplocals b: refused, invalid-target
+move-2026-12-22b-static-local-func a: refused, binding-would-change
+move-2026-12-22b-static-local-func b: refused, would-introduce-errors
+move-2026-12-22b-static-local-func c: refused, binding-would-change
+move-2026-12-22b-static-local-func d: refused, binding-would-change
+move-2026-12-22b-static-local-func e: accepted
+move-2026-12-22b-static-local-func f: refused, would-introduce-errors
+move-2026-12-22b-static-virtual-impl a: refused, binding-would-change
+move-2026-12-22b-static-virtual-impl b: refused, binding-would-change
+move-2026-12-22b-static-virtual-impl c: refused, binding-would-change
+move-2026-12-22b-static-virtual-impl d: refused, binding-would-change
+move-2026-12-22b-synchronized-forms a: refused, lock-on-type
+move-2026-12-22b-synchronized-forms b: refused, lock-on-type
+move-2026-12-22b-synchronized-forms c: refused, lock-on-type
+move-2026-12-22b-synchronized-forms d: refused, lock-on-type
+move-2026-12-22b-synchronized-forms e: refused, lock-on-type
+move-2026-12-22b-synchronized-forms f: refused, lock-on-type
+move-2026-12-22b-synchronized-forms g: refused, lock-on-type
+move-2026-12-22b-synchronized-forms h: refused, lock-on-type
+move-2026-12-22b-synchronized-forms i: refused, lock-on-type
+move-2026-12-22b-synchronized-forms j: refused, lock-on-type
+move-2026-12-22b-synchronized-lambda a: refused, lock-on-type
+move-2026-12-22b-synchronized-lambda c: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms a: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms b: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms c: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms d: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms e: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms f: refused, lock-on-type
+move-2026-12-22b-synchronized-local-forms g: refused, lock-on-type
+move-2026-12-22b-target-derived-overload a: refused, name-collision
+move-2026-12-22b-target-derived-overload b: refused, name-collision
+move-2026-12-22b-target-derived-overload c: refused, binding-would-change
+move-2026-12-22b-target-derived-overload d: refused, binding-would-change
+move-2026-12-22b-target-names t0: refused, invalid-target
+move-2026-12-22b-target-names t10: refused, invalid-target
+move-2026-12-22b-target-names t11: refused, invalid-target
+move-2026-12-22b-target-names t12: refused, invalid-target
+move-2026-12-22b-target-names t13: refused, invalid-target
+move-2026-12-22b-target-names t14: refused, invalid-target
+move-2026-12-22b-target-names t15: refused, invalid-target
+move-2026-12-22b-target-names t16: refused, invalid-target
+move-2026-12-22b-target-names t17: refused, invalid-target
+move-2026-12-22b-target-names t18: refused, invalid-target
+move-2026-12-22b-target-names t19: refused, invalid-target
+move-2026-12-22b-target-names t1: refused, invalid-target
+move-2026-12-22b-target-names t20: refused, invalid-target
+move-2026-12-22b-target-names t21: refused, invalid-target
+move-2026-12-22b-target-names t22: refused, invalid-target
+move-2026-12-22b-target-names t23: refused, invalid-target
+move-2026-12-22b-target-names t24: refused, invalid-target
+move-2026-12-22b-target-names t25: refused, invalid-target
+move-2026-12-22b-target-names t26: accepted
+move-2026-12-22b-target-names t27: refused, invalid-target
+move-2026-12-22b-target-names t28: refused, invalid-target
+move-2026-12-22b-target-names t29: refused, invalid-target
+move-2026-12-22b-target-names t2: refused, invalid-target
+move-2026-12-22b-target-names t30: refused, invalid-target
+move-2026-12-22b-target-names t31: accepted
+move-2026-12-22b-target-names t32: accepted
+move-2026-12-22b-target-names t33: refused, invalid-target
+move-2026-12-22b-target-names t34: accepted
+move-2026-12-22b-target-names t35: accepted
+move-2026-12-22b-target-names t36: refused, invalid-target
+move-2026-12-22b-target-names t37: refused, invalid-target
+move-2026-12-22b-target-names t38: refused, invalid-target
+move-2026-12-22b-target-names t39: refused, invalid-target
+move-2026-12-22b-target-names t3: refused, invalid-target
+move-2026-12-22b-target-names t40: refused, invalid-target
+move-2026-12-22b-target-names t41: accepted
+move-2026-12-22b-target-names t42: refused, invalid-target
+move-2026-12-22b-target-names t43: refused, invalid-target
+move-2026-12-22b-target-names t44: refused, invalid-target
+move-2026-12-22b-target-names t45: refused, invalid-target
+move-2026-12-22b-target-names t46: accepted
+move-2026-12-22b-target-names t47: refused, invalid-target
+move-2026-12-22b-target-names t48: refused, invalid-target
+move-2026-12-22b-target-names t49: refused, invalid-target
+move-2026-12-22b-target-names t4: refused, invalid-target
+move-2026-12-22b-target-names t50: refused, invalid-target
+move-2026-12-22b-target-names t51: refused, invalid-target
+move-2026-12-22b-target-names t52: refused, invalid-target
+move-2026-12-22b-target-names t53: accepted
+move-2026-12-22b-target-names t54: accepted
+move-2026-12-22b-target-names t55: accepted
+move-2026-12-22b-target-names t56: accepted
+move-2026-12-22b-target-names t57: refused, invalid-target
+move-2026-12-22b-target-names t58: refused, invalid-target
+move-2026-12-22b-target-names t59: refused, invalid-target
+move-2026-12-22b-target-names t5: refused, invalid-target
+move-2026-12-22b-target-names t60: refused, invalid-target
+move-2026-12-22b-target-names t61: refused, invalid-target
+move-2026-12-22b-target-names t62: refused, invalid-target
+move-2026-12-22b-target-names t63: refused, invalid-target
+move-2026-12-22b-target-names t64: refused, invalid-target
+move-2026-12-22b-target-names t65: refused, invalid-target
+move-2026-12-22b-target-names t66: accepted
+move-2026-12-22b-target-names t6: accepted
+move-2026-12-22b-target-names t7: refused, invalid-target
+move-2026-12-22b-target-names t8: refused, invalid-target
+move-2026-12-22b-target-names t9: refused, invalid-target
+move-2026-12-22b-target-typename-shadow a: refused, binding-would-change
+move-2026-12-22b-target-typename-shadow b: accepted
+move-2026-12-22b-target-typename-shadow c: accepted
+move-2026-12-22b-target-typename-shadow d: refused, binding-would-change
+move-2026-12-22b-target-typename-shadow e: refused, binding-would-change
+move-2026-12-22b-target-typename-shadow f: accepted
+move-2026-12-22b-text-multiline-crlf-src a: accepted
+move-2026-12-22b-text-multiline-crlf-src b: accepted
+move-2026-12-22b-text-multiline-crlf-src c: accepted
+move-2026-12-22b-text-multiline-crlf-src d: accepted
+move-2026-12-22b-text-multiline-crlf-src e: accepted
+move-2026-12-22b-text-multiline-crlf-src f: accepted
+move-2026-12-22b-threadstatic-init a: refused, initialization-order
+move-2026-12-22b-threadstatic-init b: refused, initialization-order
+move-2026-12-22b-threadstatic-init c: refused, initialization-order
+move-2026-12-22b-threadstatic-init d: refused, initialization-order
+move-2026-12-22b-threadstatic-init e: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 a: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 b: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 c: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 d: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 e: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 f: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 g: refused, initialization-order
+move-2026-12-22b-threadstatic-init2 h: refused, initialization-order
+move-2026-12-22b-threadstatic-init3 a: refused, initialization-order
+move-2026-12-22b-threadstatic-init3 b: refused, initialization-order
+move-2026-12-22b-threadstatic-init3 c: refused, initialization-order
+move-2026-12-22b-threadstatic-init3 d: refused, initialization-order
+move-2026-12-22b-threadstatic-init3 e: refused, would-introduce-errors
+move-2026-12-22b-threadstatic-init3 f: accepted
+move-2026-12-22b-threadstatic-init3 g: accepted
+move-2026-12-22b-threadstatic-init3 h: accepted
+move-2026-12-22b-threadstatic-prop a: accepted
+move-2026-12-22b-threadstatic-prop b: accepted
+move-2026-12-22b-threadstatic-prop c: refused, inaccessible
+move-2026-12-22b-toplevel-implicit-program a: refused, invalid-target
+move-2026-12-22b-toplevel-implicit-program b: refused, not-movable
+move-2026-12-22b-toplevel-implicit-program c: refused, invalid-target
+move-2026-12-22b-toplevel-target a: refused, binding-would-change
+move-2026-12-22b-toplevel-target b: accepted
+move-2026-12-22b-toplevel-target c: accepted
+move-2026-12-22b-toplevel-target d: accepted
+move-2026-12-22b-trivia-comments a: accepted
+move-2026-12-22b-trivia-comments b: accepted
+move-2026-12-22b-trivia-comments c: accepted
+move-2026-12-22b-trivia-comments d: accepted
+move-2026-12-22b-trivia-comments e: accepted
+move-2026-12-22b-trivia-directives a: refused, preprocessor-region
+move-2026-12-22b-trivia-directives b: refused, preprocessor-region
+move-2026-12-22b-trivia-directives c: refused, preprocessor-region
+move-2026-12-22b-trivia-directives d: refused, preprocessor-region
+move-2026-12-22b-trivia-directives e: refused, preprocessor-region
+move-2026-12-22b-trivia-directives f: refused, preprocessor-region
+move-2026-12-22b-trivia-directives g: refused, preprocessor-region
+move-2026-12-22b-trivia-line-target a: accepted
+move-2026-12-22b-trivia-line-target b: refused, caller-info
+move-2026-12-22b-trivia-line-target c: accepted
+move-2026-12-22b-trivia-line-target d: accepted
+move-2026-12-22b-unsafe-accessor a: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor b: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor c: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor-nameof a: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor-nameof b: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor-nameof c: refused, string-names-symbol
+move-2026-12-22b-unsafe-accessor-nameof d: refused, string-names-symbol
+move-2026-12-22b-unsafe-ctx a: refused, unsupported-construct
+move-2026-12-22b-unsafe-ctx b: refused, inaccessible
+move-2026-12-22b-using-added-implicit a: refused, binding-would-change
+move-2026-12-22b-using-added-implicit b: accepted
+move-2026-12-22b-using-added-implicit c: refused, binding-would-change
+move-2026-12-22b-using-added-implicit d: accepted
+move-2026-12-22b-using-forms a: refused, would-introduce-errors
+move-2026-12-22b-using-forms b: refused, would-introduce-errors
+move-2026-12-22b-using-forms c: refused, would-introduce-errors
+move-2026-12-22b-using-forms d: refused, would-introduce-errors
+move-2026-12-22b-using-forms e: accepted
+move-2026-12-22b-widen-dynamic a: refused, dynamic-access-possible
+move-2026-12-22b-widen-dynamic b: refused, dynamic-access-possible
+move-2026-12-22b-widen-dynamic c: refused, dynamic-access-possible
+move-2026-12-22b-widen-dynamic d: refused, dynamic-access-possible
+move-2026-12-22b-widen-implicit a: refused, binding-would-change
+move-2026-12-22b-widen-implicit b: refused, inaccessible
+move-2026-12-22b-widen-implicit c: refused, inaccessible
+move-2026-12-22b-widen-implicit d: refused, inaccessible
+move-2026-12-22b-widen-implicit e: refused, inaccessible
+move-2026-12-22b-widen-implicit f: refused, binding-would-change
+move-2026-12-22b-widen-implicit g: refused, binding-would-change
+move-2026-12-22b-widen-implicit h: refused, binding-would-change
+move-2026-12-22b-widen-implicit i: refused, inaccessible
+move-2026-12-22b-widen-implicit j: refused, dynamic-access-possible
 n01_target_name_hidden 1: accepted
 n01_target_name_hidden 2: accepted
 n01_target_name_hidden 3: accepted
