@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Attacks;
+﻿namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>Adds the attacks of a pass to the corpus, once what they found is fixed.</summary>
 public static class ImportCommand

@@ -1,4 +1,4 @@
-using System.CommandLine;
+﻿using System.CommandLine;
 using RiktigRefactor.CSharp.Attacks;
 
 var refactoringArgument = new Argument<string>("refactoring") { Description = "The refactoring to attack." };
