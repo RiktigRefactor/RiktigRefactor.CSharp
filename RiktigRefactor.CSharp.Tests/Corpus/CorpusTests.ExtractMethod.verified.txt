@@ -1,0 +1,371 @@
+﻿b1-closure_before sel: refused, captured-variable
+b1-closure_later_in_loop sel: refused, captured-variable
+b1-closure_loopvar sel: refused, captured-variable
+b1-closure_static_field sel: refused, captured-variable
+b1-closure_struct_mutate_after sel: refused, captured-variable
+b1-closure_write_after sel: refused, captured-variable
+b1-closure_write_before_loop sel: refused, captured-variable
+b1-closure_write_in_closure sel: refused, captured-variable
+b1-closure_write_via_ref_after sel: refused, captured-variable
+b1-dyn_static_instance sel: refused, unsupported-construct
+b1-exprtree sel: refused, expression-tree-or-query
+b1-exprtree_query sel: refused, unsupported-construct
+b1-field_keyword sel: refused, uses-local-declaration
+b1-field_keyword_nomember sel: refused, uses-local-declaration
+b1-field_keyword_stmt sel: refused, uses-local-declaration
+b1-inalias_expr sel: refused, ref-or-pointer-across-boundary
+b1-inalias_read sel: refused, ref-or-pointer-across-boundary
+b1-interned_concat sel: refused, target-typed-expression
+b1-interned_whole sel: refused, target-typed-expression
+b1-local_filter sel: refused, writes-lost-on-exception
+b1-local_try_catch sel: refused, writes-lost-on-exception
+b1-local_try_finally sel: refused, writes-lost-on-exception
+b1-local_try_loop sel: refused, writes-lost-on-exception
+b1-name_add_collinit sel: refused, implicit-reference
+b1-name_add_collinit_inst sel: refused, implicit-reference
+b1-name_nameof sel: refused, invalid-identifier
+b1-name_select_query sel: refused, implicit-reference
+b1-name_select_query_this sel: refused, implicit-reference
+b1-out_alias_call sel: refused, ref-or-pointer-across-boundary
+b1-out_throw sel: refused, ref-or-pointer-across-boundary
+b1-pointer_static sel: refused, ref-or-pointer-across-boundary
+b1-primary_ctor_expr sel: refused, captured-variable
+b1-primary_ctor_lambda sel: refused, captured-variable
+b1-primary_ctor_struct sel: refused, captured-variable
+b1-primary_ctor_write sel: refused, captured-variable
+b1-readonly_field_ctor sel: refused, struct-mutation-possible
+b1-readonly_field_ctor_expr sel: refused, struct-mutation-possible
+b1-readonly_field_ctor_ref sel: refused, assigns-readonly-member
+b1-readonly_field_init_accessor sel: refused, struct-mutation-possible
+b1-readonly_static_cctor sel: refused, struct-mutation-possible
+b1-record_printmembers sel: refused, implicit-reference
+b1-ref_throw sel: refused, ref-or-pointer-across-boundary
+b1-refalias_read sel: refused, ref-or-pointer-across-boundary
+b1-refalias_two sel: refused, ref-or-pointer-across-boundary
+b1-refalias_write sel: refused, ref-or-pointer-across-boundary
+b1-refreadonly_alias sel: refused, ref-or-pointer-across-boundary
+b1-throw_end_defassign sel: refused, would-introduce-errors
+b1-throw_end_return sel: refused, would-introduce-errors
+b1-using_decl_in_sel sel: refused, disposal-would-move
+b1-using_decl_used_after sel: refused, disposal-would-move
+b10-dyn_array sel: refused, unsupported-construct
+b10-dyn_func sel: accepted
+b10-dyn_generic_arg sel: refused, unsupported-construct
+b10-dyn_generic_arg_in sel: accepted
+b10-dyn_tuple sel: accepted
+b10-ng_base_member sel: refused, internal-verification-failed
+b10-ng_derived sel: accepted
+b10-ng_expr sel: refused, internal-verification-failed
+b10-ng_generic_arg sel: refused, would-introduce-errors
+b10-ng_list_add sel: refused, internal-verification-failed
+b10-ng_method_tp sel: refused, would-introduce-errors
+b10-ng_out sel: refused, internal-verification-failed
+b10-ng_struct sel: accepted
+b10-ng_use_object sel: refused, internal-verification-failed
+b11-dg_decl_capture_generic sel: accepted
+b11-dg_generic_class_method sel: accepted
+b11-dg_lambda_generic_eq sel: accepted
+b11-dg_lambda_generic_localfn_tp sel: refused, method-identity-observable
+b11-dg_localfn_generic sel: accepted
+b11-dg_localfn_generic_opt sel: accepted
+b11-dg_localfn_this_generic sel: accepted
+b11-dg_methodgroup_this_generic sel: accepted
+b11-dg_static_lambda_field_generic sel: accepted
+b11-dg_this_generic sel: accepted
+b11-dg_this_generic_dict sel: accepted
+b11-dg_this_generic_event sel: accepted
+b11-dg_this_generic_expr sel: accepted
+b11-dg_this_generic_localfn_tp sel: refused, method-identity-observable
+b11-dg_this_generic_opt sel: accepted
+b11-interp_format_multiline sel: accepted
+b11-interp_format_raw_multiline sel: accepted
+b11-struct_async sel: accepted
+b11-struct_iter sel: accepted
+b2-sw_compound_inst sel: accepted
+b2-sw_concat sel: accepted
+b2-sw_decon sel: refused, struct-mutation-possible
+b2-sw_decon_pattern sel: refused, struct-mutation-possible
+b2-sw_enumerator sel: accepted
+b2-sw_equals sel: accepted
+b2-sw_expr_two_muts sel: refused, expression-writes-variable
+b2-sw_ext_ref sel: accepted
+b2-sw_field sel: accepted
+b2-sw_fieldpp sel: accepted
+b2-sw_foreach_struct sel: refused, struct-mutation-possible
+b2-sw_generic_constrained sel: refused, struct-mutation-possible
+b2-sw_generic_constrained_expr sel: refused, struct-mutation-possible
+b2-sw_getter sel: accepted
+b2-sw_getter_expr sel: refused, expression-writes-variable
+b2-sw_inc sel: accepted
+b2-sw_incr_inst sel: accepted
+b2-sw_indexer_get sel: accepted
+b2-sw_indexer_set sel: accepted
+b2-sw_inline_array sel: refused, unsupported-construct
+b2-sw_interlocked sel: accepted
+b2-sw_interp sel: accepted
+b2-sw_lambda_in_sel sel: refused, captured-variable
+b2-sw_nested_struct_arr sel: accepted
+b2-sw_nullable_struct sel: accepted
+b2-sw_out_arg sel: accepted
+b2-sw_pointer_inside sel: refused, ref-or-pointer-across-boundary
+b2-sw_prop_pattern sel: refused, struct-mutation-possible
+b2-sw_prop_pattern_expr sel: refused, struct-mutation-possible
+b2-sw_recv_arr sel: refused, selection-is-variable
+b2-sw_recv_bang sel: refused, selection-is-variable
+b2-sw_recv_classfield sel: refused, selection-is-variable
+b2-sw_recv_compound sel: refused, selection-is-variable
+b2-sw_recv_field sel: refused, selection-is-variable
+b2-sw_recv_field_stmt sel: accepted
+b2-sw_recv_foreach sel: refused, selection-is-variable
+b2-sw_recv_generic sel: refused, selection-is-variable
+b2-sw_recv_in_arg sel: refused, selection-is-variable
+b2-sw_recv_in_arg_local sel: refused, selection-is-variable
+b2-sw_recv_interp sel: refused, selection-is-variable
+b2-sw_recv_local sel: refused, selection-is-variable
+b2-sw_recv_paren sel: refused, selection-is-variable
+b2-sw_recv_pattern sel: refused, selection-is-variable
+b2-sw_recv_refret sel: refused, selection-is-variable
+b2-sw_recv_static_readonly sel: refused, selection-is-variable
+b2-sw_recv_this sel: refused, selection-is-variable
+b2-sw_recv_tostring sel: refused, selection-is-variable
+b2-sw_ref_arg sel: accepted
+b2-sw_ref_local sel: refused, ref-or-pointer-across-boundary
+b2-sw_setter sel: accepted
+b2-sw_span_inside sel: refused, ref-or-pointer-across-boundary
+b2-sw_switch_expr sel: refused, struct-mutation-possible
+b2-sw_tostring sel: accepted
+b2-sw_tuple_decon_assign sel: accepted
+b2-sw_tuple_field sel: accepted
+b2-sw_using_struct sel: accepted
+b3-checked_const_decl sel: refused, writes-lost-on-exception
+b3-checked_conv sel: refused, arithmetic-context
+b3-checked_lambda sel: refused, arithmetic-context
+b3-checked_lambda_stmt sel: refused, arithmetic-context
+b3-checked_localfn sel: refused, arithmetic-context
+b3-checked_operator sel: refused, arithmetic-context
+b3-checked_switch_arm sel: refused, arithmetic-context
+b3-comment_multiline sel: accepted
+b3-decl_closure_escape_list sel: refused, captured-variable
+b3-decl_closure_localfn sel: refused, captured-variable
+b3-decl_closure_noescape_ok sel: refused, captured-variable
+b3-decl_closure_query sel: refused, captured-variable
+b3-decl_closure_query_syntax sel: refused, captured-variable
+b3-decl_closure_read sel: refused, captured-variable
+b3-decl_closure_struct sel: refused, captured-variable
+b3-decl_closure_write sel: refused, captured-variable
+b3-experimental_attr sel: refused, unsupported-attribute-or-modifier
+b3-experimental_pragma sel: accepted
+b3-experimental_pragma_inner sel: refused, preprocessor-region
+b3-line_directive_callerfile sel: refused, preprocessor-region
+b3-line_directive_callerfile2 sel: accepted
+b3-line_directive_callerfile3 sel: refused, preprocessor-region
+b3-nullable_directive_in_sel sel: refused, preprocessor-region
+b3-obsolete_error sel: refused, would-introduce-errors
+b3-pragma_in_sel sel: refused, preprocessor-region
+b3-raw_indent sel: accepted
+b3-raw_interp_indent sel: accepted
+b3-region_cross sel: refused, preprocessor-region
+b3-tab_indent sel: accepted
+b3-unchecked_in_checked_proj sel: refused, arithmetic-context
+b3-verbatim_expr sel: accepted
+b3-verbatim_indent sel: accepted
+b3-verbatim_interp_indent sel: accepted
+b4-cae_expr sel: refused, caller-info
+b4-cae_multiline sel: refused, caller-info
+b4-cae_multiline2 sel: refused, caller-info
+b4-cae_tab sel: refused, caller-info
+b4-cmn_attr_default sel: refused, caller-info
+b4-cmn_collinit sel: refused, caller-info
+b4-cmn_ctor sel: refused, caller-info
+b4-cmn_dispose sel: refused, caller-info
+b4-cmn_handler sel: refused, caller-info
+b4-cmn_indexer sel: refused, caller-info
+b4-cmn_operator_like sel: refused, caller-info
+b4-cmn_query sel: refused, uses-local-declaration
+b4-deleg_expr sel: refused, target-typed-expression
+b4-deleg_generic sel: accepted
+b4-deleg_generic_class sel: accepted
+b4-deleg_lambda_cctor sel: refused, method-identity-observable
+b4-deleg_lambda_loop sel: accepted
+b4-deleg_methodgroup_cctor sel: refused, method-identity-observable
+b4-deleg_methodgroup_generic sel: accepted
+b4-deleg_static_localfn sel: accepted
+b4-deleg_target_shared sel: refused, method-identity-observable
+b4-deleg_this_lambda sel: accepted
+b4-dyn_at_name sel: refused, name-collision
+b4-dyn_escape_name sel: refused, name-collision
+b4-dyn_nested_name sel: refused, name-collision
+b4-formattable sel: refused, target-typed-expression
+b4-formattable_overload sel: refused, target-typed-expression
+b4-handler_only sel: refused, target-typed-expression
+b4-handler_overload sel: refused, target-typed-expression
+b4-static_init_self sel: accepted
+b4-static_init_timing sel: accepted
+b4-static_init_timing2 sel: accepted
+b4-unsafe_accessor sel: refused, string-names-symbol
+b5-class_cctor_in_cctor sel: accepted
+b5-class_cctor_static_lambda sel: refused, initialization-order
+b5-class_cctor_static_method sel: accepted
+b5-decl_anon sel: refused, type-not-nameable
+b5-decl_const sel: refused, declaration-escapes
+b5-decl_dynamic sel: refused, unsupported-construct
+b5-decl_lambda_typed sel: refused, type-not-nameable
+b5-decl_localfn_after sel: refused, would-introduce-errors
+b5-decl_localfn_before sel: refused, would-introduce-errors
+b5-decl_multi_unassigned sel: refused, declaration-escapes
+b5-decl_only sel: refused, declaration-escapes
+b5-decl_tuple_names sel: accepted
+b5-decon_decl sel: accepted
+b5-decon_mixed sel: accepted
+b5-live_catch_reread sel: accepted
+b5-live_do_while sel: accepted
+b5-live_finally sel: refused, writes-lost-on-exception
+b5-live_for_incr sel: accepted
+b5-live_goto_back sel: accepted
+b5-live_in_catch_then_rethrow sel: refused, writes-lost-on-exception
+b5-live_in_try_alloc sel: refused, writes-lost-on-exception
+b5-live_in_try_arr sel: refused, writes-lost-on-exception
+b5-live_in_try_cast sel: refused, writes-lost-on-exception
+b5-live_in_try_div sel: refused, writes-lost-on-exception
+b5-live_in_try_incr_only sel: refused, writes-lost-on-exception
+b5-live_in_try_inner_handled sel: refused, writes-lost-on-exception
+b5-live_in_try_lambda_outer sel: accepted
+b5-live_in_try_nothrow sel: refused, writes-lost-on-exception
+b5-live_in_try_strconcat sel: refused, writes-lost-on-exception
+b5-live_in_try_two sel: refused, writes-lost-on-exception
+b5-live_in_try_userop sel: refused, writes-lost-on-exception
+b5-live_iter sel: accepted
+b5-live_loop sel: accepted
+b5-live_loop_cond sel: accepted
+b5-live_struct_partial sel: accepted
+b5-live_struct_partial2 sel: refused, would-introduce-errors
+b5-live_struct_partial3 sel: refused, would-introduce-errors
+b5-live_switch_goto sel: accepted
+b5-live_using_dispose sel: refused, writes-lost-on-exception
+b5-outvar_cond sel: refused, declaration-escapes
+b5-outvar_expr sel: refused, declaration-escapes
+b5-outvar_if sel: accepted
+b5-pattern_decl sel: accepted
+b5-pattern_decl_expr sel: refused, declaration-escapes
+b5-record_struct_ro sel: accepted
+b5-struct_ctor sel: refused, struct-this
+b5-struct_default_cctor sel: accepted
+b5-struct_explicit_iface sel: accepted
+b5-struct_lambda_cctor sel: refused, struct-this
+b5-struct_nonreadonly sel: accepted
+b5-struct_readonly_accessor sel: accepted
+b5-struct_readonly_prop sel: accepted
+b5-struct_readonly_struct_init sel: refused, struct-mutation-possible
+b5-struct_static_localfn sel: refused, struct-this
+b5-struct_this_assign sel: accepted
+b6-attr_cmn_lambda sel: accepted
+b6-attr_cmn_lambda_param sel: accepted
+b6-attr_cmn_localfn sel: refused, unsupported-attribute-or-modifier
+b6-cae_collinit sel: refused, caller-info
+b6-cae_comment_inside sel: refused, caller-info
+b6-cae_handler_hole sel: refused, caller-info
+b6-cae_indexer_ctor sel: refused, caller-info
+b6-cae_lambda_arg sel: refused, caller-info
+b6-cae_receiver sel: refused, caller-info
+b6-cae_verbatim_inside sel: accepted
+b6-cctor_async_thread sel: refused, initialization-order
+b6-cctor_generic_lambda_thread sel: refused, initialization-order
+b6-cctor_iterator_thread sel: refused, initialization-order
+b6-cctor_lambda_thread sel: refused, initialization-order
+b6-cctor_nested_class_lambda sel: accepted
+b6-cctor_static_method_lambda_stmt sel: refused, initialization-order
+b6-cctor_static_method_lambda_thread sel: refused, initialization-order
+b6-cctor_struct_static_lambda sel: refused, initialization-order
+b6-fieldinit_lambda_thread sel: accepted
+b7-cap_catch_var sel: refused, writes-lost-on-exception
+b7-cap_in_arg sel: refused, captured-variable
+b7-cap_localfn_nowrite sel: refused, captured-variable
+b7-cap_nowrite sel: refused, captured-variable
+b7-cap_nowrite_decl sel: refused, captured-variable
+b7-cap_nowrite_param sel: refused, captured-variable
+b7-cap_nowrite_struct sel: refused, captured-variable
+b7-cap_outvar_reassign_loop sel: refused, captured-variable
+b7-cap_param_lambda_outer_write sel: refused, captured-variable
+b7-cap_pattern_var_reassign sel: refused, captured-variable
+b7-cap_refarg_in_lambda sel: refused, captured-variable
+b7-cap_this_struct_copy sel: accepted
+b7-cap_using_var sel: refused, captured-variable
+b7-cap_w_before_loop sel: refused, captured-variable
+b7-cap_w_before_only sel: refused, captured-variable
+b7-cap_w_compound sel: refused, captured-variable
+b7-cap_w_declared_outside_loop sel: refused, captured-variable
+b7-cap_w_decon sel: refused, captured-variable
+b7-cap_w_event sel: refused, captured-variable
+b7-cap_w_ext sel: refused, captured-variable
+b7-cap_w_field sel: refused, captured-variable
+b7-cap_w_foreachvar sel: refused, captured-variable
+b7-cap_w_getter sel: refused, captured-variable
+b7-cap_w_goto_reassign sel: refused, captured-variable
+b7-cap_w_goto_shared sel: refused, captured-variable
+b7-cap_w_indexer sel: refused, captured-variable
+b7-cap_w_out sel: refused, captured-variable
+b7-cap_w_pattern sel: refused, captured-variable
+b7-cap_w_reffield sel: refused, captured-variable
+b7-cap_w_setter sel: refused, captured-variable
+b7-cap_w_tostring sel: refused, captured-variable
+b7-cap_w_tupledecon sel: refused, captured-variable
+b7-dyn_input sel: refused, unsupported-construct
+b7-dyn_input_expr sel: accepted
+b7-dyn_member sel: refused, unsupported-construct
+b7-dyn_var_infer sel: refused, unsupported-construct
+b7-foreach_struct_mut sel: refused, would-introduce-errors
+b7-foreach_struct_mut_expr sel: accepted
+b7-using_decl_struct_mut sel: refused, would-introduce-errors
+b7-using_struct_mut sel: refused, would-introduce-errors
+b8-glue_amp sel: refused, invalid-selection
+b8-glue_await sel: refused, unsupported-construct
+b8-glue_case_when sel: refused, unsupported-construct
+b8-glue_cast sel: refused, invalid-selection
+b8-glue_cast_paren sel: refused, invalid-selection
+b8-glue_cast_paren2 sel: refused, invalid-selection
+b8-glue_deref sel: refused, ref-or-pointer-across-boundary
+b8-glue_do sel: refused, internal-verification-failed
+b8-glue_else_assign sel: refused, internal-verification-failed
+b8-glue_else_stmt sel: refused, internal-verification-failed
+b8-glue_generic_lt sel: refused, unsupported-construct
+b8-glue_in sel: refused, unsupported-construct
+b8-glue_interp sel: accepted
+b8-glue_is sel: refused, unsupported-construct
+b8-glue_lambda sel: accepted
+b8-glue_new sel: accepted
+b8-glue_not sel: refused, would-introduce-errors
+b8-glue_return sel: refused, unsupported-construct
+b8-glue_return_exists sel: refused, unsupported-construct
+b8-glue_return_neg sel: refused, internal-verification-failed
+b8-glue_stmt_after_brace sel: accepted
+b8-glue_stmt_decl sel: accepted
+b8-glue_string sel: refused, would-introduce-errors
+b8-glue_throw sel: refused, unsupported-construct
+b8-glue_unary_seq sel: refused, invalid-selection
+b8-glue_yield sel: refused, unsupported-construct
+b9-astral_col sel: accepted
+b9-astral_in_sel sel: accepted
+b9-ident_at_keyword sel: accepted
+b9-ident_contextual sel: accepted
+b9-ident_contextual_async sel: accepted
+b9-ident_escape_local sel: accepted
+b9-ident_type_named_dynamic sel: accepted
+b9-ident_type_named_nint sel: accepted
+b9-ident_type_named_record sel: accepted
+b9-ident_type_named_scoped sel: accepted
+b9-ident_type_named_var sel: accepted
+b9-ident_underscore sel: accepted
+b9-ident_unicode sel: accepted
+b9-type_alias sel: accepted
+b9-type_array_tuple_names sel: accepted
+b9-type_class_T_field sel: refused, struct-mutation-possible
+b9-type_extern_generic_nested sel: accepted
+b9-type_global_conflict sel: accepted
+b9-type_method_T_shadow sel: refused, struct-mutation-possible
+b9-type_nullable_annot sel: accepted
+b9-type_nullable_disabled sel: accepted
+b9-type_private_nested_other sel: refused, would-introduce-errors
+b9-type_shadow_member sel: accepted
+b9-type_shadow_nested sel: accepted
+b9-type_shadow_typeparam sel: accepted
+b9-type_tuple_big sel: accepted

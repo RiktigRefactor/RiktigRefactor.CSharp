@@ -8,6 +8,8 @@
   <ItemGroup>
     <Compile Remove="Cases/**" />
     <None Remove="Cases/**" />
+    <Compile Remove="Corpus/**/*.cs" />
+    <None Remove="Corpus/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>

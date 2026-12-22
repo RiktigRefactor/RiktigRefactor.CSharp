@@ -15,7 +15,7 @@ end_of_line = crlf
 end_of_line = lf
 
 # Test cases are program text compared byte for byte, so they stay free of a byte order mark.
-[RiktigRefactor.CSharp.Tests/Cases/**.cs]
+[RiktigRefactor.CSharp.Tests/{Cases,Corpus}/**.cs]
 charset = utf-8
 
 [*.{cs,csx}]

@@ -19,6 +19,11 @@ run = [
   "dotnet test",
 ]
 
+[tasks.corpus]
+description = "Repeat the attacks of earlier adversarial passes"
+run = 'dotnet test --project RiktigRefactor.CSharp.Tests --filter-class "*CorpusTests"'
+env = { RIKTIG_CORPUS = "1" }
+
 [tasks.habit-hooks]
 description = "Report code smells, with guidance for fixing each one"
 run = "uvx --from habit-hooks==1.5.0 --with habit-hooks-csharp==0.1.0 habit-hooks"

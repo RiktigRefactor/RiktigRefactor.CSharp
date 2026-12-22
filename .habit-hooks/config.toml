@@ -1,10 +1,11 @@
 plugins = ["csharp", "generic"]
-# The programs under Cases/ that the refactorings run on are odd on purpose.
+# The programs under Cases/ and Corpus/ that the refactorings run on are odd on purpose.
 files = [
   "**/*.cs",
   "!**/bin/**",
   "!**/obj/**",
   "!RiktigRefactor.CSharp.Tests/Cases/**",
+  "!RiktigRefactor.CSharp.Tests/Corpus/**",
 ]
 
 [sensors.roslyn]
