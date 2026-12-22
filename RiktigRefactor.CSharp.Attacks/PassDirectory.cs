@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Attacks;
+﻿namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>The directory of one adversarial pass, which is outside the repo: the brief, the frozen tool, the programs and their verdicts.</summary>
 public record PassDirectory(string Path)

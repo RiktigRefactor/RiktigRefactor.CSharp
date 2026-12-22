@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Attacks;
+﻿namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>What happened when a refactoring was tried on a program.</summary>
 /// <param name="Attack">The attack's id, or <see cref="WholeProgram"/> when the program can't be used.</param>

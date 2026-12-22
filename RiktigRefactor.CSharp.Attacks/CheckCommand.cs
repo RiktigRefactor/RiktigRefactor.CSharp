@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Attacks;
+﻿namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>Tries every attack of a pass, and writes the verdicts; an attacker runs it after each batch of programs.</summary>
 public static class CheckCommand

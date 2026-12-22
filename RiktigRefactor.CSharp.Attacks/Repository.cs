@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Attacks;
+﻿namespace RiktigRefactor.CSharp.Attacks;
 
 public static class Repository
 {
