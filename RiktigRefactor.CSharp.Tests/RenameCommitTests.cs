@@ -103,6 +103,23 @@ public partial class RenameCommitTests : IDisposable
         Assert.Equal(headBefore, await GitAsync("rev-parse", "HEAD"));
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("Calculator.cs\n")]
+    public async Task EditedFileThatGitDoesNotTrackIsRefused(string ignored)
+    {
+        await CreateRepositoryWithProjectAsync();
+        await GitAsync("rm", "--cached", "Calculator.cs");
+        File.AppendAllText(PathOf(".gitignore"), "\n" + ignored);
+        await GitAsync("commit", "--all", "--message", "Untrack");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (uncommitted-changes)", error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
     [Fact]
     public async Task EditedFileWithStagedChangesIsRefused()
     {

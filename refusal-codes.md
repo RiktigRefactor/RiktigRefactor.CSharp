@@ -98,5 +98,5 @@ The rows below name Extract Method only where it differs or adds a reason.
 | `experimental-refactoring` | The refactoring is experimental: it has not been shown to keep behavior in every case it accepts. Pass `--experimental` to run it. |
 | `file-outside-workspace` | Every refactoring: the change would edit a file outside the directory of the workspace, such as a file that a project links from elsewhere, which projects that are not loaded may compile too. |
 | `not-a-git-repository` | `--commit`: the workspace is not in a git repository, or git can't tell whether a file the refactoring edits is in it. |
-| `uncommitted-changes` | `--commit`: a file the refactoring would edit has staged or unstaged changes, which would mix them into the commit. |
+| `uncommitted-changes` | `--commit`: a file the refactoring would edit has staged or unstaged changes, or is not tracked, which would mix them into the commit. |
 | `internal-verification-failed` | The tool's own check of its result failed. This is a bug in the tool; please report it. |

@@ -77,5 +77,5 @@ Report an issue when the output changed behavior or didn't compile, when the too
 
 Commit refactorings separately from behavior changes.
 `--commit-message` prints a ready commit message for the change.
-`--commit` applies the change and commits just the edited files with that message; it refuses when an edited file already has uncommitted changes.
+`--commit` applies the change and commits just the edited files with that message; it refuses when an edited file already has uncommitted changes or is not tracked.
 Exit code 3 means the change is applied but the commit failed.
