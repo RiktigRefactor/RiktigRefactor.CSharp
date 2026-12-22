@@ -30,6 +30,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
         ArgumentSyntax argument when IsKeptByCall(argument) => [argument.Expression],
         MemberAccessExpressionSyntax access when IsReceiverKept(access) || IsFixedSizeBuffer(access) => [access.Expression],
         FixedStatementSyntax statement => statement.Declaration.Variables.Select(variable => variable.Initializer?.Value).OfType<ExpressionSyntax>(),
+        ElementAccessExpressionSyntax access when IsReceiverKeptByExtension(model.GetSymbolInfo(access, cancellationToken).Symbol) => [access.Expression],
         IdentifierNameSyntax name when HasTypeWhoseMembersCanKeepReferences(name) => [name],
         ExpressionSyntax expression when IsOperandOfOperatorThatCanKeepReferences(expression) => [expression],
         ExpressionSyntax expression when IsInlineArrayUsedAsSpan(expression) => [expression],
@@ -79,11 +80,22 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     bool IsReceiverKept(MemberAccessExpressionSyntax access) => model.GetSymbolInfo(access, cancellationToken).Symbol switch
     {
         IMethodSymbol { ReducedFrom: { } extension } => extension.Parameters[0].RefKind != RefKind.None && (CanKeepReference(extension) || MayRunUnsafeCode(extension)),
+        { ContainingType.ExtensionParameter: not null } member => IsReceiverKeptByExtension(member),
         IMethodSymbol method => IsUnscoped(method) || (IsValueType(access.Expression) && MayRunUnsafeCode(method)),
         IPropertySymbol property => IsUnscoped(property) || (property.GetMethod is { } getter && IsUnscoped(getter)) || (IsValueType(access.Expression) && AccessorsMayRunUnsafeCode(property)),
         IEventSymbol @event => IsValueType(access.Expression) && new[] { @event.AddMethod, @event.RemoveMethod }.Any(accessor => accessor is not null && MayRunUnsafeCode(accessor)),
         _ => false,
     };
+
+    /// <summary>The members of an `extension(in int number)` block get a reference to the variable they are called on.</summary>
+    bool IsReceiverKeptByExtension(ISymbol? member)
+        => member is { ContainingType.ExtensionParameter.RefKind: not RefKind.None }
+            && member switch
+            {
+                IMethodSymbol method => CanKeepReference(method) || MayRunUnsafeCode(method),
+                IPropertySymbol property => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && (CanKeepReference(accessor) || MayRunUnsafeCode(accessor))),
+                _ => false,
+            };
 
     bool AccessorsMayRunUnsafeCode(IPropertySymbol property)
         => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && MayRunUnsafeCode(accessor));

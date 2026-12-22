@@ -21,7 +21,7 @@ public static class StructCopies
             return true;
         }
 
-        if (MakesReference(reference))
+        if (PassesVariableItself(reference))
         {
             return false;
         }
@@ -37,11 +37,11 @@ public static class StructCopies
             part = field;
             if (!IsMutableValueType(field.Type))
             {
-                return !IsAssigned(field) && !MakesReference(field);
+                return !IsAssigned(field) && !PassesVariableItself(field);
             }
         }
 
-        return !IsAssigned(part) && !MakesReference(part) && TakesValue(part);
+        return !IsAssigned(part) && !PassesVariableItself(part) && TakesValue(part);
     }
 
     /// <param name="reference">A reference to a local, a parameter or a field.</param>
@@ -57,6 +57,7 @@ public static class StructCopies
         IInvocationOperation invocation => invocation.Instance != value || invocation.TargetMethod.IsReadOnly,
         IPropertyReferenceOperation property => property.Instance != value || IsReadOnly(property.Property),
         IArgumentOperation argument => argument.Parameter?.RefKind is RefKind.None or RefKind.In or RefKind.RefReadOnlyParameter,
+        IIsPatternOperation or IIsTypeOperation or ISwitchOperation or ISwitchExpressionOperation when MayChangeWhenMatched(value.Type) => false,
         IIsPatternOperation pattern => ReadsOnly(pattern.Pattern),
         ISwitchOperation switchStatement => switchStatement.Cases.SelectMany(section => section.Clauses).OfType<IPatternCaseClauseOperation>().All(clause => ReadsOnly(clause.Pattern)),
         ISwitchExpressionOperation switchExpression => switchExpression.Value != value || switchExpression.Arms.All(arm => ReadsOnly(arm.Pattern)),
@@ -79,10 +80,40 @@ public static class StructCopies
         => pattern.DescendantsAndSelf().All(part => part switch
         {
             IListPatternOperation => false,
+            IPatternOperation matched when MayChangeWhenMatched(matched.InputType) => false,
             IRecursivePatternOperation recursive => recursive.DeconstructSymbol is null or IMethodSymbol { IsReadOnly: true } or IMethodSymbol { IsStatic: true, Parameters: [{ RefKind: not RefKind.Ref }, ..] } || recursive.InputType.IsReferenceType,
             IPropertyReferenceOperation property => IsReadOnly(property.Property),
             _ => true,
         });
+
+    /// <summary>A pattern looks at the value in a union by calling members that the union may declare itself.</summary>
+    static bool MayChangeWhenMatched(ITypeSymbol? type)
+        => type is { IsValueType: true, IsReadOnly: false }
+            && type.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.UnionAttribute")
+            && type.GetMembers().OfType<IMethodSymbol>().Any(member => member is { IsStatic: false, IsReadOnly: false, Name: "get_Value" or "get_HasValue" or "TryGetValue" });
+
+    /// <summary>True if the use gets the variable, and not a copy of its value, also when its type can't be changed.</summary>
+    static bool PassesVariableItself(IOperation variable)
+        => MakesReference(variable) || IsReferenceReceiver(variable) || IsNullableThatCallsItsValue(variable);
+
+    /// <summary>The members of an `extension(ref int number)` block get a reference to the variable they are called on, which data flow analysis doesn't count as a write.</summary>
+    static bool IsReferenceReceiver(IOperation variable)
+    {
+        ISymbol? member = variable.Parent switch
+        {
+            IInvocationOperation invocation when invocation.Instance == variable => invocation.TargetMethod,
+            IPropertyReferenceOperation property when property.Instance == variable => property.Property,
+            _ => null,
+        };
+        return member?.ContainingType?.ExtensionParameter is { RefKind: RefKind.Ref };
+    }
+
+    /// <summary>These methods of a nullable value call the same method of the value in it, in place.</summary>
+    static bool IsNullableThatCallsItsValue(IOperation variable)
+        => variable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable
+            && IsMutableValueType(nullable.TypeArguments[0])
+            && variable.Parent is IInvocationOperation { TargetMethod.Name: nameof(ToString) or nameof(Equals) or nameof(GetHashCode) } invocation
+            && invocation.Instance == variable;
 
     /// <summary>True if the variable itself, not its value, is used: a <c>ref</c> local, return or expression.</summary>
     static bool MakesReference(IOperation operation)
@@ -100,7 +131,7 @@ public static class StructCopies
     static bool IsReadOnly(IPropertySymbol property)
         => property.ContainingType.TypeKind == TypeKind.Class || ((property.GetMethod?.IsReadOnly ?? true) && (property.SetMethod?.IsReadOnly ?? true));
 
-    /// <summary>A nullable value's own members only read it, and its value is copied before anything uses it.</summary>
+    /// <summary>A nullable value is copied before anything uses it, except by <see cref="IsNullableThatCallsItsValue"/>.</summary>
     static bool IsMutableValueType(ITypeSymbol? type) => type switch
     {
         null => false,
