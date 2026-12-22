@@ -34,17 +34,7 @@ public static class RecognizedNames
             return false;
         }
 
-        if (symbol is not INamespaceOrTypeSymbol && (symbol.Name == Finalizer || newName == Finalizer))
-        {
-            return true;
-        }
-
-        if ((symbol.Name == MarshalerFactory || newName == MarshalerFactory) && CanBeMarshalerFactory(symbol))
-        {
-            return true;
-        }
-
-        if (symbol is IMethodSymbol { MethodKind: MethodKind.Ordinary, IsStatic: true } && (IsOperatorName(symbol.Name) || IsOperatorName(newName)))
+        if (IsMemberFoundByName(symbol, symbol.Name) || IsMemberFoundByName(symbol, newName))
         {
             return true;
         }
@@ -58,7 +48,13 @@ public static class RecognizedNames
         return MayBeRecognized(container + symbol.Name) || MayBeRecognized(container + newName);
     }
 
-    static bool IsOperatorName(string name) => name.StartsWith(OperatorPrefix, StringComparison.Ordinal);
+    /// <summary>True if the compiler or the runtime finds a member like <paramref name="symbol"/> in any type when it is named <paramref name="name"/>.</summary>
+    static bool IsMemberFoundByName(ISymbol symbol, string name) => name switch
+    {
+        Finalizer => symbol is not INamespaceOrTypeSymbol,
+        MarshalerFactory => CanBeMarshalerFactory(symbol),
+        _ => name.StartsWith(OperatorPrefix, StringComparison.Ordinal) && symbol is IMethodSymbol { MethodKind: MethodKind.Ordinary, IsStatic: true },
+    };
 
     static bool CanBeMarshalerFactory(ISymbol symbol)
         => symbol is IMethodSymbol { IsStatic: true, Parameters: [{ Type.SpecialType: SpecialType.System_String }] } method
