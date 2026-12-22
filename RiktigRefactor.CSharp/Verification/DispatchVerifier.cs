@@ -42,8 +42,8 @@ public static class DispatchVerifier
                     return Changed(oldType, "a member");
                 }
 
-                var newRelationships = Relationships(newType, after).ToDictionary(relationship => relationship.Key, relationship => relationship.Value, StringComparer.Ordinal);
-                var oldRelationships = Relationships(oldType, before).ToList();
+                var newRelationships = Relationships(newType, after, newCompilation).ToDictionary(relationship => relationship.Key, relationship => relationship.Value, StringComparer.Ordinal);
+                var oldRelationships = Relationships(oldType, before, oldCompilation).ToList();
                 foreach (var (key, value, slot) in oldRelationships)
                 {
                     if (newRelationships.GetValueOrDefault(key) != value)
@@ -62,7 +62,7 @@ public static class DispatchVerifier
         return null;
     }
 
-    static IEnumerable<(string Key, string Value, string Slot)> Relationships(INamedTypeSymbol type, OperationDescriber describer)
+    static IEnumerable<(string Key, string Value, string Slot)> Relationships(INamedTypeSymbol type, OperationDescriber describer, Compilation compilation)
     {
         if (type.TypeKind is TypeKind.Class or TypeKind.Struct)
         {
@@ -70,7 +70,7 @@ public static class DispatchVerifier
             {
                 var implementation = type.FindImplementationForInterfaceMember(slot);
                 yield return ($"slot {describer.Describe(slot.ContainingType)} {describer.Describe(slot)}", describer.Describe(implementation), slot.ToDisplayString());
-                foreach (var method in MethodsTheRuntimeMayFindFor(slot, type).Where(method => !SymbolEqualityComparer.Default.Equals(method, implementation)))
+                foreach (var method in MethodsTheRuntimeMayFindFor(slot, implementation, type, compilation).Where(method => !SymbolEqualityComparer.Default.Equals(method, implementation)))
                 {
                     yield return ($"runtime slot {describer.Describe(slot.ContainingType)} {describer.Describe(slot)} {describer.Describe(method)}", string.Empty, slot.ToDisplayString());
                 }
@@ -95,18 +95,40 @@ public static class DispatchVerifier
     /// <summary>
     /// The runtime fills a slot with a virtual method of the same name and signature, where `ref`, `out` and `in` are the same,
     /// so it can choose one that does not implement the slot in C#.
-    /// The types of the parameters are not compared, which can only find too many.
     /// </summary>
-    static IEnumerable<IMethodSymbol> MethodsTheRuntimeMayFindFor(ISymbol slot, INamedTypeSymbol type)
+    static IEnumerable<IMethodSymbol> MethodsTheRuntimeMayFindFor(ISymbol slot, ISymbol? implementation, INamedTypeSymbol type, Compilation compilation)
     {
-        if (slot is not IMethodSymbol slotMethod || slotMethod.Parameters.All(parameter => parameter.RefKind == RefKind.None))
+        if (slot is not IMethodSymbol slotMethod)
         {
-            yield break;
+            return [];
         }
 
+        return slotMethod.Parameters.Any(parameter => parameter.RefKind != RefKind.None)
+            ? MethodsWithSameByReferenceParameters(slotMethod, type)
+            : MethodsWithSameSignature(slotMethod, implementation, type, compilation);
+    }
+
+    /// <summary>
+    /// Finds the methods next to the implementation that get the slot's signature from type arguments, as `M(T)` and `M(int)` both do in a `B&lt;int&gt;`.
+    /// Which of them the compiler and the runtime choose is not specified, and depends on their order.
+    /// </summary>
+    static IEnumerable<IMethodSymbol> MethodsWithSameSignature(IMethodSymbol slot, ISymbol? implementation, INamedTypeSymbol type, Compilation compilation)
+        => implementation?.ContainingType.GetMembers(slot.Name).OfType<IMethodSymbol>()
+            .Where(method => IsVirtualForTheRuntime(method, type) && method.Arity == slot.Arity && HaveSameParameterTypes(method, slot, compilation))
+            ?? [];
+
+    /// <summary>The types of type parameters of the methods themselves are not compared, which can only find too many.</summary>
+    static bool HaveSameParameterTypes(IMethodSymbol first, IMethodSymbol second, Compilation compilation)
+        => first.Parameters.Length == second.Parameters.Length
+            && first.Parameters.Zip(second.Parameters).All(pair => pair.First.RefKind == pair.Second.RefKind
+                && (first.Arity > 0 || compilation.ClassifyCommonConversion(pair.First.Type, pair.Second.Type).IsIdentity));
+
+    /// <summary>The types of the parameters are not compared, which can only find too many.</summary>
+    static IEnumerable<IMethodSymbol> MethodsWithSameByReferenceParameters(IMethodSymbol slotMethod, INamedTypeSymbol type)
+    {
         for (var container = type; container is not null; container = container.BaseType)
         {
-            foreach (var method in container.GetMembers(slot.Name).OfType<IMethodSymbol>())
+            foreach (var method in container.GetMembers(slotMethod.Name).OfType<IMethodSymbol>())
             {
                 if (IsVirtualForTheRuntime(method, type) && method.Arity == slotMethod.Arity && HaveSameByReferenceParameters(method, slotMethod))
                 {
