@@ -1,9 +1,11 @@
+// ATTACK 1 T
+// ATTACK 2 T
 // ATTACK 3 T
 using System;
 static class S {
-    public static Func<int> Aa() => () => 1;
+    public static Func<int> /*@1*/Aa() => () => 1;
     public static Func<int> Bb() => () => 2;
-    public static Func<int> Cc() => static () => 3;
+    public static Func<int> /*@2*/Cc() => static () => 3;
     public static int /*@3*/Dd(int n) { Func<int, int> f = x => x + n; return f(1); }
 }
 static class T { public static Func<int> Tt() => () => 4; }

@@ -67,7 +67,9 @@ c10-at_names a: refused, would-introduce-errors
 c10-at_names b: refused, invalid-identifier
 c10-at_names c: accepted
 c10-at_names d: accepted
+c10-dll_partial a: accepted
 c10-dll_partial b: accepted
+c10-dll_prop_set a: refused, not-renameable
 c10-dll_prop_set b: accepted
 c10-experimental_nameof a: refused, would-introduce-errors
 c10-extconf_basic a: refused, binding-would-change
@@ -91,16 +93,26 @@ c10-tuple_elems a: refused, not-renameable
 c10-tuple_elems b: refused, not-renameable
 c10-tuple_elems c: refused, not-renameable
 c10-tuple_elems d: refused, not-renameable
+c10-ua_accessor a: refused, string-names-symbol
 c10-ua_accessor b: refused, string-names-symbol
-c11-clr3_matrix a: accepted
-c11-clr3_matrix b: accepted
-c11-clr3_matrix d: accepted
-c11-clr3_matrix e: accepted
+c10-ua_accessor2 a: refused, string-names-symbol
+c11-clr3_matrix a: refused, binding-would-change
+c11-clr3_matrix b: refused, binding-would-change
+c11-clr3_matrix c: refused, binding-would-change
+c11-clr3_matrix d: refused, binding-would-change
+c11-clr3_matrix e: refused, binding-would-change
+c11-custom_marshaler a: refused, not-renameable
+c11-custom_marshaler b: refused, not-renameable
+c11-dll_iface_prop a: refused, not-renameable
 c11-dll_partial2 a: accepted
 c11-dll_partial2 b: accepted
+c11-dll_partial2 c: accepted
+c11-ua_event a: refused, string-names-symbol
 c11-ua_event b: refused, string-names-symbol
 c11-ua_event c: refused, string-names-symbol
 c11-ua_event d: refused, string-names-symbol
+c11-ua_event e: refused, string-names-symbol
+c12-custom_marshaler_min a: refused, not-renameable
 c13-col_emoji a: accepted
 c13-col_tabs a: accepted
 c13-interp_strings a: accepted
@@ -172,6 +184,27 @@ c15-sc_toplevel b: refused, conflicting-declaration
 c15-sc_toplevel c: accepted
 c15-sc_toplevel d: refused, conflicting-declaration
 c15-sc_toplevel e: refused, conflicting-declaration
+c18-dllimport_variants a: accepted
+c18-dllimport_variants b: accepted
+c18-dllimport_variants c: accepted
+c18-dllimport_variants d: accepted
+c18-dllimport_variants e: accepted
+c18-dyn_inferred a: refused, dynamic-access-possible
+c18-dyn_inferred b: refused, dynamic-access-possible
+c18-dyn_inferred c: refused, dynamic-access-possible
+c18-dyn_inferred d: refused, dynamic-access-possible
+c18-modinit_order a: accepted
+c18-modinit_order b: accepted
+c18-ua_partial a: refused, string-names-symbol
+c18-ua_partial b: refused, string-names-symbol
+c19-ppe_interp a: accepted
+c19-ppe_interp_raw a: accepted
+c19-ppe_interp_verb a: accepted
+c19-ppe_nested a: accepted
+c19-ppe_newname_interp a: accepted
+c19-ppe_plain a: accepted
+c19-ppe_zwnj a: accepted
+c19-zwnj_ident a: accepted
 c2-anon_generic a: accepted
 c2-anon_inferred a: accepted
 c2-anon_inferred b: accepted
@@ -204,6 +237,13 @@ c2-pp_inactive_otherfile a: accepted
 c2-pp_unrelated_region a: accepted
 c2-static_qual_nested a: accepted
 c2-static_qual_nested b: accepted
+c20-dyn_zwnj_use a: refused, dynamic-access-possible
+c20-esc_zwnj_ident a: accepted
+c20-ppe_elif a: refused, preprocessor-region
+c20-ppe_esc_mixed a: accepted
+c20-ppe_esc_zwnj a: accepted
+c21-clr4_bcl_iface a: refused, binding-would-change
+c21-clr4_readonlydict a: refused, binding-would-change
 c3-cae_evade a: refused, string-names-symbol
 c3-cae_evade b: refused, string-names-symbol
 c3-cae_evade c: refused, string-names-symbol
@@ -216,6 +256,7 @@ c3-dll_nameof_const a: refused, string-names-symbol
 c3-dll_nameof_const b: refused, string-names-symbol
 c3-dll_nameof_lib a: refused, string-names-symbol
 c3-dll_nameof_lib b: refused, string-names-symbol
+c3-dll_prop a: refused, not-renameable
 c3-dyn_await a: refused, binding-would-change
 c3-dyn_await b: refused, binding-would-change
 c3-dyn_await c: refused, binding-would-change
@@ -254,8 +295,10 @@ c5-clr_accessor a: refused, would-introduce-errors
 c5-clr_accessor b: refused, would-introduce-errors
 c5-clr_accessor c: refused, would-introduce-errors
 c5-clr_generic_constraint a: refused, would-introduce-errors
+c5-clr_refout a: refused, binding-would-change
+c5-clr_refout b: refused, binding-would-change
 c5-clr_return a: accepted
-c5-clr_return b: accepted
+c5-clr_return b: refused, binding-would-change
 c5-clr_static_virtual a: refused, binding-would-change
 c5-coll_args a: refused, would-introduce-errors
 c5-coll_args b: refused, would-introduce-errors
@@ -290,12 +333,16 @@ c5-sys_ns_rename a: refused, not-renameable
 c5-sys_ns_rename2 a: accepted
 c5-sys_ns_rename2 b: accepted
 c5-sys_ns_rename2 c: accepted
+c6-clr2_abstract a: refused, binding-would-change
 c6-clr2_access a: accepted
 c6-clr2_access b: accepted
 c6-clr2_access c: accepted
 c6-clr2_away a: accepted
 c6-clr2_away b: accepted
+c6-clr2_generic a: refused, binding-would-change
+c6-clr2_nodim a: refused, binding-would-change
 c6-clr2_override a: accepted
+c6-clr2_param_rename_iface a: refused, binding-would-change
 c6-clr2_struct a: accepted
 c7-disp_dynamic a: refused, binding-would-change
 c7-disp_generic_method a: refused, binding-would-change
