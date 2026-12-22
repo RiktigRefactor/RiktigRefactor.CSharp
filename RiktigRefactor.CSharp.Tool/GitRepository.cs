@@ -28,7 +28,7 @@ public class GitRepository
         return exitCode == 0;
     }
 
-    /// <summary>Returns the files of <paramref name="files"/> that have staged or unstaged changes, or throws <see cref="IOException"/> if git can't tell, such as for a file outside the repository.</summary>
+    /// <summary>Returns the files of <paramref name="files"/> that have staged or unstaged changes, or that git does not track, or throws <see cref="IOException"/> if git can't tell, such as for a file outside the repository.</summary>
     public async Task<IReadOnlyList<string>> FilesWithUncommittedChangesAsync(IReadOnlyList<string> files)
     {
         var existing = files.Where(File.Exists).Select(RelativePath).ToList();
@@ -37,7 +37,7 @@ public class GitRepository
             return [];
         }
 
-        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "--untracked-files=no", "--", .. existing], standardInput: null).ConfigureAwait(false);
+        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "--untracked-files=all", "--ignored", "--", .. existing], standardInput: null).ConfigureAwait(false);
         return exitCode == 0
             ? [.. output.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => line[3..])]
             : throw new IOException($"`git status` failed: {output.Trim()}");

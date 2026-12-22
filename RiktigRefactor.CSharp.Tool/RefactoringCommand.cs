@@ -144,7 +144,7 @@ public static class RefactoringCommand
             ? (repository, result)
             : (null, RefactoringResult.Refuse(
                 RefusalCodes.UncommittedChanges,
-                $"The refactoring would edit files that have uncommitted changes, which a commit would mix with it: {string.Join(", ", changed)}.",
+                $"The refactoring would edit files that have uncommitted changes or are not tracked by git, which a commit would mix with it: {string.Join(", ", changed)}.",
                 suggestion: "Commit or stash those changes first."));
     }
 
