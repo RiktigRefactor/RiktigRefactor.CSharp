@@ -26,6 +26,9 @@ Every input and expected file set is a complete program that asserts something a
 To create the `expected/` directory for a new case, run the tests once with `RIKTIG_WRITE_EXPECTED=1`, then read the output and confirm it is correct and behavior-preserving before keeping it.
 Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect the problem.
 
+`mise run corpus` repeats the attacks of earlier adversarial passes; run it before you push a change to what a refactoring accepts or how it edits.
+After an adversarial pass, add its attacks to the corpus; see [docs/adversarial-pass.md](docs/adversarial-pass.md) and [docs/corpus.md](docs/corpus.md).
+
 ## Secrets
 
 Always obscure API keys and other secrets, especially in saved screenshots.
