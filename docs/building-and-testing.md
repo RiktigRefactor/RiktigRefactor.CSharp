@@ -15,6 +15,7 @@ Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined b
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 
 `mise run corpus` repeats the attacks of earlier adversarial passes; see [the attack corpus](corpus.md).
+`mise run attack` prepares a new pass, tries its attacks, and adds them to the corpus; see [adversarial passes](adversarial-pass.md).
 
 ## Code smells
 
