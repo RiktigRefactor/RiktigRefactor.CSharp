@@ -1,0 +1,26 @@
+using System;
+
+interface ICounter
+{
+    string Next(ref int count);
+}
+
+class Counter : ICounter
+{
+    public string Next(ref int count) => "next";
+
+    public virtual string Clear(out int count)
+    {
+        count = 0;
+        return "reset";
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        if (new Counter().Clear(out var count) != "reset" || ((ICounter)new Counter()).Next(ref count) != "next")
+            throw new Exception("another method is called");
+    }
+}

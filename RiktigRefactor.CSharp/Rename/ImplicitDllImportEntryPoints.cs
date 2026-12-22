@@ -17,15 +17,15 @@ public static class ImplicitDllImportEntryPoints
     /// </summary>
     public static async Task<(Solution Solution, ISymbol Symbol)?> MakeExplicitAsync(Solution solution, ISymbol symbol, CancellationToken cancellationToken)
     {
-        if (symbol is not IMethodSymbol method || method.GetDllImportData() is null)
+        if (symbol is not IMethodSymbol target || Parts(target).FirstOrDefault(part => part.GetDllImportData() is not null) is not { } method)
         {
             return (solution, symbol);
         }
 
         var explicitSolution = solution;
-        foreach (var reference in method.DeclaringSyntaxReferences)
+        foreach (var reference in Parts(target).SelectMany(part => part.DeclaringSyntaxReferences))
         {
-            var document = explicitSolution.GetDocument(reference.SyntaxTree);
+            var document = solution.GetDocument(reference.SyntaxTree);
             var declaration = await reference.GetSyntaxAsync(cancellationToken).ConfigureAwait(false);
             var model = await document!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
             var dllImport = FindDllImportAttribute(AttributeListsOf(declaration), model!, cancellationToken);
@@ -34,18 +34,24 @@ public static class ImplicitDllImportEntryPoints
                 continue;
             }
 
+            // A method has one `[DllImport]`, so no other part needs an edit.
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
-            explicitSolution = explicitSolution.WithDocumentSyntaxRoot(document.Id, root!.ReplaceNode(dllImport, WithEntryPoint(dllImport, method.Name)));
+            explicitSolution = solution.WithDocumentSyntaxRoot(document.Id, root!.ReplaceNode(dllImport, WithEntryPoint(dllImport, method.Name)));
+            break;
         }
 
         var explicitSymbol = await SymbolsAcrossChanges.FindSameSymbolAsync(solution, explicitSolution, symbol, cancellationToken).ConfigureAwait(false);
-        if (explicitSymbol is not IMethodSymbol explicitMethod || explicitMethod.GetDllImportData()?.EntryPointName != method.GetDllImportData()!.EntryPointName)
+        if (explicitSymbol is not IMethodSymbol explicitMethod || Parts(explicitMethod).Select(part => part.GetDllImportData()?.EntryPointName).FirstOrDefault(name => name is not null) != method.GetDllImportData()!.EntryPointName)
         {
             return null;
         }
 
         return (explicitSolution, explicitSymbol);
     }
+
+    /// <summary>The method, and the other part if it is partial: either can have the attribute.</summary>
+    static IEnumerable<IMethodSymbol> Parts(IMethodSymbol method)
+        => new[] { method, method.PartialDefinitionPart, method.PartialImplementationPart }.OfType<IMethodSymbol>();
 
     static SyntaxList<AttributeListSyntax> AttributeListsOf(SyntaxNode declaration) => declaration switch
     {

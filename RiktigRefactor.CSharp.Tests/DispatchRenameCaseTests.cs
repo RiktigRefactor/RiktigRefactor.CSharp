@@ -43,4 +43,21 @@ public class DispatchRenameCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // In C# a method with an `out` parameter does not implement one with `ref`, but the runtime does not tell them apart.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task RuntimeIgnoresRefKind()
+        => RenameCase.InDirectory("dispatch/runtime-ignores-ref-kind")
+            .RenameTo("Next")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task RefKindsThatMatchNoSlot()
+        => RenameCase.InDirectory("dispatch/ref-kinds-that-match-no-slot")
+            .RenameTo("Clear")
+            .RunAsync();
 }

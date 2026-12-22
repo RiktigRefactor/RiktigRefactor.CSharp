@@ -10,6 +10,8 @@ public static class UnsafeAccessors
     const string AccessorAttribute = "System.Runtime.CompilerServices.UnsafeAccessorAttribute";
     const string AccessorTypeAttribute = "System.Runtime.CompilerServices.UnsafeAccessorTypeAttribute";
 
+    static readonly string[] AccessorPrefixes = ["get_", "set_", "add_", "remove_"];
+
     /// <summary>
     /// Refuses when the runtime finds a member or type with the old or new name for an <c>[UnsafeAccessor]</c> method.
     /// It does so by the attribute's string, by the method's own name, or by the type name in an <c>[UnsafeAccessorType]</c>.
@@ -24,7 +26,7 @@ public static class UnsafeAccessors
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
                 var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
                 var found = root.DescendantNodes().OfType<AttributeSyntax>()
-                    .FirstOrDefault(attribute => NamesFoundAtRunTime(model, attribute, cancellationToken).Any(text => IdentifierText.Mentions(text, oldName) || IdentifierText.Mentions(text, newName)));
+                    .FirstOrDefault(attribute => NamesFoundAtRunTime(model, attribute, cancellationToken).Any(text => MentionsMember(text, oldName) || MentionsMember(text, newName)));
                 if (found is not null)
                 {
                     return new RefusalReason(
@@ -38,6 +40,10 @@ public static class UnsafeAccessors
 
         return null;
     }
+
+    /// <summary>True if <paramref name="text"/> has the name, or the name of an accessor of a property or event with it.</summary>
+    static bool MentionsMember(string text, string name)
+        => IdentifierText.Mentions(text, name) || AccessorPrefixes.Any(prefix => IdentifierText.Mentions(text, prefix + name));
 
     static IEnumerable<string> NamesFoundAtRunTime(SemanticModel model, AttributeSyntax attribute, CancellationToken cancellationToken)
     {
