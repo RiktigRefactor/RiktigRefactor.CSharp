@@ -105,4 +105,42 @@ public class InteropRenameCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The attribute is on the implementing part, and the cursor on the other.
+    [Fact]
+    [Spec("C# spec §15.6.9 Partial methods")]
+    public Task DllimportPartialMethod()
+        => RenameCase.InDirectory("interop/dllimport-partial-method")
+            .RenameTo("Absolute")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime looks for a native function named `get_answer`.
+    [Fact]
+    [Spec("C# spec §15.7.3 Accessors")]
+    public Task DllimportPropertyAccessor()
+        => RenameCase.InDirectory("interop/dllimport-property-accessor")
+            .RenameTo("result")
+            .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessorProperty()
+        => RenameCase.InDirectory("interop/unsafe-accessor-property")
+            .RenameTo("Code")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The accessor method has the name of the event's `add` accessor itself.
+    [Fact]
+    [Spec(".NET API System.Runtime.CompilerServices.UnsafeAccessorAttribute")]
+    public Task UnsafeAccessorEvent()
+        => RenameCase.InDirectory("interop/unsafe-accessor-event")
+            .RenameTo("Struck")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

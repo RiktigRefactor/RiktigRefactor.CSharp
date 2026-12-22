@@ -68,7 +68,12 @@ public static class DispatchVerifier
         {
             foreach (var slot in type.AllInterfaces.SelectMany(@interface => @interface.GetMembers()).Where(IsMemberWithSlot))
             {
-                yield return ($"slot {describer.Describe(slot.ContainingType)} {describer.Describe(slot)}", describer.Describe(type.FindImplementationForInterfaceMember(slot)), slot.ToDisplayString());
+                var implementation = type.FindImplementationForInterfaceMember(slot);
+                yield return ($"slot {describer.Describe(slot.ContainingType)} {describer.Describe(slot)}", describer.Describe(implementation), slot.ToDisplayString());
+                foreach (var method in MethodsTheRuntimeMayFindFor(slot, type).Where(method => !SymbolEqualityComparer.Default.Equals(method, implementation)))
+                {
+                    yield return ($"runtime slot {describer.Describe(slot.ContainingType)} {describer.Describe(slot)} {describer.Describe(method)}", string.Empty, slot.ToDisplayString());
+                }
             }
         }
 
@@ -86,6 +91,39 @@ public static class DispatchVerifier
             yield return ($"positional {describer.Describe(parameter)}", describer.Describe(FindPositionalMember(type, parameter)), $"the value of `{parameter.Name}`");
         }
     }
+
+    /// <summary>
+    /// The runtime fills a slot with a virtual method of the same name and signature, where `ref`, `out` and `in` are the same,
+    /// so it can choose one that does not implement the slot in C#.
+    /// The types of the parameters are not compared, which can only find too many.
+    /// </summary>
+    static IEnumerable<IMethodSymbol> MethodsTheRuntimeMayFindFor(ISymbol slot, INamedTypeSymbol type)
+    {
+        if (slot is not IMethodSymbol slotMethod || slotMethod.Parameters.All(parameter => parameter.RefKind == RefKind.None))
+        {
+            yield break;
+        }
+
+        for (var container = type; container is not null; container = container.BaseType)
+        {
+            foreach (var method in container.GetMembers(slot.Name).OfType<IMethodSymbol>())
+            {
+                if (IsVirtualForTheRuntime(method, type) && method.Arity == slotMethod.Arity && HaveSameByReferenceParameters(method, slotMethod))
+                {
+                    yield return method;
+                }
+            }
+        }
+    }
+
+    /// <summary>The compiler makes a method that implements an interface member virtual, and sealed, when the code does not.</summary>
+    static bool IsVirtualForTheRuntime(IMethodSymbol method, INamedTypeSymbol type)
+        => !method.IsStatic
+            && (method.IsVirtual || method.IsAbstract || method.IsOverride
+                || type.AllInterfaces.SelectMany(@interface => @interface.GetMembers()).Any(slot => SymbolEqualityComparer.Default.Equals(type.FindImplementationForInterfaceMember(slot), method)));
+
+    static bool HaveSameByReferenceParameters(IMethodSymbol first, IMethodSymbol second)
+        => first.Parameters.Select(parameter => parameter.RefKind != RefKind.None).SequenceEqual(second.Parameters.Select(parameter => parameter.RefKind != RefKind.None));
 
     static IEnumerable<IParameterSymbol> PositionalParameters(INamedTypeSymbol type)
         => type.IsRecord

@@ -33,4 +33,14 @@ public class RecognizedNameRenameCaseTests
             .ExpectRefusal("not-renameable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The runtime calls this method of the type in a `[MarshalAs]` to get the marshaler.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.ICustomMarshaler")]
+    public Task MarshalerFactory()
+        => RenameCase.InDirectory("recognized-name/marshaler-factory")
+            .RenameTo("Create")
+            .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

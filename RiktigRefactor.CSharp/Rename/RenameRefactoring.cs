@@ -95,9 +95,7 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(generatedOutputChange);
         }
 
-        var nameChange = await AttributeStrings.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
-            ?? await AnonymousMemberNames.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
-            ?? await ResourceNames.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+        var nameChange = await FindNameChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (nameChange is not null)
         {
             return RefactoringResult.Refuse(nameChange);
@@ -123,6 +121,13 @@ public static class RenameRefactoring
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
         return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution };
     }
+
+    /// <summary>Finds a name that the program or the runtime uses as a value, and that would change.</summary>
+    static async Task<RefusalReason?> FindNameChangeAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
+        => await AttributeStrings.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await AnonymousMemberNames.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await ResourceNames.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await NativeEntryPoints.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false);
 
     static async Task<RefusalReason?> FindUnmetPreconditionAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
         => ConditionalSourceFiles.FindProblem(solution)

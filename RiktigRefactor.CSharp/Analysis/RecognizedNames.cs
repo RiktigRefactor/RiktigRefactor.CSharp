@@ -13,6 +13,9 @@ public static class RecognizedNames
     /// <summary>The method that a destructor is compiled to, and that the destructors of derived types call.</summary>
     const string Finalizer = "Finalize";
 
+    /// <summary>The method that the runtime calls to get the marshaler named in a `[MarshalAs]`.</summary>
+    const string MarshalerFactory = "GetInstance";
+
     /// <summary>True if the compiler or the runtime may recognize a type with this qualified name, or a member of it.</summary>
     public static bool MayBeRecognized(string qualifiedName)
         => NamespacesWithRecognizedTypes.Any(recognized => qualifiedName == recognized || qualifiedName.StartsWith(recognized + ".", StringComparison.Ordinal));
@@ -30,6 +33,11 @@ public static class RecognizedNames
             return true;
         }
 
+        if ((symbol.Name == MarshalerFactory || newName == MarshalerFactory) && CanBeMarshalerFactory(symbol))
+        {
+            return true;
+        }
+
         if (symbol is ITypeParameterSymbol)
         {
             return false;
@@ -38,4 +46,8 @@ public static class RecognizedNames
         var container = symbol.ContainingNamespace is { IsGlobalNamespace: false } containing ? containing.ToDisplayString() + "." : string.Empty;
         return MayBeRecognized(container + symbol.Name) || MayBeRecognized(container + newName);
     }
+
+    static bool CanBeMarshalerFactory(ISymbol symbol)
+        => symbol is IMethodSymbol { IsStatic: true, Parameters: [{ Type.SpecialType: SpecialType.System_String }] } method
+            && method.ReturnType.ToDisplayString(SymbolDisplayFormat.CSharpErrorMessageFormat) == "System.Runtime.InteropServices.ICustomMarshaler";
 }
