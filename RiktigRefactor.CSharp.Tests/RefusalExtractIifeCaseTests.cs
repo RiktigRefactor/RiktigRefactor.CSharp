@@ -576,4 +576,48 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler passes the variable by reference to the members of an `extension(ref int number)` block.
+    [Fact]
+    [Spec("C# feature: extension members (C# 14)")]
+    public Task ExtensionBlockChangesReceiver()
+        => ExtractIifeCase.InDirectory("refuse/extension-block-changes-receiver")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# feature: extension members (C# 14)")]
+    public Task ExtensionBlockReturnsReference()
+        => ExtractIifeCase.InDirectory("refuse/extension-block-returns-reference")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Nullable<T>.ToString` calls the method of the struct in it, and not of a copy.
+    [Fact]
+    [Spec("C# spec §8.3.12 Nullable value types")]
+    public Task NullableCallsValueInPlace()
+        => ExtractIifeCase.InDirectory("refuse/nullable-calls-value-in-place")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls the `Value` that the union declares.
+    [Fact]
+    [Spec("C# feature: unions (C# 15)")]
+    public Task UnionChangedByPattern()
+        => ExtractIifeCase.InDirectory("refuse/union-changed-by-pattern")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Append` hands its delegate out as an element, and in the lambda each run would capture another variable for `this`.
+    [Fact]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    public Task DelegateBecomesSequenceElement()
+        => ExtractIifeCase.InDirectory("refuse/delegate-becomes-sequence-element")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
