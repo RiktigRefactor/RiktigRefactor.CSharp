@@ -11,6 +11,10 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 4. Give the brief to a fresh agent on another model than the one that wrote the checks (Fable so far), with no other context.
 5. Reproduce each finding, fix it with a case, check whether other refactorings share the gap, and add a row to [hazards.md](hazards.md#adversarial-passes) with what was found and what held.
    The pass is for accepted refactorings that change behavior, which must be refused or done differently; needless refusals matter much less, so note any it reports in [TODO.md](../TODO.md) but do not spend the round on them.
+6. Add the attacks to the [corpus](corpus.md), including those that found nothing, so that later changes are tested against them.
+   Copy the programs from `SCRATCH/break-it-csharp-rROUND/corpus/`, leave out what [corpus.md](corpus.md#format) says to, run `mise run corpus`, compare the verdicts with the agent's report, and approve them.
+   Do this after the fixes, so that the attacks that found something are there too, now refused or unchanged.
+   A pass is not finished until its attacks are in the corpus.
 
 ## Brief
 
@@ -20,7 +24,14 @@ You are making an adversarial pass on the Extract Method refactoring of riktig-c
 
 - You may read the specification: C:/Code/RiktigRefactor/RiktigRefactor.Spec (README.md, principles.md, hazards.md, limitations.md, and refactorings/extract-method.md). Read the Extract Method page and hazards.md first.
 - You must NOT read the tool's source, tests, or docs: nothing under C:/Code/RiktigRefactor/RiktigRefactor.CSharp, and no other language repo's source either. Treat the tool as a black box.
-- Work only in SCRATCH/break-it-csharp-rROUND/ . Each attack is a directory <id_short_name>/ with orig/ (P.csproj + Program.cs, kept unchanged) and ref/ (a copy you refactor). Use net11.0 (or net10.0), Nullable enable, ImplicitUsings disable, AllowUnsafeBlocks true; add NoWarn for noisy warnings. To save time, build many small programs as separate classes/entry points selected by a command-line argument in one project where that doesn't interfere with the attack.
+- Work only in SCRATCH/break-it-csharp-rROUND/ . Keep every distinct attack, whatever its result: they become a regression corpus.
+  Write each program once, as `corpus/ExtractMethod/<short-name>.cs`, in this format, and let your script unpack it to orig/ (P.csproj + Program.cs, kept unchanged) and ref/ (a copy you refactor):
+  - a first line for each attack on it: `// ATTACK <id> <new name> [options]`
+  - `/*[id*/` and `/*]id*/` around the selection of that attack; your script removes all markers and ATTACK lines, and works out the lines and columns
+  - `//// FILE <name>` before each further file of the project
+  Programs must compile without a project file of their own, print what they observe, and print the same every time. Keep attacks that need project options, generators or encodings in `special/<short-name>/` instead, as whole directories.
+  Write the verdict of every attack to verdicts.txt, one line each: `<short-name> <id>: accepted`, or `refused, <code>`, or `CHANGED`.
+  Use net11.0 (or net10.0), Nullable enable, ImplicitUsings disable, AllowUnsafeBlocks true; add NoWarn for noisy warnings. To save time, build many small programs as separate classes/entry points selected by a command-line argument in one project where that doesn't interfere with the attack.
 - Run the tool like this (Git Bash):
   bash SCRATCH/rcs.sh extract-method --workspace DIR/ref/P.csproj --file DIR/ref/Program.cs --from L:C --to L:C --new-name Extracted --apply --json
   Lines and columns are 1-based, --to is exclusive; run with --help for more. Exit 0 with edits = accepted; exit 1 = refused with a code.
