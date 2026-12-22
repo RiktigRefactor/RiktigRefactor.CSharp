@@ -47,6 +47,8 @@ static class Helper { public static int Twice(int x) => 2 * x; }
 A program must compile on its own, print what it observes, and print the same every time.
 It runs inside the test process, so it must not end the process, overflow the stack, or replace `Console.Out`.
 
+`mise run attack -- import` adds the programs of a [pass](adversarial-pass.md) and leaves out the ones it can tell do not belong.
+
 Leave out:
 
 - Attacks that need a project file, build options, a source generator or another encoding, which the runner does not have.
