@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>A file that differs from the last commit, staged or not.</summary>
 /// <param name="File">The full path.</param>
