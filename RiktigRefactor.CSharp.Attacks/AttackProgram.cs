@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace RiktigRefactor.CSharp.Tests.Infrastructure;
+namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>
 /// A program of the corpus, with the attacks to try on it: places where a refactoring might change what the program does.

@@ -3,7 +3,7 @@ using System.Runtime.Loader;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace RiktigRefactor.CSharp.Tests.Infrastructure;
+namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>Compiles C# source files into a program and runs it, reporting everything a user could see.</summary>
 public static class ProgramRunner

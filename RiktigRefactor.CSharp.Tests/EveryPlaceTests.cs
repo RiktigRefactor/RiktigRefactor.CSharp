@@ -7,7 +7,6 @@ using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
-using RiktigRefactor.CSharp.Tests.Infrastructure;
 
 namespace RiktigRefactor.CSharp.Tests;
 

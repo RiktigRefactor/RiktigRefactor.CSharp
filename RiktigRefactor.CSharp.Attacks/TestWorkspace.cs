@@ -2,7 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 
-namespace RiktigRefactor.CSharp.Tests.Infrastructure;
+namespace RiktigRefactor.CSharp.Attacks;
 
 public static class TestWorkspace
 {

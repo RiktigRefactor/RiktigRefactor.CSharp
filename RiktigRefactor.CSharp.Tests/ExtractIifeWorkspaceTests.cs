@@ -3,7 +3,6 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractIife;
 using RiktigRefactor.CSharp.Protocol;
-using RiktigRefactor.CSharp.Tests.Infrastructure;
 using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;

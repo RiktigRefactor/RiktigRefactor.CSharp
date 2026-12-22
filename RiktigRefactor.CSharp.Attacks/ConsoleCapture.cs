@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace RiktigRefactor.CSharp.Tests.Infrastructure;
+namespace RiktigRefactor.CSharp.Attacks;
 
 /// <summary>
 /// Captures what a program writes to the console, although tests run in parallel and share one console.
