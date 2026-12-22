@@ -143,4 +143,13 @@ public class InteropRenameCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.MarshalAsAttribute.MarshalType")]
+    public Task MarshalTypeNamesType()
+        => RenameCase.InDirectory("interop/marshal-type-names-type")
+            .RenameTo("StringMarshaler")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

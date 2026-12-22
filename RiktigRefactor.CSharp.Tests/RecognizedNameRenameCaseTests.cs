@@ -43,4 +43,23 @@ public class RecognizedNameRenameCaseTests
             .ExpectRefusal("not-renameable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // `dynamic` looks for a method named `op_Equality`, which need not be an operator.
+    [Fact]
+    [Spec(".NET API System.Linq.Expressions.Expression.Equal")]
+    public Task EqualityOperatorDynamic()
+        => RenameCase.InDirectory("recognized-name/equality-operator-dynamic")
+            .RenameTo("op_Equality")
+            .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec(".NET API System.Linq.Expressions.Expression.Equal")]
+    public Task EqualityOperatorExpressionTree()
+        => RenameCase.InDirectory("recognized-name/equality-operator-expression-tree")
+            .RenameTo("Matches")
+            .ExpectRefusal("not-renameable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

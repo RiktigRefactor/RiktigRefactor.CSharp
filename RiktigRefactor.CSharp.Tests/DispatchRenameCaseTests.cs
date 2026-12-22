@@ -60,4 +60,21 @@ public class DispatchRenameCaseTests
         => RenameCase.InDirectory("dispatch/ref-kinds-that-match-no-slot")
             .RenameTo("Clear")
             .RunAsync();
+
+    // With `int` for `T`, both methods have the signature of the slot, and the runtime chooses the last.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task SameSignatureFromTypeArgument()
+        => RenameCase.InDirectory("dispatch/same-signature-from-type-argument")
+            .RenameTo("Format")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task OtherSignatureFromTypeArgument()
+        => RenameCase.InDirectory("dispatch/other-signature-from-type-argument")
+            .RenameTo("Format")
+            .RunAsync();
 }

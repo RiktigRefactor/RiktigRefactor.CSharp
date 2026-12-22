@@ -16,6 +16,12 @@ public static class RecognizedNames
     /// <summary>The method that the runtime calls to get the marshaler named in a `[MarshalAs]`.</summary>
     const string MarshalerFactory = "GetInstance";
 
+    /// <summary>
+    /// How the names of operators start when they are compiled.
+    /// `dynamic` operations and expression trees look some of them up by name, and also find a method that is not an operator, such as `op_Equality` for `==`.
+    /// </summary>
+    const string OperatorPrefix = "op_";
+
     /// <summary>True if the compiler or the runtime may recognize a type with this qualified name, or a member of it.</summary>
     public static bool MayBeRecognized(string qualifiedName)
         => NamespacesWithRecognizedTypes.Any(recognized => qualifiedName == recognized || qualifiedName.StartsWith(recognized + ".", StringComparison.Ordinal));
@@ -38,6 +44,11 @@ public static class RecognizedNames
             return true;
         }
 
+        if (symbol is IMethodSymbol { MethodKind: MethodKind.Ordinary, IsStatic: true } && (IsOperatorName(symbol.Name) || IsOperatorName(newName)))
+        {
+            return true;
+        }
+
         if (symbol is ITypeParameterSymbol)
         {
             return false;
@@ -46,6 +57,8 @@ public static class RecognizedNames
         var container = symbol.ContainingNamespace is { IsGlobalNamespace: false } containing ? containing.ToDisplayString() + "." : string.Empty;
         return MayBeRecognized(container + symbol.Name) || MayBeRecognized(container + newName);
     }
+
+    static bool IsOperatorName(string name) => name.StartsWith(OperatorPrefix, StringComparison.Ordinal);
 
     static bool CanBeMarshalerFactory(ISymbol symbol)
         => symbol is IMethodSymbol { IsStatic: true, Parameters: [{ Type.SpecialType: SpecialType.System_String }] } method

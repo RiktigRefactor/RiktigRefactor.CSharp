@@ -98,7 +98,7 @@ public static class RenamePreconditions
         => RecognizedNames.MayBeRecognized(symbol, newName)
             ? new RefusalReason(
                 RefusalCodes.NotRenameable,
-                $"The compiler or the runtime may recognize `{symbol.ToDisplayString()}` by its full name, or would when it is named `{newName}`.",
+                $"The compiler or the runtime may recognize `{symbol.ToDisplayString()}` by its name, or would when it is named `{newName}`.",
                 null,
                 null)
             : null;
