@@ -16,5 +16,5 @@ Tried least so far:
 - Selections in places with special rules: attributes, constants, field initializers, constructor initializers, primary constructors, `catch … when`, `switch` guards, queries, `using`, `lock`, `fixed`, `foreach`, `stackalloc`, async methods and iterators, top-level statements.
 - `checked` and `unchecked`, and constants that overflow.
 - Union types and extension members.
-- `--commit`.
+- `--commit`: with submodules, worktrees, sparse checkouts, `assume-unchanged` files, line-ending filters, or build files with unusual names.
 - Mixing several of these.

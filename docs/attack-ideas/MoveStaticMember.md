@@ -18,5 +18,5 @@ Tried least so far:
 - Attributes and context of the source type that the member loses: `[SkipLocalsInit]`, `[Obsolete]`, `unsafe`, nullable context, `checked` context.
 - `[ThreadStatic]`, `volatile`, `const` against `static readonly`, constants in other assemblies.
 - Operators, extension blocks, partial members, static abstract members, records, interfaces and structs as source or target.
-- `--create-target`, `--widen-accessibility` and `--commit`.
+- `--create-target`, `--widen-accessibility` and `--commit`, the last with submodules, worktrees, sparse checkouts, `assume-unchanged` files, line-ending filters, or build files with unusual names.
 - Mixing several of these.

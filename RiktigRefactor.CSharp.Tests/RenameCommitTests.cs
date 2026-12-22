@@ -14,6 +14,9 @@ public partial class RenameCommitTests : IDisposable
             <OutputType>Exe</OutputType>
             <TargetFramework>net10.0</TargetFramework>
           </PropertyGroup>
+          <ItemGroup>
+            <Compile Remove="Excluded.cs" />
+          </ItemGroup>
         </Project>
         """;
 
@@ -30,16 +33,22 @@ public partial class RenameCommitTests : IDisposable
         Refactor-Tool: riktig-cs <version>
         """;
 
-    readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
+    readonly string _parentDirectory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
+    readonly string _directory;
+
+    public RenameCommitTests()
+    {
+        this._directory = Directory.CreateDirectory(Path.Combine(this._parentDirectory, "Sample")).FullName;
+    }
 
     public void Dispose()
     {
-        foreach (var file in Directory.EnumerateFiles(this._directory, "*", SearchOption.AllDirectories))
+        foreach (var file in Directory.EnumerateFiles(this._parentDirectory, "*", SearchOption.AllDirectories))
         {
             File.SetAttributes(file, FileAttributes.Normal);
         }
 
-        Directory.Delete(this._directory, recursive: true);
+        Directory.Delete(this._parentDirectory, recursive: true);
         GC.SuppressFinalize(this);
     }
 
@@ -134,6 +143,77 @@ public partial class RenameCommitTests : IDisposable
         Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
     }
 
+    // The commit would not have the changes that the rename was checked with, so it could change behavior.
+    [Theory]
+    [InlineData("Other.cs", "class Other { int changed; }\n")]
+    [InlineData("Sample.csproj", ProjectFile + "\n")]
+    [InlineData("New.cs", "class New { }\n")]
+    [InlineData("Größe.cs", "class New { }\n")]
+    [InlineData("Directory.Build.props", "<Project />\n")]
+    public async Task UncommittedChangeInAnotherBuildInputIsRefusedAndNothingIsTouched(string file, string content)
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf(file), content);
+
+        await AssertRefusedForAsync(file);
+    }
+
+    [Fact]
+    public async Task StagedChangeInAnotherSourceFileIsRefused()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf("Other.cs"), "class Other { int changed; }\n");
+        await GitAsync("add", "Other.cs");
+
+        await AssertRefusedForAsync("Other.cs");
+    }
+
+    // The deleted file is not loaded, but the commit still has it.
+    [Fact]
+    public async Task DeletedSourceFileIsRefused()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.Delete(PathOf("Other.cs"));
+
+        await AssertRefusedForAsync("Other.cs");
+    }
+
+    [Fact]
+    public async Task ChangeAboveTheDirectoryOfTheWorkspaceIsRefused()
+    {
+        await CreateRepositoryWithProjectAsync(gitDirectory: Path.GetDirectoryName(this._directory)!);
+        File.WriteAllText(Path.Combine(Path.GetDirectoryName(this._directory)!, "Directory.Build.props"), "<Project />\n");
+
+        await AssertRefusedForAsync("Directory.Build.props");
+    }
+
+    [Fact]
+    public async Task ChangedSourceFileThatTheWorkspaceDoesNotCompileIsNoObstacle()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf("Excluded.cs"), "class Excluded { }\n");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(string.Empty, error);
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+    }
+
+    [Fact]
+    public async Task GeneratedFilesThatGitDoesNotIgnoreAreNoObstacle()
+    {
+        await CreateRepositoryWithProjectAsync();
+        File.WriteAllText(PathOf(".gitignore"), "bin/\n");
+        await GitAsync("commit", "--all", "--message", "Do not ignore obj");
+        Directory.CreateDirectory(PathOf("obj"));
+        File.WriteAllText(PathOf("obj/Sample.csproj.nuget.g.props"), "<Project />\n");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(string.Empty, error);
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+    }
+
     [Fact]
     public async Task OutsideAGitRepositoryIsRefusedAndNothingIsTouched()
     {
@@ -184,20 +264,37 @@ public partial class RenameCommitTests : IDisposable
         File.WriteAllText(PathOf("Sample.csproj"), ProjectFile);
         File.WriteAllText(PathOf("Calculator.cs"), CalculatorSource);
         File.WriteAllText(PathOf("Program.cs"), ProgramSource);
+        File.WriteAllText(PathOf("Other.cs"), "class Other { }\n");
         File.WriteAllText(PathOf("Notes.txt"), "committed\n");
         File.WriteAllText(PathOf(".gitignore"), "obj/\nbin/\n");
     }
 
-    async Task CreateRepositoryWithProjectAsync()
+    /// <param name="gitDirectory">The root of the repository, if it is not the directory of the project.</param>
+    async Task CreateRepositoryWithProjectAsync(string? gitDirectory = null)
     {
         WriteProject();
-        await GitAsync("init");
+        await GitAsync("init", gitDirectory ?? this._directory);
         await GitAsync("config", "user.name", "Test");
         await GitAsync("config", "user.email", "test@example.com");
         await GitAsync("config", "commit.gpgsign", "false");
         await GitAsync("config", "core.autocrlf", "false");
         await GitAsync("add", ".");
         await GitAsync("commit", "--message", "Start");
+    }
+
+    /// <summary>Runs the rename, which edits Calculator.cs and Program.cs, and checks that it names <paramref name="file"/> as the obstacle and changes nothing.</summary>
+    async Task AssertRefusedForAsync(string file)
+    {
+        var headBefore = await GitAsync("rev-parse", "HEAD");
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("Refused (uncommitted-changes)", error);
+        Assert.Contains(file, error);
+        Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
+        Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
+        Assert.Equal(headBefore, await GitAsync("rev-parse", "HEAD"));
     }
 
     async Task<string> GitAsync(params string[] arguments)

@@ -43,6 +43,27 @@ public class GitRepository
             : throw new IOException($"`git status` failed: {output.Trim()}");
     }
 
+    /// <summary>Returns every file of the repository that differs from the last commit or is untracked, but not the ignored ones, or throws <see cref="IOException"/> if git can't tell.</summary>
+    public async Task<IReadOnlyList<UncommittedChange>> UncommittedChangesAsync()
+    {
+        // `--show-toplevel` would resolve symbolic links, so its paths could differ from those of the loaded files.
+        var (rootExitCode, pathToRoot) = await RunAsync(this._directory, ["rev-parse", "--show-cdup"], standardInput: null).ConfigureAwait(false);
+        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "-z", "--untracked-files=all", "--no-renames", "--ignore-submodules=none"], standardInput: null).ConfigureAwait(false);
+        if (rootExitCode != 0 || exitCode != 0)
+        {
+            throw new IOException($"`git status` failed: {(rootExitCode != 0 ? pathToRoot : output).Trim()}");
+        }
+
+        var root = Path.Combine(this._directory, pathToRoot.TrimEnd('\r', '\n'));
+
+        // Whatever follows the last terminator is a message of git, not a file.
+        return [.. output.Split('\0')[..^1].Select(entry => new UncommittedChange(
+            Path.GetFullPath(Path.Combine(root, entry[3..])),
+            entry[3..],
+            IsDeleted: entry[..2].Contains('D', StringComparison.Ordinal),
+            IsUntracked: entry[..2] == "??"))];
+    }
+
     /// <summary>Stages <paramref name="files"/> and commits just them, with hooks. Returns git's output when it fails, otherwise null.</summary>
     public async Task<string?> CommitAsync(IReadOnlyList<string> files, string message)
     {
@@ -68,6 +89,7 @@ public class GitRepository
             RedirectStandardInput = standardInput is not null,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
         };
         if (standardInput is not null)
         {
