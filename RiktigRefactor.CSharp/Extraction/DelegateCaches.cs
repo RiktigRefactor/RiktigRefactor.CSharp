@@ -61,7 +61,7 @@ public static class DelegateCaches
         }
 
         var selected = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken).FirstOrDefault(operation => operation is IAnonymousFunctionOperation);
-        var isAnotherOutside = member.DescendantNodes().Any(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax && !plan.Selection.Span.Contains(node.Span) && !node.Span.Contains(plan.Selection.Span));
+        var isAnotherOutside = member.DescendantNodes().Any(node => node is AnonymousFunctionExpressionSyntax or QueryExpressionSyntax or LocalFunctionStatementSyntax && !plan.Selection.Span.Contains(node.Span) && !node.Span.Contains(plan.Selection.Span));
         return selected is not null && isAnotherOutside
             ? Refuse(
                 $"`{Truncate(selected.Syntax)}` is in a generic method, where the compiler keeps the delegates of lambdas in an object for that method alone, which the lambdas outside the selection would no longer share.",

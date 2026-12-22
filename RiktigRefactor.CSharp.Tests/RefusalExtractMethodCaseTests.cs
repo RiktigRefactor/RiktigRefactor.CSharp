@@ -818,4 +818,13 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("struct-mutation-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler makes a lambda of the `select` clause, which shares its target with the other lambda of the method.
+    [Fact]
+    [Spec("C# spec §12.23.3 Query expression translation")]
+    public Task LambdaSharesWithQueryInGenericMethod()
+        => ExtractMethodCase.InDirectory("refuse/lambda-shares-with-query-in-generic-method")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
