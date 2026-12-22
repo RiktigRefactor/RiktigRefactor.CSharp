@@ -353,10 +353,11 @@ public class MoveStaticMemberPlanner
             IEventSymbol @event => [@event.AddMethod, @event.RemoveMethod],
             _ => [],
         };
-        var isSynchronized = methods.Any(method => method is not null && method.MethodImplementationFlags.HasFlag(System.Reflection.MethodImplAttributes.Synchronized));
+        var isSynchronized = methods.OfType<IMethodSymbol>().Any(SynchronizedFunctions.IsSynchronized)
+            || SynchronizedFunctions.AreIn(this._compilation!.GetSemanticModel(this._declaration.SyntaxTree), this._declaration, this._cancellationToken);
         var locksType = this._declaration.DescendantNodes().OfType<LockStatementSyntax>().Any(statement => statement.Expression is TypeOfExpressionSyntax);
         return isSynchronized || locksType
-            ? Refuse(RefusalCodes.LockOnType, "The member locks on its type object, which would change.", this._member.Locations[0], null)
+            ? Refuse(RefusalCodes.LockOnType, "The member locks on its type object, or an object of its type, which would change.", this._member.Locations[0], null)
             : null;
     }
 

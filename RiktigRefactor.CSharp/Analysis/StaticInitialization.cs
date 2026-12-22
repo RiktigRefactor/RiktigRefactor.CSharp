@@ -50,7 +50,7 @@ public static class StaticInitialization
     /// </summary>
     public static bool IsConstant(ISymbol member, ExpressionSyntax initializer, Compilation compilation, CancellationToken cancellationToken)
     {
-        var isThreadStatic = member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.ThreadStaticAttribute");
+        var isThreadStatic = new[] { member, BackingFieldOf(member) }.OfType<ISymbol>().SelectMany(storage => storage.GetAttributes()).Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.ThreadStaticAttribute");
         var model = compilation.GetSemanticModel(initializer.SyntaxTree);
         var value = initializer.Parent is { } clause ? (model.GetOperation(clause, cancellationToken) as ISymbolInitializerOperation)?.Value : null;
         while (value is IConversionOperation { OperatorMethod: null, ConstantValue.HasValue: false } conversion && !conversion.GetConversion().IsInterpolatedString)
@@ -60,4 +60,8 @@ public static class StaticInitialization
 
         return !isThreadStatic && (value is { ConstantValue.HasValue: true } or IDefaultValueOperation);
     }
+
+    /// <summary>The field that the compiler makes for a property, which has the attributes written as `[field: …]`.</summary>
+    static IFieldSymbol? BackingFieldOf(ISymbol member)
+        => member is IPropertySymbol ? member.ContainingType.GetMembers().OfType<IFieldSymbol>().FirstOrDefault(field => SymbolEqualityComparer.Default.Equals(field.AssociatedSymbol, member)) : null;
 }

@@ -511,4 +511,13 @@ public class ReplaceDuplicateMethodCaseTests
             .ExpectRefusal("not-equivalent")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Each local function locks the type it is in.
+    [Fact]
+    [Spec("C# spec §13.13 The lock statement")]
+    public Task SynchronizedLocalFunction()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/synchronized-local-function")
+            .ExpectRefusal("lock-on-type")
+            .NaiveShouldFail()
+            .RunAsync();
 }

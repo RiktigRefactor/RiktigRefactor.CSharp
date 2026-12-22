@@ -73,6 +73,17 @@ public class SharedDelegates(Compilation compilation, MemberDeclarationSyntax mo
             _ => false,
         });
 
+    /// <summary>Compares symbols, because the lambda of a query clause has a parameter for a variable that is declared in another clause.</summary>
     static bool IsDeclaredOutside(ISymbol variable, IAnonymousFunctionOperation lambda)
-        => !variable.DeclaringSyntaxReferences.Any(reference => lambda.Syntax.Span.Contains(reference.Span));
+    {
+        for (var container = variable.ContainingSymbol; container is not null; container = container.ContainingSymbol)
+        {
+            if (SymbolEqualityComparer.Default.Equals(container, lambda.Symbol))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

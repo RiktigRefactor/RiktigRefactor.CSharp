@@ -204,8 +204,8 @@ public static class CallerInfoChanges
     static IEnumerable<IMethodSymbol> MethodsCalledWithoutACall(SemanticModel model, IOperation operation) => operation switch
     {
         IForEachLoopOperation { Syntax: CommonForEachStatementSyntax forEach } => MethodsOfForEach(model.GetForEachStatementInfo(forEach)),
-        IUsingOperation usingStatement => DisposeMethods(model, usingStatement.Syntax.SpanStart, usingStatement.Resources),
-        IUsingDeclarationOperation usingDeclaration => DisposeMethods(model, usingDeclaration.Syntax.SpanStart, usingDeclaration.DeclarationGroup),
+        IUsingOperation usingStatement => DisposeMethods(model, usingStatement.Syntax.SpanStart, usingStatement.Resources, usingStatement.IsAsynchronous),
+        IUsingDeclarationOperation usingDeclaration => DisposeMethods(model, usingDeclaration.Syntax.SpanStart, usingDeclaration.DeclarationGroup, usingDeclaration.IsAsynchronous),
         ISpreadOperation { Operand.Type: { } spread } => EnumeratorMethods(model, operation.Syntax.SpanStart, spread),
         ICollectionExpressionOperation { Type: { } type } collection => MethodsNamed(model, collection.Syntax.SpanStart, type, "Add").Concat(collection.ConstructMethod is { } construct ? [construct] : []),
         _ => [],
@@ -221,12 +221,12 @@ public static class CallerInfoChanges
                 .Concat(MethodsNamed(model, position, getEnumerator.ReturnType, "Dispose"))
                 .Prepend(getEnumerator));
 
-    static IEnumerable<IMethodSymbol> DisposeMethods(SemanticModel model, int position, IOperation resources)
+    static IEnumerable<IMethodSymbol> DisposeMethods(SemanticModel model, int position, IOperation resources, bool isAsynchronous)
     {
         var types = resources is IVariableDeclarationGroupOperation group
             ? group.Declarations.SelectMany(declaration => declaration.Declarators).Select(declarator => (ITypeSymbol?)declarator.Symbol.Type)
             : [resources.Type];
-        return types.OfType<ITypeSymbol>().SelectMany(type => MethodsNamed(model, position, type, "Dispose"));
+        return types.OfType<ITypeSymbol>().SelectMany(type => MethodsNamed(model, position, type, isAsynchronous ? "DisposeAsync" : "Dispose"));
     }
 
     static IEnumerable<IMethodSymbol> MethodsNamed(SemanticModel model, int position, ITypeSymbol type, string name)
