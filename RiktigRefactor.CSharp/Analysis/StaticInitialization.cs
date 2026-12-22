@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -44,6 +45,7 @@ public static class StaticInitialization
 
     /// <summary>
     /// True if nothing can observe when <paramref name="initializer"/> runs: it is a constant, `null` or `default`, converted without calling any code.
+    /// An interpolated string converted to `FormattableString` calls a factory, which the workspace may declare.
     /// The initializer of a <c>[ThreadStatic]</c> field runs only for the thread that initializes the type, so when it runs is observable.
     /// </summary>
     public static bool IsConstant(ISymbol member, ExpressionSyntax initializer, Compilation compilation, CancellationToken cancellationToken)
@@ -51,7 +53,7 @@ public static class StaticInitialization
         var isThreadStatic = member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.ThreadStaticAttribute");
         var model = compilation.GetSemanticModel(initializer.SyntaxTree);
         var value = initializer.Parent is { } clause ? (model.GetOperation(clause, cancellationToken) as ISymbolInitializerOperation)?.Value : null;
-        while (value is IConversionOperation { OperatorMethod: null, ConstantValue.HasValue: false } conversion)
+        while (value is IConversionOperation { OperatorMethod: null, ConstantValue.HasValue: false } conversion && !conversion.GetConversion().IsInterpolatedString)
         {
             value = conversion.Operand;
         }

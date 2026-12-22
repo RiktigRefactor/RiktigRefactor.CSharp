@@ -41,6 +41,7 @@ public class MoveStaticMemberPlanner
     readonly List<(DocumentId Document, TextSpan Span)> _replacedQualifiers = [];
     readonly List<Warning> _warnings = [];
     Compilation? _compilation;
+    RefusalReason? _delegateIdentityChange;
     List<SourcePiece> _createdUsings = [];
     List<SourcePiece> _createdMoved = [];
 
@@ -138,11 +139,11 @@ public class MoveStaticMemberPlanner
     {
         if (this._creation is null)
         {
-            return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, this._warnings, []);
+            return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, this._warnings, [], this._delegateIdentityChange);
         }
 
         var created = this._creation.Document(this._target, this._createdUsings, this._createdMoved);
-        return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, [this._creation.Warning(this._member.Locations[0]), .. this._warnings], [created]);
+        return new MoveStaticMemberPlan(this._member, this._edits, this._replacedQualifiers, [this._creation.Warning(this._member.Locations[0]), .. this._warnings], [created], this._delegateIdentityChange);
     }
 
     static RefusalReason? FindUnmovableMember(ISymbol member, CancellationToken cancellationToken)
@@ -255,7 +256,8 @@ public class MoveStaticMemberPlanner
 
     async Task<RefusalReason?> FindProblemAsync()
     {
-        this._compilation = await this._solution.GetDocument(this._sourceDocument)!.Project.GetCompilationAsync(this._cancellationToken).ConfigureAwait(false);
+        this._compilation = (await this._solution.GetDocument(this._sourceDocument)!.Project.GetCompilationAsync(this._cancellationToken).ConfigureAwait(false))!;
+        this._delegateIdentityChange = new SharedDelegates(this._compilation, this._declaration, this._cancellationToken).FindChange([this._source, this._target]);
         var location = this._member.Locations[0];
         if (SymbolEqualityComparer.Default.Equals(this._source, this._target))
         {
@@ -301,7 +303,25 @@ public class MoveStaticMemberPlanner
             ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
             ?? FindPreprocessorDirectiveInDeclaration()
             ?? FindConditionalCompilationAround()
-            ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false);
+            ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false)
+            ?? await FindConfigurationDependentCodeAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Another configuration can give either type a static constructor, and can give a name that the move writes or moves another meaning, also in the projects that use the member.
+    /// </summary>
+    async Task<RefusalReason?> FindConfigurationDependentCodeAsync()
+    {
+        var project = this._solution.GetDocument(this._sourceDocument)!.Project.Id;
+        foreach (var affected in this._solution.GetProjectDependencyGraph().GetProjectsThatTransitivelyDependOnThisProject(project).Prepend(project))
+        {
+            if (await ConfigurationDependentCode.FindRefusalAsync(this._solution.GetProject(affected)!, "names might mean something else, or a type might be initialized at another time, there", this._cancellationToken).ConfigureAwait(false) is { } refusal)
+            {
+                return refusal;
+            }
+        }
+
+        return null;
     }
 
     RefusalReason? FindNameCollision()

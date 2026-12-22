@@ -21,7 +21,7 @@ var jsonOption = new Option<bool>("--json") { Description = "Print the result as
 var commitMessageOption = new Option<bool>("--commit-message") { Description = "Include the generated commit message: printed after the diff, and as `commit` in the JSON result." };
 var commitOption = new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file has uncommitted changes." };
 var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
-var allowDelegateIdentityChangesOption = new Option<bool>("--allow-delegate-identity-changes") { Description = "Make the change, with a warning at the selection, even if a delegate, or its Target, could be another object than before, though == and Equals give the same answers." };
+var allowDelegateIdentityChangesOption = new Option<bool>("--allow-delegate-identity-changes") { Description = "Make the change, with a warning at the selection or member, even if a delegate, or its Target, could be another object than before, though == and Equals give the same answers." };
 
 var renameCommand = new Command("rename", "Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.")
 {
@@ -116,6 +116,7 @@ var moveStaticMemberCommand = new Command("move-static-member", "Move the static
     widenAccessibilityOption,
     createTargetOption,
     allowCallerInfoChangesOption,
+    allowDelegateIdentityChangesOption,
     applyOption,
     jsonOption,
     commitMessageOption,
@@ -132,6 +133,7 @@ moveStaticMemberCommand.SetAction((parseResult, cancellationToken) => MoveStatic
         parseResult.GetValue(widenAccessibilityOption),
         parseResult.GetValue(createTargetOption),
         parseResult.GetValue(allowCallerInfoChangesOption),
+        parseResult.GetValue(allowDelegateIdentityChangesOption),
         CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,

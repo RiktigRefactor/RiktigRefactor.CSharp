@@ -3,9 +3,9 @@
 namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
-/// Refuses, or lets through with a warning, as <c>allowDelegateIdentityChanges</c> says, the extractions after which only the reference identity of a delegate, or of its <c>Target</c>, could change,
+/// Refuses, or lets through with a warning, as <c>allowDelegateIdentityChanges</c> says, the changes after which only the reference identity of a delegate, or of its <c>Target</c>, could change,
 /// while <c>==</c>, <c>Equals</c> and unsubscribing an event give the same answers as before.
-/// The checks in <see cref="DelegateCaches"/> find these: the delegates they compare were made from the same lambda or method group, so they have the same method, and a <c>Target</c> that is the same object for both, or null.
+/// The checks in <see cref="DelegateCaches"/> and <see cref="MoveStaticMember.SharedDelegates"/> find these: delegates made from the same lambda or method group still have the same method, and a <c>Target</c> that is the same object for both, or null.
 /// </summary>
 public class DelegateIdentityChanges(bool isAllowed)
 {
