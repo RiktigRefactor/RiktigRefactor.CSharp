@@ -1,0 +1,345 @@
+﻿c0-smoke a: accepted
+c0-smoke b: refused, would-introduce-errors
+c0-smoke c: refused, binding-would-change
+c1-anon_unify a: refused, binding-would-change
+c1-anon_unify b: refused, binding-would-change
+c1-awaitforeach_dispose a: refused, binding-would-change
+c1-awaitforeach_dispose b: refused, binding-would-change
+c1-cae_string a: refused, string-names-symbol
+c1-cae_string b: refused, string-names-symbol
+c1-dim_metadata_base a: refused, binding-would-change
+c1-dim_metadata_base b: refused, binding-would-change
+c1-dim_source a: refused, binding-would-change
+c1-dim_source b: refused, binding-would-change
+c1-discard_assign a: refused, binding-would-change
+c1-discard_decon a: refused, binding-would-change
+c1-discard_field a: refused, binding-would-change
+c1-discard_lambda a: refused, would-introduce-errors
+c1-discard_lambda b: refused, binding-would-change
+c1-discard_out a: refused, binding-would-change
+c1-discard_param a: refused, binding-would-change
+c1-dyn_member a: refused, dynamic-access-possible
+c1-dyn_member b: refused, dynamic-access-possible
+c1-dyn_member c: refused, dynamic-access-possible
+c1-dyn_overload a: refused, dynamic-access-possible
+c1-dyn_overload b: refused, dynamic-access-possible
+c1-field_kw a: refused, binding-would-change
+c1-field_kw b: refused, would-introduce-errors
+c1-field_kw c: refused, binding-would-change
+c1-foreach_dispose_refstruct a: refused, binding-would-change
+c1-foreach_dispose_refstruct b: refused, binding-would-change
+c1-foreach_fallback_iface a: refused, binding-would-change
+c1-foreach_fallback_iface b: refused, binding-would-change
+c1-foreach_fallback_iface c: refused, binding-would-change
+c1-ish_arg_string a: refused, would-introduce-errors
+c1-nameof_local a: refused, binding-would-change
+c1-nameof_localfn a: refused, binding-would-change
+c1-nameof_method a: refused, binding-would-change
+c1-partial_iface a: refused, would-introduce-errors
+c1-partial_merge a: refused, binding-would-change
+c1-partial_merge2 a: refused, binding-would-change
+c1-partial_merge_struct a: refused, binding-would-change
+c1-partial_program a: refused, binding-would-change
+c1-reimpl_idisposable a: refused, binding-would-change
+c1-reimpl_idisposable b: refused, binding-would-change
+c1-tuple_inferred a: refused, binding-would-change
+c1-tuple_inferred2 a: refused, would-introduce-errors
+c1-tuple_inferred2 b: refused, would-introduce-errors
+c1-unsafe_accessor a: refused, string-names-symbol
+c1-unsafe_accessor b: refused, string-names-symbol
+c1-value_kw a: accepted
+c1-value_kw b: accepted
+c1-var_type a: refused, would-introduce-errors
+c1-var_type a_2: refused, binding-would-change
+c1-var_type a_3: refused, binding-would-change
+c1-wk_caller a: refused, not-renameable
+c1-wk_caller b: refused, not-renameable
+c1-wk_handler a: refused, not-renameable
+c1-wk_handler b: refused, not-renameable
+c1-wk_lock a: refused, not-renameable
+c1-wk_lock b: refused, not-renameable
+c1-wk_lock c: refused, not-renameable
+c1-wk_orp a: refused, not-renameable
+c1-wk_switchexc a: refused, not-renameable
+c1-wk_switchexc b: refused, not-renameable
+c1-wk_threadstatic a: refused, not-renameable
+c10-at_names a: refused, would-introduce-errors
+c10-at_names b: refused, invalid-identifier
+c10-at_names c: accepted
+c10-at_names d: accepted
+c10-dll_partial b: accepted
+c10-dll_prop_set b: accepted
+c10-experimental_nameof a: refused, would-introduce-errors
+c10-extconf_basic a: refused, binding-would-change
+c10-extconf_basic b: refused, binding-would-change
+c10-extconf_basic c: refused, binding-would-change
+c10-extconf_basic d: accepted
+c10-extconf_delegate_group a: accepted
+c10-extconf_delegate_group b: refused, conflicting-declaration
+c10-extconf_generic_arity a: accepted
+c10-extconf_generic_arity b: accepted
+c10-extconf_inference a: refused, binding-would-change
+c10-extconf_inference b: refused, binding-would-change
+c10-extconf_static_using a: accepted
+c10-extconf_static_using b: accepted
+c10-file_local a: refused, binding-would-change
+c10-file_local b: refused, conflicting-declaration
+c10-records_inherit a: refused, binding-would-change
+c10-records_inherit b: refused, binding-would-change
+c10-records_inherit c: refused, binding-would-change
+c10-tuple_elems a: refused, not-renameable
+c10-tuple_elems b: refused, not-renameable
+c10-tuple_elems c: refused, not-renameable
+c10-tuple_elems d: refused, not-renameable
+c10-ua_accessor b: refused, string-names-symbol
+c11-clr3_matrix a: accepted
+c11-clr3_matrix b: accepted
+c11-clr3_matrix d: accepted
+c11-clr3_matrix e: accepted
+c11-dll_partial2 a: accepted
+c11-dll_partial2 b: accepted
+c11-ua_event b: refused, string-names-symbol
+c11-ua_event c: refused, string-names-symbol
+c11-ua_event d: refused, string-names-symbol
+c13-col_emoji a: accepted
+c13-col_tabs a: accepted
+c13-interp_strings a: accepted
+c13-line_directive a: accepted
+c13-nul_char a: accepted
+c14-async_builder a: refused, would-introduce-errors
+c14-async_builder b: refused, would-introduce-errors
+c14-async_builder c: refused, conflicting-declaration
+c14-async_builder d: refused, would-introduce-errors
+c14-cae_delegate_indexer a: refused, string-names-symbol
+c14-cae_delegate_indexer b: refused, string-names-symbol
+c14-cae_delegate_indexer c: refused, string-names-symbol
+c14-cae_extblock a: refused, binding-would-change
+c14-cae_extblock b: refused, string-names-symbol
+c14-cae_localfn a: refused, string-names-symbol
+c14-cae_localfn b: accepted
+c14-cae_override a: refused, string-names-symbol
+c14-cae_override b: refused, string-names-symbol
+c14-cae_partial a: refused, string-names-symbol
+c14-cae_partial b: refused, string-names-symbol
+c14-cae_primary a: refused, string-names-symbol
+c14-cae_primary b: refused, string-names-symbol
+c14-ish_extblock a: refused, would-introduce-errors
+c14-nameof_other_symbol a: refused, binding-would-change
+c14-nameof_other_symbol b: refused, string-names-symbol
+c15-sc_alias a: accepted
+c15-sc_alias b: refused, would-introduce-errors
+c15-sc_alias c: accepted
+c15-sc_alias d: refused, binding-would-change
+c15-sc_color_color a: accepted
+c15-sc_color_color b: accepted
+c15-sc_color_color c: accepted
+c15-sc_constrained a: accepted
+c15-sc_constrained b: accepted
+c15-sc_constrained c: refused, binding-would-change
+c15-sc_constrained d: refused, conflicting-declaration
+c15-sc_labels_ranges a: refused, would-introduce-errors
+c15-sc_labels_ranges b: refused, would-introduce-errors
+c15-sc_labels_ranges c: accepted
+c15-sc_labels_ranges d: refused, would-introduce-errors
+c15-sc_lambda a: refused, binding-would-change
+c15-sc_lambda b: refused, binding-would-change
+c15-sc_lambda c: refused, binding-would-change
+c15-sc_lambda d: refused, binding-would-change
+c15-sc_lambda e: refused, binding-would-change
+c15-sc_members a: accepted
+c15-sc_members b: accepted
+c15-sc_members c: accepted
+c15-sc_members d: refused, conflicting-declaration
+c15-sc_members e: refused, would-introduce-errors
+c15-sc_members f: accepted
+c15-sc_object_init a: accepted
+c15-sc_object_init b: accepted
+c15-sc_object_init c: accepted
+c15-sc_pattern a: refused, conflicting-declaration
+c15-sc_pattern b: refused, conflicting-declaration
+c15-sc_pattern c: accepted
+c15-sc_pattern d: refused, conflicting-declaration
+c15-sc_primary_ctor a: refused, binding-would-change
+c15-sc_primary_ctor b: refused, binding-would-change
+c15-sc_primary_ctor c: accepted
+c15-sc_primary_ctor d: accepted
+c15-sc_static_virtual a: accepted
+c15-sc_static_virtual b: refused, conflicting-declaration
+c15-sc_static_virtual c: refused, binding-would-change
+c15-sc_static_virtual d: refused, conflicting-declaration
+c15-sc_toplevel a: accepted
+c15-sc_toplevel b: refused, conflicting-declaration
+c15-sc_toplevel c: accepted
+c15-sc_toplevel d: refused, conflicting-declaration
+c15-sc_toplevel e: refused, conflicting-declaration
+c2-anon_generic a: accepted
+c2-anon_inferred a: accepted
+c2-anon_inferred b: accepted
+c2-anon_inferred c: accepted
+c2-anon_inferred d: accepted
+c2-anon_inferred e: accepted
+c2-anon_inferred f: accepted
+c2-anon_inferred2 a: accepted
+c2-anon_inferred2 b: accepted
+c2-anon_inferred2 c: accepted
+c2-attr_strings a: accepted
+c2-attr_strings b: refused, would-introduce-errors
+c2-attr_strings c: accepted
+c2-cs1956 a: accepted
+c2-cs1956 b: accepted
+c2-cs1956_override a: refused, would-introduce-errors
+c2-dllimport_const a: accepted
+c2-dllimport_escape a: accepted
+c2-dllimport_local a: accepted
+c2-generic_static_qual a: accepted
+c2-generic_static_qual b: accepted
+c2-pp_active a: refused, preprocessor-region
+c2-pp_conditional_attr a: accepted
+c2-pp_conditional_attr b: accepted
+c2-pp_conditional_attr c: refused, string-names-symbol
+c2-pp_inactive_new a: refused, conflicting-declaration
+c2-pp_inactive_new_otherfile a: accepted
+c2-pp_inactive_old a: accepted
+c2-pp_inactive_otherfile a: accepted
+c2-pp_unrelated_region a: accepted
+c2-static_qual_nested a: accepted
+c2-static_qual_nested b: accepted
+c3-cae_evade a: refused, string-names-symbol
+c3-cae_evade b: refused, string-names-symbol
+c3-cae_evade c: refused, string-names-symbol
+c3-cae_evade d: refused, string-names-symbol
+c3-cae_to a: refused, string-names-symbol
+c3-cae_to b: refused, string-names-symbol
+c3-cond_nameof_indirect a: refused, string-names-symbol
+c3-cond_nameof_indirect b: refused, string-names-symbol
+c3-dll_nameof_const a: refused, string-names-symbol
+c3-dll_nameof_const b: refused, string-names-symbol
+c3-dll_nameof_lib a: refused, string-names-symbol
+c3-dll_nameof_lib b: refused, string-names-symbol
+c3-dyn_await a: refused, binding-would-change
+c3-dyn_await b: refused, binding-would-change
+c3-dyn_await c: refused, binding-would-change
+c3-dyn_await d: refused, binding-would-change
+c3-dyn_collinit a: refused, binding-would-change
+c3-dyn_escaped_use a: refused, dynamic-access-possible
+c3-dyn_named_static a: refused, dynamic-access-possible
+c3-dyn_named_static b: refused, dynamic-access-possible
+c3-dyn_ops a: accepted
+c3-dyn_ops b: accepted
+c3-dyn_ops c: accepted
+c3-dyn_ops d: accepted
+c3-dyn_zwnj a: refused, invalid-identifier
+c3-dyn_zwnj b: refused, invalid-identifier
+c3-file_order a: accepted
+c3-main_async_sync a: refused, binding-would-change
+c3-main_async_sync b: refused, would-introduce-errors
+c3-main_two a: refused, binding-would-change
+c3-pp_escape_evade a: accepted
+c3-pp_escape_evade b: refused, invalid-identifier
+c3-records_from a: refused, binding-would-change
+c3-records_from b: refused, not-renameable
+c3-records_from c: refused, binding-would-change
+c3-records_from d: refused, binding-would-change
+c3-records_synth a: refused, binding-would-change
+c3-records_synth b: refused, binding-would-change
+c3-records_synth c: refused, binding-would-change
+c3-records_synth d: refused, binding-would-change
+c3-records_synth e: refused, binding-would-change
+c3-records_synth f: refused, binding-would-change
+c3-unsafe_accessor_target a: refused, string-names-symbol
+c3-unsafe_accessor_target b: refused, string-names-symbol
+c3-unsafe_accessor_target c: refused, string-names-symbol
+c3-unsafe_accessor_target d: refused, string-names-symbol
+c5-clr_accessor a: refused, would-introduce-errors
+c5-clr_accessor b: refused, would-introduce-errors
+c5-clr_accessor c: refused, would-introduce-errors
+c5-clr_generic_constraint a: refused, would-introduce-errors
+c5-clr_return a: accepted
+c5-clr_return b: accepted
+c5-clr_static_virtual a: refused, binding-would-change
+c5-coll_args a: refused, would-introduce-errors
+c5-coll_args b: refused, would-introduce-errors
+c5-coll_args c: refused, would-introduce-errors
+c5-compound_ops a: accepted
+c5-compound_ops b: accepted
+c5-ext_block a: refused, binding-would-change
+c5-ext_block b: refused, would-introduce-errors
+c5-ext_block c: refused, would-introduce-errors
+c5-ext_block d: refused, would-introduce-errors
+c5-ext_block e: refused, binding-would-change
+c5-ext_block f: refused, binding-would-change
+c5-ext_block_shadow a: refused, binding-would-change
+c5-ext_block_shadow b: refused, binding-would-change
+c5-ext_block_shadow c: refused, conflicting-declaration
+c5-ext_generic_receiver a: refused, would-introduce-errors
+c5-ext_generic_receiver b: refused, would-introduce-errors
+c5-ext_generic_receiver c: refused, would-introduce-errors
+c5-field_kw_semi a: refused, binding-would-change
+c5-field_kw_semi b: accepted
+c5-field_kw_semi c: refused, would-introduce-errors
+c5-nullcond_assign a: accepted
+c5-nullcond_assign b: accepted
+c5-nullcond_assign c: accepted
+c5-partial_members a: accepted
+c5-partial_members b: accepted
+c5-partial_members c: accepted
+c5-partial_members d: accepted
+c5-polyfill_attr a: refused, not-renameable
+c5-polyfill_attr b: refused, not-renameable
+c5-sys_ns_rename a: refused, not-renameable
+c5-sys_ns_rename2 a: accepted
+c5-sys_ns_rename2 b: accepted
+c5-sys_ns_rename2 c: accepted
+c6-clr2_access a: accepted
+c6-clr2_access b: accepted
+c6-clr2_access c: accepted
+c6-clr2_away a: accepted
+c6-clr2_away b: accepted
+c6-clr2_override a: accepted
+c6-clr2_struct a: accepted
+c7-disp_dynamic a: refused, binding-would-change
+c7-disp_generic_method a: refused, binding-would-change
+c7-disp_generic_subst a: refused, binding-would-change
+c7-disp_generic_subst b: refused, binding-would-change
+c7-disp_in_refreadonly a: refused, binding-would-change
+c7-disp_nint a: refused, binding-would-change
+c7-disp_nullable a: refused, binding-would-change
+c7-disp_override_refout a: accepted
+c7-disp_params a: refused, binding-would-change
+c7-disp_prop_tuple a: refused, would-introduce-errors
+c7-disp_prop_tuple b: refused, binding-would-change
+c7-disp_prop_tuple c: refused, binding-would-change
+c7-disp_refout_iface_rename a: accepted
+c7-disp_refout_in a: accepted
+c7-disp_refout_in b: accepted
+c7-disp_refout_plain a: accepted
+c7-disp_scoped a: refused, binding-would-change
+c7-disp_static_refout a: accepted
+c7-disp_tuple a: refused, would-introduce-errors
+c8-finalize_chain a: refused, not-renameable
+c8-finalize_chain b: refused, not-renameable
+c8-finalize_from a: refused, not-renameable
+c8-h2_add a: refused, binding-would-change
+c8-h2_add b: refused, binding-would-change
+c8-h2_await a: refused, binding-would-change
+c8-h2_await b: refused, binding-would-change
+c8-h2_deconstruct a: refused, binding-would-change
+c8-h2_deconstruct b: refused, binding-would-change
+c8-h2_fixed a: refused, binding-would-change
+c8-h2_fixed b: refused, binding-would-change
+c8-h2_handler a: refused, binding-would-change
+c8-h2_handler b: refused, binding-would-change
+c8-h2_handler c: refused, binding-would-change
+c8-h2_index a: refused, binding-would-change
+c8-h2_index b: refused, binding-would-change
+c8-h2_index c: refused, binding-would-change
+c8-h2_index d: refused, binding-would-change
+c8-h2_query a: refused, binding-would-change
+c8-h2_query b: refused, binding-would-change
+c8-h2_query c: refused, binding-would-change
+c8-h2_spread_count a: refused, binding-would-change
+c8-h2_spread_count b: refused, binding-would-change
+c8-h2_spread_count c: refused, binding-would-change
+c8-h2_using a: refused, binding-would-change
+c8-h2_using b: refused, binding-would-change
+c8-h2_using c: refused, binding-would-change

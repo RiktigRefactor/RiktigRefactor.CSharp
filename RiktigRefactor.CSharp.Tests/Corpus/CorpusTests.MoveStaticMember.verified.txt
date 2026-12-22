@@ -1,0 +1,695 @@
+﻿c01_cursors a: accepted
+c01_cursors aa: refused, not-movable
+c01_cursors ab: accepted
+c01_cursors ac: refused, not-movable
+c01_cursors ad: refused, not-movable
+c01_cursors ae: refused, not-movable
+c01_cursors af: refused, not-movable
+c01_cursors ag: refused, not-movable
+c01_cursors ah: refused, not-movable
+c01_cursors ai: refused, not-movable
+c01_cursors aj: refused, would-introduce-errors
+c01_cursors ak: refused, no-symbol
+c01_cursors al: refused, no-symbol
+c01_cursors am: refused, not-movable
+c01_cursors an: accepted
+c01_cursors ao: refused, initialization-order
+c01_cursors b: refused, not-movable
+c01_cursors c: refused, no-symbol
+c01_cursors d: accepted
+c01_cursors e: refused, no-symbol
+c01_cursors f: accepted
+c01_cursors g: refused, not-movable
+c01_cursors h: refused, initialization-order
+c01_cursors i: refused, no-symbol
+c01_cursors j: refused, not-movable
+c01_cursors k: refused, no-symbol
+c01_cursors l: refused, not-movable
+c01_cursors m: refused, no-symbol
+c01_cursors n: refused, initialization-order
+c01_cursors o: refused, initialization-order
+c01_cursors p: refused, not-movable
+c01_cursors q: refused, not-movable
+c01_cursors r: refused, not-movable
+c01_cursors s: refused, not-movable
+c01_cursors t: refused, initialization-order
+c01_cursors u: refused, not-movable
+c01_cursors v: refused, no-symbol
+c01_cursors w: refused, not-movable
+c01_cursors x: refused, not-movable
+c01_cursors y: refused, not-movable
+c01_cursors z: refused, not-movable
+c02_targets h: refused, invalid-target
+c02_targets h_10: refused, invalid-target
+c02_targets h_11: refused, invalid-target
+c02_targets h_12: refused, invalid-target
+c02_targets h_13: refused, initialization-order
+c02_targets h_14: refused, initialization-order
+c02_targets h_15: refused, invalid-target
+c02_targets h_16: refused, invalid-target
+c02_targets h_17: refused, invalid-target
+c02_targets h_18: refused, invalid-target
+c02_targets h_19: refused, invalid-target
+c02_targets h_20: refused, initialization-order
+c02_targets h_21: refused, initialization-order
+c02_targets h_22: refused, invalid-target
+c02_targets h_23: refused, invalid-target
+c02_targets h_24: refused, invalid-target
+c02_targets h_25: refused, invalid-target
+c02_targets h_26: refused, invalid-target
+c02_targets h_27: refused, invalid-target
+c02_targets h_28: refused, invalid-target
+c02_targets h_29: refused, invalid-target
+c02_targets h_2: refused, invalid-target
+c02_targets h_30: refused, invalid-target
+c02_targets h_31: refused, invalid-target
+c02_targets h_32: refused, initialization-order
+c02_targets h_33: refused, initialization-order
+c02_targets h_34: refused, initialization-order
+c02_targets h_35: refused, initialization-order
+c02_targets h_36: refused, invalid-target
+c02_targets h_37: refused, invalid-target
+c02_targets h_38: refused, invalid-target
+c02_targets h_3: refused, invalid-target
+c02_targets h_4: refused, invalid-target
+c02_targets h_5: refused, invalid-target
+c02_targets h_6: refused, invalid-target
+c02_targets h_7: refused, invalid-target
+c02_targets h_8: refused, invalid-target
+c02_targets h_9: refused, invalid-target
+e01_multiline_strings 1: accepted
+e01_multiline_strings 2: accepted
+e01_multiline_strings 3: accepted
+e01_multiline_strings 4: accepted
+e01_multiline_strings 5: accepted
+e01_multiline_strings 6: accepted
+e02_crlf 1: accepted
+e02_crlf 1_2: accepted
+e02_crlf 2: accepted
+e02_crlf 2_2: accepted
+e02_crlf 3: accepted
+e02_crlf 3_2: refused, conflicting-declaration
+e03_multi_declarator 1: refused, not-movable
+e03_multi_declarator 2: refused, not-movable
+e03_multi_declarator 3: accepted
+e03_multi_declarator 4: refused, not-movable
+e03_multi_declarator 5: refused, not-movable
+e03_multi_declarator 6: refused, not-movable
+e03_multi_declarator 7: refused, not-movable
+e03_multi_declarator 8: accepted
+e03_multi_declarator 9: refused, not-movable
+f3b_formattable_bcl 1: refused, initialization-order
+f3b_formattable_bcl 2: refused, initialization-order
+f3b_formattable_bcl 3: refused, initialization-order
+f3b_formattable_bcl 4: accepted
+h01_dynamic_overload 1: refused, dynamic-access-possible
+h01_dynamic_overload 2: refused, dynamic-access-possible
+h01_dynamic_overload 3: refused, dynamic-access-possible
+h01_dynamic_overload 4: refused, dynamic-access-possible
+h02_dynamic_private 1: refused, unsupported-construct
+h02_dynamic_private 2: refused, unsupported-construct
+h02_dynamic_private 3: refused, unsupported-construct
+h02_dynamic_private 4: refused, unsupported-construct
+h02_dynamic_private 5: refused, unsupported-construct
+h02_dynamic_private 6: refused, unsupported-construct
+h02_dynamic_private 7: refused, unsupported-construct
+h03_private_patterns 10: refused, binding-would-change
+h03_private_patterns 11: accepted
+h03_private_patterns 1: accepted
+h03_private_patterns 2: refused, binding-would-change
+h03_private_patterns 3: refused, binding-would-change
+h03_private_patterns 4: refused, binding-would-change
+h03_private_patterns 5: refused, binding-would-change
+h03_private_patterns 6: refused, would-introduce-errors
+h03_private_patterns 7: refused, would-introduce-errors
+h03_private_patterns 8: refused, would-introduce-errors
+h03_private_patterns 9: refused, binding-would-change
+h04_ext_scope_body 1: refused, binding-would-change
+h04_ext_scope_body 2: refused, binding-would-change
+h04_ext_scope_body 3: refused, binding-would-change
+h04_ext_scope_body 4: refused, would-introduce-errors
+h04_ext_scope_body 5: refused, binding-would-change
+h04_ext_scope_body 6: refused, binding-would-change
+h04_ext_scope_body 7: refused, binding-would-change
+h04_ext_scope_body 8: refused, binding-would-change
+h04_ext_scope_body 9: refused, binding-would-change
+h05_ext_implicit_callers 1: refused, invalid-target
+h05_ext_implicit_callers 2: refused, invalid-target
+h05_ext_implicit_callers 3: refused, invalid-target
+h05_ext_implicit_callers 4: refused, invalid-target
+h05_ext_implicit_callers 5: refused, invalid-target
+h05_ext_implicit_callers 6: refused, binding-would-change
+h05_ext_implicit_callers 7: refused, invalid-target
+h05_ext_implicit_callers 8: refused, invalid-target
+h06_caller_arg 1: refused, caller-info
+h06_caller_arg 2: refused, caller-info
+h06_caller_arg 3: refused, caller-info
+h06_caller_arg 4: refused, caller-info
+h06_caller_arg 5: refused, caller-info
+h06_caller_arg 6: refused, caller-info
+h06_caller_arg 7: refused, caller-info
+h06_caller_arg 8: refused, caller-info
+h07_skiplocals 1: refused, invalid-target
+h07_skiplocals 2: refused, invalid-target
+h07_skiplocals 3: refused, invalid-target
+h08_string_names 1: refused, implicit-reference
+h08_string_names 2: refused, string-names-symbol
+h08_string_names 3: refused, string-names-symbol
+h08_string_names 4: refused, string-names-symbol
+h08_string_names 5: accepted
+h08_string_names 6: refused, would-introduce-errors
+h10_lambda_target 3: accepted
+h11_module_init 1: refused, not-movable
+h11_module_init 2: refused, not-movable
+h11_module_init 3: refused, not-movable
+h12_static_virtual 1: refused, binding-would-change
+h12_static_virtual 1_2: refused, binding-would-change
+h12_static_virtual 1_3: refused, binding-would-change
+h12_static_virtual 2: refused, binding-would-change
+h12_static_virtual 3: refused, binding-would-change
+h12_static_virtual 4: refused, binding-would-change
+h12_static_virtual 5: accepted
+i01_partial_cctor 1: refused, initialization-order
+i01_partial_cctor 1_2: refused, initialization-order
+i01_partial_cctor 2: refused, initialization-order
+i01_partial_cctor 3: refused, initialization-order
+i01_partial_cctor 4: refused, initialization-order
+i01_partial_cctor 5: refused, initialization-order
+i01_partial_cctor 6: accepted
+i02_storage 10: refused, initialization-order
+i02_storage 11: refused, binding-would-change
+i02_storage 12: refused, initialization-order
+i02_storage 13: refused, inaccessible
+i02_storage 1: refused, initialization-order
+i02_storage 2: refused, initialization-order
+i02_storage 3: refused, initialization-order
+i02_storage 4: refused, initialization-order
+i02_storage 5: refused, initialization-order
+i02_storage 6: refused, initialization-order
+i02_storage 7: refused, initialization-order
+i02_storage 8: refused, initialization-order
+i02_storage 9: refused, initialization-order
+i03_d10_c 1: accepted
+i03_d10_s 1: refused, initialization-order
+i03_d10_t 1: refused, initialization-order
+i03_e17_c 1: accepted
+i03_e17_s 1: accepted
+i03_e17_t 1: accepted
+i03_e6_c 1: accepted
+i03_e6_s 1: refused, initialization-order
+i03_e6_t 1: refused, initialization-order
+i03_f21_c 1: accepted
+i03_f21_s 1: refused, initialization-order
+i03_f21_t 1: refused, initialization-order
+i03_f8_c 1: accepted
+i03_f8_s 1: refused, initialization-order
+i03_f8_t 1: refused, initialization-order
+i03_f9_c 1: accepted
+i03_f9_s 1: refused, initialization-order
+i03_f9_t 1: refused, initialization-order
+i03_k11_c 1: accepted
+i03_k11_s 1: accepted
+i03_k11_t 1: accepted
+i03_k20_c 1: accepted
+i03_k20_s 1: accepted
+i03_k20_t 1: accepted
+i03_m18_c 1: accepted
+i03_m18_s 1: accepted
+i03_m18_t 1: accepted
+i03_m19_c 1: accepted
+i03_m19_s 1: accepted
+i03_m19_t 1: accepted
+i03_p12_c 1: accepted
+i03_p12_s 1: refused, initialization-order
+i03_p12_t 1: refused, initialization-order
+i03_p15_c 1: accepted
+i03_p15_s 1: accepted
+i03_p15_t 1: accepted
+i03_p16_c 1: accepted
+i03_p16_s 1: accepted
+i03_p16_t 1: accepted
+i03_p1_c 1: accepted
+i03_p1_s 1: refused, initialization-order
+i03_p1_t 1: refused, initialization-order
+i03_p2_c 1: accepted
+i03_p2_s 1: refused, initialization-order
+i03_p2_t 1: refused, initialization-order
+i03_p3_c 1: accepted
+i03_p3_s 1: refused, initialization-order
+i03_p3_t 1: refused, initialization-order
+i03_p4_c 1: accepted
+i03_p4_s 1: refused, initialization-order
+i03_p4_t 1: refused, initialization-order
+i03_p5_c 1: accepted
+i03_p5_s 1: refused, initialization-order
+i03_p5_t 1: refused, initialization-order
+i03_p7_c 1: accepted
+i03_p7_s 1: refused, initialization-order
+i03_p7_t 1: refused, initialization-order
+i4_cmp_m 1: accepted
+i4_cmp_s 1: accepted
+i4_cmp_t 1: accepted
+i4_coll_empty_m 1: refused, initialization-order
+i4_coll_empty_s 1: refused, initialization-order
+i4_coll_empty_t 1: refused, initialization-order
+i4_coll_foo_m 1: refused, initialization-order
+i4_coll_foo_s 1: refused, initialization-order
+i4_coll_foo_t 1: refused, initialization-order
+i4_conv_bool_m 1: refused, initialization-order
+i4_conv_bool_s 1: refused, initialization-order
+i4_conv_bool_t 1: refused, initialization-order
+i4_conv_cast_m 1: refused, initialization-order
+i4_conv_cast_s 1: refused, initialization-order
+i4_conv_cast_t 1: refused, initialization-order
+i4_conv_char_m 1: refused, initialization-order
+i4_conv_char_s 1: refused, initialization-order
+i4_conv_char_t 1: refused, initialization-order
+i4_conv_checked_m 1: refused, initialization-order
+i4_conv_checked_s 1: refused, initialization-order
+i4_conv_checked_t 1: refused, initialization-order
+i4_conv_classnull_m 1: accepted
+i4_conv_classnull_s 1: accepted
+i4_conv_classnull_t 1: accepted
+i4_conv_cls_m 1: refused, initialization-order
+i4_conv_cls_s 1: refused, initialization-order
+i4_conv_cls_t 1: refused, initialization-order
+i4_conv_cond_m 1: refused, initialization-order
+i4_conv_cond_s 1: refused, initialization-order
+i4_conv_cond_t 1: refused, initialization-order
+i4_conv_const_fld_m 1: refused, initialization-order
+i4_conv_const_fld_s 1: refused, initialization-order
+i4_conv_const_m 1: refused, initialization-order
+i4_conv_const_s 1: refused, initialization-order
+i4_conv_const_t 1: refused, initialization-order
+i4_conv_default_int_m 1: refused, initialization-order
+i4_conv_default_int_s 1: refused, initialization-order
+i4_conv_default_int_t 1: refused, initialization-order
+i4_conv_default_lit_m 1: refused, binding-would-change
+i4_conv_default_lit_s 1: refused, binding-would-change
+i4_conv_default_lit_t 1: refused, binding-would-change
+i4_conv_enum_m 1: refused, initialization-order
+i4_conv_enum_s 1: refused, initialization-order
+i4_conv_enum_t 1: refused, initialization-order
+i4_conv_int_m 1: refused, initialization-order
+i4_conv_int_s 1: refused, initialization-order
+i4_conv_int_t 1: refused, initialization-order
+i4_conv_lifted_m 1: refused, initialization-order
+i4_conv_lifted_s 1: refused, initialization-order
+i4_conv_lifted_t 1: refused, initialization-order
+i4_conv_long_m 1: refused, initialization-order
+i4_conv_long_s 1: refused, initialization-order
+i4_conv_long_t 1: refused, initialization-order
+i4_conv_neg_m 1: refused, initialization-order
+i4_conv_neg_s 1: refused, initialization-order
+i4_conv_neg_t 1: refused, initialization-order
+i4_conv_null_m 1: refused, initialization-order
+i4_conv_null_s 1: refused, initialization-order
+i4_conv_null_t 1: refused, initialization-order
+i4_conv_nullable_m 1: refused, initialization-order
+i4_conv_nullable_null_m 1: refused, binding-would-change
+i4_conv_nullable_null_s 1: refused, binding-would-change
+i4_conv_nullable_null_t 1: refused, binding-would-change
+i4_conv_nullable_s 1: refused, initialization-order
+i4_conv_nullable_t 1: refused, initialization-order
+i4_conv_obj_m 1: refused, initialization-order
+i4_conv_obj_s 1: refused, initialization-order
+i4_conv_obj_t 1: refused, initialization-order
+i4_conv_paren_m 1: refused, initialization-order
+i4_conv_paren_s 1: refused, initialization-order
+i4_conv_paren_t 1: refused, initialization-order
+i4_conv_ptr_m 1: refused, initialization-order
+i4_conv_ptr_s 1: refused, initialization-order
+i4_conv_ptr_t 1: refused, initialization-order
+i4_conv_str_m 1: refused, initialization-order
+i4_conv_str_s 1: refused, initialization-order
+i4_conv_str_t 1: refused, initialization-order
+i4_conv_suppress_m 1: refused, initialization-order
+i4_conv_suppress_s 1: refused, initialization-order
+i4_conv_suppress_t 1: refused, initialization-order
+i4_conv_switch_m 1: refused, initialization-order
+i4_conv_switch_s 1: refused, initialization-order
+i4_conv_switch_t 1: refused, initialization-order
+i4_dec_m 1: accepted
+i4_dec_s 1: accepted
+i4_dec_t 1: accepted
+i4_default_struct_m 1: refused, binding-would-change
+i4_default_struct_s 1: refused, binding-would-change
+i4_default_struct_t 1: refused, binding-would-change
+i4_dyn_m 1: refused, unsupported-construct
+i4_dyn_s 1: accepted
+i4_dyn_t 1: accepted
+i4_en_cast_m 1: accepted
+i4_en_cast_s 1: accepted
+i4_en_cast_t 1: accepted
+i4_fmt_m 1: accepted
+i4_fmt_s 1: accepted
+i4_fmt_t 1: accepted
+i4_handler_m 1: refused, initialization-order
+i4_handler_s 1: refused, initialization-order
+i4_handler_t 1: refused, initialization-order
+i4_i128_m 1: refused, initialization-order
+i4_i128_s 1: refused, initialization-order
+i4_i128_t 1: refused, initialization-order
+i4_idx_int_m 1: refused, initialization-order
+i4_idx_int_s 1: refused, initialization-order
+i4_idx_int_t 1: refused, initialization-order
+i4_idx_m 1: refused, initialization-order
+i4_idx_s 1: refused, initialization-order
+i4_idx_t 1: refused, initialization-order
+i4_interp_const_m 1: accepted
+i4_interp_const_s 1: accepted
+i4_interp_const_t 1: accepted
+i4_interp_obj_m 1: accepted
+i4_interp_obj_s 1: accepted
+i4_interp_obj_t 1: accepted
+i4_lam_m 1: accepted
+i4_lam_s 1: accepted
+i4_lam_t 1: accepted
+i4_nameof_m 1: refused, unsupported-construct
+i4_nameof_s 1: accepted
+i4_nameof_t 1: accepted
+i4_new_struct_m 1: refused, initialization-order
+i4_new_struct_s 1: refused, initialization-order
+i4_new_struct_t 1: refused, initialization-order
+i4_new_tt_m 1: refused, initialization-order
+i4_new_tt_s 1: refused, initialization-order
+i4_new_tt_t 1: refused, initialization-order
+i4_nint_m 1: accepted
+i4_nint_s 1: accepted
+i4_nint_t 1: accepted
+i4_sizeof_m 1: accepted
+i4_sizeof_s 1: accepted
+i4_sizeof_t 1: accepted
+i4_str_concat_conv_m 1: refused, initialization-order
+i4_str_concat_conv_s 1: refused, initialization-order
+i4_str_concat_conv_t 1: refused, initialization-order
+i4_tuple_m 1: refused, initialization-order
+i4_tuple_s 1: refused, initialization-order
+i4_tuple_t 1: refused, initialization-order
+i4_typeof_m 1: refused, initialization-order
+i4_typeof_s 1: refused, initialization-order
+i4_typeof_t 1: refused, initialization-order
+i4_u8_m 1: refused, initialization-order
+i4_u8_s 1: refused, initialization-order
+i4_u8_t 1: refused, initialization-order
+i4_usercheck_m 1: refused, initialization-order
+i4_usercheck_s 1: refused, initialization-order
+i4_usercheck_t 1: refused, initialization-order
+i4_with_expr_m 1: refused, initialization-order
+i4_with_expr_s 1: refused, initialization-order
+i4_with_expr_t 1: refused, initialization-order
+i6_00 1: accepted
+i6_01 1: refused, initialization-order
+i6_02 1: refused, binding-would-change
+i6_03 1: refused, initialization-order
+i6_04 1: refused, initialization-order
+i6_05 1: accepted
+i6_06 1: accepted
+i6_07 1: accepted
+i6_08 1: accepted
+i6_09 1: accepted
+i6_10 1: accepted
+i6_11 1: accepted
+i6_12 1: accepted
+i6_13 1: accepted
+i6_14 1: accepted
+i6_15 1: accepted
+i6_16 1: accepted
+i6_17 1: refused, initialization-order
+i6_18 1: refused, binding-would-change
+i6_19 1: refused, binding-would-change
+i6_20 1: accepted
+i6_21 1: accepted
+i6_22 1: refused, binding-would-change
+i6_23 1: refused, binding-would-change
+i6_24 1: accepted
+i6_25 1: accepted
+i6_26 1: accepted
+i6_27 1: refused, initialization-order
+i6_28 1: refused, initialization-order
+i6_29 1: refused, initialization-order
+i6_30 1: accepted
+i6_31 1: accepted
+i6_32 1: accepted
+i6_33 1: accepted
+i6_34 1: accepted
+i6_35 1: accepted
+i6_36 1: accepted
+i6_37 1: accepted
+i6_38 1: accepted
+i6_39 1: accepted
+i6_40 1: accepted
+i6_41 1: accepted
+i6_42 1: accepted
+i6_43 1: accepted
+i6_44 1: accepted
+i6_45 1: accepted
+i6_46 1: accepted
+i6_47 1: accepted
+i6_48 1: accepted
+i6_49 1: refused, initialization-order
+i6_50 1: accepted
+i6_51 1: accepted
+i6_52 1: accepted
+i6_53 1: refused, initialization-order
+i6_54 1: accepted
+i6_55 1: refused, initialization-order
+i6_56 1: refused, binding-would-change
+i6_57 1: accepted
+i6_58 1: accepted
+i7_array_s 1: refused, initialization-order
+i7_array_t 1: refused, initialization-order
+i7_cctor_other_file_s 1: refused, initialization-order
+i7_cctor_other_file_t 1: refused, initialization-order
+i7_event_init_s 1: refused, initialization-order
+i7_event_init_t 1: refused, initialization-order
+i7_lazy_s 1: refused, initialization-order
+i7_lazy_t 1: refused, initialization-order
+i7_multi_decl_s 1: refused, initialization-order
+i7_multi_decl_t 1: refused, initialization-order
+i7_obj_s 1: refused, initialization-order
+i7_obj_t 1: refused, initialization-order
+i7_partial_other_file_s 1: refused, initialization-order
+i7_partial_other_file_t 1: refused, initialization-order
+i7_prop_init_s 1: refused, initialization-order
+i7_prop_init_t 1: refused, initialization-order
+i7_readonly_struct_s 1: refused, initialization-order
+i7_readonly_struct_t 1: refused, initialization-order
+i7_reads_moved_s 1: refused, initialization-order
+i7_record_s 1: refused, initialization-order
+i7_record_t 1: refused, initialization-order
+i7_semi_auto_s 1: refused, initialization-order
+i7_semi_auto_t 1: refused, initialization-order
+i7_string_concat_s 1: accepted
+i7_string_concat_t 1: accepted
+i7_struct_s 1: refused, initialization-order
+i7_struct_t 1: refused, initialization-order
+i7_threadstatic_s 1: refused, initialization-order
+i7_threadstatic_t 1: refused, initialization-order
+init01 1: accepted
+init01 1_2: refused, initialization-order
+init01 1_3: accepted
+init01 2: refused, inaccessible
+init01 3: accepted
+init01 3_2: refused, initialization-order
+j01_interface_source 1: refused, not-movable
+j01_interface_source 2: refused, not-movable
+j01_interface_source 3: refused, not-movable
+j01_interface_source 4: refused, not-movable
+j01_interface_source 5: refused, not-movable
+k01_discard_nameof 1: refused, binding-would-change
+k01_discard_nameof 2: refused, binding-would-change
+k01_discard_nameof 3: accepted
+k01_discard_nameof 4: refused, binding-would-change
+k01_discard_nameof 5: refused, inaccessible
+k01_discard_nameof 6: accepted
+k01_discard_nameof 7: accepted
+k01_discard_nameof 8: accepted
+k02_synchronized 10: refused, lock-on-type
+k02_synchronized 1: refused, lock-on-type
+k02_synchronized 2: refused, lock-on-type
+k02_synchronized 3: refused, lock-on-type
+k02_synchronized 4: refused, lock-on-type
+k02_synchronized 5: refused, lock-on-type
+k02_synchronized 6: refused, lock-on-type
+k02_synchronized 7: refused, lock-on-type
+k02_synchronized 8: refused, lock-on-type
+k02_synchronized 9: refused, lock-on-type
+k03_line_callerfile 1: refused, preprocessor-region
+k03_line_callerfile 2: accepted
+k03_line_callerfile 3: refused, caller-info
+k03_line_callerfile 4: accepted
+k03_line_callerfile 5: accepted
+k04_outer_attrs 1: refused, invalid-target
+k04_outer_attrs 1_2: refused, invalid-target
+k04_outer_attrs 2: accepted
+k04_outer_attrs 3: refused, would-introduce-errors
+k05_generic_target 1: refused, invalid-target
+k05_generic_target 1_2: refused, invalid-target
+k05_generic_target 2: refused, invalid-target
+k05_generic_target 3: refused, generic-type
+k05_generic_target 4: refused, generic-type
+k05_generic_target 5: refused, generic-type
+k05_generic_target 6: refused, generic-type
+k06_static_pattern_names 10: accepted
+k06_static_pattern_names 1: accepted
+k06_static_pattern_names 2: accepted
+k06_static_pattern_names 3: accepted
+k06_static_pattern_names 4: accepted
+k06_static_pattern_names 5: accepted
+k06_static_pattern_names 6: accepted
+k06_static_pattern_names 7: accepted
+k06_static_pattern_names 8: accepted
+k06_static_pattern_names 9: accepted
+k07_base_implements_static_virtual 1: refused, binding-would-change
+k07_base_implements_static_virtual 2: refused, binding-would-change
+k07_base_implements_static_virtual 3: refused, would-introduce-errors
+k08_using_added_target_file 1: refused, binding-would-change
+k08_using_added_target_file 2: refused, binding-would-change
+k08_using_added_target_file 3: refused, binding-would-change
+k09_using_added_caller_file 1: refused, would-introduce-errors
+k09_using_added_caller_file 2: accepted
+k11_delegate_cache 2: refused, would-introduce-errors
+k12_attr_callerinfo 1: refused, caller-info
+k12_attr_callerinfo 1_2: accepted
+k12_attr_callerinfo 2: refused, caller-info
+k12_attr_callerinfo 3: refused, caller-info
+k12_attr_callerinfo 4: refused, caller-info
+m01_toplevel 1: accepted
+m01_toplevel 2: accepted
+m01_toplevel 3: accepted
+m01_toplevel 4: accepted
+m02_global_usings 1: accepted
+m02_global_usings 2: accepted
+m02_global_usings 3: refused, would-introduce-errors
+m02_global_usings 4: accepted
+m03_file_local 1: accepted
+m03_file_local 2: refused, would-introduce-errors
+m03_file_local 3: refused, binding-would-change
+m03_file_local 4: refused, would-introduce-errors
+n01_target_name_hidden 1: accepted
+n01_target_name_hidden 2: accepted
+n01_target_name_hidden 3: accepted
+n01_target_name_hidden 4: accepted
+n01_target_name_hidden 5: accepted
+n01_target_name_hidden 6: accepted
+n01_target_name_hidden 7: accepted
+n02_body_names 10: refused, binding-would-change
+n02_body_names 11: refused, would-introduce-errors
+n02_body_names 1: refused, would-introduce-errors
+n02_body_names 2: refused, binding-would-change
+n02_body_names 3: refused, would-introduce-errors
+n02_body_names 4: refused, would-introduce-errors
+n02_body_names 5: refused, unsupported-construct
+n02_body_names 6: refused, binding-would-change
+n02_body_names 7: accepted
+n02_body_names 8: refused, would-introduce-errors
+n02_body_names 9: refused, binding-would-change
+n03_callers 1: refused, binding-would-change
+n03_callers 2: accepted
+n03_callers 3: accepted
+n03_callers 4: accepted
+n04_overloads_target 10: refused, binding-would-change
+n04_overloads_target 1: refused, binding-would-change
+n04_overloads_target 2: refused, binding-would-change
+n04_overloads_target 3: refused, binding-would-change
+n04_overloads_target 4: refused, binding-would-change
+n04_overloads_target 5: refused, binding-would-change
+n04_overloads_target 6: refused, binding-would-change
+n04_overloads_target 7: accepted
+n04_overloads_target 8: refused, binding-would-change
+n04_overloads_target 9: accepted
+n05_subtype_hide 1: refused, binding-would-change
+n05_subtype_hide 2: refused, binding-would-change
+n05_subtype_hide 3: refused, binding-would-change
+n05_subtype_hide 4: accepted
+n05_subtype_hide 5: refused, invalid-target
+n06_weird_targets 1: refused, invalid-target
+n06_weird_targets 1_10: refused, invalid-target
+n06_weird_targets 1_11: refused, invalid-target
+n06_weird_targets 1_12: refused, invalid-target
+n06_weird_targets 1_13: refused, invalid-target
+n06_weird_targets 1_14: accepted
+n06_weird_targets 1_15: refused, conflicting-declaration
+n06_weird_targets 1_16: refused, invalid-target
+n06_weird_targets 1_17: accepted
+n06_weird_targets 1_18: refused, invalid-target
+n06_weird_targets 1_19: accepted
+n06_weird_targets 1_20: accepted
+n06_weird_targets 1_2: refused, invalid-target
+n06_weird_targets 1_3: refused, invalid-target
+n06_weird_targets 1_4: refused, invalid-target
+n06_weird_targets 1_5: refused, invalid-target
+n06_weird_targets 1_6: refused, invalid-target
+n06_weird_targets 1_7: accepted
+n06_weird_targets 1_8: refused, invalid-target
+n06_weird_targets 1_9: refused, invalid-target
+n06_weird_targets 2: accepted
+p05b_create_target 1: accepted
+p05b_create_target 1_10: accepted
+p05b_create_target 1_11: refused, invalid-target
+p05b_create_target 1_12: refused, invalid-identifier
+p05b_create_target 1_13: refused, invalid-identifier
+p05b_create_target 1_14: refused, invalid-target
+p05b_create_target 1_15: accepted
+p05b_create_target 1_2: accepted
+p05b_create_target 1_3: refused, would-introduce-errors
+p05b_create_target 1_4: refused, conflicting-declaration
+p05b_create_target 1_5: refused, binding-would-change
+p05b_create_target 1_6: refused, target-file-exists
+p05b_create_target 1_7: refused, invalid-target
+p05b_create_target 1_8: refused, conflicting-declaration
+p05b_create_target 1_9: refused, invalid-target
+p05b_create_target 2: accepted
+p05b_create_target 2_2: refused, would-introduce-errors
+p05b_create_target 3: refused, would-introduce-errors
+p05b_create_target 4: refused, would-introduce-errors
+p05b_create_target 5: accepted
+w01_widen_implicit 10: refused, dynamic-access-possible
+w01_widen_implicit 11: refused, inaccessible
+w01_widen_implicit 12: accepted
+w01_widen_implicit 1: refused, inaccessible
+w01_widen_implicit 2: refused, inaccessible
+w01_widen_implicit 3: refused, inaccessible
+w01_widen_implicit 4: refused, binding-would-change
+w01_widen_implicit 5: refused, binding-would-change
+w01_widen_implicit 6: refused, inaccessible
+w01_widen_implicit 7: refused, inaccessible
+w01_widen_implicit 8: refused, inaccessible
+w01_widen_implicit 9: refused, binding-would-change
+w02_widen_misc 1: refused, binding-would-change
+w02_widen_misc 2: refused, inaccessible
+w02_widen_misc 3: refused, inaccessible
+w02_widen_misc 4: accepted
+w02_widen_misc 5: accepted
+w02_widen_misc 6: refused, binding-would-change
+w02_widen_misc 7: accepted
+x01_extension_blocks 1: refused, not-movable
+x01_extension_blocks 2: refused, not-movable
+x01_extension_blocks 3: refused, not-movable
+x01_extension_blocks 4: refused, not-movable
+x01_extension_blocks 5: accepted
+x01_extension_blocks 6: accepted
+x01_extension_blocks 7: accepted
+x01_extension_blocks 8: accepted
+x01_extension_blocks 9: refused, conflicting-declaration
+x02_misc_csharp14 1: accepted
+x02_misc_csharp14 2: refused, inaccessible
+x02_misc_csharp14 3: accepted
+x02_misc_csharp14 4: refused, unsupported-construct
+x02_misc_csharp14 5: accepted
+x02_misc_csharp14 6: accepted
+x02_misc_csharp14 7: accepted
+x02_misc_csharp14 8: accepted
+x02_misc_csharp14 9: accepted
+x03_query_names 10: refused, binding-would-change
+x03_query_names 11: refused, invalid-target
+x03_query_names 1: refused, invalid-target
+x03_query_names 2: refused, invalid-target
+x03_query_names 3: refused, invalid-target
+x03_query_names 4: refused, invalid-target
+x03_query_names 5: refused, invalid-target
+x03_query_names 6: refused, invalid-target
+x03_query_names 7: refused, invalid-target
+x03_query_names 8: refused, invalid-target
+x03_query_names 9: refused, invalid-target

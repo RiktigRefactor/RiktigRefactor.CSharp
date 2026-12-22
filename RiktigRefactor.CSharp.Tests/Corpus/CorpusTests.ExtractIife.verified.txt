@@ -1,0 +1,960 @@
+﻿b1-assoc_sel a: refused, invalid-selection
+b1-assoc_sel b: refused, invalid-selection
+b1-assoc_sel c: refused, invalid-selection
+b1-assoc_sel d: refused, invalid-selection
+b1-assoc_sel e: refused, invalid-selection
+b1-assoc_sel f: accepted
+b1-assoc_sel g: accepted
+b1-assoc_sel h: refused, unsupported-construct
+b1-assoc_sel i: refused, invalid-selection
+b1-assoc_sel j: refused, invalid-selection
+b1-assoc_sel k: refused, invalid-selection
+b1-assoc_sel l: refused, invalid-selection
+b1-assoc_sel m: refused, invalid-selection
+b1-assoc_sel n: refused, invalid-selection
+b1-assoc_sel o: refused, invalid-selection
+b1-assoc_sel p: refused, invalid-selection
+b1-assoc_sel q: refused, invalid-selection
+b1-assoc_sel r: refused, invalid-selection
+b1-assoc_sel s: accepted
+b1-assoc_sel t: accepted
+b1-assoc_sel u: refused, invalid-selection
+b1-const_ops a: refused, target-typed-expression
+b1-const_ops b: refused, target-typed-expression
+b1-const_ops c: refused, target-typed-expression
+b1-const_ops d: refused, target-typed-expression
+b1-const_ops e: refused, target-typed-expression
+b1-const_ops f: refused, target-typed-expression
+b1-const_ops g: refused, invalid-selection
+b1-const_ops h: refused, target-typed-expression
+b1-const_ops i: refused, target-typed-expression
+b1-const_ops j: refused, target-typed-expression
+b1-const_ops k: refused, target-typed-expression
+b1-const_ops l: refused, target-typed-expression
+b1-const_ops m: refused, target-typed-expression
+b1-const_ops n: refused, target-typed-expression
+b1-const_ops p: refused, target-typed-expression
+b1-const_ops q: refused, target-typed-expression
+b1-const_ops r: refused, target-typed-expression
+b1-const_ops s: refused, target-typed-expression
+b1-const_ops t: refused, target-typed-expression
+b1-const_ops u: refused, selection-is-variable
+b1-const_ops v: refused, target-typed-expression
+b1-const_ops w: accepted
+b1-const_ops x: refused, target-typed-expression
+b1-const_ops y: refused, selection-is-variable
+b1-const_ops z: refused, target-typed-expression
+b1-ctor_readonly e: refused, would-introduce-errors
+b1-ctor_readonly g: refused, would-introduce-errors
+b1-ctor_readonly i: refused, struct-mutation-possible
+b1-ctor_readonly p: refused, would-introduce-errors
+b1-ctor_readonly s: refused, struct-mutation-possible
+b1-ctor_readonly sel: refused, struct-mutation-possible
+b1-generic_struct_mut a: refused, struct-mutation-possible
+b1-generic_struct_mut b: refused, struct-mutation-possible
+b1-generic_struct_mut c: refused, struct-mutation-possible
+b1-generic_struct_mut d: refused, struct-mutation-possible
+b1-generic_struct_mut e: refused, struct-mutation-possible
+b1-generic_struct_mut f: refused, struct-mutation-possible
+b1-generic_struct_mut g: refused, struct-mutation-possible
+b1-generic_struct_mut h: accepted
+b1-generic_struct_mut sel: refused, struct-mutation-possible
+b1-in_param a: refused, ref-or-pointer-across-boundary
+b1-in_param b: refused, ref-or-pointer-across-boundary
+b1-in_param o: refused, ref-or-pointer-across-boundary
+b1-in_param r: refused, struct-this
+b1-in_param sel: refused, ref-or-pointer-across-boundary
+b1-localfn_alias b: refused, captured-variable
+b1-localfn_alias c: refused, captured-variable
+b1-localfn_alias d: refused, captured-variable
+b1-localfn_alias e: refused, captured-variable
+b1-localfn_alias f: refused, captured-variable
+b1-localfn_alias sel: refused, captured-variable
+b1-primctor_alias sel: refused, captured-variable
+b1-primctor_alias t: refused, captured-variable
+b1-primctor_alias w: refused, captured-variable
+b1-ref_inside a: refused, ref-or-pointer-across-boundary
+b1-ref_inside b: refused, ref-or-pointer-across-boundary
+b1-ref_inside c: refused, ref-or-pointer-across-boundary
+b1-ref_inside d: refused, ref-or-pointer-across-boundary
+b1-ref_inside e: refused, ref-or-pointer-across-boundary
+b1-ref_inside f: refused, ref-or-pointer-across-boundary
+b1-ref_inside g: refused, ref-or-pointer-across-boundary
+b1-ref_inside h: refused, ref-or-pointer-across-boundary
+b1-ref_inside i: refused, ref-or-pointer-across-boundary
+b1-ref_inside j: refused, ref-or-pointer-across-boundary
+b1-ref_inside k: refused, ref-or-pointer-across-boundary
+b1-ref_inside l: refused, expression-writes-variable
+b1-ref_inside m: refused, expression-writes-variable
+b1-ref_inside n: refused, expression-writes-variable
+b1-ref_inside o: refused, ref-or-pointer-across-boundary
+b1-struct_local_mut a: refused, expression-writes-variable
+b1-struct_local_mut b: refused, expression-writes-variable
+b1-struct_local_mut c: refused, expression-writes-variable
+b1-struct_local_mut d: refused, struct-mutation-possible
+b1-struct_local_mut e: refused, struct-mutation-possible
+b1-struct_local_mut f: refused, struct-mutation-possible
+b1-struct_local_mut g: accepted
+b1-struct_local_mut h: accepted
+b1-struct_local_mut i: refused, struct-mutation-possible
+b1-struct_local_mut j: refused, struct-mutation-possible
+b1-struct_local_mut k: accepted
+b1-struct_local_mut l: accepted
+b1-struct_local_mut m: refused, expression-writes-variable
+b1-struct_local_mut n: accepted
+b1-struct_local_mut o: accepted
+b1-struct_local_mut p: refused, struct-mutation-possible
+b1-struct_local_mut q: accepted
+b1-struct_local_mut r: refused, struct-mutation-possible
+b1-struct_local_mut s: accepted
+b1-struct_local_mut t: refused, expression-writes-variable
+b1-structthis_alias s: refused, struct-this
+b1-structthis_alias sel: refused, struct-this
+b1-variable_forms a: refused, selection-is-variable
+b1-variable_forms b: refused, selection-is-variable
+b1-variable_forms c: refused, selection-is-variable
+b1-variable_forms d: refused, unsupported-construct
+b1-variable_forms e: refused, selection-is-variable
+b1-variable_forms f: refused, selection-is-variable
+b1-variable_forms g: refused, selection-is-variable
+b1-variable_forms h: refused, selection-is-variable
+b1-variable_forms i: refused, selection-is-variable
+b1-variable_forms j: refused, selection-is-variable
+b1-variable_forms k: refused, selection-is-variable
+b1-variable_forms l: refused, selection-is-variable
+b1-variable_forms m: refused, selection-is-variable
+b1-variable_forms n: refused, selection-is-variable
+b1-variable_forms o: refused, selection-is-variable
+b1-variable_forms p: refused, selection-is-variable
+b1-variable_forms q: refused, captured-variable
+b1-variable_forms r: refused, selection-is-variable
+b1-variable_forms u: refused, selection-is-variable
+b1-variable_forms v: refused, selection-is-variable
+b1-variable_forms w: refused, invalid-selection
+b1-variable_forms x: refused, selection-is-variable
+b1-variable_forms y: refused, selection-is-variable
+b10-decl_leak a: accepted
+b10-decl_leak b: accepted
+b10-decl_leak c: accepted
+b10-decl_leak d: accepted
+b10-decl_leak e: accepted
+b10-decl_leak f: accepted
+b10-decl_leak g: refused, unsupported-construct
+b10-decl_leak h: accepted
+b10-decl_leak i: accepted
+b10-decl_leak j: accepted
+b10-decl_leak k: accepted
+b10-decl_leak l: accepted
+b10-decl_leak m: accepted
+b10-decl_leak n: accepted
+b10-decl_leak o: accepted
+b10-decl_leak p: refused, type-not-nameable
+b10-decl_leak q: refused, declaration-escapes
+b10-decl_leak r: accepted
+b10-decl_leak s: accepted
+b10-decl_leak t: accepted
+b10-variable_forms2 a: refused, unsupported-construct
+b10-variable_forms2 aa: refused, selection-is-variable
+b10-variable_forms2 ab: accepted
+b10-variable_forms2 ac: refused, selection-is-variable
+b10-variable_forms2 ad: refused, expression-writes-variable
+b10-variable_forms2 b: refused, unsupported-construct
+b10-variable_forms2 c: refused, selection-is-variable
+b10-variable_forms2 d: refused, selection-is-variable
+b10-variable_forms2 e: refused, selection-is-variable
+b10-variable_forms2 f: refused, selection-is-variable
+b10-variable_forms2 g: refused, selection-is-variable
+b10-variable_forms2 h: refused, selection-is-variable
+b10-variable_forms2 i: refused, selection-is-variable
+b10-variable_forms2 j: refused, selection-is-variable
+b10-variable_forms2 k: refused, selection-is-variable
+b10-variable_forms2 l: refused, selection-is-variable
+b10-variable_forms2 m: refused, selection-is-variable
+b10-variable_forms2 n: refused, selection-is-variable
+b10-variable_forms2 p: refused, selection-is-variable
+b10-variable_forms2 q: refused, selection-is-variable
+b10-variable_forms2 r: refused, selection-is-variable
+b10-variable_forms2 t: refused, selection-is-variable
+b10-variable_forms2 u: refused, unsupported-construct
+b10-variable_forms2 v: refused, unsupported-construct
+b10-variable_forms2 w: refused, selection-is-variable
+b10-variable_forms2 x: refused, selection-is-variable
+b10-variable_forms2 y: refused, selection-is-variable
+b10-variable_forms2 z: refused, selection-is-variable
+b11-cs14_misc a: accepted
+b11-cs14_misc b: accepted
+b11-cs14_misc c: accepted
+b11-cs14_misc d: accepted
+b11-cs14_misc e: accepted
+b11-cs14_misc f: accepted
+b11-cs14_misc g: accepted
+b11-cs14_misc h: accepted
+b11-cs14_misc i: accepted
+b11-cs14_misc j: accepted
+b11-cs15_with a: refused, target-typed-expression
+b11-cs15_with b: accepted
+b11-cs15_with c: accepted
+b11-this_capture_eq a: refused, captured-variable
+b11-this_capture_eq b: refused, captured-variable
+b11-this_capture_eq c: refused, captured-variable
+b11-this_capture_eq d: refused, captured-variable
+b11-this_capture_eq e: refused, captured-variable
+b11-this_capture_eq f: refused, captured-variable
+b11-this_capture_eq g: refused, captured-variable
+b11-this_capture_eq h: accepted
+b11-this_capture_eq i: refused, captured-variable
+b11-this_capture_eq j: refused, captured-variable
+b11-this_capture_eq k: accepted
+b11-this_capture_eq l: accepted
+b11-this_capture_eq m: refused, captured-variable
+b11-this_capture_eq n: refused, captured-variable
+b11-this_capture_eq o: refused, captured-variable
+b11-this_capture_eq q: refused, captured-variable
+b11-this_capture_eq r: refused, captured-variable
+b11-this_capture_eq s: refused, captured-variable
+b11-this_capture_eq t: refused, captured-variable
+b11-this_capture_eq u: refused, captured-variable
+b12-ext14b f: refused, struct-mutation-possible
+b12-ext14b l: accepted
+b12-ext14b m: accepted
+b12-ext14b w: accepted
+b12-ext14b x: accepted
+b12-field_kw a: refused, would-introduce-errors
+b12-field_kw b: refused, would-introduce-errors
+b12-field_kw c: refused, would-introduce-errors
+b12-field_kw d: refused, would-introduce-errors
+b12-field_kw e: refused, would-introduce-errors
+b12-field_kw f: refused, would-introduce-errors
+b12-field_kw g: accepted
+b12-field_kw h: accepted
+b12-field_kw i: accepted
+b12-field_kw j: accepted
+b12-field_kw k: accepted
+b12-field_kw l: refused, would-introduce-errors
+b13-condaccess_stmt a: accepted
+b13-condaccess_stmt b: accepted
+b13-condaccess_stmt c: accepted
+b13-condaccess_stmt d: accepted
+b13-condaccess_stmt e: accepted
+b13-condaccess_stmt f: accepted
+b13-condaccess_stmt g: accepted
+b13-condaccess_stmt h: accepted
+b13-condaccess_stmt i: accepted
+b13-condaccess_stmt j: accepted
+b13-condaccess_stmt k: accepted
+b13-condaccess_stmt l: accepted
+b13-condaccess_stmt m: accepted
+b13-condaccess_stmt n: accepted
+b13-condaccess_stmt o: accepted
+b13-iface_default a: accepted
+b13-iface_default b: accepted
+b13-iface_default c: accepted
+b13-iface_default d: accepted
+b13-iface_default e: accepted
+b13-iface_default f: accepted
+b13-nested_this a: refused, internal-verification-failed
+b13-nested_this b: refused, captured-variable
+b13-nested_this c: refused, captured-variable
+b13-nested_this d: refused, internal-verification-failed
+b13-nested_this e: refused, would-introduce-errors
+b13-nested_this f: refused, internal-verification-failed
+b13-nested_this g: accepted
+b13-nested_this h: refused, would-introduce-errors
+b13-nested_this i: refused, captured-variable
+b13-underscore_local a: accepted
+b13-underscore_local b: accepted
+b13-underscore_local c: accepted
+b13-underscore_local d: accepted
+b13-underscore_local e: accepted
+b13-underscore_local f: accepted
+b13-underscore_local g: accepted
+b13-underscore_local h: refused, captured-variable
+b13-underscore_local i: refused, captured-variable
+b2-blocks_sel a: accepted
+b2-blocks_sel aa: accepted
+b2-blocks_sel ab: refused, invalid-selection
+b2-blocks_sel ac: accepted
+b2-blocks_sel ad: refused, invalid-selection
+b2-blocks_sel ae: refused, invalid-selection
+b2-blocks_sel af: refused, invalid-selection
+b2-blocks_sel ag: refused, invalid-selection
+b2-blocks_sel b: refused, invalid-selection
+b2-blocks_sel c: refused, invalid-selection
+b2-blocks_sel d: refused, invalid-selection
+b2-blocks_sel e: refused, invalid-selection
+b2-blocks_sel f: refused, invalid-selection
+b2-blocks_sel g: refused, invalid-selection
+b2-blocks_sel h: refused, invalid-selection
+b2-blocks_sel i: refused, invalid-selection
+b2-blocks_sel j: refused, invalid-selection
+b2-blocks_sel k: refused, invalid-selection
+b2-blocks_sel l: refused, invalid-selection
+b2-blocks_sel m: refused, invalid-selection
+b2-blocks_sel n: refused, invalid-selection
+b2-blocks_sel o: refused, invalid-selection
+b2-blocks_sel p: refused, invalid-selection
+b2-blocks_sel q: accepted
+b2-blocks_sel r: refused, non-local-control-flow
+b2-blocks_sel s: refused, would-introduce-errors
+b2-blocks_sel t: refused, invalid-selection
+b2-blocks_sel u: refused, expression-writes-variable
+b2-blocks_sel v: refused, invalid-selection
+b2-blocks_sel w: refused, invalid-selection
+b2-blocks_sel x: refused, invalid-selection
+b2-blocks_sel y: refused, invalid-selection
+b2-blocks_sel z: refused, invalid-selection
+b2-closures a: refused, captured-variable
+b2-closures b: refused, captured-variable
+b2-closures c: refused, captured-variable
+b2-closures d: refused, captured-variable
+b2-closures e: refused, captured-variable
+b2-closures f: refused, captured-variable
+b2-closures h: refused, captured-variable
+b2-closures i: refused, captured-variable
+b2-closures j: refused, non-local-control-flow
+b2-closures k: refused, captured-variable
+b2-closures l: refused, captured-variable
+b2-closures m: refused, captured-variable
+b2-closures n: refused, captured-variable
+b2-closures o: refused, captured-variable
+b2-closures p: refused, target-typed-expression
+b2-closures r: refused, captured-variable
+b2-closures t: refused, captured-variable
+b2-closures u: refused, captured-variable
+b2-closures v: refused, captured-variable
+b2-closures x: refused, captured-variable
+b2-dyn1 a: refused, unsupported-construct
+b2-dyn1 b: refused, target-typed-expression
+b2-dyn1 c: refused, unsupported-construct
+b2-dyn1 e: refused, unsupported-construct
+b2-dyn1 f: refused, unsupported-construct
+b2-dyn1 g: refused, unsupported-construct
+b2-dyn1 h: accepted
+b2-dyn1 i: accepted
+b2-dyn1 j: refused, struct-mutation-possible
+b2-dyn1 k: refused, unsupported-construct
+b2-dyn1 l: accepted
+b2-dyn1 m: refused, unsupported-construct
+b2-dyn1 n: refused, unsupported-construct
+b2-dyn1 o: refused, unsupported-construct
+b2-dyn1 p: refused, unsupported-construct
+b2-dyn1 r: refused, selection-is-variable
+b2-exc_writes a: refused, writes-lost-on-exception
+b2-exc_writes b: refused, writes-lost-on-exception
+b2-exc_writes c: refused, writes-lost-on-exception
+b2-exc_writes d: refused, writes-lost-on-exception
+b2-exc_writes e: refused, writes-lost-on-exception
+b2-exc_writes f: refused, writes-lost-on-exception
+b2-exc_writes g: refused, writes-lost-on-exception
+b2-exc_writes h: accepted
+b2-exc_writes i: refused, writes-lost-on-exception
+b2-exc_writes j: refused, writes-lost-on-exception
+b2-exc_writes k: refused, writes-lost-on-exception
+b2-exc_writes l: refused, writes-lost-on-exception
+b2-exc_writes m: refused, writes-lost-on-exception
+b2-exc_writes n: refused, writes-lost-on-exception
+b2-names_infer a: refused, selection-is-variable
+b2-names_infer aa: refused, type-not-nameable
+b2-names_infer ab: refused, type-not-nameable
+b2-names_infer ac: refused, type-not-nameable
+b2-names_infer b: refused, selection-is-variable
+b2-names_infer c: refused, would-introduce-errors
+b2-names_infer d: refused, invalid-selection
+b2-names_infer e: refused, would-introduce-errors
+b2-names_infer f: accepted
+b2-names_infer g: refused, would-introduce-errors
+b2-names_infer i: refused, would-introduce-errors
+b2-names_infer j: refused, invalid-selection
+b2-names_infer k: refused, invalid-selection
+b2-names_infer l: refused, target-typed-expression
+b2-names_infer m: refused, target-typed-expression
+b2-names_infer n: refused, unsupported-construct
+b2-names_infer o: refused, target-typed-expression
+b2-names_infer p: refused, unsupported-construct
+b2-names_infer q: refused, invalid-selection
+b2-names_infer r: refused, unsupported-construct
+b2-names_infer s: refused, unsupported-construct
+b2-names_infer t: refused, unsupported-construct
+b2-names_infer u: refused, invalid-selection
+b2-names_infer v: accepted
+b2-names_infer w: refused, unsupported-construct
+b2-names_infer x: refused, invalid-selection
+b2-names_infer y: refused, invalid-selection
+b2-names_infer z: accepted
+b2-targettyping a: refused, target-typed-expression
+b2-targettyping aa: refused, target-typed-expression
+b2-targettyping ab: accepted
+b2-targettyping ac: refused, internal-verification-failed
+b2-targettyping ad: accepted
+b2-targettyping ae: refused, target-typed-expression
+b2-targettyping af: refused, target-typed-expression
+b2-targettyping b: refused, target-typed-expression
+b2-targettyping c: refused, target-typed-expression
+b2-targettyping d: accepted
+b2-targettyping e: accepted
+b2-targettyping f: refused, target-typed-expression
+b2-targettyping g: accepted
+b2-targettyping h: refused, target-typed-expression
+b2-targettyping i: refused, target-typed-expression
+b2-targettyping j: refused, target-typed-expression
+b2-targettyping k: refused, target-typed-expression
+b2-targettyping l: refused, target-typed-expression
+b2-targettyping m: refused, target-typed-expression
+b2-targettyping n: refused, target-typed-expression
+b2-targettyping o: refused, target-typed-expression
+b2-targettyping p: refused, target-typed-expression
+b2-targettyping q: refused, target-typed-expression
+b2-targettyping r: refused, target-typed-expression
+b2-targettyping s: refused, target-typed-expression
+b2-targettyping t: refused, target-typed-expression
+b2-targettyping u: refused, target-typed-expression
+b2-targettyping v: refused, ref-or-pointer-across-boundary
+b2-targettyping w: accepted
+b2-targettyping x: accepted
+b2-targettyping y: accepted
+b2-targettyping z: refused, target-typed-expression
+b2-throw_reach a: refused, would-introduce-errors
+b2-throw_reach b: refused, would-introduce-errors
+b2-throw_reach c: refused, invalid-selection
+b2-throw_reach d: refused, would-introduce-errors
+b2-throw_reach e: refused, would-introduce-errors
+b2-throw_reach f: refused, would-introduce-errors
+b2-throw_reach g: accepted
+b2-throw_reach h: accepted
+b2-throw_reach i: accepted
+b2-throw_reach j: accepted
+b2-throw_reach k: accepted
+b2-throw_reach l: accepted
+b2-throw_reach m: accepted
+b2-throw_reach n: accepted
+b2-throw_reach o: accepted
+b2-throw_reach q: refused, declaration-escapes
+b2-throw_reach r: refused, declaration-escapes
+b2-throw_reach s: refused, non-local-control-flow
+b2-throw_reach t: refused, declaration-escapes
+b2-throw_reach u: accepted
+b2-throw_reach v: accepted
+b2-throw_reach w: accepted
+b3-caller_info a: refused, caller-info
+b3-caller_info b: refused, caller-info
+b3-caller_info c: refused, caller-info
+b3-caller_info d: accepted
+b3-caller_info e: accepted
+b3-caller_info f: refused, caller-info
+b3-caller_info g: accepted
+b3-caller_info h: refused, caller-info
+b3-caller_info i: refused, caller-info
+b3-caller_info j: refused, caller-info
+b3-caller_info k: refused, caller-info
+b3-caller_info l: refused, caller-info
+b3-caller_info m: refused, caller-info
+b3-caller_info n: accepted
+b3-caller_info o: accepted
+b3-caller_info p: accepted
+b3-compound_ops a: accepted
+b3-compound_ops b: accepted
+b3-compound_ops c: accepted
+b3-compound_ops d: accepted
+b3-compound_ops e: accepted
+b3-compound_ops f: accepted
+b3-compound_ops g: accepted
+b3-compound_ops h: refused, expression-writes-variable
+b3-compound_ops i: refused, expression-writes-variable
+b3-compound_ops j: accepted
+b3-compound_ops k: accepted
+b3-compound_ops l: accepted
+b3-compound_ops m: accepted
+b3-compound_ops n: accepted
+b3-compound_ops o: accepted
+b3-compound_ops p: accepted
+b3-compound_ops q: refused, expression-writes-variable
+b3-compound_ops r: accepted
+b3-compound_ops s: accepted
+b3-compound_ops t: accepted
+b3-compound_ops u: accepted
+b3-compound_ops v: accepted
+b3-compound_ops w: accepted
+b3-compound_ops x: accepted
+b3-exprtree a: refused, expression-tree-or-query
+b3-exprtree b: refused, expression-tree-or-query
+b3-exprtree c: refused, unsupported-construct
+b3-exprtree d: refused, expression-tree-or-query
+b3-exprtree e: refused, expression-tree-or-query
+b3-exprtree f: refused, target-typed-expression
+b3-exprtree g: refused, captured-variable
+b3-exprtree h: refused, expression-tree-or-query
+b3-exprtree i: refused, unsupported-construct
+b3-exprtree j: refused, unsupported-construct
+b3-exprtree k: refused, unsupported-construct
+b3-exprtree l: refused, unsupported-construct
+b3-exprtree m: refused, unsupported-construct
+b3-exprtree n: refused, unsupported-construct
+b3-exprtree o: refused, unsupported-construct
+b3-exprtree p: refused, unsupported-construct
+b3-exprtree q: refused, unsupported-construct
+b3-field_ext a: refused, this-not-rewritable
+b3-field_ext b: accepted
+b3-field_ext c: accepted
+b3-field_ext d: accepted
+b3-field_ext e: refused, this-not-rewritable
+b3-field_ext f: refused, this-not-rewritable
+b3-field_ext g: accepted
+b3-field_ext h: accepted
+b3-field_ext i: accepted
+b3-field_ext j: accepted
+b3-field_ext k: accepted
+b3-field_ext l: accepted
+b3-field_ext m: accepted
+b3-field_ext n: accepted
+b3-field_ext o: accepted
+b3-field_ext p: accepted
+b3-field_ext q: refused, ref-or-pointer-across-boundary
+b3-field_ext r: accepted
+b3-field_ext s: accepted
+b3-field_ext u: accepted
+b3-strings_trivia a: accepted
+b3-strings_trivia b: accepted
+b3-strings_trivia c: accepted
+b3-strings_trivia d: accepted
+b3-strings_trivia e: accepted
+b3-strings_trivia f: accepted
+b3-strings_trivia g: accepted
+b3-strings_trivia h: accepted
+b3-using_disp a: refused, disposal-would-move
+b3-using_disp b: refused, disposal-would-move
+b3-using_disp c: accepted
+b3-using_disp d: accepted
+b3-using_disp e: refused, struct-mutation-possible
+b3-using_disp f: refused, would-introduce-errors
+b3-using_disp g: refused, would-introduce-errors
+b3-using_disp h: refused, disposal-would-move
+b3-using_disp i: accepted
+b3-using_disp j: refused, disposal-would-move
+b3x-keywords_names a: accepted
+b3x-keywords_names b: refused, would-introduce-errors
+b3x-keywords_names c: refused, would-introduce-errors
+b3x-keywords_names d: refused, would-introduce-errors
+b3x-keywords_names e: accepted
+b3x-keywords_names f: accepted
+b3x-keywords_names g: accepted
+b3x-keywords_names h: accepted
+b3x-keywords_names i: accepted
+b3x-keywords_names j: accepted
+b3x-keywords_names k: accepted
+b3x-keywords_names l: accepted
+b3x-keywords_names m: refused, would-introduce-errors
+b3x-keywords_names n: accepted
+b3x-keywords_names o: accepted
+b3x-keywords_names p: accepted
+b3x-keywords_names q: accepted
+b3x-keywords_names r: refused, selection-is-variable
+b3x-keywords_names s: accepted
+b3x-keywords_names t: accepted
+b3x-keywords_names u: accepted
+b4-colorcolor a: accepted
+b4-colorcolor b: accepted
+b4-colorcolor c: accepted
+b4-colorcolor d: refused, target-typed-expression
+b4-colorcolor e: accepted
+b4-colorcolor f: accepted
+b4-colorcolor g: accepted
+b4-colorcolor h: accepted
+b4-colorcolor i: accepted
+b4-colorcolor j: accepted
+b4-colorcolor k: accepted
+b4-colorcolor l: accepted
+b4-colorcolor m: refused, selection-is-variable
+b4-colorcolor n: accepted
+b4-colorcolor o: accepted
+b4-colorcolor p: accepted
+b4-colorcolor q: accepted
+b4-contexts a: refused, invalid-selection
+b4-contexts aa: accepted
+b4-contexts ab: accepted
+b4-contexts ac: accepted
+b4-contexts ad: accepted
+b4-contexts ae: accepted
+b4-contexts af: accepted
+b4-contexts b: refused, unsupported-construct
+b4-contexts c: refused, target-typed-expression
+b4-contexts d: accepted
+b4-contexts e: accepted
+b4-contexts f: accepted
+b4-contexts g: accepted
+b4-contexts h: accepted
+b4-contexts i: refused, unsupported-construct
+b4-contexts j: refused, target-typed-expression
+b4-contexts k: refused, unsupported-construct
+b4-contexts l: refused, invalid-selection
+b4-contexts m: accepted
+b4-contexts n: accepted
+b4-contexts o: refused, unsupported-construct
+b4-contexts p: accepted
+b4-contexts q: accepted
+b4-contexts r: accepted
+b4-contexts s: refused, target-typed-expression
+b4-contexts t: refused, invalid-selection
+b4-contexts u: refused, unsupported-construct
+b4-contexts v: accepted
+b4-contexts w: refused, target-typed-expression
+b4-contexts x: refused, unsupported-construct
+b4-contexts y: accepted
+b4-contexts z: accepted
+b4-delegate_eq_noflag a: refused, captured-variable
+b4-delegate_eq_noflag b: accepted
+b4-delegate_eq_noflag c: accepted
+b4-delegate_eq_noflag d: accepted
+b4-delegate_eq_noflag e: accepted
+b4-delegate_eq_noflag f: refused, captured-variable
+b4-delegate_eq_noflag g: accepted
+b4-delegate_eq_noflag h: refused, captured-variable
+b4-delegate_eq_noflag i: refused, method-identity-observable
+b4-inline_arr a: refused, ref-or-pointer-across-boundary
+b4-inline_arr b: refused, ref-or-pointer-across-boundary
+b4-inline_arr c: refused, ref-or-pointer-across-boundary
+b4-inline_arr d: refused, ref-or-pointer-across-boundary
+b4-inline_arr e: refused, ref-or-pointer-across-boundary
+b4-inline_arr f: refused, ref-or-pointer-across-boundary
+b4-inline_arr g: refused, ref-or-pointer-across-boundary
+b4-inline_arr h: refused, ref-or-pointer-across-boundary
+b4-inline_arr i: refused, ref-or-pointer-across-boundary
+b4-inline_arr j: refused, ref-or-pointer-across-boundary
+b4-inline_arr k: refused, ref-or-pointer-across-boundary
+b4-inline_arr l: refused, ref-or-pointer-across-boundary
+b4-inline_arr m: accepted
+b4-inline_arr n: refused, ref-or-pointer-across-boundary
+b4-inline_arr o: refused, selection-is-variable
+b4-inline_arr p: refused, ref-or-pointer-across-boundary
+b4-inline_arr q: accepted
+b4-inline_arr r: refused, ref-or-pointer-across-boundary
+b4-inline_arr s: refused, ref-or-pointer-across-boundary
+b4-lambda_types a: refused, type-not-nameable
+b4-lambda_types b: refused, type-not-nameable
+b4-lambda_types c: refused, type-not-nameable
+b4-lambda_types d: accepted
+b4-lambda_types e: refused, invalid-selection
+b4-lambda_types f: refused, ref-or-pointer-across-boundary
+b4-lambda_types g: accepted
+b4-lambda_types h: accepted
+b4-lambda_types i: refused, unsupported-construct
+b4-lambda_types j: refused, unsupported-construct
+b4-lambda_types k: accepted
+b4-lambda_types l: accepted
+b4-lambda_types m: accepted
+b4-lambda_types n: refused, type-not-nameable
+b4-lambda_types o: accepted
+b4-lambda_types p: accepted
+b4-lambda_types q: accepted
+b4-lambda_types r: accepted
+b4-lambda_types s: accepted
+b4-lambda_types t: accepted
+b4-lambda_types u: accepted
+b4-toplevel a: refused, invalid-selection
+b4-toplevel b: accepted
+b4-toplevel c: refused, invalid-selection
+b4-toplevel d: accepted
+b4-toplevel e: refused, invalid-selection
+b4-toplevel f: refused, invalid-selection
+b4-toplevel g: refused, invalid-selection
+b4-toplevel h: refused, invalid-selection
+b4-toplevel i: accepted
+b5-closure_line a: refused, captured-variable
+b5-closure_line b: refused, captured-variable
+b5-closure_line c: refused, captured-variable
+b5-closure_line d: refused, captured-variable
+b5-closure_line e: refused, captured-variable
+b5-closure_line f: refused, captured-variable
+b5-closure_line g: refused, captured-variable
+b5-closure_line h: refused, captured-variable
+b5-closure_line k: refused, captured-variable
+b5-closure_line m: refused, captured-variable
+b5-closure_line n: refused, captured-variable
+b5-closure_line o: refused, invalid-selection
+b5-closure_line p: refused, captured-variable
+b5-closure_line r: refused, captured-variable
+b5-closure_line s: refused, captured-variable
+b5-closure_line t: refused, captured-variable
+b5-closure_line u: refused, captured-variable
+b5-closure_line w: refused, captured-variable
+b5-exprtree_inside a: refused, captured-variable
+b5-exprtree_inside b: refused, captured-variable
+b5-exprtree_inside c: refused, captured-variable
+b5-exprtree_inside d: refused, captured-variable
+b5-exprtree_inside e: refused, captured-variable
+b5-exprtree_inside f: refused, captured-variable
+b5-labels_misc a: refused, non-local-control-flow
+b5-labels_misc b: refused, non-local-control-flow
+b5-labels_misc c: refused, non-local-control-flow
+b5-labels_misc d: accepted
+b5-labels_misc e: refused, non-local-control-flow
+b5-labels_misc f: accepted
+b5-labels_misc g: accepted
+b5-labels_misc h: refused, captured-variable
+b5-labels_misc i: accepted
+b5-labels_misc j: accepted
+b5-labels_misc k: accepted
+b5-labels_misc l: accepted
+b5-labels_misc m: refused, ref-or-pointer-across-boundary
+b5-labels_misc n: refused, unsupported-construct
+b5-labels_misc o: refused, ref-or-pointer-across-boundary
+b5-labels_misc p: accepted
+b5-labels_misc q: refused, non-local-control-flow
+b5-labels_misc r: accepted
+b5-labels_misc s: accepted
+b5-labels_misc t: accepted
+b5-many_params a: refused, too-many-variables
+b5-many_params b: accepted
+b5-many_params c: refused, too-many-variables
+b5-many_params d: accepted
+b5-many_params e: refused, too-many-variables
+b5-many_params f: accepted
+b5-many_params g: accepted
+b5-many_params h: accepted
+b5-many_params i: accepted
+b5-rangevars a: refused, unsupported-construct
+b5-rangevars b: refused, unsupported-construct
+b5-rangevars c: refused, unsupported-construct
+b5-rangevars d: refused, unsupported-construct
+b5-rangevars e: refused, unsupported-construct
+b5-rangevars f: refused, unsupported-construct
+b5-rangevars g: refused, unsupported-construct
+b5-rangevars h: refused, unsupported-construct
+b5-rangevars i: refused, unsupported-construct
+b5-rangevars j: accepted
+b5-rangevars k: refused, would-introduce-errors
+b5-rangevars l: refused, would-introduce-errors
+b5-rangevars m: accepted
+b5-rangevars n: refused, type-not-nameable
+b5-rangevars o: accepted
+b5-rangevars p: accepted
+b5-rangevars q: accepted
+b5-rangevars r: accepted
+b6-ext14 f: refused, struct-mutation-possible
+b6-ext14 g: refused, struct-mutation-possible
+b6-ext14 h: refused, struct-mutation-possible
+b6-ext14 i: refused, struct-mutation-possible
+b6-ext14 m: refused, struct-mutation-possible
+b6-ext14 n: refused, struct-mutation-possible
+b6-ext14 o: accepted
+b6-ext14 p: refused, expression-writes-variable
+b6-ext14 q: refused, expression-writes-variable
+b6-ext14 r: accepted
+b6-ext14 v: refused, struct-mutation-possible
+b6-ext14 w: refused, struct-mutation-possible
+b6-ivf_tuple a: refused, internal-verification-failed
+b6-ivf_tuple b: accepted
+b6-ivf_tuple c: accepted
+b6-ivf_tuple d: accepted
+b6-ivf_tuple e: accepted
+b6-ivf_tuple f: accepted
+b6-ivf_tuple g: accepted
+b6-ivf_tuple h: accepted
+b6-ivf_tuple i: accepted
+b6-ivf_tuple j: accepted
+b6-ivf_tuple k: accepted
+b6-ivf_tuple l: accepted
+b6-ivf_tuple m: refused, internal-verification-failed
+b6-ivf_tuple n: accepted
+b6-ivf_tuple o: accepted
+b6-ivf_tuple p: accepted
+b6-struct_exc a: refused, writes-lost-on-exception
+b6-struct_exc b: refused, writes-lost-on-exception
+b6-struct_exc c: refused, writes-lost-on-exception
+b6-struct_exc d: refused, writes-lost-on-exception
+b6-struct_exc e: refused, writes-lost-on-exception
+b6-struct_exc f: refused, ref-or-pointer-across-boundary
+b6-struct_exc g: refused, writes-lost-on-exception
+b6-struct_exc h: refused, writes-lost-on-exception
+b6-struct_exc i: refused, writes-lost-on-exception
+b6-struct_exc j: refused, writes-lost-on-exception
+b6-struct_exc k: refused, writes-lost-on-exception
+b6-struct_exc l: refused, writes-lost-on-exception
+b6-struct_exc m: refused, writes-lost-on-exception
+b6-struct_exc n: refused, writes-lost-on-exception
+b6-struct_exc o: refused, writes-lost-on-exception
+b6-struct_exc p: refused, writes-lost-on-exception
+b6-struct_exc q: refused, writes-lost-on-exception
+b6-struct_exc r: refused, writes-lost-on-exception
+b6-struct_exc u: refused, writes-lost-on-exception
+b6-struct_exc v: refused, writes-lost-on-exception
+b6-struct_exc w: refused, writes-lost-on-exception
+b6-struct_exc x: refused, writes-lost-on-exception
+b6-struct_exc y: refused, writes-lost-on-exception
+b6-struct_exc z: refused, writes-lost-on-exception
+b7-decl_inside_closure a: refused, captured-variable
+b7-decl_inside_closure b: refused, captured-variable
+b7-decl_inside_closure c: refused, captured-variable
+b7-decl_inside_closure d: refused, captured-variable
+b7-decl_inside_closure e: refused, captured-variable
+b7-decl_inside_closure f: refused, captured-variable
+b7-decl_inside_closure g: refused, captured-variable
+b7-decl_inside_closure h: refused, captured-variable
+b7-decl_inside_closure i: refused, captured-variable
+b7-decl_inside_closure j: refused, captured-variable
+b7-implicit_struct_calls a: refused, captured-variable
+b7-implicit_struct_calls b: refused, captured-variable
+b7-implicit_struct_calls c: refused, captured-variable
+b7-implicit_struct_calls d: refused, captured-variable
+b7-implicit_struct_calls e: refused, selection-is-variable
+b7-implicit_struct_calls f: refused, selection-is-variable
+b7-implicit_struct_calls g: refused, captured-variable
+b7-implicit_struct_calls h: refused, captured-variable
+b7-implicit_struct_calls i: refused, captured-variable
+b7-implicit_struct_calls j: refused, captured-variable
+b7-implicit_struct_calls k: refused, captured-variable
+b7-implicit_struct_calls l: refused, expression-writes-variable
+b7-implicit_struct_calls m: refused, captured-variable
+b7-implicit_struct_calls n: refused, selection-is-variable
+b7-implicit_struct_calls o: accepted
+b7-implicit_struct_calls p: refused, captured-variable
+b7-implicit_struct_calls r: refused, captured-variable
+b7-implicit_struct_calls s: refused, captured-variable
+b7-implicit_struct_calls t: accepted
+b7-implicit_struct_calls u: refused, captured-variable
+b7-implicit_struct_calls v: refused, captured-variable
+b7-implicit_struct_calls w: refused, captured-variable
+b7-implicit_struct_calls x: refused, captured-variable
+b7-implicit_struct_calls y: refused, captured-variable
+b7-misc_boundary a: refused, unsupported-construct
+b7-misc_boundary aa: refused, target-typed-expression
+b7-misc_boundary ab: accepted
+b7-misc_boundary ac: accepted
+b7-misc_boundary b: accepted
+b7-misc_boundary c: accepted
+b7-misc_boundary d: accepted
+b7-misc_boundary e: accepted
+b7-misc_boundary f: accepted
+b7-misc_boundary g: accepted
+b7-misc_boundary h: accepted
+b7-misc_boundary i: accepted
+b7-misc_boundary j: accepted
+b7-misc_boundary k: accepted
+b7-misc_boundary l: accepted
+b7-misc_boundary m: accepted
+b7-misc_boundary n: accepted
+b7-misc_boundary o: accepted
+b7-misc_boundary p: accepted
+b7-misc_boundary q: accepted
+b7-misc_boundary r: refused, expression-writes-variable
+b7-misc_boundary s: accepted
+b7-misc_boundary t: accepted
+b7-misc_boundary u: accepted
+b7-misc_boundary v: accepted
+b7-misc_boundary w: accepted
+b7-misc_boundary x: accepted
+b7-misc_boundary y: accepted
+b7-misc_boundary z: accepted
+b7-preproc a: refused, preprocessor-region
+b7-preproc b: refused, preprocessor-region
+b7-preproc c: refused, preprocessor-region
+b7-preproc d: refused, preprocessor-region
+b7-preproc e: refused, preprocessor-region
+b7-preproc f: refused, preprocessor-region
+b7-preproc g: refused, invalid-selection
+b7-preproc h: refused, preprocessor-region
+b7-preproc i: refused, preprocessor-region
+b7-strings_crlf a: accepted
+b7-strings_crlf b: accepted
+b7-strings_crlf e: accepted
+b7-strings_crlf f: accepted
+b7-strings_crlf g: accepted
+b7-strings_crlf h: accepted
+b7x-implicit_struct_calls a: refused, struct-mutation-possible
+b7x-implicit_struct_calls b: refused, struct-mutation-possible
+b7x-implicit_struct_calls c: refused, struct-mutation-possible
+b7x-implicit_struct_calls d: accepted
+b7x-implicit_struct_calls e: refused, selection-is-variable
+b7x-implicit_struct_calls f: refused, selection-is-variable
+b7x-implicit_struct_calls g: refused, struct-mutation-possible
+b7x-implicit_struct_calls h: accepted
+b7x-implicit_struct_calls i: accepted
+b7x-implicit_struct_calls j: accepted
+b7x-implicit_struct_calls k: accepted
+b7x-implicit_struct_calls l: refused, expression-writes-variable
+b7x-implicit_struct_calls m: accepted
+b7x-implicit_struct_calls n: refused, selection-is-variable
+b7x-implicit_struct_calls o: accepted
+b7x-implicit_struct_calls r: refused, struct-mutation-possible
+b7x-implicit_struct_calls s: refused, struct-mutation-possible
+b7x-implicit_struct_calls t: accepted
+b7x-implicit_struct_calls u: refused, struct-mutation-possible
+b7x-implicit_struct_calls v: accepted
+b7x-implicit_struct_calls w: refused, struct-mutation-possible
+b7x-implicit_struct_calls x: accepted
+b7x-implicit_struct_calls y: accepted
+b8-cctor_deleg a: refused, method-identity-observable
+b8-cctor_deleg b: refused, method-identity-observable
+b8-cctor_deleg c: accepted
+b8-cctor_deleg d: refused, method-identity-observable
+b8-cctor_deleg e: accepted
+b8-cctor_deleg f: accepted
+b8-cctor_deleg g: accepted
+b8-cctor_deleg h: accepted
+b8-cctor_deleg i: accepted
+b8-cctor_deleg j: accepted
+b8-ctor_readonly2 a: refused, struct-mutation-possible
+b8-ctor_readonly2 aa: refused, struct-mutation-possible
+b8-ctor_readonly2 b: refused, struct-mutation-possible
+b8-ctor_readonly2 c: refused, struct-mutation-possible
+b8-ctor_readonly2 d: refused, struct-mutation-possible
+b8-ctor_readonly2 e: refused, struct-mutation-possible
+b8-ctor_readonly2 f: refused, struct-mutation-possible
+b8-ctor_readonly2 g: refused, struct-mutation-possible
+b8-ctor_readonly2 h: refused, struct-mutation-possible
+b8-ctor_readonly2 i: refused, struct-mutation-possible
+b8-ctor_readonly2 j: refused, struct-mutation-possible
+b8-ctor_readonly2 k: refused, struct-mutation-possible
+b8-ctor_readonly2 l: accepted
+b8-ctor_readonly2 m: refused, struct-mutation-possible
+b8-ctor_readonly2 n: refused, struct-mutation-possible
+b8-ctor_readonly2 o: accepted
+b8-ctor_readonly2 p: refused, struct-mutation-possible
+b8-ctor_readonly2 q: refused, struct-mutation-possible
+b8-ctor_readonly2 r: refused, struct-mutation-possible
+b8-ctor_readonly2 s: refused, struct-mutation-possible
+b8-ctor_readonly2 t: accepted
+b8-ctor_readonly2 u: refused, struct-mutation-possible
+b8-ctor_readonly2 v: refused, selection-is-variable
+b8-ctor_readonly2 w: accepted
+b8-ctor_readonly2 x: refused, struct-mutation-possible
+b8-ctor_readonly2 y: refused, struct-mutation-possible
+b8-ctor_readonly2 z: accepted
+b8-queries_stmt a: refused, struct-mutation-possible
+b8-queries_stmt b: refused, captured-variable
+b8-queries_stmt c: refused, captured-variable
+b8-queries_stmt d: refused, captured-variable
+b8-queries_stmt e: refused, captured-variable
+b8-queries_stmt f: refused, captured-variable
+b8-queries_stmt g: refused, selection-is-variable
+b8-queries_stmt h: refused, captured-variable
+b9-alias_implicit a: refused, ref-or-pointer-across-boundary
+b9-alias_implicit b: refused, ref-or-pointer-across-boundary
+b9-alias_implicit c: refused, ref-or-pointer-across-boundary
+b9-alias_implicit d: refused, ref-or-pointer-across-boundary
+b9-alias_implicit e: refused, ref-or-pointer-across-boundary
+b9-alias_implicit f: refused, ref-or-pointer-across-boundary
+b9-alias_implicit g: refused, ref-or-pointer-across-boundary
+b9-alias_implicit h: refused, ref-or-pointer-across-boundary
+b9-alias_implicit j: refused, ref-or-pointer-across-boundary
+b9-alias_implicit k: refused, ref-or-pointer-across-boundary
+b9-alias_implicit l: refused, ref-or-pointer-across-boundary
+b9-alias_implicit m: refused, ref-or-pointer-across-boundary
+b9-alias_implicit n: refused, ref-or-pointer-across-boundary
+b9-alias_implicit o: refused, writes-lost-on-exception
+b9-alias_implicit p: refused, ref-or-pointer-across-boundary
+b9-alias_implicit q: refused, ref-or-pointer-across-boundary
+b9-alias_implicit r: refused, ref-or-pointer-across-boundary
+b9-cae_multiline a: refused, caller-info
+b9-cae_multiline b: refused, caller-info
+b9-cae_multiline c: accepted
+b9-cae_multiline d: refused, caller-info
+b9-cae_multiline e: accepted
+b9-cae_multiline f: accepted
+b9-cae_multiline g: refused, caller-info
+b9-cae_multiline h: refused, caller-info
+b9-cae_multiline_crlf a: refused, caller-info
+b9-cae_multiline_crlf c: accepted
+b9-cae_multiline_crlf e: accepted
+t0-basic c: refused, selection-is-variable
+t0-basic s: accepted
+t0-basic sel: accepted

@@ -14,6 +14,8 @@ CI formats the code and updates the Markdown snippets in separate workflows.
 Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-format.md).
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 
+`mise run corpus` repeats the attacks of earlier adversarial passes; see [the attack corpus](corpus.md).
+
 ## Code smells
 
 `mise run habit-hooks` reports code smells with [Habit Hooks](https://github.com/habit-hooks/habit-hooks), configured in `.habit-hooks/config.toml`.
