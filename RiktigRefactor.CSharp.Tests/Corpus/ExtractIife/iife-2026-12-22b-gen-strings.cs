@@ -1,0 +1,367 @@
+// ATTACK g0 -
+// ATTACK g1 -
+// ATTACK g2 -
+// ATTACK g3 -
+// ATTACK g4 -
+// ATTACK g5 -
+// ATTACK g6 -
+// ATTACK g7 -
+// ATTACK g8 -
+// ATTACK g9 -
+// ATTACK g10 -
+// ATTACK g11 -
+// ATTACK g12 -
+// ATTACK g13 -
+// ATTACK g14 -
+// ATTACK g15 -
+// ATTACK g16 -
+// ATTACK g17 -
+// ATTACK g18 -
+// ATTACK g19 -
+// ATTACK g20 -
+// ATTACK g21 -
+// ATTACK g22 -
+// ATTACK g23 -
+// ATTACK g24 -
+// ATTACK g25 -
+// ATTACK g26 -
+// ATTACK g27 -
+// ATTACK g28 -
+// ATTACK g29 -
+// ATTACK g30 -
+// ATTACK g31 -
+// ATTACK g32 -
+// ATTACK g33 -
+// ATTACK g34 -
+// ATTACK g35 -
+// ATTACK g36 -
+// ATTACK g37 -
+// ATTACK g38 -
+// ATTACK g39 -
+// ATTACK g40 -
+// ATTACK g41 -
+// ATTACK g42 -
+// ATTACK g43 -
+// ATTACK g44 -
+// ATTACK g45 -
+// ATTACK g46 -
+// ATTACK g47 -
+// ATTACK g48 -
+// ATTACK g49 -
+// ATTACK g50 -
+// ATTACK g51 -
+// ATTACK g52 -
+// ATTACK g53 -
+// ATTACK g54 -
+// ATTACK g55 -
+// ATTACK g56 -
+// ATTACK g57 -
+// ATTACK g58 -
+// ATTACK g59 -
+// ATTACK g60 -
+// ATTACK g61 -
+// ATTACK g62 -
+// ATTACK g63 -
+// ATTACK g64 -
+// ATTACK g65 -
+// ATTACK g66 -
+// ATTACK g67 -
+// ATTACK g68 -
+// ATTACK g69 -
+// ATTACK g70 -
+// ATTACK g71 -
+// ATTACK g72 -
+// ATTACK g73 -
+// ATTACK g74 -
+// ATTACK g75 -
+// ATTACK g76 -
+// ATTACK g77 -
+// ATTACK g78 -
+// ATTACK g79 -
+// ATTACK g80 -
+// ATTACK g81 -
+// ATTACK g82 -
+// ATTACK g83 -
+// ATTACK g84 -
+// ATTACK g85 -
+// ATTACK g86 -
+// ATTACK g87 -
+// ATTACK g88 -
+// ATTACK g89 -
+// ATTACK g90 -
+// ATTACK g91 -
+// ATTACK g92 -
+// ATTACK g93 -
+// ATTACK g94 -
+// ATTACK g95 -
+// ATTACK g96 -
+// ATTACK g97 -
+// ATTACK g98 -
+// ATTACK g99 -
+// ATTACK g100 -
+// ATTACK g101 -
+// ATTACK g102 -
+// ATTACK g103 -
+// ATTACK g104 -
+// ATTACK g105 -
+// ATTACK g106 -
+// ATTACK g107 -
+// ATTACK g108 -
+// ATTACK g109 -
+// ATTACK g110 -
+// ATTACK g111 -
+// ATTACK g112 -
+// ATTACK g113 -
+// ATTACK g114 -
+// ATTACK g115 -
+// ATTACK g116 -
+// ATTACK g117 -
+// ATTACK g118 -
+// ATTACK g119 -
+// ATTACK g120 -
+// ATTACK g121 -
+// ATTACK g122 -
+// ATTACK g123 -
+// ATTACK g124 -
+// ATTACK g125 -
+// ATTACK g126 -
+// ATTACK g127 -
+// ATTACK g128 -
+// ATTACK g129 -
+// ATTACK g130 -
+// ATTACK g131 -
+// ATTACK g132 -
+// ATTACK g133 -
+// ATTACK g134 -
+// ATTACK g135 -
+// ATTACK g136 -
+// ATTACK g137 -
+// ATTACK g138 -
+// ATTACK g139 -
+// ATTACK g140 -
+// ATTACK g141 -
+// ATTACK g142 -
+// ATTACK g143 -
+// ATTACK g144 -
+// ATTACK g145 -
+// ATTACK g146 -
+// ATTACK g147 -
+// ATTACK g148 -
+// ATTACK g149 -
+// ATTACK g150 -
+// ATTACK g151 -
+// ATTACK g152 -
+// ATTACK g153 -
+// ATTACK g154 -
+// ATTACK g155 -
+// ATTACK g156 -
+// ATTACK g157 -
+// ATTACK g158 -
+// ATTACK g159 -
+// ATTACK g160 -
+// ATTACK g161 -
+// ATTACK g162 -
+// ATTACK g163 -
+// ATTACK g164 -
+// ATTACK g165 -
+// ATTACK g166 -
+// ATTACK g167 -
+// ATTACK g168 -
+// ATTACK g169 -
+// ATTACK g170 -
+// ATTACK g171 -
+// ATTACK g172 -
+// ATTACK g173 -
+// ATTACK g174 -
+// ATTACK g175 -
+// ATTACK g176 -
+// ATTACK g177 -
+// ATTACK g178 -
+// ATTACK g179 -
+// ATTACK g180 -
+// ATTACK g181 -
+// ATTACK g182 -
+// ATTACK g183 -
+// ATTACK g184 -
+// ATTACK g185 -
+// ATTACK g186 -
+// ATTACK g187 -
+// ATTACK g188 -
+// ATTACK g189 -
+// ATTACK g190 -
+// ATTACK g191 -
+// ATTACK g192 -
+// ATTACK g193 -
+// ATTACK g194 -
+// ATTACK g195 -
+// ATTACK g196 -
+// ATTACK g197 -
+// ATTACK g198 -
+// ATTACK g199 -
+// ATTACK g200 -
+// ATTACK g201 -
+// ATTACK g202 -
+// ATTACK g203 -
+// ATTACK g204 -
+// ATTACK g205 -
+// ATTACK g206 -
+// ATTACK g207 -
+// ATTACK g208 -
+// ATTACK g209 -
+// ATTACK g210 -
+// ATTACK g211 -
+// ATTACK g212 -
+// ATTACK g213 -
+// ATTACK g214 -
+// ATTACK g215 -
+// ATTACK g216 -
+// ATTACK g217 -
+// ATTACK g218 -
+// ATTACK g219 -
+// ATTACK g220 -
+// ATTACK g221 -
+// ATTACK g222 -
+// ATTACK g223 -
+// ATTACK g224 -
+// ATTACK g225 -
+// ATTACK g226 -
+// ATTACK g227 -
+// ATTACK g228 -
+// ATTACK g229 -
+// ATTACK g230 -
+// ATTACK g231 -
+// ATTACK g232 -
+// ATTACK g233 -
+// ATTACK g234 -
+// ATTACK g235 -
+// ATTACK g236 -
+// ATTACK g237 -
+// ATTACK g238 -
+// ATTACK g239 -
+// ATTACK g240 -
+// ATTACK g241 -
+// ATTACK g242 -
+// ATTACK g243 -
+// ATTACK g244 -
+// ATTACK g245 -
+// ATTACK g246 -
+// ATTACK g247 -
+// ATTACK g248 -
+// ATTACK g249 -
+// ATTACK g250 -
+// ATTACK g251 -
+// ATTACK g252 -
+// ATTACK g253 -
+// ATTACK g254 -
+// ATTACK g255 -
+// ATTACK g256 -
+// ATTACK g257 -
+// ATTACK g258 -
+// ATTACK g259 -
+// ATTACK g260 -
+// ATTACK g261 -
+// ATTACK g262 -
+// ATTACK g263 -
+// ATTACK g264 -
+// ATTACK g265 -
+// ATTACK g266 -
+// ATTACK g267 -
+// ATTACK g268 -
+// ATTACK g269 -
+// ATTACK g270 -
+// ATTACK g271 -
+// ATTACK g272 -
+// ATTACK g273 -
+// ATTACK g274 -
+// ATTACK g275 -
+// ATTACK g276 -
+// ATTACK g277 -
+// ATTACK g278 -
+// ATTACK g279 -
+// ATTACK g280 -
+// ATTACK g281 -
+// ATTACK g282 -
+// ATTACK g283 -
+// ATTACK g284 -
+// ATTACK g285 -
+// ATTACK g286 -
+// ATTACK g287 -
+// ATTACK g288 -
+// ATTACK g289 -
+// ATTACK g290 -
+// ATTACK g291 -
+// ATTACK g292 -
+// ATTACK g293 -
+// ATTACK g294 -
+// ATTACK g295 -
+// ATTACK g296 -
+// ATTACK g297 -
+// ATTACK g298 -
+// ATTACK g299 -
+// ATTACK g300 -
+// ATTACK g301 -
+// ATTACK g302 -
+// ATTACK g303 -
+// ATTACK g304 -
+// ATTACK g305 -
+// ATTACK g306 -
+// ATTACK g307 -
+// ATTACK g308 -
+// ATTACK g309 -
+// ATTACK g310 -
+// ATTACK g311 -
+// ATTACK g312 -
+// ATTACK g313 -
+// ATTACK g314 -
+// ATTACK g315 -
+// ATTACK g316 -
+// ATTACK g317 -
+// ATTACK g318 -
+// ATTACK g319 -
+// ATTACK g320 -
+// ATTACK g321 -
+// ATTACK g322 -
+// ATTACK g323 -
+// ATTACK g324 -
+// ATTACK g325 -
+// ATTACK g326 -
+// ATTACK g327 -
+// ATTACK g328 -
+using /*[g0*/System/*]g0*/;
+using System.Globalization;
+using System.Text;
+class Money : /*[g1*/IFormattable/*]g1*/ { public decimal Amt; public string ToString(string? f, IFormatProvider? p) { /*[g7*//*[g6*//*[g5*//*[g3*//*[g2*/Console/*]g7*/.WriteLine/*]g6*/(/*[g8*/"fmt " + /*[g9*/f/*]g9*//*]g8*/)/*]g5*/;/*]g2*/ /*[g4*/return /*[g12*//*[g11*//*[g10*/Amt/*]g12*/.ToString/*]g11*/(/*[g14*//*[g13*/f/*]g14*/ ?? "0.0"/*]g13*/, /*[g16*//*[g15*/CultureInfo/*]g16*/.InvariantCulture/*]g15*/)/*]g10*/;/*]g4*//*]g3*/ } public override string ToString() { /*[g22*//*[g21*//*[g20*//*[g18*//*[g17*/Console/*]g22*/.WriteLine/*]g21*/("plain")/*]g20*/;/*]g17*/ /*[g19*/return "M";/*]g19*//*]g18*/ } }
+class P
+{
+    static int F(int n) { /*[g28*//*[g27*//*[g26*//*[g24*//*[g23*/Console/*]g28*/.WriteLine/*]g27*/(/*[g29*/"F" + /*[g30*/n/*]g30*//*]g29*/)/*]g26*/;/*]g23*/ /*[g25*/return /*[g31*/n/*]g31*/;/*]g25*//*]g24*/ }
+    static string Up(string s) { /*[g37*//*[g36*//*[g35*//*[g33*//*[g32*/Console/*]g37*/.WriteLine/*]g36*/(/*[g38*/"Up " + /*[g39*/s/*]g39*//*]g38*/)/*]g35*/;/*]g32*/ /*[g34*/return /*[g42*//*[g41*//*[g40*/s/*]g42*/.ToUpperInvariant/*]g41*/()/*]g40*/;/*]g34*//*]g33*/ }
+    static void Main()
+    {
+        /*[g45*//*[g44*//*[g43*/int n = /*[g119*//*[g118*/F/*]g119*/(3)/*]g118*/;/*]g43*/
+        /*[g48*//*[g47*//*[g46*/var m = /*[g120*/new Money /*[g121*/{ /*[g123*//*[g122*/Amt/*]g123*/ = 12.345m/*]g122*/ }/*]g121*//*]g120*/;/*]g46*//*]g44*/
+        /*[g51*//*[g50*//*[g49*/string name = "wörld";/*]g49*//*]g47*//*]g45*/
+        /*[g54*//*[g53*//*[g52*/string a = /*[g124*/$"n={/*[g125*/n/*]g125*/,5:D3} m={/*[g126*/m/*]g126*/:0.00} {/*[g127*/m/*]g127*/} {/*[g129*//*[g128*/Up/*]g129*/(/*[g130*/name/*]g130*/)/*]g128*/} {/*[g131*/(/*[g134*//*[g133*//*[g132*/n/*]g134*/ > 2/*]g133*/ ? "big" : "small"/*]g132*/)/*]g131*/} {{lit}}"/*]g124*/;/*]g52*//*]g50*//*]g48*/
+        /*[g57*//*[g56*//*[g55*/string b = /*[g141*//*[g140*//*[g139*//*[g138*//*[g137*//*[g136*//*[g135*/$@"path\{/*[g142*/n/*]g142*/}\{/*[g144*//*[g143*/name/*]g144*/.Length/*]g143*/}"/*]g141*/ + @"\raw"/*]g140*/ + "\t"/*]g139*/ + 'c'/*]g138*/ + /*[g145*/n/*]g145*//*]g137*/ + null/*]g136*/ + /*[g147*//*[g146*/1.5.ToString/*]g147*/(/*[g149*//*[g148*/CultureInfo/*]g149*/.InvariantCulture/*]g148*/)/*]g146*//*]g135*/;/*]g55*//*]g53*//*]g51*/
+        /*[g60*//*[g59*//*[g58*/string c = /*[g150*/$"""
+            raw {/*[g151*/n/*]g151*/} "quoted" {/*[g153*//*[g152*/Up/*]g153*/("x")/*]g152*/}
+              indented
+            """/*]g150*/;/*]g58*//*]g56*//*]g54*/
+        /*[g63*//*[g62*//*[g61*/FormattableString fs = /*[g154*/$"{/*[g155*/n/*]g155*/} and {/*[g156*/m/*]g156*/}"/*]g154*/;/*]g61*//*]g59*//*]g57*/
+        /*[g66*//*[g65*//*[g64*/string d = /*[g161*//*[g160*//*[g159*//*[g158*//*[g157*/FormattableString/*]g161*/.Invariant/*]g160*/(/*[g162*/$"{1234.5:N1} {/*[g163*/n/*]g163*/}"/*]g162*/)/*]g159*/ + /*[g165*//*[g164*/fs/*]g165*/.ArgumentCount/*]g164*//*]g158*/ + /*[g167*//*[g166*/fs/*]g167*/.Format/*]g166*//*]g157*/;/*]g64*//*]g62*//*]g60*/
+        /*[g69*//*[g68*//*[g67*/var sb = /*[g168*/new StringBuilder()/*]g168*/;/*]g67*//*]g65*//*]g63*/
+        /*[g175*//*[g174*//*[g173*//*[g172*//*[g171*//*[g170*//*[g169*//*[g72*//*[g71*//*[g70*/sb/*]g175*/.Append/*]g174*/(/*[g176*/$"sb {/*[g177*/n/*]g177*/} {/*[g179*//*[g178*/Up/*]g179*/("y")/*]g178*/}"/*]g176*/)/*]g173*/.AppendLine/*]g172*/()/*]g171*/.AppendFormat/*]g170*/(/*[g181*//*[g180*/CultureInfo/*]g181*/.InvariantCulture/*]g180*/, "{0:F1}", 2.25)/*]g169*/;/*]g70*//*]g68*//*]g66*/
+        /*[g75*//*[g74*//*[g73*/string e = /*[g185*//*[g184*//*[g183*//*[g182*/string.Concat/*]g185*/(/*[g188*//*[g187*//*[g186*/a/*]g188*/.AsSpan/*]g187*/(0, 3)/*]g186*/, /*[g191*//*[g190*//*[g189*/b/*]g191*/.AsSpan/*]g190*/(1, 2)/*]g189*/)/*]g184*/ + /*[g193*//*[g192*/string.Join/*]g193*/("-", /*[g194*/n/*]g194*/, /*[g197*//*[g196*//*[g195*/m/*]g197*/.Amt/*]g196*/ > 1/*]g195*/, 'q')/*]g192*//*]g183*/ + /*[g199*//*[g198*/string.Format/*]g199*/("{0}{1}", /*[g200*/n/*]g200*/, /*[g201*/name/*]g201*/)/*]g198*//*]g182*/;/*]g73*//*]g71*//*]g69*/
+        /*[g78*//*[g77*//*[g76*/string f = /*[g204*//*[g203*//*[g202*/a/*]g204*/ + /*[g205*/b/*]g205*//*]g203*/ + /*[g206*/c/*]g206*//*]g202*/;/*]g76*//*]g74*//*]g72*/
+        /*[g208*//*[g207*//*[g81*//*[g80*//*[g79*/f/*]g208*/ += /*[g209*/d/*]g209*//*]g207*/;/*]g79*//*]g77*//*]g75*/
+        /*[g211*//*[g210*//*[g84*//*[g83*//*[g82*/f/*]g211*/ += /*[g213*//*[g212*/e/*]g213*/ + /*[g214*/sb/*]g214*//*]g212*//*]g210*/;/*]g82*//*]g80*//*]g78*/
+        /*[g87*//*[g86*//*[g85*/bool cmp = /*[g219*//*[g218*//*[g217*//*[g216*//*[g215*/string.Equals/*]g219*/(/*[g220*/name/*]g220*/, "WÖRLD", /*[g222*//*[g221*/StringComparison/*]g222*/.OrdinalIgnoreCase/*]g221*/)/*]g218*/ && /*[g225*//*[g224*//*[g223*/name/*]g225*/.StartsWith/*]g224*/('w')/*]g223*//*]g217*/ && /*[g227*//*[g226*/(object)"lit"/*]g227*/ == /*[g228*/(object)"lit"/*]g228*//*]g226*//*]g216*/ && /*[g231*//*[g230*//*[g229*/string.IsInterned/*]g231*/(/*[g232*/name/*]g232*/)/*]g230*/ != null/*]g229*//*]g215*/;/*]g85*//*]g83*//*]g81*/
+        /*[g90*//*[g89*//*[g88*/char ch = /*[g234*//*[g233*/name/*]g234*/[/*[g235*/^1/*]g235*/]/*]g233*/;/*]g88*//*]g86*//*]g84*/ /*[g93*//*[g92*//*[g91*/string sub = /*[g237*//*[g236*/name/*]g237*/[/*[g238*/1../*[g239*/^1/*]g239*//*]g238*/]/*]g236*/;/*]g91*//*]g89*//*]g87*/ /*[g96*//*[g95*//*[g94*/int idx = /*[g242*//*[g241*//*[g240*/name/*]g242*/.IndexOf/*]g241*/("r", /*[g244*//*[g243*/StringComparison/*]g244*/.Ordinal/*]g243*/)/*]g240*/;/*]g94*//*]g92*//*]g90*/
+        /*[g99*//*[g98*//*[g97*/string esc = /*[g249*//*[g248*//*[g247*//*[g246*//*[g245*/"tab\there\u00e9\x41\0end".Replace/*]g249*/("\0", "0")/*]g248*/ + "a\\b"/*]g247*/ + """q"q"""/*]g246*/ + @"dq""dq"/*]g245*/;/*]g97*//*]g95*//*]g93*/
+        /*[g102*//*[g101*//*[g100*/ReadOnlySpan<byte> u8 = "héllo"u8;/*]g100*//*]g98*//*]g96*/
+        /*[g105*//*[g104*//*[g103*/string interp2 = /*[g252*//*[g251*//*[g250*/$"{/*[g253*/n/*]g253*/}{/*[g255*//*[g254*/n/*]g255*/ + 1/*]g254*/}{/*[g256*/$"nested {/*[g258*//*[g257*/n/*]g258*/ * 2/*]g257*/}"/*]g256*/}"/*]g252*/ + /*[g259*/$"{/*[g261*//*[g260*/name/*]g261*/!/*]g260*/}"/*]g259*//*]g251*/ + /*[g262*/$"{/*[g263*/(object?)null/*]g263*/}|{/*[g264*/n/*]g264*/:X}|{/*[g265*/-/*[g266*/n/*]g266*//*]g265*/,/*[g267*/-4/*]g267*/}|"/*]g262*//*]g250*/;/*]g103*//*]g101*//*]g99*/
+        /*[g270*//*[g269*//*[g268*//*[g108*//*[g107*//*[g106*/Console/*]g270*/.WriteLine/*]g269*/(/*[g282*//*[g281*//*[g280*//*[g279*//*[g278*//*[g277*//*[g276*//*[g275*//*[g274*//*[g273*//*[g272*//*[g271*/f/*]g282*/.Length/*]g281*/ + " "/*]g280*/ + /*[g286*//*[g285*//*[g284*//*[g283*/f/*]g286*/.GetHashCode/*]g285*/()/*]g284*/ % 1/*]g283*//*]g279*/ + /*[g287*/cmp/*]g287*//*]g278*/ + /*[g288*/ch/*]g288*//*]g277*/ + /*[g289*/sub/*]g289*//*]g276*/ + /*[g290*/idx/*]g290*//*]g275*/ + /*[g291*/esc/*]g291*//*]g274*/ + /*[g293*//*[g292*/u8/*]g293*/.Length/*]g292*//*]g273*/ + /*[g294*/interp2/*]g294*//*]g272*/ + /*[g295*/f/*]g295*//*]g271*/)/*]g268*/;/*]g106*//*]g104*//*]g102*/
+        /*[g111*//*[g110*//*[g109*/const string K1 = "k1";/*]g109*//*]g107*//*]g105*/ /*[g114*//*[g113*//*[g112*/const string K2 = /*[g297*//*[g296*/K1/*]g297*/ + "k2"/*]g296*/;/*]g112*//*]g110*//*]g108*/
+        /*[g116*//*[g115*/string sw = /*[g299*//*[g298*/K2/*]g299*/ switch { "k1k2" => "match", _ => "no" }/*]g298*/;/*]g115*//*]g113*//*]g111*/
+        /*[g302*//*[g301*//*[g300*//*[g117*/Console/*]g302*/.WriteLine/*]g301*/(/*[g308*//*[g307*//*[g306*//*[g305*//*[g304*//*[g303*/sw/*]g308*/ + /*[g310*//*[g309*/K2/*]g310*/.Length/*]g309*//*]g307*/ + /*[g313*//*[g312*//*[g311*/string.Intern/*]g313*/(/*[g315*//*[g314*/K2/*]g315*/ + /*[g316*/n/*]g316*//*]g314*/)/*]g312*/.Length/*]g311*//*]g306*/ + /*[g317*/(/*[g320*//*[g319*//*[g318*/K1/*]g320*/ + /*[g321*/K2/*]g321*//*]g319*/ == "k1k1k2"/*]g318*/)/*]g317*//*]g305*/ + /*[g323*//*[g322*/nameof/*]g323*/(/*[g324*/K1/*]g324*/)/*]g322*//*]g304*/ + /*[g326*//*[g325*/nameof/*]g326*/(/*[g328*//*[g327*/String/*]g328*/.Length/*]g327*/)/*]g325*//*]g303*/)/*]g300*/;/*]g117*//*]g116*//*]g114*/
+    }
+}

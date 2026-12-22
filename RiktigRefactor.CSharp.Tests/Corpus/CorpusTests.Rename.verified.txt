@@ -265,8 +265,8 @@ c3-dyn_collinit a: refused, binding-would-change
 c3-dyn_escaped_use a: refused, dynamic-access-possible
 c3-dyn_named_static a: refused, dynamic-access-possible
 c3-dyn_named_static b: refused, dynamic-access-possible
-c3-dyn_ops a: accepted
-c3-dyn_ops b: accepted
+c3-dyn_ops a: refused, not-renameable
+c3-dyn_ops b: refused, not-renameable
 c3-dyn_ops c: accepted
 c3-dyn_ops d: accepted
 c3-dyn_zwnj a: refused, invalid-identifier
@@ -390,3 +390,519 @@ c8-h2_spread_count c: refused, binding-would-change
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
+rename-2026-12-22b-asyncbuilder a: accepted
+rename-2026-12-22b-asyncbuilder b: accepted
+rename-2026-12-22b-asyncbuilder c: accepted
+rename-2026-12-22b-asyncbuilder d: refused, conflicting-declaration
+rename-2026-12-22b-asyncbuilder e: accepted
+rename-2026-12-22b-asyncbuilder f: accepted
+rename-2026-12-22b-asyncbuilder g: refused, would-introduce-errors
+rename-2026-12-22b-asyncbuilder h: refused, would-introduce-errors
+rename-2026-12-22b-asyncbuilder i: accepted
+rename-2026-12-22b-asyncbuilder j: accepted
+rename-2026-12-22b-asyncbuilder k: accepted
+rename-2026-12-22b-asyncbuilder l: accepted
+rename-2026-12-22b-asyncpattern a: refused, binding-would-change
+rename-2026-12-22b-asyncpattern b: refused, binding-would-change
+rename-2026-12-22b-asyncpattern c: refused, binding-would-change
+rename-2026-12-22b-asyncpattern d: refused, binding-would-change
+rename-2026-12-22b-asyncpattern e: refused, binding-would-change
+rename-2026-12-22b-asyncpattern f: refused, binding-would-change
+rename-2026-12-22b-awaiter-gain a: refused, binding-would-change
+rename-2026-12-22b-awaiter-gain b: refused, conflicting-declaration
+rename-2026-12-22b-awaiter-gain c: refused, conflicting-declaration
+rename-2026-12-22b-awaiter-gain d: refused, conflicting-declaration
+rename-2026-12-22b-awaiter-lose a: refused, binding-would-change
+rename-2026-12-22b-awaiter-lose b: refused, binding-would-change
+rename-2026-12-22b-awaiter-lose c: refused, binding-would-change
+rename-2026-12-22b-awaiter-lose d: refused, not-renameable
+rename-2026-12-22b-bcl-reimpl a: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl b: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl c: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl d: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl e: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl f: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl g: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl h: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl i: refused, binding-would-change
+rename-2026-12-22b-bcl-reimpl j: refused, conflicting-declaration
+rename-2026-12-22b-bcl-reimpl k: refused, binding-would-change
+rename-2026-12-22b-builder a: refused, would-introduce-errors
+rename-2026-12-22b-builder b: refused, conflicting-declaration
+rename-2026-12-22b-builder c: accepted
+rename-2026-12-22b-builder d: accepted
+rename-2026-12-22b-callerarg a: refused, string-names-symbol
+rename-2026-12-22b-callerarg b: accepted
+rename-2026-12-22b-callerarg c: refused, string-names-symbol
+rename-2026-12-22b-callerarg d: refused, would-introduce-errors
+rename-2026-12-22b-callerarg e: accepted
+rename-2026-12-22b-callerarg2 a: refused, string-names-symbol
+rename-2026-12-22b-callerarg2 b: refused, string-names-symbol
+rename-2026-12-22b-callerarg2 c: refused, string-names-symbol
+rename-2026-12-22b-callerarg2 d: refused, would-introduce-errors
+rename-2026-12-22b-callerarg2 e: accepted
+rename-2026-12-22b-callerarg2 f: refused, would-introduce-errors
+rename-2026-12-22b-callerarg2 g: refused, conflicting-declaration
+rename-2026-12-22b-cf-newname a: refused, invalid-identifier
+rename-2026-12-22b-cf-newname b: refused, invalid-identifier
+rename-2026-12-22b-cf-newname c: refused, invalid-identifier
+rename-2026-12-22b-cf-newname d: refused, invalid-identifier
+rename-2026-12-22b-cf-newname e: refused, invalid-identifier
+rename-2026-12-22b-cf-newname f: refused, invalid-identifier
+rename-2026-12-22b-cf-newname g: refused, invalid-identifier
+rename-2026-12-22b-cf-newname h: refused, invalid-identifier
+rename-2026-12-22b-cf-newname i: refused, invalid-identifier
+rename-2026-12-22b-cf-newname j: refused, invalid-identifier
+rename-2026-12-22b-cf-oldname a: refused, binding-would-change
+rename-2026-12-22b-cf-oldname b: refused, binding-would-change
+rename-2026-12-22b-cf-oldname c: accepted
+rename-2026-12-22b-cf-oldname d: refused, string-names-symbol
+rename-2026-12-22b-cf-oldname e: accepted
+rename-2026-12-22b-cf-oldname f: refused, binding-would-change
+rename-2026-12-22b-cf-oldname g: refused, binding-would-change
+rename-2026-12-22b-cf-oldname h: refused, dynamic-access-possible
+rename-2026-12-22b-cf-oldname i: refused, dynamic-access-possible
+rename-2026-12-22b-collinit a: refused, binding-would-change
+rename-2026-12-22b-collinit b: refused, binding-would-change
+rename-2026-12-22b-collinit c: refused, binding-would-change
+rename-2026-12-22b-collinit d: refused, binding-would-change
+rename-2026-12-22b-cursor-zoo a1: refused, not-renameable
+rename-2026-12-22b-cursor-zoo a2: refused, not-renameable
+rename-2026-12-22b-cursor-zoo a3: refused, not-renameable
+rename-2026-12-22b-cursor-zoo a4: refused, not-renameable
+rename-2026-12-22b-cursor-zoo a5: refused, no-symbol
+rename-2026-12-22b-cursor-zoo a6: refused, no-symbol
+rename-2026-12-22b-cursor-zoo a7: refused, no-symbol
+rename-2026-12-22b-cursor-zoo a8: refused, no-symbol
+rename-2026-12-22b-cursor-zoo a9: refused, no-symbol
+rename-2026-12-22b-cursor-zoo a: refused, not-renameable
+rename-2026-12-22b-cursor-zoo b: accepted
+rename-2026-12-22b-cursor-zoo c: refused, not-renameable
+rename-2026-12-22b-cursor-zoo d: accepted
+rename-2026-12-22b-cursor-zoo e: accepted
+rename-2026-12-22b-cursor-zoo f: accepted
+rename-2026-12-22b-cursor-zoo g: refused, not-renameable
+rename-2026-12-22b-cursor-zoo h: accepted
+rename-2026-12-22b-cursor-zoo i: refused, not-renameable
+rename-2026-12-22b-cursor-zoo j: refused, no-symbol
+rename-2026-12-22b-cursor-zoo k: accepted
+rename-2026-12-22b-cursor-zoo l: refused, no-symbol
+rename-2026-12-22b-cursor-zoo m: refused, no-symbol
+rename-2026-12-22b-cursor-zoo n: refused, no-symbol
+rename-2026-12-22b-cursor-zoo o: refused, not-renameable
+rename-2026-12-22b-cursor-zoo p: accepted
+rename-2026-12-22b-cursor-zoo q: refused, not-renameable
+rename-2026-12-22b-cursor-zoo r: refused, not-renameable
+rename-2026-12-22b-cursor-zoo s: accepted
+rename-2026-12-22b-cursor-zoo t: accepted
+rename-2026-12-22b-cursor-zoo u: refused, not-renameable
+rename-2026-12-22b-cursor-zoo v: refused, not-renameable
+rename-2026-12-22b-cursor-zoo w: refused, not-renameable
+rename-2026-12-22b-cursor-zoo x: accepted
+rename-2026-12-22b-cursor-zoo y: accepted
+rename-2026-12-22b-cursor-zoo z: refused, not-renameable
+rename-2026-12-22b-cursor-zoo2 a: accepted
+rename-2026-12-22b-cursor-zoo2 b: accepted
+rename-2026-12-22b-cursor-zoo2 c: accepted
+rename-2026-12-22b-cursor-zoo2 d: accepted
+rename-2026-12-22b-cursor-zoo2 e: accepted
+rename-2026-12-22b-cursor-zoo2 f: accepted
+rename-2026-12-22b-cursor-zoo2 g: accepted
+rename-2026-12-22b-cursor-zoo2 h: accepted
+rename-2026-12-22b-cursor-zoo2 i: accepted
+rename-2026-12-22b-cursor-zoo2 j: accepted
+rename-2026-12-22b-cursor-zoo2 k: accepted
+rename-2026-12-22b-cursor-zoo2 l: accepted
+rename-2026-12-22b-cursor-zoo2 m: accepted
+rename-2026-12-22b-cursor-zoo2 n: accepted
+rename-2026-12-22b-cursor-zoo2 o: accepted
+rename-2026-12-22b-cursor-zoo2 p: accepted
+rename-2026-12-22b-cursor-zoo2 q: accepted
+rename-2026-12-22b-cursor-zoo2 r: accepted
+rename-2026-12-22b-cursor-zoo2 s: accepted
+rename-2026-12-22b-cursor-zoo2 t: accepted
+rename-2026-12-22b-cursor-zoo2 u: accepted
+rename-2026-12-22b-cursor-zoo2 v: refused, binding-would-change
+rename-2026-12-22b-cursor-zoo2 w: accepted
+rename-2026-12-22b-cursor-zoo2 x: accepted
+rename-2026-12-22b-custmarshal a: refused, not-renameable
+rename-2026-12-22b-custmarshal b: accepted
+rename-2026-12-22b-custmarshal c: refused, not-renameable
+rename-2026-12-22b-custmarshal d: refused, string-names-symbol
+rename-2026-12-22b-deconstruct a: refused, binding-would-change
+rename-2026-12-22b-deconstruct b: refused, binding-would-change
+rename-2026-12-22b-deconstruct c: refused, binding-would-change
+rename-2026-12-22b-deconstruct d: refused, binding-would-change
+rename-2026-12-22b-dyn-await a: refused, binding-would-change
+rename-2026-12-22b-dyn-await b: refused, binding-would-change
+rename-2026-12-22b-dyn-await c: refused, binding-would-change
+rename-2026-12-22b-dyn-await d: refused, binding-would-change
+rename-2026-12-22b-dyn-await e: refused, binding-would-change
+rename-2026-12-22b-dyn-await f: refused, binding-would-change
+rename-2026-12-22b-dyn-await g: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit a: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit b: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit c: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit d: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit e: refused, binding-would-change
+rename-2026-12-22b-dyn-collinit f: refused, binding-would-change
+rename-2026-12-22b-dyn-named a: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named b: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named c: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named d: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named e: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named f: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named g: accepted
+rename-2026-12-22b-dyn-named2 a: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-named2 b: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-op a: refused, not-renameable
+rename-2026-12-22b-dyn-op b: refused, not-renameable
+rename-2026-12-22b-dyn-op c: refused, not-renameable
+rename-2026-12-22b-dyn-op d: accepted
+rename-2026-12-22b-dyn-op e: refused, not-renameable
+rename-2026-12-22b-dyn-op f: accepted
+rename-2026-12-22b-dyn-op g: refused, not-renameable
+rename-2026-12-22b-dyn-op2 a: refused, not-renameable
+rename-2026-12-22b-dyn-op2 b: refused, not-renameable
+rename-2026-12-22b-dyn-op2 c: refused, not-renameable
+rename-2026-12-22b-dyn-op2 d: refused, not-renameable
+rename-2026-12-22b-dyn-op2 e: refused, not-renameable
+rename-2026-12-22b-dyn-op2 f: refused, not-renameable
+rename-2026-12-22b-dyn-op2 g: refused, not-renameable
+rename-2026-12-22b-dyn-op2 h: refused, not-renameable
+rename-2026-12-22b-dyn-op2 i: refused, not-renameable
+rename-2026-12-22b-dyn-op2 j: refused, not-renameable
+rename-2026-12-22b-dyn-synthdel a: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-synthdel b: refused, dynamic-access-possible
+rename-2026-12-22b-dyn-synthdel c: accepted
+rename-2026-12-22b-dyn-synthdel d: accepted
+rename-2026-12-22b-enumerator-gain a: refused, binding-would-change
+rename-2026-12-22b-enumerator-gain b: refused, conflicting-declaration
+rename-2026-12-22b-enumerator-gain c: accepted
+rename-2026-12-22b-enumerator-gain d2: accepted
+rename-2026-12-22b-enumerator-gain d: accepted
+rename-2026-12-22b-enumerator-gain e: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose a: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose b: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose c: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose d: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose e: refused, binding-would-change
+rename-2026-12-22b-enumerator-lose f: refused, binding-would-change
+rename-2026-12-22b-exprtree-op a: refused, not-renameable
+rename-2026-12-22b-exprtree-op b: refused, not-renameable
+rename-2026-12-22b-exprtree-op c: refused, not-renameable
+rename-2026-12-22b-exprtree-op d: refused, not-renameable
+rename-2026-12-22b-exprtree-op e: refused, not-renameable
+rename-2026-12-22b-exprtree-op f: refused, not-renameable
+rename-2026-12-22b-finalize a: refused, not-renameable
+rename-2026-12-22b-finalize b: refused, not-renameable
+rename-2026-12-22b-generic-slots a: refused, would-introduce-errors
+rename-2026-12-22b-generic-slots b: accepted
+rename-2026-12-22b-generic-slots c: refused, conflicting-declaration
+rename-2026-12-22b-generic-slots d: refused, conflicting-declaration
+rename-2026-12-22b-handler a: refused, binding-would-change
+rename-2026-12-22b-handler b: refused, binding-would-change
+rename-2026-12-22b-handler c: refused, binding-would-change
+rename-2026-12-22b-handler d: refused, binding-would-change
+rename-2026-12-22b-handler e: accepted
+rename-2026-12-22b-handler f: refused, binding-would-change
+rename-2026-12-22b-implicit-anon a: accepted
+rename-2026-12-22b-implicit-anon b: accepted
+rename-2026-12-22b-implicit-anon c: accepted
+rename-2026-12-22b-implicit-anon d: accepted
+rename-2026-12-22b-implicit-anon e: accepted
+rename-2026-12-22b-implicit-anon f: accepted
+rename-2026-12-22b-implicit-anon g: accepted
+rename-2026-12-22b-implicit-anon h: refused, binding-would-change
+rename-2026-12-22b-implicit-anon i: accepted
+rename-2026-12-22b-implicit-anon j: accepted
+rename-2026-12-22b-implicit-tuple a: refused, would-introduce-errors
+rename-2026-12-22b-implicit-tuple b: refused, binding-would-change
+rename-2026-12-22b-implicit-tuple c: refused, would-introduce-errors
+rename-2026-12-22b-implicit-tuple d: refused, would-introduce-errors
+rename-2026-12-22b-implicit-tuple e: accepted
+rename-2026-12-22b-implicit-tuple f: accepted
+rename-2026-12-22b-implicit-tuple g: refused, not-renameable
+rename-2026-12-22b-kw-await a: accepted
+rename-2026-12-22b-kw-await b: refused, would-introduce-errors
+rename-2026-12-22b-kw-await c: accepted
+rename-2026-12-22b-kw-await d: refused, would-introduce-errors
+rename-2026-12-22b-kw-await e: refused, would-introduce-errors
+rename-2026-12-22b-kw-discard a: refused, binding-would-change
+rename-2026-12-22b-kw-discard b: refused, would-introduce-errors
+rename-2026-12-22b-kw-discard c: refused, binding-would-change
+rename-2026-12-22b-kw-discard d: refused, would-introduce-errors
+rename-2026-12-22b-kw-discard e: refused, binding-would-change
+rename-2026-12-22b-kw-field a: refused, binding-would-change
+rename-2026-12-22b-kw-field b: refused, binding-would-change
+rename-2026-12-22b-kw-field c: accepted
+rename-2026-12-22b-kw-field d: refused, would-introduce-errors
+rename-2026-12-22b-kw-field e: refused, would-introduce-errors
+rename-2026-12-22b-kw-field f: refused, conflicting-declaration
+rename-2026-12-22b-kw-newname a: refused, invalid-identifier
+rename-2026-12-22b-kw-newname b: accepted
+rename-2026-12-22b-kw-newname c: refused, invalid-identifier
+rename-2026-12-22b-kw-newname d: accepted
+rename-2026-12-22b-kw-newname e: refused, invalid-identifier
+rename-2026-12-22b-kw-newname f: refused, invalid-identifier
+rename-2026-12-22b-kw-newname g: refused, invalid-identifier
+rename-2026-12-22b-kw-newname i: refused, invalid-identifier
+rename-2026-12-22b-kw-newname j: accepted
+rename-2026-12-22b-kw-newname k: refused, invalid-identifier
+rename-2026-12-22b-kw-newname l: refused, invalid-identifier
+rename-2026-12-22b-kw-newname m: accepted
+rename-2026-12-22b-kw-newname n: refused, binding-would-change
+rename-2026-12-22b-kw-newname o: accepted
+rename-2026-12-22b-kw-newname p: refused, not-renameable
+rename-2026-12-22b-kw-not a: refused, binding-would-change
+rename-2026-12-22b-kw-not b: refused, would-introduce-errors
+rename-2026-12-22b-kw-not c: refused, would-introduce-errors
+rename-2026-12-22b-kw-not d: accepted
+rename-2026-12-22b-kw-not e: accepted
+rename-2026-12-22b-kw-types a: refused, would-introduce-errors
+rename-2026-12-22b-kw-types b: refused, would-introduce-errors
+rename-2026-12-22b-kw-types c: refused, binding-would-change
+rename-2026-12-22b-kw-types d: refused, binding-would-change
+rename-2026-12-22b-kw-types e: refused, binding-would-change
+rename-2026-12-22b-kw-types f: refused, would-introduce-errors
+rename-2026-12-22b-kw-types g: refused, binding-would-change
+rename-2026-12-22b-kw-types h: refused, would-introduce-errors
+rename-2026-12-22b-kw-types i: refused, would-introduce-errors
+rename-2026-12-22b-kw-types j: refused, would-introduce-errors
+rename-2026-12-22b-kw-types k: refused, would-introduce-errors
+rename-2026-12-22b-kw-types l: accepted
+rename-2026-12-22b-kw-types m: accepted
+rename-2026-12-22b-kw-types n: accepted
+rename-2026-12-22b-kw-types o: accepted
+rename-2026-12-22b-kw-types p: accepted
+rename-2026-12-22b-kw-types q: accepted
+rename-2026-12-22b-kw-types r: accepted
+rename-2026-12-22b-kw-types s: accepted
+rename-2026-12-22b-kw-types t: accepted
+rename-2026-12-22b-kw-types u: refused, would-introduce-errors
+rename-2026-12-22b-main-entry a: refused, conflicting-declaration
+rename-2026-12-22b-main-entry b: refused, binding-would-change
+rename-2026-12-22b-main-entry c: refused, would-introduce-errors
+rename-2026-12-22b-main-entry2 a: refused, binding-would-change
+rename-2026-12-22b-main-entry2 b: accepted
+rename-2026-12-22b-modern a: refused, conflicting-declaration
+rename-2026-12-22b-modern b: accepted
+rename-2026-12-22b-modern c: accepted
+rename-2026-12-22b-modern d: accepted
+rename-2026-12-22b-modern e: refused, binding-would-change
+rename-2026-12-22b-modern f: accepted
+rename-2026-12-22b-modern g: accepted
+rename-2026-12-22b-modern h: refused, conflicting-declaration
+rename-2026-12-22b-modern i: refused, binding-would-change
+rename-2026-12-22b-nameof-runtime a: refused, string-names-symbol
+rename-2026-12-22b-nameof-runtime b: refused, string-names-symbol
+rename-2026-12-22b-nameof-runtime c: refused, string-names-symbol
+rename-2026-12-22b-nameof-runtime e: refused, string-names-symbol
+rename-2026-12-22b-ns-merge-ext14 a: refused, binding-would-change
+rename-2026-12-22b-ns-merge-foreach a: refused, binding-would-change
+rename-2026-12-22b-ns-merge-foreach b: accepted
+rename-2026-12-22b-ns-merge-foreach c: accepted
+rename-2026-12-22b-ns-merge-foreach d: accepted
+rename-2026-12-22b-ns-merge-query a: refused, binding-would-change
+rename-2026-12-22b-ns-merge-query b: refused, binding-would-change
+rename-2026-12-22b-ns-merge-query c: refused, not-renameable
+rename-2026-12-22b-ns-merge-query d: accepted
+rename-2026-12-22b-pinnable a: refused, binding-would-change
+rename-2026-12-22b-pinnable b: refused, binding-would-change
+rename-2026-12-22b-pinnable c: refused, binding-would-change
+rename-2026-12-22b-pinvoke a: accepted
+rename-2026-12-22b-pinvoke b: accepted
+rename-2026-12-22b-pinvoke c: accepted
+rename-2026-12-22b-pinvoke d: refused, string-names-symbol
+rename-2026-12-22b-pinvoke e: refused, string-names-symbol
+rename-2026-12-22b-pinvoke f: refused, string-names-symbol
+rename-2026-12-22b-pinvoke g: refused, string-names-symbol
+rename-2026-12-22b-pinvoke i: accepted
+rename-2026-12-22b-pinvoke k: accepted
+rename-2026-12-22b-pinvoke-accessor a: refused, not-renameable
+rename-2026-12-22b-pinvoke-accessor b: refused, conflicting-declaration
+rename-2026-12-22b-pinvoke-accessor c: accepted
+rename-2026-12-22b-pinvoke-escape a: accepted
+rename-2026-12-22b-pinvoke-escape b: accepted
+rename-2026-12-22b-pinvoke-escape c: accepted
+rename-2026-12-22b-pinvoke-escape d: accepted
+rename-2026-12-22b-pinvoke-escape e: accepted
+rename-2026-12-22b-pinvoke-escape f: accepted
+rename-2026-12-22b-pinvoke-escape g: accepted
+rename-2026-12-22b-pinvoke-escape h: accepted
+rename-2026-12-22b-pinvoke-escape i: accepted
+rename-2026-12-22b-pinvoke-local a: accepted
+rename-2026-12-22b-pinvoke-local b: accepted
+rename-2026-12-22b-pinvoke-local c: refused, string-names-symbol
+rename-2026-12-22b-pinvoke-local d: accepted
+rename-2026-12-22b-pinvoke-local e: accepted
+rename-2026-12-22b-query a: refused, binding-would-change
+rename-2026-12-22b-query b: refused, binding-would-change
+rename-2026-12-22b-query c: refused, binding-would-change
+rename-2026-12-22b-query d: refused, binding-would-change
+rename-2026-12-22b-query e: refused, binding-would-change
+rename-2026-12-22b-query f: refused, binding-would-change
+rename-2026-12-22b-query g: refused, binding-would-change
+rename-2026-12-22b-query h: refused, binding-would-change
+rename-2026-12-22b-query2 a: refused, binding-would-change
+rename-2026-12-22b-query2 b: refused, binding-would-change
+rename-2026-12-22b-query2 c: refused, binding-would-change
+rename-2026-12-22b-query2 d: refused, binding-would-change
+rename-2026-12-22b-query2 e: refused, binding-would-change
+rename-2026-12-22b-query2 f: refused, binding-would-change
+rename-2026-12-22b-query2 g: refused, binding-would-change
+rename-2026-12-22b-query2 h: accepted
+rename-2026-12-22b-query2 i: refused, binding-would-change
+rename-2026-12-22b-record-posprop a: refused, binding-would-change
+rename-2026-12-22b-record-posprop b2: refused, binding-would-change
+rename-2026-12-22b-record-posprop c: refused, binding-would-change
+rename-2026-12-22b-record-posprop d: refused, conflicting-declaration
+rename-2026-12-22b-record-posprop e: refused, binding-would-change
+rename-2026-12-22b-record-posprop f: refused, binding-would-change
+rename-2026-12-22b-record-synth a: refused, binding-would-change
+rename-2026-12-22b-record-synth b: refused, binding-would-change
+rename-2026-12-22b-record-synth c: refused, binding-would-change
+rename-2026-12-22b-record-synth d: refused, binding-would-change
+rename-2026-12-22b-record-synth e: refused, binding-would-change
+rename-2026-12-22b-record-synth f: refused, binding-would-change
+rename-2026-12-22b-record-synth g: refused, binding-would-change
+rename-2026-12-22b-record-synth h: refused, binding-would-change
+rename-2026-12-22b-reflect-str e: refused, conflicting-declaration
+rename-2026-12-22b-slice a: refused, binding-would-change
+rename-2026-12-22b-slice b: refused, binding-would-change
+rename-2026-12-22b-slice c: refused, binding-would-change
+rename-2026-12-22b-slice d: refused, binding-would-change
+rename-2026-12-22b-slice e: refused, binding-would-change
+rename-2026-12-22b-slice f: refused, binding-would-change
+rename-2026-12-22b-slice g: refused, binding-would-change
+rename-2026-12-22b-slot-accessor1 a: accepted
+rename-2026-12-22b-slot-accessor1 b: accepted
+rename-2026-12-22b-slot-accessor1 c: refused, binding-would-change
+rename-2026-12-22b-slot-accessor2 a: accepted
+rename-2026-12-22b-slot-accessor2 b: accepted
+rename-2026-12-22b-slot-accessor2 c: accepted
+rename-2026-12-22b-slot-accessor2 d: accepted
+rename-2026-12-22b-slot-accessor2 e: accepted
+rename-2026-12-22b-slot-accessor2 g: accepted
+rename-2026-12-22b-slot-accessor3 a: refused, would-introduce-errors
+rename-2026-12-22b-slot-accessor3 b: refused, would-introduce-errors
+rename-2026-12-22b-slot-accessor3 c: refused, would-introduce-errors
+rename-2026-12-22b-slot-accessor3 d: refused, would-introduce-errors
+rename-2026-12-22b-slot-accessor3 e: refused, would-introduce-errors
+rename-2026-12-22b-slot-covariant a: refused, binding-would-change
+rename-2026-12-22b-slot-covariant b: refused, binding-would-change
+rename-2026-12-22b-slot-covariant c: refused, would-introduce-errors
+rename-2026-12-22b-slot-covariant d: refused, binding-would-change
+rename-2026-12-22b-slot-generic a: refused, binding-would-change
+rename-2026-12-22b-slot-generic b: refused, binding-would-change
+rename-2026-12-22b-slot-generic c: refused, binding-would-change
+rename-2026-12-22b-slot-generic d: accepted
+rename-2026-12-22b-slot-generic e: refused, binding-would-change
+rename-2026-12-22b-slot-iface-refout a: refused, binding-would-change
+rename-2026-12-22b-slot-iface-refout b: refused, binding-would-change
+rename-2026-12-22b-slot-iface-refout c: refused, binding-would-change
+rename-2026-12-22b-slot-iface-refout d: refused, would-introduce-errors
+rename-2026-12-22b-slot-iface-refout e: accepted
+rename-2026-12-22b-slot-refout a: accepted
+rename-2026-12-22b-slot-refout b: refused, binding-would-change
+rename-2026-12-22b-slot-refout c: refused, binding-would-change
+rename-2026-12-22b-slot-refout d: refused, would-introduce-errors
+rename-2026-12-22b-slot-refout e: refused, binding-would-change
+rename-2026-12-22b-slot-refout f: refused, binding-would-change
+rename-2026-12-22b-slot-refout g: refused, binding-would-change
+rename-2026-12-22b-strings-qualified a: refused, string-names-symbol
+rename-2026-12-22b-strings-qualified b: refused, string-names-symbol
+rename-2026-12-22b-strings-qualified e: accepted
+rename-2026-12-22b-strings-qualified f: accepted
+rename-2026-12-22b-syntax-zoo a: accepted
+rename-2026-12-22b-syntax-zoo c: accepted
+rename-2026-12-22b-syntax-zoo d: accepted
+rename-2026-12-22b-syntax-zoo e: accepted
+rename-2026-12-22b-syntax-zoo f: accepted
+rename-2026-12-22b-syntax-zoo g: accepted
+rename-2026-12-22b-syntax-zoo h: accepted
+rename-2026-12-22b-syntax-zoo i: accepted
+rename-2026-12-22b-syntax-zoo j: accepted
+rename-2026-12-22b-syntax-zoo k: accepted
+rename-2026-12-22b-syntax-zoo l: accepted
+rename-2026-12-22b-syntax-zoo m: accepted
+rename-2026-12-22b-syntax-zoo n: accepted
+rename-2026-12-22b-toplevel-main a: accepted
+rename-2026-12-22b-toplevel-main b: refused, conflicting-declaration
+rename-2026-12-22b-toplevel-main c: accepted
+rename-2026-12-22b-toplevel-main d: refused, would-introduce-errors
+rename-2026-12-22b-toplevel-main e: accepted
+rename-2026-12-22b-toplevel-program a: refused, binding-would-change
+rename-2026-12-22b-toplevel-program b: refused, binding-would-change
+rename-2026-12-22b-toplevel-program c: accepted
+rename-2026-12-22b-transparent a: refused, not-renameable
+rename-2026-12-22b-transparent b: refused, not-renameable
+rename-2026-12-22b-transparent c: refused, not-renameable
+rename-2026-12-22b-transparent d: refused, not-renameable
+rename-2026-12-22b-unicode-esc a: accepted
+rename-2026-12-22b-unicode-esc b: accepted
+rename-2026-12-22b-unicode-esc c: accepted
+rename-2026-12-22b-unicode-esc d: refused, conflicting-declaration
+rename-2026-12-22b-unify-iface a: refused, binding-would-change
+rename-2026-12-22b-unify-iface b: refused, binding-would-change
+rename-2026-12-22b-unify-iface c: refused, binding-would-change
+rename-2026-12-22b-unify-iface d: refused, binding-would-change
+rename-2026-12-22b-unify-iface e: refused, binding-would-change
+rename-2026-12-22b-unify-iface f: refused, binding-would-change
+rename-2026-12-22b-unify-iface g: refused, binding-would-change
+rename-2026-12-22b-unify-iface h: refused, binding-would-change
+rename-2026-12-22b-unify-iface2 a: accepted
+rename-2026-12-22b-unify-iface2 b: refused, binding-would-change
+rename-2026-12-22b-unify-iface2 c: refused, binding-would-change
+rename-2026-12-22b-unify-iface2 d: refused, binding-would-change
+rename-2026-12-22b-unify-iface2 e: accepted
+rename-2026-12-22b-unify-iface2 f: refused, would-introduce-errors
+rename-2026-12-22b-unify-iface2 g: accepted
+rename-2026-12-22b-unify-iface2 h: accepted
+rename-2026-12-22b-unify-iface2 i: refused, binding-would-change
+rename-2026-12-22b-unify-iface3 a: refused, binding-would-change
+rename-2026-12-22b-unify-iface3 b: refused, binding-would-change
+rename-2026-12-22b-unify-iface3 c: refused, binding-would-change
+rename-2026-12-22b-unify-iface3 d: refused, binding-would-change
+rename-2026-12-22b-unify-override a: refused, binding-would-change
+rename-2026-12-22b-unify-override b: refused, binding-would-change
+rename-2026-12-22b-unify-override c: accepted
+rename-2026-12-22b-unify-override d: accepted
+rename-2026-12-22b-unsafeacc a: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc b: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc c: accepted
+rename-2026-12-22b-unsafeacc d: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc e: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc f: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc g: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc h: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc i: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc j: accepted
+rename-2026-12-22b-unsafeacc k: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc-type a: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc-type b: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc-type c: refused, string-names-symbol
+rename-2026-12-22b-unsafeacc-type d: refused, string-names-symbol
+rename-2026-12-22b-wk-lock a: refused, not-renameable
+rename-2026-12-22b-wk-lock b: refused, not-renameable
+rename-2026-12-22b-wk-lock c: refused, not-renameable
+rename-2026-12-22b-wk-lock d: refused, not-renameable
+rename-2026-12-22b-wk-lock e: refused, not-renameable
+rename-2026-12-22b-wk-misc a: refused, not-renameable
+rename-2026-12-22b-wk-misc b: refused, not-renameable
+rename-2026-12-22b-wk-misc c: refused, not-renameable
+rename-2026-12-22b-wk-misc d: refused, not-renameable
+rename-2026-12-22b-wk-misc e: refused, not-renameable
+rename-2026-12-22b-wk-misc f: refused, not-renameable
+rename-2026-12-22b-wk-misc g: refused, not-renameable
+rename-2026-12-22b-wk-misc h: refused, not-renameable
+rename-2026-12-22b-wk-misc i: refused, not-renameable
+rename-2026-12-22b-wk-modinit a: refused, not-renameable
+rename-2026-12-22b-wk-modinit b: refused, not-renameable
+rename-2026-12-22b-wk-modinit c: refused, not-renameable
+rename-2026-12-22b-wk-modinit d: refused, not-renameable
+rename-2026-12-22b-wk-modinit e: refused, not-renameable
+rename-2026-12-22b-wk-modinit f: refused, not-renameable
+rename-2026-12-22b-wk-threadstatic a: refused, not-renameable
+rename-2026-12-22b-wk-threadstatic b: refused, not-renameable
+rename-2026-12-22b-wk-threadstatic c: refused, not-renameable
