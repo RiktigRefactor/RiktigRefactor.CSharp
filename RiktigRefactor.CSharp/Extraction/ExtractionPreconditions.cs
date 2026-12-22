@@ -235,6 +235,15 @@ public static class ExtractionPreconditions
                 "Select a larger expression.");
         }
 
+        if (ImplicitIndexers.IsRangeInImplicitIndexer(model, expression, cancellationToken))
+        {
+            return Refuse(
+                RefusalCodes.TargetTypedExpression,
+                $"The compiler turns `{Truncate(expression)}` into arguments for `Slice`; as a value that a {form.Noun} returns, it would also have to read the length.",
+                expression,
+                "Select a larger expression.");
+        }
+
         if (model.GetConstantValue(expression, cancellationToken).HasValue)
         {
             return Refuse(
@@ -551,11 +560,12 @@ public static class ExtractionPreconditions
     /// <summary>
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
     /// The extracted function would change only its copy, and not return it.
+    /// The variable of a `using` is one too, although its writes are counted, because the `Dispose` that reads it is not.
     /// </summary>
     static SyntaxNode? FindPossibleStructMutation(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
     {
         var written = plan.DataFlow.WrittenInside.ToHashSet(SymbolEqualityComparer.Default);
-        var fromOutsideAndNotWritten = plan.VariablesFromOutside.Where(variable => !written.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
+        var fromOutsideAndNotReturned = plan.VariablesFromOutside.Where(variable => !written.Contains(variable) || variable is ILocalSymbol { IsUsing: true }).ToHashSet(SymbolEqualityComparer.Default);
         var canChangeReadonlyFields = IsInitializing(model.GetEnclosingSymbol(plan.Selection.Span.Start, cancellationToken));
         foreach (var operation in ExtractionPlanner.Operations(model, plan.Selection, cancellationToken))
         {
@@ -565,7 +575,7 @@ public static class ExtractionPreconditions
                 IParameterReferenceOperation parameter => parameter.Parameter,
                 _ => null,
             };
-            var isCopied = (variable is not null && fromOutsideAndNotWritten.Contains(variable))
+            var isCopied = (variable is not null && fromOutsideAndNotReturned.Contains(variable))
                 || (canChangeReadonlyFields && operation is IFieldReferenceOperation { Field.IsReadOnly: true });
             if (isCopied && !StructCopies.OnlyReads(operation))
             {

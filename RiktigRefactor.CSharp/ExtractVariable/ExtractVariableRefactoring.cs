@@ -114,6 +114,11 @@ public static class ExtractVariableRefactoring
             return new RefusalReason(RefusalCodes.TargetTypedExpression, "The meaning of this expression depends on the type it is converted to.", location, null);
         }
 
+        if (ImplicitIndexers.IsRangeInImplicitIndexer(model, expression, CancellationToken.None))
+        {
+            return new RefusalReason(RefusalCodes.TargetTypedExpression, "The compiler turns this range into arguments for `Slice`; with a local in its place, it would also have to read the length.", location, null);
+        }
+
         var info = model.GetTypeInfo(expression);
         if (info.Type is null || info.Type.SpecialType == SpecialType.System_Void || info.Type.TypeKind == TypeKind.Pointer || info.Type.IsRefLikeType || info.Type.TypeKind == TypeKind.Error)
         {

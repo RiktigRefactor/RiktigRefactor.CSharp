@@ -620,4 +620,22 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("captured-variable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler passes 1 and 2 to `Slice`, but has to read the length to do that for a value of type `Range`.
+    [Fact]
+    [Spec("C# spec §12.8.12.3 Indexer access")]
+    public Task RangeOfImplicitIndexer()
+        => ExtractIifeCase.InDirectory("refuse/range-of-implicit-indexer")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Nothing in the source reads the variable after the selection, but `Dispose` does.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingVariableChangedBeforeDispose()
+        => ExtractIifeCase.InDirectory("refuse/using-variable-changed-before-dispose")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }
