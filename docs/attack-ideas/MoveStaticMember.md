@@ -2,6 +2,8 @@
 
 Fixed last, so try variants:
 
+- Attributes on what the compiler makes: `[field: …]`, `[method: …]`, `[return: …]`, and attributes on local functions and lambdas.
+- Code that the compiler makes without a call or lambda in the source: queries, `await using`, `await foreach`, collection expressions.
 - Conditional code elsewhere in the project: `[Conditional]`, `#if` in files of other projects, multi-targeting, and symbols that only some configurations define.
 - Interpolated strings built by handlers or factories that the program declares.
 - Delegates that share their object or `Target` with others in the type, including cached ones and those of generic types.

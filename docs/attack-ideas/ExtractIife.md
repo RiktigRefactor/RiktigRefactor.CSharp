@@ -2,6 +2,8 @@
 
 Fixed last, so try variants:
 
+- Code that the compiler runs after the selection on a variable: `Dispose`, `DisposeAsync`, the end of `foreach`, `fixed` and `lock`.
+- Members that the compiler calls for indices, ranges, slices and list patterns, and how often it calls them.
 - A copy that is changed instead of the variable: receivers of `extension(ref …)` blocks, references returned from calls, members of nullable structs that they do not override, patterns that call members, and `ref`-like results stored in between.
 - Delegates whose identity shows: elements added through interfaces, builders, spread elements, `+=` on events, dictionary keys, `Delegate.Combine` and `Remove`.
 

@@ -2,6 +2,8 @@
 
 Fixed last, so try variants:
 
+- Methods that the runtime or `dynamic` finds by a special name (`op_…`, `get_…`), and strings in attributes that name a type.
+- Slots of generic base types whose signature comes from type arguments, also nested and through several levels.
 - Names that the runtime looks up: `[DllImport]` and `[LibraryImport]` entry points, `[UnsafeAccessor]` and `[UnsafeAccessorType]`, custom marshalers, COM interfaces, `[ModuleInitializer]`, inline arrays.
 - Interface slots and overrides that the runtime matches by signature: `ref`, `out` and `in`, custom modifiers, `dynamic` and `object`, tuple names, generic instantiations that make two signatures equal, covariant returns.
 
