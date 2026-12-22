@@ -233,7 +233,7 @@ public class ReplaceDuplicateMethodPlanner
             return Refuse(RefusalCodes.GenericType, "A method's type is generic, or nested in a generic type; each constructed type has its own static state and type parameters.", location, null);
         }
 
-        if (new[] { Duplicate, Keep }.Any(IsSynchronized))
+        if (new[] { this._duplicate, this._keep }.Any(side => SynchronizedFunctions.AreIn(side.Model, side.Declaration, this._cancellationToken)))
         {
             return Refuse(RefusalCodes.LockOnType, "The methods lock on their type objects, which differ.", location, null);
         }
@@ -258,9 +258,6 @@ public class ReplaceDuplicateMethodPlanner
 
         return null;
     }
-
-    /// <summary>The compiler's decoding of <c>[MethodImpl]</c>, which accepts the options as a <c>MethodImplOptions</c> or a <c>short</c>.</summary>
-    static bool IsSynchronized(IMethodSymbol method) => method.MethodImplementationFlags.HasFlag(System.Reflection.MethodImplAttributes.Synchronized);
 
     Location? FindDynamicOperation(MethodSide side)
         => side.Model.GetOperation(side.Declaration, this._cancellationToken)?.DescendantsAndSelf()

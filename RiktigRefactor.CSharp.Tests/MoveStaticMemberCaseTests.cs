@@ -932,4 +932,44 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Target")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The attribute is on the field that the compiler makes for the property.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task ThreadStaticPropertyInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/thread-static-property-initializer")
+            .MoveTo("Target")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes the local function a method of the type, so it locks the type.
+    [Fact]
+    [Spec("C# spec §13.13 The lock statement")]
+    public Task SynchronizedLocalFunction()
+        => MoveStaticMemberCase.InDirectory("refuse/synchronized-local-function")
+            .MoveTo("Target")
+            .ExpectRefusal("lock-on-type")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes a lambda of the `select` clause.
+    [Fact]
+    [Spec("C# spec §12.23.3 Query expression translation")]
+    public Task QueryLambdaSharesTarget()
+        => MoveStaticMemberCase.InDirectory("refuse/query-lambda-shares-target")
+            .MoveTo("Pricing")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // No call of `DisposeAsync` is written.
+    [Fact]
+    [Spec("C# spec §23.5.6.3 The CallerFilePath attribute")]
+    public Task CallerFilePathDisposeAsync()
+        => MoveStaticMemberCase.InDirectory("refuse/caller-file-path-dispose-async")
+            .MoveTo("Storage")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
 }
