@@ -43,8 +43,8 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
-The last adversarial pass over the ✅ refactorings, by Fable, found nothing in Extract Method, and ways to change behavior in the other three.
-Those are refused now, but no pass has found nothing in these three since (see [docs/hazards.md](docs/hazards.md)).
+The last adversarial passes over the ✅ refactorings, by Fable, found ways to change behavior in all four.
+Those are refused now, but no pass since has found nothing (see [docs/hazards.md](docs/hazards.md)).
 
 <!-- toc -->
 ## Contents
