@@ -16,6 +16,7 @@ public static class MoveStaticMemberCommand
                 arguments.WidenAccessibility,
                 arguments.CreateTarget,
                 arguments.AllowCallerInfoChanges,
+                arguments.AllowDelegateIdentityChanges,
                 token),
             (document, text, token) => CommitDescriptions.MoveStaticMemberAsync(document, text, arguments, token),
             standardOutput,

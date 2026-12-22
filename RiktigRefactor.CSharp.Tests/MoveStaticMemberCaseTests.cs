@@ -301,6 +301,82 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler builds the text with a factory that the program declares, so it is not a constant.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task FormattableStringInitializer()
+        => MoveStaticMemberCase.InDirectory("refuse/formattable-string-initializer")
+            .MoveTo("Pricing")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler gives the lambdas of one class that capture nothing the same `Target`.
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task LambdaSharesTarget()
+        => MoveStaticMemberCase.InDirectory("refuse/lambda-shares-target")
+            .MoveTo("Pricing")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §10.7 Anonymous function conversions")]
+    public Task LambdaWouldShareTarget()
+        => MoveStaticMemberCase.InDirectory("refuse/lambda-would-share-target")
+            .MoveTo("Pricing")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes one delegate for every place in a class that converts the same method.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    public Task MethodGroupSharesDelegate()
+        => MoveStaticMemberCase.InDirectory("refuse/method-group-shares-delegate")
+            .MoveTo("Pricing")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only `ReferenceEquals` could tell, which the option allows: the delegates are equal as before.
+    [Fact]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    public Task AllowedDelegateIdentityChange()
+        => MoveStaticMemberCase.InDirectory("delegate-identity/lambda-shares-target")
+            .MoveTo("Pricing")
+            .AllowingDelegateIdentityChanges()
+            .RunAsync();
+
+    // The object with the variable that a lambda captures belongs to the method, and LINQ to Objects does not hand out its delegates.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task LambdasThatShareNothing()
+        => MoveStaticMemberCase.InDirectory("basic/lambdas-that-share-nothing")
+            .MoveTo("Pricing")
+            .RunAsync();
+
+    // With `TRACING` defined, `Pricing.Name()` would call `Tracing.Name()`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConfigurationDependentAlias()
+        => MoveStaticMemberCase.InDirectory("refuse/configuration-dependent-alias")
+            .MoveTo("Billing.Pricing")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // With `TRACING` defined, calling the moved method would run the static constructor.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §15.12 Static constructors")]
+    public Task ConfigurationDependentStaticConstructor()
+        => MoveStaticMemberCase.InDirectory("refuse/configuration-dependent-static-constructor")
+            .MoveTo("Pricing")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // Each constructed `Box<T>` has its own `Count`; moving it would share one field.
     [Fact]
     [Spec("C# spec §15.5.2 Static and instance fields")]

@@ -54,6 +54,7 @@ public class CorpusTests
             attack.Has("--widen-accessibility"),
             attack.Has("--create-target"),
             attack.Has("--allow-caller-info-changes"),
+            attack.Has("--allow-delegate-identity-changes"),
             TestContext.Current.CancellationToken));
 
     [Fact]

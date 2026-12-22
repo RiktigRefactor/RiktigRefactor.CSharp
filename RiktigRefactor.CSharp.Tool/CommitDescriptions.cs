@@ -74,7 +74,7 @@ public static class CommitDescriptions
     public static async Task<CommitDescription> MoveStaticMemberAsync(Document document, SourceText text, MoveStaticMemberArguments arguments, CancellationToken cancellationToken)
     {
         var member = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);
-        var options = Join("--target", arguments.Target, Flag(arguments.WidenAccessibility, "--widen-accessibility"), Flag(arguments.CreateTarget, "--create-target"), Flag(arguments.AllowCallerInfoChanges));
+        var options = Join("--target", arguments.Target, Flag(arguments.WidenAccessibility, "--widen-accessibility"), Flag(arguments.CreateTarget, "--create-target"), Flag(arguments.AllowCallerInfoChanges), Flag(arguments.AllowDelegateIdentityChanges, "--allow-delegate-identity-changes"));
         return new("move-static-member", $"move `{Qualified(member)}` -> `{arguments.Target}.{member.Name}`", arguments.At, options);
     }
 
