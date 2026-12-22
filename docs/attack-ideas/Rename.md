@@ -13,6 +13,6 @@ Tried least so far:
 - Members that the compiler makes, whose names collide with or are hidden by the new name: records, properties, events, primary constructors, anonymous types, extension blocks.
 - Overload resolution, hiding and extension lookup that change because the new name exists elsewhere, including in base types from other assemblies.
 - `[InterceptsLocation]`, both the old and the versioned form.
-- `--commit`.
+- `--commit`: with submodules, worktrees, sparse checkouts, `assume-unchanged` files, line-ending filters, or build files with unusual names.
 - Names derived by libraries: ASP.NET conventions, JSON, configuration binding, `[MemberData]`, `[DebuggerDisplay]`.
 - Mixing several of these.

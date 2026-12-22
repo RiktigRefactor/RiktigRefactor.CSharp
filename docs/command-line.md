@@ -15,6 +15,8 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
   It stages and commits only the files the refactoring edited, and never amends, pushes or skips hooks.
   It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when a file the refactoring would edit has staged or unstaged changes or is not tracked.
+  It also refuses with `uncommitted-changes` when another source or build file of the workspace has such changes or is deleted, because the change was checked with them and the commit would not have them.
+  Build files, such as `Directory.Build.props`, `.editorconfig` and `.resx` files, count anywhere in the repository; ignored files, and other files such as documents, do not.
   If the change is applied but git does not commit it, such as when a hook fails, the edits stay and the result has a `commit-failed` warning holding git's output; the exit code is then 3.
   `batch` does not exist yet, so `commit-unsupported-for-batch` is not used.
 - `--experimental` is needed to run any refactoring other than `rename`, `extract-iife`, `extract-method` and `move-static-member`.

@@ -89,7 +89,7 @@ public static class RefactoringCommand
 
         if (result.Status == RefactoringStatus.Success && arguments.Commit == CommitRequest.Commit)
         {
-            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles).ConfigureAwait(false);
+            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles, new BuildInputs(solution, arguments.Workspace)).ConfigureAwait(false);
         }
 
         var commitFailed = false;
@@ -121,8 +121,8 @@ public static class RefactoringCommand
         return commitFailed ? ExitCommitFailed : ExitSuccess;
     }
 
-    /// <summary>Decides, before anything is applied, whether the edited files can be committed alone.</summary>
-    static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles)
+    /// <summary>Decides, before anything is applied, whether the edited files can be committed alone, and whether the commit would then compile what was checked.</summary>
+    static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles, BuildInputs buildInputs)
     {
         var repository = await GitRepository.FindAsync(workspaceRoot).ConfigureAwait(false);
         if (repository is null)
@@ -131,21 +131,35 @@ public static class RefactoringCommand
         }
 
         IReadOnlyList<string> changed;
+        IReadOnlyList<string> otherChanged;
         try
         {
             changed = await repository.FilesWithUncommittedChangesAsync(editedFiles).ConfigureAwait(false);
+            otherChanged = [.. (await repository.UncommittedChangesAsync().ConfigureAwait(false)).Where(buildInputs.MayInclude).Select(change => change.RelativePath)];
         }
         catch (IOException exception)
         {
-            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, $"Git can't tell whether the files that the refactoring edits are in the repository: {exception.Message}"));
+            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, $"Git can't tell whether the files of the workspace are committed: {exception.Message}"));
         }
 
-        return changed.Count == 0
+        if (changed.Count > 0)
+        {
+            return (null, RefuseUncommitted("The refactoring would edit files that have uncommitted changes or are not tracked by git, which a commit would mix with it", changed));
+        }
+
+        return otherChanged.Count == 0
             ? (repository, result)
-            : (null, RefactoringResult.Refuse(
-                RefusalCodes.UncommittedChanges,
-                $"The refactoring would edit files that have uncommitted changes or are not tracked by git, which a commit would mix with it: {string.Join(", ", changed)}.",
-                suggestion: "Commit or stash those changes first."));
+            : (null, RefuseUncommitted("The refactoring was checked with uncommitted changes in other source or build files, which the commit would not have, so the commit could change behavior", otherChanged));
+    }
+
+    static RefactoringResult RefuseUncommitted(string why, IReadOnlyList<string> files)
+    {
+        const int MostFilesToName = 5;
+        var more = files.Count > MostFilesToName ? $" and {files.Count - MostFilesToName} more" : string.Empty;
+        return RefactoringResult.Refuse(
+            RefusalCodes.UncommittedChanges,
+            $"{why}: {string.Join(", ", files.Take(MostFilesToName))}{more}.",
+            suggestion: "Commit or stash those changes first, or use `--apply` and commit yourself.");
     }
 
     /// <summary>

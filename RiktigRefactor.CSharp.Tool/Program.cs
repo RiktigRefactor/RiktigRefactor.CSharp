@@ -19,7 +19,7 @@ var newNameOption = new Option<string>("--new-name") { Description = "The new id
 var applyOption = new Option<bool>("--apply") { Description = "Write the changes to disk instead of only previewing them." };
 var jsonOption = new Option<bool>("--json") { Description = "Print the result as JSON, using the shared protocol." };
 var commitMessageOption = new Option<bool>("--commit-message") { Description = "Include the generated commit message: printed after the diff, and as `commit` in the JSON result." };
-var commitOption = new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file has uncommitted changes or is not tracked." };
+var commitOption = new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file, or another source or build file, has uncommitted changes or is not tracked." };
 var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
 var allowDelegateIdentityChangesOption = new Option<bool>("--allow-delegate-identity-changes") { Description = "Make the change, with a warning at the selection or member, even if a delegate, or its Target, could be another object than before, though == and Equals give the same answers." };
 
