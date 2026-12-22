@@ -320,4 +320,13 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("conditional-call")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler passes 1 and 2 to `Slice`, but has to read the length to do that for a value of type `Range`.
+    [Fact]
+    [Spec("C# spec §12.8.12.3 Indexer access")]
+    public Task RangeOfImplicitIndexer()
+        => ExtractVariableCase.InDirectory("refuse/range-of-implicit-indexer")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
 }
