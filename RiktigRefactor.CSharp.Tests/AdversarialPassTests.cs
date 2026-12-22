@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tests;
+﻿namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>The commands that run an adversarial pass, on a pass and a corpus in a temporary directory.</summary>
 public class AdversarialPassTests : IDisposable
