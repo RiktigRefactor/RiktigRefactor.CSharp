@@ -17,6 +17,7 @@
 // ATTACK q -
 // ATTACK r -
 // ATTACK s -
+// ATTACK t -
 // ATTACK u -
 class C {
     public int P1 { get => /*[a*/field + 1/*]a*/; set => field = /*[b*/value * 2/*]b*/; }
@@ -44,7 +45,7 @@ class P { static void Main() {
     var c = new C(); c.P1 = 3; Console.WriteLine(c.P1); C.P2 = 4; Console.WriteLine(C.P2); Console.WriteLine(c.P3); c.P4 = 1; Console.WriteLine(c.P4);
     c.Fire(); c.Sub(); c.NCA(null); c.NCA(c); Console.WriteLine(c.Name + c.P1);
     Console.WriteLine("abc".Len2 + "abc".Twice() + string.Mk2()); int i = 1; i.Bump(); Console.WriteLine(i);
-    Console.WriteLine(/*[s*/"abc".Len2/*]s*/); i.Bump(); Console.WriteLine(i); Console.WriteLine(/*[u*/new[] { 1 }.Cnt/*]u*/);
+    Console.WriteLine(/*[s*/"abc".Len2/*]s*/); /*[t*/i.Bump();/*]t*/ Console.WriteLine(i); Console.WriteLine(/*[u*/new[] { 1 }.Cnt/*]u*/);
 } }
 //// FILE GlobalUsings.cs
 global using System;

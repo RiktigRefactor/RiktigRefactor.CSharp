@@ -6,6 +6,7 @@
 // ATTACK f -
 // ATTACK g -
 // ATTACK h -
+// ATTACK i -
 // ATTACK j -
 // ATTACK k -
 // ATTACK l -
@@ -36,7 +37,7 @@ class P {
         { int a = 1; ref readonly int r = ref X.Peek(in a); /*[f*/a = 5;/*]f*/ Console.WriteLine(r); }
         { int a = 1; var rs = new RS(a); /*[g*/a = 5;/*]g*/ Console.WriteLine(rs.r); }
         { int a = 1; ref int r = ref a.AsRef(); /*[h*/a = 5;/*]h*/ Console.WriteLine(r); }
-        { int a = 1; ref int r = ref a.AsRef2(); a = 5; Console.WriteLine(r); }
+        { int a = 1; ref int r = ref a.AsRef2(); /*[i*/a = 5;/*]i*/ Console.WriteLine(r); }
         { int a = 1; var sp = X.Sp(a); /*[j*/a = 5;/*]j*/ Console.WriteLine(sp[0]); }
         { var w = new W(); ref readonly W r = ref X.PeekW(w); /*[k*/w.Inc();/*]k*/ Console.WriteLine(r.x); }
         { var w = new W(); var sp = w.AsSpan(); /*[l*/w.Inc();/*]l*/ Console.WriteLine(sp[0]); }

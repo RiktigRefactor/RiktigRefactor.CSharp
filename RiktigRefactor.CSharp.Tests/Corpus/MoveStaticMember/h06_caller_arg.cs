@@ -11,7 +11,7 @@ using System.Runtime.CompilerServices;
 static class Chk { public static void Show(object? v, [CallerArgumentExpression(nameof(v))] string e = "") => Console.WriteLine(e);
     public static T Tap<T>(this T v, [CallerArgumentExpression(nameof(v))] string e = "") { Console.WriteLine(e); return v; } }
 static class S {
-    public static bool /*@1*/Flag => true;
+    public static bool /*@1_2*//*@1*/Flag => true;
     public static int /*@2*/Val() => 1;
     public const int /*@3*/Kk = 3;
     public static int /*@4*/Fld;

@@ -214,11 +214,37 @@ b11-this_capture_eq r: refused, captured-variable
 b11-this_capture_eq s: refused, captured-variable
 b11-this_capture_eq t: refused, captured-variable
 b11-this_capture_eq u: refused, captured-variable
+b11-this_capture_eq_flag a: refused, captured-variable
+b11-this_capture_eq_flag b: refused, captured-variable
+b11-this_capture_eq_flag c: refused, captured-variable
+b11-this_capture_eq_flag f: refused, captured-variable
+b11-this_capture_eq_flag i: refused, captured-variable
+b11-this_capture_eq_flag u: refused, captured-variable
+b11-this_capture_eq_flag v: accepted
+b11-this_capture_eq_flag w: refused, captured-variable
+b12-ext14b a: refused, struct-mutation-possible
+b12-ext14b b: refused, struct-mutation-possible
+b12-ext14b c: refused, struct-mutation-possible
+b12-ext14b d: refused, struct-mutation-possible
+b12-ext14b e: refused, struct-mutation-possible
 b12-ext14b f: refused, struct-mutation-possible
+b12-ext14b g: refused, struct-mutation-possible
+b12-ext14b h: refused, struct-mutation-possible
+b12-ext14b i: refused, struct-mutation-possible
+b12-ext14b j: refused, struct-mutation-possible
+b12-ext14b k: refused, struct-mutation-possible
 b12-ext14b l: accepted
-b12-ext14b m: accepted
-b12-ext14b w: accepted
-b12-ext14b x: accepted
+b12-ext14b m: refused, ref-or-pointer-across-boundary
+b12-ext14b n: refused, ref-or-pointer-across-boundary
+b12-ext14b o: refused, ref-or-pointer-across-boundary
+b12-ext14b p: refused, ref-or-pointer-across-boundary
+b12-ext14b q: refused, ref-or-pointer-across-boundary
+b12-ext14b s: refused, ref-or-pointer-across-boundary
+b12-ext14b t: refused, ref-or-pointer-across-boundary
+b12-ext14b u: refused, ref-or-pointer-across-boundary
+b12-ext14b v: refused, ref-or-pointer-across-boundary
+b12-ext14b w: refused, ref-or-pointer-across-boundary
+b12-ext14b x: refused, ref-or-pointer-across-boundary
 b12-field_kw a: refused, would-introduce-errors
 b12-field_kw b: refused, would-introduce-errors
 b12-field_kw c: refused, would-introduce-errors
@@ -270,6 +296,97 @@ b13-underscore_local f: accepted
 b13-underscore_local g: accepted
 b13-underscore_local h: refused, captured-variable
 b13-underscore_local i: refused, captured-variable
+b14-linq_delegate_elems a: refused, captured-variable
+b14-linq_delegate_elems b: refused, captured-variable
+b14-linq_delegate_elems c: refused, captured-variable
+b14-linq_delegate_elems d: refused, captured-variable
+b14-linq_delegate_elems e: refused, captured-variable
+b14-linq_delegate_elems f: refused, captured-variable
+b14-linq_delegate_elems g: refused, captured-variable
+b14-linq_delegate_elems h: refused, captured-variable
+b14-linq_delegate_elems i: refused, captured-variable
+b14-linq_delegate_elems j: refused, captured-variable
+b14-linq_delegate_elems k: accepted
+b14-linq_delegate_elems l: accepted
+b14-linq_delegate_elems m: refused, captured-variable
+b14-linq_delegate_elems n: accepted
+b14-linq_delegate_elems o: refused, captured-variable
+b15-bcl_struct_forward a: refused, struct-mutation-possible
+b15-bcl_struct_forward b: refused, struct-mutation-possible
+b15-bcl_struct_forward c: refused, struct-mutation-possible
+b15-bcl_struct_forward d: refused, expression-writes-variable
+b15-bcl_struct_forward e: refused, expression-writes-variable
+b15-bcl_struct_forward f: refused, expression-writes-variable
+b15-bcl_struct_forward g: refused, expression-writes-variable
+b15-bcl_struct_forward h: accepted
+b15-bcl_struct_forward i: refused, expression-writes-variable
+b15-bcl_struct_forward j: refused, struct-mutation-possible
+b15-bcl_struct_forward k: accepted
+b15-bcl_struct_forward l: accepted
+b15-bcl_struct_forward m: accepted
+b15-bcl_struct_forward n: accepted
+b15-bcl_struct_forward q: accepted
+b15-bcl_struct_forward r: accepted
+b15-bcl_struct_forward s: refused, expression-writes-variable
+b15-cs15_probe1 a: refused, struct-mutation-possible
+b15-cs15_probe1 b: refused, struct-mutation-possible
+b17-this_capture_apis a: refused, captured-variable
+b17-this_capture_apis b: refused, captured-variable
+b17-this_capture_apis c: refused, captured-variable
+b17-this_capture_apis d: refused, captured-variable
+b17-this_capture_apis e: refused, captured-variable
+b17-this_capture_apis f: refused, captured-variable
+b17-this_capture_apis g: refused, captured-variable
+b17-this_capture_apis h: refused, captured-variable
+b17-this_capture_apis i: refused, captured-variable
+b17-this_capture_apis j: refused, captured-variable
+b17-this_capture_apis k: refused, captured-variable
+b17-this_capture_apis l: refused, captured-variable
+b17-this_capture_apis m: accepted
+b17-this_capture_apis n: accepted
+b17-this_capture_apis o: accepted
+b17-this_capture_apis q: refused, captured-variable
+b17-this_capture_apis r: refused, captured-variable
+b17-this_capture_apis s: refused, captured-variable
+b17x-ext14c d: refused, struct-mutation-possible
+b17x-ext14c e: refused, struct-mutation-possible
+b17x-ext14c f: refused, struct-mutation-possible
+b17x-ext14c g: accepted
+b17x-ext14c h: refused, struct-mutation-possible
+b17x-ext14c k: refused, struct-mutation-possible
+b17x-ext14c m: refused, struct-mutation-possible
+b18-ext_in_alias a: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias b: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias c: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias d: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias e: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias f: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias g: refused, ref-or-pointer-across-boundary
+b18-ext_in_alias h: refused, ref-or-pointer-across-boundary
+b18-misc_members a: accepted
+b18-misc_members b: accepted
+b18-misc_members c: accepted
+b18-misc_members d: accepted
+b18-misc_members e: accepted
+b18-misc_members f: accepted
+b18-misc_members g: accepted
+b18-misc_members h: accepted
+b18-misc_members i: accepted
+b18-misc_members j: refused, base-access
+b18-misc_members k: accepted
+b18-misc_members l: accepted
+b18-misc_members m: refused, struct-mutation-possible
+b18-misc_members n: accepted
+b18-misc_members o: accepted
+b18-misc_members p: accepted
+b18-misc_members q: accepted
+b18-misc_members r: refused, captured-variable
+b18-misc_members s: accepted
+b18-misc_members t: refused, captured-variable
+b18-misc_members u: accepted
+b18-misc_members v: accepted
+b18-misc_members w: accepted
+b18-misc_members x: accepted
 b2-blocks_sel a: accepted
 b2-blocks_sel aa: accepted
 b2-blocks_sel ab: refused, invalid-selection
@@ -511,6 +628,7 @@ b3-field_ext p: accepted
 b3-field_ext q: refused, ref-or-pointer-across-boundary
 b3-field_ext r: accepted
 b3-field_ext s: accepted
+b3-field_ext t: refused, struct-mutation-possible
 b3-field_ext u: accepted
 b3-strings_trivia a: accepted
 b3-strings_trivia b: accepted
@@ -600,6 +718,18 @@ b4-contexts w: refused, target-typed-expression
 b4-contexts x: refused, unsupported-construct
 b4-contexts y: accepted
 b4-contexts z: accepted
+b4-delegate_eq a: refused, captured-variable
+b4-delegate_eq b: accepted
+b4-delegate_eq c: accepted
+b4-delegate_eq d: refused, captured-variable
+b4-delegate_eq e: accepted
+b4-delegate_eq f: refused, captured-variable
+b4-delegate_eq g: refused, captured-variable
+b4-delegate_eq h: refused, target-typed-expression
+b4-delegate_eq i: refused, target-typed-expression
+b4-delegate_eq j: refused, target-typed-expression
+b4-delegate_eq l: refused, target-typed-expression
+b4-delegate_eq m: refused, captured-variable
 b4-delegate_eq_noflag a: refused, captured-variable
 b4-delegate_eq_noflag b: accepted
 b4-delegate_eq_noflag c: accepted
@@ -729,18 +859,29 @@ b5-rangevars o: accepted
 b5-rangevars p: accepted
 b5-rangevars q: accepted
 b5-rangevars r: accepted
+b6-ext14 a: refused, struct-mutation-possible
+b6-ext14 b: refused, struct-mutation-possible
+b6-ext14 c: refused, struct-mutation-possible
+b6-ext14 d: refused, struct-mutation-possible
+b6-ext14 e: refused, struct-mutation-possible
 b6-ext14 f: refused, struct-mutation-possible
 b6-ext14 g: refused, struct-mutation-possible
 b6-ext14 h: refused, struct-mutation-possible
 b6-ext14 i: refused, struct-mutation-possible
+b6-ext14 k: refused, struct-mutation-possible
+b6-ext14 l: refused, struct-mutation-possible
 b6-ext14 m: refused, struct-mutation-possible
 b6-ext14 n: refused, struct-mutation-possible
 b6-ext14 o: accepted
 b6-ext14 p: refused, expression-writes-variable
 b6-ext14 q: refused, expression-writes-variable
 b6-ext14 r: accepted
+b6-ext14 s: refused, struct-mutation-possible
+b6-ext14 t: refused, struct-mutation-possible
+b6-ext14 u: refused, struct-mutation-possible
 b6-ext14 v: refused, struct-mutation-possible
 b6-ext14 w: refused, struct-mutation-possible
+b6-ext14 x: refused, struct-mutation-possible
 b6-ivf_tuple a: refused, internal-verification-failed
 b6-ivf_tuple b: accepted
 b6-ivf_tuple c: accepted
@@ -935,6 +1076,7 @@ b9-alias_implicit e: refused, ref-or-pointer-across-boundary
 b9-alias_implicit f: refused, ref-or-pointer-across-boundary
 b9-alias_implicit g: refused, ref-or-pointer-across-boundary
 b9-alias_implicit h: refused, ref-or-pointer-across-boundary
+b9-alias_implicit i: refused, ref-or-pointer-across-boundary
 b9-alias_implicit j: refused, ref-or-pointer-across-boundary
 b9-alias_implicit k: refused, ref-or-pointer-across-boundary
 b9-alias_implicit l: refused, ref-or-pointer-across-boundary

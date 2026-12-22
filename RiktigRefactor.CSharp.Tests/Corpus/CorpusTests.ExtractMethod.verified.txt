@@ -81,6 +81,54 @@ b11-interp_format_multiline sel: accepted
 b11-interp_format_raw_multiline sel: accepted
 b11-struct_async sel: accepted
 b11-struct_iter sel: accepted
+b12-asynclocal sel: accepted
+b12-box_identity sel: accepted
+b12-derived_uses_ext sel: accepted
+b12-dim_iface sel: refused, name-collision
+b12-dim_iface_generic sel: refused, name-collision
+b12-extblock_call_in_sel sel: accepted
+b12-extblock_member sel: refused, name-collision
+b12-extblock_prop_name sel: accepted
+b12-extblock_static_ext sel: refused, name-collision
+b12-lock_type sel: accepted
+b12-lock_type_expr sel: accepted
+b12-natural_func sel: accepted
+b12-nested_derived_uses_outer sel: refused, name-collision
+b12-nested_uses_outer_escape sel: refused, name-collision
+b12-static_abstract sel: accepted
+b12-static_abstract_expr sel: accepted
+b12-tls_args sel: refused, name-collision
+b12-tls_ext_on_program sel: refused, name-collision
+b12-tls_global_using_static sel: refused, name-collision
+b12-tls_local_fn_name sel: refused, name-collision
+b12-tls_local_var_delegate sel: refused, name-collision
+b12-tls_other_file sel: refused, name-collision
+b12-tls_using_static sel: refused, name-collision
+b12-tuple_inferred_names sel: accepted
+b12-userconv_out sel: accepted
+b12-volatile_interlocked sel: accepted
+b12-whole_body_ctor sel: accepted
+b12-whole_body_expr sel: accepted
+b12-whole_body_void sel: accepted
+b12-whole_lambda_body sel: accepted
+b13-cf_name_zwnj sel: refused, invalid-identifier
+b13-collexpr_stmt sel: accepted
+b13-enum_flags_conv sel: accepted
+b13-finally_order sel: accepted
+b13-finally_throw_inner sel: accepted
+b13-generic_allows_ref_struct sel: refused, type-not-nameable
+b13-generic_constraint_chain sel: refused, invalid-selection
+b13-generic_explicit_iface_constraint sel: accepted
+b13-generic_override_constraint sel: accepted
+b13-localfn_shadow_param sel: accepted
+b13-long_async_method sel: accepted
+b13-nullcond_assign sel: accepted
+b13-nullcond_assign_expr sel: accepted
+b13-overload_tuple_names sel: accepted
+b13-overload_var_decl sel: accepted
+b13-refsafe_ref_return sel: accepted
+b13-static_local_shadow sel: accepted
+b13-syncctx sel: accepted
 b2-sw_compound_inst sel: accepted
 b2-sw_concat sel: accepted
 b2-sw_decon sel: refused, struct-mutation-possible
@@ -369,3 +417,513 @@ b9-type_shadow_member sel: accepted
 b9-type_shadow_nested sel: accepted
 b9-type_shadow_typeparam sel: accepted
 b9-type_tuple_big sel: accepted
+fuzz-p1 p1_e0: accepted
+fuzz-p1 p1_e1: accepted
+fuzz-p1 p1_e2: accepted
+fuzz-p1 p1_e3: accepted
+fuzz-p1 p1_e4: accepted
+fuzz-p1 p1_sA_0_0: accepted
+fuzz-p1 p1_sA_0_10: accepted
+fuzz-p1 p1_sA_0_11: accepted
+fuzz-p1 p1_sA_0_12: accepted
+fuzz-p1 p1_sA_0_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_0_1: accepted
+fuzz-p1 p1_sA_0_2: accepted
+fuzz-p1 p1_sA_0_3: accepted
+fuzz-p1 p1_sA_0_4: accepted
+fuzz-p1 p1_sA_0_5: accepted
+fuzz-p1 p1_sA_0_6: accepted
+fuzz-p1 p1_sA_0_7: accepted
+fuzz-p1 p1_sA_0_8: accepted
+fuzz-p1 p1_sA_0_9: accepted
+fuzz-p1 p1_sA_10_10: accepted
+fuzz-p1 p1_sA_10_11: accepted
+fuzz-p1 p1_sA_10_12: accepted
+fuzz-p1 p1_sA_10_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_11_11: accepted
+fuzz-p1 p1_sA_11_12: accepted
+fuzz-p1 p1_sA_11_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_12_12: accepted
+fuzz-p1 p1_sA_12_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_13_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_1_10: accepted
+fuzz-p1 p1_sA_1_11: accepted
+fuzz-p1 p1_sA_1_12: accepted
+fuzz-p1 p1_sA_1_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_1_1: accepted
+fuzz-p1 p1_sA_1_2: accepted
+fuzz-p1 p1_sA_1_3: accepted
+fuzz-p1 p1_sA_1_4: accepted
+fuzz-p1 p1_sA_1_5: accepted
+fuzz-p1 p1_sA_1_6: accepted
+fuzz-p1 p1_sA_1_7: accepted
+fuzz-p1 p1_sA_1_8: accepted
+fuzz-p1 p1_sA_1_9: accepted
+fuzz-p1 p1_sA_2_10: accepted
+fuzz-p1 p1_sA_2_11: accepted
+fuzz-p1 p1_sA_2_12: accepted
+fuzz-p1 p1_sA_2_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_2_2: accepted
+fuzz-p1 p1_sA_2_3: accepted
+fuzz-p1 p1_sA_2_4: accepted
+fuzz-p1 p1_sA_2_5: accepted
+fuzz-p1 p1_sA_2_6: accepted
+fuzz-p1 p1_sA_2_7: accepted
+fuzz-p1 p1_sA_2_8: accepted
+fuzz-p1 p1_sA_2_9: accepted
+fuzz-p1 p1_sA_3_10: accepted
+fuzz-p1 p1_sA_3_11: accepted
+fuzz-p1 p1_sA_3_12: accepted
+fuzz-p1 p1_sA_3_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_3_3: accepted
+fuzz-p1 p1_sA_3_4: accepted
+fuzz-p1 p1_sA_3_5: accepted
+fuzz-p1 p1_sA_3_6: accepted
+fuzz-p1 p1_sA_3_7: accepted
+fuzz-p1 p1_sA_3_8: accepted
+fuzz-p1 p1_sA_3_9: accepted
+fuzz-p1 p1_sA_4_10: accepted
+fuzz-p1 p1_sA_4_11: accepted
+fuzz-p1 p1_sA_4_12: accepted
+fuzz-p1 p1_sA_4_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_4_4: accepted
+fuzz-p1 p1_sA_4_5: accepted
+fuzz-p1 p1_sA_4_6: accepted
+fuzz-p1 p1_sA_4_7: accepted
+fuzz-p1 p1_sA_4_8: accepted
+fuzz-p1 p1_sA_4_9: accepted
+fuzz-p1 p1_sA_5_10: accepted
+fuzz-p1 p1_sA_5_11: accepted
+fuzz-p1 p1_sA_5_12: accepted
+fuzz-p1 p1_sA_5_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_5_5: accepted
+fuzz-p1 p1_sA_5_6: accepted
+fuzz-p1 p1_sA_5_7: accepted
+fuzz-p1 p1_sA_5_8: accepted
+fuzz-p1 p1_sA_5_9: accepted
+fuzz-p1 p1_sA_6_10: accepted
+fuzz-p1 p1_sA_6_11: accepted
+fuzz-p1 p1_sA_6_12: accepted
+fuzz-p1 p1_sA_6_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_6_6: accepted
+fuzz-p1 p1_sA_6_7: accepted
+fuzz-p1 p1_sA_6_8: accepted
+fuzz-p1 p1_sA_6_9: accepted
+fuzz-p1 p1_sA_7_10: accepted
+fuzz-p1 p1_sA_7_11: accepted
+fuzz-p1 p1_sA_7_12: accepted
+fuzz-p1 p1_sA_7_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_7_7: accepted
+fuzz-p1 p1_sA_7_8: accepted
+fuzz-p1 p1_sA_7_9: accepted
+fuzz-p1 p1_sA_8_10: accepted
+fuzz-p1 p1_sA_8_11: accepted
+fuzz-p1 p1_sA_8_12: accepted
+fuzz-p1 p1_sA_8_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_8_8: accepted
+fuzz-p1 p1_sA_8_9: accepted
+fuzz-p1 p1_sA_9_10: accepted
+fuzz-p1 p1_sA_9_11: accepted
+fuzz-p1 p1_sA_9_12: accepted
+fuzz-p1 p1_sA_9_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_9_9: accepted
+fuzz-p1 p1_sB_0_0: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_1: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_2: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_3: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_4: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_5: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_6: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_7: refused, non-local-control-flow
+fuzz-p1 p1_sB_0_8: refused, non-local-control-flow
+fuzz-p1 p1_sB_1_1: accepted
+fuzz-p1 p1_sB_1_2: accepted
+fuzz-p1 p1_sB_1_3: accepted
+fuzz-p1 p1_sB_1_4: accepted
+fuzz-p1 p1_sB_1_5: accepted
+fuzz-p1 p1_sB_1_6: accepted
+fuzz-p1 p1_sB_1_7: accepted
+fuzz-p1 p1_sB_1_8: accepted
+fuzz-p1 p1_sB_2_2: accepted
+fuzz-p1 p1_sB_2_3: accepted
+fuzz-p1 p1_sB_2_4: accepted
+fuzz-p1 p1_sB_2_5: accepted
+fuzz-p1 p1_sB_2_6: accepted
+fuzz-p1 p1_sB_2_7: accepted
+fuzz-p1 p1_sB_2_8: accepted
+fuzz-p1 p1_sB_3_3: accepted
+fuzz-p1 p1_sB_3_4: accepted
+fuzz-p1 p1_sB_3_5: accepted
+fuzz-p1 p1_sB_3_6: accepted
+fuzz-p1 p1_sB_3_7: accepted
+fuzz-p1 p1_sB_3_8: accepted
+fuzz-p1 p1_sB_4_4: accepted
+fuzz-p1 p1_sB_4_5: accepted
+fuzz-p1 p1_sB_4_6: accepted
+fuzz-p1 p1_sB_4_7: accepted
+fuzz-p1 p1_sB_4_8: accepted
+fuzz-p1 p1_sB_5_5: accepted
+fuzz-p1 p1_sB_5_6: accepted
+fuzz-p1 p1_sB_5_7: accepted
+fuzz-p1 p1_sB_5_8: accepted
+fuzz-p1 p1_sB_6_6: accepted
+fuzz-p1 p1_sB_6_7: accepted
+fuzz-p1 p1_sB_6_8: accepted
+fuzz-p1 p1_sB_7_7: accepted
+fuzz-p1 p1_sB_7_8: accepted
+fuzz-p1 p1_sB_8_8: accepted
+fuzz-p1 p1_sC_0_0: accepted
+fuzz-p1 p1_sC_0_1: accepted
+fuzz-p1 p1_sC_1_1: accepted
+fuzz-p1 p1_sD_0_0: accepted
+fuzz-p1 p1_sD_0_1: accepted
+fuzz-p1 p1_sD_0_2: accepted
+fuzz-p1 p1_sD_1_1: accepted
+fuzz-p1 p1_sD_1_2: accepted
+fuzz-p1 p1_sD_2_2: accepted
+fuzz-p1 p1_sE_0_0: accepted
+fuzz-p1 p1_sE_0_1: refused, writes-lost-on-exception
+fuzz-p1 p1_sE_1_1: refused, writes-lost-on-exception
+fuzz-p2 p2_e0: accepted
+fuzz-p2 p2_e1: refused, struct-mutation-possible
+fuzz-p2 p2_e2: accepted
+fuzz-p2 p2_e3: accepted
+fuzz-p2 p2_e4: accepted
+fuzz-p2 p2_e5: accepted
+fuzz-p2 p2_sA_0_0: accepted
+fuzz-p2 p2_sA_0_1: accepted
+fuzz-p2 p2_sA_0_2: accepted
+fuzz-p2 p2_sA_0_3: refused, contains-await
+fuzz-p2 p2_sA_10_10: accepted
+fuzz-p2 p2_sA_10_11: accepted
+fuzz-p2 p2_sA_10_12: accepted
+fuzz-p2 p2_sA_10_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_11_11: accepted
+fuzz-p2 p2_sA_11_12: accepted
+fuzz-p2 p2_sA_11_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_12_12: accepted
+fuzz-p2 p2_sA_12_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_13_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_1_1: accepted
+fuzz-p2 p2_sA_1_2: accepted
+fuzz-p2 p2_sA_1_3: refused, contains-await
+fuzz-p2 p2_sA_1_4: refused, contains-await
+fuzz-p2 p2_sA_2_2: accepted
+fuzz-p2 p2_sA_2_3: refused, contains-await
+fuzz-p2 p2_sA_2_4: refused, contains-await
+fuzz-p2 p2_sA_2_5: refused, contains-await
+fuzz-p2 p2_sA_3_3: refused, contains-await
+fuzz-p2 p2_sA_3_4: refused, contains-await
+fuzz-p2 p2_sA_3_5: refused, contains-await
+fuzz-p2 p2_sA_3_6: refused, contains-await
+fuzz-p2 p2_sA_4_4: accepted
+fuzz-p2 p2_sA_4_5: refused, contains-await
+fuzz-p2 p2_sA_4_6: refused, contains-await
+fuzz-p2 p2_sA_4_7: refused, contains-await
+fuzz-p2 p2_sA_5_5: refused, contains-await
+fuzz-p2 p2_sA_5_6: refused, contains-await
+fuzz-p2 p2_sA_5_7: refused, contains-await
+fuzz-p2 p2_sA_5_8: refused, contains-await
+fuzz-p2 p2_sA_6_6: accepted
+fuzz-p2 p2_sA_6_7: accepted
+fuzz-p2 p2_sA_6_8: accepted
+fuzz-p2 p2_sA_6_9: accepted
+fuzz-p2 p2_sA_7_10: accepted
+fuzz-p2 p2_sA_7_7: accepted
+fuzz-p2 p2_sA_7_8: accepted
+fuzz-p2 p2_sA_7_9: accepted
+fuzz-p2 p2_sA_8_10: accepted
+fuzz-p2 p2_sA_8_11: accepted
+fuzz-p2 p2_sA_8_8: accepted
+fuzz-p2 p2_sA_8_9: accepted
+fuzz-p2 p2_sA_9_10: accepted
+fuzz-p2 p2_sA_9_11: accepted
+fuzz-p2 p2_sA_9_12: accepted
+fuzz-p2 p2_sA_9_9: accepted
+fuzz-p2 p2_sB_0_0: accepted
+fuzz-p2 p2_sB_0_1: accepted
+fuzz-p2 p2_sB_1_1: accepted
+fuzz-p2 p2_sC_0_0: accepted
+fuzz-p2 p2_sC_0_1: accepted
+fuzz-p2 p2_sC_0_2: accepted
+fuzz-p2 p2_sC_0_3: accepted
+fuzz-p2 p2_sC_1_1: accepted
+fuzz-p2 p2_sC_1_2: accepted
+fuzz-p2 p2_sC_1_3: accepted
+fuzz-p2 p2_sC_1_4: accepted
+fuzz-p2 p2_sC_2_2: accepted
+fuzz-p2 p2_sC_2_3: accepted
+fuzz-p2 p2_sC_2_4: accepted
+fuzz-p2 p2_sC_2_5: refused, invalid-selection
+fuzz-p2 p2_sC_3_3: accepted
+fuzz-p2 p2_sC_3_4: accepted
+fuzz-p2 p2_sC_3_5: refused, invalid-selection
+fuzz-p2 p2_sC_4_4: accepted
+fuzz-p2 p2_sC_4_5: refused, invalid-selection
+fuzz-p2 p2_sC_5_5: refused, struct-mutation-possible
+fuzz-p2 p2_sD_0_0: accepted
+fuzz-p2 p2_sD_0_1: accepted
+fuzz-p2 p2_sD_0_2: accepted
+fuzz-p2 p2_sD_0_3: accepted
+fuzz-p2 p2_sD_1_1: accepted
+fuzz-p2 p2_sD_1_2: accepted
+fuzz-p2 p2_sD_1_3: accepted
+fuzz-p2 p2_sD_2_2: accepted
+fuzz-p2 p2_sD_2_3: accepted
+fuzz-p2 p2_sD_3_3: accepted
+fuzz-p2 p2_sE_0_0: accepted
+fuzz-p2 p2_sE_0_1: accepted
+fuzz-p2 p2_sE_0_2: refused, non-local-control-flow
+fuzz-p2 p2_sE_0_3: refused, non-local-control-flow
+fuzz-p2 p2_sE_1_1: accepted
+fuzz-p2 p2_sE_1_2: refused, non-local-control-flow
+fuzz-p2 p2_sE_1_3: refused, non-local-control-flow
+fuzz-p2 p2_sE_2_2: refused, non-local-control-flow
+fuzz-p2 p2_sE_2_3: refused, non-local-control-flow
+fuzz-p2 p2_sE_3_3: accepted
+fuzz-p2 p2_sF_0_0: accepted
+fuzz-p2 p2_sF_0_1: accepted
+fuzz-p2 p2_sF_0_2: refused, non-local-control-flow
+fuzz-p2 p2_sF_0_3: refused, non-local-control-flow
+fuzz-p2 p2_sF_1_1: accepted
+fuzz-p2 p2_sF_1_2: refused, non-local-control-flow
+fuzz-p2 p2_sF_1_3: refused, non-local-control-flow
+fuzz-p2 p2_sF_2_2: accepted
+fuzz-p2 p2_sF_2_3: accepted
+fuzz-p2 p2_sF_3_3: accepted
+fuzz-p3 p3_e0: accepted
+fuzz-p3 p3_e1: accepted
+fuzz-p3 p3_e2: accepted
+fuzz-p3 p3_e3: accepted
+fuzz-p3 p3_e4: accepted
+fuzz-p3 p3_sA_0_0: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_0_1: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_0_2: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_0_3: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_10_10: accepted
+fuzz-p3 p3_sA_10_11: accepted
+fuzz-p3 p3_sA_10_12: accepted
+fuzz-p3 p3_sA_10_13: accepted
+fuzz-p3 p3_sA_11_11: accepted
+fuzz-p3 p3_sA_11_12: accepted
+fuzz-p3 p3_sA_11_13: accepted
+fuzz-p3 p3_sA_11_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_12_12: accepted
+fuzz-p3 p3_sA_12_13: accepted
+fuzz-p3 p3_sA_12_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_13_13: accepted
+fuzz-p3 p3_sA_13_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_14_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_1_1: accepted
+fuzz-p3 p3_sA_1_2: accepted
+fuzz-p3 p3_sA_1_3: accepted
+fuzz-p3 p3_sA_1_4: accepted
+fuzz-p3 p3_sA_2_2: accepted
+fuzz-p3 p3_sA_2_3: accepted
+fuzz-p3 p3_sA_2_4: accepted
+fuzz-p3 p3_sA_2_5: accepted
+fuzz-p3 p3_sA_3_3: accepted
+fuzz-p3 p3_sA_3_4: accepted
+fuzz-p3 p3_sA_3_5: accepted
+fuzz-p3 p3_sA_3_6: accepted
+fuzz-p3 p3_sA_4_4: accepted
+fuzz-p3 p3_sA_4_5: accepted
+fuzz-p3 p3_sA_4_6: accepted
+fuzz-p3 p3_sA_4_7: accepted
+fuzz-p3 p3_sA_5_5: accepted
+fuzz-p3 p3_sA_5_6: accepted
+fuzz-p3 p3_sA_5_7: accepted
+fuzz-p3 p3_sA_5_8: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_6_6: accepted
+fuzz-p3 p3_sA_6_7: accepted
+fuzz-p3 p3_sA_6_8: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_6_9: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_7_10: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_7_7: accepted
+fuzz-p3 p3_sA_7_8: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_7_9: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_8_10: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_8_11: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_8_8: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_8_9: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_9_10: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_9_11: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_9_12: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sA_9_9: refused, ref-or-pointer-across-boundary
+fuzz-p3 p3_sB_0_0: accepted
+fuzz-p3 p3_sB_0_1: refused, non-local-control-flow
+fuzz-p3 p3_sB_0_2: refused, non-local-control-flow
+fuzz-p3 p3_sB_0_3: refused, non-local-control-flow
+fuzz-p3 p3_sB_1_1: accepted
+fuzz-p3 p3_sB_1_2: accepted
+fuzz-p3 p3_sB_1_3: accepted
+fuzz-p3 p3_sB_1_4: accepted
+fuzz-p3 p3_sB_2_2: accepted
+fuzz-p3 p3_sB_2_3: accepted
+fuzz-p3 p3_sB_2_4: accepted
+fuzz-p3 p3_sB_2_5: refused, non-local-control-flow
+fuzz-p3 p3_sB_3_3: accepted
+fuzz-p3 p3_sB_3_4: accepted
+fuzz-p3 p3_sB_3_5: refused, non-local-control-flow
+fuzz-p3 p3_sB_3_6: refused, non-local-control-flow
+fuzz-p3 p3_sB_4_4: accepted
+fuzz-p3 p3_sB_4_5: refused, non-local-control-flow
+fuzz-p3 p3_sB_4_6: refused, non-local-control-flow
+fuzz-p3 p3_sB_5_5: accepted
+fuzz-p3 p3_sB_5_6: accepted
+fuzz-p3 p3_sB_6_6: accepted
+fuzz-p3 p3_sC_0_0: accepted
+fuzz-p3 p3_sC_0_1: accepted
+fuzz-p3 p3_sC_0_2: accepted
+fuzz-p3 p3_sC_0_3: accepted
+fuzz-p3 p3_sC_1_1: accepted
+fuzz-p3 p3_sC_1_2: accepted
+fuzz-p3 p3_sC_1_3: accepted
+fuzz-p3 p3_sC_1_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_2_2: accepted
+fuzz-p3 p3_sC_2_3: accepted
+fuzz-p3 p3_sC_2_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_3_3: accepted
+fuzz-p3 p3_sC_3_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_4_4: refused, non-local-control-flow
+fuzz-p3 p3_sD_0_0: accepted
+fuzz-p3 p3_sD_0_1: accepted
+fuzz-p3 p3_sD_0_2: accepted
+fuzz-p3 p3_sD_0_3: accepted
+fuzz-p3 p3_sD_1_1: accepted
+fuzz-p3 p3_sD_1_2: accepted
+fuzz-p3 p3_sD_1_3: accepted
+fuzz-p3 p3_sD_1_4: accepted
+fuzz-p3 p3_sD_2_2: accepted
+fuzz-p3 p3_sD_2_3: accepted
+fuzz-p3 p3_sD_2_4: accepted
+fuzz-p3 p3_sD_2_5: accepted
+fuzz-p3 p3_sD_3_3: accepted
+fuzz-p3 p3_sD_3_4: accepted
+fuzz-p3 p3_sD_3_5: accepted
+fuzz-p3 p3_sD_3_6: accepted
+fuzz-p3 p3_sD_4_4: accepted
+fuzz-p3 p3_sD_4_5: accepted
+fuzz-p3 p3_sD_4_6: accepted
+fuzz-p3 p3_sD_4_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_5_5: accepted
+fuzz-p3 p3_sD_5_6: accepted
+fuzz-p3 p3_sD_5_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_6_6: accepted
+fuzz-p3 p3_sD_6_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_7_7: refused, non-local-control-flow
+fuzz-p4 p4_e0: accepted
+fuzz-p4 p4_e1: accepted
+fuzz-p4 p4_e2: accepted
+fuzz-p4 p4_e3: accepted
+fuzz-p4 p4_e4: refused, arithmetic-context
+fuzz-p4 p4_sA_0_0: accepted
+fuzz-p4 p4_sA_0_1: accepted
+fuzz-p4 p4_sA_0_2: accepted
+fuzz-p4 p4_sA_0_3: accepted
+fuzz-p4 p4_sA_10_10: accepted
+fuzz-p4 p4_sA_10_11: accepted
+fuzz-p4 p4_sA_10_12: accepted
+fuzz-p4 p4_sA_10_13: accepted
+fuzz-p4 p4_sA_11_11: accepted
+fuzz-p4 p4_sA_11_12: accepted
+fuzz-p4 p4_sA_11_13: accepted
+fuzz-p4 p4_sA_11_14: accepted
+fuzz-p4 p4_sA_12_12: accepted
+fuzz-p4 p4_sA_12_13: accepted
+fuzz-p4 p4_sA_12_14: accepted
+fuzz-p4 p4_sA_12_15: accepted
+fuzz-p4 p4_sA_13_13: accepted
+fuzz-p4 p4_sA_13_14: accepted
+fuzz-p4 p4_sA_13_15: accepted
+fuzz-p4 p4_sA_13_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_14_14: accepted
+fuzz-p4 p4_sA_14_15: accepted
+fuzz-p4 p4_sA_14_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_15_15: accepted
+fuzz-p4 p4_sA_15_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_16_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_1_1: accepted
+fuzz-p4 p4_sA_1_2: accepted
+fuzz-p4 p4_sA_1_3: accepted
+fuzz-p4 p4_sA_1_4: accepted
+fuzz-p4 p4_sA_2_2: accepted
+fuzz-p4 p4_sA_2_3: accepted
+fuzz-p4 p4_sA_2_4: accepted
+fuzz-p4 p4_sA_2_5: accepted
+fuzz-p4 p4_sA_3_3: accepted
+fuzz-p4 p4_sA_3_4: accepted
+fuzz-p4 p4_sA_3_5: accepted
+fuzz-p4 p4_sA_3_6: accepted
+fuzz-p4 p4_sA_4_4: accepted
+fuzz-p4 p4_sA_4_5: accepted
+fuzz-p4 p4_sA_4_6: accepted
+fuzz-p4 p4_sA_4_7: refused, declaration-escapes
+fuzz-p4 p4_sA_5_5: accepted
+fuzz-p4 p4_sA_5_6: accepted
+fuzz-p4 p4_sA_5_7: refused, declaration-escapes
+fuzz-p4 p4_sA_5_8: refused, invalid-selection
+fuzz-p4 p4_sA_6_6: accepted
+fuzz-p4 p4_sA_6_7: refused, declaration-escapes
+fuzz-p4 p4_sA_6_8: refused, invalid-selection
+fuzz-p4 p4_sA_6_9: accepted
+fuzz-p4 p4_sA_7_10: refused, invalid-selection
+fuzz-p4 p4_sA_7_7: refused, declaration-escapes
+fuzz-p4 p4_sA_7_8: refused, invalid-selection
+fuzz-p4 p4_sA_7_9: accepted
+fuzz-p4 p4_sA_8_10: refused, invalid-selection
+fuzz-p4 p4_sA_8_11: accepted
+fuzz-p4 p4_sA_8_8: accepted
+fuzz-p4 p4_sA_8_9: accepted
+fuzz-p4 p4_sA_9_10: refused, invalid-selection
+fuzz-p4 p4_sA_9_11: accepted
+fuzz-p4 p4_sA_9_12: accepted
+fuzz-p4 p4_sA_9_9: accepted
+fuzz-p4 p4_sB_0_0: accepted
+fuzz-p4 p4_sB_0_1: refused, non-local-control-flow
+fuzz-p4 p4_sB_0_2: refused, non-local-control-flow
+fuzz-p4 p4_sB_0_3: refused, non-local-control-flow
+fuzz-p4 p4_sB_1_1: accepted
+fuzz-p4 p4_sB_1_2: accepted
+fuzz-p4 p4_sB_1_3: accepted
+fuzz-p4 p4_sB_1_4: accepted
+fuzz-p4 p4_sB_2_2: accepted
+fuzz-p4 p4_sB_2_3: accepted
+fuzz-p4 p4_sB_2_4: accepted
+fuzz-p4 p4_sB_2_5: accepted
+fuzz-p4 p4_sB_3_3: accepted
+fuzz-p4 p4_sB_3_4: accepted
+fuzz-p4 p4_sB_3_5: accepted
+fuzz-p4 p4_sB_3_6: accepted
+fuzz-p4 p4_sB_4_4: accepted
+fuzz-p4 p4_sB_4_5: accepted
+fuzz-p4 p4_sB_4_6: accepted
+fuzz-p4 p4_sB_5_5: accepted
+fuzz-p4 p4_sB_5_6: accepted
+fuzz-p4 p4_sB_6_6: accepted
+fuzz-p4 p4_sC_0_0: accepted
+fuzz-p4 p4_sC_0_1: accepted
+fuzz-p4 p4_sC_0_2: accepted
+fuzz-p4 p4_sC_0_3: refused, non-local-control-flow
+fuzz-p4 p4_sC_1_1: accepted
+fuzz-p4 p4_sC_1_2: accepted
+fuzz-p4 p4_sC_1_3: refused, non-local-control-flow
+fuzz-p4 p4_sC_1_4: refused, non-local-control-flow
+fuzz-p4 p4_sC_2_2: accepted
+fuzz-p4 p4_sC_2_3: refused, non-local-control-flow
+fuzz-p4 p4_sC_2_4: refused, non-local-control-flow
+fuzz-p4 p4_sC_2_5: refused, non-local-control-flow
+fuzz-p4 p4_sC_3_3: refused, non-local-control-flow
+fuzz-p4 p4_sC_3_4: refused, non-local-control-flow
+fuzz-p4 p4_sC_3_5: refused, non-local-control-flow
+fuzz-p4 p4_sC_3_6: refused, non-local-control-flow
+fuzz-p4 p4_sC_4_4: refused, unsupported-construct
+fuzz-p4 p4_sC_4_5: refused, unsupported-construct
+fuzz-p4 p4_sC_4_6: refused, unsupported-construct
+fuzz-p4 p4_sC_4_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_5_5: refused, unsupported-construct
+fuzz-p4 p4_sC_5_6: refused, unsupported-construct
+fuzz-p4 p4_sC_5_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_6_6: accepted
+fuzz-p4 p4_sC_6_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_7_7: refused, non-local-control-flow
