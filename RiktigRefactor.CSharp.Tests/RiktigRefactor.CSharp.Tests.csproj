@@ -14,10 +14,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RiktigRefactor.CSharp\RiktigRefactor.CSharp.csproj" />
+    <ProjectReference Include="..\RiktigRefactor.CSharp.Attacks\RiktigRefactor.CSharp.Attacks.csproj" />
     <ProjectReference Include="..\RiktigRefactor.CSharp.Tool\RiktigRefactor.CSharp.Tool.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="RiktigRefactor.CSharp.Attacks" />
     <Using Include="Xunit" />
   </ItemGroup>
 

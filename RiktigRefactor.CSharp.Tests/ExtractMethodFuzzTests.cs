@@ -1,7 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.Protocol;
-using RiktigRefactor.CSharp.Tests.Infrastructure;
 
 namespace RiktigRefactor.CSharp.Tests;
 
