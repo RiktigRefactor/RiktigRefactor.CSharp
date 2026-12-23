@@ -107,6 +107,14 @@ public static class CommitDescriptions
             return new(name, $"{words} in `{member}`", arguments.At, Flag(arguments.AllowCallerInfoChanges));
         };
 
+    /// <summary>For a command whose cursor is on a local variable: <c>{words} `local` in `Member`</c>.</summary>
+    public static Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> LocalInMember(string name, string words)
+        => async (document, text, arguments, cancellationToken) =>
+        {
+            var local = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);
+            return new(name, $"{words} `{local.Name}` in `{Qualified(NamedMemberAround(local.ContainingSymbol, arguments.At))}`", arguments.At, Flag(arguments.AllowCallerInfoChanges));
+        };
+
     static async Task<ISymbol> SymbolAtAsync(Document document, SourceText text, string at, CancellationToken cancellationToken)
     {
         var offset = Ranges.ToOffset(text, RefactoringCommand.ParsePosition(at));
@@ -117,13 +125,17 @@ public static class CommitDescriptions
     static async Task<string> EnclosingMemberAsync(Document document, SourceText text, string at, CancellationToken cancellationToken)
     {
         var model = await SemanticModelOf(document, cancellationToken).ConfigureAwait(false);
-        var member = model.GetEnclosingSymbol(Ranges.ToOffset(text, RefactoringCommand.ParsePosition(at)), cancellationToken);
+        return Qualified(NamedMemberAround(model.GetEnclosingSymbol(Ranges.ToOffset(text, RefactoringCommand.ParsePosition(at)), cancellationToken), at));
+    }
+
+    static ISymbol NamedMemberAround(ISymbol? member, string at)
+    {
         while (member is ILocalSymbol or IMethodSymbol { MethodKind: MethodKind.AnonymousFunction or MethodKind.LocalFunction })
         {
             member = member.ContainingSymbol;
         }
 
-        return Qualified(member ?? throw new InvalidOperationException($"Found no member at {at} to name in the commit message."));
+        return member ?? throw new InvalidOperationException($"Found no member at {at} to name in the commit message.");
     }
 
     static async Task<SemanticModel> SemanticModelOf(Document document, CancellationToken cancellationToken)

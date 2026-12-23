@@ -342,13 +342,13 @@ var inlineVariableCommand = CursorCommandOf(
     "inline-variable",
     "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",
     InlineVariableRefactoring.InlineAsync,
-    CommitDescriptions.InMember("inline-variable", "Inline Variable"));
+    CommitDescriptions.LocalInMember("inline-variable", "Inline Variable"));
 
 var removeDeadAssignmentCommand = CursorCommandOf(
     "remove-dead-assignment",
     "Delete the assignment to the local variable at the cursor, which is never read, when evaluating its value does nothing.",
     RemoveDeadAssignmentRefactoring.RemoveAsync,
-    CommitDescriptions.InMember("remove-dead-assignment", "Remove Dead Assignment"));
+    CommitDescriptions.LocalInMember("remove-dead-assignment", "Remove Dead Assignment"));
 
 var removeUnusedUsingCommand = CursorCommandOf(
     "remove-unused-using",

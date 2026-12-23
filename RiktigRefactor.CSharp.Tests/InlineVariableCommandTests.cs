@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Text.Json;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.Tool;
 
@@ -67,6 +68,18 @@ public class InlineVariableCommandTests : IDisposable
         Assert.Equal(ReassignedSource, File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task CommitSubjectNamesTheVariableAndItsMember()
+    {
+        WriteProject(ProgramSource);
+        await RestoreAsync();
+
+        var (_, output, _) = await RunAsync(at: "6:34", apply: false, json: true, CommitRequest.MessageOnly);
+
+        using var document = JsonDocument.Parse(output);
+        Assert.Equal(". r Inline Variable `rate` in `Program.Main`", document.RootElement.GetProperty("commit").GetProperty("subject").GetString());
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject(string source)
@@ -89,12 +102,12 @@ public class InlineVariableCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, bool apply)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, bool apply, bool json = false, CommitRequest commit = CommitRequest.None)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, Json: false);
-        var exitCode = await CursorCommand.RunAsync(arguments, InlineVariableRefactoring.InlineAsync, CommitDescriptions.InMember("inline-variable", "Inline Variable"), output, error, TestContext.Current.CancellationToken);
+        var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json, Commit: commit);
+        var exitCode = await CursorCommand.RunAsync(arguments, InlineVariableRefactoring.InlineAsync, CommitDescriptions.LocalInMember("inline-variable", "Inline Variable"), output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
 }
