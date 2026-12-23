@@ -35,7 +35,7 @@ public static class MoveStaticMemberRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
-        var unsupportedWorkspace = ConditionalSourceFiles.FindProblem(solution) ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false);
+        var unsupportedWorkspace = await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false);
         if (unsupportedWorkspace is not null)
         {
             return RefactoringResult.Refuse(unsupportedWorkspace);

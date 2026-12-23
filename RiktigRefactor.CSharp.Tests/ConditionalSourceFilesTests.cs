@@ -1,18 +1,80 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.ChainExclusiveIfs;
+using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
+using RiktigRefactor.CSharp.ConvertToInstanceMethod;
+using RiktigRefactor.CSharp.ExtractConstant;
 using RiktigRefactor.CSharp.ExtractIife;
 using RiktigRefactor.CSharp.ExtractMethod;
+using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+using RiktigRefactor.CSharp.ExtractVariable;
+using RiktigRefactor.CSharp.InlineFunction;
+using RiktigRefactor.CSharp.InlineVariable;
+using RiktigRefactor.CSharp.IntroduceGuardClause;
+using RiktigRefactor.CSharp.JoinNestedIfs;
+using RiktigRefactor.CSharp.MakeMethodStatic;
+using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.Rename;
+using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
+using RiktigRefactor.CSharp.ReplaceParameterWithValue;
+using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SplitAndCondition;
+using RiktigRefactor.CSharp.UnrollLoop;
 
 namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>Only the files of one configuration are loaded, so a project that compiles others in another configuration can't be checked.</summary>
 public class ConditionalSourceFilesTests : IDisposable
 {
+    static readonly Dictionary<string, Func<Solution, DocumentId, int, Task<RefactoringResult>>> Refactorings = new(StringComparer.Ordinal)
+    {
+        ["Chain Exclusive Ifs"] = (solution, document, position) => ChainExclusiveIfsRefactoring.ChainAsync(solution, document, position),
+        ["Consolidate Duplicate Conditional Fragments"] = (solution, document, position) => ConsolidateConditionalFragmentsRefactoring.ConsolidateAsync(solution, document, position),
+        ["Convert Static Method to Instance Method"] = (solution, document, position) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order"),
+        ["Extract Constant"] = (solution, document, position) => ExtractConstantRefactoring.ExtractAsync(solution, document, new TextSpan(position, 1), "Limit"),
+        ["Extract Object from Arguments"] = (solution, document, position) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, position, ["count", "size"], "Dimensions"),
+        ["Extract Variable"] = (solution, document, position) => ExtractVariableRefactoring.ExtractAsync(solution, document, new TextSpan(position, "count + 1".Length), "next"),
+        ["Inline Function"] = (solution, document, position) => InlineFunctionRefactoring.InlineAsync(solution, document, position),
+        ["Inline Variable"] = (solution, document, position) => InlineVariableRefactoring.InlineAsync(solution, document, position),
+        ["Introduce Guard Clause"] = (solution, document, position) => IntroduceGuardClauseRefactoring.IntroduceAsync(solution, document, position),
+        ["Join Nested Ifs"] = (solution, document, position) => JoinNestedIfsRefactoring.JoinAsync(solution, document, position),
+        ["Make Method Static"] = (solution, document, position) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position),
+        ["Move Statement into Branches"] = (solution, document, position) => MoveStatementIntoBranchesRefactoring.MoveAsync(solution, document, position),
+        ["Remove Dead Assignment"] = (solution, document, position) => RemoveDeadAssignmentRefactoring.RemoveAsync(solution, document, position),
+        ["Replace Duplicate Method with Call"] = (solution, document, position) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, position, document, position + "First() => 5; static int ".Length),
+        ["Replace Parameter with Value"] = (solution, document, position) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, position),
+        ["Return from Each Branch"] = (solution, document, position) => ReturnFromEachBranchRefactoring.ReturnAsync(solution, document, position),
+        ["Split And-Condition"] = (solution, document, position) => SplitAndConditionRefactoring.SplitAsync(solution, document, position),
+        ["Unroll Loop"] = (solution, document, position) => UnrollLoopRefactoring.UnrollAsync(solution, document, position),
+    };
+
     readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
+
+    public static TheoryData<string, string> OtherRefactorings { get; } = new()
+    {
+        { "Chain Exclusive Ifs", "static void Run(Order order, bool isOpen, int count)\n{\n|if (count == 1) { Log(1); }\nif (count == 2) { Log(2); }\n}" },
+        { "Consolidate Duplicate Conditional Fragments", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen)\n{\nLog(1);\n}\nelse\n{\nLog(1);\n}\n}" },
+        { "Convert Static Method to Instance Method", "static void Run(Order order, bool isOpen, int count) => Total(new Order()); public static int |Total(Order order) => order.Count;" },
+        { "Extract Constant", "static void Run(Order order, bool isOpen, int count)\n{\nLog(|5);\n}" },
+        { "Extract Object from Arguments", "static void Run(Order order, bool isOpen, int count)\n{\nArea(1, 2);\n} static int |Area(int count, int size) => count * size;" },
+        { "Extract Variable", "static void Run(Order order, bool isOpen, int count)\n{\nLog(|count + 1);\n}" },
+        { "Inline Function", "static void Run(Order order, bool isOpen, int count)\n{\nLog(|Two());\n} static int Two() => 2;" },
+        { "Inline Variable", "static void Run(Order order, bool isOpen, int count)\n{\nvar |two = 2;\nLog(two);\n}" },
+        { "Introduce Guard Clause", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen)\n{\nLog(1);\n}\n}" },
+        { "Join Nested Ifs", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen) { if (count == 1) { Log(1); } }\n}" },
+        { "Make Method Static", "static void Run(Order order, bool isOpen, int count)\n{\nnew Program().Work();\n} void |Work() => Log(1);" },
+        { "Move Statement into Branches", "static void Run(Order order, bool isOpen, int count)\n{\nif (isOpen)\n{\nLog(1);\n}\nelse\n{\nLog(2);\n}\n|Log(3);\n}" },
+        { "Remove Dead Assignment", "static void Run(Order order, bool isOpen, int count)\n{\nint two;\n|two = 2;\nLog(1);\n}" },
+        { "Replace Duplicate Method with Call", "static void Run(Order order, bool isOpen, int count)\n{\nLog(First() + Second());\n} static int |First() => 5; static int Second() => 5;" },
+        { "Replace Parameter with Value", "static void Run(Order order, bool isOpen, int count)\n{\nPrint(5);\n} static void Print(int |value) { Log(value); }" },
+        { "Return from Each Branch", "static void Run(Order order, bool isOpen, int count)\n{\nPick(isOpen);\n} static int Pick(bool isOpen)\n{\nint result;\nif (isOpen)\n{\nresult = 1;\n}\nelse\n{\nresult = 2;\n}\nreturn |result;\n}" },
+        { "Split And-Condition", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen && count == 1) { Log(1); }\n}" },
+        { "Unroll Loop", "static void Run(Order order, bool isOpen, int count)\n{\n|for (int i = 0; i < 2; i++)\n{\nLog(i);\n}\n}" },
+    };
 
     public void Dispose()
     {
@@ -94,6 +156,27 @@ public class ConditionalSourceFilesTests : IDisposable
         ];
 
         Assert.All(results, result => Assert.Equal("conditional-source-file", Assert.Single(result.Reasons).Code));
+    }
+
+    [Theory]
+    [MemberData(nameof(OtherRefactorings))]
+    public async Task EveryOtherRefactoringRefuses(string refactoring, string code)
+    {
+        var position = code.IndexOf('|', StringComparison.Ordinal);
+        var program = $"class Order {{ public int Count = 2; }} class Program {{ static void Log(int value) {{ }} static void Main() => Run(new Order(), true, 1); {code.Remove(position, 1)} }}";
+        var cursor = program.IndexOf(code.Remove(position, 1), StringComparison.Ordinal) + position;
+
+        var withCondition = await RefactorAsync("""<ItemGroup><Compile Remove="Debug.cs" Condition="'$(Configuration)' != 'Debug'" /></ItemGroup>""");
+        var ordinary = await RefactorAsync("""<PropertyGroup Condition="'$(Configuration)' == 'Release'"><Optimize>true</Optimize></PropertyGroup>""");
+
+        Assert.Equal("conditional-source-file", Assert.Single(withCondition.Reasons).Code);
+        Assert.True(ordinary.Status == RefactoringStatus.Success, string.Join("\n", ordinary.Reasons));
+
+        Task<RefactoringResult> RefactorAsync(string projectContent)
+        {
+            var solution = CreateSolution(projectContent, program);
+            return Refactorings[refactoring](solution, solution.Projects.Single().DocumentIds.Single(), cursor);
+        }
     }
 
     RefusalReason? FindProblemInProject(string content) => ConditionalSourceFiles.FindProblem(CreateSolution(content, "class Program;"));

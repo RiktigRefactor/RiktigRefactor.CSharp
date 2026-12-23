@@ -1,12 +1,13 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.CompiledCode;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Rewriting;
 
-/// <summary>The last steps every rewriting refactoring shares: apply the edits, then refuse if they add a compile error or change what any name binds to.</summary>
+/// <summary>The last steps every rewriting refactoring shares: refuse if another configuration compiles other files, apply the edits, then refuse if they add a compile error or change what any name binds to.</summary>
 public static class RewriteAndVerify
 {
     static readonly FurtherChecks NoFurtherChecks = new((_, _) => Task.FromResult<RefusalReason?>(null), (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
@@ -93,6 +94,11 @@ public static class RewriteAndVerify
         FurtherChecks furtherChecks,
         CancellationToken cancellationToken)
     {
+        if (ConditionalSourceFiles.FindProblem(solution) is { } unloaded)
+        {
+            return RefactoringResult.Refuse(unloaded);
+        }
+
         RewrittenSolution rewrite;
         try
         {
