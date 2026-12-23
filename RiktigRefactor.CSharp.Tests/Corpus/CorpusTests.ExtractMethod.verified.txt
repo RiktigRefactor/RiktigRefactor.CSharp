@@ -1002,17 +1002,11 @@ method-2026-12-22b-da-paths d: refused, invalid-selection
 method-2026-12-22b-da-paths e: accepted
 method-2026-12-22b-da-paths f: accepted
 method-2026-12-22b-da-paths g: accepted
-method-2026-12-22b-deleg-eq a2: accepted
 method-2026-12-22b-deleg-eq a: accepted
-method-2026-12-22b-deleg-eq b2: accepted
 method-2026-12-22b-deleg-eq b: accepted
-method-2026-12-22b-deleg-eq c2: accepted
 method-2026-12-22b-deleg-eq c: accepted
-method-2026-12-22b-deleg-eq d2: accepted
 method-2026-12-22b-deleg-eq d: accepted
-method-2026-12-22b-deleg-eq e2: accepted
 method-2026-12-22b-deleg-eq e: accepted
-method-2026-12-22b-deleg-eq f2: accepted
 method-2026-12-22b-deleg-eq f: accepted
 method-2026-12-22b-dynamic-this a: refused, unsupported-construct
 method-2026-12-22b-dynamic-this b: refused, unsupported-construct

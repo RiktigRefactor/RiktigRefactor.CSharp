@@ -14,33 +14,29 @@ namespace RiktigRefactor.CSharp.ExtractMethod;
 public static class ExtractMethodRefactoring
 {
     /// <param name="allowCallerInfoChanges">True to extract, with a warning at each call, when a call would receive different caller information.</param>
-    /// <param name="allowDelegateIdentityChanges">True to extract, with a warning at the selection, when only the reference identity of a delegate or its <c>Target</c> could change, while they compare equal as before.</param>
     public static Task<RefactoringResult> ExtractAsync(
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
         string newName,
         bool allowCallerInfoChanges = false,
-        bool allowDelegateIdentityChanges = false,
         CancellationToken cancellationToken = default)
         => MethodName.FindProblem(newName) is { } nameProblem
             ? Task.FromResult(RefactoringResult.Refuse(nameProblem))
             : ExtractionSteps.ExtractInEveryProjectAsync(
                 solution,
                 documentId,
-                sharingDocument => ExtractInDocumentAsync(solution, sharingDocument, selectedSpan, newName, allowCallerInfoChanges, allowDelegateIdentityChanges, cancellationToken),
+                sharingDocument => ExtractInDocumentAsync(solution, sharingDocument, selectedSpan, newName, allowCallerInfoChanges, cancellationToken),
                 cancellationToken);
 
-    static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, bool allowCallerInfoChanges, bool allowDelegateIdentityChanges, CancellationToken cancellationToken)
+    static async Task<RefactoringResult> ExtractInDocumentAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
-        var delegateIdentityChanges = new DelegateIdentityChanges(allowDelegateIdentityChanges);
         var (plan, problem) = await ExtractionSteps.AnalyzeAsync(
             document,
             selectedSpan,
             ExtractionForm.Method,
             (planModel, planned) => MethodPreconditions.FindPlaceProblem(planned, MethodHome.Find(planModel, planned, cancellationToken)),
-            delegateIdentityChanges,
             cancellationToken).ConfigureAwait(false);
         if (plan is null)
         {
@@ -55,7 +51,7 @@ public static class ExtractMethodRefactoring
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var home = MethodHome.Find(model, plan, cancellationToken)!;
-        var unsafeToExtract = MethodPreconditions.FindProblem(model, plan, home, delegateIdentityChanges, cancellationToken)
+        var unsafeToExtract = MethodPreconditions.FindProblem(model, plan, home, cancellationToken)
             ?? await MethodName.FindCollisionAsync(solution, model, plan, home, newName, cancellationToken).ConfigureAwait(false);
         if (unsafeToExtract is not null)
         {
@@ -76,7 +72,6 @@ public static class ExtractMethodRefactoring
             ExtractionForm.Method,
             extracted,
             allowCallerInfoChanges,
-            delegateIdentityChanges,
             (newDocument, token) => MethodVerifier.FindProblemAsync(document, newDocument, plan, home, extracted, token),
             cancellationToken).ConfigureAwait(false);
     }

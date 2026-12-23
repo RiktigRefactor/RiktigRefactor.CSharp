@@ -4,12 +4,6 @@
 // ATTACK d Extracted
 // ATTACK e Extracted
 // ATTACK f Extracted
-// ATTACK a2 Extracted --allow-delegate-identity-changes
-// ATTACK b2 Extracted --allow-delegate-identity-changes
-// ATTACK c2 Extracted --allow-delegate-identity-changes
-// ATTACK d2 Extracted --allow-delegate-identity-changes
-// ATTACK e2 Extracted --allow-delegate-identity-changes
-// ATTACK f2 Extracted --allow-delegate-identity-changes
 using System;
 using System.Collections.Generic;
 class P
@@ -26,12 +20,12 @@ class P
     void D() { /*[d*/dict[() => f++] = 1;/*]d*/ }
     void E() { /*[e*/void L() { Console.WriteLine(f); } Ev -= L;/*]e*/ }
     void F() { /*[f*/Ev = (Action?)Delegate.Combine(Ev, new Action(() => f++));/*]f*/ }
-    void A2() { /*[a2*/Ev += () => Console.WriteLine(f);/*]a2*/ }
-    void B2() { /*[b2*/list.Add(() => Console.WriteLine(f));/*]b2*/ }
-    void C2() { /*[c2*/set.Add(() => f++);/*]c2*/ }
-    void D2() { /*[d2*/dict[() => f++] = 1;/*]d2*/ }
-    void E2() { /*[e2*/void L() { Console.WriteLine(f); } Ev -= L;/*]e2*/ }
-    void F2() { /*[f2*/Ev = (Action?)Delegate.Combine(Ev, new Action(() => f++));/*]f2*/ }
+    void A2() { Ev += () => Console.WriteLine(f); }
+    void B2() { list.Add(() => Console.WriteLine(f)); }
+    void C2() { set.Add(() => f++); }
+    void D2() { dict[() => f++] = 1; }
+    void E2() { void L() { Console.WriteLine(f); } Ev -= L; }
+    void F2() { Ev = (Action?)Delegate.Combine(Ev, new Action(() => f++)); }
     static void Main()
     {
         var p = new P();

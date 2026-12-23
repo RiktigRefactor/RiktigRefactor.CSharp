@@ -1,4 +1,4 @@
-// ATTACK a Q --allow-delegate-identity-changes
+// ATTACK a Q
 // ATTACK b Q
 // ATTACK c Q
 // ATTACK d Q

@@ -28,8 +28,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 A compiler warning that the change adds, such as for a nullable value type the lambda returns, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.
 
 It also refuses, with `method-identity-observable`, a lambda or method group in a static constructor or static initializer, and a variable that the selection declares and a lambda captures while code outside the selection captures another: the compiler keeps their delegates, or the object that holds their variables, differently in the lambda.
-Delegates made by the same code still compare equal, so with `--allow-delegate-identity-changes` it extracts them, with a `delegate-identity-changed` warning at the selection.
-A lambda in the selection that uses `this` is refused with `captured-variable` even with that option, because it would capture the `@this` parameter, and its delegates would no longer be equal.
+A lambda in the selection that uses `this` is refused with `captured-variable`, because it would capture the `@this` parameter, and its delegates would no longer be equal.
 
 After extracting, it checks that the result compiles, that every name binds as before, and that the compiler makes the same choices for everything without a name.
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).

@@ -1,11 +1,11 @@
-// ATTACK a - --allow-delegate-identity-changes
-// ATTACK b - --allow-delegate-identity-changes
-// ATTACK c - --allow-delegate-identity-changes
-// ATTACK f - --allow-delegate-identity-changes
-// ATTACK i - --allow-delegate-identity-changes
-// ATTACK u - --allow-delegate-identity-changes
-// ATTACK v - --allow-delegate-identity-changes
-// ATTACK w - --allow-delegate-identity-changes
+// ATTACK a -
+// ATTACK b -
+// ATTACK c -
+// ATTACK f -
+// ATTACK i -
+// ATTACK u -
+// ATTACK v -
+// ATTACK w -
 class P {
     int x = 1;
     static List<Action> acts = new(); static HashSet<Action> set = new(); static event Action? Ev;

@@ -341,15 +341,6 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // Only `ReferenceEquals` could tell, which the option allows: the delegates are equal as before.
-    [Fact]
-    [Spec("C# spec §12.15.9 Delegate equality operators")]
-    public Task AllowedDelegateIdentityChange()
-        => MoveStaticMemberCase.InDirectory("delegate-identity/lambda-shares-target")
-            .MoveTo("Pricing")
-            .AllowingDelegateIdentityChanges()
-            .RunAsync();
-
     // The object with the variable that a lambda captures belongs to the method, and LINQ to Objects does not hand out its delegates.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

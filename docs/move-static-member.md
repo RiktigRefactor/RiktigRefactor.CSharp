@@ -28,9 +28,6 @@ See [hazards](hazards.md) for why each known way to change behavior is ruled out
 With `--widen-accessibility`, the moved member, and members of the source type that it uses, including constructors, are widened to the least accessibility the move needs, and each is reported as an `accessibility-widened` warning.
 Without it, a move that needs wider accessibility is refused.
 
-With `--allow-delegate-identity-changes`, the move is made although a delegate, or its `Target`, could be another object than before, with a `delegate-identity-changed` warning at the member.
-Delegates still compare equal as before, so only `ReferenceEquals` could tell.
-
 With `--create-target`, a target that no type has the name of is created, and the member moves into it; without it, a missing target is refused, so a misspelled name can't create a type.
 If the target exists, the option has no effect.
 The new type is a static class named by the last part of the target, in the namespace the rest of it names (created if needed), in a new file named after the type next to the member's file.

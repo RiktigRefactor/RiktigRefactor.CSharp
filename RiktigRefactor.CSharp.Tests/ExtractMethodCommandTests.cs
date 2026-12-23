@@ -21,8 +21,6 @@ public class ExtractMethodCommandTests : IDisposable
 
     const string ProgramSource = "class Program\n{\n    static void Main()\n    {\n        var a = 20;\n        var total = a * 2 + 2;\n        System.Console.WriteLine(total);\n    }\n}\n";
 
-    const string MethodGroupInGenericMethodSource = "class Program\n{\n    static T Make<T>() => default!;\n\n    static bool Same<T>()\n    {\n        System.Func<T> first = Make<T>;\n        System.Func<T> second = Make<T>;\n        return first == second;\n    }\n\n    static void Main() => System.Console.WriteLine(Same<int>());\n}\n";
-
     readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
 
     public void Dispose()
@@ -145,19 +143,6 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.Equal(sharedSource, File.ReadAllText(PathOf("Shared/Shared.cs")));
     }
 
-    [Fact]
-    public async Task AllowedDelegateIdentityChangeIsReportedAsAWarning()
-    {
-        WriteProject(MethodGroupInGenericMethodSource);
-        await RestoreAsync();
-
-        var (exitCode, _, error) = await RunAsync(from: "8:9", to: "8:41", apply: true, json: false, newName: "MakeSecond", allowDelegateIdentityChanges: true);
-
-        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
-        Assert.Contains("Warning (delegate-identity-changed): `Make<T>`", error);
-        Assert.Contains("System.Func<T> second = MakeSecond<T>();", File.ReadAllText(PathOf("Program.cs")));
-    }
-
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject(string source = ProgramSource)
@@ -180,11 +165,11 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, string newName = "Twice", CommitRequest commit = CommitRequest.None, bool allowDelegateIdentityChanges = false)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, string newName = "Twice", CommitRequest commit = CommitRequest.None)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ExtractMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, newName, apply, json, AllowDelegateIdentityChanges: allowDelegateIdentityChanges, Commit: commit);
+        var arguments = new ExtractMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, newName, apply, json, Commit: commit);
         var exitCode = await ExtractMethodCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

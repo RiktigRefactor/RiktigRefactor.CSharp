@@ -82,7 +82,7 @@ public class ExtractIifeCommandTests : IDisposable
     }
 
     [Fact]
-    public async Task DelegateIdentityChangeIsRefusedWithASuggestion()
+    public async Task DelegateIdentityChangeIsRefused()
     {
         WriteProject(LambdaInStaticConstructorSource);
         await RestoreAsync();
@@ -91,21 +91,7 @@ public class ExtractIifeCommandTests : IDisposable
 
         Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
         Assert.Contains("Refused (method-identity-observable): `() => { }`", error);
-        Assert.Contains("--allow-delegate-identity-changes", error);
         Assert.Equal(LambdaInStaticConstructorSource, File.ReadAllText(PathOf("Program.cs")));
-    }
-
-    [Fact]
-    public async Task AllowedDelegateIdentityChangeIsReportedAsAWarning()
-    {
-        WriteProject(LambdaInStaticConstructorSource);
-        await RestoreAsync();
-
-        var (exitCode, _, error) = await RunAsync(from: "10:9", to: "10:33", apply: true, json: false, allowDelegateIdentityChanges: true);
-
-        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
-        Assert.Contains("Warning (delegate-identity-changed): `() => { }`", error);
-        Assert.Contains("static () =>", File.ReadAllText(PathOf("Program.cs")));
     }
 
     string PathOf(string name) => Path.Combine(this._directory, name);
@@ -130,11 +116,11 @@ public class ExtractIifeCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, bool allowDelegateIdentityChanges = false)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ExtractIifeArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, apply, json, AllowDelegateIdentityChanges: allowDelegateIdentityChanges);
+        var arguments = new ExtractIifeArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, apply, json);
         var exitCode = await ExtractIifeCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

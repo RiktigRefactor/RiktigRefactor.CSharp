@@ -1,12 +1,12 @@
 // ATTACK a Q
-// ATTACK b Q --allow-delegate-identity-changes
-// ATTACK c Q --allow-delegate-identity-changes
-// ATTACK d Q --allow-delegate-identity-changes
-// ATTACK e Q --allow-delegate-identity-changes
-// ATTACK f Q --allow-delegate-identity-changes
+// ATTACK b Q
+// ATTACK c Q
+// ATTACK d Q
+// ATTACK e Q
+// ATTACK f Q
 // ATTACK g Q
-// ATTACK h Q --allow-delegate-identity-changes
-// ATTACK i Q --allow-delegate-identity-changes
+// ATTACK h Q
+// ATTACK i Q
 using System;
 static class Fn { public static int One() => 1; }
 class P<T>

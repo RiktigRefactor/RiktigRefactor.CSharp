@@ -27,7 +27,6 @@ public record AttackedRefactoring(
     Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> RefactorAsync)
 {
     const string AllowCallerInfoChanges = "--allow-caller-info-changes";
-    const string AllowDelegateIdentityChanges = "--allow-delegate-identity-changes";
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
 
@@ -48,13 +47,12 @@ public record AttackedRefactoring(
         "extract-iife --from LINE:COLUMN --to LINE:COLUMN",
         "`-`, as it takes none",
         AttacksSelections: true,
-        [AllowCallerInfoChanges, AllowDelegateIdentityChanges],
+        [AllowCallerInfoChanges],
         (solution, document, attack, cancellationToken) => ExtractIifeRefactoring.ExtractAsync(
             solution,
             document,
             TextSpan.FromBounds(attack.Place.Start, attack.Place.End),
             attack.Has(AllowCallerInfoChanges),
-            attack.Has(AllowDelegateIdentityChanges),
             cancellationToken));
 
     public static AttackedRefactoring ExtractMethod { get; } = new(
@@ -64,14 +62,13 @@ public record AttackedRefactoring(
         "extract-method --from LINE:COLUMN --to LINE:COLUMN --new-name NAME",
         "the name of the new method",
         AttacksSelections: true,
-        [AllowCallerInfoChanges, AllowDelegateIdentityChanges],
+        [AllowCallerInfoChanges],
         (solution, document, attack, cancellationToken) => ExtractMethodRefactoring.ExtractAsync(
             solution,
             document,
             TextSpan.FromBounds(attack.Place.Start, attack.Place.End),
             attack.Argument,
             attack.Has(AllowCallerInfoChanges),
-            attack.Has(AllowDelegateIdentityChanges),
             cancellationToken));
 
     public static AttackedRefactoring MoveStaticMember { get; } = new(
@@ -81,7 +78,7 @@ public record AttackedRefactoring(
         "move-static-member --at LINE:COLUMN --target TYPE",
         "the namespace-qualified name of the type to move to",
         AttacksSelections: false,
-        [WidenAccessibility, CreateTarget, AllowCallerInfoChanges, AllowDelegateIdentityChanges],
+        [WidenAccessibility, CreateTarget, AllowCallerInfoChanges],
         (solution, document, attack, cancellationToken) => MoveStaticMemberRefactoring.MoveAsync(
             solution,
             document,
@@ -90,7 +87,6 @@ public record AttackedRefactoring(
             attack.Has(WidenAccessibility),
             attack.Has(CreateTarget),
             attack.Has(AllowCallerInfoChanges),
-            attack.Has(AllowDelegateIdentityChanges),
             cancellationToken));
 
     public static IReadOnlyList<AttackedRefactoring> All { get; } = [Rename, ExtractIife, ExtractMethod, MoveStaticMember];

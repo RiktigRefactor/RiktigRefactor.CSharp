@@ -12,7 +12,7 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractIife</c>, such as <c>expression/arithmetic</c>.</param>
 /// <param name="RefusalCode">The expected refusal code, or null if the extraction should succeed.</param>
 /// <param name="NaiveMustFail">True for edge cases: the naive extraction must produce a program that fails.</param>
-public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null, bool AllowDelegateIdentityChanges = false, IReadOnlyList<string>? DelegateIdentityWarnings = null)
+public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null)
 {
     public static ExtractIifeCase InDirectory(string caseDirectory) => new(caseDirectory);
 
@@ -20,11 +20,6 @@ public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, 
 
     /// <param name="calls">The calls, as <c>file:line</c> in the input, whose caller information changes.</param>
     public ExtractIifeCase ExpectCallerInfoWarningsAt(params string[] calls) => this with { CallerInfoWarnings = calls };
-
-    public ExtractIifeCase AllowingDelegateIdentityChanges() => this with { AllowDelegateIdentityChanges = true };
-
-    /// <param name="selection">The selection, as <c>file:line</c> where it starts in the input, where the reference identity of a delegate may change.</param>
-    public ExtractIifeCase ExpectDelegateIdentityWarningAt(string selection) => this with { DelegateIdentityWarnings = [selection] };
 
     public ExtractIifeCase ExpectRefusal(string code) => this with { RefusalCode = code };
 
@@ -42,21 +37,19 @@ public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, 
 
         var solution = TestWorkspace.CreateSolution(inputFiles);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        var result = await ExtractIifeRefactoring.ExtractAsync(solution, documentId, span, AllowCallerInfoChanges, AllowDelegateIdentityChanges, TestContext.Current.CancellationToken);
+        var result = await ExtractIifeRefactoring.ExtractAsync(solution, documentId, span, AllowCallerInfoChanges, TestContext.Current.CancellationToken);
 
         if (RefusalCode is { } expectedCode)
         {
             Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the extraction succeeded.");
             Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
             CaseRunner.AssertCallerInfoRefusalSuggestsTheOption(result);
-            CaseRunner.AssertOnlyDelegateIdentityRefusalSuggestsTheOption(result);
             await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
             return;
         }
 
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
         Assert.Equal(CallerInfoWarnings ?? [], CaseRunner.CallerInfoWarnings(result));
-        Assert.Equal(DelegateIdentityWarnings ?? [], CaseRunner.DelegateIdentityWarnings(result));
         var outputFiles = await TestWorkspace.ReadFilesAsync(result.NewSolution!);
         CaseFiles.WriteExpectedIfRequested(name, outputFiles);
 

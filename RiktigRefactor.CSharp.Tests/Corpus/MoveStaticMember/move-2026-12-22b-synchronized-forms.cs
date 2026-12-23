@@ -7,7 +7,7 @@
 // ATTACK g Q
 // ATTACK h Q
 // ATTACK i Q
-// ATTACK j Q --allow-delegate-identity-changes
+// ATTACK j Q
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;

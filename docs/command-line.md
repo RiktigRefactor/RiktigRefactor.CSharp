@@ -25,7 +25,6 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--allow-caller-info-changes` (every command except `rename`) makes a change that would pass a different value to a `[CallerFilePath]`, `[CallerMemberName]` or `[CallerArgumentExpression]` parameter, and reports each such call as a `caller-info-changed` warning.
   Without it, such a change is refused with `caller-info`.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
-- `--allow-delegate-identity-changes` (`extract-method`, `extract-iife` and `move-static-member`) makes a change after which a delegate, or its `Target`, could be another object than before, where the compiler keeps a delegate in one place and not in the other, and reports it as a `delegate-identity-changed` warning at the selection or the member.
   Delegates made by the same code still compare equal as before, so `==`, `Equals` and unsubscribing an event give the same answers; only `ReferenceEquals` could tell.
   Without it, such a change is refused with `method-identity-observable`.
   A change that `==` or `Equals` could see, such as a lambda that captures `this` in `extract-iife`, is refused either way.

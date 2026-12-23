@@ -1,20 +1,16 @@
-// ATTACK a - --allow-delegate-identity-changes
-// ATTACK b - --allow-delegate-identity-changes
-// ATTACK c - --allow-delegate-identity-changes
-// ATTACK g - --allow-delegate-identity-changes
-// ATTACK h - --allow-delegate-identity-changes
-// ATTACK i - --allow-delegate-identity-changes
-// ATTACK d - --allow-delegate-identity-changes
-// ATTACK e - --allow-delegate-identity-changes
-// ATTACK f - --allow-delegate-identity-changes
-// ATTACK j - --allow-delegate-identity-changes
-// ATTACK l - --allow-delegate-identity-changes
-// ATTACK m - --allow-delegate-identity-changes
+// ATTACK g -
+// ATTACK h -
+// ATTACK i -
+// ATTACK e -
+// ATTACK f -
+// ATTACK j -
+// ATTACK l -
+// ATTACK m -
 class P {
     void Handle() { }
-    Action Make() { Action a; /*[a*/a = () => Handle();/*]a*/ return a; }
-    Action Make2() { Action a; /*[b*/a = Handle;/*]b*/ return a; }
-    static Action Make3() { Action a; /*[c*/a = () => Console.Write("");/*]c*/ return a; }
+    Action Make() { Action a; a = () => Handle(); return a; }
+    Action Make2() { Action a; a = Handle; return a; }
+    static Action Make3() { Action a; a = () => Console.Write(""); return a; }
     Action Make4() { Action a; /*[g*/a = () => this.Handle();/*]g*/ return a; }
     Action Make5() { return /*[h*/new Action(() => Handle())/*]h*/; }
     Action Make6() { return /*[i*/new Action(Handle)/*]i*/; }
@@ -23,7 +19,7 @@ class P {
         Console.WriteLine(p.Make() == p.Make()); Console.WriteLine(p.Make2() == p.Make2()); Console.WriteLine(Make3() == Make3());
         Console.WriteLine(p.Make4() == p.Make4()); Console.WriteLine(p.Make5() == p.Make5()); Console.WriteLine(p.Make6() == p.Make6());
         int k = 1; var arr = new Action[2];
-        for (int i = 0; i < 2; i++) { /*[d*/arr[i] = () => Console.Write(k);/*]d*/ }
+        for (int i = 0; i < 2; i++) { arr[i] = () => Console.Write(k); }
         Console.WriteLine(arr[0] == arr[1]);
         string s = "x"; var arr2 = new Func<string>[2];
         for (int i = 0; i < 2; i++) { /*[e*/arr2[i] = s.ToString;/*]e*/ }

@@ -21,14 +21,14 @@ public static class CommitDescriptions
     }
 
     public static async Task<CommitDescription> ExtractIifeAsync(Document document, SourceText text, ExtractIifeArguments arguments, CancellationToken cancellationToken)
-        => new("extract-iife", $"extract iife in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Join(Flag(arguments.AllowCallerInfoChanges), Flag(arguments.AllowDelegateIdentityChanges, "--allow-delegate-identity-changes")));
+        => new("extract-iife", $"extract iife in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Flag(arguments.AllowCallerInfoChanges));
 
     public static async Task<CommitDescription> ExtractMethodAsync(Document document, SourceText text, ExtractMethodArguments arguments, CancellationToken cancellationToken)
     {
         var model = await SemanticModelOf(document, cancellationToken).ConfigureAwait(false);
         var type = Qualified(EnclosingType(model, Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.From)), cancellationToken));
         var member = await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false);
-        return new("extract-method", $"extract method `{type}.{arguments.NewName}` from `{member}`", Range(arguments.From, arguments.To), Join("--new-name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges), Flag(arguments.AllowDelegateIdentityChanges, "--allow-delegate-identity-changes")));
+        return new("extract-method", $"extract method `{type}.{arguments.NewName}` from `{member}`", Range(arguments.From, arguments.To), Join("--new-name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges)));
     }
 
     public static async Task<CommitDescription> ExtractVariableAsync(Document document, SourceText text, ExtractVariableArguments arguments, CancellationToken cancellationToken)
@@ -74,7 +74,7 @@ public static class CommitDescriptions
     public static async Task<CommitDescription> MoveStaticMemberAsync(Document document, SourceText text, MoveStaticMemberArguments arguments, CancellationToken cancellationToken)
     {
         var member = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);
-        var options = Join("--target", arguments.Target, Flag(arguments.WidenAccessibility, "--widen-accessibility"), Flag(arguments.CreateTarget, "--create-target"), Flag(arguments.AllowCallerInfoChanges), Flag(arguments.AllowDelegateIdentityChanges, "--allow-delegate-identity-changes"));
+        var options = Join("--target", arguments.Target, Flag(arguments.WidenAccessibility, "--widen-accessibility"), Flag(arguments.CreateTarget, "--create-target"), Flag(arguments.AllowCallerInfoChanges));
         return new("move-static-member", $"move `{Qualified(member)}` -> `{arguments.Target}.{member.Name}`", arguments.At, options);
     }
 

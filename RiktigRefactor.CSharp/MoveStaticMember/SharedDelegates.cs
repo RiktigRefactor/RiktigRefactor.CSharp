@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Analysis;
-using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -34,7 +33,7 @@ public class SharedDelegates(Compilation compilation, MemberDeclarationSyntax mo
                 RefusalCodes.MethodIdentityObservable,
                 $"The compiler shares the delegate of `{shared.Syntax}`, or its `Target`, among the code of one type, so after the move it could be another object than before.",
                 Ranges.FromSpan(shared.Syntax.SyntaxTree, shared.Syntax.Span),
-                DelegateIdentityChanges.Suggestion)
+                null)
             : null;
     }
 

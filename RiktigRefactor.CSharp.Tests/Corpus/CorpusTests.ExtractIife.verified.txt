@@ -718,10 +718,6 @@ b4-contexts w: refused, target-typed-expression
 b4-contexts x: refused, unsupported-construct
 b4-contexts y: accepted
 b4-contexts z: accepted
-b4-delegate_eq a: refused, captured-variable
-b4-delegate_eq b: accepted
-b4-delegate_eq c: accepted
-b4-delegate_eq d: refused, captured-variable
 b4-delegate_eq e: accepted
 b4-delegate_eq f: refused, captured-variable
 b4-delegate_eq g: refused, captured-variable
@@ -1171,17 +1167,11 @@ iife-2026-12-22b-da-paths d: accepted
 iife-2026-12-22b-da-paths e: accepted
 iife-2026-12-22b-da-paths f: accepted
 iife-2026-12-22b-da-paths g: accepted
-iife-2026-12-22b-deleg-eq a2: refused, captured-variable
 iife-2026-12-22b-deleg-eq a: refused, captured-variable
-iife-2026-12-22b-deleg-eq b2: refused, captured-variable
 iife-2026-12-22b-deleg-eq b: refused, captured-variable
-iife-2026-12-22b-deleg-eq c2: refused, captured-variable
 iife-2026-12-22b-deleg-eq c: refused, captured-variable
-iife-2026-12-22b-deleg-eq d2: refused, captured-variable
 iife-2026-12-22b-deleg-eq d: refused, captured-variable
-iife-2026-12-22b-deleg-eq e2: refused, captured-variable
 iife-2026-12-22b-deleg-eq e: refused, captured-variable
-iife-2026-12-22b-deleg-eq f2: refused, captured-variable
 iife-2026-12-22b-deleg-eq f: refused, captured-variable
 iife-2026-12-22b-dynamic-this a: refused, unsupported-construct
 iife-2026-12-22b-dynamic-this b: refused, unsupported-construct
