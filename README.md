@@ -38,6 +38,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | 🟡 |
 | [Introduce guard clause](docs/introduce-guard-clause.md) | 🟡 |
 | [Split and-condition](docs/split-and-condition.md) | 🟡 |
+| [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -71,6 +72,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Remove unused using](#remove-unused-using)
   * [Introduce guard clause](#introduce-guard-clause)
   * [Split and-condition](#split-and-condition)
+  * [Join nested ifs](#join-nested-ifs)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -551,6 +553,33 @@ if (order != null)
 ```
 
 See more details in [docs/split-and-condition.md](docs/split-and-condition.md).
+
+### Join nested ifs
+
+Join nested ifs turns an `if` whose body is only another `if` into one `if` with both conditions, the opposite of Split and-condition.
+
+#### Before
+
+```csharp
+if (order != null)
+{
+    if (order.IsLate || order.Total > limit)
+    {
+        Review(order);
+    }
+}
+```
+
+#### After
+
+```csharp
+if (order != null && (order.IsLate || order.Total > limit))
+{
+    Review(order);
+}
+```
+
+See more details in [docs/join-nested-ifs.md](docs/join-nested-ifs.md).
 
 ## Using it
 
