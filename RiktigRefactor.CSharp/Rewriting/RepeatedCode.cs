@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 
 namespace RiktigRefactor.CSharp.Rewriting;
 
@@ -30,6 +31,46 @@ public static class RepeatedCode
         return writer.Pieces;
     }
 
+    /// <summary>
+    /// Writes <paramref name="pieces"/>, which copy the text of <paramref name="code"/> line by line, so that they can be written more than once.
+    /// Unlike <see cref="Pieces"/>, it also accepts discards, <c>nameof</c> and the members of a <c>dynamic</c> value.
+    /// </summary>
+    /// <returns>The pieces, or null if the code has a construct that can't be copied and checked.</returns>
+    public static List<SourcePiece>? FromCopies(IEnumerable<SourcePiece> pieces, SourceText text, SyntaxNode code, SemanticModel model, Func<ISymbol, string> anchorFor, CancellationToken cancellationToken)
+    {
+        if (code.DescendantTrivia().Any(trivia => trivia.HasStructure))
+        {
+            return null;
+        }
+
+        var writer = new Writer(model, code, anchorFor, 0, cancellationToken) { AcceptsNamesWithoutSymbol = true };
+        var tokens = code.DescendantTokens().Where(token => !token.Span.IsEmpty).ToList();
+        foreach (var piece in pieces)
+        {
+            if (piece is not CopyPiece copy)
+            {
+                writer.Pieces.Add(piece);
+                continue;
+            }
+
+            var position = copy.Span.Start;
+            foreach (var token in tokens.Where(token => copy.Span.Contains(token.Span)))
+            {
+                writer.Pieces.Add(new LiteralPiece(text.ToString(TextSpan.FromBounds(position, token.SpanStart))));
+                if (!writer.WriteToken(token))
+                {
+                    return null;
+                }
+
+                position = token.Span.End;
+            }
+
+            writer.Pieces.Add(new LiteralPiece(text.ToString(TextSpan.FromBounds(position, copy.Span.End))));
+        }
+
+        return writer.Pieces;
+    }
+
     /// <param name="StartsAtLineStart">True if the first token starts a line, so that it is indented.</param>
     /// <param name="SkipFirstLeadingTrivia">True to leave out the trivia before the first token.</param>
     /// <param name="SkipLastTrailingTrivia">True to leave out the trivia after the last token.</param>
@@ -38,6 +79,8 @@ public static class RepeatedCode
     class Writer(SemanticModel model, SyntaxNode declaredWithin, Func<ISymbol, string> anchorFor, int extraIndentation, CancellationToken cancellationToken)
     {
         public bool AtLineStart { get; set; }
+
+        public bool AcceptsNamesWithoutSymbol { get; init; }
 
         public List<SourcePiece> Pieces { get; } = [];
 
@@ -90,7 +133,7 @@ public static class RepeatedCode
             AtLineStart = false;
         }
 
-        bool WriteToken(SyntaxToken token)
+        public bool WriteToken(SyntaxToken token)
         {
             if (token.Parent is SimpleNameSyntax name && name.Identifier == token)
             {
@@ -133,6 +176,12 @@ public static class RepeatedCode
             var symbol = name is IdentifierNameSyntax identifier && model.GetAliasInfo(identifier, cancellationToken) is { } alias
                 ? alias
                 : model.GetSymbolInfo(name, cancellationToken).Symbol;
+            if (AcceptsNamesWithoutSymbol && ExpectationWithoutDeclaration(name, symbol) is { } expectation)
+            {
+                Pieces.Add(new NamePiece(token.Text, expectation));
+                return true;
+            }
+
             if (symbol is null or IDiscardSymbol or IRangeVariableSymbol or ILabelSymbol || symbol.ContainingType is { IsAnonymousType: true })
             {
                 return false;
@@ -141,6 +190,13 @@ public static class RepeatedCode
             Pieces.Add(new NamePiece(token.Text, IsDeclaredWithin(symbol) ? new BindsToDeclaration(anchorFor(symbol)) : new BindsToOriginal(symbol)));
             return true;
         }
+
+        NameExpectation? ExpectationWithoutDeclaration(SimpleNameSyntax name, ISymbol? symbol) => symbol switch
+        {
+            IDiscardSymbol => new BindsToDiscard(),
+            null when model.GetSymbolInfo(name, cancellationToken).CandidateSymbols.IsEmpty => new BindsToNothing(),
+            _ => null,
+        };
 
         bool IsDeclaredWithin(ISymbol symbol)
             => symbol.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == declaredWithin.SyntaxTree && declaredWithin.Span.Contains(reference.Span));

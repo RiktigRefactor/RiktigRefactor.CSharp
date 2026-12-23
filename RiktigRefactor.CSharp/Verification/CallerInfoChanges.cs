@@ -115,8 +115,8 @@ public static class CallerInfoChanges
     /// </summary>
     public static IReadOnlyList<CallerInfoChange> FindInReplacedCode(SemanticModel replacedModel, SyntaxNode replaced, SemanticModel replacementModel, SyntaxNode replacement, CancellationToken cancellationToken)
     {
-        var replacedCalls = FindCalls(replacedModel, replaced, cancellationToken);
-        var replacementCalls = FindCalls(replacementModel, replacement, cancellationToken);
+        var replacedCalls = FindCallsIn(replacedModel, replaced, cancellationToken);
+        var replacementCalls = FindCallsIn(replacementModel, replacement, cancellationToken);
         var changes = new List<CallerInfoChange>();
         for (var index = 0; index < replacedCalls.Count; index++)
         {
@@ -136,6 +136,10 @@ public static class CallerInfoChanges
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         return FindCalls(model, root, cancellationToken);
     }
+
+    /// <summary>The calls in <paramref name="code"/>, which may be a part of a member.</summary>
+    static List<CallWithCallerInfo> FindCallsIn(SemanticModel model, SyntaxNode code, CancellationToken cancellationToken)
+        => [.. FindCalls(model, code, cancellationToken).Where(call => code.Span.Contains(call.Syntax.Span))];
 
     /// <summary>The calls in the operations of <paramref name="root"/> and the nodes in it, in the order the operation trees list them.</summary>
     static List<CallWithCallerInfo> FindCalls(SemanticModel model, SyntaxNode root, CancellationToken cancellationToken)

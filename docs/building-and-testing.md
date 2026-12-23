@@ -15,6 +15,7 @@ Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined b
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 
 `mise run corpus` repeats the attacks of earlier adversarial passes; see [the attack corpus](corpus.md).
+`RIKTIG_FUZZ_IF_STATEMENTS=1 ./build-and-test --filter-class "*IfStatementFuzzTests"` tries the refactorings of `if` statements at every `if` of those programs and of the test cases, and checks that the results print the same; run it after changing one of them.
 `mise run attack` prepares a new pass, tries its attacks, and adds them to the corpus; see [adversarial passes](adversarial-pass.md).
 
 ## Code smells

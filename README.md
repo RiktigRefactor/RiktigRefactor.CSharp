@@ -37,6 +37,11 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Inline variable](docs/inline-variable.md) | 🟡 |
 | [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | 🟡 |
 | [Introduce guard clause](docs/introduce-guard-clause.md) | 🟡 |
+| [Split and-condition](docs/split-and-condition.md) | 🟡 |
+| [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
+| [Chain exclusive ifs](docs/chain-exclusive-ifs.md) | 🟡 |
+| [Consolidate duplicate conditional fragments](docs/consolidate-duplicate-conditional-fragments.md) | 🟡 |
+| [Move statement into branches](docs/move-statement-into-branches.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -69,6 +74,11 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Inline variable](#inline-variable)
   * [Remove unused using](#remove-unused-using)
   * [Introduce guard clause](#introduce-guard-clause)
+  * [Split and-condition](#split-and-condition)
+  * [Join nested ifs](#join-nested-ifs)
+  * [Chain exclusive ifs](#chain-exclusive-ifs)
+  * [Consolidate duplicate conditional fragments](#consolidate-duplicate-conditional-fragments)
+  * [Move statement into branches](#move-statement-into-branches)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -522,6 +532,171 @@ void Ship(Order order, bool paid)
 ```
 
 See more details in [docs/introduce-guard-clause.md](docs/introduce-guard-clause.md).
+
+### Split and-condition
+
+Split and-condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
+
+#### Before
+
+```csharp
+if (order != null && order.Total > limit)
+{
+    Review(order);
+}
+```
+
+#### After
+
+```csharp
+if (order != null)
+{
+    if (order.Total > limit)
+    {
+        Review(order);
+    }
+}
+```
+
+See more details in [docs/split-and-condition.md](docs/split-and-condition.md).
+
+### Join nested ifs
+
+Join nested ifs turns an `if` whose body is only another `if` into one `if` with both conditions, the opposite of Split and-condition.
+
+#### Before
+
+```csharp
+if (order != null)
+{
+    if (order.IsLate || order.Total > limit)
+    {
+        Review(order);
+    }
+}
+```
+
+#### After
+
+```csharp
+if (order != null && (order.IsLate || order.Total > limit))
+{
+    Review(order);
+}
+```
+
+See more details in [docs/join-nested-ifs.md](docs/join-nested-ifs.md).
+
+### Chain exclusive ifs
+
+Chain exclusive ifs makes an `if` the `else if` of the one before it, when both compare the same variable with different constants and nothing can change the variable in between.
+
+#### Before
+
+```csharp
+if (points == 0)
+{
+    result = "Love";
+}
+if (points == 1)
+{
+    result = "Fifteen";
+}
+```
+
+#### After
+
+```csharp
+if (points == 0)
+{
+    result = "Love";
+}
+else if (points == 1)
+{
+    result = "Fifteen";
+}
+```
+
+See more details in [docs/chain-exclusive-ifs.md](docs/chain-exclusive-ifs.md).
+
+### Consolidate duplicate conditional fragments
+
+Consolidate duplicate conditional fragments moves a statement that ends every branch of an `if`/`else if`/`else` chain out of the branches, to right after the chain.
+
+#### Before
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+    Record(cost);
+}
+else
+{
+    cost = 35;
+    Record(cost);
+}
+```
+
+#### After
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+}
+else
+{
+    cost = 35;
+}
+Record(cost);
+```
+
+See more details in [docs/consolidate-duplicate-conditional-fragments.md](docs/consolidate-duplicate-conditional-fragments.md).
+
+### Move statement into branches
+
+Move statement into branches moves the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, the opposite of Consolidate duplicate conditional fragments.
+
+#### Before
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+}
+else if (isClosed)
+{
+    return;
+}
+else
+{
+    cost = 35;
+}
+
+Record(cost);
+```
+
+#### After
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+    Record(cost);
+}
+else if (isClosed)
+{
+    return;
+}
+else
+{
+    cost = 35;
+    Record(cost);
+}
+```
+
+See more details in [docs/move-statement-into-branches.md](docs/move-statement-into-branches.md).
 
 ## Using it
 

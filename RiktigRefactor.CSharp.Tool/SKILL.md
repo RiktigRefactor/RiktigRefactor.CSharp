@@ -34,6 +34,11 @@ Review the diff and run the tests after using one.
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
 | `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
 | `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early. |
+| `split-and-condition` | cursor on `if` | Splits `if (a && b)` into `if (a)` with `if (b)` in it. |
+| `join-nested-ifs` | cursor on the outer `if` | Joins an `if` whose body is only another `if` into one with `&&`. |
+| `chain-exclusive-ifs` | cursor on the first `if` | Makes the next `if` an `else if`, when both compare one variable with different constants. |
+| `consolidate-duplicate-conditional-fragments` | cursor on the first `if` | Moves the statement that ends every branch to right after the `if` chain. |
+| `move-statement-into-branches` | cursor on the statement | Moves the statement right after an `if` chain to the end of each branch. |
 | `replace-parameter-with-value` | cursor on the parameter | Drops a parameter that every call passes the same literal, and assigns the literal in the body. |
 | `return-from-each-branch` | cursor | Returns the value from each branch instead of assigning a variable that is then returned. |
 | `unroll-loop` | cursor on `for` or `foreach` | Replaces a small loop with a copy of its body per iteration. |

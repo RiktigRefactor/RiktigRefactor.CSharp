@@ -9,6 +9,8 @@ namespace RiktigRefactor.CSharp.Rewriting;
 /// <summary>The last steps every rewriting refactoring shares: apply the edits, then refuse if they add a compile error or change what any name binds to.</summary>
 public static class RewriteAndVerify
 {
+    static readonly FurtherChecks NoFurtherChecks = new((_, _) => Task.FromResult<RefusalReason?>(null), (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
+
     /// <param name="mayDisappear">True for an original name that the refactoring deletes on purpose.</param>
     /// <param name="refusalCodesForErrors">Refusal codes for compiler errors that have a more specific meaning than <c>would-introduce-errors</c>, by error ID.</param>
     /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>
@@ -33,7 +35,17 @@ public static class RewriteAndVerify
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
         bool allowCallerInfoChanges,
         CancellationToken cancellationToken)
-        => RunAsync(solution, edits, createdDocuments, mayDisappear, [], refusalCodesForErrors, allowCallerInfoChanges, [], FindUnnamedChangeAsync, cancellationToken);
+        => RunAsync(solution, edits, createdDocuments, mayDisappear, [], refusalCodesForErrors, allowCallerInfoChanges, [], NoFurtherChecks with { FindProblemAsync = FindUnnamedChangeAsync }, cancellationToken);
+
+    /// <summary>For a change with checks of its own, which run after the shared ones.</summary>
+    public static Task<RefactoringResult> RunAsync(
+        Solution solution,
+        IReadOnlyList<SourceEdit> edits,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        bool allowCallerInfoChanges,
+        FurtherChecks furtherChecks,
+        CancellationToken cancellationToken)
+        => RunAsync(solution, edits, [], mayDisappear, [], new Dictionary<string, string>(), allowCallerInfoChanges, [], furtherChecks, cancellationToken);
 
     static async Task<RefusalReason?> FindUnnamedChangeAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
         => await DispatchVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken).ConfigureAwait(false)
@@ -67,7 +79,7 @@ public static class RewriteAndVerify
         bool allowCallerInfoChanges,
         IReadOnlyList<CallerInfoChange> callerInfoChangesTheEditsHide,
         CancellationToken cancellationToken)
-        => RunAsync(solution, edits, createdDocuments, mayDisappear, reboundSymbols, refusalCodesForErrors, allowCallerInfoChanges, callerInfoChangesTheEditsHide, (_, _) => Task.FromResult<RefusalReason?>(null), cancellationToken);
+        => RunAsync(solution, edits, createdDocuments, mayDisappear, reboundSymbols, refusalCodesForErrors, allowCallerInfoChanges, callerInfoChangesTheEditsHide, NoFurtherChecks, cancellationToken);
 
     static async Task<RefactoringResult> RunAsync(
         Solution solution,
@@ -78,7 +90,7 @@ public static class RewriteAndVerify
         IReadOnlyDictionary<string, string> refusalCodesForErrors,
         bool allowCallerInfoChanges,
         IReadOnlyList<CallerInfoChange> callerInfoChangesTheEditsHide,
-        Func<RewrittenSolution, CancellationToken, Task<RefusalReason?>> findFurtherProblemAsync,
+        FurtherChecks furtherChecks,
         CancellationToken cancellationToken)
     {
         RewrittenSolution rewrite;
@@ -108,13 +120,23 @@ public static class RewriteAndVerify
         }
         var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
             ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, reboundSymbols, cancellationToken).ConfigureAwait(false)
-            ?? await findFurtherProblemAsync(rewrite, cancellationToken).ConfigureAwait(false);
+            ?? await furtherChecks.FindProblemAsync(rewrite, cancellationToken).ConfigureAwait(false);
         if (problem is not null)
         {
             return RefactoringResult.Refuse(problem);
         }
 
         var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, rewrite.OriginalDocuments, rewrite.NewSolution, rewrite.ChangedDocuments, rewrite.MapOld, cancellationToken).ConfigureAwait(false);
+        var changesInCopies = await furtherChecks.FindCallerInfoChangesInCopiesAsync(rewrite, cancellationToken).ConfigureAwait(false);
+        var callsAlreadyFound = callerInfoChanges.Select(change => change.Location).ToHashSet();
+        callerInfoChanges =
+        [
+            .. callerInfoChanges
+                .Concat(changesInCopies.Where(change => callsAlreadyFound.Add(change.Location)))
+                .OrderBy(change => change.Location?.File, StringComparer.Ordinal)
+                .ThenBy(change => change.Location?.Start.Line)
+                .ThenBy(change => change.Location?.Start.Column),
+        ];
         var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
         return CallerInfoChanges.Apply(result, [.. callerInfoChangesTheEditsHide, .. callerInfoChanges], allowCallerInfoChanges);
     }

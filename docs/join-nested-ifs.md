@@ -1,0 +1,63 @@
+# Join nested ifs
+
+This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+
+Join nested ifs turns an `if` whose body is only another `if` into one `if` with both conditions.
+[Split and-condition](split-and-condition.md) is the opposite.
+
+```csharp
+// Before
+if (order != null)
+{
+    if (order.IsLate || order.Total > limit)
+    {
+        Review(order);
+    }
+}
+
+// After
+if (order != null && (order.IsLate || order.Total > limit))
+{
+    Review(order);
+}
+```
+
+A condition gets parentheses when it is an `||`, `??`, `?:` or an assignment.
+An `&&` does not, so its operands and those of the other condition become one chain.
+The inner body stays as it is, one level less deep; lines that begin inside a string or a comment keep their indentation.
+A comment after the inner header goes with the joined header.
+
+## Input
+
+The cursor is on the outer `if`, in its keyword or header.
+It may be the `if` of an `else if`, when no `else` follows.
+
+## What is refused
+
+| Code | Reason |
+| --- | --- |
+| `no-symbol` | The cursor is not on an `if`. |
+| `unsupported-if` | The body is not only another `if`, that `if` has a label, or one of them has an `else`. |
+| `unsupported-condition` | A condition or an operand of its `&&` is not a plain `bool` (a user-defined operator, a conversion, `dynamic`), or is a constant. |
+| `variable-scope` | The inner condition declares a variable (`out var x`, `is T x`) whose name the block around the outer `if` also uses. After joining, the variable is in scope in that whole block. |
+| `captured-variable` | A lambda, local function or query captures such a variable. |
+| `ref-or-pointer-across-boundary` | A `ref` local or a pointer may refer to such a variable. |
+| `comment-would-be-lost` | A comment is in or between the headers, or after the inner `if`. |
+| `preprocessor-region` | A directive is inside the outer `if`, or code that this configuration leaves out mentions a variable whose scope changes. |
+| `caller-info` | A `[CallerArgumentExpression]` value would change, because un-indenting changes the text of an argument that spans lines. |
+| `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
+| `generated-code` | The file is generated, and would be overwritten. |
+| `would-introduce-errors` | The changed code does not compile. |
+| `binding-would-change` | After the change, a name, operator or conversion would mean something else. |
+
+`caller-info` is allowed with `--allow-caller-info-changes`, which makes the change and warns at each affected call.
+
+## Command
+
+Preview the change with the cursor on the outer `if` at line 12, column 9:
+
+```shell
+riktig-cs join-nested-ifs --workspace App.sln --file src/Foo.cs --at 12:9 --experimental
+```
+
+See [the command line](command-line.md) for the options every command accepts.

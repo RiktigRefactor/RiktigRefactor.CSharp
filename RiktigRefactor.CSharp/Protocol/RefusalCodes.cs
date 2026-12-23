@@ -63,6 +63,13 @@ public static class RefusalCodes
     public const string NameSpelledByCode = "name-spelled-by-code";
     public const string UnsupportedBody = "unsupported-body";
     public const string NoGuardForm = "no-guard-form";
+    public const string UnsupportedIf = "unsupported-if";
+    public const string UnsupportedCondition = "unsupported-condition";
+    public const string BranchesEndDifferently = "branches-end-differently";
+    public const string NotExclusive = "not-exclusive";
+    public const string VariableMayChange = "variable-may-change";
+    public const string VariableScope = "variable-scope";
+    public const string GeneratedCode = "generated-code";
     public const string UnsupportedLayout = "unsupported-layout";
     public const string NameIsUsed = "name-is-used";
     public const string NotAssignedOnce = "not-assigned-once";
