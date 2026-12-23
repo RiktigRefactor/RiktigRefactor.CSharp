@@ -106,6 +106,13 @@ public class SuccessSplitAndConditionCaseTests
         => SplitAndConditionCase.InDirectory("basic/inside-if-with-else")
             .RunAsync();
 
+    // The `if` is in a lambda in the base arguments of a primary constructor.
+    [Fact]
+    [Spec("C# spec §15.11.6 Primary constructors")]
+    public Task LambdaInBaseArguments()
+        => SplitAndConditionCase.InDirectory("basic/lambda-in-base-arguments")
+            .RunAsync();
+
     // Lines that begin inside a string are not indented, so its value stays the same.
     [Fact]
     [Spec("C# spec §6.4.5.6 String literals")]

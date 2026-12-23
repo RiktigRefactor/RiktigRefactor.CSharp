@@ -80,6 +80,13 @@ public class SuccessConsolidateConditionalFragmentsCaseTests
         => ConsolidateConditionalFragmentsCase.InDirectory("basic/in-try-in-loop")
             .RunAsync();
 
+    // The `if` is in a lambda in the base arguments of a record.
+    [Fact]
+    [Spec("C# spec §15.11.6 Primary constructors")]
+    public Task LambdaInBaseArgumentsOfRecord()
+        => ConsolidateConditionalFragmentsCase.InDirectory("basic/lambda-in-base-arguments-of-record")
+            .RunAsync();
+
     // The statement is a loop with strings of several lines, whose value stays the same; the branches are indented differently.
     [Fact]
     [Spec("C# spec §6.4.5.6 String literals")]

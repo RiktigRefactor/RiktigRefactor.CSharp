@@ -78,7 +78,7 @@ public static class OperationVerifier
         return lastToken.Parent!.AncestorsAndSelf()
             .Where(node => node.RawKind == oldRoot.Syntax.RawKind && node.GetLastToken() == lastToken)
             .Select(node => model.GetOperation(node, cancellationToken))
-            .FirstOrDefault(operation => operation is { Parent: null });
+            .FirstOrDefault(operation => operation is not null && OperationDescriber.IsRoot(operation));
     }
 
     public static RefusalReason Changed(IOperation operation)

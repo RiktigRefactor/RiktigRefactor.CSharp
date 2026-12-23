@@ -146,6 +146,18 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The base arguments of a primary constructor are in no body, but the compiler chooses there too.
+    [Fact]
+    [Spec("C# spec §15.11.6 Primary constructors")]
+    [Spec("C# spec §12.6.4 Overload resolution")]
+    public Task WideningConstructorChangesOverloadInBaseArguments()
+        => MoveStaticMemberCase.InDirectory("refuse/widening-constructor-changes-overload-in-base-arguments")
+            .MoveTo("Pricing")
+            .Widening()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A public `Name` would implement `INamed.Name` in place of the interface's default.
     [Fact]
     [Spec("C# spec §18.6.5 Interface mapping")]

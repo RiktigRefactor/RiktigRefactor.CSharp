@@ -32,8 +32,11 @@ public class OperationDescriber(
         => model.SyntaxTree.GetRoot(cancellationToken).DescendantNodesAndSelf()
             .Where(node => RootKinds.Contains(node.Kind()))
             .Select(node => model.GetOperation(node, cancellationToken))
-            .Where(operation => operation is { Parent: null })
-            .Select(operation => operation!);
+            .OfType<IOperation>()
+            .Where(IsRoot);
+
+    /// <summary>The base arguments of a primary constructor are part of an operation of the whole type, which has no body of its own to compare.</summary>
+    public static bool IsRoot(IOperation operation) => operation.Parent is null || operation.Syntax.IsKind(SyntaxKind.PrimaryConstructorBaseType);
 
     /// <summary>The operation and everything in it, in order, except the arguments the compiler fills in, whose caller information is compared elsewhere.</summary>
     public static IEnumerable<IOperation> Flatten(IOperation operation)
