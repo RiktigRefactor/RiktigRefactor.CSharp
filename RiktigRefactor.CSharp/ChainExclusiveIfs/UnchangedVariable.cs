@@ -45,12 +45,26 @@ public static class UnchangedVariable
 
     static bool IsAllowed(SemanticModel model, IdentifierNameSyntax name, SyntaxNode function, StatementSyntax statement, CancellationToken cancellationToken)
     {
-        if (model.GetOperation(name, cancellationToken) is not { } use || UnwrittenReferences.MayPassReference(model, use))
+        if (model.GetOperation(name, cancellationToken) is not { } use || UnwrittenReferences.MayPassReference(model, use) || IsInExpressionTree(use))
         {
             return false;
         }
 
         return IsRead(use) || (IsAssignment(use) && !statement.Span.Contains(name.Span) && !NestedFunctions.IsInsideOne(name, function));
+    }
+
+    /// <summary>An expression tree has the variable itself in it, which code can take out to build an assignment from.</summary>
+    static bool IsInExpressionTree(IOperation use)
+    {
+        for (var operation = use.Parent; operation is not null; operation = operation.Parent)
+        {
+            if (operation is IAnonymousFunctionOperation { Parent: not IDelegateCreationOperation })
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     static bool IsRead(IOperation use) => use.Parent switch

@@ -154,6 +154,15 @@ public class RefusalChainExclusiveIfsCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // The body makes an assignment from the expression tree that reads the variable, and runs it.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTreeThatReads()
+        => ChainExclusiveIfsCase.InDirectory("refuse/expression-tree-that-reads")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A method of an extension block takes the variable by reference, and assigns it.
     [Fact]
     [Spec("C# feature: extension members (C# 14)")]
@@ -325,6 +334,16 @@ public class RefusalChainExclusiveIfsCaseTests
     [Spec("C# spec §11.2.6 Property pattern")]
     public Task PropertyPatternWithRefReceiver()
         => ChainExclusiveIfsCase.InDirectory("refuse/property-pattern-with-ref-receiver")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The clauses of a query over an `IQueryable` are expression trees.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task QueryAsExpressionTree()
+        => ChainExclusiveIfsCase.InDirectory("refuse/query-as-expression-tree")
             .ExpectRefusal("variable-may-change")
             .NaiveShouldFail()
             .RunAsync();
