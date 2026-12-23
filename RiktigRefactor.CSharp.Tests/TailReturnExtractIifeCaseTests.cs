@@ -193,6 +193,36 @@ public class TailReturnExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The disposer reads the variable through a reference that an indexer's `in` parameter gave it, with no `in` at the call.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task WriteSeenThroughIndexer()
+        => ExtractIifeCase.InDirectory("refuse/write-seen-through-indexer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An implicit conversion takes the variable by `in`, with no syntax at all.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task WriteSeenThroughConversion()
+        => ExtractIifeCase.InDirectory("refuse/write-seen-through-conversion")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A range calls `Slice` on the struct, which keeps a reference to it.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task WriteSeenThroughSliceOfStruct()
+        => ExtractIifeCase.InDirectory("refuse/write-seen-through-indexer-of-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The function returns a reference to an element, and the lambda would return its value.
     [Fact]
     [Spec("C# spec §13.10.5 The return statement")]

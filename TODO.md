@@ -9,7 +9,6 @@
   Decide there whether an `#if` elsewhere in the project should matter: they look for code that another configuration compiles only where the change is, and, in Chain Exclusive Ifs, for the values of an enumeration.
 - Extract Method writes the call without a space when the selection touches a keyword (`return-x`, `else(…)`), and names a nested type of another construction of the enclosing generic class (`P<string>.Inner` in `P<T>`) as `Inner`; both are refused, as `internal-verification-failed` or `would-introduce-errors`.
 - Extract Method throws instead of refusing when the selection uses a query's range variable in a generic method (`MethodTypeParameters.Find` asks for its type); `ExtractMethodFuzzTests` finds it in `refuse/lambda-shares-with-query-in-generic-method`.
-- Run an adversarial pass by another model over selections that return from the function around them, in both extractions.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, primary constructor parameters, and closures that only read a variable that never changes.

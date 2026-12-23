@@ -7219,3 +7219,42 @@ tail1-state w: accepted
 tail1-state x: refused, ref-or-pointer-across-boundary
 tail1-state y: accepted
 tail1-state z: accepted
+tail2-array_pattern a: refused, ref-or-pointer-across-boundary
+tail2-cast a: refused, ref-or-pointer-across-boundary
+tail2-contexts a: accepted
+tail2-contexts b: refused, unsupported-place
+tail2-contexts c: refused, unsupported-place
+tail2-contexts d: refused, unsupported-place
+tail2-contexts e: accepted
+tail2-contexts f: refused, unsupported-place
+tail2-contexts g: refused, unsupported-place
+tail2-contexts h: refused, unsupported-place
+tail2-contexts i: refused, arithmetic-context
+tail2-contexts j: refused, arithmetic-context
+tail2-contexts k: refused, unsupported-construct
+tail2-contexts l: refused, unsupported-construct
+tail2-contexts m: refused, uses-local-declaration
+tail2-contexts o: refused, uses-local-declaration
+tail2-contexts q: refused, name-collision
+tail2-contexts r: accepted
+tail2-contexts s: accepted
+tail2-contexts t: accepted
+tail2-conversion a: refused, ref-or-pointer-across-boundary
+tail2-ctor a: refused, ref-or-pointer-across-boundary
+tail2-delegate a: refused, ref-or-pointer-across-boundary
+tail2-extension a: refused, ref-or-pointer-across-boundary
+tail2-extension_block_deconstruct a: accepted
+tail2-extension_deconstruct a: accepted
+tail2-foreach_conv a: refused, ref-or-pointer-across-boundary
+tail2-indexer a: refused, ref-or-pointer-across-boundary
+tail2-inline_array a: refused, ref-or-pointer-across-boundary
+tail2-inside_read a: refused, ref-or-pointer-across-boundary
+tail2-local_fn a: refused, ref-or-pointer-across-boundary
+tail2-operator a: refused, ref-or-pointer-across-boundary
+tail2-plain a: refused, ref-or-pointer-across-boundary
+tail2-prop_in_ctor_named a: refused, ref-or-pointer-across-boundary
+tail2-query a: accepted
+tail2-unscoped_deconstruct a: accepted
+tail2-unscoped_fromend a: refused, ref-or-pointer-across-boundary
+tail2-unscoped_indexer a: refused, ref-or-pointer-across-boundary
+tail2-unscoped_range a: refused, ref-or-pointer-across-boundary
