@@ -4,6 +4,17 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class ConvertToInstanceMethodCaseTests
 {
+    // `count` is read before the query in the receiver assigns it today, and would be read after it.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderLocalAssignedByQuery()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/evaluation-order-local-assigned-by-query")
+            .WithReceiver("order")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The specification's example; `Discount` is found through `Pricing`, so it is qualified.
     [Fact]
     [Spec("C# spec §15.6.3 Static and instance methods")]

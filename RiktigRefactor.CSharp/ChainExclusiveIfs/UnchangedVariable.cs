@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 
@@ -49,11 +50,8 @@ public static class UnchangedVariable
             return false;
         }
 
-        return IsRead(use) || (IsAssignment(use) && !statement.Span.Contains(name.Span) && !IsInNestedFunction(name, function));
+        return IsRead(use) || (IsAssignment(use) && !statement.Span.Contains(name.Span) && !NestedFunctions.IsInsideOne(name, function));
     }
-
-    static bool IsInNestedFunction(SyntaxNode node, SyntaxNode function)
-        => node.Ancestors().TakeWhile(ancestor => ancestor != function).Any(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax);
 
     static bool IsRead(IOperation use) => use.Parent switch
     {

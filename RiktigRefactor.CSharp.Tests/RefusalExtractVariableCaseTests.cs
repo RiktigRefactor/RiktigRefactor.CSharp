@@ -128,6 +128,17 @@ public class RefusalExtractVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // A clause of the query, which the call runs, assigns the local that is read before the call.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderLocalAssignedByQuery()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-local-assigned-by-query")
+            .Named("stepped")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The right operand runs only when the left is null.
     [Fact]
     [Spec("C# spec §12.18 The null coalescing operator")]

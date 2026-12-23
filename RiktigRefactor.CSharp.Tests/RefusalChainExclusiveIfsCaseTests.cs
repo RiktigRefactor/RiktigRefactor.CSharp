@@ -260,6 +260,15 @@ public class RefusalChainExclusiveIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The body runs a query whose `select` clause, which is a lambda, assigns the variable.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task QueryThatAssigns()
+        => ChainExclusiveIfsCase.InDirectory("refuse/query-that-assigns")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A `ref` local made before the statements lets the body change the variable.
     [Fact]
     [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]

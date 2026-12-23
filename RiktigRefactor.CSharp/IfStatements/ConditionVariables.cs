@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.IfStatements;
@@ -47,7 +48,7 @@ public static class ConditionVariables
 
     static RefusalReason? FindProblem(SemanticModel model, IdentifierNameSyntax use, IfStatementSyntax ifStatement, CancellationToken cancellationToken)
     {
-        if (use.Ancestors().TakeWhile(ancestor => ancestor != ifStatement).Any(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or QueryExpressionSyntax))
+        if (NestedFunctions.IsInsideOne(use, ifStatement))
         {
             return CursorContext.RefuseAt(use, RefusalCodes.CapturedVariable, $"A lambda, local function or query captures `{use}`, which the condition declares, and a jump back to before the `if` would give it another variable.");
         }

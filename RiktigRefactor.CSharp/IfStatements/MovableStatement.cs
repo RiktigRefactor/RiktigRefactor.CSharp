@@ -36,7 +36,7 @@ public static class MovableStatement
     /// A lambda or a local function that is written twice makes delegates that are not equal, and one that is written once makes delegates that are.
     /// </summary>
     public static RefusalReason? FindFunction(StatementSyntax statement)
-        => statement.DescendantNodesAndSelf().FirstOrDefault(node => node is AnonymousFunctionExpressionSyntax or QueryExpressionSyntax or LocalFunctionStatementSyntax) is { } function
+        => statement.DescendantNodesAndSelf().FirstOrDefault(NestedFunctions.IsNestedFunction) is { } function
             ? CursorContext.RefuseAt(function, RefusalCodes.MethodIdentityObservable, "The delegates of one lambda, query or local function are equal, and those of two copies of it are not, which code could notice.")
             : null;
 

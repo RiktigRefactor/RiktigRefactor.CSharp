@@ -33,7 +33,7 @@ public static class Independence
             || model.GetConstantValue(inner, cancellationToken).HasValue;
     }
 
-    /// <summary>True if <paramref name="read"/> reads a local or parameter that <paramref name="other"/> can't write: it names it in no written position, and no lambda or local function captures it.</summary>
+    /// <summary>True if <paramref name="read"/> reads a local or parameter that <paramref name="other"/> can't write: it names it in no written position, and no lambda, local function or query captures it.</summary>
     static bool IsUnwrittenVariableRead(SemanticModel model, ExpressionSyntax read, ExpressionSyntax other, CancellationToken cancellationToken)
     {
         if (Unparenthesized(read) is not IdentifierNameSyntax name
@@ -54,7 +54,7 @@ public static class Independence
     {
         var scope = node.FirstAncestorOrSelf<MemberDeclarationSyntax>() ?? node.SyntaxTree.GetRoot(cancellationToken);
         return scope.DescendantNodes()
-            .Where(candidate => candidate is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
+            .Where(NestedFunctions.IsNestedFunction)
             .Any(function => model.AnalyzeDataFlow(function) is { Succeeded: true } flow && flow.Captured.Contains(variable, SymbolEqualityComparer.Default));
     }
 

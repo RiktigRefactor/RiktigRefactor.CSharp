@@ -21,6 +21,15 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("no-symbol")
             .RunAsync();
 
+    // A clause of the query, which runs before the use, assigns the local that the initializer reads.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task LocalAssignedByQuery()
+        => InlineVariableCase.InDirectory("refuse/local-assigned-by-query")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // With no use there is nothing to inline, and deleting the declaration would lose the call.
     [Fact]
     [Spec("C# spec §13.6.2 Local variable declarations")]

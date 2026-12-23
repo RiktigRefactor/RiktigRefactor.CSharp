@@ -130,6 +130,13 @@ public class SuccessChainExclusiveIfsCaseTests
         => ChainExclusiveIfsCase.InDirectory("basic/pragma-in-body")
             .RunAsync();
 
+    // The clauses of a query are lambdas, which may read the variable.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task QueryThatReads()
+        => ChainExclusiveIfsCase.InDirectory("basic/query-that-reads")
+            .RunAsync();
+
     // Reads of the value in many forms, also in the first body, can not change the variable.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]

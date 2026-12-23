@@ -215,7 +215,7 @@ public static class ReturnFromEachBranchRefactoring
     }
 
     static bool IsCapturedOrAliased(IdentifierNameSyntax identifier, SyntaxNode function)
-        => identifier.Ancestors().TakeWhile(ancestor => ancestor != function).Any(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or QueryExpressionSyntax)
+        => NestedFunctions.IsInsideOne(identifier, function)
             || identifier.Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
             || identifier.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression }
             || identifier.Parent is RefExpressionSyntax;
