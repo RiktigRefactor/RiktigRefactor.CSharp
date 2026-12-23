@@ -324,13 +324,13 @@ var returnFromEachBranchCommand = CursorCommandOf(
     "return-from-each-branch",
     "Return the value from each branch of the if chain that assigns the variable returned right after it.",
     ReturnFromEachBranchRefactoring.ReturnAsync,
-    CommitDescriptions.InMember("return-from-each-branch", "return from each branch"));
+    CommitDescriptions.InMember("return-from-each-branch", "Return from Each Branch"));
 
 var unrollLoopCommand = CursorCommandOf(
     "unroll-loop",
     "Replace the for or foreach loop at the cursor, which runs a small known number of times, with one copy of its body per iteration.",
     UnrollLoopRefactoring.UnrollAsync,
-    CommitDescriptions.InMember("unroll-loop", "unroll loop"));
+    CommitDescriptions.InMember("unroll-loop", "Unroll Loop"));
 
 var replaceParameterWithValueCommand = CursorCommandOf(
     "replace-parameter-with-value",
@@ -342,55 +342,55 @@ var inlineVariableCommand = CursorCommandOf(
     "inline-variable",
     "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",
     InlineVariableRefactoring.InlineAsync,
-    CommitDescriptions.InMember("inline-variable", "inline variable"));
+    CommitDescriptions.InMember("inline-variable", "Inline Variable"));
 
 var removeDeadAssignmentCommand = CursorCommandOf(
     "remove-dead-assignment",
     "Delete the assignment to the local variable at the cursor, which is never read, when evaluating its value does nothing.",
     RemoveDeadAssignmentRefactoring.RemoveAsync,
-    CommitDescriptions.InMember("remove-dead-assignment", "remove dead assignment"));
+    CommitDescriptions.InMember("remove-dead-assignment", "Remove Dead Assignment"));
 
 var removeUnusedUsingCommand = CursorCommandOf(
     "remove-unused-using",
     "Delete the using directive at the cursor, when the compiler reports it as unnecessary and no name would bind differently.",
     RemoveUnusedUsingRefactoring.RemoveAsync,
-    CommitDescriptions.InMember("remove-unused-using", "remove unused using"));
+    CommitDescriptions.InMember("remove-unused-using", "Remove Unused Using"));
 
 var introduceGuardClauseCommand = CursorCommandOf(
     "introduce-guard-clause",
     "Invert the if without else at the cursor, which ends a void method or a loop body, so that it leaves early, and un-nest what was its body.",
     IntroduceGuardClauseRefactoring.IntroduceAsync,
-    CommitDescriptions.InMember("introduce-guard-clause", "introduce guard clause"));
+    CommitDescriptions.InMember("introduce-guard-clause", "Introduce Guard Clause"));
 
 var splitAndConditionCommand = CursorCommandOf(
     "split-and-condition",
     "Split the if at the cursor at the first && of its condition, into an if with another if in it.",
     SplitAndConditionRefactoring.SplitAsync,
-    CommitDescriptions.InMember("split-and-condition", "split and-condition"));
+    CommitDescriptions.InMember("split-and-condition", "Split And-Condition"));
 
 var joinNestedIfsCommand = CursorCommandOf(
     "join-nested-ifs",
     "Join the if at the cursor, whose body is only another if, with that if, into one if with both conditions.",
     JoinNestedIfsRefactoring.JoinAsync,
-    CommitDescriptions.InMember("join-nested-ifs", "join nested ifs"));
+    CommitDescriptions.InMember("join-nested-ifs", "Join Nested Ifs"));
 
 var chainExclusiveIfsCommand = CursorCommandOf(
     "chain-exclusive-ifs",
     "Make the if after the one at the cursor an else if of it, when both compare the same variable with different constants.",
     ChainExclusiveIfsRefactoring.ChainAsync,
-    CommitDescriptions.InMember("chain-exclusive-ifs", "chain exclusive ifs"));
+    CommitDescriptions.InMember("chain-exclusive-ifs", "Chain Exclusive Ifs"));
 
 var consolidateConditionalFragmentsCommand = CursorCommandOf(
     "consolidate-duplicate-conditional-fragments",
     "Move the statement that ends every branch of the if chain at the cursor out of the branches, to right after the chain.",
     ConsolidateConditionalFragmentsRefactoring.ConsolidateAsync,
-    CommitDescriptions.InMember("consolidate-duplicate-conditional-fragments", "consolidate duplicate conditional fragments"));
+    CommitDescriptions.InMember("consolidate-duplicate-conditional-fragments", "Consolidate Duplicate Conditional Fragments"));
 
 var moveStatementIntoBranchesCommand = CursorCommandOf(
     "move-statement-into-branches",
     "Move the statement at the cursor, which comes right after an if chain, to the end of each branch that can reach it.",
     MoveStatementIntoBranchesRefactoring.MoveAsync,
-    CommitDescriptions.InMember("move-statement-into-branches", "move statement into branches"));
+    CommitDescriptions.InMember("move-statement-into-branches", "Move Statement into Branches"));
 
 var inlineFunctionCommand = CursorCommandOf(
     "inline-function",

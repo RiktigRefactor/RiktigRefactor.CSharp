@@ -82,7 +82,7 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
         using var document = JsonDocument.Parse(output);
         var commit = document.RootElement.GetProperty("commit");
-        Assert.Equal(". r extract method `Program.Twice` from `Program.Main`", commit.GetProperty("subject").GetString());
+        Assert.Equal(". r Extract Method `Program.Twice` from `Program.Main`", commit.GetProperty("subject").GetString());
         Assert.StartsWith("Refactor: extract-method csharp Program.cs:6:21-6:26 --new-name Twice\n", commit.GetProperty("trailer").GetString(), StringComparison.Ordinal);
     }
 

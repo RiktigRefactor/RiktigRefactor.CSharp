@@ -24,35 +24,35 @@ public class IfStatementCommandTests : IDisposable
             "8:9",
             "if (a && b)\n{\n    Log();\n}",
             "if (a)\n{\n    if (b)\n    {\n        Log();\n    }\n}",
-            ". r split and-condition in `Program.Run`"
+            ". r Split And-Condition in `Program.Run`"
         },
         {
             "join-nested-ifs",
             "8:9",
             "if (a)\n{\n    if (b)\n    {\n        Log();\n    }\n}",
             "if (a && b)\n{\n    Log();\n}",
-            ". r join nested ifs in `Program.Run`"
+            ". r Join Nested Ifs in `Program.Run`"
         },
         {
             "chain-exclusive-ifs",
             "8:9",
             "if (n == 0)\n{\n    Log();\n}\nif (n == 1)\n{\n    Log();\n}",
             "if (n == 0)\n{\n    Log();\n}\nelse if (n == 1)\n{\n    Log();\n}",
-            ". r chain exclusive ifs in `Program.Run`"
+            ". r Chain Exclusive Ifs in `Program.Run`"
         },
         {
             "consolidate-duplicate-conditional-fragments",
             "8:9",
             "if (a)\n{\n    n = 1;\n    Log();\n}\nelse\n{\n    Log();\n}",
             "if (a)\n{\n    n = 1;\n}\nelse\n{\n}\nLog();",
-            ". r consolidate duplicate conditional fragments in `Program.Run`"
+            ". r Consolidate Duplicate Conditional Fragments in `Program.Run`"
         },
         {
             "move-statement-into-branches",
             "15:9",
             "if (a)\n{\n    n = 1;\n}\nelse\n{\n}\nLog();",
             "if (a)\n{\n    n = 1;\n    Log();\n}\nelse\n{\n    Log();\n}",
-            ". r move statement into branches in `Program.Run`"
+            ". r Move Statement into Branches in `Program.Run`"
         },
     };
 

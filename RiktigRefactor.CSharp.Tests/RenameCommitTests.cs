@@ -25,7 +25,7 @@ public partial class RenameCommitTests : IDisposable
     const string ProgramSource = "class Program\n{\n    static void Main()\n    {\n        System.Console.WriteLine(Calculator.Double(21));\n    }\n}\n";
 
     const string ExpectedMessage = """
-        . r rename `Calculator.Double` -> `Calculator.Twice`
+        . r Rename `Calculator.Double` -> `Calculator.Twice`
 
         Behavior-preserving rename in 2 files.
 
