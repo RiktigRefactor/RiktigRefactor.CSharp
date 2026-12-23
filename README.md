@@ -41,6 +41,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
 | [Chain exclusive ifs](docs/chain-exclusive-ifs.md) | 🟡 |
 | [Consolidate duplicate conditional fragments](docs/consolidate-duplicate-conditional-fragments.md) | 🟡 |
+| [Move statement into branches](docs/move-statement-into-branches.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -77,6 +78,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Join nested ifs](#join-nested-ifs)
   * [Chain exclusive ifs](#chain-exclusive-ifs)
   * [Consolidate duplicate conditional fragments](#consolidate-duplicate-conditional-fragments)
+  * [Move statement into branches](#move-statement-into-branches)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -651,6 +653,50 @@ Record(cost);
 ```
 
 See more details in [docs/consolidate-duplicate-conditional-fragments.md](docs/consolidate-duplicate-conditional-fragments.md).
+
+### Move statement into branches
+
+Move statement into branches moves the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, the opposite of Consolidate duplicate conditional fragments.
+
+#### Before
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+}
+else if (isClosed)
+{
+    return;
+}
+else
+{
+    cost = 35;
+}
+
+Record(cost);
+```
+
+#### After
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+    Record(cost);
+}
+else if (isClosed)
+{
+    return;
+}
+else
+{
+    cost = 35;
+    Record(cost);
+}
+```
+
+See more details in [docs/move-statement-into-branches.md](docs/move-statement-into-branches.md).
 
 ## Using it
 

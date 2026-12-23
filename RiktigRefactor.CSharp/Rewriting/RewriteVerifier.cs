@@ -112,7 +112,8 @@ public class RewriteVerifier
 
             var newModel = (await this._rewrite.NewSolution.GetDocument(written.Document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
             var actual = BoundSymbols(newModel, newName, cancellationToken);
-            if (actual.Count != 1 || !IsExpected(actual[0], written.Piece.Expected))
+            var isExpected = written.Piece.Expected is BindsToNothing ? actual.Count == 0 : actual.Count == 1 && IsExpected(actual[0], written.Piece.Expected);
+            if (!isExpected)
             {
                 return BindingChanged(newName, $"The new `{written.Piece.Text}` would not refer to the intended declaration.");
             }
@@ -210,6 +211,7 @@ public class RewriteVerifier
     {
         BindsToOriginal original => NewId(newSymbol) == ExpectedNewId(original.Symbol),
         BindsToDeclaration declaration => IsDeclaredAt(newSymbol, declaration.Anchor),
+        BindsToDiscard => newSymbol is IDiscardSymbol,
         _ => false,
     };
 

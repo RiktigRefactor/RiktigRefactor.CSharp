@@ -59,6 +59,7 @@ public class CaseCoverageTests
     [InlineData("JoinNestedIfs")]
     [InlineData("ChainExclusiveIfs")]
     [InlineData("ConsolidateConditionalFragments")]
+    [InlineData("MoveStatementIntoBranches")]
     public void EveryCaseDirectoryHasATest(string refactoring)
     {
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), $"*{refactoring}CaseTests.cs").Select(File.ReadAllText));
