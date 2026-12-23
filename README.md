@@ -39,6 +39,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Introduce guard clause](docs/introduce-guard-clause.md) | 🟡 |
 | [Split and-condition](docs/split-and-condition.md) | 🟡 |
 | [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
+| [Chain exclusive ifs](docs/chain-exclusive-ifs.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -73,6 +74,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Introduce guard clause](#introduce-guard-clause)
   * [Split and-condition](#split-and-condition)
   * [Join nested ifs](#join-nested-ifs)
+  * [Chain exclusive ifs](#chain-exclusive-ifs)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -580,6 +582,38 @@ if (order != null && (order.IsLate || order.Total > limit))
 ```
 
 See more details in [docs/join-nested-ifs.md](docs/join-nested-ifs.md).
+
+### Chain exclusive ifs
+
+Chain exclusive ifs makes an `if` the `else if` of the one before it, when both compare the same variable with different constants and nothing can change the variable in between.
+
+#### Before
+
+```csharp
+if (points == 0)
+{
+    result = "Love";
+}
+if (points == 1)
+{
+    result = "Fifteen";
+}
+```
+
+#### After
+
+```csharp
+if (points == 0)
+{
+    result = "Love";
+}
+else if (points == 1)
+{
+    result = "Fifteen";
+}
+```
+
+See more details in [docs/chain-exclusive-ifs.md](docs/chain-exclusive-ifs.md).
 
 ## Using it
 
