@@ -9,6 +9,7 @@ using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedUsing;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SplitAndCondition;
 using RiktigRefactor.CSharp.Tool;
 using RiktigRefactor.CSharp.UnrollLoop;
 
@@ -357,6 +358,12 @@ var introduceGuardClauseCommand = CursorCommandOf(
     IntroduceGuardClauseRefactoring.IntroduceAsync,
     CommitDescriptions.InMember("introduce-guard-clause", "introduce guard clause"));
 
+var splitAndConditionCommand = CursorCommandOf(
+    "split-and-condition",
+    "Split the if at the cursor at the first && of its condition, into an if with another if in it.",
+    SplitAndConditionRefactoring.SplitAsync,
+    CommitDescriptions.InMember("split-and-condition", "split and-condition"));
+
 var inlineFunctionCommand = CursorCommandOf(
     "inline-function",
     "Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first.",
@@ -396,7 +403,7 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
     Console.Error,
     cancellationToken));
 
-var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, inlineFunctionCommand, extractObjectCommand };
+var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, splitAndConditionCommand, inlineFunctionCommand, extractObjectCommand };
 List<Command> provenCommands = [renameCommand, extractIifeCommand, extractMethodCommand, moveStaticMemberCommand];
 foreach (var command in rootCommand.Subcommands.Except(provenCommands))
 {

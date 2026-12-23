@@ -37,6 +37,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Inline variable](docs/inline-variable.md) | 🟡 |
 | [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | 🟡 |
 | [Introduce guard clause](docs/introduce-guard-clause.md) | 🟡 |
+| [Split and-condition](docs/split-and-condition.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -69,6 +70,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Inline variable](#inline-variable)
   * [Remove unused using](#remove-unused-using)
   * [Introduce guard clause](#introduce-guard-clause)
+  * [Split and-condition](#split-and-condition)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -522,6 +524,33 @@ void Ship(Order order, bool paid)
 ```
 
 See more details in [docs/introduce-guard-clause.md](docs/introduce-guard-clause.md).
+
+### Split and-condition
+
+Split and-condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
+
+#### Before
+
+```csharp
+if (order != null && order.Total > limit)
+{
+    Review(order);
+}
+```
+
+#### After
+
+```csharp
+if (order != null)
+{
+    if (order.Total > limit)
+    {
+        Review(order);
+    }
+}
+```
+
+See more details in [docs/split-and-condition.md](docs/split-and-condition.md).
 
 ## Using it
 

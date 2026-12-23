@@ -32,6 +32,7 @@ Commands:
   remove-dead-assignment         Experimental, needs --experimental. Delete the assignment to the local variable at the cursor, which is never read, when evaluating its value does nothing. Exits 0 on success, 1 when refused, 2 on error.
   remove-unused-using            Experimental, needs --experimental. Delete the using directive at the cursor, when the compiler reports it as unnecessary and no name would bind differently. Exits 0 on success, 1 when refused, 2 on error.
   introduce-guard-clause         Experimental, needs --experimental. Invert the if without else at the cursor, which ends a void method or a loop body, so that it leaves early, and un-nest what was its body. Exits 0 on success, 1 when refused, 2 on error.
+  split-and-condition            Experimental, needs --experimental. Split the if at the cursor at the first && of its condition, into an if with another if in it. Exits 0 on success, 1 when refused, 2 on error.
   inline-function                Experimental, needs --experimental. Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first. Exits 0 on success, 1 when refused, 2 on error.
   extract-object-from-arguments  Experimental, needs --experimental. Group contiguous parameters of the method at the cursor into a new record, passed as one argument built at every call. Exits 0 on success, 1 when refused, 2 on error.
 
