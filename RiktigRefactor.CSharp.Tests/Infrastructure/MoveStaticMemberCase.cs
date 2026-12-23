@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Move static member test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/MoveStaticMember</c>.
+/// A Move Static Member test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/MoveStaticMember</c>.
 /// The input marks the member with the cursor <c>/*|*/</c>, on its declaration or a reference.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/MoveStaticMember</c>.</param>

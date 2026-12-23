@@ -10,7 +10,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.RemoveDeadAssignment;
 
 /// <summary>
-/// Remove dead assignment: deletes an assignment statement <c>name = value;</c>, or a declaration with an initializer, of a local variable that is never read,
+/// Remove Dead Assignment: deletes an assignment statement <c>name = value;</c>, or a declaration with an initializer, of a local variable that is never read,
 /// when evaluating the value does nothing and can't fail.
 /// </summary>
 public static class RemoveDeadAssignmentRefactoring

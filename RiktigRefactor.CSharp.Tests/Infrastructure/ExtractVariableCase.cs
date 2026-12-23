@@ -6,7 +6,7 @@ using RiktigRefactor.CSharp.Protocol;
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Extract variable test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractVariable</c>.
+/// An Extract Variable test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractVariable</c>.
 /// The input marks the selection with <c>/*[*/</c> and <c>/*]*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractVariable</c>, such as <c>expression/basic</c>.</param>

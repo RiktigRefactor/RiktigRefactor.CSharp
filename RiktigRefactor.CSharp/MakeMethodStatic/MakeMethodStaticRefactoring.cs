@@ -7,7 +7,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.MakeMethodStatic;
 
 /// <summary>
-/// Make method static: turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
+/// Make Method Static: turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
 /// </summary>
 public static class MakeMethodStaticRefactoring
 {

@@ -11,7 +11,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ExtractObjectFromArguments;
 
 /// <summary>
-/// Extract object from arguments (Introduce Parameter Object): groups some contiguous parameters of a method into a new public record declared after the method's type,
+/// Extract Object from Arguments (Introduce Parameter Object): groups some contiguous parameters of a method into a new public record declared after the method's type,
 /// replaces them with one parameter of that type, reads them in the body as members of it, and builds the record from the same argument expressions at every call.
 /// </summary>
 public static class ExtractObjectFromArgumentsRefactoring

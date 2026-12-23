@@ -10,7 +10,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ExtractVariable;
 
 /// <summary>
-/// Extract variable: assigns a selected expression to a new local, declared just before the statement that holds the expression, and uses the local in its place.
+/// Extract Variable: assigns a selected expression to a new local, declared just before the statement that holds the expression, and uses the local in its place.
 /// It refuses unless the expression is evaluated exactly once whenever its statement runs, and everything the statement evaluates before it is stable.
 /// </summary>
 public static class ExtractVariableRefactoring

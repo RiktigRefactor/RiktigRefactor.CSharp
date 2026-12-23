@@ -1,8 +1,8 @@
-# Extract variable
+# Extract Variable
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Extract variable assigns a selected expression to a new local declared with `var`, and uses the local in its place.
+Extract Variable assigns a selected expression to a new local declared with `var`, and uses the local in its place.
 The declaration goes in a statement inserted immediately before the statement that holds the expression.
 
 ```csharp
@@ -39,7 +39,7 @@ With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success th
 
 ## Command
 
-Preview an Extract variable of the text from line 12, column 19 up to (not including) column 30, naming the variable `subtotal`:
+Preview an Extract Variable of the text from line 12, column 19 up to (not including) column 30, naming the variable `subtotal`:
 
 ```shell
 riktig-cs extract-variable --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --name subtotal --experimental

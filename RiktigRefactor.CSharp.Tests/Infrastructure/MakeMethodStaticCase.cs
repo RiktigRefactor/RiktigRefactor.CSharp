@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Make method static test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/MakeMethodStatic</c>.
+/// A Make Method Static test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/MakeMethodStatic</c>.
 /// The input marks the method with the cursor <c>/*|*/</c>, on its declaration or a reference.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/MakeMethodStatic</c>.</param>

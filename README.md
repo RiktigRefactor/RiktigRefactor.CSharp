@@ -21,30 +21,30 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | --- | :-: |
 | [Rename](docs/rename.md) | ✅ |
 | [Extract Non-capturing Lambda / IIFE](docs/extract-iife.md) | ✅ |
-| [Make method static](docs/make-method-static.md) | 🟡 |
-| [Move static member](docs/move-static-member.md) | ✅ |
-| [Convert to instance method](docs/convert-to-instance-method.md) | 🟡 |
-| [Extract object from arguments](docs/extract-object-from-arguments.md) (a record) | 🟡 |
-| [Replace duplicate method](docs/replace-duplicate-method.md) | 🟡 |
-| [Replace parameter with value](docs/replace-parameter-with-value.md) | 🟡 |
-| [Return from each branch](docs/return-from-each-branch.md) | 🟡 |
-| [Unroll loop](docs/unroll-loop.md) | 🟡 |
-| [Extract constant](docs/extract-constant.md) | 🟡 |
-| [Extract variable](docs/extract-variable.md) | 🟡 |
+| [Make Method Static](docs/make-method-static.md) | 🟡 |
+| [Move Static Member](docs/move-static-member.md) | ✅ |
+| [Convert to Instance Method](docs/convert-to-instance-method.md) | 🟡 |
+| [Extract Object from Arguments](docs/extract-object-from-arguments.md) (a record) | 🟡 |
+| [Replace Duplicate Method](docs/replace-duplicate-method.md) | 🟡 |
+| [Replace Parameter with Value](docs/replace-parameter-with-value.md) | 🟡 |
+| [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
+| [Unroll Loop](docs/unroll-loop.md) | 🟡 |
+| [Extract Constant](docs/extract-constant.md) | 🟡 |
+| [Extract Variable](docs/extract-variable.md) | 🟡 |
 | [Extract Method](docs/extract-method.md) | ✅ |
-| [Inline function](docs/inline-function.md) (static methods with a single return) | 🟡 |
-| [Remove dead assignment](docs/remove-dead-assignment.md) | 🟡 |
-| [Inline variable](docs/inline-variable.md) | 🟡 |
-| [Remove unused using](docs/remove-unused-using.md) (Python: Remove unused import) | 🟡 |
-| [Introduce guard clause](docs/introduce-guard-clause.md) | 🟡 |
-| [Split and-condition](docs/split-and-condition.md) | 🟡 |
-| [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
-| [Chain exclusive ifs](docs/chain-exclusive-ifs.md) | 🟡 |
-| [Consolidate duplicate conditional fragments](docs/consolidate-duplicate-conditional-fragments.md) | 🟡 |
-| [Move statement into branches](docs/move-statement-into-branches.md) | 🟡 |
-| Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
-| Move to module | N/A: C# has no modules; Move static member covers it. |
-| Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
+| [Inline Function](docs/inline-function.md) (static methods with a single return) | 🟡 |
+| [Remove Dead Assignment](docs/remove-dead-assignment.md) | 🟡 |
+| [Inline Variable](docs/inline-variable.md) | 🟡 |
+| [Remove Unused Using](docs/remove-unused-using.md) (Python: Remove Unused Import) | 🟡 |
+| [Introduce Guard Clause](docs/introduce-guard-clause.md) | 🟡 |
+| [Split And-Condition](docs/split-and-condition.md) | 🟡 |
+| [Join Nested Ifs](docs/join-nested-ifs.md) | 🟡 |
+| [Chain Exclusive Ifs](docs/chain-exclusive-ifs.md) | 🟡 |
+| [Consolidate Duplicate Conditional Fragments](docs/consolidate-duplicate-conditional-fragments.md) | 🟡 |
+| [Move Statement into Branches](docs/move-statement-into-branches.md) | 🟡 |
+| Move to Module Level | N/A: C# has no module-level functions; Move Static Member moves between types. |
+| Move to Module | N/A: C# has no modules; Move Static Member covers it. |
+| Extract Generator | N/A: iterator methods are not supported by the refactorings that must move code. |
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
@@ -58,27 +58,27 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
 * [What it can do](#what-it-can-do)
   * [Rename](#rename)
   * [Extract Non-capturing Lambda / IIFE](#extract-non-capturing-lambda--iife)
-  * [Make method static](#make-method-static)
-  * [Move static member](#move-static-member)
-  * [Convert static method to instance method](#convert-static-method-to-instance-method)
-  * [Replace duplicate method with call](#replace-duplicate-method-with-call)
-  * [Extract object from arguments](#extract-object-from-arguments)
-  * [Replace parameter with value](#replace-parameter-with-value)
-  * [Return from each branch](#return-from-each-branch)
-  * [Unroll loop](#unroll-loop)
-  * [Extract constant](#extract-constant)
-  * [Extract variable](#extract-variable)
+  * [Make Method Static](#make-method-static)
+  * [Move Static Member](#move-static-member)
+  * [Convert Static Method to Instance Method](#convert-static-method-to-instance-method)
+  * [Replace Duplicate Method with Call](#replace-duplicate-method-with-call)
+  * [Extract Object from Arguments](#extract-object-from-arguments)
+  * [Replace Parameter with Value](#replace-parameter-with-value)
+  * [Return from Each Branch](#return-from-each-branch)
+  * [Unroll Loop](#unroll-loop)
+  * [Extract Constant](#extract-constant)
+  * [Extract Variable](#extract-variable)
   * [Extract Method](#extract-method)
-  * [Inline function](#inline-function)
-  * [Remove dead assignment](#remove-dead-assignment)
-  * [Inline variable](#inline-variable)
-  * [Remove unused using](#remove-unused-using)
-  * [Introduce guard clause](#introduce-guard-clause)
-  * [Split and-condition](#split-and-condition)
-  * [Join nested ifs](#join-nested-ifs)
-  * [Chain exclusive ifs](#chain-exclusive-ifs)
-  * [Consolidate duplicate conditional fragments](#consolidate-duplicate-conditional-fragments)
-  * [Move statement into branches](#move-statement-into-branches)
+  * [Inline Function](#inline-function)
+  * [Remove Dead Assignment](#remove-dead-assignment)
+  * [Inline Variable](#inline-variable)
+  * [Remove Unused Using](#remove-unused-using)
+  * [Introduce Guard Clause](#introduce-guard-clause)
+  * [Split And-Condition](#split-and-condition)
+  * [Join Nested Ifs](#join-nested-ifs)
+  * [Chain Exclusive Ifs](#chain-exclusive-ifs)
+  * [Consolidate Duplicate Conditional Fragments](#consolidate-duplicate-conditional-fragments)
+  * [Move Statement into Branches](#move-statement-into-branches)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -151,9 +151,9 @@ var total = ((Func<decimal, int, decimal>)(static (price, qty) => price * qty))(
 
 See more details in [docs/extract-iife.md](docs/extract-iife.md).
 
-### Make method static
+### Make Method Static
 
-Make method static turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
+Make Method Static turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
 
 #### Before
 
@@ -171,9 +171,9 @@ var t = Order.Total(order, 3);
 
 See more details in [docs/make-method-static.md](docs/make-method-static.md).
 
-### Move static member
+### Move Static Member
 
-Move static member moves a static method (including an extension method), field, property, event or constant to another class, struct or record in the same project, and updates every reference.
+Move Static Member moves a static method (including an extension method), field, property, event or constant to another class, struct or record in the same project, and updates every reference.
 With `--create-target`, a target that doesn't exist yet is created as a static class in a new file.
 
 #### Before
@@ -192,9 +192,9 @@ var t = Pricing.Total(order, 3);
 
 See more details in [docs/move-static-member.md](docs/move-static-member.md).
 
-### Convert static method to instance method
+### Convert Static Method to Instance Method
 
-Convert static method to instance method is the inverse of Make method static: a parameter of a class type becomes the receiver, the method moves into that class, and every call passes the argument as the receiver.
+Convert Static Method to Instance Method is the inverse of Make Method Static: a parameter of a class type becomes the receiver, the method moves into that class, and every call passes the argument as the receiver.
 
 #### Before
 
@@ -212,9 +212,9 @@ var t = order.Total(3);
 
 See more details in [docs/convert-to-instance-method.md](docs/convert-to-instance-method.md).
 
-### Replace duplicate method with call
+### Replace Duplicate Method with Call
 
-Replace duplicate method with call retargets every reference from a method to an identical one, and deletes the duplicate.
+Replace Duplicate Method with Call retargets every reference from a method to an identical one, and deletes the duplicate.
 
 #### Before
 
@@ -233,9 +233,9 @@ var t = Total(5, 2);
 
 See more details in [docs/replace-duplicate-method.md](docs/replace-duplicate-method.md).
 
-### Extract object from arguments
+### Extract Object from Arguments
 
-Extract object from arguments (also called introduce parameter object) groups some of a method's parameters into a new public record declared after the method's type.
+Extract Object from Arguments (also called introduce parameter object) groups some of a method's parameters into a new public record declared after the method's type.
 It replaces them with one parameter, rewrites reads in the body to members of it, and builds the record at every call from the same argument expressions in the same order.
 It refuses when it can't prove that the change keeps behavior.
 
@@ -257,7 +257,7 @@ public record QuoteLine(decimal Price, int Qty);
 
 See more details in [docs/extract-object-from-arguments.md](docs/extract-object-from-arguments.md).
 
-### Replace parameter with value
+### Replace Parameter with Value
 
 When every call of a method passes the same literal for a parameter, this moves the value into the method.
 The parameter becomes a local with the same type and name, which is the first statement of the body, and every call drops the argument, across the whole workspace.
@@ -279,7 +279,7 @@ var score = RunningScore(game);
 
 See more details in [docs/replace-parameter-with-value.md](docs/replace-parameter-with-value.md).
 
-### Return from each branch
+### Return from Each Branch
 
 When every branch of an `if` / `else if` / `else` chain ends by assigning the same local variable, and the statement right after the chain returns that variable, each assignment becomes a `return` and the final `return` is deleted.
 Earlier assignments stay.
@@ -316,9 +316,9 @@ else
 
 See more details in [docs/return-from-each-branch.md](docs/return-from-each-branch.md).
 
-### Unroll loop
+### Unroll Loop
 
-Unroll loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration, each in its own block.
+Unroll Loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration, each in its own block.
 A `foreach` copy declares the iteration variable afresh.
 A `for` declares its one variable once and assigns it before each copy.
 It refuses loops that run 0 or more than 10 times, bodies that assign the loop variable or break out of the loop, and anything it can't copy and check.
@@ -338,9 +338,9 @@ foreach (var player in new[] { 1, 2 }) { Score(player); }
 
 See more details in [docs/unroll-loop.md](docs/unroll-loop.md).
 
-### Extract constant
+### Extract Constant
 
-Extract constant moves a selected number, string, character or boolean literal to a new `private const` field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+Extract Constant moves a selected number, string, character or boolean literal to a new `private const` field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
 
 #### Before
 
@@ -357,9 +357,9 @@ decimal WithMarkup(decimal price) => price * Markup;
 
 See more details in [docs/extract-constant.md](docs/extract-constant.md).
 
-### Extract variable
+### Extract Variable
 
-Extract variable assigns a selected expression to a new local declared with `var`, in a statement inserted immediately before the statement that holds the expression, and replaces the expression with the local.
+Extract Variable assigns a selected expression to a new local declared with `var`, in a statement inserted immediately before the statement that holds the expression, and replaces the expression with the local.
 It refuses unless the expression is evaluated exactly once each time its statement runs and everything the statement evaluates before it is stable, and it checks that the result compiles and that every name binds as before.
 
 #### Before
@@ -406,9 +406,9 @@ private static decimal Subtotal(decimal price, int qty) => price * qty;
 
 See more details in [docs/extract-method.md](docs/extract-method.md).
 
-### Inline function
+### Inline Function
 
-Inline function replaces one call of a static method that returns a single expression with that expression.
+Inline Function replaces one call of a static method that returns a single expression with that expression.
 Each argument is first assigned to a new local named after its parameter, just before the call's statement, so every argument is still evaluated once, in the same order.
 The method definition stays.
 
@@ -434,7 +434,7 @@ static int Room(int w, int h)
 
 See more details in [docs/inline-function.md](docs/inline-function.md).
 
-### Remove dead assignment
+### Remove Dead Assignment
 
 Deletes an assignment statement `name = value;`, or a declaration `T name = value;`, of a local variable that is never read.
 It only does so when evaluating the value has no effect and can't fail, such as a literal, a constant, `this`, or a read of a local or parameter.
@@ -457,9 +457,9 @@ return n * 2;
 
 See more details in [docs/remove-dead-assignment.md](docs/remove-dead-assignment.md).
 
-### Inline variable
+### Inline Variable
 
-Inline variable replaces every use of a local variable that is assigned once with the value it was initialized with, and deletes the declaration.
+Inline Variable replaces every use of a local variable that is assigned once with the value it was initialized with, and deletes the declaration.
 The value must be stable, such as a literal, a constant or an unwritten local, or else the variable must have a single use in the next statement where moving the evaluation can't be observed.
 It refuses when it can't prove that behavior stays the same.
 
@@ -478,9 +478,9 @@ var doubled = (a + b) * 2;
 
 See more details in [docs/inline-variable.md](docs/inline-variable.md).
 
-### Remove unused using
+### Remove Unused Using
 
-Remove unused using deletes a `using` directive (a namespace, an alias, or `using static`) that the compiler reports as unnecessary.
+Remove Unused Using deletes a `using` directive (a namespace, an alias, or `using static`) that the compiler reports as unnecessary.
 A `using` directive runs no code, so it only checks that every name still binds to the same symbol and that no new compile errors appear.
 It refuses when the directive is used, is `global`, shares its line or has a comment, when a documentation comment mentions it, or when the file has preprocessor directives.
 
@@ -499,9 +499,9 @@ using System.Globalization;
 
 See more details in [docs/remove-unused-using.md](docs/remove-unused-using.md).
 
-### Introduce guard clause
+### Introduce Guard Clause
 
-Introduce guard clause inverts an `if` without `else` that is the last statement of a void (or async `Task`) method, constructor or local function body, or of a loop body, so it leaves early with `return` (`continue` in loops), and un-nests what was its body.
+Introduce Guard Clause inverts an `if` without `else` that is the last statement of a void (or async `Task`) method, constructor or local function body, or of a loop body, so it leaves early with `return` (`continue` in loops), and un-nests what was its body.
 `!x` becomes `x`, a simple condition gets a leading `!`, any other condition gets `!(...)`, and comparisons are never inverted.
 
 #### Before
@@ -533,9 +533,9 @@ void Ship(Order order, bool paid)
 
 See more details in [docs/introduce-guard-clause.md](docs/introduce-guard-clause.md).
 
-### Split and-condition
+### Split And-Condition
 
-Split and-condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
+Split And-Condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
 
 #### Before
 
@@ -560,9 +560,9 @@ if (order != null)
 
 See more details in [docs/split-and-condition.md](docs/split-and-condition.md).
 
-### Join nested ifs
+### Join Nested Ifs
 
-Join nested ifs turns an `if` whose body is only another `if` into one `if` with both conditions, the opposite of Split and-condition.
+Join Nested Ifs turns an `if` whose body is only another `if` into one `if` with both conditions, the opposite of Split And-Condition.
 
 #### Before
 
@@ -587,9 +587,9 @@ if (order != null && (order.IsLate || order.Total > limit))
 
 See more details in [docs/join-nested-ifs.md](docs/join-nested-ifs.md).
 
-### Chain exclusive ifs
+### Chain Exclusive Ifs
 
-Chain exclusive ifs makes an `if` the `else if` of the one before it, when both compare the same variable with different constants and nothing can change the variable in between.
+Chain Exclusive Ifs makes an `if` the `else if` of the one before it, when both compare the same variable with different constants and nothing can change the variable in between.
 
 #### Before
 
@@ -619,9 +619,9 @@ else if (points == 1)
 
 See more details in [docs/chain-exclusive-ifs.md](docs/chain-exclusive-ifs.md).
 
-### Consolidate duplicate conditional fragments
+### Consolidate Duplicate Conditional Fragments
 
-Consolidate duplicate conditional fragments moves a statement that ends every branch of an `if`/`else if`/`else` chain out of the branches, to right after the chain.
+Consolidate Duplicate Conditional Fragments moves a statement that ends every branch of an `if`/`else if`/`else` chain out of the branches, to right after the chain.
 
 #### Before
 
@@ -654,9 +654,9 @@ Record(cost);
 
 See more details in [docs/consolidate-duplicate-conditional-fragments.md](docs/consolidate-duplicate-conditional-fragments.md).
 
-### Move statement into branches
+### Move Statement into Branches
 
-Move statement into branches moves the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, the opposite of Consolidate duplicate conditional fragments.
+Move Statement into Branches moves the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, the opposite of Consolidate Duplicate Conditional Fragments.
 
 #### Before
 

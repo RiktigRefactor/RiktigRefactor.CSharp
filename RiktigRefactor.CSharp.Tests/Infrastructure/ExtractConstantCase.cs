@@ -5,7 +5,7 @@ using RiktigRefactor.CSharp.ExtractConstant;
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Extract constant test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractConstant</c>.
+/// An Extract Constant test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractConstant</c>.
 /// The input marks the selected literal with <c>/*[*/</c> and <c>/*]*/</c>, and each additional occurrence with <c>/*(*/</c> and <c>/*)*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractConstant</c>, such as <c>success/string-literal</c>.</param>

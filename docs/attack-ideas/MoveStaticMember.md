@@ -1,4 +1,4 @@
-# Ideas for attacks on Move static member
+# Ideas for attacks on Move Static Member
 
 Fixed last, so try variants:
 

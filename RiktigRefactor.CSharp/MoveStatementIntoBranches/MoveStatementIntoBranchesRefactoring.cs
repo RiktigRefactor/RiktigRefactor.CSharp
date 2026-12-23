@@ -8,7 +8,7 @@ using RiktigRefactor.CSharp.Rewriting;
 
 namespace RiktigRefactor.CSharp.MoveStatementIntoBranches;
 
-/// <summary>Move statement into branches: copies the statement right after an <c>if</c>/<c>else if</c>/<c>else</c> chain to the end of each branch that can reach it, and removes it after the chain.</summary>
+/// <summary>Move Statement into Branches: copies the statement right after an <c>if</c>/<c>else if</c>/<c>else</c> chain to the end of each branch that can reach it, and removes it after the chain.</summary>
 public static class MoveStatementIntoBranchesRefactoring
 {
     public static async Task<RefactoringResult> MoveAsync(

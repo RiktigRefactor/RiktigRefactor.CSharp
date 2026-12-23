@@ -5,7 +5,7 @@ using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
 
-/// <summary>Replace duplicate method with call in workspaces the case format can't express: source generators.</summary>
+/// <summary>Replace Duplicate Method with Call in workspaces the case format can't express: source generators.</summary>
 public class ReplaceDuplicateMethodWorkspaceTests
 {
     const string Order = """

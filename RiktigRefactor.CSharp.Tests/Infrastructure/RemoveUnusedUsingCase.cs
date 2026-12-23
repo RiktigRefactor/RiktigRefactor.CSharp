@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Remove unused using test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/RemoveUnusedUsing</c>.
+/// A Remove Unused Using test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/RemoveUnusedUsing</c>.
 /// The input marks the using directive with the cursor <c>/*|*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/RemoveUnusedUsing</c>, such as <c>success/unused-namespace</c>.</param>

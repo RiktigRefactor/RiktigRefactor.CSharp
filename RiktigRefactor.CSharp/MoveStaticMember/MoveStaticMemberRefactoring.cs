@@ -6,7 +6,7 @@ using RiktigRefactor.CSharp.Rewriting;
 namespace RiktigRefactor.CSharp.MoveStaticMember;
 
 /// <summary>
-/// Move static member: moves a static method, field, property, event or constant to another type, and updates every reference.
+/// Move Static Member: moves a static method, field, property, event or constant to another type, and updates every reference.
 /// </summary>
 public static class MoveStaticMemberRefactoring
 {

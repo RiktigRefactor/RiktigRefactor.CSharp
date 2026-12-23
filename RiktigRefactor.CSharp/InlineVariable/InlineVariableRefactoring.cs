@@ -11,7 +11,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.InlineVariable;
 
 /// <summary>
-/// Inline variable: replaces every use of a local that is declared with an initializer and never assigned again with the initializer, and deletes the declaration.
+/// Inline Variable: replaces every use of a local that is declared with an initializer and never assigned again with the initializer, and deletes the declaration.
 /// With one use, in the statement right after the declaration, any initializer is accepted when moving its evaluation into that statement can't be observed.
 /// With more uses, the initializer must be stable: a literal, a constant, or a read of a local or parameter that nothing writes.
 /// </summary>

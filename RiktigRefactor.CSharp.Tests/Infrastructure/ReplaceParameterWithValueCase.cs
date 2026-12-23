@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Replace parameter with value test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReplaceParameterWithValue</c>.
+/// A Replace Parameter with Value test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReplaceParameterWithValue</c>.
 /// The input marks the parameter with the cursor <c>/*|*/</c>, on its declaration or on a use in the body.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ReplaceParameterWithValue</c>.</param>

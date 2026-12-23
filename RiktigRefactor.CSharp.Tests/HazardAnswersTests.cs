@@ -13,7 +13,7 @@ public partial class HazardAnswersTests
         { "Rename", "Rename" },
         { "Extract Non-capturing Lambda / IIFE", "ExtractIife" },
         { "Extract Method", "ExtractMethod" },
-        { "Move static member", "MoveStaticMember" },
+        { "Move Static Member", "MoveStaticMember" },
     };
 
     [Theory]

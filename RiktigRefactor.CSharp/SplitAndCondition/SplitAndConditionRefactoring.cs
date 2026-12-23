@@ -8,7 +8,7 @@ using RiktigRefactor.CSharp.Rewriting;
 
 namespace RiktigRefactor.CSharp.SplitAndCondition;
 
-/// <summary>Split and-condition: turns <c>if (a &amp;&amp; b) { ... }</c> into <c>if (a) { if (b) { ... } }</c>, splitting at the first <c>&amp;&amp;</c>.</summary>
+/// <summary>Split And-Condition: turns <c>if (a &amp;&amp; b) { ... }</c> into <c>if (a) { if (b) { ... } }</c>, splitting at the first <c>&amp;&amp;</c>.</summary>
 public static class SplitAndConditionRefactoring
 {
     public static async Task<RefactoringResult> SplitAsync(

@@ -1,8 +1,8 @@
-# Chain exclusive ifs
+# Chain Exclusive Ifs
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Chain exclusive ifs turns an `if` and the `if` right after it into one `if`/`else if` chain, when at most one of their conditions can be true.
+Chain Exclusive Ifs turns an `if` and the `if` right after it into one `if`/`else if` chain, when at most one of their conditions can be true.
 
 ```csharp
 // Before

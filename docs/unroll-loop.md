@@ -1,8 +1,8 @@
-# Unroll loop
+# Unroll Loop
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Unroll loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration.
+Unroll Loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration.
 
 ```csharp
 // Before

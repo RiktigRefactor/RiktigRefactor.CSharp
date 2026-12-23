@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.UnrollLoop;
 
 /// <summary>
-/// Unroll loop: replaces a <c>foreach</c> over a literal array of literals, or a <c>for</c> that counts between int literals, with one copy of the body per iteration, in a block.
+/// Unroll Loop: replaces a <c>foreach</c> over a literal array of literals, or a <c>for</c> that counts between int literals, with one copy of the body per iteration, in a block.
 /// A <c>foreach</c> copy declares the iteration variable afresh, as each iteration does; a <c>for</c> declares its one variable once and assigns it before each copy.
 /// </summary>
 public static class UnrollLoopRefactoring

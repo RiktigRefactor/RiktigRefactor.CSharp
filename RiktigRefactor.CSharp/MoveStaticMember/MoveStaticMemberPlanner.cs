@@ -11,7 +11,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.MoveStaticMember;
 
 /// <summary>
-/// Plans Move static member: finds the member and the target type, checks the preconditions, and writes the edits that move the declaration and update every reference.
+/// Plans Move Static Member: finds the member and the target type, checks the preconditions, and writes the edits that move the declaration and update every reference.
 /// With <c>checkPreconditions</c> off it writes what it can and skips every check, for the naive implementation the tests compare against.
 /// </summary>
 public class MoveStaticMemberPlanner
@@ -151,7 +151,7 @@ public class MoveStaticMemberPlanner
         var location = member.Locations.FirstOrDefault();
         if (member is IMethodSymbol { IsStatic: false } or IPropertySymbol { IsStatic: false } or IEventSymbol { IsStatic: false } or IFieldSymbol { IsStatic: false, IsConst: false })
         {
-            return Refuse(RefusalCodes.NotMovable, $"`{member.Name}` is an instance member, which needs an instance.", location, "Use Make method static first.");
+            return Refuse(RefusalCodes.NotMovable, $"`{member.Name}` is an instance member, which needs an instance.", location, "Use Make Method Static first.");
         }
 
         var isSupportedKind = member is IMethodSymbol { MethodKind: MethodKind.Ordinary, IsExtern: false, IsPartialDefinition: false, PartialImplementationPart: null, PartialDefinitionPart: null }

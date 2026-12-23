@@ -1,9 +1,9 @@
-# Split and-condition
+# Split And-Condition
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Split and-condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
-[Join nested ifs](join-nested-ifs.md) is the opposite.
+Split And-Condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
+[Join Nested Ifs](join-nested-ifs.md) is the opposite.
 
 ```csharp
 // Before

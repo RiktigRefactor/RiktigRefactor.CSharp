@@ -10,7 +10,7 @@ using RiktigRefactor.CSharp.Rewriting;
 namespace RiktigRefactor.CSharp.ChainExclusiveIfs;
 
 /// <summary>
-/// Chain exclusive ifs: turns an <c>if</c> and the <c>if</c> right after it into one <c>if</c>/<c>else if</c> chain,
+/// Chain Exclusive Ifs: turns an <c>if</c> and the <c>if</c> right after it into one <c>if</c>/<c>else if</c> chain,
 /// when both compare the same variable with different constants, and nothing can change the variable in between.
 /// </summary>
 public static class ChainExclusiveIfsRefactoring

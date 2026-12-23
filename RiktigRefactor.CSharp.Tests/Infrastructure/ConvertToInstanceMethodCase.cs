@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Convert static method to instance method test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ConvertToInstanceMethod</c>.
+/// A Convert Static Method to Instance Method test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ConvertToInstanceMethod</c>.
 /// The input marks the method with the cursor <c>/*|*/</c>, on its declaration or a reference.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ConvertToInstanceMethod</c>.</param>

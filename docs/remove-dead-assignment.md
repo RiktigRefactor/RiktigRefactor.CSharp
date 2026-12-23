@@ -1,8 +1,8 @@
-# Remove dead assignment
+# Remove Dead Assignment
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Remove dead assignment deletes an assignment statement `name = value;`, or a declaration `T name = value;`, of a local variable that is never read.
+Remove Dead Assignment deletes an assignment statement `name = value;`, or a declaration `T name = value;`, of a local variable that is never read.
 It only does so when evaluating the value has no effect and can't fail.
 
 ```csharp

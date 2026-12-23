@@ -1,9 +1,9 @@
-# Move statement into branches
+# Move Statement into Branches
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Move statement into branches copies the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, and removes it after the chain.
-[Consolidate duplicate conditional fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
+Move Statement into Branches copies the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, and removes it after the chain.
+[Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
 
 ```csharp
 // Before

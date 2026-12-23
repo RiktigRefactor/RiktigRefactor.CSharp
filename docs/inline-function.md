@@ -1,8 +1,8 @@
-# Inline function
+# Inline Function
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Inline function replaces one call of a static method with the expression the method returns.
+Inline Function replaces one call of a static method with the expression the method returns.
 
 ```csharp
 // Before
@@ -30,7 +30,7 @@ So every argument is still evaluated once, in the same order, even if the expres
 The returned expression is parenthesized only where precedence needs it.
 The method definition stays, and only the call at the cursor is inlined.
 
-The result composes with other refactorings: Inline variable removes locals you don't want, and Rename renames them.
+The result composes with other refactorings: Inline Variable removes locals you don't want, and Rename renames them.
 
 ## What it refuses
 

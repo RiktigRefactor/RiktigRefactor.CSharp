@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Inline variable test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/InlineVariable</c>.
+/// An Inline Variable test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/InlineVariable</c>.
 /// The input marks the variable with the cursor <c>/*|*/</c>, on its declaration or a use.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/InlineVariable</c>.</param>

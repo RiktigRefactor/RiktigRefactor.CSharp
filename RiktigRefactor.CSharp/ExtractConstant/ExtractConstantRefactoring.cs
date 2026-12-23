@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ExtractConstant;
 
 /// <summary>
-/// Extract constant: moves a selected number, string, character or boolean literal to a new private <c>const</c> field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+/// Extract Constant: moves a selected number, string, character or boolean literal to a new private <c>const</c> field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
 /// The caller may name further occurrences of the same literal, in the same file, to replace too.
 /// </summary>
 public static class ExtractConstantRefactoring

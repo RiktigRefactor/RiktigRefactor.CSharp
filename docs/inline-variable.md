@@ -1,8 +1,8 @@
-# Inline variable
+# Inline Variable
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Inline variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
+Inline Variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
 The cursor can be on the declaration or on any use.
 
 ```csharp
@@ -23,7 +23,7 @@ Two kinds of initializer are accepted:
 - A stable one: a literal, a signed literal, a constant, `this`, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
   Each use gets a copy, however many there are.
 - Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration, and moving the evaluation there can't be observed.
-  The rules are those of Extract variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
+  The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
 
 After inlining, it checks that the result compiles and that every name binds as before.
 

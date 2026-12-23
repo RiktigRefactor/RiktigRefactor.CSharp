@@ -1,8 +1,8 @@
-# Extract object from arguments
+# Extract Object from Arguments
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Extract object from arguments (also called introduce parameter object) groups some of a method's parameters into a new record, and passes the record instead.
+Extract Object from Arguments (also called Introduce Parameter Object) groups some of a method's parameters into a new record, and passes the record instead.
 
 ```csharp
 // Before

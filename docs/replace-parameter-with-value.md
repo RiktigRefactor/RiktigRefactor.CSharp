@@ -1,8 +1,8 @@
-# Replace parameter with value
+# Replace Parameter with Value
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Replace parameter with value moves the literal that every call passes for a parameter into the method.
+Replace Parameter with Value moves the literal that every call passes for a parameter into the method.
 The parameter becomes a local variable with the same type and name, which is the first statement of the body, and every call drops the argument.
 
 ```csharp

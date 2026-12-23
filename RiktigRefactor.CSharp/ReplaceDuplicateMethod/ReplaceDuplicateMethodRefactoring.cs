@@ -5,7 +5,7 @@ using RiktigRefactor.CSharp.Rewriting;
 namespace RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 
 /// <summary>
-/// Replace duplicate method with call: given two methods that are identical after binding, retargets every reference from the duplicate to the method to keep, and deletes the duplicate.
+/// Replace Duplicate Method with Call: given two methods that are identical after binding, retargets every reference from the duplicate to the method to keep, and deletes the duplicate.
 /// </summary>
 public static class ReplaceDuplicateMethodRefactoring
 {

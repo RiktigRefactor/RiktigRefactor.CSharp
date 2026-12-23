@@ -11,7 +11,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.InlineFunction;
 
 /// <summary>
-/// Inline function: replaces one call of a static method with the method's returned expression.
+/// Inline Function: replaces one call of a static method with the method's returned expression.
 /// Each argument is first assigned to a new local named after its parameter, in a statement just before the call's statement, so every argument is still evaluated once, in the same order.
 /// The method must be static and non-generic, and its body must be only <c>return expression;</c> (or an expression body).
 /// </summary>

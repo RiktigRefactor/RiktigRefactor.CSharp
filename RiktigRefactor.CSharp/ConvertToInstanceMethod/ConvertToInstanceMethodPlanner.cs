@@ -11,7 +11,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ConvertToInstanceMethod;
 
 /// <summary>
-/// Plans Convert static method to instance method: the method moves into its receiver parameter's type, the parameter becomes <c>this</c>,
+/// Plans Convert Static Method to Instance Method: the method moves into its receiver parameter's type, the parameter becomes <c>this</c>,
 /// and every call <c>S.M(a, recv, b)</c> becomes <c>recv.M(a, b)</c>.
 /// With <c>checkPreconditions</c> off it writes what it can and skips every check, for the naive implementation the tests compare against.
 /// </summary>

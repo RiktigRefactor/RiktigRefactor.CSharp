@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Return from each branch test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReturnFromEachBranch</c>.
+/// A Return from Each Branch test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReturnFromEachBranch</c>.
 /// The input marks the variable with the cursor <c>/*|*/</c>, on the variable of the <c>return</c> or on the target of the last assignment of a branch.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ReturnFromEachBranch</c>.</param>

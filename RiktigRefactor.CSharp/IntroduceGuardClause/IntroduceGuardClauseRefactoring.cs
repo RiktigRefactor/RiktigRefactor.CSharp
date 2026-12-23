@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.IntroduceGuardClause;
 
 /// <summary>
-/// Introduce guard clause: an <c>if</c> without <c>else</c> that is the last statement of a void method body, or of a loop body, is inverted and leaves early with <c>return</c> or <c>continue</c>,
+/// Introduce Guard Clause: an <c>if</c> without <c>else</c> that is the last statement of a void method body, or of a loop body, is inverted and leaves early with <c>return</c> or <c>continue</c>,
 /// and what was its body follows it, one level less nested.
 /// </summary>
 public static class IntroduceGuardClauseRefactoring

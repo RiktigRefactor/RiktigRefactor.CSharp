@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.RemoveUnusedUsing;
 
 /// <summary>
-/// Remove unused using: deletes a <c>using</c> directive (a namespace, an alias, or <c>using static</c>) that the compiler reports as unnecessary.
+/// Remove Unused Using: deletes a <c>using</c> directive (a namespace, an alias, or <c>using static</c>) that the compiler reports as unnecessary.
 /// A <c>using</c> directive runs no code, so only name binding can change, and the shared verification checks that every name still binds as before.
 /// </summary>
 public static class RemoveUnusedUsingRefactoring

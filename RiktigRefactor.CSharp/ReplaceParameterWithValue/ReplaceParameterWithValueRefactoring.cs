@@ -12,7 +12,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ReplaceParameterWithValue;
 
 /// <summary>
-/// Replace parameter with value: when every call of a method passes the same literal for one parameter, the parameter becomes a local, assigned that literal as the first statement of the body, and every call drops the argument.
+/// Replace Parameter with Value: when every call of a method passes the same literal for one parameter, the parameter becomes a local, assigned that literal as the first statement of the body, and every call drops the argument.
 /// </summary>
 public static class ReplaceParameterWithValueRefactoring
 {

@@ -6,7 +6,7 @@ using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
 
-/// <summary>Make method static in workspaces the case format can't express: source generators.</summary>
+/// <summary>Make Method Static in workspaces the case format can't express: source generators.</summary>
 public class MakeMethodStaticWorkspaceTests
 {
     // Generated code can't be edited, so its call would be left written for the old signature.

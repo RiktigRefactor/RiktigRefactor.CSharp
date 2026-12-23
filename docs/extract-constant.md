@@ -1,8 +1,8 @@
-# Extract constant
+# Extract Constant
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Extract constant moves a selected number, string, character or boolean literal to a new `private const` field, and writes the constant's name in its place.
+Extract Constant moves a selected number, string, character or boolean literal to a new `private const` field, and writes the constant's name in its place.
 
 ```csharp
 // Before

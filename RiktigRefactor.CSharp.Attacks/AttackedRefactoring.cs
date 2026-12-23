@@ -73,7 +73,7 @@ public record AttackedRefactoring(
 
     public static AttackedRefactoring MoveStaticMember { get; } = new(
         "MoveStaticMember",
-        "Move static member",
+        "Move Static Member",
         "move-static-member.md",
         "move-static-member --at LINE:COLUMN --target TYPE",
         "the namespace-qualified name of the type to move to",

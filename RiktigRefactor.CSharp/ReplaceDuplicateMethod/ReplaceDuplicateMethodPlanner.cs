@@ -12,7 +12,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 
 /// <summary>
-/// Plans Replace duplicate method with call: finds both methods, checks that they are identical after binding and the other preconditions,
+/// Plans Replace Duplicate Method with Call: finds both methods, checks that they are identical after binding and the other preconditions,
 /// and writes the edits that retarget every reference to the duplicate and delete it.
 /// With <c>checkPreconditions</c> off it writes what it can and skips every check, for the naive implementation the tests compare against.
 /// </summary>
@@ -165,7 +165,7 @@ public class ReplaceDuplicateMethodPlanner
         var location = Duplicate.Locations[0];
         if (Duplicate.IsStatic != Keep.IsStatic)
         {
-            return Refuse(RefusalCodes.NotReplaceable, "One method is static and the other is not.", location, "Use Make method static or Convert static method to instance method first.");
+            return Refuse(RefusalCodes.NotReplaceable, "One method is static and the other is not.", location, "Use Make Method Static or Convert Static Method to Instance Method first.");
         }
 
         if (!Duplicate.IsStatic && !IsSameContainingType)

@@ -6,7 +6,7 @@ using RiktigRefactor.CSharp.Rewriting;
 
 namespace RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 
-/// <summary>Consolidate duplicate conditional fragments: when every branch of an <c>if</c>/<c>else if</c>/<c>else</c> chain ends with the same statement, one copy of it goes right after the chain, and none stays in the branches.</summary>
+/// <summary>Consolidate Duplicate Conditional Fragments: when every branch of an <c>if</c>/<c>else if</c>/<c>else</c> chain ends with the same statement, one copy of it goes right after the chain, and none stays in the branches.</summary>
 public static class ConsolidateConditionalFragmentsRefactoring
 {
     public static async Task<RefactoringResult> ConsolidateAsync(

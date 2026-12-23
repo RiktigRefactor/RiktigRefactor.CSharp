@@ -5,7 +5,7 @@ using RiktigRefactor.CSharp.Rewriting;
 namespace RiktigRefactor.CSharp.ConvertToInstanceMethod;
 
 /// <summary>
-/// Convert static method to instance method: turns a static method into an instance method on the type of one of its parameters, which becomes <c>this</c>.
+/// Convert Static Method to Instance Method: turns a static method into an instance method on the type of one of its parameters, which becomes <c>this</c>.
 /// </summary>
 public static class ConvertToInstanceMethodRefactoring
 {

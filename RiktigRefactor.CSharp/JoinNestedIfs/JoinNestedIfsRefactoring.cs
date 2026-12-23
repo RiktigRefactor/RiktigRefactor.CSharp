@@ -8,7 +8,7 @@ using RiktigRefactor.CSharp.Rewriting;
 
 namespace RiktigRefactor.CSharp.JoinNestedIfs;
 
-/// <summary>Join nested ifs: turns <c>if (a) { if (b) { ... } }</c> into <c>if (a &amp;&amp; b) { ... }</c>.</summary>
+/// <summary>Join Nested Ifs: turns <c>if (a) { if (b) { ... } }</c> into <c>if (a &amp;&amp; b) { ... }</c>.</summary>
 public static class JoinNestedIfsRefactoring
 {
     public static async Task<RefactoringResult> JoinAsync(

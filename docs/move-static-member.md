@@ -1,6 +1,6 @@
-# Move static member
+# Move Static Member
 
-Move static member moves a static method (including an extension method), field, property, event or constant to another class, struct or record in the same project, and updates every reference.
+Move Static Member moves a static method (including an extension method), field, property, event or constant to another class, struct or record in the same project, and updates every reference.
 
 References written through the source type, a subclass, or `using static`, and unqualified ones inside the source, become `Target.Member`.
 Names in the moved declaration that were found through the source's scope are qualified, such as `Source.Rate`.

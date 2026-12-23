@@ -9,7 +9,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ReturnFromEachBranch;
 
 /// <summary>
-/// Return from each branch: when every branch of an <c>if</c>/<c>else if</c>/<c>else</c> chain ends by assigning one local variable, and the statement right after the chain is <c>return variable;</c>,
+/// Return from Each Branch: when every branch of an <c>if</c>/<c>else if</c>/<c>else</c> chain ends by assigning one local variable, and the statement right after the chain is <c>return variable;</c>,
 /// each assignment becomes <c>return value;</c> and the <c>return variable;</c> is deleted.
 /// </summary>
 public static class ReturnFromEachBranchRefactoring

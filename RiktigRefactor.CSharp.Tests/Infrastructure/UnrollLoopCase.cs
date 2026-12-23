@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Unroll loop test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/UnrollLoop</c>.
+/// An Unroll Loop test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/UnrollLoop</c>.
 /// The input marks the loop with the cursor <c>/*|*/</c>, on its header.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/UnrollLoop</c>, such as <c>for/ascending</c>.</param>

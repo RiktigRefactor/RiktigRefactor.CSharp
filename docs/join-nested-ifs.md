@@ -1,9 +1,9 @@
-# Join nested ifs
+# Join Nested Ifs
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Join nested ifs turns an `if` whose body is only another `if` into one `if` with both conditions.
-[Split and-condition](split-and-condition.md) is the opposite.
+Join Nested Ifs turns an `if` whose body is only another `if` into one `if` with both conditions.
+[Split And-Condition](split-and-condition.md) is the opposite.
 
 ```csharp
 // Before

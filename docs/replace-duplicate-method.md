@@ -1,8 +1,8 @@
-# Replace duplicate method with call
+# Replace Duplicate Method with Call
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Replace duplicate method with call takes two methods that are identical after binding, retargets every reference to the duplicate to the method to keep, and deletes the duplicate.
+Replace Duplicate Method with Call takes two methods that are identical after binding, retargets every reference to the duplicate to the method to keep, and deletes the duplicate.
 
 ```csharp
 // Before

@@ -1,8 +1,8 @@
-# Return from each branch
+# Return from Each Branch
 
 This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
 
-Return from each branch turns the assignments at the ends of an `if` / `else if` / `else` chain into `return` statements, when the statement right after the chain returns the assigned variable.
+Return from Each Branch turns the assignments at the ends of an `if` / `else if` / `else` chain into `return` statements, when the statement right after the chain returns the assigned variable.
 
 ```csharp
 // Before

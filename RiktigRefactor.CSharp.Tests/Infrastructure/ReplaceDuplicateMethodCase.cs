@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Replace duplicate method with call test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReplaceDuplicateMethod</c>.
+/// A Replace Duplicate Method with Call test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ReplaceDuplicateMethod</c>.
 /// The input marks the method to keep with <c>/*keep*/</c> and the duplicate with the cursor <c>/*|*/</c>, each on its declaration or a reference.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ReplaceDuplicateMethod</c>.</param>

@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Inline function test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/InlineFunction</c>.
+/// An Inline Function test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/InlineFunction</c>.
 /// The input marks the call with the cursor <c>/*|*/</c> on the name of the call.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/InlineFunction</c>.</param>

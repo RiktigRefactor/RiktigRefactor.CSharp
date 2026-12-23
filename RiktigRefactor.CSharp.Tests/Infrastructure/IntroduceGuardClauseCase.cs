@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Introduce guard clause test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/IntroduceGuardClause</c>.
+/// An Introduce Guard Clause test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/IntroduceGuardClause</c>.
 /// The input marks the `if` with the cursor <c>/*|*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/IntroduceGuardClause</c>.</param>

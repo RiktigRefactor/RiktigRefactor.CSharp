@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// A Remove dead assignment test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/RemoveDeadAssignment</c>.
+/// A Remove Dead Assignment test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/RemoveDeadAssignment</c>.
 /// The input marks the variable with the cursor <c>/*|*/</c>, on the target of the assignment or on the declared variable.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/RemoveDeadAssignment</c>.</param>

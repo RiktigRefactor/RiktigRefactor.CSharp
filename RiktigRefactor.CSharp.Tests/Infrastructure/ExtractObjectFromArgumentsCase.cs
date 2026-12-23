@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
-/// An Extract object from arguments test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractObjectFromArguments</c>.
+/// An Extract Object from Arguments test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractObjectFromArguments</c>.
 /// The input marks the method with the cursor <c>/*|*/</c>, on its declaration or on a call.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractObjectFromArguments</c>.</param>

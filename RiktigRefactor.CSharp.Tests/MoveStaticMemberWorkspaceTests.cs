@@ -6,7 +6,7 @@ using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
 
-/// <summary>Move static member in workspaces the case format can't express: linked files and source generators.</summary>
+/// <summary>Move Static Member in workspaces the case format can't express: linked files and source generators.</summary>
 public class MoveStaticMemberWorkspaceTests
 {
     const string Shared = """

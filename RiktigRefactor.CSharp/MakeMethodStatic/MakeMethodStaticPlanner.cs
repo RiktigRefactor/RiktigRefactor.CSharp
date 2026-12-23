@@ -10,7 +10,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.MakeMethodStatic;
 
 /// <summary>
-/// Plans Make method static: finds the method, checks the preconditions, and writes the edits for its declaration, its body, and every call.
+/// Plans Make Method Static: finds the method, checks the preconditions, and writes the edits for its declaration, its body, and every call.
 /// With <c>checkPreconditions</c> off it writes what it can and skips every check, for the naive implementation the tests compare against.
 /// </summary>
 public class MakeMethodStaticPlanner
