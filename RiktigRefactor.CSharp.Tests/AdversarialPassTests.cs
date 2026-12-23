@@ -160,6 +160,16 @@ public class AdversarialPassTests : IDisposable
             ignoreLineEndingDifferences: true);
     }
 
+    [Theory]
+    [InlineData("Rename", "- 2026-01-05: partial types (200)")]
+    [InlineData("Join Nested Ifs", "- Nothing is recorded.")]
+    public void APassOnTheCoreRefactoringsSaysNothingAboutTheOthers(string title, string whatHeld)
+    {
+        const string Hazards = "| 2026-01-05 | 400, by Fable, on all four core refactorings | Nothing. What held: partial types (200) |";
+
+        Assert.Equal(whatHeld, PassHistory.WhatHeld(Hazards, title));
+    }
+
     [Fact]
     public void EveryBriefIsComplete()
     {
