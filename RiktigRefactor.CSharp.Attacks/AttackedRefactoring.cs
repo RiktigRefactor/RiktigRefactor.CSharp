@@ -30,6 +30,22 @@ public record AttackedRefactoring(
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
 
+    const string CallTwice = """
+            static int Twice(int x) => 2 * x;
+            static void Main() { var count = 1; Console.WriteLine(/*@a*/Twice(count)); }
+        """;
+
+    const string CallTwiceSelected = """
+            static int Twice(int x) => 2 * x;
+            static void Main() { var count = 1; Console.WriteLine(/*[a*/Twice(count)/*]a*/); }
+        """;
+
+    /// <summary>Gets the argument of the attack in the example of the brief.</summary>
+    public required string ExampleArgument { get; init; }
+
+    /// <summary>Gets the members of the class in the example of the brief, with the place of the attack marked.</summary>
+    public required string ExampleMembers { get; init; }
+
     public static AttackedRefactoring Rename { get; } = new(
         "Rename",
         "Rename",
@@ -38,7 +54,11 @@ public record AttackedRefactoring(
         "the new name",
         AttacksSelections: false,
         [],
-        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, cancellationToken));
+        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, cancellationToken))
+    {
+        ExampleArgument = "Renamed",
+        ExampleMembers = CallTwice,
+    };
 
     public static AttackedRefactoring ExtractIife { get; } = new(
         "ExtractIife",
@@ -53,7 +73,11 @@ public record AttackedRefactoring(
             document,
             TextSpan.FromBounds(attack.Place.Start, attack.Place.End),
             attack.Has(AllowCallerInfoChanges),
-            cancellationToken));
+            cancellationToken))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = CallTwiceSelected,
+    };
 
     public static AttackedRefactoring ExtractMethod { get; } = new(
         "ExtractMethod",
@@ -69,7 +93,11 @@ public record AttackedRefactoring(
             TextSpan.FromBounds(attack.Place.Start, attack.Place.End),
             attack.Argument,
             attack.Has(AllowCallerInfoChanges),
-            cancellationToken));
+            cancellationToken))
+    {
+        ExampleArgument = "Renamed",
+        ExampleMembers = CallTwiceSelected,
+    };
 
     public static AttackedRefactoring MoveStaticMember { get; } = new(
         "MoveStaticMember",
@@ -87,7 +115,11 @@ public record AttackedRefactoring(
             attack.Has(WidenAccessibility),
             attack.Has(CreateTarget),
             attack.Has(AllowCallerInfoChanges),
-            cancellationToken));
+            cancellationToken))
+    {
+        ExampleArgument = "Q",
+        ExampleMembers = CallTwice,
+    };
 
     public static IReadOnlyList<AttackedRefactoring> All { get; } = [Rename, ExtractIife, ExtractMethod, MoveStaticMember];
 }

@@ -23,8 +23,7 @@ Write each program once, as `{DIRECTORY}/corpus/{NAME}/SHORT-NAME.cs`, and keep 
 using System;
 class P
 {
-    static int Twice(int x) => 2 * x;
-    static void Main() { var count = 1; Console.WriteLine({EXAMPLE}); }
+{EXAMPLE_MEMBERS}
 }
 //// FILE Other.cs
 class Q { }
