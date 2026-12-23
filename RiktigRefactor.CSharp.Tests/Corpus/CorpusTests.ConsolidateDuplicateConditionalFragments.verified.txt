@@ -1,0 +1,457 @@
+﻿consolidate-duplicate-conditional-fragments-2026-12-23-async a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-async-mix h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-await-using a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-await-using b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-await-using d: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-basic a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-basic b: refused, no-symbol
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-ctor-init a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent b: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent d: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent e: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-handler-indent h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs b: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs d: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs e: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs f: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-indent-differs l: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs b: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs e: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs f: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs g: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-linebreak-differs h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-multiline a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-multiline b: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-multiline d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-multiline e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-multiline f: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested d: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested e: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested f: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-nested h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver b: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver d: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver e: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver f: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver g: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver h: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver i: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver j: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver k: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing a: refused, caller-info
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing b: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing e: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing f: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing i: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing j: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing k: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing l: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing m: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing n: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing o: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-callerfile-line a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-callerfile-line b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-callerfile-line d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-chain a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-chain b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-chain d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-chain e: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-chain f: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-chain g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-checked-branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-checked-branch2 a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-comments a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-comments b: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-comments d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-comments e: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-comments f: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-comments g: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-conditional-attr a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-conditional-attr b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-conditional-attr d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-contexts k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-accessor-expr-lambda a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-ctor-base a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-ctor-this a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-default-param a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-enum-const a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-expr-bodied-lambda a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-field-init a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-finalizer-op a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-indexer-expr-lambda a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-primary-base a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-primary-field a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-primary-method a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-primary-nobase-method a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-primary-partial a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-prop-expr-lambda a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-prop-init a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-record-base a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-static-field-init a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-crash-struct-primary a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup b: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup d: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup e: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup f: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup g: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup h: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-2026-12-23-decl-dup i: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-deep-dup a0: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-after g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside b: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside d: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside e: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside f: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-directives-inside g: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a0: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a1: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a2: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a3: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a4: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a5: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a6: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a7: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a8: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-multiline a9: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a0: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a10: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a11: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a12: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a13: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a14: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a15: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a16: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a17: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a18: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a19: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a1: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a20: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a21: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a22: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a23: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a24: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a25: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a26: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a27: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a28: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a29: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a2: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a30: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a31: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a32: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a33: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a34: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a35: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a36: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a3: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a4: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a5: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a6: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a7: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a8: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-dups-stmts a9: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-elseif-cursor a: refused, no-symbol
+consolidate-duplicate-conditional-fragments-2026-12-23-elseif-cursor b: refused, no-symbol
+consolidate-duplicate-conditional-fragments-2026-12-23-elseif-cursor d: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-exotic l: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-flow a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-flow h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-goto-label-after a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-goto-label-after b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-goto-label-after d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string e: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity b: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity e: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity f: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity g: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity l: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity m: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-identity n: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity o: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity-generic a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity-generic b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-identity-generic d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-init-contexts g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps-ret a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps-ret b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps-ret d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps-ret e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-jumps-ret f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-decls a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-decls b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-decls d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-decls e: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-decls f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-using-jump a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-labeled-using-jump b: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-comment-after g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr b: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr e: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr j: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-layout-kr m: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr b: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr d: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr e: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-expr h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-if-outvar a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-if-pattern a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-lock a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-lock b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-loops a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-loops b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-loops d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-loops e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-nested-if a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-nested-if b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-nested-if d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-switch a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-throw a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-leak-yield a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling e: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling f: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling h: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling i: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling j: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling k: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-literal-spelling l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-lock-branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-long-chain a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-loops a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-loops b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-loops d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-loops e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-loops f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-members g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if h: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-mix-nested-if j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else e: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else f: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-no-else g: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline d: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline e: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline f: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline g: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline h: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-oneline i: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses b: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses d: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses e: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses f: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses g: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-otherfile a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement e: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-placement f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement m: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement n: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-placement o: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-refs i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-same-line-prefix a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-same-line-prefix b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-same-line-prefix d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-same-line-prefix e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-same-line-prefix f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-strings e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings j: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-2026-12-23-strings k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings m: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings-crlf a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings-crlf b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings-tabs a: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings-tabs b: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-strings-tabs d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols d: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols e: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols g: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols i: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols j: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols k: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols l: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols m: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols n: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols o: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 d: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 f: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 h: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 i: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 j: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-symbols2 k: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-toplevel a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-toplevel b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-toplevel2 a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-toplevel2 b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced c: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body d: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body e: refused, no-symbol
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body f: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body g: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body h: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unbraced-body i: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-2026-12-23-unchecked-in-checked a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-unsafe-branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl b: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl d: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl e: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl f: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-decl g: accepted
+consolidate-duplicate-conditional-fragments-2026-12-23-using-labeled-more a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-labeled-more b: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-labeled-more d: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-refstruct a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-2026-12-23-using-refstruct b: refused, disposal-would-move

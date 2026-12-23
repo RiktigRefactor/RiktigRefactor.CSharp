@@ -1,0 +1,523 @@
+﻿split-and-condition-2026-12-23-basic-assign-in-cond a: accepted
+split-and-condition-2026-12-23-basic-assign-in-cond b: accepted
+split-and-condition-2026-12-23-basic-nonsplit-shapes a: refused, unsupported-condition
+split-and-condition-2026-12-23-basic-nonsplit-shapes b: refused, unsupported-condition
+split-and-condition-2026-12-23-basic-nonsplit-shapes c: refused, unsupported-condition
+split-and-condition-2026-12-23-basic-nonsplit-shapes d: refused, unsupported-condition
+split-and-condition-2026-12-23-basic-nonsplit-shapes e: accepted
+split-and-condition-2026-12-23-basic-nonsplit-shapes f: accepted
+split-and-condition-2026-12-23-basic-paren-group a: accepted
+split-and-condition-2026-12-23-basic-paren-group b: accepted
+split-and-condition-2026-12-23-basic-paren-group c: refused, unsupported-condition
+split-and-condition-2026-12-23-basic-three a: accepted
+split-and-condition-2026-12-23-cae-add-ext-dict a: accepted
+split-and-condition-2026-12-23-cae-anon-method-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-attribute a: refused, caller-info
+split-and-condition-2026-12-23-cae-await-using-encloses a: accepted
+split-and-condition-2026-12-23-cae-body-multiline a: refused, caller-info
+split-and-condition-2026-12-23-cae-body-singleline a: accepted
+split-and-condition-2026-12-23-cae-callerline-member a: accepted
+split-and-condition-2026-12-23-cae-coll-expr-add a: refused, caller-info
+split-and-condition-2026-12-23-cae-coll-init-add a: refused, caller-info
+split-and-condition-2026-12-23-cae-ctor a: refused, caller-info
+split-and-condition-2026-12-23-cae-delegate-type a: refused, caller-info
+split-and-condition-2026-12-23-cae-elseif-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-attribute-ctor-args a: accepted
+split-and-condition-2026-12-23-cae-enc-base-ctor a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-coll-expr a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-coll-init a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-delegate-invoke a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-field-init a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-indexer a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-indexer b: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-interp-hole a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-lambda-with-cae a: accepted
+split-and-condition-2026-12-23-cae-enc-localfunc-call a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-nested-two-levels a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-nested-two-levels b: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-new a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-new b: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-operator-arg a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-other-param a: accepted
+split-and-condition-2026-12-23-cae-enc-primary-base a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-query a: refused, caller-info
+split-and-condition-2026-12-23-cae-enc-this-ctor a: refused, caller-info
+split-and-condition-2026-12-23-cae-ext-receiver-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-ext-receiver-fluent a: refused, caller-info
+split-and-condition-2026-12-23-cae-foreach-deconstruct-ext a: refused, caller-info
+split-and-condition-2026-12-23-cae-foreach-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-handler-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-handler-hole a: accepted
+split-and-condition-2026-12-23-cae-in-operands a: accepted
+split-and-condition-2026-12-23-cae-in-operands-sameline-body a: refused, caller-info
+split-and-condition-2026-12-23-cae-indexer a: refused, caller-info
+split-and-condition-2026-12-23-cae-interp-handler a: accepted
+split-and-condition-2026-12-23-cae-lambda-deep-encloses a: refused, caller-info
+split-and-condition-2026-12-23-cae-lambda-encloses-if-multiline a: refused, caller-info
+split-and-condition-2026-12-23-cae-lambda-encloses-if-oneline a: refused, caller-info
+split-and-condition-2026-12-23-cae-library-throwif a: refused, caller-info
+split-and-condition-2026-12-23-cae-localfunc a: refused, caller-info
+split-and-condition-2026-12-23-cae-nested-if-in-body-lambda a: refused, caller-info
+split-and-condition-2026-12-23-cae-operand-arg-is-lambda-with-newlines a: accepted
+split-and-condition-2026-12-23-cae-params-and-named a: refused, caller-info
+split-and-condition-2026-12-23-cae-string-in-arg a: accepted
+split-and-condition-2026-12-23-capture-anon-method a: refused, captured-variable
+split-and-condition-2026-12-23-capture-async-goto a: refused, captured-variable
+split-and-condition-2026-12-23-capture-async-lambda a: refused, captured-variable
+split-and-condition-2026-12-23-capture-body-var-captured-not-x a: accepted
+split-and-condition-2026-12-23-capture-coll-expr a: refused, captured-variable
+split-and-condition-2026-12-23-capture-coll-init a: refused, captured-variable
+split-and-condition-2026-12-23-capture-expr-tree a: refused, captured-variable
+split-and-condition-2026-12-23-capture-first-operand-var a: accepted
+split-and-condition-2026-12-23-capture-goto-after-if a: refused, captured-variable
+split-and-condition-2026-12-23-capture-goto-case a: refused, captured-variable
+split-and-condition-2026-12-23-capture-goto-case-othersection a: refused, captured-variable
+split-and-condition-2026-12-23-capture-in-lambda-goto a: refused, captured-variable
+split-and-condition-2026-12-23-capture-interp-hole a: refused, captured-variable
+split-and-condition-2026-12-23-capture-ispattern-prop a: refused, captured-variable
+split-and-condition-2026-12-23-capture-isvar a: refused, captured-variable
+split-and-condition-2026-12-23-capture-iterator-goto a: refused, captured-variable
+split-and-condition-2026-12-23-capture-iterator-localfunc a: refused, captured-variable
+split-and-condition-2026-12-23-capture-lambda a: refused, captured-variable
+split-and-condition-2026-12-23-capture-lambda-default a: refused, captured-variable
+split-and-condition-2026-12-23-capture-lambda-in-localfunc a: refused, captured-variable
+split-and-condition-2026-12-23-capture-local-struct-method a: refused, captured-variable
+split-and-condition-2026-12-23-capture-localfunc-call-only a: refused, captured-variable
+split-and-condition-2026-12-23-capture-localfunc-delegate a: refused, captured-variable
+split-and-condition-2026-12-23-capture-makeref a: accepted
+split-and-condition-2026-12-23-capture-nameof-only a: refused, captured-variable
+split-and-condition-2026-12-23-capture-nested-lambda a: refused, captured-variable
+split-and-condition-2026-12-23-capture-pointer a: refused, ref-or-pointer-across-boundary
+split-and-condition-2026-12-23-capture-pre-goto-label-inside-loop a: refused, captured-variable
+split-and-condition-2026-12-23-capture-query a: refused, captured-variable
+split-and-condition-2026-12-23-capture-query-direct a: refused, captured-variable
+split-and-condition-2026-12-23-capture-ref-local a: refused, ref-or-pointer-across-boundary
+split-and-condition-2026-12-23-capture-same-call a: refused, captured-variable
+split-and-condition-2026-12-23-capture-span a: refused, ref-or-pointer-across-boundary
+split-and-condition-2026-12-23-capture-static-localfunc-nocapture a: accepted
+split-and-condition-2026-12-23-capture-switch-when a: refused, captured-variable
+split-and-condition-2026-12-23-capture-third-operand a: refused, captured-variable
+split-and-condition-2026-12-23-capture-toplevel-goto a: refused, captured-variable
+split-and-condition-2026-12-23-capture-unbraced-like a: refused, captured-variable
+split-and-condition-2026-12-23-capture-write-in-lambda a: refused, captured-variable
+split-and-condition-2026-12-23-ctx-accessors a: accepted
+split-and-condition-2026-12-23-ctx-accessors b: accepted
+split-and-condition-2026-12-23-ctx-accessors c: accepted
+split-and-condition-2026-12-23-ctx-accessors d: accepted
+split-and-condition-2026-12-23-ctx-accessors e: accepted
+split-and-condition-2026-12-23-ctx-accessors f: accepted
+split-and-condition-2026-12-23-ctx-accessors g: accepted
+split-and-condition-2026-12-23-ctx-accessors h: accepted
+split-and-condition-2026-12-23-ctx-accessors i: accepted
+split-and-condition-2026-12-23-ctx-accessors j: accepted
+split-and-condition-2026-12-23-ctx-base-ctor-init-lambda a: accepted
+split-and-condition-2026-12-23-ctx-class-primary-prop-init a: accepted
+split-and-condition-2026-12-23-ctx-class-primary-prop-init b: accepted
+split-and-condition-2026-12-23-ctx-definite-assignment a: accepted
+split-and-condition-2026-12-23-ctx-definite-assignment b: accepted
+split-and-condition-2026-12-23-ctx-definite-assignment c: accepted
+split-and-condition-2026-12-23-ctx-definite-assignment d: accepted
+split-and-condition-2026-12-23-ctx-definite-assignment e: accepted
+split-and-condition-2026-12-23-ctx-expr-bodied-lambda a: accepted
+split-and-condition-2026-12-23-ctx-expr-bodied-lambda b: accepted
+split-and-condition-2026-12-23-ctx-expr-bodied-lambda c: accepted
+split-and-condition-2026-12-23-ctx-ext-block-cae a: refused, caller-info
+split-and-condition-2026-12-23-ctx-ext-block-cae b: refused, caller-info
+split-and-condition-2026-12-23-ctx-extension-block a: accepted
+split-and-condition-2026-12-23-ctx-extension-block b: accepted
+split-and-condition-2026-12-23-ctx-extension-block c: accepted
+split-and-condition-2026-12-23-ctx-field-keyword a: accepted
+split-and-condition-2026-12-23-ctx-field-keyword b: accepted
+split-and-condition-2026-12-23-ctx-first-operand-patterns a: accepted
+split-and-condition-2026-12-23-ctx-first-operand-patterns b: accepted
+split-and-condition-2026-12-23-ctx-first-operand-patterns c: accepted
+split-and-condition-2026-12-23-ctx-first-operand-patterns d: accepted
+split-and-condition-2026-12-23-ctx-first-operand-patterns e: accepted
+split-and-condition-2026-12-23-ctx-generated-file a: refused, generated-code
+split-and-condition-2026-12-23-ctx-generated-file b: refused, generated-code
+split-and-condition-2026-12-23-ctx-generated-file c: refused, generated-code
+split-and-condition-2026-12-23-ctx-if-in-raw-string-hole a: accepted
+split-and-condition-2026-12-23-ctx-if-in-raw-string-hole b: accepted
+split-and-condition-2026-12-23-ctx-if-in-raw-string-hole c: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct a: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct b: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct c: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct d: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct e: accepted
+split-and-condition-2026-12-23-ctx-interface-generic-struct f: accepted
+split-and-condition-2026-12-23-ctx-iterator-async a: accepted
+split-and-condition-2026-12-23-ctx-iterator-async b: accepted
+split-and-condition-2026-12-23-ctx-iterator-async c: accepted
+split-and-condition-2026-12-23-ctx-kitchen-sink-1 a: accepted
+split-and-condition-2026-12-23-ctx-kitchen-sink-2 a: accepted
+split-and-condition-2026-12-23-ctx-kitchen-sink-elseif a: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds a: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds b: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds c: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds d: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds e: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds f: accepted
+split-and-condition-2026-12-23-ctx-localfunc-lambda-kinds g: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow a: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow b: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow c: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow d: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow e: accepted
+split-and-condition-2026-12-23-ctx-nullable-flow f: accepted
+split-and-condition-2026-12-23-ctx-primary-base-arg-lambda a: accepted
+split-and-condition-2026-12-23-ctx-primary-base-arg-nested a: accepted
+split-and-condition-2026-12-23-ctx-primary-base-arg-nested b: accepted
+split-and-condition-2026-12-23-ctx-primary-base-arg-nested c: accepted
+split-and-condition-2026-12-23-ctx-primary-base-other-places a: accepted
+split-and-condition-2026-12-23-ctx-primary-base-other-places b: accepted
+split-and-condition-2026-12-23-ctx-primary-base-other-places c: accepted
+split-and-condition-2026-12-23-ctx-primary-base-other-places d: accepted
+split-and-condition-2026-12-23-ctx-record-primary-base-arg-lambda a: accepted
+split-and-condition-2026-12-23-ctx-static-field-init-lambda a: accepted
+split-and-condition-2026-12-23-ctx-static-field-init-lambda b: accepted
+split-and-condition-2026-12-23-ctx-struct-primary-field-init a: accepted
+split-and-condition-2026-12-23-ctx-this-ctor-init-lambda a: accepted
+split-and-condition-2026-12-23-ctx-toplevel-args a: accepted
+split-and-condition-2026-12-23-ctx-toplevel-async a: accepted
+split-and-condition-2026-12-23-ctx-toplevel-async b: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc a: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc b: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc c: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc d: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc e: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc f: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc g: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc h: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc i: accepted
+split-and-condition-2026-12-23-ctx-toplevel-like-misc j: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands a: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands b: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands c: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands d: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands e: accepted
+split-and-condition-2026-12-23-ctx-unsafe-span-operands f: accepted
+split-and-condition-2026-12-23-dir-after-unbraced-body-same-token a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-define-in-file a: accepted
+split-and-condition-2026-12-23-dir-disabled-before a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-else-in-disabled-after a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-else-in-disabled-after-braced a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-else-in-else-branch-after a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-endif-before a: accepted
+split-and-condition-2026-12-23-dir-if-in-active-branch a: accepted
+split-and-condition-2026-12-23-dir-if-in-active-branch-else-after a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-inside-body a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-inside-body b: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-inside-body c: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-inside-unbraced-trailing a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-line-before a: accepted
+split-and-condition-2026-12-23-dir-line-hidden-before a: accepted
+split-and-condition-2026-12-23-dir-mention-in-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-mention-in-else-branch a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir-nullable-before a: accepted
+split-and-condition-2026-12-23-dir-pragma-before-after a: accepted
+split-and-condition-2026-12-23-dir-region-around a: accepted
+split-and-condition-2026-12-23-dir-region-straddle a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-cae-toggle a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-disabled-brace-else a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-disabled-else-text-in-comment a: accepted
+split-and-condition-2026-12-23-dir2-novar-disabled-unrelated-after a: accepted
+split-and-condition-2026-12-23-dir2-novar-else-after-comment-directive a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-else-elif a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-else-far a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-else-nested-if a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-if-elseif-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-novar-while-toggle a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-brace-toggle a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-brace-toggle-lambda a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-brace-toggle-outer a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-disabled-before-method a: accepted
+split-and-condition-2026-12-23-dir2-var-escape-in-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-escape2-in-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-mention-in-disabled-other-method-scope a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-mention-in-disabled-string a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-pragma-in-scope a: accepted
+split-and-condition-2026-12-23-dir2-var-softhyphen-in-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-dir2-var-unrelated-disabled a: accepted
+split-and-condition-2026-12-23-dir2-var-verbatim-in-disabled a: refused, preprocessor-region
+split-and-condition-2026-12-23-fmt-and-inside-arg a: refused, unsupported-condition
+split-and-condition-2026-12-23-fmt-and-inside-arg b: refused, unsupported-condition
+split-and-condition-2026-12-23-fmt-and-inside-arg c: accepted
+split-and-condition-2026-12-23-fmt-and-inside-arg d: refused, unsupported-condition
+split-and-condition-2026-12-23-fmt-body-decls a: accepted
+split-and-condition-2026-12-23-fmt-body-empty a: accepted
+split-and-condition-2026-12-23-fmt-body-empty b: accepted
+split-and-condition-2026-12-23-fmt-body-ifelse a: accepted
+split-and-condition-2026-12-23-fmt-body-ifelse-under-outer a: accepted
+split-and-condition-2026-12-23-fmt-body-label-inside a: accepted
+split-and-condition-2026-12-23-fmt-body-return-throw a: accepted
+split-and-condition-2026-12-23-fmt-body-return-throw b: accepted
+split-and-condition-2026-12-23-fmt-bom a: accepted
+split-and-condition-2026-12-23-fmt-checked-unsafe a: accepted
+split-and-condition-2026-12-23-fmt-checked-unsafe b: accepted
+split-and-condition-2026-12-23-fmt-checked-unsafe c: accepted
+split-and-condition-2026-12-23-fmt-comment-after-body a: accepted
+split-and-condition-2026-12-23-fmt-comment-after-header a: accepted
+split-and-condition-2026-12-23-fmt-comment-block-before-brace a: accepted
+split-and-condition-2026-12-23-fmt-comment-in-cond a: refused, comment-would-be-lost
+split-and-condition-2026-12-23-fmt-comment-in-cond b: refused, comment-would-be-lost
+split-and-condition-2026-12-23-fmt-comment-in-cond c: refused, comment-would-be-lost
+split-and-condition-2026-12-23-fmt-comment-own-line a: accepted
+split-and-condition-2026-12-23-fmt-cr-only a: accepted
+split-and-condition-2026-12-23-fmt-crlf a: accepted
+split-and-condition-2026-12-23-fmt-dangling-else-inner a: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-deep-parens a: accepted
+split-and-condition-2026-12-23-fmt-deep-parens b: accepted
+split-and-condition-2026-12-23-fmt-do-while a: accepted
+split-and-condition-2026-12-23-fmt-doc-comment-body a: accepted
+split-and-condition-2026-12-23-fmt-elseif-chain-mid a: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-elseif-else a: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-elseif-inside-unbraced-if-else a: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-elseif-multiline a: accepted
+split-and-condition-2026-12-23-fmt-elseif-nested-outer-else a: accepted
+split-and-condition-2026-12-23-fmt-elseif-noelse a: accepted
+split-and-condition-2026-12-23-fmt-first-token-of-file a: accepted
+split-and-condition-2026-12-23-fmt-generic-lt-gt a: accepted
+split-and-condition-2026-12-23-fmt-generic-lt-gt b: accepted
+split-and-condition-2026-12-23-fmt-identical-ifs a: accepted
+split-and-condition-2026-12-23-fmt-is-nullable-type a: accepted
+split-and-condition-2026-12-23-fmt-is-nullable-type b: accepted
+split-and-condition-2026-12-23-fmt-is-nullable-type c: accepted
+split-and-condition-2026-12-23-fmt-is-nullable-type d: accepted
+split-and-condition-2026-12-23-fmt-knr a: accepted
+split-and-condition-2026-12-23-fmt-labeled a: accepted
+split-and-condition-2026-12-23-fmt-labeled b: accepted
+split-and-condition-2026-12-23-fmt-long-chain a: accepted
+split-and-condition-2026-12-23-fmt-loops-unbraced a: accepted
+split-and-condition-2026-12-23-fmt-loops-unbraced b: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-loops-unbraced c: accepted
+split-and-condition-2026-12-23-fmt-multiline-cond-lead a: accepted
+split-and-condition-2026-12-23-fmt-multiline-cond-trail a: accepted
+split-and-condition-2026-12-23-fmt-nested-inner-outer a: accepted
+split-and-condition-2026-12-23-fmt-nested-inner-outer b: accepted
+split-and-condition-2026-12-23-fmt-nested-inner-outer c: accepted
+split-and-condition-2026-12-23-fmt-no-final-newline a: accepted
+split-and-condition-2026-12-23-fmt-no-final-newline-braced a: accepted
+split-and-condition-2026-12-23-fmt-nospace a: accepted
+split-and-condition-2026-12-23-fmt-or-mixes a: refused, unsupported-condition
+split-and-condition-2026-12-23-fmt-or-mixes b: accepted
+split-and-condition-2026-12-23-fmt-or-mixes c: accepted
+split-and-condition-2026-12-23-fmt-or-mixes d: accepted
+split-and-condition-2026-12-23-fmt-outer-else-braced a: accepted
+split-and-condition-2026-12-23-fmt-outer-unbraced-noelse a: accepted
+split-and-condition-2026-12-23-fmt-outer-unbraced-outerelse a: refused, unsupported-if
+split-and-condition-2026-12-23-fmt-sameline-braces a: accepted
+split-and-condition-2026-12-23-fmt-sameline-stmts a: accepted
+split-and-condition-2026-12-23-fmt-sameline-stmts b: accepted
+split-and-condition-2026-12-23-fmt-switch-section a: accepted
+split-and-condition-2026-12-23-fmt-switch-section b: accepted
+split-and-condition-2026-12-23-fmt-tabs a: accepted
+split-and-condition-2026-12-23-fmt-unbraced-nextline a: accepted
+split-and-condition-2026-12-23-fmt-unbraced-sameline a: accepted
+split-and-condition-2026-12-23-fmt-using-lock-fixed-unbraced a: accepted
+split-and-condition-2026-12-23-fmt-using-lock-fixed-unbraced b: accepted
+split-and-condition-2026-12-23-fmt-using-lock-fixed-unbraced c: accepted
+split-and-condition-2026-12-23-fmt-verbatim-ident a: accepted
+split-and-condition-2026-12-23-fmt-weird-ws a: accepted
+split-and-condition-2026-12-23-iso-assign a: refused, variable-scope
+split-and-condition-2026-12-23-iso-catch-filter a: refused, variable-scope
+split-and-condition-2026-12-23-iso-checked-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-deconstruct a: refused, variable-scope
+split-and-condition-2026-12-23-iso-do-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-escape a: refused, variable-scope
+split-and-condition-2026-12-23-iso-escape-long a: refused, variable-scope
+split-and-condition-2026-12-23-iso-labeled a: refused, variable-scope
+split-and-condition-2026-12-23-iso-lambda-block a2: refused, variable-scope
+split-and-condition-2026-12-23-iso-lambda-block a: refused, variable-scope
+split-and-condition-2026-12-23-iso-lambda-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-localfunc-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-lock-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-nameof-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-nested-block a: refused, variable-scope
+split-and-condition-2026-12-23-iso-outarg a: refused, variable-scope
+split-and-condition-2026-12-23-iso-softhyphen a: refused, variable-scope
+split-and-condition-2026-12-23-iso-softhyphen-escape a: refused, variable-scope
+split-and-condition-2026-12-23-iso-static-lambda-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-switch-earlier-sibling-goto a: refused, variable-scope
+split-and-condition-2026-12-23-iso-switch-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-switch-sibling a: refused, variable-scope
+split-and-condition-2026-12-23-iso-toplevel a: refused, variable-scope
+split-and-condition-2026-12-23-iso-toplevel-labeled a: refused, variable-scope
+split-and-condition-2026-12-23-iso-toplevel-localfunc a: refused, variable-scope
+split-and-condition-2026-12-23-iso-try-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-unsafe-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-using-later a: refused, variable-scope
+split-and-condition-2026-12-23-iso-verbatim a: refused, variable-scope
+split-and-condition-2026-12-23-iso-zwj a: refused, variable-scope
+split-and-condition-2026-12-23-mention-assign a: refused, variable-scope
+split-and-condition-2026-12-23-mention-attr-nameof a: refused, variable-scope
+split-and-condition-2026-12-23-mention-base-field a: refused, variable-scope
+split-and-condition-2026-12-23-mention-before-label-goto a: refused, variable-scope
+split-and-condition-2026-12-23-mention-catch-filter a: refused, variable-scope
+split-and-condition-2026-12-23-mention-comment-only a: refused, variable-scope
+split-and-condition-2026-12-23-mention-compound a: refused, variable-scope
+split-and-condition-2026-12-23-mention-deconstruct a: refused, variable-scope
+split-and-condition-2026-12-23-mention-embedded-noleak a: accepted
+split-and-condition-2026-12-23-mention-embedded-noleak b: accepted
+split-and-condition-2026-12-23-mention-embedded-noleak c: accepted
+split-and-condition-2026-12-23-mention-escape a: refused, variable-scope
+split-and-condition-2026-12-23-mention-for-header a: refused, variable-scope
+split-and-condition-2026-12-23-mention-foreach-body a: refused, variable-scope
+split-and-condition-2026-12-23-mention-interp a: refused, variable-scope
+split-and-condition-2026-12-23-mention-label a: refused, variable-scope
+split-and-condition-2026-12-23-mention-labeled-if a: refused, variable-scope
+split-and-condition-2026-12-23-mention-lambda-later a: refused, variable-scope
+split-and-condition-2026-12-23-mention-lambda-param-shadow a: refused, variable-scope
+split-and-condition-2026-12-23-mention-localfunc-later a: refused, variable-scope
+split-and-condition-2026-12-23-mention-member-x-of-other a: refused, variable-scope
+split-and-condition-2026-12-23-mention-named-arg a: refused, variable-scope
+split-and-condition-2026-12-23-mention-nameof a: refused, variable-scope
+split-and-condition-2026-12-23-mention-nested-block a: refused, variable-scope
+split-and-condition-2026-12-23-mention-objinit a: refused, variable-scope
+split-and-condition-2026-12-23-mention-outarg a: refused, variable-scope
+split-and-condition-2026-12-23-mention-outer-class-static a: refused, variable-scope
+split-and-condition-2026-12-23-mention-outer-local-lambda a: refused, variable-scope
+split-and-condition-2026-12-23-mention-outer-param-localfunc a: refused, variable-scope
+split-and-condition-2026-12-23-mention-pattern-const a: refused, variable-scope
+split-and-condition-2026-12-23-mention-primary-ctor-param a: refused, variable-scope
+split-and-condition-2026-12-23-mention-property-setter a: refused, variable-scope
+split-and-condition-2026-12-23-mention-qualified a: refused, variable-scope
+split-and-condition-2026-12-23-mention-query-later a: refused, variable-scope
+split-and-condition-2026-12-23-mention-ref-later a: refused, variable-scope
+split-and-condition-2026-12-23-mention-string-only a: refused, variable-scope
+split-and-condition-2026-12-23-mention-switch-same-section a: refused, variable-scope
+split-and-condition-2026-12-23-mention-switch-sibling-section a: refused, variable-scope
+split-and-condition-2026-12-23-mention-toplevel a: refused, variable-scope
+split-and-condition-2026-12-23-mention-toplevel-localfunc a: refused, variable-scope
+split-and-condition-2026-12-23-mention-tuple-swap a: refused, variable-scope
+split-and-condition-2026-12-23-mention-type-name a: refused, variable-scope
+split-and-condition-2026-12-23-mention-typeof-like a: refused, variable-scope
+split-and-condition-2026-12-23-mention-using-later a: refused, variable-scope
+split-and-condition-2026-12-23-mention-using-static a: refused, variable-scope
+split-and-condition-2026-12-23-mention-verbatim a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-anon a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-argis a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-await a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-checked a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-coalesce a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-collexpr a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-cond a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-condaccess a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-ctor a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-eqtrue a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-index a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-interp a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isandvar a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isint a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-islisthead a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-islisttail a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isnested a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isnot a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isprop a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isproprec a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-ispropsub a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isslice a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-istuple a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isvar a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-isvartuple a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-lambdaarg a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-lambdalocal-noleak a: accepted
+split-and-condition-2026-12-23-scope-field-notisnot a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-objinit a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-or a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-outint a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-outvar a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-parengroup a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-queryfrom a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-rangeidx a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-swarm-noleak a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-swgov a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-third a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-tuplelit a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-typeofcast a: refused, variable-scope
+split-and-condition-2026-12-23-scope-field-with a: refused, variable-scope
+split-and-condition-2026-12-23-str-body-after-operand-string-sameline a: accepted
+split-and-condition-2026-12-23-str-char-and-escapes a: accepted
+split-and-condition-2026-12-23-str-comment-ls a: accepted
+split-and-condition-2026-12-23-str-concat-continuation a: accepted
+split-and-condition-2026-12-23-str-in-first-operand a: accepted
+split-and-condition-2026-12-23-str-in-second-operand a: accepted
+split-and-condition-2026-12-23-str-interp-multiline-hole a: accepted
+split-and-condition-2026-12-23-str-interp-nested-interp-verbatim a: accepted
+split-and-condition-2026-12-23-str-interp-nested-raw-in-raw a: accepted
+split-and-condition-2026-12-23-str-interp-nested-verbatim-in-hole a: accepted
+split-and-condition-2026-12-23-str-multi-comment a: accepted
+split-and-condition-2026-12-23-str-raw a: accepted
+split-and-condition-2026-12-23-str-raw-hash-lines a: accepted
+split-and-condition-2026-12-23-str-raw-in-operand-sameline-if a: accepted
+split-and-condition-2026-12-23-str-raw-in-second-operand a: accepted
+split-and-condition-2026-12-23-str-raw-interp a: accepted
+split-and-condition-2026-12-23-str-raw-interp-2dollar a: accepted
+split-and-condition-2026-12-23-str-raw-single-line a: accepted
+split-and-condition-2026-12-23-str-raw-tabs a: accepted
+split-and-condition-2026-12-23-str-raw-u8 a: accepted
+split-and-condition-2026-12-23-str-trailing-ws a: accepted
+split-and-condition-2026-12-23-str-two-strings-one-line a: accepted
+split-and-condition-2026-12-23-str-unbraced-body a: accepted
+split-and-condition-2026-12-23-str-unbraced-body-raw a: accepted
+split-and-condition-2026-12-23-str-verbatim a: accepted
+split-and-condition-2026-12-23-str-verbatim-as-first-token a: accepted
+split-and-condition-2026-12-23-str-verbatim-cr-inside a: accepted
+split-and-condition-2026-12-23-str-verbatim-crlf-inside a: accepted
+split-and-condition-2026-12-23-str-verbatim-ff-vt a: accepted
+split-and-condition-2026-12-23-str-verbatim-hash-lines a: accepted
+split-and-condition-2026-12-23-str-verbatim-interp a: accepted
+split-and-condition-2026-12-23-str-verbatim-interp-rev a: accepted
+split-and-condition-2026-12-23-str-verbatim-lf-in-crlf-file a: accepted
+split-and-condition-2026-12-23-str-verbatim-ls-ps-nel a: accepted
+split-and-condition-2026-12-23-str-verbatim-quotes a: accepted
+split-and-condition-2026-12-23-type-bitand-operand a: accepted
+split-and-condition-2026-12-23-type-const-default a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-false a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-first a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-is-pattern a: accepted
+split-and-condition-2026-12-23-type-const-isvar a: accepted
+split-and-condition-2026-12-23-type-const-local-and-field a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-local-and-field b: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-local-and-field c: accepted
+split-and-condition-2026-12-23-type-const-nameof a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-paren-inner a: accepted
+split-and-condition-2026-12-23-type-const-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-sizeof a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-string a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-const-third a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-both a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-class-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-class-true a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-first a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-conv-third a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-arg a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-both a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-cast a: accepted
+split-and-condition-2026-12-23-type-dynamic-compare a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-compare-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-first a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-is a: accepted
+split-and-condition-2026-12-23-type-dynamic-member a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-third a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-dynamic-userdef a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-generic-static-abstract a: accepted
+split-and-condition-2026-12-23-type-generic-static-abstract g: refused, unsupported-condition
+split-and-condition-2026-12-23-type-not-operand a: accepted
+split-and-condition-2026-12-23-type-nullable-coalesce a: accepted
+split-and-condition-2026-12-23-type-nullable-eq a: accepted
+split-and-condition-2026-12-23-type-nullable-gvod a: accepted
+split-and-condition-2026-12-23-type-nullable-is a: accepted
+split-and-condition-2026-12-23-type-paren-userdef-first a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-paren-userdef-second a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-switch-operand a: accepted
+split-and-condition-2026-12-23-type-throw-operand a: accepted
+split-and-condition-2026-12-23-type-throwing-operands a: accepted
+split-and-condition-2026-12-23-type-throwing-operands b: accepted
+split-and-condition-2026-12-23-type-userdef-and a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-userdef-and-conv a: refused, unsupported-condition
+split-and-condition-2026-12-23-type-volatile-prop-ref a: accepted
+split-and-condition-2026-12-23-type-volatile-prop-ref b: accepted
+split-and-condition-2026-12-23-type-volatile-prop-ref c: accepted
+split-and-condition-2026-12-23-type-xor-operand a: accepted

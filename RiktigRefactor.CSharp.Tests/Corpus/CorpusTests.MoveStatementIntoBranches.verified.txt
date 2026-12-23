@@ -1,0 +1,645 @@
+﻿move-statement-into-branches-2026-12-23-async-await-order a: accepted
+move-statement-into-branches-2026-12-23-basic-example a: accepted
+move-statement-into-branches-2026-12-23-cae-arg-comment-multiline a: accepted
+move-statement-into-branches-2026-12-23-cae-attr-default-lambda-one a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-await-ext a: accepted
+move-statement-into-branches-2026-12-23-cae-base-type-param a: accepted
+move-statement-into-branches-2026-12-23-cae-collection-expr a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-collection-init a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-cond-access a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-ctor a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-delegate-invoke a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-dict-init a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-explicit-passed a: accepted
+move-statement-into-branches-2026-12-23-cae-ext-getenumerator a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-ext-receiver a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-in-hole-multiline a: accepted
+move-statement-into-branches-2026-12-23-cae-in-hole-raw-multiline a: accepted
+move-statement-into-branches-2026-12-23-cae-indexer a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-interp-handler a: accepted
+move-statement-into-branches-2026-12-23-cae-lambda-default a: accepted
+move-statement-into-branches-2026-12-23-cae-localfn a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-member-name a: accepted
+move-statement-into-branches-2026-12-23-cae-multiline a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-named-reorder a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-nameof-self a: accepted
+move-statement-into-branches-2026-12-23-cae-nested-inside-compound a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-nested-multiline a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-one-copy-noreindent a: accepted
+move-statement-into-branches-2026-12-23-cae-other-param-multiline a: accepted
+move-statement-into-branches-2026-12-23-cae-query-one a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-return a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-second-line-single a: accepted
+move-statement-into-branches-2026-12-23-cae-singleline-in-compound a: accepted
+move-statement-into-branches-2026-12-23-cae-spacing a: accepted
+move-statement-into-branches-2026-12-23-cae-switch-expr-arm a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-target-new a: refused, caller-info
+move-statement-into-branches-2026-12-23-cae-trailing-ws a: accepted
+move-statement-into-branches-2026-12-23-cae-verbatim-arg a: accepted
+move-statement-into-branches-2026-12-23-cap-await-id a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-case-const a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-color-color a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-const-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-deconstruct-decl a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-cap-delegate-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-discard-deconstruct a: refused, no-symbol
+move-statement-into-branches-2026-12-23-cap-discard-deconstruct2 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-discard-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-discard-out a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-dynamic-console a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-dynamic-delegate a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-cap-dynamic-localfn a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-cap-elseif-header a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-elseif-header-deep a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-elseif-header-out a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-ext-this a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-foreach-var-conflict a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-cap-interp-hole a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-is-const a: accepted
+move-statement-into-branches-2026-12-23-cap-labeled-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-labeled-localfn a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-lambda-one-copy a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-local-field a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-localfn-generic a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-localfn-method a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-localfn-methodgroup a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-nameof-localfn a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-nameof-member a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-cap-nested-scope-ok a: accepted
+move-statement-into-branches-2026-12-23-cap-nint-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-outvar a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-patternvar-nested-if a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-patternvar-stmt a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-proppattern-const a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-switch-header-var a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-switchexpr-const a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-cap-type-vs-local-typeof a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-cap-var-local a: accepted
+move-statement-into-branches-2026-12-23-cmt-branch-brace-after-comment a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-cmt-branch-brace-same-line a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-cmt-branch-last-stmt-block-open a: accepted
+move-statement-into-branches-2026-12-23-cmt-branch-open-brace-line a: accepted
+move-statement-into-branches-2026-12-23-cmt-doc-comment-like a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-cmt-else-on-brace-line a: accepted
+move-statement-into-branches-2026-12-23-cmt-else-same-line-comment a: accepted
+move-statement-into-branches-2026-12-23-cmt-leading-block-multiline a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-cmt-leading-block-multiline2 a: accepted
+move-statement-into-branches-2026-12-23-cmt-leading-line-comments a: accepted
+move-statement-into-branches-2026-12-23-cmt-trailing-block-oneline a: accepted
+move-statement-into-branches-2026-12-23-cmt-trailing-block-open a: accepted
+move-statement-into-branches-2026-12-23-cur-case-label a: accepted
+move-statement-into-branches-2026-12-23-cur-case-label b: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-case-label c: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-chain-second-if a: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-chain-second-if b: accepted
+move-statement-into-branches-2026-12-23-cur-chain-second-if c: accepted
+move-statement-into-branches-2026-12-23-cur-probes a: accepted
+move-statement-into-branches-2026-12-23-cur-probes b: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes c: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes d: accepted
+move-statement-into-branches-2026-12-23-cur-probes e: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes g: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes h: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes i: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-probes j: refused, no-symbol
+move-statement-into-branches-2026-12-23-cur-stmt-in-lambda-expr a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-cur-stmt-in-lambda-expr b: refused, no-symbol
+move-statement-into-branches-2026-12-23-exception-filter-sees a: accepted
+move-statement-into-branches-2026-12-23-fz-000 a: accepted
+move-statement-into-branches-2026-12-23-fz-001 a: accepted
+move-statement-into-branches-2026-12-23-fz-002 a: accepted
+move-statement-into-branches-2026-12-23-fz-003 a: accepted
+move-statement-into-branches-2026-12-23-fz-004 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-005 a: accepted
+move-statement-into-branches-2026-12-23-fz-006 a: accepted
+move-statement-into-branches-2026-12-23-fz-007 a: accepted
+move-statement-into-branches-2026-12-23-fz-008 a: accepted
+move-statement-into-branches-2026-12-23-fz-009 a: accepted
+move-statement-into-branches-2026-12-23-fz-010 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-011 a: accepted
+move-statement-into-branches-2026-12-23-fz-012 a: accepted
+move-statement-into-branches-2026-12-23-fz-013 a: accepted
+move-statement-into-branches-2026-12-23-fz-014 a: accepted
+move-statement-into-branches-2026-12-23-fz-015 a: accepted
+move-statement-into-branches-2026-12-23-fz-016 a: accepted
+move-statement-into-branches-2026-12-23-fz-017 a: accepted
+move-statement-into-branches-2026-12-23-fz-018 a: accepted
+move-statement-into-branches-2026-12-23-fz-019 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-020 a: accepted
+move-statement-into-branches-2026-12-23-fz-021 a: accepted
+move-statement-into-branches-2026-12-23-fz-022 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-023 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-024 a: accepted
+move-statement-into-branches-2026-12-23-fz-025 a: accepted
+move-statement-into-branches-2026-12-23-fz-026 a: accepted
+move-statement-into-branches-2026-12-23-fz-027 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-028 a: accepted
+move-statement-into-branches-2026-12-23-fz-029 a: accepted
+move-statement-into-branches-2026-12-23-fz-030 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-031 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-032 a: accepted
+move-statement-into-branches-2026-12-23-fz-033 a: accepted
+move-statement-into-branches-2026-12-23-fz-034 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-035 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-036 a: accepted
+move-statement-into-branches-2026-12-23-fz-037 a: accepted
+move-statement-into-branches-2026-12-23-fz-038 a: accepted
+move-statement-into-branches-2026-12-23-fz-039 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-040 a: accepted
+move-statement-into-branches-2026-12-23-fz-041 a: accepted
+move-statement-into-branches-2026-12-23-fz-042 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-043 a: accepted
+move-statement-into-branches-2026-12-23-fz-044 a: accepted
+move-statement-into-branches-2026-12-23-fz-045 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-046 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-047 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-048 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-049 a: accepted
+move-statement-into-branches-2026-12-23-fz-050 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-051 a: accepted
+move-statement-into-branches-2026-12-23-fz-052 a: accepted
+move-statement-into-branches-2026-12-23-fz-053 a: accepted
+move-statement-into-branches-2026-12-23-fz-054 a: accepted
+move-statement-into-branches-2026-12-23-fz-055 a: accepted
+move-statement-into-branches-2026-12-23-fz-056 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-057 a: accepted
+move-statement-into-branches-2026-12-23-fz-058 a: accepted
+move-statement-into-branches-2026-12-23-fz-059 a: accepted
+move-statement-into-branches-2026-12-23-fz-060 a: accepted
+move-statement-into-branches-2026-12-23-fz-061 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-062 a: accepted
+move-statement-into-branches-2026-12-23-fz-063 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-064 a: accepted
+move-statement-into-branches-2026-12-23-fz-065 a: accepted
+move-statement-into-branches-2026-12-23-fz-066 a: accepted
+move-statement-into-branches-2026-12-23-fz-067 a: accepted
+move-statement-into-branches-2026-12-23-fz-068 a: accepted
+move-statement-into-branches-2026-12-23-fz-069 a: accepted
+move-statement-into-branches-2026-12-23-fz-070 a: accepted
+move-statement-into-branches-2026-12-23-fz-071 a: accepted
+move-statement-into-branches-2026-12-23-fz-072 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-073 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-074 a: accepted
+move-statement-into-branches-2026-12-23-fz-075 a: accepted
+move-statement-into-branches-2026-12-23-fz-076 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-077 a: accepted
+move-statement-into-branches-2026-12-23-fz-078 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-079 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-080 a: accepted
+move-statement-into-branches-2026-12-23-fz-081 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-082 a: accepted
+move-statement-into-branches-2026-12-23-fz-083 a: accepted
+move-statement-into-branches-2026-12-23-fz-084 a: accepted
+move-statement-into-branches-2026-12-23-fz-085 a: accepted
+move-statement-into-branches-2026-12-23-fz-086 a: accepted
+move-statement-into-branches-2026-12-23-fz-087 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-088 a: accepted
+move-statement-into-branches-2026-12-23-fz-089 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-090 a: accepted
+move-statement-into-branches-2026-12-23-fz-091 a: accepted
+move-statement-into-branches-2026-12-23-fz-092 a: accepted
+move-statement-into-branches-2026-12-23-fz-093 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-094 a: accepted
+move-statement-into-branches-2026-12-23-fz-095 a: accepted
+move-statement-into-branches-2026-12-23-fz-096 a: accepted
+move-statement-into-branches-2026-12-23-fz-097 a: accepted
+move-statement-into-branches-2026-12-23-fz-098 a: accepted
+move-statement-into-branches-2026-12-23-fz-099 a: accepted
+move-statement-into-branches-2026-12-23-fz-100 a: accepted
+move-statement-into-branches-2026-12-23-fz-101 a: accepted
+move-statement-into-branches-2026-12-23-fz-102 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-103 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-104 a: accepted
+move-statement-into-branches-2026-12-23-fz-105 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-106 a: accepted
+move-statement-into-branches-2026-12-23-fz-107 a: accepted
+move-statement-into-branches-2026-12-23-fz-108 a: accepted
+move-statement-into-branches-2026-12-23-fz-109 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-fz-110 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-111 a: accepted
+move-statement-into-branches-2026-12-23-fz-112 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-113 a: accepted
+move-statement-into-branches-2026-12-23-fz-114 a: accepted
+move-statement-into-branches-2026-12-23-fz-115 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-116 a: accepted
+move-statement-into-branches-2026-12-23-fz-117 a: accepted
+move-statement-into-branches-2026-12-23-fz-118 a: accepted
+move-statement-into-branches-2026-12-23-fz-119 a: accepted
+move-statement-into-branches-2026-12-23-fz-120 a: accepted
+move-statement-into-branches-2026-12-23-fz-121 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-122 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-123 a: accepted
+move-statement-into-branches-2026-12-23-fz-124 a: accepted
+move-statement-into-branches-2026-12-23-fz-125 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-126 a: accepted
+move-statement-into-branches-2026-12-23-fz-127 a: accepted
+move-statement-into-branches-2026-12-23-fz-128 a: accepted
+move-statement-into-branches-2026-12-23-fz-129 a: accepted
+move-statement-into-branches-2026-12-23-fz-130 a: accepted
+move-statement-into-branches-2026-12-23-fz-131 a: accepted
+move-statement-into-branches-2026-12-23-fz-132 a: accepted
+move-statement-into-branches-2026-12-23-fz-133 a: accepted
+move-statement-into-branches-2026-12-23-fz-134 a: accepted
+move-statement-into-branches-2026-12-23-fz-135 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-136 a: accepted
+move-statement-into-branches-2026-12-23-fz-137 a: accepted
+move-statement-into-branches-2026-12-23-fz-138 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-139 a: accepted
+move-statement-into-branches-2026-12-23-fz-140 a: accepted
+move-statement-into-branches-2026-12-23-fz-141 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-142 a: accepted
+move-statement-into-branches-2026-12-23-fz-143 a: accepted
+move-statement-into-branches-2026-12-23-fz-144 a: accepted
+move-statement-into-branches-2026-12-23-fz-145 a: accepted
+move-statement-into-branches-2026-12-23-fz-146 a: accepted
+move-statement-into-branches-2026-12-23-fz-147 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-148 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-149 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-150 a: accepted
+move-statement-into-branches-2026-12-23-fz-151 a: accepted
+move-statement-into-branches-2026-12-23-fz-152 a: accepted
+move-statement-into-branches-2026-12-23-fz-153 a: accepted
+move-statement-into-branches-2026-12-23-fz-154 a: accepted
+move-statement-into-branches-2026-12-23-fz-155 a: accepted
+move-statement-into-branches-2026-12-23-fz-156 a: accepted
+move-statement-into-branches-2026-12-23-fz-157 a: accepted
+move-statement-into-branches-2026-12-23-fz-158 a: accepted
+move-statement-into-branches-2026-12-23-fz-159 a: accepted
+move-statement-into-branches-2026-12-23-fz-160 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-fz-161 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-162 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-fz-163 a: accepted
+move-statement-into-branches-2026-12-23-fz-164 a: accepted
+move-statement-into-branches-2026-12-23-fz-165 a: accepted
+move-statement-into-branches-2026-12-23-fz-166 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-167 a: accepted
+move-statement-into-branches-2026-12-23-fz-168 a: accepted
+move-statement-into-branches-2026-12-23-fz-169 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-fz-170 a: accepted
+move-statement-into-branches-2026-12-23-fz-171 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-172 a: accepted
+move-statement-into-branches-2026-12-23-fz-173 a: accepted
+move-statement-into-branches-2026-12-23-fz-174 a: accepted
+move-statement-into-branches-2026-12-23-fz-175 a: accepted
+move-statement-into-branches-2026-12-23-fz-176 a: accepted
+move-statement-into-branches-2026-12-23-fz-177 a: accepted
+move-statement-into-branches-2026-12-23-fz-178 a: accepted
+move-statement-into-branches-2026-12-23-fz-179 a: accepted
+move-statement-into-branches-2026-12-23-fz-180 a: accepted
+move-statement-into-branches-2026-12-23-fz-181 a: accepted
+move-statement-into-branches-2026-12-23-fz-182 a: accepted
+move-statement-into-branches-2026-12-23-fz-183 a: accepted
+move-statement-into-branches-2026-12-23-fz-184 a: accepted
+move-statement-into-branches-2026-12-23-fz-185 a: accepted
+move-statement-into-branches-2026-12-23-fz-186 a: accepted
+move-statement-into-branches-2026-12-23-fz-187 a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-fz-188 a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-fz-189 a: accepted
+move-statement-into-branches-2026-12-23-fz-190 a: accepted
+move-statement-into-branches-2026-12-23-fz-191 a: accepted
+move-statement-into-branches-2026-12-23-fz-192 a: accepted
+move-statement-into-branches-2026-12-23-fz-193 a: accepted
+move-statement-into-branches-2026-12-23-fz-194 a: accepted
+move-statement-into-branches-2026-12-23-fz-195 a: accepted
+move-statement-into-branches-2026-12-23-fz-196 a: accepted
+move-statement-into-branches-2026-12-23-fz-197 a: accepted
+move-statement-into-branches-2026-12-23-fz-198 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-199 a: accepted
+move-statement-into-branches-2026-12-23-fz-200 a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-fz-201 a: accepted
+move-statement-into-branches-2026-12-23-fz-202 a: accepted
+move-statement-into-branches-2026-12-23-fz-203 a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-fz-204 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-205 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-206 a: accepted
+move-statement-into-branches-2026-12-23-fz-207 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-208 a: accepted
+move-statement-into-branches-2026-12-23-fz-209 a: accepted
+move-statement-into-branches-2026-12-23-fz-210 a: refused, caller-info
+move-statement-into-branches-2026-12-23-fz-211 a: accepted
+move-statement-into-branches-2026-12-23-fz-212 a: accepted
+move-statement-into-branches-2026-12-23-fz-213 a: accepted
+move-statement-into-branches-2026-12-23-fz-214 a: accepted
+move-statement-into-branches-2026-12-23-fz-215 a: accepted
+move-statement-into-branches-2026-12-23-fz-216 a: accepted
+move-statement-into-branches-2026-12-23-fz-217 a: accepted
+move-statement-into-branches-2026-12-23-fz-218 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-fz-219 a: accepted
+move-statement-into-branches-2026-12-23-generic-method-group a: accepted
+move-statement-into-branches-2026-12-23-goto-case-in-branch-stmt-break a: accepted
+move-statement-into-branches-2026-12-23-id-anon-method a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-anon-type a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-id-collection-expr-ienumerable a: accepted
+move-statement-into-branches-2026-12-23-id-collection-expr-span-const a: accepted
+move-statement-into-branches-2026-12-23-id-collection-expr-span-int a: accepted
+move-statement-into-branches-2026-12-23-id-conditional-lambda-await-none a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-id-delegate-ctor-lambda a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-empty-array a: accepted
+move-statement-into-branches-2026-12-23-id-event-lambda-one a: accepted
+move-statement-into-branches-2026-12-23-id-event-sub-unsub a: accepted
+move-statement-into-branches-2026-12-23-id-expr-tree a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-expr-tree-compile a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-func-ptr a: accepted
+move-statement-into-branches-2026-12-23-id-lambda a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-attr a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-capture-one a: accepted
+move-statement-into-branches-2026-12-23-id-lambda-default-param a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-collection-expr a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-initializer a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-interp a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-localfunc-call-arg a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-nested-block a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-switch-expr a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-in-with a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-lambda-one a: accepted
+move-statement-into-branches-2026-12-23-id-lazy-static-lambda-field a: accepted
+move-statement-into-branches-2026-12-23-id-localfn-in-block a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-localfn-static-in-block a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-method-group-generic a: accepted
+move-statement-into-branches-2026-12-23-id-method-group-outer-localfn a: accepted
+move-statement-into-branches-2026-12-23-id-method-group-static a: accepted
+move-statement-into-branches-2026-12-23-id-params-span a: accepted
+move-statement-into-branches-2026-12-23-id-query a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-query-identity-select a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-simple-lambda a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-static-lambda a: refused, method-identity-observable
+move-statement-into-branches-2026-12-23-id-string-literal a: accepted
+move-statement-into-branches-2026-12-23-id-typeof-boxed a: accepted
+move-statement-into-branches-2026-12-23-id-u8 a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-empty-last-line a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-last-multiline-stmt a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-last-raw-string-close a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-last-unbraced-if a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-nested-last a: accepted
+move-statement-into-branches-2026-12-23-ind-branch-switch-last a: accepted
+move-statement-into-branches-2026-12-23-ind-deindent-partial a: accepted
+move-statement-into-branches-2026-12-23-ind-deindent-tabs-mixed a: accepted
+move-statement-into-branches-2026-12-23-instance-base-call a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kind-await a: accepted
+move-statement-into-branches-2026-12-23-kind-await-foreach a: accepted
+move-statement-into-branches-2026-12-23-kind-block a: accepted
+move-statement-into-branches-2026-12-23-kind-block-shadow-conflict a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-kind-break-loop a: accepted
+move-statement-into-branches-2026-12-23-kind-break-switch a: accepted
+move-statement-into-branches-2026-12-23-kind-checked a: accepted
+move-statement-into-branches-2026-12-23-kind-checked-overflow a: accepted
+move-statement-into-branches-2026-12-23-kind-coalesce-assign a: accepted
+move-statement-into-branches-2026-12-23-kind-compound-prop a: accepted
+move-statement-into-branches-2026-12-23-kind-const-decl a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-continue-loop a: accepted
+move-statement-into-branches-2026-12-23-kind-deconstruct-assign a: accepted
+move-statement-into-branches-2026-12-23-kind-deconstruct-decl a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-deconstruct-mixed a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-def-assign-header a: accepted
+move-statement-into-branches-2026-12-23-kind-def-assign-one-leaves a: accepted
+move-statement-into-branches-2026-12-23-kind-do a: accepted
+move-statement-into-branches-2026-12-23-kind-dynamic-arg a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-kind-dynamic-stmt a: accepted
+move-statement-into-branches-2026-12-23-kind-empty a: accepted
+move-statement-into-branches-2026-12-23-kind-fixed a: accepted
+move-statement-into-branches-2026-12-23-kind-for a: accepted
+move-statement-into-branches-2026-12-23-kind-foreach a: accepted
+move-statement-into-branches-2026-12-23-kind-goto-back a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-kind-goto-case a: accepted
+move-statement-into-branches-2026-12-23-kind-goto-default a: accepted
+move-statement-into-branches-2026-12-23-kind-goto-label a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-kind-if a: accepted
+move-statement-into-branches-2026-12-23-kind-if-chain a: accepted
+move-statement-into-branches-2026-12-23-kind-if-with-pattern-var a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-if-with-pattern-var-used a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-in-then-def-assign a: accepted
+move-statement-into-branches-2026-12-23-kind-increment a: accepted
+move-statement-into-branches-2026-12-23-kind-interp a: accepted
+move-statement-into-branches-2026-12-23-kind-label-inside a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-kind-labeled a: refused, unsupported-construct
+move-statement-into-branches-2026-12-23-kind-local-decl a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-local-decl-unused a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-localfn a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-lock a: accepted
+move-statement-into-branches-2026-12-23-kind-new-expr a: accepted
+move-statement-into-branches-2026-12-23-kind-null-cond a: accepted
+move-statement-into-branches-2026-12-23-kind-nullable-flow a: accepted
+move-statement-into-branches-2026-12-23-kind-out-var a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-pattern-decl a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-ref-assign a: accepted
+move-statement-into-branches-2026-12-23-kind-rethrow a: accepted
+move-statement-into-branches-2026-12-23-kind-return-then-dead a: accepted
+move-statement-into-branches-2026-12-23-kind-return-value a: accepted
+move-statement-into-branches-2026-12-23-kind-return-void a: accepted
+move-statement-into-branches-2026-12-23-kind-stackalloc-expr a: accepted
+move-statement-into-branches-2026-12-23-kind-switch a: accepted
+move-statement-into-branches-2026-12-23-kind-switch-header-var a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-throw a: accepted
+move-statement-into-branches-2026-12-23-kind-try a: accepted
+move-statement-into-branches-2026-12-23-kind-unchecked-ctx a: accepted
+move-statement-into-branches-2026-12-23-kind-unsafe a: accepted
+move-statement-into-branches-2026-12-23-kind-using-decl a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-kind-using-stmt a: accepted
+move-statement-into-branches-2026-12-23-kind-volatile a: accepted
+move-statement-into-branches-2026-12-23-kind-while a: accepted
+move-statement-into-branches-2026-12-23-kind-while-header-var a: accepted
+move-statement-into-branches-2026-12-23-kind-yield-break a: accepted
+move-statement-into-branches-2026-12-23-kind-yield-in-try a: accepted
+move-statement-into-branches-2026-12-23-kind-yield-return a: accepted
+move-statement-into-branches-2026-12-23-kw-alias-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-await-localfn a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-cast-vs-paren a: accepted
+move-statement-into-branches-2026-12-23-kw-discard-foreach a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-kw-discard-lambda-one a: accepted
+move-statement-into-branches-2026-12-23-kw-discard-out-typed a: accepted
+move-statement-into-branches-2026-12-23-kw-discard-pattern a: accepted
+move-statement-into-branches-2026-12-23-kw-discard-single-lambda-one a: refused, would-introduce-errors
+move-statement-into-branches-2026-12-23-kw-discard-tuple-nested a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-field-local a: accepted
+move-statement-into-branches-2026-12-23-kw-generic-vs-compare a: accepted
+move-statement-into-branches-2026-12-23-kw-global-alias a: accepted
+move-statement-into-branches-2026-12-23-kw-nameof-delegate a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-nameof-dynamic a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-system-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-using-static-local a: refused, binding-would-change
+move-statement-into-branches-2026-12-23-kw-var-pattern a: refused, declaration-escapes
+move-statement-into-branches-2026-12-23-life-await-using-decl a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-await-using-labeled a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-await-using-leaving a: accepted
+move-statement-into-branches-2026-12-23-life-lock-fixed a: accepted
+move-statement-into-branches-2026-12-23-life-ref-local a: accepted
+move-statement-into-branches-2026-12-23-life-scoped-ref-struct a: accepted
+move-statement-into-branches-2026-12-23-life-stackalloc-span a: accepted
+move-statement-into-branches-2026-12-23-life-try-finally-around a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-discard-like a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-double-label a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-else-only a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-in-lambda a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-in-localfn a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-in-stmt a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-labeled a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-labeled2 a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-leaving-branch a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-nested-block a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-null a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-outer a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-ref-struct a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-struct a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-decl-switch-section a: accepted
+move-statement-into-branches-2026-12-23-life-using-decl-typed a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-labeled-else-return-stmt a: refused, disposal-would-move
+move-statement-into-branches-2026-12-23-life-using-stmt a: accepted
+move-statement-into-branches-2026-12-23-lock-reentrancy a: accepted
+move-statement-into-branches-2026-12-23-multi-file-partial a: accepted
+move-statement-into-branches-2026-12-23-nested-chain-in-then a: accepted
+move-statement-into-branches-2026-12-23-nl-all-one-line a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-nl-bom-like-nbsp a: accepted
+move-statement-into-branches-2026-12-23-nl-cr-only a: accepted
+move-statement-into-branches-2026-12-23-nl-eof-no-newline a: accepted
+move-statement-into-branches-2026-12-23-nl-eof-tight a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-nl-ff-vt a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-nl-mixed a: accepted
+move-statement-into-branches-2026-12-23-nl-u2028 a: accepted
+move-statement-into-branches-2026-12-23-nl-u2028-branch a: accepted
+move-statement-into-branches-2026-12-23-nl-u2028-comment a: accepted
+move-statement-into-branches-2026-12-23-out-ref-alias a: accepted
+move-statement-into-branches-2026-12-23-pos-after-inner-chain a: accepted
+move-statement-into-branches-2026-12-23-pos-branch-ends-checked-block a: accepted
+move-statement-into-branches-2026-12-23-pos-catch-finally a: accepted
+move-statement-into-branches-2026-12-23-pos-catch-finally b: accepted
+move-statement-into-branches-2026-12-23-pos-cursor-in-if-after-if a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-cursor-in-if-after-if b: accepted
+move-statement-into-branches-2026-12-23-pos-cursor-inside-nested a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-dangling-else a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-else-braced-inner-chain a: accepted
+move-statement-into-branches-2026-12-23-pos-else-checked a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-else-is-other-stmt a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-elseif-no-else a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-field-keyword a: accepted
+move-statement-into-branches-2026-12-23-pos-if-is-unbraced-body a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-instance a: accepted
+move-statement-into-branches-2026-12-23-pos-labeled-if a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-lambda-body a: accepted
+move-statement-into-branches-2026-12-23-pos-local-function a: accepted
+move-statement-into-branches-2026-12-23-pos-no-else a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-not-after-if a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-property-setter a: accepted
+move-statement-into-branches-2026-12-23-pos-struct-ctor a: accepted
+move-statement-into-branches-2026-12-23-pos-switch-section a: accepted
+move-statement-into-branches-2026-12-23-pos-switch-section-break a: accepted
+move-statement-into-branches-2026-12-23-pos-then-checked a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-pos-top-level a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-top-level b: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-top-level c: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-top-level d: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-top-level-await a: refused, no-symbol
+move-statement-into-branches-2026-12-23-pos-top-level-await b: refused, no-symbol
+move-statement-into-branches-2026-12-23-prop-side-effect-order a: accepted
+move-statement-into-branches-2026-12-23-reach-after-goto-label a: accepted
+move-statement-into-branches-2026-12-23-reach-all-leave a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-reach-backward-goto a: accepted
+move-statement-into-branches-2026-12-23-reach-block-return a: accepted
+move-statement-into-branches-2026-12-23-reach-checked-return a: accepted
+move-statement-into-branches-2026-12-23-reach-const-cond-dead-branch-completes a: accepted
+move-statement-into-branches-2026-12-23-reach-const-cond-false a: accepted
+move-statement-into-branches-2026-12-23-reach-const-cond-false-else-returns a: accepted
+move-statement-into-branches-2026-12-23-reach-const-cond-true a: accepted
+move-statement-into-branches-2026-12-23-reach-do-while-false-return a: accepted
+move-statement-into-branches-2026-12-23-reach-do-while-true-break a: accepted
+move-statement-into-branches-2026-12-23-reach-do-while-true-continue a: accepted
+move-statement-into-branches-2026-12-23-reach-doesnotreturn a: accepted
+move-statement-into-branches-2026-12-23-reach-elseif-mixed a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-reach-elseif-mixed2 a: accepted
+move-statement-into-branches-2026-12-23-reach-empty-stmt-after-return-unreach a: accepted
+move-statement-into-branches-2026-12-23-reach-env-exit-like a: accepted
+move-statement-into-branches-2026-12-23-reach-for-ever-break a: accepted
+move-statement-into-branches-2026-12-23-reach-for-true-nobreak a: accepted
+move-statement-into-branches-2026-12-23-reach-foreach-empty-return a: accepted
+move-statement-into-branches-2026-12-23-reach-foreach-return a: accepted
+move-statement-into-branches-2026-12-23-reach-goto-skip-return a: accepted
+move-statement-into-branches-2026-12-23-reach-goto-skip-unconditional a: accepted
+move-statement-into-branches-2026-12-23-reach-if-const-return a: accepted
+move-statement-into-branches-2026-12-23-reach-if-else-both-return a: accepted
+move-statement-into-branches-2026-12-23-reach-if-else-one-return a: accepted
+move-statement-into-branches-2026-12-23-reach-if-false-return a: accepted
+move-statement-into-branches-2026-12-23-reach-if-noelse-return a: accepted
+move-statement-into-branches-2026-12-23-reach-if-true-return a: accepted
+move-statement-into-branches-2026-12-23-reach-in-unreachable-code a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-reach-label-at-branch-end a: accepted
+move-statement-into-branches-2026-12-23-reach-labeled-loop-goto a: accepted
+move-statement-into-branches-2026-12-23-reach-lambda-last a: accepted
+move-statement-into-branches-2026-12-23-reach-localfn-last a: accepted
+move-statement-into-branches-2026-12-23-reach-lock-return a: accepted
+move-statement-into-branches-2026-12-23-reach-nested-ifelse-chain-leaves a: accepted
+move-statement-into-branches-2026-12-23-reach-return-then-label a: accepted
+move-statement-into-branches-2026-12-23-reach-stmt-unreachable a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-reach-switch-all-return-default a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-all-return-nodefault a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-bool-exhaustive a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-const-match a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-const-nomatch a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-default-break a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-enum-all a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-goto-case a: accepted
+move-statement-into-branches-2026-12-23-reach-switch-pattern-when a: accepted
+move-statement-into-branches-2026-12-23-reach-throw-expr a: accepted
+move-statement-into-branches-2026-12-23-reach-throw-stmt a: accepted
+move-statement-into-branches-2026-12-23-reach-try-catch-all-return a: accepted
+move-statement-into-branches-2026-12-23-reach-try-finally-plain a: accepted
+move-statement-into-branches-2026-12-23-reach-try-return-catch a: accepted
+move-statement-into-branches-2026-12-23-reach-try-return-finally a: accepted
+move-statement-into-branches-2026-12-23-reach-try-throw-catch-rethrow a: accepted
+move-statement-into-branches-2026-12-23-reach-unbraced-leaving-else a: accepted
+move-statement-into-branches-2026-12-23-reach-unbraced-leaving-then a: accepted
+move-statement-into-branches-2026-12-23-reach-unbraced-while-true-else a: refused, unsupported-if
+move-statement-into-branches-2026-12-23-reach-unbraced-while-true-else2 a: accepted
+move-statement-into-branches-2026-12-23-reach-unsafe-fixed-return a: accepted
+move-statement-into-branches-2026-12-23-reach-using-return a: accepted
+move-statement-into-branches-2026-12-23-reach-while-const-expr a: accepted
+move-statement-into-branches-2026-12-23-reach-while-const-field a: accepted
+move-statement-into-branches-2026-12-23-reach-while-false a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-break a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-continue-outer a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-goto-end a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-goto-out a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-inner-break a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-lambda-break a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-localfn-return a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-nested-while-break a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-nobreak a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-or a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-switch-break a: accepted
+move-statement-into-branches-2026-12-23-reach-while-true-try-break a: accepted
+move-statement-into-branches-2026-12-23-reach-yield-break a: accepted
+move-statement-into-branches-2026-12-23-shadow-lambda-local-one a: accepted
+move-statement-into-branches-2026-12-23-shadow-lambda-param-one a: accepted
+move-statement-into-branches-2026-12-23-static-ctor-order a: accepted
+move-statement-into-branches-2026-12-23-struct-this-mutation a: accepted
+move-statement-into-branches-2026-12-23-switch-section-using-decl a: accepted
+move-statement-into-branches-2026-12-23-triv-branch-ends-line-comment a: accepted
+move-statement-into-branches-2026-12-23-triv-branch-ends-with-directive a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-comment-before-stmt a: accepted
+move-statement-into-branches-2026-12-23-triv-crlf a: accepted
+move-statement-into-branches-2026-12-23-triv-deindent-chop a: accepted
+move-statement-into-branches-2026-12-23-triv-doc-region a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-empty-branches a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-empty-comment-branches a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-if-after-stmt a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-interp-multiline-hole a: accepted
+move-statement-into-branches-2026-12-23-triv-line-before-if a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-line-directive a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-line-span-outer a: accepted
+move-statement-into-branches-2026-12-23-triv-multiline-comment-in-stmt a: accepted
+move-statement-into-branches-2026-12-23-triv-nullable-directive a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-oneline-branch-comment a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-oneline-branches a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-pragma-in-branch a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-raw a: accepted
+move-statement-into-branches-2026-12-23-triv-raw-in-compound a: accepted
+move-statement-into-branches-2026-12-23-triv-raw-interp a: accepted
+move-statement-into-branches-2026-12-23-triv-region-between a: refused, preprocessor-region
+move-statement-into-branches-2026-12-23-triv-stmt-last-in-block-close a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-stmt-same-line-as-else a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-stmt-shares-line a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-stmt-trailing-comment a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-stmt-trailing-comment-oneline a: refused, unsupported-layout
+move-statement-into-branches-2026-12-23-triv-tabs a: accepted
+move-statement-into-branches-2026-12-23-triv-verbatim a: accepted
+move-statement-into-branches-2026-12-23-triv-verbatim-interp a: accepted
+move-statement-into-branches-2026-12-23-type-param-static-abstract a: refused, binding-would-change

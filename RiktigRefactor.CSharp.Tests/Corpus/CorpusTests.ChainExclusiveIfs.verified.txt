@@ -1,0 +1,806 @@
+﻿chain-exclusive-ifs-2026-12-23-alias-ext-await a: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-await2 a: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-await2 b: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-await2 c: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-await2 d: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-await2 e: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m15: accepted
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m19: accepted
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m20: accepted
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext-operators m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-enum m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-enum m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-enum m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-enum m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-int m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-ext14-nullable m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-foreach-bool m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-foreach-bool m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-foreach-bool m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m19: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m20: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m21: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m22: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m23: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m24: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-implicit-in m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m12: accepted
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m16: accepted
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m19: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m20: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m21: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m22: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-in-shapes m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-interp-handler m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-interp-handler m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-interp-handler m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-interp-handler m3: accepted
+chain-exclusive-ifs-2026-12-23-alias-interp-handler m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m13: accepted
+chain-exclusive-ifs-2026-12-23-alias-operator-in m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m16: accepted
+chain-exclusive-ifs-2026-12-23-alias-operator-in m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m19: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m20: accepted
+chain-exclusive-ifs-2026-12-23-alias-operator-in m21: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m22: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m23: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m24: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m25: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m26: accepted
+chain-exclusive-ifs-2026-12-23-alias-operator-in m27: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-bool m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-char m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-enum m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-enum m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-nullable m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-nullable m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-operator-in-string m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-outside m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-pointer2 m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-out-pointer2 m4: accepted
+chain-exclusive-ifs-2026-12-23-alias-out-pointer2 m8: accepted
+chain-exclusive-ifs-2026-12-23-alias-pattern-char m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pattern-char m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pattern-nint m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pattern-nint m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m7: accepted
+chain-exclusive-ifs-2026-12-23-alias-pointer m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-alias-pointer m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-baseline a: accepted
+chain-exclusive-ifs-2026-12-23-baseline b: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-cond-bool c0: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c4: accepted
+chain-exclusive-ifs-2026-12-23-cond-bool c5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c7: accepted
+chain-exclusive-ifs-2026-12-23-cond-bool c8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-bool c9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c0: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c13: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c14: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c15: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c16: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c17: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c18: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c19: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c20: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c21: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c22: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c23: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c24: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-int c8: accepted
+chain-exclusive-ifs-2026-12-23-cond-castv-int c9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c0: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-nint c9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c0: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c1: accepted
+chain-exclusive-ifs-2026-12-23-cond-castv-string c2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-cond-castv-string c9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-bool p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-bool p1: accepted
+chain-exclusive-ifs-2026-12-23-const-bool p2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-bool p3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-bool p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-bool p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-bool p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-bool p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-byte p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p2: accepted
+chain-exclusive-ifs-2026-12-23-const-byte p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-byte p4: accepted
+chain-exclusive-ifs-2026-12-23-const-byte p5: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-byte p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-byte p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p10: accepted
+chain-exclusive-ifs-2026-12-23-const-char p11: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p12: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p13: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p14: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p15: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p16: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p17: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p18: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p19: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-char p8: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-char p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p13: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p14: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p15: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p16: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p17: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p18: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p19: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p20: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p21: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p22: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p23: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p24: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p25: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p26: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p27: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p28: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p29: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p30: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p5: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p6: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p7: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-int p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-int p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-long p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-long p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-long p3: accepted
+chain-exclusive-ifs-2026-12-23-const-long p4: accepted
+chain-exclusive-ifs-2026-12-23-const-long p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-long p7: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-long p8: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-long p9: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nbool p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nbool p1: accepted
+chain-exclusive-ifs-2026-12-23-const-nbool p2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nbool p3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nbool p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nbool p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nbool p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nbool p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nbool p8: accepted
+chain-exclusive-ifs-2026-12-23-const-nbool p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nint p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p13: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nint p1: accepted
+chain-exclusive-ifs-2026-12-23-const-nint p2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-nint p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-nint p9: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-sbyte p0: accepted
+chain-exclusive-ifs-2026-12-23-const-sbyte p1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-sbyte p2: accepted
+chain-exclusive-ifs-2026-12-23-const-sbyte p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-sbyte p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-sbyte p5: accepted
+chain-exclusive-ifs-2026-12-23-const-sbyte p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-sbyte p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-short p0: accepted
+chain-exclusive-ifs-2026-12-23-const-short p1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-short p2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-short p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-short p4: accepted
+chain-exclusive-ifs-2026-12-23-const-short p5: accepted
+chain-exclusive-ifs-2026-12-23-const-string p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p10: accepted
+chain-exclusive-ifs-2026-12-23-const-string p11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p12: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p13: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p14: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p15: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p16: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p17: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p18: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p19: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p20: accepted
+chain-exclusive-ifs-2026-12-23-const-string p21: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p22: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p23: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p24: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p25: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p26: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p27: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p28: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p29: accepted
+chain-exclusive-ifs-2026-12-23-const-string p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p30: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p31: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p32: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p6: accepted
+chain-exclusive-ifs-2026-12-23-const-string p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-string p8: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-string p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-uint p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p11: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p12: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p13: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p1: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-uint p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-uint p4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p6: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-uint p7: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-uint p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-uint p9: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p5: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ulong p6: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-ulong p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-const-ulong p8: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ushort p0: accepted
+chain-exclusive-ifs-2026-12-23-const-ushort p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ushort p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ushort p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-const-ushort p4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-ctx-last-statement a: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-ctx-last-statement b: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-ctx-last-statement c: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-ctx-last-statement d: accepted
+chain-exclusive-ifs-2026-12-23-ctx-last-statement e: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members a: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members b: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members c: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members d: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members e: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members f: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members g: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members h: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members i: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members j: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members k: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members l: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members m: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members n: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members o: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members p: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members q: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members r: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members s: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members t: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members u: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members v: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members w: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members x: accepted
+chain-exclusive-ifs-2026-12-23-ctx-members y: accepted
+chain-exclusive-ifs-2026-12-23-ctx-partial-multi a: accepted
+chain-exclusive-ifs-2026-12-23-ctx-partial-multi b: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p0: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p10: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p11: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p12: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p13: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p14: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p15: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p16: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p17: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p18: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p19: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p20: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p21: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p22: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p2: accepted
+chain-exclusive-ifs-2026-12-23-enum-basic p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p4: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p5: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p6: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p7: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-basic p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-basic p9: accepted
+chain-exclusive-ifs-2026-12-23-enum-byte p0: accepted
+chain-exclusive-ifs-2026-12-23-enum-byte p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-byte p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-byte p3: accepted
+chain-exclusive-ifs-2026-12-23-enum-long p0: accepted
+chain-exclusive-ifs-2026-12-23-enum-long p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-long p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-lookalike a: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-lookalike b: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-lookalike c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-lookalike d: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-lookalike e: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-lookalike f: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-nested-generic p0: accepted
+chain-exclusive-ifs-2026-12-23-enum-nested-generic p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-nested-generic p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-nested-generic p3: accepted
+chain-exclusive-ifs-2026-12-23-enum-nullable p0: accepted
+chain-exclusive-ifs-2026-12-23-enum-nullable p1: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-nullable p2: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-nullable p3: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-nullable p4: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-nullable p5: accepted
+chain-exclusive-ifs-2026-12-23-enum-nullable p6: accepted
+chain-exclusive-ifs-2026-12-23-enum-nullable p7: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-nullable p8: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-nullable p9: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-enum-ulong p0: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-ulong p1: accepted
+chain-exclusive-ifs-2026-12-23-enum-ulong p2: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-ulong p3: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-enum-ulong p4: accepted
+chain-exclusive-ifs-2026-12-23-mut-closure m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m12: accepted
+chain-exclusive-ifs-2026-12-23-mut-closure m13: accepted
+chain-exclusive-ifs-2026-12-23-mut-closure m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m17: accepted
+chain-exclusive-ifs-2026-12-23-mut-closure m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-closure m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m15: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m19: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m20: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m21: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m22: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m23: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m24: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m25: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m26: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m27: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m28: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m29: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m30: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m31: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m32: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m33: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m34: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m35: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m36: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m37: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m38: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m39: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m40: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m41: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m42: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m43: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m44: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-direct m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-expression-tree a: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-expression-tree b: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m12: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m13: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m14: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m15: accepted
+chain-exclusive-ifs-2026-12-23-mut-query m16: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m17: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m18: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m19: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m1: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m20: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m10: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m11: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m1: accepted
+chain-exclusive-ifs-2026-12-23-mut-query2 m2: accepted
+chain-exclusive-ifs-2026-12-23-mut-query2 m3: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m4: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m5: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m6: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m7: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m8: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-query2 m9: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-string-content m0: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-string-content m2: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-string-content m6: accepted
+chain-exclusive-ifs-2026-12-23-op-extension-eq a: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-extension-eq b: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-extension-eq c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-extension-hijack a: accepted
+chain-exclusive-ifs-2026-12-23-op-extension-hijack b: accepted
+chain-exclusive-ifs-2026-12-23-op-extension-hijack c: accepted
+chain-exclusive-ifs-2026-12-23-op-other-types a: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types b: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types d: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types e: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types f: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types g: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types h: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types i: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types j: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-other-types k: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-user-types a: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-user-types b: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-user-types c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-op-user-types d: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-directives d0: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d10: accepted
+chain-exclusive-ifs-2026-12-23-st-directives d11: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d12: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-directives d13: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d14: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d15: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d16: accepted
+chain-exclusive-ifs-2026-12-23-st-directives d17: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d1: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d2: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d3: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d4: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d5: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d6: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d7: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-directives d8: accepted
+chain-exclusive-ifs-2026-12-23-st-directives d9: accepted
+chain-exclusive-ifs-2026-12-23-st-else a: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else b: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else c: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else d: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else e: accepted
+chain-exclusive-ifs-2026-12-23-st-else f: accepted
+chain-exclusive-ifs-2026-12-23-st-else g: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else h: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-else i: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs a: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs b: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs c: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs d: accepted
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs e: accepted
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs f: refused, not-exclusive
+chain-exclusive-ifs-2026-12-23-st-elseif-pairs g: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-embedded a: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded b: refused, no-symbol
+chain-exclusive-ifs-2026-12-23-st-embedded c: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded d: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded e: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded f: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded g: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded h: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded i: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded j: accepted
+chain-exclusive-ifs-2026-12-23-st-embedded k: refused, no-symbol
+chain-exclusive-ifs-2026-12-23-st-embedded l: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded m: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-embedded n: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded o: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded p: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-embedded q: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-leaving a: accepted
+chain-exclusive-ifs-2026-12-23-st-leaving b: accepted
+chain-exclusive-ifs-2026-12-23-st-leaving c: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-leaving d: accepted
+chain-exclusive-ifs-2026-12-23-st-leaving e: accepted
+chain-exclusive-ifs-2026-12-23-st-leaving f: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses a: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses b: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses d: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses e: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses f: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses g: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses h: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses i: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses j: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses k: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses l: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses m: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses n: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses o: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses p: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses q: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses r: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses s: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses t: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses u: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses w: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses x: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses y: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-nonv-clauses z: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-st-trivia a: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia b: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia c: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia d: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia e: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia f: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia g: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia h: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia i: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia j: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia k: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia l: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia m: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia n: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia o: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia p: refused, preprocessor-region
+chain-exclusive-ifs-2026-12-23-st-trivia2 a: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 b: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 c: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 l: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 m: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 n: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 o: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 p: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 q: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 r: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 s: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 t: accepted
+chain-exclusive-ifs-2026-12-23-st-trivia2 u: accepted
+chain-exclusive-ifs-2026-12-23-st-unbraced a: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced b: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced c: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced d: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced e: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced f: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced g: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced h: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced i: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced j: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced k: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced l: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced m: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced n: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced o: accepted
+chain-exclusive-ifs-2026-12-23-st-unbraced p: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-st-unbraced q: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-var-ext-this a: accepted
+chain-exclusive-ifs-2026-12-23-var-ext-this b: accepted
+chain-exclusive-ifs-2026-12-23-var-ext-this c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-ext-this d: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals a: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals b: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals c: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-locals d: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals e: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals f: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals g: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals h: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals i: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-locals j: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-locals k: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals l: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-locals m: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-locals n: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-members a: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members b: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members c: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members d: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members e: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members f: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members g: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members h: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-members i: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members j: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-members k: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members l: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members m: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members n: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members o: refused, unsupported-condition
+chain-exclusive-ifs-2026-12-23-var-kinds-members p: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-members q: accepted
+chain-exclusive-ifs-2026-12-23-var-kinds-ref a: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref b: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref c: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref d: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref e: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref f: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref g: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref h: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref i: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref j: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref k: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref l: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref m: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-kinds-ref n: refused, not-local-variable
+chain-exclusive-ifs-2026-12-23-var-toplevel a: refused, unsupported-if
+chain-exclusive-ifs-2026-12-23-var-toplevel b: refused, unsupported-if

@@ -1,0 +1,1636 @@
+﻿join-nested-ifs-2026-12-23-body-00 a: accepted
+join-nested-ifs-2026-12-23-body-00 b: accepted
+join-nested-ifs-2026-12-23-body-01 a: accepted
+join-nested-ifs-2026-12-23-body-01 b: accepted
+join-nested-ifs-2026-12-23-body-02 a: accepted
+join-nested-ifs-2026-12-23-body-02 b: accepted
+join-nested-ifs-2026-12-23-body-03 a: accepted
+join-nested-ifs-2026-12-23-body-03 b: accepted
+join-nested-ifs-2026-12-23-body-04 a: accepted
+join-nested-ifs-2026-12-23-body-04 b: accepted
+join-nested-ifs-2026-12-23-body-05 a: accepted
+join-nested-ifs-2026-12-23-body-05 b: accepted
+join-nested-ifs-2026-12-23-body-06 a: accepted
+join-nested-ifs-2026-12-23-body-06 b: accepted
+join-nested-ifs-2026-12-23-body-07 a: accepted
+join-nested-ifs-2026-12-23-body-07 b: accepted
+join-nested-ifs-2026-12-23-body-08 a: accepted
+join-nested-ifs-2026-12-23-body-08 b: accepted
+join-nested-ifs-2026-12-23-body-09 a: accepted
+join-nested-ifs-2026-12-23-body-09 b: accepted
+join-nested-ifs-2026-12-23-body-10 a: accepted
+join-nested-ifs-2026-12-23-body-10 b: accepted
+join-nested-ifs-2026-12-23-body-11 a: accepted
+join-nested-ifs-2026-12-23-body-11 b: accepted
+join-nested-ifs-2026-12-23-body-12 a: accepted
+join-nested-ifs-2026-12-23-body-12 b: accepted
+join-nested-ifs-2026-12-23-body-13 a: accepted
+join-nested-ifs-2026-12-23-body-13 b: accepted
+join-nested-ifs-2026-12-23-body-14 a: accepted
+join-nested-ifs-2026-12-23-body-14 b: accepted
+join-nested-ifs-2026-12-23-body-15 a: accepted
+join-nested-ifs-2026-12-23-body-15 b: accepted
+join-nested-ifs-2026-12-23-body-16 a: accepted
+join-nested-ifs-2026-12-23-body-16 b: accepted
+join-nested-ifs-2026-12-23-body-17 a: refused, unsupported-if
+join-nested-ifs-2026-12-23-body-17 b: accepted
+join-nested-ifs-2026-12-23-body-18 a: refused, unsupported-if
+join-nested-ifs-2026-12-23-body-18 b: accepted
+join-nested-ifs-2026-12-23-body-19 a: accepted
+join-nested-ifs-2026-12-23-body-19 b: accepted
+join-nested-ifs-2026-12-23-body-20 a: refused, unsupported-if
+join-nested-ifs-2026-12-23-body-20 b: accepted
+join-nested-ifs-2026-12-23-body-21 a: accepted
+join-nested-ifs-2026-12-23-body-21 b: accepted
+join-nested-ifs-2026-12-23-body-22 a: accepted
+join-nested-ifs-2026-12-23-body-22 b: accepted
+join-nested-ifs-2026-12-23-body-23 a: accepted
+join-nested-ifs-2026-12-23-body-23 b: accepted
+join-nested-ifs-2026-12-23-body-24 a: accepted
+join-nested-ifs-2026-12-23-body-24 b: accepted
+join-nested-ifs-2026-12-23-body-25 a: accepted
+join-nested-ifs-2026-12-23-body-25 b: accepted
+join-nested-ifs-2026-12-23-body-26 a: accepted
+join-nested-ifs-2026-12-23-body-26 b: accepted
+join-nested-ifs-2026-12-23-body-27 a: accepted
+join-nested-ifs-2026-12-23-body-27 b: accepted
+join-nested-ifs-2026-12-23-body-28 a: accepted
+join-nested-ifs-2026-12-23-body-28 b: accepted
+join-nested-ifs-2026-12-23-body-29 a: accepted
+join-nested-ifs-2026-12-23-body-29 b: accepted
+join-nested-ifs-2026-12-23-bom-crlf a: accepted
+join-nested-ifs-2026-12-23-bool-denormal b: accepted
+join-nested-ifs-2026-12-23-bool-denormal c: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-and-chain a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-array a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-array a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-array a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-array a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-call a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-call a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-call a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-call a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-captured a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cast a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cast a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cast a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cast a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cond a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cond a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cond a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-cond a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-eq-true a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-eq-true a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-eq-true a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-eq-true a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-in-param a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-inst-field a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-inst-field a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-inst-field a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-inst-field a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-is-true a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-is-true a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-is-true a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-is-true a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-local a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ne a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ne a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ne a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ne a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not-not a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not-not a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not-not a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-not-not a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-param a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-paren a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-prop a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-prop a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-prop a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-prop a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ref-local a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ro-field a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ro-field a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ro-field a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-ro-field a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-static-field a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-static-field a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-static-field a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-static-field a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-struct-field a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-struct-field a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-struct-field a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-struct-field a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-tuple a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-tuple a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-tuple a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-tuple a3: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-xor a0: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-xor a1: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-xor a2: accepted
+join-nested-ifs-2026-12-23-bool-denormal-right-xor a3: accepted
+join-nested-ifs-2026-12-23-cae-around-attr a: accepted
+join-nested-ifs-2026-12-23-cae-around-attr aw: accepted
+join-nested-ifs-2026-12-23-cae-around-await a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-base-call a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-collinit a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-cond-lambda a: accepted
+join-nested-ifs-2026-12-23-cae-around-cond-lambda aw: accepted
+join-nested-ifs-2026-12-23-cae-around-ctor a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-field-init a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-flush a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-hole a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-indexer a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-localcae a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-localfn a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-multiline a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-nested a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-oneline a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-oneline-nobrace a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-outer-generic a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-plain a: accepted
+join-nested-ifs-2026-12-23-cae-around-plain aw: accepted
+join-nested-ifs-2026-12-23-cae-around-query a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-receiver a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-switch-expr a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-throwifnull a: refused, caller-info
+join-nested-ifs-2026-12-23-cae-around-throwifnull aw: accepted
+join-nested-ifs-2026-12-23-cae-around-throwifnull b: refused, caller-info
+join-nested-ifs-2026-12-23-caller-other a: accepted
+join-nested-ifs-2026-12-23-caller-other b: accepted
+join-nested-ifs-2026-12-23-capture-anon-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-anon-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-anon-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-anon-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-anon-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-boxed-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-boxed-goto a: accepted
+join-nested-ifs-2026-12-23-capture-boxed-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-boxed-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-boxed-while-embedded a: accepted
+join-nested-ifs-2026-12-23-capture-expr-tree-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-expr-tree-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-expr-tree-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-expr-tree-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-expr-tree-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-in-arg-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-in-arg-goto a: accepted
+join-nested-ifs-2026-12-23-capture-in-arg-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-in-arg-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-in-arg-while-embedded a: accepted
+join-nested-ifs-2026-12-23-capture-in-cond a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-interp-lambda-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-interp-lambda-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-interp-lambda-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-interp-lambda-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-interp-lambda-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-write-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-write-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-write-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-write-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-lambda-write-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-localfn-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-localfn-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-localfn-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-localfn-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-localfn-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-method-group-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-method-group-goto a: accepted
+join-nested-ifs-2026-12-23-capture-method-group-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-method-group-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-method-group-while-embedded a: accepted
+join-nested-ifs-2026-12-23-capture-nested-lambda-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-nested-lambda-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-nested-lambda-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-nested-lambda-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-nested-lambda-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-none-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-none-goto a: accepted
+join-nested-ifs-2026-12-23-capture-none-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-none-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-none-while-embedded a: accepted
+join-nested-ifs-2026-12-23-capture-other-var a: accepted
+join-nested-ifs-2026-12-23-capture-outer-var a: accepted
+join-nested-ifs-2026-12-23-capture-pointer-for-block a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-pointer-goto a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-pointer-label-self a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-pointer-switch-goto-case a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-pointer-while-embedded a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-query-for-block a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-query-goto a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-query-label-self a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-query-switch-goto-case a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-query-while-embedded a: refused, captured-variable
+join-nested-ifs-2026-12-23-capture-ref-arg-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-ref-arg-goto a: accepted
+join-nested-ifs-2026-12-23-capture-ref-arg-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-ref-arg-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-ref-arg-while-embedded a: accepted
+join-nested-ifs-2026-12-23-capture-ref-field-for-block a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-field-goto a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-field-label-self a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-field-switch-goto-case a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-field-while-embedded a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-local-for-block a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-local-goto a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-local-label-self a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-local-switch-goto-case a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-ref-local-while-embedded a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-span-for-block a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-span-goto a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-span-label-self a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-span-switch-goto-case a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-span-while-embedded a: refused, ref-or-pointer-across-boundary
+join-nested-ifs-2026-12-23-capture-static-lambda-for-block a: accepted
+join-nested-ifs-2026-12-23-capture-static-lambda-goto a: accepted
+join-nested-ifs-2026-12-23-capture-static-lambda-label-self a: accepted
+join-nested-ifs-2026-12-23-capture-static-lambda-switch-goto-case a: accepted
+join-nested-ifs-2026-12-23-capture-static-lambda-while-embedded a: accepted
+join-nested-ifs-2026-12-23-const-00 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-00 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-00 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-01 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-01 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-01 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-02 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-02 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-02 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-03 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-03 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-03 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-04 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-04 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-04 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-05 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-05 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-05 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-06 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-06 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-06 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-07 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-07 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-07 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-08 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-08 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-08 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-09 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-09 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-09 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-10 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-10 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-10 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-11 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-11 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-11 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-12 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-12 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-12 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-13 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-13 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-13 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-14 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-14 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-14 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-15 a: accepted
+join-nested-ifs-2026-12-23-const-15 b: accepted
+join-nested-ifs-2026-12-23-const-15 c: accepted
+join-nested-ifs-2026-12-23-const-16 a: accepted
+join-nested-ifs-2026-12-23-const-16 b: accepted
+join-nested-ifs-2026-12-23-const-16 c: accepted
+join-nested-ifs-2026-12-23-const-17 a: accepted
+join-nested-ifs-2026-12-23-const-17 b: accepted
+join-nested-ifs-2026-12-23-const-17 c: accepted
+join-nested-ifs-2026-12-23-const-18 a: accepted
+join-nested-ifs-2026-12-23-const-18 b: accepted
+join-nested-ifs-2026-12-23-const-18 c: accepted
+join-nested-ifs-2026-12-23-const-19 a: accepted
+join-nested-ifs-2026-12-23-const-19 b: accepted
+join-nested-ifs-2026-12-23-const-19 c: accepted
+join-nested-ifs-2026-12-23-const-20 a: accepted
+join-nested-ifs-2026-12-23-const-20 b: accepted
+join-nested-ifs-2026-12-23-const-20 c: accepted
+join-nested-ifs-2026-12-23-const-21 a: accepted
+join-nested-ifs-2026-12-23-const-21 b: accepted
+join-nested-ifs-2026-12-23-const-21 c: accepted
+join-nested-ifs-2026-12-23-const-22 a: accepted
+join-nested-ifs-2026-12-23-const-22 b: accepted
+join-nested-ifs-2026-12-23-const-22 c: accepted
+join-nested-ifs-2026-12-23-const-23 a: accepted
+join-nested-ifs-2026-12-23-const-23 b: accepted
+join-nested-ifs-2026-12-23-const-23 c: accepted
+join-nested-ifs-2026-12-23-const-24 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-24 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-24 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-25 a: accepted
+join-nested-ifs-2026-12-23-const-25 b: accepted
+join-nested-ifs-2026-12-23-const-25 c: accepted
+join-nested-ifs-2026-12-23-const-26 a: accepted
+join-nested-ifs-2026-12-23-const-26 b: accepted
+join-nested-ifs-2026-12-23-const-26 c: accepted
+join-nested-ifs-2026-12-23-const-27 a: accepted
+join-nested-ifs-2026-12-23-const-27 b: accepted
+join-nested-ifs-2026-12-23-const-27 c: accepted
+join-nested-ifs-2026-12-23-const-28 a: accepted
+join-nested-ifs-2026-12-23-const-28 b: accepted
+join-nested-ifs-2026-12-23-const-28 c: accepted
+join-nested-ifs-2026-12-23-const-29 a: accepted
+join-nested-ifs-2026-12-23-const-29 b: accepted
+join-nested-ifs-2026-12-23-const-29 c: accepted
+join-nested-ifs-2026-12-23-const-30 a: accepted
+join-nested-ifs-2026-12-23-const-30 b: accepted
+join-nested-ifs-2026-12-23-const-30 c: accepted
+join-nested-ifs-2026-12-23-const-31 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-31 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-31 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-32 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-32 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-32 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-33 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-33 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-33 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-34 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-34 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-34 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-35 a: accepted
+join-nested-ifs-2026-12-23-const-35 b: accepted
+join-nested-ifs-2026-12-23-const-35 c: accepted
+join-nested-ifs-2026-12-23-const-36 a: accepted
+join-nested-ifs-2026-12-23-const-36 b: accepted
+join-nested-ifs-2026-12-23-const-36 c: accepted
+join-nested-ifs-2026-12-23-const-37 a: accepted
+join-nested-ifs-2026-12-23-const-37 b: accepted
+join-nested-ifs-2026-12-23-const-37 c: accepted
+join-nested-ifs-2026-12-23-const-38 a: accepted
+join-nested-ifs-2026-12-23-const-38 b: accepted
+join-nested-ifs-2026-12-23-const-38 c: accepted
+join-nested-ifs-2026-12-23-const-39 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-39 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-39 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-40 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-40 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-40 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-41 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-41 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-41 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-42 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-42 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-42 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-43 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-43 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-43 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-44 a: accepted
+join-nested-ifs-2026-12-23-const-44 b: accepted
+join-nested-ifs-2026-12-23-const-44 c: accepted
+join-nested-ifs-2026-12-23-const-45 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-45 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-45 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-46 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-46 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-46 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-47 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-47 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-47 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-48 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-48 b: refused, unsupported-condition
+join-nested-ifs-2026-12-23-const-48 c: refused, unsupported-condition
+join-nested-ifs-2026-12-23-ctx-accessor a: accepted
+join-nested-ifs-2026-12-23-ctx-accessor b: accepted
+join-nested-ifs-2026-12-23-ctx-async a: accepted
+join-nested-ifs-2026-12-23-ctx-async b: accepted
+join-nested-ifs-2026-12-23-ctx-async-iter a: accepted
+join-nested-ifs-2026-12-23-ctx-catch-finally a: accepted
+join-nested-ifs-2026-12-23-ctx-catch-finally b: accepted
+join-nested-ifs-2026-12-23-ctx-catch-finally c: accepted
+join-nested-ifs-2026-12-23-ctx-ctor a: accepted
+join-nested-ifs-2026-12-23-ctx-definite a: accepted
+join-nested-ifs-2026-12-23-ctx-definite b: accepted
+join-nested-ifs-2026-12-23-ctx-definite c: accepted
+join-nested-ifs-2026-12-23-ctx-else-if a: accepted
+join-nested-ifs-2026-12-23-ctx-else-if b: accepted
+join-nested-ifs-2026-12-23-ctx-else-if c: refused, unsupported-if
+join-nested-ifs-2026-12-23-ctx-else-if d: accepted
+join-nested-ifs-2026-12-23-ctx-enum-alias a: accepted
+join-nested-ifs-2026-12-23-ctx-enum-alias b: accepted
+join-nested-ifs-2026-12-23-ctx-generic a: accepted
+join-nested-ifs-2026-12-23-ctx-indexer-op a: accepted
+join-nested-ifs-2026-12-23-ctx-indexer-op b: accepted
+join-nested-ifs-2026-12-23-ctx-iterator a: accepted
+join-nested-ifs-2026-12-23-ctx-lambda-kinds a: accepted
+join-nested-ifs-2026-12-23-ctx-lambda-kinds b: accepted
+join-nested-ifs-2026-12-23-ctx-lambda-kinds c: accepted
+join-nested-ifs-2026-12-23-ctx-lambda-kinds d: accepted
+join-nested-ifs-2026-12-23-ctx-lambda-kinds e: accepted
+join-nested-ifs-2026-12-23-ctx-nullable-flow a: accepted
+join-nested-ifs-2026-12-23-ctx-nullable-flow b: accepted
+join-nested-ifs-2026-12-23-ctx-nullable-flow c: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed a: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed b: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed c: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed d: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed e: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed f: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed g: accepted
+join-nested-ifs-2026-12-23-ctx-out-typed h: refused, variable-scope
+join-nested-ifs-2026-12-23-ctx-out-typed i: accepted
+join-nested-ifs-2026-12-23-ctx-record-primary a: accepted
+join-nested-ifs-2026-12-23-ctx-record-primary b: accepted
+join-nested-ifs-2026-12-23-ctx-record-primary c: accepted
+join-nested-ifs-2026-12-23-ctx-static-ctor a: accepted
+join-nested-ifs-2026-12-23-ctx-struct-this a: accepted
+join-nested-ifs-2026-12-23-ctx-throws a: accepted
+join-nested-ifs-2026-12-23-ctx-triple a: accepted
+join-nested-ifs-2026-12-23-ctx-triple b: accepted
+join-nested-ifs-2026-12-23-ctx-triple c: accepted
+join-nested-ifs-2026-12-23-ctx-triple d: accepted
+join-nested-ifs-2026-12-23-ctx-triple e: accepted
+join-nested-ifs-2026-12-23-ctx-triple f: accepted
+join-nested-ifs-2026-12-23-ctx-unsafe-ptr a: accepted
+join-nested-ifs-2026-12-23-ctx-unsafe-ptr b: accepted
+join-nested-ifs-2026-12-23-ctx-volatile-prop a: accepted
+join-nested-ifs-2026-12-23-ctx-volatile-prop b: accepted
+join-nested-ifs-2026-12-23-directive-error-off-0 a: accepted
+join-nested-ifs-2026-12-23-directive-error-off-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-error-off-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-0 a: accepted
+join-nested-ifs-2026-12-23-directive-if-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-if-8 a: accepted
+join-nested-ifs-2026-12-23-directive-line-0 a: accepted
+join-nested-ifs-2026-12-23-directive-line-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-line-8 a: accepted
+join-nested-ifs-2026-12-23-directive-linehidden-0 a: accepted
+join-nested-ifs-2026-12-23-directive-linehidden-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linehidden-8 a: accepted
+join-nested-ifs-2026-12-23-directive-linespan-0 a: accepted
+join-nested-ifs-2026-12-23-directive-linespan-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-linespan-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-0 a: accepted
+join-nested-ifs-2026-12-23-directive-nullable-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-nullable-8 a: accepted
+join-nested-ifs-2026-12-23-directive-pragma-0 a: accepted
+join-nested-ifs-2026-12-23-directive-pragma-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-pragma-8 a: accepted
+join-nested-ifs-2026-12-23-directive-region-0 a: accepted
+join-nested-ifs-2026-12-23-directive-region-1 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-2 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-3 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-4 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-5 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-6 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-7 a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-directive-region-8 a: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-cr-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-cr-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-cr-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-cr-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-cr-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-cr-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-cr-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-cr-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-crlf-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-crlf-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-crlf-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-crlf-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-crlf-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-crlf-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-crlf-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-crlf-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-lf-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-lf-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-lf-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-lf-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-lf-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-lf-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-lf-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-lf-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-ls-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-ls-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-ls-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ls-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-ls-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-ls-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-ls-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-ls-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-mixed-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-mixed-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-mixed-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-mixed-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-mixed-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-mixed-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-mixed-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-mixed-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-nel-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-nel-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-nel-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-nel-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-nel-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-nel-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-nel-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-nel-5 a59: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a0: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a1: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a2: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a3: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a4: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a5: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a6: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a7: accepted
+join-nested-ifs-2026-12-23-layout-ps-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-0 a9: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a10: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a11: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a12: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a13: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a14: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a15: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a16: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a17: accepted
+join-nested-ifs-2026-12-23-layout-ps-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-1 a19: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a20: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a21: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a22: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-2 a23: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a24: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a25: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-2 a26: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-2 a27: accepted
+join-nested-ifs-2026-12-23-layout-ps-2 a28: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-2 a29: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a30: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a31: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a32: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a33: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a34: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a35: refused, unsupported-if
+join-nested-ifs-2026-12-23-layout-ps-3 a36: accepted
+join-nested-ifs-2026-12-23-layout-ps-3 a37: accepted
+join-nested-ifs-2026-12-23-layout-ps-3 a38: accepted
+join-nested-ifs-2026-12-23-layout-ps-3 a39: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a40: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a41: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a42: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a43: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a44: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a45: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a47: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a48: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a49: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a50: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a51: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a52: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a53: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a54: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a55: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a56: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a57: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a58: accepted
+join-nested-ifs-2026-12-23-layout-ps-5 a59: accepted
+join-nested-ifs-2026-12-23-multi-file-same a: accepted
+join-nested-ifs-2026-12-23-multi-file-same b: accepted
+join-nested-ifs-2026-12-23-nonbool-both-cast a: accepted
+join-nested-ifs-2026-12-23-nonbool-both-chain a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-both-chain2 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-both-inner a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-both a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-cast a: accepted
+join-nested-ifs-2026-12-23-nonbool-conv-eq a: accepted
+join-nested-ifs-2026-12-23-nonbool-conv-inner a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-operand a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-operand-outer a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-operand2 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-conv-outer a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-arg a: accepted
+join-nested-ifs-2026-12-23-nonbool-dyn-arg-static a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-call a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-cast a: accepted
+join-nested-ifs-2026-12-23-nonbool-dyn-eq a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-inner a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-is a: accepted
+join-nested-ifs-2026-12-23-nonbool-dyn-not a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-dyn-outer a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-nullable a: accepted
+join-nested-ifs-2026-12-23-nonbool-nullable-value a: accepted
+join-nested-ifs-2026-12-23-nonbool-nullable2 a: accepted
+join-nested-ifs-2026-12-23-nonbool-obj-unbox a: accepted
+join-nested-ifs-2026-12-23-nonbool-odd-cast a: accepted
+join-nested-ifs-2026-12-23-nonbool-odd-inner a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-odd-inner2 a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-tf-both a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-tf-chain a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-tf-inner a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-nonbool-tf-outer a: refused, unsupported-condition
+join-nested-ifs-2026-12-23-prec-and a: accepted
+join-nested-ifs-2026-12-23-prec-and b: accepted
+join-nested-ifs-2026-12-23-prec-and c: accepted
+join-nested-ifs-2026-12-23-prec-andassign a: accepted
+join-nested-ifs-2026-12-23-prec-andassign b: accepted
+join-nested-ifs-2026-12-23-prec-andassign c: accepted
+join-nested-ifs-2026-12-23-prec-andbit a: accepted
+join-nested-ifs-2026-12-23-prec-andbit b: accepted
+join-nested-ifs-2026-12-23-prec-andbit c: accepted
+join-nested-ifs-2026-12-23-prec-andor a: accepted
+join-nested-ifs-2026-12-23-prec-andor b: accepted
+join-nested-ifs-2026-12-23-prec-andor c: accepted
+join-nested-ifs-2026-12-23-prec-andparand a: accepted
+join-nested-ifs-2026-12-23-prec-andparand b: accepted
+join-nested-ifs-2026-12-23-prec-andparand c: accepted
+join-nested-ifs-2026-12-23-prec-ascoal a: accepted
+join-nested-ifs-2026-12-23-prec-ascoal b: accepted
+join-nested-ifs-2026-12-23-prec-ascoal c: accepted
+join-nested-ifs-2026-12-23-prec-asgcond a: accepted
+join-nested-ifs-2026-12-23-prec-asgcond b: accepted
+join-nested-ifs-2026-12-23-prec-asgcond c: accepted
+join-nested-ifs-2026-12-23-prec-assign a: accepted
+join-nested-ifs-2026-12-23-prec-assign b: accepted
+join-nested-ifs-2026-12-23-prec-assign c: accepted
+join-nested-ifs-2026-12-23-prec-bitand a: accepted
+join-nested-ifs-2026-12-23-prec-bitand b: accepted
+join-nested-ifs-2026-12-23-prec-bitand c: accepted
+join-nested-ifs-2026-12-23-prec-bitor a: accepted
+join-nested-ifs-2026-12-23-prec-bitor b: accepted
+join-nested-ifs-2026-12-23-prec-bitor c: accepted
+join-nested-ifs-2026-12-23-prec-cast a: accepted
+join-nested-ifs-2026-12-23-prec-cast b: accepted
+join-nested-ifs-2026-12-23-prec-cast c: accepted
+join-nested-ifs-2026-12-23-prec-chainassign a: accepted
+join-nested-ifs-2026-12-23-prec-chainassign b: accepted
+join-nested-ifs-2026-12-23-prec-chainassign c: accepted
+join-nested-ifs-2026-12-23-prec-checked a: accepted
+join-nested-ifs-2026-12-23-prec-checked b: accepted
+join-nested-ifs-2026-12-23-prec-checked c: accepted
+join-nested-ifs-2026-12-23-prec-coalassign a: accepted
+join-nested-ifs-2026-12-23-prec-coalassign b: accepted
+join-nested-ifs-2026-12-23-prec-coalassign c: accepted
+join-nested-ifs-2026-12-23-prec-coalcond a: accepted
+join-nested-ifs-2026-12-23-prec-coalcond b: accepted
+join-nested-ifs-2026-12-23-prec-coalcond c: accepted
+join-nested-ifs-2026-12-23-prec-coalesce a: accepted
+join-nested-ifs-2026-12-23-prec-coalesce b: accepted
+join-nested-ifs-2026-12-23-prec-coalesce c: accepted
+join-nested-ifs-2026-12-23-prec-coalthrow a: accepted
+join-nested-ifs-2026-12-23-prec-coalthrow b: accepted
+join-nested-ifs-2026-12-23-prec-coalthrow c: accepted
+join-nested-ifs-2026-12-23-prec-cond a: accepted
+join-nested-ifs-2026-12-23-prec-cond b: accepted
+join-nested-ifs-2026-12-23-prec-cond c: accepted
+join-nested-ifs-2026-12-23-prec-condaccess a: accepted
+join-nested-ifs-2026-12-23-prec-condaccess b: accepted
+join-nested-ifs-2026-12-23-prec-condaccess c: accepted
+join-nested-ifs-2026-12-23-prec-condaccesseq a: accepted
+join-nested-ifs-2026-12-23-prec-condaccesseq b: accepted
+join-nested-ifs-2026-12-23-prec-condaccesseq c: accepted
+join-nested-ifs-2026-12-23-prec-condcoal a: accepted
+join-nested-ifs-2026-12-23-prec-condcoal b: accepted
+join-nested-ifs-2026-12-23-prec-condcoal c: accepted
+join-nested-ifs-2026-12-23-prec-condcond a: accepted
+join-nested-ifs-2026-12-23-prec-condcond b: accepted
+join-nested-ifs-2026-12-23-prec-condcond c: accepted
+join-nested-ifs-2026-12-23-prec-condthrow a: accepted
+join-nested-ifs-2026-12-23-prec-condthrow b: accepted
+join-nested-ifs-2026-12-23-prec-condthrow c: accepted
+join-nested-ifs-2026-12-23-prec-default a: accepted
+join-nested-ifs-2026-12-23-prec-default b: accepted
+join-nested-ifs-2026-12-23-prec-default c: accepted
+join-nested-ifs-2026-12-23-prec-eq a: accepted
+join-nested-ifs-2026-12-23-prec-eq b: accepted
+join-nested-ifs-2026-12-23-prec-eq c: accepted
+join-nested-ifs-2026-12-23-prec-eqis a: accepted
+join-nested-ifs-2026-12-23-prec-eqis b: accepted
+join-nested-ifs-2026-12-23-prec-eqis c: accepted
+join-nested-ifs-2026-12-23-prec-generic a: accepted
+join-nested-ifs-2026-12-23-prec-generic b: accepted
+join-nested-ifs-2026-12-23-prec-generic c: accepted
+join-nested-ifs-2026-12-23-prec-incr a: accepted
+join-nested-ifs-2026-12-23-prec-incr b: accepted
+join-nested-ifs-2026-12-23-prec-incr c: accepted
+join-nested-ifs-2026-12-23-prec-isbool a: accepted
+join-nested-ifs-2026-12-23-prec-isbool b: accepted
+join-nested-ifs-2026-12-23-prec-isbool c: accepted
+join-nested-ifs-2026-12-23-prec-iscond a: accepted
+join-nested-ifs-2026-12-23-prec-iscond b: accepted
+join-nested-ifs-2026-12-23-prec-iscond c: accepted
+join-nested-ifs-2026-12-23-prec-isconst a: accepted
+join-nested-ifs-2026-12-23-prec-isconst b: accepted
+join-nested-ifs-2026-12-23-prec-isconst c: accepted
+join-nested-ifs-2026-12-23-prec-isdecl a: accepted
+join-nested-ifs-2026-12-23-prec-isdecl b: accepted
+join-nested-ifs-2026-12-23-prec-isdecl c: accepted
+join-nested-ifs-2026-12-23-prec-isnot a: accepted
+join-nested-ifs-2026-12-23-prec-isnot b: accepted
+join-nested-ifs-2026-12-23-prec-isnot c: accepted
+join-nested-ifs-2026-12-23-prec-isnotdecl a: accepted
+join-nested-ifs-2026-12-23-prec-isnotdecl b: accepted
+join-nested-ifs-2026-12-23-prec-isnotdecl c: accepted
+join-nested-ifs-2026-12-23-prec-isnullable a: accepted
+join-nested-ifs-2026-12-23-prec-isnullable b: accepted
+join-nested-ifs-2026-12-23-prec-isnullable c: accepted
+join-nested-ifs-2026-12-23-prec-isor a: accepted
+join-nested-ifs-2026-12-23-prec-isor b: accepted
+join-nested-ifs-2026-12-23-prec-isor c: accepted
+join-nested-ifs-2026-12-23-prec-isprop a: accepted
+join-nested-ifs-2026-12-23-prec-isprop b: accepted
+join-nested-ifs-2026-12-23-prec-isprop c: accepted
+join-nested-ifs-2026-12-23-prec-isrel a: accepted
+join-nested-ifs-2026-12-23-prec-isrel b: accepted
+join-nested-ifs-2026-12-23-prec-isrel c: accepted
+join-nested-ifs-2026-12-23-prec-isvar a: accepted
+join-nested-ifs-2026-12-23-prec-isvar b: accepted
+join-nested-ifs-2026-12-23-prec-isvar c: accepted
+join-nested-ifs-2026-12-23-prec-lambda a: accepted
+join-nested-ifs-2026-12-23-prec-lambda b: accepted
+join-nested-ifs-2026-12-23-prec-lambda c: accepted
+join-nested-ifs-2026-12-23-prec-list a: accepted
+join-nested-ifs-2026-12-23-prec-list b: accepted
+join-nested-ifs-2026-12-23-prec-list c: accepted
+join-nested-ifs-2026-12-23-prec-misc a: accepted
+join-nested-ifs-2026-12-23-prec-misc b: accepted
+join-nested-ifs-2026-12-23-prec-misc c: accepted
+join-nested-ifs-2026-12-23-prec-misc d: accepted
+join-nested-ifs-2026-12-23-prec-misc e: accepted
+join-nested-ifs-2026-12-23-prec-misc f: accepted
+join-nested-ifs-2026-12-23-prec-ne a: accepted
+join-nested-ifs-2026-12-23-prec-ne b: accepted
+join-nested-ifs-2026-12-23-prec-ne c: accepted
+join-nested-ifs-2026-12-23-prec-not a: accepted
+join-nested-ifs-2026-12-23-prec-not b: accepted
+join-nested-ifs-2026-12-23-prec-not c: accepted
+join-nested-ifs-2026-12-23-prec-npeq a: accepted
+join-nested-ifs-2026-12-23-prec-npeq b: accepted
+join-nested-ifs-2026-12-23-prec-npeq c: accepted
+join-nested-ifs-2026-12-23-prec-npis a: accepted
+join-nested-ifs-2026-12-23-prec-npis b: accepted
+join-nested-ifs-2026-12-23-prec-npis c: accepted
+join-nested-ifs-2026-12-23-prec-nullcoalnested a: accepted
+join-nested-ifs-2026-12-23-prec-nullcoalnested b: accepted
+join-nested-ifs-2026-12-23-prec-nullcoalnested c: accepted
+join-nested-ifs-2026-12-23-prec-or a: accepted
+join-nested-ifs-2026-12-23-prec-or b: accepted
+join-nested-ifs-2026-12-23-prec-or c: accepted
+join-nested-ifs-2026-12-23-prec-orand a: accepted
+join-nested-ifs-2026-12-23-prec-orand b: accepted
+join-nested-ifs-2026-12-23-prec-orand c: accepted
+join-nested-ifs-2026-12-23-prec-orassign a: accepted
+join-nested-ifs-2026-12-23-prec-orassign b: accepted
+join-nested-ifs-2026-12-23-prec-orassign c: accepted
+join-nested-ifs-2026-12-23-prec-outvar a: accepted
+join-nested-ifs-2026-12-23-prec-outvar b: accepted
+join-nested-ifs-2026-12-23-prec-outvar c: accepted
+join-nested-ifs-2026-12-23-prec-parand a: accepted
+join-nested-ifs-2026-12-23-prec-parand b: accepted
+join-nested-ifs-2026-12-23-prec-parand c: accepted
+join-nested-ifs-2026-12-23-prec-paror a: accepted
+join-nested-ifs-2026-12-23-prec-paror b: accepted
+join-nested-ifs-2026-12-23-prec-paror c: accepted
+join-nested-ifs-2026-12-23-prec-query a: accepted
+join-nested-ifs-2026-12-23-prec-query b: accepted
+join-nested-ifs-2026-12-23-prec-query c: accepted
+join-nested-ifs-2026-12-23-prec-refcond a: accepted
+join-nested-ifs-2026-12-23-prec-refcond b: accepted
+join-nested-ifs-2026-12-23-prec-refcond c: accepted
+join-nested-ifs-2026-12-23-prec-suppress a: accepted
+join-nested-ifs-2026-12-23-prec-suppress b: accepted
+join-nested-ifs-2026-12-23-prec-suppress c: accepted
+join-nested-ifs-2026-12-23-prec-switch a: accepted
+join-nested-ifs-2026-12-23-prec-switch b: accepted
+join-nested-ifs-2026-12-23-prec-switch c: accepted
+join-nested-ifs-2026-12-23-prec-tuple a: accepted
+join-nested-ifs-2026-12-23-prec-tuple b: accepted
+join-nested-ifs-2026-12-23-prec-tuple c: accepted
+join-nested-ifs-2026-12-23-prec-tupleeq a: accepted
+join-nested-ifs-2026-12-23-prec-tupleeq b: accepted
+join-nested-ifs-2026-12-23-prec-tupleeq c: accepted
+join-nested-ifs-2026-12-23-prec-typeof a: accepted
+join-nested-ifs-2026-12-23-prec-typeof b: accepted
+join-nested-ifs-2026-12-23-prec-typeof c: accepted
+join-nested-ifs-2026-12-23-prec-unaryminus a: accepted
+join-nested-ifs-2026-12-23-prec-unaryminus b: accepted
+join-nested-ifs-2026-12-23-prec-unaryminus c: accepted
+join-nested-ifs-2026-12-23-prec-xor a: accepted
+join-nested-ifs-2026-12-23-prec-xor b: accepted
+join-nested-ifs-2026-12-23-prec-xor c: accepted
+join-nested-ifs-2026-12-23-prec-xorassign a: accepted
+join-nested-ifs-2026-12-23-prec-xorassign b: accepted
+join-nested-ifs-2026-12-23-prec-xorassign c: accepted
+join-nested-ifs-2026-12-23-scope-anon a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-assign-before a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-at-ident a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-base-field a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-decl-lrm a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-decl-shy a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-decl-zwj a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-decl-zwnj a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-lrm a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-shy a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-zwj a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-cf-zwnj a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-color-color a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-comment-mention a: accepted
+join-nested-ifs-2026-12-23-scope-const-pattern a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-decon a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-decon-var a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-embedded-using a: accepted
+join-nested-ifs-2026-12-23-scope-embedded-while a: accepted
+join-nested-ifs-2026-12-23-scope-empty-struct a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-empty-struct-ns a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-enclosing-else a: accepted
+join-nested-ifs-2026-12-23-scope-field-assign a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-hole-assign a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-hole-raw a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-ifdef-active a: accepted
+join-nested-ifs-2026-12-23-scope-ifdef-else a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-scope-ifdef-inactive a: refused, preprocessor-region
+join-nested-ifs-2026-12-23-scope-kw-add a: accepted
+join-nested-ifs-2026-12-23-scope-kw-add b: accepted
+join-nested-ifs-2026-12-23-scope-kw-alias a: accepted
+join-nested-ifs-2026-12-23-scope-kw-alias b: accepted
+join-nested-ifs-2026-12-23-scope-kw-allows a: accepted
+join-nested-ifs-2026-12-23-scope-kw-allows b: accepted
+join-nested-ifs-2026-12-23-scope-kw-and a: accepted
+join-nested-ifs-2026-12-23-scope-kw-and b: accepted
+join-nested-ifs-2026-12-23-scope-kw-args a: accepted
+join-nested-ifs-2026-12-23-scope-kw-args b: accepted
+join-nested-ifs-2026-12-23-scope-kw-async a: accepted
+join-nested-ifs-2026-12-23-scope-kw-async b: accepted
+join-nested-ifs-2026-12-23-scope-kw-await a: accepted
+join-nested-ifs-2026-12-23-scope-kw-await b: accepted
+join-nested-ifs-2026-12-23-scope-kw-dynamic a: accepted
+join-nested-ifs-2026-12-23-scope-kw-dynamic b: accepted
+join-nested-ifs-2026-12-23-scope-kw-extension a: accepted
+join-nested-ifs-2026-12-23-scope-kw-extension b: accepted
+join-nested-ifs-2026-12-23-scope-kw-field a: accepted
+join-nested-ifs-2026-12-23-scope-kw-field b: accepted
+join-nested-ifs-2026-12-23-scope-kw-file a: accepted
+join-nested-ifs-2026-12-23-scope-kw-file b: accepted
+join-nested-ifs-2026-12-23-scope-kw-from a: accepted
+join-nested-ifs-2026-12-23-scope-kw-from b: accepted
+join-nested-ifs-2026-12-23-scope-kw-get a: accepted
+join-nested-ifs-2026-12-23-scope-kw-get b: accepted
+join-nested-ifs-2026-12-23-scope-kw-global a: accepted
+join-nested-ifs-2026-12-23-scope-kw-global b: accepted
+join-nested-ifs-2026-12-23-scope-kw-init a: accepted
+join-nested-ifs-2026-12-23-scope-kw-init b: accepted
+join-nested-ifs-2026-12-23-scope-kw-let a: accepted
+join-nested-ifs-2026-12-23-scope-kw-let b: accepted
+join-nested-ifs-2026-12-23-scope-kw-managed a: accepted
+join-nested-ifs-2026-12-23-scope-kw-managed b: accepted
+join-nested-ifs-2026-12-23-scope-kw-nameof a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-kw-nameof b: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-kw-not a: accepted
+join-nested-ifs-2026-12-23-scope-kw-not b: accepted
+join-nested-ifs-2026-12-23-scope-kw-notnull a: accepted
+join-nested-ifs-2026-12-23-scope-kw-notnull b: accepted
+join-nested-ifs-2026-12-23-scope-kw-on a: accepted
+join-nested-ifs-2026-12-23-scope-kw-on b: accepted
+join-nested-ifs-2026-12-23-scope-kw-or a: accepted
+join-nested-ifs-2026-12-23-scope-kw-or b: accepted
+join-nested-ifs-2026-12-23-scope-kw-partial a: accepted
+join-nested-ifs-2026-12-23-scope-kw-partial b: accepted
+join-nested-ifs-2026-12-23-scope-kw-record a: accepted
+join-nested-ifs-2026-12-23-scope-kw-record b: accepted
+join-nested-ifs-2026-12-23-scope-kw-remove a: accepted
+join-nested-ifs-2026-12-23-scope-kw-remove b: accepted
+join-nested-ifs-2026-12-23-scope-kw-required a: accepted
+join-nested-ifs-2026-12-23-scope-kw-required b: accepted
+join-nested-ifs-2026-12-23-scope-kw-scoped a: accepted
+join-nested-ifs-2026-12-23-scope-kw-scoped b: accepted
+join-nested-ifs-2026-12-23-scope-kw-select a: accepted
+join-nested-ifs-2026-12-23-scope-kw-select b: accepted
+join-nested-ifs-2026-12-23-scope-kw-set a: accepted
+join-nested-ifs-2026-12-23-scope-kw-set b: accepted
+join-nested-ifs-2026-12-23-scope-kw-unmanaged a: accepted
+join-nested-ifs-2026-12-23-scope-kw-unmanaged b: accepted
+join-nested-ifs-2026-12-23-scope-kw-value a: accepted
+join-nested-ifs-2026-12-23-scope-kw-var a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-kw-var b: accepted
+join-nested-ifs-2026-12-23-scope-kw-when a: accepted
+join-nested-ifs-2026-12-23-scope-kw-when b: accepted
+join-nested-ifs-2026-12-23-scope-kw-where a: accepted
+join-nested-ifs-2026-12-23-scope-kw-where b: accepted
+join-nested-ifs-2026-12-23-scope-kw-with a: accepted
+join-nested-ifs-2026-12-23-scope-kw-with b: accepted
+join-nested-ifs-2026-12-23-scope-kw-yield a: accepted
+join-nested-ifs-2026-12-23-scope-kw-yield b: accepted
+join-nested-ifs-2026-12-23-scope-label a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-label-goto a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-lambda-after a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-lambda-before a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-lambda-param a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-lambda-shadow a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-catch a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-decl a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-for a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-foreach a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-if-block a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-lambda-local a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-lambda-shadow a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-localfn-param a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-query a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-static-localfn a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-later-using a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-localfn-after a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-localfn-before a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-localfn-shadow a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-named-arg a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-nameof a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-nameof-member a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-nfc a: accepted
+join-nested-ifs-2026-12-23-scope-obj-init a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-out-arg a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-outer-class a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-param-shadow a: accepted
+join-nested-ifs-2026-12-23-scope-prop a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-prop-pattern a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-sibling-block a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-case-when a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-earlier-section a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-label-goto a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-later-section a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-other-decl a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-switch-same-section a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-this-x a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-toplevel-args a: accepted
+join-nested-ifs-2026-12-23-scope-toplevel-class-uses a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-toplevel-localfn a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-toplevel-other-file a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-toplevel-using-static a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-type-name-int a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-type-param a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-unicode-ident a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-unreachable a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-unreachable-if a: refused, variable-scope
+join-nested-ifs-2026-12-23-scope-using-static a: refused, variable-scope
+join-nested-ifs-2026-12-23-text-cae-attr a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-attr-lambda a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-base-generic a0: accepted
+join-nested-ifs-2026-12-23-text-cae-base-generic a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-collexpr a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-collinit a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-comment-in-arg a0: accepted
+join-nested-ifs-2026-12-23-text-cae-comment-in-arg a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-ext a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-ext a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-ext a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-ext a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a2: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-flush a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-lambda a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-lambda a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-lambda a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-lambda a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-or a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-or a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-or a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-inner-or a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-outer a0: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-outer a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-outer a1: accepted
+join-nested-ifs-2026-12-23-text-cae-cond-outer a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-condaccess a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-ctor a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-ctor-targettyped a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-decon-ext a0: accepted
+join-nested-ifs-2026-12-23-text-cae-decon-ext a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-delegate a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-dynamic a0: accepted
+join-nested-ifs-2026-12-23-text-cae-dynamic a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-ext-block a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-foreach-ext a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-handler a0: accepted
+join-nested-ifs-2026-12-23-text-cae-handler a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-handler-whole a0: accepted
+join-nested-ifs-2026-12-23-text-cae-handler-whole a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a0: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a1: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a2: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a3: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a4: accepted
+join-nested-ifs-2026-12-23-text-cae-in-hole a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-nested-if a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a0: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a1: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a2: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a3: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a4: accepted
+join-nested-ifs-2026-12-23-text-cae-in-raw-hole a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a0: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a1: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a2: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a3: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a4: accepted
+join-nested-ifs-2026-12-23-text-cae-in-verbatim-hole a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-in-while a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-indexer a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-lambda a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-lambda a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-lambda a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-lambda a3: accepted
+join-nested-ifs-2026-12-23-text-cae-lambda a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-lambda a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-lambda-default a0: accepted
+join-nested-ifs-2026-12-23-text-cae-lambda-default a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-localfn a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline a3: accepted
+join-nested-ifs-2026-12-23-text-cae-multiline a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-multiline a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a3: accepted
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-multiline-flushcont a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-named a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-nested-call a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-oneline a0: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a1: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a2: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a3: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a4: accepted
+join-nested-ifs-2026-12-23-text-cae-oneline a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-params a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-query a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-raw-arg a0: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a1: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a2: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a3: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a4: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a3: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-raw-arg-cont a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver a3: accepted
+join-nested-ifs-2026-12-23-text-cae-receiver a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-receiver a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver2 a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver2 a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver2 a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-receiver2 a3: accepted
+join-nested-ifs-2026-12-23-text-cae-receiver2 a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-receiver2 a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a0: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a1: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a2: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a3: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a4: accepted
+join-nested-ifs-2026-12-23-text-cae-tab-in-arg a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-throwifneg a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-throwifnull a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-throwifnull a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-throwifnull a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-throwifnull a3: accepted
+join-nested-ifs-2026-12-23-text-cae-throwifnull a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-throwifnull a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-using-dispose a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-using-dispose a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a0: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a0w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a1: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a1w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a2: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a2w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a3: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a4: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg a4w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a0: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a1: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a2: refused, caller-info
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a3: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a3w: accepted
+join-nested-ifs-2026-12-23-text-cae-verbatim-arg-cont a4: refused, caller-info
+join-nested-ifs-2026-12-23-text-str-char-quote a0: accepted
+join-nested-ifs-2026-12-23-text-str-char-quote a1: accepted
+join-nested-ifs-2026-12-23-text-str-char-quote a2: accepted
+join-nested-ifs-2026-12-23-text-str-char-quote a3: accepted
+join-nested-ifs-2026-12-23-text-str-char-quote a4: accepted
+join-nested-ifs-2026-12-23-text-str-comment-in-string a0: accepted
+join-nested-ifs-2026-12-23-text-str-comment-in-string a1: accepted
+join-nested-ifs-2026-12-23-text-str-comment-in-string a2: accepted
+join-nested-ifs-2026-12-23-text-str-comment-in-string a3: accepted
+join-nested-ifs-2026-12-23-text-str-comment-in-string a4: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-raw a0: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-raw a0w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-raw a1: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-raw a1w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a0: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a0w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a1: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a1w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a2: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a2w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a3: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim a3w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a0: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a0w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a1: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a1w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a2: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a2w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a3: accepted
+join-nested-ifs-2026-12-23-text-str-cond-inner-verbatim-or a3w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a0: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a0w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a1: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a1w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a2: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a2w: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a3: accepted
+join-nested-ifs-2026-12-23-text-str-cond-outer-verbatim a3w: accepted
+join-nested-ifs-2026-12-23-text-str-escaped-quotes a0: accepted
+join-nested-ifs-2026-12-23-text-str-escaped-quotes a1: accepted
+join-nested-ifs-2026-12-23-text-str-escaped-quotes a2: accepted
+join-nested-ifs-2026-12-23-text-str-escaped-quotes a3: accepted
+join-nested-ifs-2026-12-23-text-str-escaped-quotes a4: accepted
+join-nested-ifs-2026-12-23-text-str-format-spec a0: accepted
+join-nested-ifs-2026-12-23-text-str-format-spec a1: accepted
+join-nested-ifs-2026-12-23-text-str-format-spec a2: accepted
+join-nested-ifs-2026-12-23-text-str-format-spec a3: accepted
+join-nested-ifs-2026-12-23-text-str-format-spec a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-deep a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-deep a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-deep a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-deep a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-deep a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-lambda-in-hole a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-lambda-in-hole a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-lambda-in-hole a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-lambda-in-hole a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-lambda-in-hole a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-raw-in-hole a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-raw-in-hole a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-raw-in-hole a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-raw-in-hole a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-raw-in-hole a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole2 a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole2 a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole2 a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole2 a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-hole2 a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-raw-hole a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-raw-hole a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-raw-hole a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-raw-hole a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-raw-hole a4: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-verbatim-hole a0: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-verbatim-hole a1: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-verbatim-hole a2: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-verbatim-hole a3: accepted
+join-nested-ifs-2026-12-23-text-str-nested-verbatim-in-verbatim-hole a4: accepted
+join-nested-ifs-2026-12-23-text-str-quote-in-comment a0: accepted
+join-nested-ifs-2026-12-23-text-str-quote-in-comment a1: accepted
+join-nested-ifs-2026-12-23-text-str-quote-in-comment a2: accepted
+join-nested-ifs-2026-12-23-text-str-quote-in-comment a3: accepted
+join-nested-ifs-2026-12-23-text-str-quote-in-comment a4: accepted
+join-nested-ifs-2026-12-23-text-str-raw a0: accepted
+join-nested-ifs-2026-12-23-text-str-raw a1: accepted
+join-nested-ifs-2026-12-23-text-str-raw a2: accepted
+join-nested-ifs-2026-12-23-text-str-raw a3: accepted
+join-nested-ifs-2026-12-23-text-str-raw a4: accepted
+join-nested-ifs-2026-12-23-text-str-raw-deep a0: accepted
+join-nested-ifs-2026-12-23-text-str-raw-deep a1: accepted
+join-nested-ifs-2026-12-23-text-str-raw-deep a2: accepted
+join-nested-ifs-2026-12-23-text-str-raw-deep a3: accepted
+join-nested-ifs-2026-12-23-text-str-raw-deep a4: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp a0: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp a1: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp a2: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp a3: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp a4: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp2 a0: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp2 a1: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp2 a2: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp2 a3: accepted
+join-nested-ifs-2026-12-23-text-str-raw-interp2 a4: accepted
+join-nested-ifs-2026-12-23-text-str-utf8 a0: accepted
+join-nested-ifs-2026-12-23-text-str-utf8 a1: accepted
+join-nested-ifs-2026-12-23-text-str-utf8 a2: accepted
+join-nested-ifs-2026-12-23-text-str-utf8 a3: accepted
+join-nested-ifs-2026-12-23-text-str-utf8 a4: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim a0: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim a1: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim a2: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim a3: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim a4: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-interp a0: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-interp a1: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-interp a2: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-interp a3: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-interp a4: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-then-code a0: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-then-code a1: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-then-code a2: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-then-code a3: accepted
+join-nested-ifs-2026-12-23-text-str-verbatim-then-code a4: accepted
+join-nested-ifs-2026-12-23-toplevel-await a: accepted
+join-nested-ifs-2026-12-23-toplevel-await b: accepted
+join-nested-ifs-2026-12-23-toplevel-eof a: accepted
+join-nested-ifs-2026-12-23-toplevel-eof-nonewline a: accepted
+join-nested-ifs-2026-12-23-toplevel-partial-program a: accepted
+join-nested-ifs-2026-12-23-toplevel-partial-program-otherfile a: accepted
+join-nested-ifs-2026-12-23-unicode-line a: accepted
