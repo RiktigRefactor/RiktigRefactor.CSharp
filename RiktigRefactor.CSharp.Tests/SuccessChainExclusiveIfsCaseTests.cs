@@ -108,6 +108,13 @@ public class SuccessChainExclusiveIfsCaseTests
         => ChainExclusiveIfsCase.InDirectory("basic/first-has-else-if")
             .RunAsync();
 
+    // Operators, patterns and loops that get a copy of the variable can't change it.
+    [Fact]
+    [Spec("C# spec §15.6.2.2 Value parameters")]
+    public Task MembersThatTakeTheValue()
+        => ChainExclusiveIfsCase.InDirectory("basic/members-that-take-the-value")
+            .RunAsync();
+
     // The next statement is chained, not the `if` in the body.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]

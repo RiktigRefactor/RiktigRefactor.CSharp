@@ -45,7 +45,7 @@ public static class UnchangedVariable
 
     static bool IsAllowed(SemanticModel model, IdentifierNameSyntax name, SyntaxNode function, StatementSyntax statement, CancellationToken cancellationToken)
     {
-        if (model.GetOperation(name, cancellationToken) is not { } use)
+        if (model.GetOperation(name, cancellationToken) is not { } use || UnwrittenReferences.MayPassReference(model, use))
         {
             return false;
         }

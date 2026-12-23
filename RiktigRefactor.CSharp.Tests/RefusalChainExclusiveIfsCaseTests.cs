@@ -71,6 +71,26 @@ public class RefusalChainExclusiveIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compound assignment operator gets a reference to the value that is added.
+    [Fact]
+    [Spec("C# spec §12.21.4 Compound assignment")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task CompoundOperatorWithInParameter()
+        => ChainExclusiveIfsCase.InDirectory("refuse/compound-operator-with-in-parameter")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The conversion gets a reference to the variable, though nothing at the use says so.
+    [Fact]
+    [Spec("C# spec §15.10.4 Conversion operators")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task ConversionWithInParameter()
+        => ChainExclusiveIfsCase.InDirectory("refuse/conversion-with-in-parameter")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The cursor is not on the first `if`.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]
@@ -172,6 +192,16 @@ public class RefusalChainExclusiveIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The loop calls `GetEnumerator` with a reference to the variable.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §15.6.10 Extension methods")]
+    public Task ForeachWithInReceiver()
+        => ChainExclusiveIfsCase.InDirectory("refuse/foreach-with-in-receiver")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // In another configuration, code between the statements may assign the variable.
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]
@@ -224,6 +254,16 @@ public class RefusalChainExclusiveIfsCaseTests
             .ExpectRefusal("unsupported-condition")
             .RunAsync();
 
+    // The operator gets a reference to the variable.
+    [Fact]
+    [Spec("C# spec §15.10.3 Binary operators")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task OperatorWithInParameter()
+        => ChainExclusiveIfsCase.InDirectory("refuse/operator-with-in-parameter")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Both conditions can be true.
     [Fact]
     [Spec("C# spec §12.15.2 Integer comparison operators")]
@@ -251,12 +291,41 @@ public class RefusalChainExclusiveIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The pattern calls `Deconstruct` with a reference to the variable.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    [Spec("C# spec §15.6.10 Extension methods")]
+    public Task PositionalPatternWithInReceiver()
+        => ChainExclusiveIfsCase.InDirectory("refuse/positional-pattern-with-in-receiver")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The compiler keeps the parameter in a field, which a call in the body assigns.
     [Fact]
     [Spec("C# spec §15.11.6 Primary constructors")]
     public Task PrimaryConstructorParameter()
         => ChainExclusiveIfsCase.InDirectory("refuse/primary-constructor-parameter")
             .ExpectRefusal("not-local-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes no copy of an element of a tuple that is matched at once.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    [Spec("C# spec §12.11 Switch expression")]
+    public Task PropertyPatternInTuple()
+        => ChainExclusiveIfsCase.InDirectory("refuse/property-pattern-in-tuple")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern reads an extension property whose receiver is a reference to the variable.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task PropertyPatternWithRefReceiver()
+        => ChainExclusiveIfsCase.InDirectory("refuse/property-pattern-with-ref-receiver")
+            .ExpectRefusal("variable-may-change")
             .NaiveShouldFail()
             .RunAsync();
 
