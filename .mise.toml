@@ -1,5 +1,6 @@
 [tools]
-dotnet = "11.0.101"
+# The SDK, and the runtime of the version the projects target, so the tests don't roll forward to the SDK's runtime.
+dotnet = ["11.0.101", { version = "10.0.16", runtime = "dotnet" }]
 node = "24.24.0"
 "npm:jscpd" = "5.4.4"
 uv = "0.14.0"
@@ -31,5 +32,5 @@ run = "dotnet run --project RiktigRefactor.CSharp.Attacks --"
 [tasks.habit-hooks]
 description = "Report code smells, with guidance for fixing each one"
 run = "uvx --from habit-hooks==1.5.0 --with habit-hooks-csharp==0.1.0 habit-hooks"
-# The C# plugin targets .NET 8; run it on the newer runtime that the pinned SDK brings.
+# The C# plugin targets .NET 8; run it on a newer one of the pinned runtimes.
 env = { DOTNET_ROLL_FORWARD = "Major" }
