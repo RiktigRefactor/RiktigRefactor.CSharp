@@ -6,7 +6,7 @@ Find accepted refactorings that change behavior, crash the tool, or edit what th
 
 ## Rules
 
-- Read the specification in `{DIRECTORY}/spec` first: `refactorings/{SPEC_PAGE}`, `behavior-change-hazards.md`, `correctness-and-refusal-principles.md` and `limitations.md`.
+- Read the specification in `{DIRECTORY}/spec` first: {SPEC_PAGES}, `behavior-change-hazards.md`, `correctness-and-refusal-principles.md` and `limitations.md`.
 - Treat the tool as a black box.
   Do not read or decompile its source, tests or docs, there or in any other repo.
 - Work only in `{DIRECTORY}`.

@@ -172,9 +172,31 @@ public class AdversarialPassTests : IDisposable
         }
     }
 
-    void Write(string name, string program)
+    [Theory]
+    [InlineData("SplitAndCondition")]
+    [InlineData("JoinNestedIfs")]
+    [InlineData("ChainExclusiveIfs")]
+    [InlineData("ConsolidateDuplicateConditionalFragments")]
+    [InlineData("MoveStatementIntoBranches")]
+    public async Task TheExampleInTheBriefOfACursorRefactoringIsAccepted(string name)
     {
-        var directory = Directory.CreateDirectory(Pass.Programs(AttackedRefactoring.ExtractMethod));
+        var refactoring = AttackedRefactoring.All.Single(candidate => candidate.Name == name);
+        var brief = Brief.Write(refactoring, Pass, "- Held.", "- Idea.").ReplaceLineEndings("\n");
+        var example = brief.Split("```csharp\n")[1].Split("```")[0];
+        Write("example", example, refactoring);
+
+        var (exitCode, output) = await CheckAsync();
+
+        Assert.Equal(0, exitCode);
+        Assert.Contains("1 accepted", output, StringComparison.Ordinal);
+    }
+
+    void Write(string name, string program)
+        => Write(name, program, AttackedRefactoring.ExtractMethod);
+
+    void Write(string name, string program, AttackedRefactoring refactoring)
+    {
+        var directory = Directory.CreateDirectory(Pass.Programs(refactoring));
         File.WriteAllText(Path.Combine(directory.FullName, name + ".cs"), program);
     }
 

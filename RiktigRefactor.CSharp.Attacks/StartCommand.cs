@@ -45,8 +45,8 @@ public static class StartCommand
             return $"{pass.Path} is in the repo, which the attacker must not read.";
         }
 
-        var page = Path.Combine(specification, "refactorings", refactoring.SpecPage);
-        return File.Exists(page) ? null : $"{page} does not exist; pass the directory of the specification with `--spec`.";
+        var missing = refactoring.SpecPages.Select(page => Path.Combine(specification, "refactorings", page)).FirstOrDefault(page => !File.Exists(page));
+        return missing is null ? null : $"{missing} does not exist; pass the directory of the specification with `--spec`.";
     }
 
     static string ReadIdeas(AttackedRefactoring refactoring, string repository)
@@ -58,7 +58,7 @@ public static class StartCommand
     static void CopySpecification(AttackedRefactoring refactoring, string specification, string target)
     {
         Directory.CreateDirectory(Path.Combine(target, "refactorings"));
-        foreach (var page in SpecificationPages.Append(Path.Combine("refactorings", refactoring.SpecPage)))
+        foreach (var page in SpecificationPages.Concat(refactoring.SpecPages.Select(page => Path.Combine("refactorings", page))))
         {
             File.Copy(Path.Combine(specification, page), Path.Combine(target, page));
         }

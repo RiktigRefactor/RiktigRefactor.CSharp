@@ -9,11 +9,11 @@ public static class Brief
     /// <param name="ideas">What earlier passes tried least.</param>
     public static string Write(AttackedRefactoring refactoring, PassDirectory pass, string whatHeld, string ideas)
     {
-        var id = refactoring.AttacksSelections ? "`/*[ID*/` and `/*]ID*/` around the selection" : "`/*@ID*/` directly before the name to put the cursor on";
+        var id = refactoring.AttacksSelections ? "`/*[ID*/` and `/*]ID*/` around the selection" : $"`/*@ID*/` directly before {refactoring.CursorIsBefore}";
         return Template()
             .Replace("{TITLE}", refactoring.Title, StringComparison.Ordinal)
             .Replace("{NAME}", refactoring.Name, StringComparison.Ordinal)
-            .Replace("{SPEC_PAGE}", refactoring.SpecPage, StringComparison.Ordinal)
+            .Replace("{SPEC_PAGES}", string.Join(", ", refactoring.SpecPages.Select(page => $"`refactorings/{page}`")), StringComparison.Ordinal)
             .Replace("{COMMAND_LINE}", refactoring.CommandLine, StringComparison.Ordinal)
             .Replace("{ARGUMENT}", refactoring.Argument, StringComparison.Ordinal)
             .Replace("{OPTIONS}", refactoring.Options.Count == 0 ? "none" : string.Join(", ", refactoring.Options.Select(option => $"`{option}`")), StringComparison.Ordinal)

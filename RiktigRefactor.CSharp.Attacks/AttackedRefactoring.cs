@@ -1,10 +1,15 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.ChainExclusiveIfs;
+using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 using RiktigRefactor.CSharp.ExtractIife;
 using RiktigRefactor.CSharp.ExtractMethod;
+using RiktigRefactor.CSharp.JoinNestedIfs;
+using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
+using RiktigRefactor.CSharp.SplitAndCondition;
 
 namespace RiktigRefactor.CSharp.Attacks;
 
@@ -45,6 +50,14 @@ public record AttackedRefactoring(
 
     /// <summary>Gets the members of the class in the example of the brief, with the place of the attack marked.</summary>
     public required string ExampleMembers { get; init; }
+
+    /// <summary>Gets what the marker of a cursor stands directly before.</summary>
+    public string CursorIsBefore { get; init; } = "the name to put the cursor on";
+
+    /// <summary>Gets the other pages of the specification that its page relies on or refers to.</summary>
+    public IReadOnlyList<string> RelatedSpecPages { get; init; } = [];
+
+    public IEnumerable<string> SpecPages => [SpecPage, .. RelatedSpecPages];
 
     public static AttackedRefactoring Rename { get; } = new(
         "Rename",
@@ -121,5 +134,162 @@ public record AttackedRefactoring(
         ExampleMembers = CallTwice,
     };
 
-    public static IReadOnlyList<AttackedRefactoring> All { get; } = [Rename, ExtractIife, ExtractMethod, MoveStaticMember];
+    public static AttackedRefactoring SplitAndCondition { get; } = new(
+        "SplitAndCondition",
+        "Split And-Condition",
+        "split-and-condition.md",
+        "split-and-condition --at LINE:COLUMN --experimental",
+        "`-`, as it takes none",
+        AttacksSelections: false,
+        [AllowCallerInfoChanges],
+        AtCursor(SplitAndConditionRefactoring.SplitAsync))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = """
+                static void Main()
+                {
+                    var count = 1;
+                    /*@a*/if (count > 0 && count < 9)
+                    {
+                        Console.WriteLine(count);
+                    }
+                }
+            """.ReplaceLineEndings("\n"),
+        CursorIsBefore = "the `if`",
+        RelatedSpecPages = ["join-nested-ifs.md"],
+    };
+
+    public static AttackedRefactoring JoinNestedIfs { get; } = new(
+        "JoinNestedIfs",
+        "Join Nested Ifs",
+        "join-nested-ifs.md",
+        "join-nested-ifs --at LINE:COLUMN --experimental",
+        "`-`, as it takes none",
+        AttacksSelections: false,
+        [AllowCallerInfoChanges],
+        AtCursor(JoinNestedIfsRefactoring.JoinAsync))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = """
+                static void Main()
+                {
+                    var count = 1;
+                    /*@a*/if (count > 0)
+                    {
+                        if (count < 9)
+                        {
+                            Console.WriteLine(count);
+                        }
+                    }
+                }
+            """.ReplaceLineEndings("\n"),
+        CursorIsBefore = "the `if`",
+        RelatedSpecPages = ["split-and-condition.md"],
+    };
+
+    public static AttackedRefactoring ChainExclusiveIfs { get; } = new(
+        "ChainExclusiveIfs",
+        "Chain Exclusive Ifs",
+        "chain-exclusive-ifs.md",
+        "chain-exclusive-ifs --at LINE:COLUMN --experimental",
+        "`-`, as it takes none",
+        AttacksSelections: false,
+        [],
+        AtCursor(ChainExclusiveIfsRefactoring.ChainAsync))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = """
+                static void Main()
+                {
+                    var count = 1;
+                    /*@a*/if (count == 1)
+                    {
+                        Console.WriteLine("one");
+                    }
+                    if (count == 2)
+                    {
+                        Console.WriteLine("two");
+                    }
+                }
+            """.ReplaceLineEndings("\n"),
+        CursorIsBefore = "the `if`",
+    };
+
+    public static AttackedRefactoring ConsolidateDuplicateConditionalFragments { get; } = new(
+        "ConsolidateDuplicateConditionalFragments",
+        "Consolidate Duplicate Conditional Fragments",
+        "consolidate-duplicate-conditional-fragments.md",
+        "consolidate-duplicate-conditional-fragments --at LINE:COLUMN --experimental",
+        "`-`, as it takes none",
+        AttacksSelections: false,
+        [AllowCallerInfoChanges],
+        AtCursor(ConsolidateConditionalFragmentsRefactoring.ConsolidateAsync))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = """
+                static void Main()
+                {
+                    var count = 1;
+                    /*@a*/if (count > 0)
+                    {
+                        count += 1;
+                        Console.WriteLine(count);
+                    }
+                    else
+                    {
+                        count -= 1;
+                        Console.WriteLine(count);
+                    }
+                }
+            """.ReplaceLineEndings("\n"),
+        CursorIsBefore = "the `if`",
+        RelatedSpecPages = ["move-statement-into-branches.md"],
+    };
+
+    public static AttackedRefactoring MoveStatementIntoBranches { get; } = new(
+        "MoveStatementIntoBranches",
+        "Move Statement into Branches",
+        "move-statement-into-branches.md",
+        "move-statement-into-branches --at LINE:COLUMN --experimental",
+        "`-`, as it takes none",
+        AttacksSelections: false,
+        [AllowCallerInfoChanges],
+        AtCursor(MoveStatementIntoBranchesRefactoring.MoveAsync))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = """
+                static void Main()
+                {
+                    var count = 1;
+                    if (count > 0)
+                    {
+                        count += 1;
+                    }
+                    else
+                    {
+                        count -= 1;
+                    }
+                    /*@a*/Console.WriteLine(count);
+                }
+            """.ReplaceLineEndings("\n"),
+        CursorIsBefore = "the statement to move",
+        RelatedSpecPages = ["consolidate-duplicate-conditional-fragments.md"],
+    };
+
+    public static IReadOnlyList<AttackedRefactoring> All { get; } =
+    [
+        Rename,
+        ExtractIife,
+        ExtractMethod,
+        MoveStaticMember,
+        SplitAndCondition,
+        JoinNestedIfs,
+        ChainExclusiveIfs,
+        ConsolidateDuplicateConditionalFragments,
+        MoveStatementIntoBranches,
+    ];
+
+    static Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> AtCursor(
+        Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactorAsync)
+        => (solution, document, attack, cancellationToken) => refactorAsync(solution, document, attack.Place.Start, attack.Has(AllowCallerInfoChanges), cancellationToken);
 }
