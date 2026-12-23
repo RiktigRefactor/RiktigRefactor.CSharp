@@ -39,7 +39,7 @@ static class Helper { public static int Twice(int x) => 2 * x; }
 ```
 
 - `// ATTACK <id> <argument> [options]` is one use of the refactoring.
-  The argument is the new name, the destination type, or `-` for Extract Non-capturing Lambda / IIFE.
+  The argument is the new name, the destination type, or `-` for a refactoring that takes neither.
   The options are those of the command line.
 - `/*@id*/` marks a position, and `/*[id*/` and `/*]id*/` a selection.
 - `//// FILE <name>` starts another file of the same project; what comes before the first one is `Program.cs`.
