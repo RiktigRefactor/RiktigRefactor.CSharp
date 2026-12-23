@@ -1,6 +1,6 @@
 ﻿This repo implements the C# side of RiktigRefactor.
 The specification is the source of truth: <https://github.com/RiktigRefactor/riktigrefactor.spec>
-Read its `README.md`, `principles.md`, and the page for the refactoring you are changing before you change behavior.
+Read its `README.md`, `correctness-and-refusal-principles.md`, and the page for the refactoring you are changing before you change behavior.
 Soundness comes before completeness: refusing is always acceptable, and wrong output never is.
 
 Don't bother touching line endings and BOMs.

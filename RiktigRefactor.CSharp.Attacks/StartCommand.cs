@@ -5,7 +5,7 @@ namespace RiktigRefactor.CSharp.Attacks;
 /// <summary>Prepares a pass: freezes the tool and the checker, copies the specification, and writes the brief for the attacker.</summary>
 public static class StartCommand
 {
-    static readonly string[] SpecificationPages = ["README.md", "principles.md", "hazards.md", "limitations.md"];
+    static readonly string[] SpecificationPages = ["README.md", "correctness-and-refusal-principles.md", "behavior-change-hazards.md", "limitations.md"];
 
     /// <returns>0 if the directory is ready, and 2 if it can't be made.</returns>
     public static async Task<int> RunAsync(AttackedRefactoring refactoring, PassDirectory pass, string repository, string specification, TextWriter output, CancellationToken cancellationToken)

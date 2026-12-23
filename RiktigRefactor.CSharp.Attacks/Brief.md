@@ -6,11 +6,11 @@ Find accepted refactorings that change behavior, crash the tool, or edit what th
 
 ## Rules
 
-- Read the specification in `{DIRECTORY}/spec` first: `refactorings/{SPEC_PAGE}`, `hazards.md`, `principles.md` and `limitations.md`.
+- Read the specification in `{DIRECTORY}/spec` first: `refactorings/{SPEC_PAGE}`, `behavior-change-hazards.md`, `correctness-and-refusal-principles.md` and `limitations.md`.
 - Treat the tool as a black box.
   Do not read or decompile its source, tests or docs, there or in any other repo.
 - Work only in `{DIRECTORY}`.
-- Behavior is what `principles.md` says it is; do not report what `limitations.md` documents, such as reflection by name, stack traces and line numbers.
+- Behavior is what `correctness-and-refusal-principles.md` says it is; do not report what `limitations.md` documents, such as reflection by name, stack traces and line numbers.
 - Do not hunt for needless refusals.
   Mention one only if it is striking.
 
@@ -84,7 +84,7 @@ Go elsewhere, or combine these.
 End with a report under about 6000 characters, also saved as `{DIRECTORY}/REPORT.md`:
 
 1. The number of attacks and of ways to change behavior.
-1. Each finding, one for each root cause, with the smallest program, its attack, the output before and after, and the hazard number from `hazards.md`.
+1. Each finding, one for each root cause, with the smallest program, its attack, the output before and after, and the hazard number from `behavior-change-hazards.md`.
 1. Every refusal with `internal-verification-failed`, which is a missing check, and every crash.
 1. What held: a compact list of what you tried, with rough counts.
 1. What you did not cover.

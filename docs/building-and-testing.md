@@ -11,7 +11,7 @@ Mise provides the .NET SDK pinned in `global.json` and the .NET 10 runtime the p
 Run `./tidy-code` to format the code.
 CI formats the code and updates the Markdown snippets in separate workflows.
 
-Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-format.md).
+Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-case-format.md).
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 
 `mise run corpus` repeats the attacks of earlier adversarial passes; see [the attack corpus](corpus.md).

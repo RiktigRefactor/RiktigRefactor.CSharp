@@ -3,7 +3,7 @@ using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tool;
 
-/// <summary>Builds the commit message that the specification describes in commits.md.</summary>
+/// <summary>Builds the commit message that the specification describes in commit-message-generation.md.</summary>
 public static class CommitMessages
 {
     const string NotationPrefix = ". r ";
