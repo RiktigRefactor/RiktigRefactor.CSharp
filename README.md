@@ -40,6 +40,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Split and-condition](docs/split-and-condition.md) | 🟡 |
 | [Join nested ifs](docs/join-nested-ifs.md) | 🟡 |
 | [Chain exclusive ifs](docs/chain-exclusive-ifs.md) | 🟡 |
+| [Consolidate duplicate conditional fragments](docs/consolidate-duplicate-conditional-fragments.md) | 🟡 |
 | Move to module level | N/A: C# has no module-level functions; Move static member moves between types. |
 | Move to module | N/A: C# has no modules; Move static member covers it. |
 | Extract generator | N/A: iterator methods are not supported by the refactorings that must move code. |
@@ -75,6 +76,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Split and-condition](#split-and-condition)
   * [Join nested ifs](#join-nested-ifs)
   * [Chain exclusive ifs](#chain-exclusive-ifs)
+  * [Consolidate duplicate conditional fragments](#consolidate-duplicate-conditional-fragments)
 * [Using it](#using-it)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
@@ -614,6 +616,41 @@ else if (points == 1)
 ```
 
 See more details in [docs/chain-exclusive-ifs.md](docs/chain-exclusive-ifs.md).
+
+### Consolidate duplicate conditional fragments
+
+Consolidate duplicate conditional fragments moves a statement that ends every branch of an `if`/`else if`/`else` chain out of the branches, to right after the chain.
+
+#### Before
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+    Record(cost);
+}
+else
+{
+    cost = 35;
+    Record(cost);
+}
+```
+
+#### After
+
+```csharp
+if (isNight)
+{
+    cost = 0;
+}
+else
+{
+    cost = 35;
+}
+Record(cost);
+```
+
+See more details in [docs/consolidate-duplicate-conditional-fragments.md](docs/consolidate-duplicate-conditional-fragments.md).
 
 ## Using it
 
