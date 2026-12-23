@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -205,7 +206,7 @@ public static class ReturnFromEachBranchRefactoring
             return (RefusalCodes.ObservableAfterReturn, "The `if` is inside a `try` with a `finally`, a `using` statement or a `fixed` statement, which run after the value is computed.");
         }
 
-        if (ifChain.Ancestors().TakeWhile(ancestor => ancestor != function).OfType<BlockSyntax>().Any(block => block.Statements.OfType<LocalDeclarationStatementSyntax>().Any(declaration => declaration.UsingKeyword.RawKind != 0)))
+        if (ifChain.Ancestors().TakeWhile(ancestor => ancestor != function).OfType<BlockSyntax>().Any(block => UsingDeclarations.FindDirectlyIn(block) is not null))
         {
             return (RefusalCodes.ObservableAfterReturn, "A `using` declaration disposes after the value is computed.");
         }

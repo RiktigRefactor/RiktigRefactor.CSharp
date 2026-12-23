@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.IfStatements;
@@ -41,7 +42,7 @@ public static class MovableStatement
 
     /// <summary>Leaving a block with a <c>using</c> declaration disposes, which would come before the statement instead of after it, or the reverse.</summary>
     public static RefusalReason? FindDisposal(BlockSyntax branch)
-        => branch.Statements.OfType<LocalDeclarationStatementSyntax>().FirstOrDefault(declaration => !declaration.UsingKeyword.IsKind(SyntaxKind.None)) is { } declaration
+        => UsingDeclarations.FindDirectlyIn(branch) is { } declaration
             ? CursorContext.RefuseAt(declaration, RefusalCodes.DisposalWouldMove, "The branch disposes this when it ends, so the statement would run on the other side of the disposal.")
             : null;
 

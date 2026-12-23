@@ -80,6 +80,16 @@ public class RefusalMoveStatementIntoBranchesCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // A label before the declaration does not change when the branch disposes.
+    [Fact]
+    [Spec("C# spec §13.14.2 Using declaration")]
+    [Spec("C# spec §13.5 Labeled statements")]
+    public Task LabeledUsingDeclaration()
+        => MoveStatementIntoBranchesCase.InDirectory("refuse/labeled-using-declaration")
+            .ExpectRefusal("disposal-would-move")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The delegates of one lambda are equal; those of two are not.
     [Fact]
     [Spec("C# spec §12.15.9 Delegate equality operators")]

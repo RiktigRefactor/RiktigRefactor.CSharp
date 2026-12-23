@@ -84,12 +84,32 @@ public class RefusalConsolidateConditionalFragmentsCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // The declaration has two labels.
+    [Fact]
+    [Spec("C# spec §13.14.2 Using declaration")]
+    [Spec("C# spec §13.5 Labeled statements")]
+    public Task LabeledAwaitUsingDeclaration()
+        => ConsolidateConditionalFragmentsCase.InDirectory("refuse/labeled-await-using-declaration")
+            .ExpectRefusal("disposal-would-move")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The duplicate has a label.
     [Fact]
     [Spec("C# spec §13.5 Labeled statements")]
     public Task LabeledStatement()
         => ConsolidateConditionalFragmentsCase.InDirectory("refuse/labeled-statement")
             .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // A label before the declaration does not change when the branch disposes.
+    [Fact]
+    [Spec("C# spec §13.14.2 Using declaration")]
+    [Spec("C# spec §13.5 Labeled statements")]
+    public Task LabeledUsingDeclaration()
+        => ConsolidateConditionalFragmentsCase.InDirectory("refuse/labeled-using-declaration")
+            .ExpectRefusal("disposal-would-move")
+            .NaiveShouldFail()
             .RunAsync();
 
     // The delegates of the two lambdas are not equal; those of one are.

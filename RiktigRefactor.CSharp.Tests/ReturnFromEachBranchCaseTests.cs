@@ -4,6 +4,15 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class ReturnFromEachBranchCaseTests
 {
+    // A label before the declaration does not change when it disposes.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    [Spec("C# spec §13.5 Labeled statements")]
+    public Task LabeledUsingDeclaration()
+        => ReturnFromEachBranchCase.InDirectory("refuse/labeled-using-declaration")
+            .ExpectRefusal("observable-after-return")
+            .RunAsync();
+
     // The example from the specification: an earlier assignment that a branch still reads stays, and the last assignment of each branch becomes a return.
     [Fact]
     [Spec("C# spec §13.10.2 The if statement")]
