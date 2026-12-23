@@ -25,6 +25,9 @@ public class IfStatementFuzzTests
     /// <summary>Programs that look at the line they run in, which these refactorings change as a documented limitation.</summary>
     static readonly string[] NamesThatObserveWhereCodeRuns = ["StackTrace", "StackFrame", "CallerLineNumber"];
 
+    /// <summary>Programs of the corpus with a `bool` that is neither 0 nor 1, a pointer kept after its `fixed` statement, or a string whose characters are overwritten, which are documented limitations.</summary>
+    static readonly string[] ProgramsWithValuesTheLanguageDoesNotAllow = ["bool-denormal", "alias-out-pointer2", "alias-pointer", "mut-string-content"];
+
     static readonly Dictionary<string, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>>> RefactoringsOfIfs = new(StringComparer.Ordinal)
     {
         ["split-and-condition"] = SplitAndConditionRefactoring.SplitAsync,
@@ -48,14 +51,17 @@ public class IfStatementFuzzTests
         Assert.SkipUnless(IsEnabled, "Set RIKTIG_FUZZ_IF_STATEMENTS=1 to run it.");
         var problems = new List<string>();
         var accepted = new List<string>();
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(TestsDirectory(), directory), "*.cs", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+        var paths = Directory.EnumerateFiles(Path.Combine(TestsDirectory(), directory), "*.cs", SearchOption.AllDirectories)
+            .Where(path => !ProgramsWithValuesTheLanguageDoesNotAllow.Any(program => path.Contains(program, StringComparison.Ordinal)))
+            .Order(StringComparer.Ordinal);
+        foreach (var path in paths)
         {
             await CheckAsync(Path.GetRelativePath(TestsDirectory(), path), await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken), problems, accepted);
         }
 
         var counts = accepted.CountBy(refactoring => refactoring, StringComparer.Ordinal).Select(pair => $"{pair.Key} {pair.Value}");
         TestContext.Current.TestOutputHelper!.WriteLine($"Accepted: {string.Join(", ", counts)}.");
-        Assert.Empty(problems);
+        Assert.True(problems.Count == 0, string.Join("\n\n", problems));
     }
 
     static async Task CheckAsync(string name, string text, List<string> problems, List<string> accepted)
