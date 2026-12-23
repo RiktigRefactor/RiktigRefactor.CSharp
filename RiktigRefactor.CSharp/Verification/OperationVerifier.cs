@@ -81,7 +81,7 @@ public static class OperationVerifier
             .FirstOrDefault(operation => operation is { Parent: null });
     }
 
-    static RefusalReason Changed(IOperation operation)
+    public static RefusalReason Changed(IOperation operation)
     {
         var text = operation.Syntax.ToString().Trim();
         var shown = text.Length <= 60 ? text : text[..60] + "...";

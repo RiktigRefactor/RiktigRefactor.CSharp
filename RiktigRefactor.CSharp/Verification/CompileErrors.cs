@@ -72,4 +72,21 @@ public static class CompileErrors
 
     /// <summary>An error, and not a warning that the project's options make one.</summary>
     public static bool IsError(Diagnostic diagnostic) => diagnostic.Severity == DiagnosticSeverity.Error && !diagnostic.IsWarningAsError;
+
+    /// <summary>
+    /// Code that does not compile has no certain meaning, and its errors hide those the change would add,
+    /// since the checks after a change can only compare errors before and after.
+    /// </summary>
+    public static async Task<RefusalReason?> FindInInputAsync(Document document, CancellationToken cancellationToken)
+    {
+        var compilation = await document.Project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
+        var error = compilation?.GetDiagnostics(cancellationToken).FirstOrDefault(IsError);
+        return error is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.InputHasErrors,
+                $"The project does not compile, so the meaning of its code can't be known: {error.Id}: {error.GetMessage(System.Globalization.CultureInfo.InvariantCulture)}",
+                error.Location.IsInSource ? Ranges.FromLocation(error.Location) : null,
+                "Fix the compile errors first.");
+    }
 }
