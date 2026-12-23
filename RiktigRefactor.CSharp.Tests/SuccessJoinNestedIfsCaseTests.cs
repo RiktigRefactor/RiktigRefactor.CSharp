@@ -150,6 +150,14 @@ public class SuccessJoinNestedIfsCaseTests
         => JoinNestedIfsCase.InDirectory("basic/pattern-variable-in-body")
             .RunAsync();
 
+    // A query takes everything after it into its last clause, so it needs parentheses.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    [Spec("C# spec §12.4.2 Operator precedence and associativity")]
+    public Task QueryAsCondition()
+        => JoinNestedIfsCase.InDirectory("basic/query-as-condition")
+            .RunAsync();
+
     // The trace shows that the inner condition is still evaluated only when the outer one is true.
     [Fact]
     [Spec("C# spec §12.17 Conditional logical operators")]

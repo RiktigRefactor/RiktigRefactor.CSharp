@@ -80,8 +80,8 @@ public static class JoinNestedIfsRefactoring
 
     static (string Before, string After) ParenthesesAround(ExpressionSyntax condition) => NeedsParentheses(condition) ? ("(", ")") : (string.Empty, string.Empty);
 
-    /// <summary>True for an operator that binds less tightly than <c>&amp;&amp;</c>.</summary>
+    /// <summary>True for an operator that binds less tightly than <c>&amp;&amp;</c>, and for a query, which takes in what follows it.</summary>
     static bool NeedsParentheses(ExpressionSyntax condition)
-        => condition is AssignmentExpressionSyntax or ConditionalExpressionSyntax
+        => condition is AssignmentExpressionSyntax or ConditionalExpressionSyntax or QueryExpressionSyntax
             or BinaryExpressionSyntax { RawKind: (int)SyntaxKind.LogicalOrExpression or (int)SyntaxKind.CoalesceExpression };
 }
