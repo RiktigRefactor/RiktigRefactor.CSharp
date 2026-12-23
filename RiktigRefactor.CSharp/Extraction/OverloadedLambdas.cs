@@ -50,6 +50,7 @@ public static class OverloadedLambdas
     /// The lambda around the selection when, with a call in its place, the lambda could fit a delegate that returns nothing although it did not:
     /// an expression body that is not a statement expression, such as `s.Length`, becomes a call, which is one;
     /// and statements whose end can't be reached, such as a `throw`, become a call whose end can, so the end of the lambda's body may become reachable.
+    /// Statements with a `return` of the lambda don't: the lambda still returns a value where it did, and one that returns none fitted no delegate that returns a value.
     /// </summary>
     static AnonymousFunctionExpressionSyntax? FindLambdaThatCouldReturnNothing(SemanticModel model, ExtractionPlan plan, SyntaxNode first)
     {
@@ -60,7 +61,7 @@ public static class OverloadedLambdas
 
         var selection = plan.Selection;
         var becomesStatementExpression = selection.Expression is { } expression && lambda.ExpressionBody == expression && !IsStatementExpression(expression);
-        var endBecomesReachable = !selection.IsExpression && model.AnalyzeControlFlow(selection.Statements[0], selection.Statements[^1]) is { Succeeded: true, EndPointIsReachable: false };
+        var endBecomesReachable = !selection.IsExpression && plan.TailReturn is null && model.AnalyzeControlFlow(selection.Statements[0], selection.Statements[^1]) is { Succeeded: true, EndPointIsReachable: false };
         return becomesStatementExpression || endBecomesReachable ? lambda : null;
     }
 

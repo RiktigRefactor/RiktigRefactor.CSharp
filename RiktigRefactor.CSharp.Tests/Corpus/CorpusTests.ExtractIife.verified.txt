@@ -1418,7 +1418,7 @@ iife-2026-12-22b-gen-asynclinq g297: accepted
 iife-2026-12-22b-gen-asynclinq g298: accepted
 iife-2026-12-22b-gen-asynclinq g299: accepted
 iife-2026-12-22b-gen-asynclinq g29: refused, contains-await
-iife-2026-12-22b-gen-asynclinq g2: refused, non-local-control-flow
+iife-2026-12-22b-gen-asynclinq g2: accepted
 iife-2026-12-22b-gen-asynclinq g300: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g301: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g302: refused, selection-is-variable
@@ -1429,7 +1429,7 @@ iife-2026-12-22b-gen-asynclinq g306: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g307: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g308: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g309: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g30: refused, non-local-control-flow
+iife-2026-12-22b-gen-asynclinq g30: accepted
 iife-2026-12-22b-gen-asynclinq g310: accepted
 iife-2026-12-22b-gen-asynclinq g311: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g312: accepted
@@ -1503,7 +1503,7 @@ iife-2026-12-22b-gen-asynclinq g373: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g37: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g38: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g39: accepted
-iife-2026-12-22b-gen-asynclinq g3: refused, non-local-control-flow
+iife-2026-12-22b-gen-asynclinq g3: accepted
 iife-2026-12-22b-gen-asynclinq g40: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g41: accepted
 iife-2026-12-22b-gen-asynclinq g42: refused, invalid-selection
@@ -1858,8 +1858,8 @@ iife-2026-12-22b-gen-collections g49: refused, invalid-selection
 iife-2026-12-22b-gen-collections g4: accepted
 iife-2026-12-22b-gen-collections g50: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g51: accepted
-iife-2026-12-22b-gen-collections g52: refused, non-local-control-flow
-iife-2026-12-22b-gen-collections g53: refused, non-local-control-flow
+iife-2026-12-22b-gen-collections g52: accepted
+iife-2026-12-22b-gen-collections g53: accepted
 iife-2026-12-22b-gen-collections g54: accepted
 iife-2026-12-22b-gen-collections g55: refused, invalid-selection
 iife-2026-12-22b-gen-collections g56: refused, invalid-selection
@@ -1872,10 +1872,10 @@ iife-2026-12-22b-gen-collections g61: refused, invalid-selection
 iife-2026-12-22b-gen-collections g62: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g63: accepted
 iife-2026-12-22b-gen-collections g64: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-gen-collections g65: refused, non-local-control-flow
+iife-2026-12-22b-gen-collections g65: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-gen-collections g66: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-gen-collections g67: refused, non-local-control-flow
-iife-2026-12-22b-gen-collections g68: refused, non-local-control-flow
+iife-2026-12-22b-gen-collections g67: refused, ref-or-pointer-across-boundary
+iife-2026-12-22b-gen-collections g68: accepted
 iife-2026-12-22b-gen-collections g69: refused, invalid-selection
 iife-2026-12-22b-gen-collections g6: accepted
 iife-2026-12-22b-gen-collections g70: refused, selection-is-variable
@@ -2010,7 +2010,7 @@ iife-2026-12-22b-gen-cs14 g186: accepted
 iife-2026-12-22b-gen-cs14 g187: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g188: accepted
 iife-2026-12-22b-gen-cs14 g189: refused, invalid-selection
-iife-2026-12-22b-gen-cs14 g18: refused, non-local-control-flow
+iife-2026-12-22b-gen-cs14 g18: accepted
 iife-2026-12-22b-gen-cs14 g190: accepted
 iife-2026-12-22b-gen-cs14 g191: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g192: accepted
@@ -2021,7 +2021,7 @@ iife-2026-12-22b-gen-cs14 g196: refused, invalid-selection
 iife-2026-12-22b-gen-cs14 g197: accepted
 iife-2026-12-22b-gen-cs14 g198: refused, invalid-selection
 iife-2026-12-22b-gen-cs14 g199: refused, selection-is-variable
-iife-2026-12-22b-gen-cs14 g19: refused, non-local-control-flow
+iife-2026-12-22b-gen-cs14 g19: accepted
 iife-2026-12-22b-gen-cs14 g1: refused, struct-this
 iife-2026-12-22b-gen-cs14 g200: accepted
 iife-2026-12-22b-gen-cs14 g201: accepted
@@ -2073,8 +2073,8 @@ iife-2026-12-22b-gen-cs14 g38: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g39: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g3: refused, this-not-rewritable
 iife-2026-12-22b-gen-cs14 g40: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-gen-cs14 g41: refused, non-local-control-flow
-iife-2026-12-22b-gen-cs14 g42: refused, non-local-control-flow
+iife-2026-12-22b-gen-cs14 g41: refused, ref-or-pointer-across-boundary
+iife-2026-12-22b-gen-cs14 g42: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-gen-cs14 g43: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-gen-cs14 g44: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g45: refused, selection-is-variable
@@ -2103,9 +2103,9 @@ iife-2026-12-22b-gen-cs14 g65: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g66: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g67: refused, selection-is-variable
 iife-2026-12-22b-gen-cs14 g68: accepted
-iife-2026-12-22b-gen-cs14 g69: refused, non-local-control-flow
+iife-2026-12-22b-gen-cs14 g69: accepted
 iife-2026-12-22b-gen-cs14 g6: refused, this-not-rewritable
-iife-2026-12-22b-gen-cs14 g70: refused, non-local-control-flow
+iife-2026-12-22b-gen-cs14 g70: accepted
 iife-2026-12-22b-gen-cs14 g71: accepted
 iife-2026-12-22b-gen-cs14 g72: refused, invalid-selection
 iife-2026-12-22b-gen-cs14 g73: refused, invalid-selection
@@ -2443,7 +2443,7 @@ iife-2026-12-22b-gen-exceptions g106: accepted
 iife-2026-12-22b-gen-exceptions g107: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g108: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g109: accepted
-iife-2026-12-22b-gen-exceptions g10: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g10: accepted
 iife-2026-12-22b-gen-exceptions g110: refused, invalid-selection
 iife-2026-12-22b-gen-exceptions g111: refused, invalid-selection
 iife-2026-12-22b-gen-exceptions g112: accepted
@@ -2531,7 +2531,7 @@ iife-2026-12-22b-gen-exceptions g186: accepted
 iife-2026-12-22b-gen-exceptions g187: accepted
 iife-2026-12-22b-gen-exceptions g188: accepted
 iife-2026-12-22b-gen-exceptions g189: refused, writes-lost-on-exception
-iife-2026-12-22b-gen-exceptions g18: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g18: accepted
 iife-2026-12-22b-gen-exceptions g190: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g191: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g192: refused, writes-lost-on-exception
@@ -2542,7 +2542,7 @@ iife-2026-12-22b-gen-exceptions g196: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g197: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g198: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g199: accepted
-iife-2026-12-22b-gen-exceptions g19: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g19: accepted
 iife-2026-12-22b-gen-exceptions g1: refused, unsupported-construct
 iife-2026-12-22b-gen-exceptions g200: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g201: refused, invalid-selection
@@ -2612,8 +2612,8 @@ iife-2026-12-22b-gen-exceptions g259: refused, invalid-selection
 iife-2026-12-22b-gen-exceptions g25: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g260: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g26: accepted
-iife-2026-12-22b-gen-exceptions g27: refused, non-local-control-flow
-iife-2026-12-22b-gen-exceptions g28: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g27: accepted
+iife-2026-12-22b-gen-exceptions g28: accepted
 iife-2026-12-22b-gen-exceptions g29: accepted
 iife-2026-12-22b-gen-exceptions g2: accepted
 iife-2026-12-22b-gen-exceptions g30: refused, invalid-selection
@@ -2622,10 +2622,10 @@ iife-2026-12-22b-gen-exceptions g32: accepted
 iife-2026-12-22b-gen-exceptions g33: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g34: accepted
 iife-2026-12-22b-gen-exceptions g35: accepted
-iife-2026-12-22b-gen-exceptions g36: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g36: accepted
 iife-2026-12-22b-gen-exceptions g37: accepted
-iife-2026-12-22b-gen-exceptions g38: refused, non-local-control-flow
-iife-2026-12-22b-gen-exceptions g39: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g38: accepted
+iife-2026-12-22b-gen-exceptions g39: accepted
 iife-2026-12-22b-gen-exceptions g3: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g40: refused, writes-lost-on-exception
 iife-2026-12-22b-gen-exceptions g41: refused, writes-lost-on-exception
@@ -2692,7 +2692,7 @@ iife-2026-12-22b-gen-exceptions g96: refused, selection-is-variable
 iife-2026-12-22b-gen-exceptions g97: refused, invalid-selection
 iife-2026-12-22b-gen-exceptions g98: accepted
 iife-2026-12-22b-gen-exceptions g99: accepted
-iife-2026-12-22b-gen-exceptions g9: refused, non-local-control-flow
+iife-2026-12-22b-gen-exceptions g9: accepted
 iife-2026-12-22b-gen-flow g0: refused, unsupported-construct
 iife-2026-12-22b-gen-flow g100: accepted
 iife-2026-12-22b-gen-flow g101: accepted
@@ -2915,7 +2915,7 @@ iife-2026-12-22b-gen-flow g297: accepted
 iife-2026-12-22b-gen-flow g298: refused, unsupported-construct
 iife-2026-12-22b-gen-flow g299: refused, unsupported-construct
 iife-2026-12-22b-gen-flow g29: refused, non-local-control-flow
-iife-2026-12-22b-gen-flow g2: refused, non-local-control-flow
+iife-2026-12-22b-gen-flow g2: accepted
 iife-2026-12-22b-gen-flow g300: accepted
 iife-2026-12-22b-gen-flow g301: refused, selection-is-variable
 iife-2026-12-22b-gen-flow g302: accepted
@@ -2935,7 +2935,7 @@ iife-2026-12-22b-gen-flow g36: refused, invalid-selection
 iife-2026-12-22b-gen-flow g37: refused, selection-is-variable
 iife-2026-12-22b-gen-flow g38: accepted
 iife-2026-12-22b-gen-flow g39: accepted
-iife-2026-12-22b-gen-flow g3: refused, non-local-control-flow
+iife-2026-12-22b-gen-flow g3: accepted
 iife-2026-12-22b-gen-flow g40: refused, selection-is-variable
 iife-2026-12-22b-gen-flow g41: refused, non-local-control-flow
 iife-2026-12-22b-gen-flow g42: refused, non-local-control-flow
@@ -3014,8 +3014,8 @@ iife-2026-12-22b-gen-generics g107: refused, invalid-selection
 iife-2026-12-22b-gen-generics g108: refused, unsupported-construct
 iife-2026-12-22b-gen-generics g109: accepted
 iife-2026-12-22b-gen-generics g10: refused, struct-this
-iife-2026-12-22b-gen-generics g110: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g111: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g110: accepted
+iife-2026-12-22b-gen-generics g111: refused, struct-mutation-possible
 iife-2026-12-22b-gen-generics g112: accepted
 iife-2026-12-22b-gen-generics g113: refused, invalid-selection
 iife-2026-12-22b-gen-generics g114: refused, invalid-selection
@@ -3065,8 +3065,8 @@ iife-2026-12-22b-gen-generics g153: refused, unsupported-construct
 iife-2026-12-22b-gen-generics g154: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g155: refused, unsupported-construct
 iife-2026-12-22b-gen-generics g156: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g157: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g158: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g157: accepted
+iife-2026-12-22b-gen-generics g158: accepted
 iife-2026-12-22b-gen-generics g159: refused, invalid-selection
 iife-2026-12-22b-gen-generics g15: refused, would-introduce-errors
 iife-2026-12-22b-gen-generics g160: refused, selection-is-variable
@@ -3290,7 +3290,7 @@ iife-2026-12-22b-gen-generics g356: accepted
 iife-2026-12-22b-gen-generics g357: accepted
 iife-2026-12-22b-gen-generics g358: accepted
 iife-2026-12-22b-gen-generics g359: refused, selection-is-variable
-iife-2026-12-22b-gen-generics g35: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g35: accepted
 iife-2026-12-22b-gen-generics g360: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g361: accepted
 iife-2026-12-22b-gen-generics g362: refused, invalid-selection
@@ -3312,7 +3312,7 @@ iife-2026-12-22b-gen-generics g376: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g377: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g378: accepted
 iife-2026-12-22b-gen-generics g379: refused, invalid-selection
-iife-2026-12-22b-gen-generics g37: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g37: accepted
 iife-2026-12-22b-gen-generics g380: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g381: accepted
 iife-2026-12-22b-gen-generics g382: refused, selection-is-variable
@@ -3323,7 +3323,7 @@ iife-2026-12-22b-gen-generics g386: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g387: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g388: accepted
 iife-2026-12-22b-gen-generics g389: refused, invalid-selection
-iife-2026-12-22b-gen-generics g38: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g38: accepted
 iife-2026-12-22b-gen-generics g390: accepted
 iife-2026-12-22b-gen-generics g391: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g392: refused, selection-is-variable
@@ -3341,8 +3341,8 @@ iife-2026-12-22b-gen-generics g48: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g49: refused, invalid-selection
 iife-2026-12-22b-gen-generics g4: accepted
 iife-2026-12-22b-gen-generics g50: accepted
-iife-2026-12-22b-gen-generics g51: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g52: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g51: accepted
+iife-2026-12-22b-gen-generics g52: accepted
 iife-2026-12-22b-gen-generics g53: refused, invalid-selection
 iife-2026-12-22b-gen-generics g54: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g55: refused, invalid-selection
@@ -3356,10 +3356,10 @@ iife-2026-12-22b-gen-generics g61: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g62: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g63: accepted
 iife-2026-12-22b-gen-generics g64: accepted
-iife-2026-12-22b-gen-generics g65: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g65: accepted
 iife-2026-12-22b-gen-generics g66: accepted
-iife-2026-12-22b-gen-generics g67: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g68: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g67: accepted
+iife-2026-12-22b-gen-generics g68: accepted
 iife-2026-12-22b-gen-generics g69: accepted
 iife-2026-12-22b-gen-generics g6: refused, would-introduce-errors
 iife-2026-12-22b-gen-generics g70: refused, invalid-selection
@@ -3371,9 +3371,9 @@ iife-2026-12-22b-gen-generics g75: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g76: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g77: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g78: accepted
-iife-2026-12-22b-gen-generics g79: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g79: accepted
 iife-2026-12-22b-gen-generics g7: refused, selection-is-variable
-iife-2026-12-22b-gen-generics g80: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g80: accepted
 iife-2026-12-22b-gen-generics g81: accepted
 iife-2026-12-22b-gen-generics g82: refused, invalid-selection
 iife-2026-12-22b-gen-generics g83: refused, invalid-selection
@@ -3385,10 +3385,10 @@ iife-2026-12-22b-gen-generics g88: refused, unsupported-construct
 iife-2026-12-22b-gen-generics g89: accepted
 iife-2026-12-22b-gen-generics g8: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g90: accepted
-iife-2026-12-22b-gen-generics g91: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g91: accepted
 iife-2026-12-22b-gen-generics g92: accepted
-iife-2026-12-22b-gen-generics g93: refused, non-local-control-flow
-iife-2026-12-22b-gen-generics g94: refused, non-local-control-flow
+iife-2026-12-22b-gen-generics g93: accepted
+iife-2026-12-22b-gen-generics g94: accepted
 iife-2026-12-22b-gen-generics g95: accepted
 iife-2026-12-22b-gen-generics g96: refused, invalid-selection
 iife-2026-12-22b-gen-generics g97: refused, invalid-selection
@@ -3621,8 +3621,8 @@ iife-2026-12-22b-gen-members g2: accepted
 iife-2026-12-22b-gen-members g300: refused, selection-is-variable
 iife-2026-12-22b-gen-members g301: accepted
 iife-2026-12-22b-gen-members g302: refused, invalid-selection
-iife-2026-12-22b-gen-members g30: refused, non-local-control-flow
-iife-2026-12-22b-gen-members g31: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g30: accepted
+iife-2026-12-22b-gen-members g31: accepted
 iife-2026-12-22b-gen-members g32: accepted
 iife-2026-12-22b-gen-members g33: refused, invalid-selection
 iife-2026-12-22b-gen-members g34: refused, invalid-selection
@@ -3641,9 +3641,9 @@ iife-2026-12-22b-gen-members g45: accepted
 iife-2026-12-22b-gen-members g46: accepted
 iife-2026-12-22b-gen-members g47: refused, selection-is-variable
 iife-2026-12-22b-gen-members g48: accepted
-iife-2026-12-22b-gen-members g49: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g49: accepted
 iife-2026-12-22b-gen-members g4: refused, selection-is-variable
-iife-2026-12-22b-gen-members g50: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g50: accepted
 iife-2026-12-22b-gen-members g51: accepted
 iife-2026-12-22b-gen-members g52: refused, selection-is-variable
 iife-2026-12-22b-gen-members g53: refused, target-typed-expression
@@ -3664,7 +3664,7 @@ iife-2026-12-22b-gen-members g66: refused, would-introduce-errors
 iife-2026-12-22b-gen-members g67: refused, would-introduce-errors
 iife-2026-12-22b-gen-members g68: accepted
 iife-2026-12-22b-gen-members g69: refused, would-introduce-errors
-iife-2026-12-22b-gen-members g6: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g6: accepted
 iife-2026-12-22b-gen-members g70: refused, selection-is-variable
 iife-2026-12-22b-gen-members g71: refused, selection-is-variable
 iife-2026-12-22b-gen-members g72: refused, selection-is-variable
@@ -3675,7 +3675,7 @@ iife-2026-12-22b-gen-members g76: accepted
 iife-2026-12-22b-gen-members g77: refused, selection-is-variable
 iife-2026-12-22b-gen-members g78: refused, base-access
 iife-2026-12-22b-gen-members g79: refused, base-access
-iife-2026-12-22b-gen-members g7: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g7: accepted
 iife-2026-12-22b-gen-members g80: refused, base-access
 iife-2026-12-22b-gen-members g81: accepted
 iife-2026-12-22b-gen-members g82: accepted
@@ -3689,10 +3689,10 @@ iife-2026-12-22b-gen-members g89: accepted
 iife-2026-12-22b-gen-members g8: accepted
 iife-2026-12-22b-gen-members g90: accepted
 iife-2026-12-22b-gen-members g91: accepted
-iife-2026-12-22b-gen-members g92: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g92: accepted
 iife-2026-12-22b-gen-members g93: accepted
-iife-2026-12-22b-gen-members g94: refused, non-local-control-flow
-iife-2026-12-22b-gen-members g95: refused, non-local-control-flow
+iife-2026-12-22b-gen-members g94: accepted
+iife-2026-12-22b-gen-members g95: accepted
 iife-2026-12-22b-gen-members g96: refused, base-access
 iife-2026-12-22b-gen-members g97: refused, invalid-selection
 iife-2026-12-22b-gen-members g98: refused, base-access
@@ -3700,8 +3700,8 @@ iife-2026-12-22b-gen-members g99: accepted
 iife-2026-12-22b-gen-members g9: refused, invalid-selection
 iife-2026-12-22b-gen-operators g0: refused, unsupported-construct
 iife-2026-12-22b-gen-operators g100: accepted
-iife-2026-12-22b-gen-operators g101: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g102: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g101: accepted
+iife-2026-12-22b-gen-operators g102: accepted
 iife-2026-12-22b-gen-operators g103: accepted
 iife-2026-12-22b-gen-operators g104: refused, invalid-selection
 iife-2026-12-22b-gen-operators g105: refused, invalid-selection
@@ -3712,8 +3712,8 @@ iife-2026-12-22b-gen-operators g109: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g10: refused, invalid-selection
 iife-2026-12-22b-gen-operators g110: refused, invalid-selection
 iife-2026-12-22b-gen-operators g111: accepted
-iife-2026-12-22b-gen-operators g112: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g113: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g112: accepted
+iife-2026-12-22b-gen-operators g113: accepted
 iife-2026-12-22b-gen-operators g114: accepted
 iife-2026-12-22b-gen-operators g115: refused, invalid-selection
 iife-2026-12-22b-gen-operators g116: refused, invalid-selection
@@ -3723,8 +3723,8 @@ iife-2026-12-22b-gen-operators g119: accepted
 iife-2026-12-22b-gen-operators g11: refused, invalid-selection
 iife-2026-12-22b-gen-operators g120: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g121: accepted
-iife-2026-12-22b-gen-operators g122: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g123: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g122: accepted
+iife-2026-12-22b-gen-operators g123: accepted
 iife-2026-12-22b-gen-operators g124: accepted
 iife-2026-12-22b-gen-operators g125: refused, invalid-selection
 iife-2026-12-22b-gen-operators g126: refused, invalid-selection
@@ -3732,8 +3732,8 @@ iife-2026-12-22b-gen-operators g127: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g128: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g129: accepted
 iife-2026-12-22b-gen-operators g12: accepted
-iife-2026-12-22b-gen-operators g130: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g131: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g130: accepted
+iife-2026-12-22b-gen-operators g131: accepted
 iife-2026-12-22b-gen-operators g132: accepted
 iife-2026-12-22b-gen-operators g133: refused, invalid-selection
 iife-2026-12-22b-gen-operators g134: refused, invalid-selection
@@ -3744,8 +3744,8 @@ iife-2026-12-22b-gen-operators g138: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g139: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g13: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g140: accepted
-iife-2026-12-22b-gen-operators g141: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g142: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g141: accepted
+iife-2026-12-22b-gen-operators g142: accepted
 iife-2026-12-22b-gen-operators g143: accepted
 iife-2026-12-22b-gen-operators g144: refused, invalid-selection
 iife-2026-12-22b-gen-operators g145: refused, invalid-selection
@@ -3772,8 +3772,8 @@ iife-2026-12-22b-gen-operators g163: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g164: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g165: refused, invalid-selection
 iife-2026-12-22b-gen-operators g166: accepted
-iife-2026-12-22b-gen-operators g167: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g168: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g167: accepted
+iife-2026-12-22b-gen-operators g168: accepted
 iife-2026-12-22b-gen-operators g169: accepted
 iife-2026-12-22b-gen-operators g16: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g170: refused, invalid-selection
@@ -3808,7 +3808,7 @@ iife-2026-12-22b-gen-operators g196: accepted
 iife-2026-12-22b-gen-operators g197: accepted
 iife-2026-12-22b-gen-operators g198: accepted
 iife-2026-12-22b-gen-operators g199: accepted
-iife-2026-12-22b-gen-operators g19: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g19: accepted
 iife-2026-12-22b-gen-operators g1: accepted
 iife-2026-12-22b-gen-operators g200: accepted
 iife-2026-12-22b-gen-operators g201: accepted
@@ -3820,7 +3820,7 @@ iife-2026-12-22b-gen-operators g206: accepted
 iife-2026-12-22b-gen-operators g207: accepted
 iife-2026-12-22b-gen-operators g208: accepted
 iife-2026-12-22b-gen-operators g209: accepted
-iife-2026-12-22b-gen-operators g20: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g20: accepted
 iife-2026-12-22b-gen-operators g210: accepted
 iife-2026-12-22b-gen-operators g211: accepted
 iife-2026-12-22b-gen-operators g212: accepted
@@ -3953,7 +3953,7 @@ iife-2026-12-22b-gen-operators g326: accepted
 iife-2026-12-22b-gen-operators g327: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g328: accepted
 iife-2026-12-22b-gen-operators g329: refused, selection-is-variable
-iife-2026-12-22b-gen-operators g32: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g32: accepted
 iife-2026-12-22b-gen-operators g330: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g331: accepted
 iife-2026-12-22b-gen-operators g332: accepted
@@ -3964,7 +3964,7 @@ iife-2026-12-22b-gen-operators g336: accepted
 iife-2026-12-22b-gen-operators g337: refused, invalid-selection
 iife-2026-12-22b-gen-operators g338: accepted
 iife-2026-12-22b-gen-operators g339: accepted
-iife-2026-12-22b-gen-operators g33: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g33: accepted
 iife-2026-12-22b-gen-operators g340: accepted
 iife-2026-12-22b-gen-operators g341: accepted
 iife-2026-12-22b-gen-operators g342: accepted
@@ -4053,8 +4053,8 @@ iife-2026-12-22b-gen-operators g43: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g44: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g45: refused, invalid-selection
 iife-2026-12-22b-gen-operators g46: accepted
-iife-2026-12-22b-gen-operators g47: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g48: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g47: accepted
+iife-2026-12-22b-gen-operators g48: accepted
 iife-2026-12-22b-gen-operators g49: accepted
 iife-2026-12-22b-gen-operators g4: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g50: refused, invalid-selection
@@ -4070,8 +4070,8 @@ iife-2026-12-22b-gen-operators g59: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g5: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g60: refused, invalid-selection
 iife-2026-12-22b-gen-operators g61: accepted
-iife-2026-12-22b-gen-operators g62: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g63: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g62: accepted
+iife-2026-12-22b-gen-operators g63: accepted
 iife-2026-12-22b-gen-operators g64: accepted
 iife-2026-12-22b-gen-operators g65: refused, invalid-selection
 iife-2026-12-22b-gen-operators g66: refused, invalid-selection
@@ -4083,13 +4083,13 @@ iife-2026-12-22b-gen-operators g70: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g71: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g72: refused, invalid-selection
 iife-2026-12-22b-gen-operators g73: accepted
-iife-2026-12-22b-gen-operators g74: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g75: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g74: accepted
+iife-2026-12-22b-gen-operators g75: accepted
 iife-2026-12-22b-gen-operators g76: accepted
 iife-2026-12-22b-gen-operators g77: refused, invalid-selection
 iife-2026-12-22b-gen-operators g78: refused, invalid-selection
 iife-2026-12-22b-gen-operators g79: accepted
-iife-2026-12-22b-gen-operators g7: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g7: accepted
 iife-2026-12-22b-gen-operators g80: refused, unsupported-construct
 iife-2026-12-22b-gen-operators g81: accepted
 iife-2026-12-22b-gen-operators g82: refused, selection-is-variable
@@ -4098,9 +4098,9 @@ iife-2026-12-22b-gen-operators g84: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g85: refused, selection-is-variable
 iife-2026-12-22b-gen-operators g86: refused, invalid-selection
 iife-2026-12-22b-gen-operators g87: accepted
-iife-2026-12-22b-gen-operators g88: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g89: refused, non-local-control-flow
-iife-2026-12-22b-gen-operators g8: refused, non-local-control-flow
+iife-2026-12-22b-gen-operators g88: accepted
+iife-2026-12-22b-gen-operators g89: accepted
+iife-2026-12-22b-gen-operators g8: accepted
 iife-2026-12-22b-gen-operators g90: accepted
 iife-2026-12-22b-gen-operators g91: refused, invalid-selection
 iife-2026-12-22b-gen-operators g92: refused, invalid-selection
@@ -4123,7 +4123,7 @@ iife-2026-12-22b-gen-patterns g106: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g107: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g108: refused, target-typed-expression
 iife-2026-12-22b-gen-patterns g109: refused, invalid-selection
-iife-2026-12-22b-gen-patterns g10: refused, non-local-control-flow
+iife-2026-12-22b-gen-patterns g10: accepted
 iife-2026-12-22b-gen-patterns g110: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g111: accepted
 iife-2026-12-22b-gen-patterns g112: accepted
@@ -4230,7 +4230,7 @@ iife-2026-12-22b-gen-patterns g26: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g27: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g28: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g29: accepted
-iife-2026-12-22b-gen-patterns g2: refused, non-local-control-flow
+iife-2026-12-22b-gen-patterns g2: accepted
 iife-2026-12-22b-gen-patterns g30: accepted
 iife-2026-12-22b-gen-patterns g31: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g32: accepted
@@ -4241,7 +4241,7 @@ iife-2026-12-22b-gen-patterns g36: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g37: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g38: accepted
 iife-2026-12-22b-gen-patterns g39: accepted
-iife-2026-12-22b-gen-patterns g3: refused, non-local-control-flow
+iife-2026-12-22b-gen-patterns g3: accepted
 iife-2026-12-22b-gen-patterns g40: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g41: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g42: refused, selection-is-variable
@@ -4307,7 +4307,7 @@ iife-2026-12-22b-gen-patterns g96: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g97: accepted
 iife-2026-12-22b-gen-patterns g98: accepted
 iife-2026-12-22b-gen-patterns g99: refused, invalid-selection
-iife-2026-12-22b-gen-patterns g9: refused, non-local-control-flow
+iife-2026-12-22b-gen-patterns g9: accepted
 iife-2026-12-22b-gen-places g0: refused, unsupported-construct
 iife-2026-12-22b-gen-places g100: accepted
 iife-2026-12-22b-gen-places g101: refused, invalid-selection
@@ -4321,8 +4321,8 @@ iife-2026-12-22b-gen-places g108: refused, invalid-selection
 iife-2026-12-22b-gen-places g109: refused, invalid-selection
 iife-2026-12-22b-gen-places g10: accepted
 iife-2026-12-22b-gen-places g110: accepted
-iife-2026-12-22b-gen-places g111: refused, non-local-control-flow
-iife-2026-12-22b-gen-places g112: refused, non-local-control-flow
+iife-2026-12-22b-gen-places g111: accepted
+iife-2026-12-22b-gen-places g112: accepted
 iife-2026-12-22b-gen-places g113: accepted
 iife-2026-12-22b-gen-places g114: refused, selection-is-variable
 iife-2026-12-22b-gen-places g115: refused, selection-is-variable
@@ -4350,11 +4350,11 @@ iife-2026-12-22b-gen-places g134: refused, invalid-selection
 iife-2026-12-22b-gen-places g135: refused, unsupported-construct
 iife-2026-12-22b-gen-places g136: refused, declaration-escapes
 iife-2026-12-22b-gen-places g137: refused, declaration-escapes
-iife-2026-12-22b-gen-places g138: refused, non-local-control-flow
+iife-2026-12-22b-gen-places g138: refused, captured-variable
 iife-2026-12-22b-gen-places g139: refused, captured-variable
 iife-2026-12-22b-gen-places g13: refused, unsupported-construct
-iife-2026-12-22b-gen-places g140: refused, non-local-control-flow
-iife-2026-12-22b-gen-places g141: refused, non-local-control-flow
+iife-2026-12-22b-gen-places g140: refused, captured-variable
+iife-2026-12-22b-gen-places g141: refused, would-introduce-errors
 iife-2026-12-22b-gen-places g142: refused, target-typed-expression
 iife-2026-12-22b-gen-places g143: refused, unsupported-construct
 iife-2026-12-22b-gen-places g144: refused, unsupported-construct
@@ -4367,8 +4367,8 @@ iife-2026-12-22b-gen-places g14: accepted
 iife-2026-12-22b-gen-places g150: refused, invalid-selection
 iife-2026-12-22b-gen-places g151: refused, selection-is-variable
 iife-2026-12-22b-gen-places g152: accepted
-iife-2026-12-22b-gen-places g153: refused, non-local-control-flow
-iife-2026-12-22b-gen-places g154: refused, non-local-control-flow
+iife-2026-12-22b-gen-places g153: accepted
+iife-2026-12-22b-gen-places g154: accepted
 iife-2026-12-22b-gen-places g155: accepted
 iife-2026-12-22b-gen-places g156: refused, invalid-selection
 iife-2026-12-22b-gen-places g157: refused, invalid-selection
@@ -4821,7 +4821,7 @@ iife-2026-12-22b-gen-strings g186: refused, type-not-nameable
 iife-2026-12-22b-gen-strings g187: refused, invalid-selection
 iife-2026-12-22b-gen-strings g188: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g189: refused, type-not-nameable
-iife-2026-12-22b-gen-strings g18: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g18: accepted
 iife-2026-12-22b-gen-strings g190: refused, invalid-selection
 iife-2026-12-22b-gen-strings g191: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g192: accepted
@@ -4832,7 +4832,7 @@ iife-2026-12-22b-gen-strings g196: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g197: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g198: accepted
 iife-2026-12-22b-gen-strings g199: refused, invalid-selection
-iife-2026-12-22b-gen-strings g19: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g19: accepted
 iife-2026-12-22b-gen-strings g1: refused, unsupported-construct
 iife-2026-12-22b-gen-strings g200: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g201: refused, selection-is-variable
@@ -4888,7 +4888,7 @@ iife-2026-12-22b-gen-strings g246: accepted
 iife-2026-12-22b-gen-strings g247: accepted
 iife-2026-12-22b-gen-strings g248: accepted
 iife-2026-12-22b-gen-strings g249: refused, invalid-selection
-iife-2026-12-22b-gen-strings g24: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g24: accepted
 iife-2026-12-22b-gen-strings g250: accepted
 iife-2026-12-22b-gen-strings g251: refused, invalid-selection
 iife-2026-12-22b-gen-strings g252: refused, invalid-selection
@@ -4899,7 +4899,7 @@ iife-2026-12-22b-gen-strings g256: accepted
 iife-2026-12-22b-gen-strings g257: accepted
 iife-2026-12-22b-gen-strings g258: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g259: refused, invalid-selection
-iife-2026-12-22b-gen-strings g25: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g25: accepted
 iife-2026-12-22b-gen-strings g260: refused, unsupported-construct
 iife-2026-12-22b-gen-strings g261: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g262: refused, invalid-selection
@@ -4977,14 +4977,14 @@ iife-2026-12-22b-gen-strings g326: refused, invalid-selection
 iife-2026-12-22b-gen-strings g327: refused, invalid-selection
 iife-2026-12-22b-gen-strings g328: refused, invalid-selection
 iife-2026-12-22b-gen-strings g32: accepted
-iife-2026-12-22b-gen-strings g33: refused, non-local-control-flow
-iife-2026-12-22b-gen-strings g34: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g33: accepted
+iife-2026-12-22b-gen-strings g34: accepted
 iife-2026-12-22b-gen-strings g35: accepted
 iife-2026-12-22b-gen-strings g36: refused, invalid-selection
 iife-2026-12-22b-gen-strings g37: refused, invalid-selection
 iife-2026-12-22b-gen-strings g38: accepted
 iife-2026-12-22b-gen-strings g39: refused, selection-is-variable
-iife-2026-12-22b-gen-strings g3: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g3: accepted
 iife-2026-12-22b-gen-strings g40: accepted
 iife-2026-12-22b-gen-strings g41: refused, invalid-selection
 iife-2026-12-22b-gen-strings g42: refused, selection-is-variable
@@ -4995,7 +4995,7 @@ iife-2026-12-22b-gen-strings g46: accepted
 iife-2026-12-22b-gen-strings g47: accepted
 iife-2026-12-22b-gen-strings g48: accepted
 iife-2026-12-22b-gen-strings g49: accepted
-iife-2026-12-22b-gen-strings g4: refused, non-local-control-flow
+iife-2026-12-22b-gen-strings g4: accepted
 iife-2026-12-22b-gen-strings g50: accepted
 iife-2026-12-22b-gen-strings g51: accepted
 iife-2026-12-22b-gen-strings g52: accepted
@@ -5184,7 +5184,7 @@ iife-2026-12-22b-gen-structs g216: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g217: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g218: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g219: refused, selection-is-variable
-iife-2026-12-22b-gen-structs g21: refused, non-local-control-flow
+iife-2026-12-22b-gen-structs g21: accepted
 iife-2026-12-22b-gen-structs g220: accepted
 iife-2026-12-22b-gen-structs g221: accepted
 iife-2026-12-22b-gen-structs g222: refused, selection-is-variable
@@ -5195,7 +5195,7 @@ iife-2026-12-22b-gen-structs g226: refused, invalid-selection
 iife-2026-12-22b-gen-structs g227: accepted
 iife-2026-12-22b-gen-structs g228: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g229: refused, selection-is-variable
-iife-2026-12-22b-gen-structs g22: refused, non-local-control-flow
+iife-2026-12-22b-gen-structs g22: accepted
 iife-2026-12-22b-gen-structs g230: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g231: accepted
 iife-2026-12-22b-gen-structs g232: refused, selection-is-variable
@@ -7170,7 +7170,7 @@ iife-2026-12-22b-struct-implicit-calls g: refused, ref-or-pointer-across-boundar
 iife-2026-12-22b-struct-this-alias a: refused, struct-this
 iife-2026-12-22b-struct-this-alias b: refused, struct-this
 iife-2026-12-22b-struct-this-alias c: refused, struct-this
-iife-2026-12-22b-struct-this-alias d: refused, non-local-control-flow
+iife-2026-12-22b-struct-this-alias d: refused, struct-this
 iife-2026-12-22b-struct-this-alias e: refused, struct-this
 iife-2026-12-22b-switch-section a: refused, invalid-selection
 iife-2026-12-22b-switch-section b: refused, invalid-selection
@@ -7302,3 +7302,86 @@ iife-2026-12-22b-writes-ref l: accepted
 t0-basic c: refused, selection-is-variable
 t0-basic s: accepted
 t0-basic sel: accepted
+tail1-generic a: accepted
+tail1-generic b: refused, would-introduce-errors
+tail1-generic c: accepted
+tail1-generic d: accepted
+tail1-generic e: accepted
+tail1-generic f: accepted
+tail1-generic g: refused, would-introduce-errors
+tail1-generic h: accepted
+tail1-generic i: accepted
+tail1-lambdas a: accepted
+tail1-lambdas b: accepted
+tail1-lambdas c: refused, would-introduce-errors
+tail1-lambdas d: refused, would-introduce-errors
+tail1-lambdas e: accepted
+tail1-lambdas f: accepted
+tail1-lambdas g: accepted
+tail1-lambdas h: accepted
+tail1-lambdas i: accepted
+tail1-lambdas j: accepted
+tail1-lambdas k: accepted
+tail1-lambdas l: accepted
+tail1-lambdas m: accepted
+tail1-lambdas n: accepted
+tail1-lambdas o: accepted
+tail1-lambdas q: refused, captured-variable
+tail1-lambdas r: accepted
+tail1-lambdas s: accepted
+tail1-members a: accepted
+tail1-members aa: accepted
+tail1-members b: accepted
+tail1-members c: accepted
+tail1-members d: accepted
+tail1-members e: accepted
+tail1-members f: accepted
+tail1-members g: accepted
+tail1-members h: accepted
+tail1-members i: refused, unsupported-construct
+tail1-members j: accepted
+tail1-members k: accepted
+tail1-members l: accepted
+tail1-members m: accepted
+tail1-members n: accepted
+tail1-members o: accepted
+tail1-members q: accepted
+tail1-members r: refused, non-local-control-flow
+tail1-members s: accepted
+tail1-members t: accepted
+tail1-members u: accepted
+tail1-members v: accepted
+tail1-members w: accepted
+tail1-members x: refused, non-local-control-flow
+tail1-members y: accepted
+tail1-members z: accepted
+tail1-state a: refused, struct-mutation-possible
+tail1-state aa: accepted
+tail1-state ab: accepted
+tail1-state b: refused, captured-variable
+tail1-state c: refused, ref-or-pointer-across-boundary
+tail1-state d: refused, ref-or-pointer-across-boundary
+tail1-state e: accepted
+tail1-state f: refused, ref-or-pointer-across-boundary
+tail1-state g: accepted
+tail1-state h: accepted
+tail1-state i: accepted
+tail1-state j: refused, captured-variable
+tail1-state k: accepted
+tail1-state l: refused, non-local-control-flow
+tail1-state m: refused, non-local-control-flow
+tail1-state n: accepted
+tail1-state o: accepted
+tail1-state pa: refused, captured-variable
+tail1-state pb: refused, struct-this
+tail1-state pc: refused, struct-this
+tail1-state q: accepted
+tail1-state r: accepted
+tail1-state s: refused, non-local-control-flow
+tail1-state t: accepted
+tail1-state u: refused, ref-or-pointer-across-boundary
+tail1-state v: accepted
+tail1-state w: accepted
+tail1-state x: refused, ref-or-pointer-across-boundary
+tail1-state y: accepted
+tail1-state z: accepted

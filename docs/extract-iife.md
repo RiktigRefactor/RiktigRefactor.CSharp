@@ -13,11 +13,18 @@ var total = ((Func<decimal, int, decimal>)(static (price, qty) => price * qty))(
 Variables from outside become parameters, and `this` becomes a parameter named `@this`.
 Variables the statements assign and the code after them reads, or declare and the code after them uses, are returned in a tuple and assigned at the call site.
 A nullable reference that is not null where the lambda returns it, such as a `var` local, is returned as not nullable, so the code after the call still knows it is not null.
+A selection with a `return` of the function around it is accepted when it is the end of that function: a run of statements directly in the body of a method, accessor, operator, local function or lambda, up to its last statement, that only `return` or an exception leaves.
+The lambda then returns what the function returns, or the value its task holds when it is async, and the call is returned: `return ((Func<int, int>)(static (value) => { … }))(value);`.
+In a function that returns no value, the call is its last statement, without `return`.
+Nothing runs after the call but the disposal of earlier `using` declarations, so no variable is returned; one that code could still see, such as a captured variable or a `ref` or `out` parameter, is refused as anywhere else.
+
 It accepts only kinds of code that are known to mean the same in a lambda, and refuses everything else, for example:
 
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`: it would stop existing when the lambda returns;
-- `return`, `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
+- `return` out of a selection that is not the end of the function, also when it is the end of a block nested in it, and in top-level statements;
+- the end of a function that returns a reference, a `ref struct`, a pointer or a type without a name, or of an async function whose type is not `void`, `Task` or `ValueTask`;
+- `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
 - a variable that the selection declares and a lambda or local function in it captures, when a `goto` to a label before the selection in its block can run the selection again: that does not make a new variable, so the lambdas of both runs share one, while each call of the lambda would make its own;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;
 - a tuple literal that converts to a tuple type with other element types or names, also inside a nullable conversion, because it converts each element as soon as that is evaluated and takes the names of the type it converts to;

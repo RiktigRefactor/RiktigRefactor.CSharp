@@ -75,16 +75,16 @@ public static class IifeWriter
 
         edits.Sort((left, right) => left.Start.CompareTo(right.Start));
 
-        var assignment = ExtractedCodeText.Assignment(plan, display);
-        var prefix = $"{assignment}{header}{newLine}{indent}{{{newLine}";
+        var beforeCall = ExtractedCodeText.BeforeCall(plan, display);
+        var prefix = $"{beforeCall}{header}{newLine}{indent}{{{newLine}";
         var localDeclarations = string.Concat(plan.VariablesDeclaredInLambda.Select(variable =>
             $"{bodyIndent}{display(ExtractionPlan.TypeOf(variable))} {ExtractedCodeText.Escape(variable.Name)};{newLine}"));
         var declarationsEnd = selection.Span.Start + prefix.Length + localDeclarations.Length;
         var returnStatement = ExtractedCodeText.ReturnStatement(plan) is { } returned ? $"{newLine}{bodyIndent}{returned}" : string.Empty;
         var body = ExtractedCodeText.ApplyRelative(selectedText, edits);
         var newText = $"{prefix}{localDeclarations}{bodyIndent}{body}{returnStatement}{newLine}{indent}}}{callSuffix};";
-        var declarations = TextSpan.FromBounds(selection.Span.Start + assignment.Length, declarationsEnd);
-        var callSiteDeclarations = new TextSpan(selection.Span.Start, assignment.Length);
+        var declarations = TextSpan.FromBounds(selection.Span.Start + beforeCall.Length, declarationsEnd);
+        var callSiteDeclarations = new TextSpan(selection.Span.Start, beforeCall.Length);
         return new ExtractedText(selection.Span, newText, callSiteDeclarations, declarations, declarationsEnd + bodyIndent.Length, edits);
     }
 

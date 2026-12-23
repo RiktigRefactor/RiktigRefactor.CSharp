@@ -50,9 +50,15 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `OperationVerifier`, by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell, and by `RenamePreconditions` when the old or new name is one that a language construct looks up.
   Cases: `implicit-name/get-enumerator`, `implicit-name/deconstruct`, `capture/collection-initializer-add`, `implicit-name/namespace-spread`, `implicit-name/namespace-loop-deconstruction`, `implicit-name/namespace-tuple-equality`, `implicit-name/namespace-fixed`.
 - Extract Non-capturing Lambda / IIFE: **Preserved** as `ExtractedOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
+  A selection that returns from the function around it is in a lambda that returns the type that function returns, or the type its task holds, so each `return` in it converts as it did, and the verifier checks that the call is returned without another conversion.
+  A lambda around the selection still returns values of the type the compiler gave it, so it fits the delegate that was chosen; if it now fits another overload too, the result does not compile or the verifier finds another choice.
+  Cases: `tail-return/converted-to-return-type`, `tail-return/target-typed-values`, `tail-return/chosen-overload-kept`, `tail-return/lambda-with-value`.
   Cases: `expression/whole-argument`, `expression/implicit-numeric-conversion`.
 - Extract Method: **Preserved** as `ExtractedOperationVerifier` checks: it compares every constructor, operator, conversion and pattern member inside and around the selection.
   The call names its type arguments, so none is inferred, and the method returns the selection's own type, so every conversion stays at the call.
+  A selection that returns from the function around it is in a method that returns the type that function returns, or the type its task holds, so each `return` in it converts as it did, and the verifier checks that the call is returned without another conversion.
+  A lambda around the selection still returns values of the type the compiler gave it, so it fits the delegate that was chosen; if it now fits another overload too, the result does not compile or the verifier finds another choice.
+  Cases: `tail-return/converted-to-return-type`, `tail-return/target-typed-values`, `tail-return/chosen-overload-kept`, `tail-return/lambda-with-value`.
   Cases: `expression/whole-argument`, `expression/implicit-numeric-conversion`, `generic/type-parameter-only-in-body`.
 - Move Static Member: **Refused** by `OperationVerifier`, which compares them in the whole solution, and by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell.
   Cases: `refuse/private-constructor-overload`, `refuse/widening-constructor-changes-overload`, `refuse/spread-with-other-usings`, `refuse/private-add`, `refuse/private-dispose-async`, `refuse/private-dispose-ref-struct`.
@@ -118,11 +124,15 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Extract Non-capturing Lambda / IIFE: **Preserved** because the selection runs where it was, once each time it did.
   Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
   A tuple literal that converts to another tuple type, also inside a nullable conversion, is refused (`target-typed-expression`): it converts each element as soon as that is evaluated, while the tuple the lambda returns would convert after all of them.
+  A `return` that leaves the selection now leaves the lambda, so it is **refused** (`non-local-control-flow`) unless the selection is the end of the body of the function around it and nothing but `return` and exceptions leaves it: then every path through it ended that function, and returning the call, or ending with the call where the function returns no value, ends it at the same point.
+  Cases: `tail-return/guard-then-return`, `tail-return/void-return`, `tail-return/returns-from-loop-switch-and-try`, `tail-return/end-not-reachable-without-final-return`, `refuse/return-in-selection`, `refuse/return-before-other-statements`, `refuse/return-in-nested-block-at-end`, `refuse/return-and-break-leave`, `refuse/yield-break-at-end`.
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `refuse/tuple-literal-converted-to-nullable-tuple`, `refuse/range-of-implicit-indexer`.
 - Extract Method: **Preserved** because the call is where the selection was, and runs it once each time it ran.
   Passing variables and `this` runs no code, as `ExtractedOperationVerifier` checks.
   The call is one statement, so it can also replace statements of a `switch` section, or a statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces; where it would have to declare a variable there, the result does not compile, and is refused.
   A tuple literal that converts to another tuple type is refused, as for Extract Non-capturing Lambda / IIFE.
+  A `return` that leaves the selection now leaves the method, so it is **refused** (`non-local-control-flow`) unless the selection is the end of the body of the function around it and nothing but `return` and exceptions leaves it: then every path through it ended that function, and returning the call, or ending with the call where the function returns no value, ends it at the same point.
+  Cases: `tail-return/guard-then-return`, `tail-return/void-return`, `tail-return/returns-from-loop-switch-and-try`, `tail-return/end-not-reachable-without-final-return`, `refuse/return-in-selection`, `refuse/return-before-other-statements`, `refuse/return-in-nested-block-at-end`, `refuse/return-and-break-leave`, `refuse/yield-break-at-end`.
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `refuse/tuple-literal-converted-to-nullable-tuple`, `refuse/range-of-implicit-indexer`, `statements/switch-section`, `statements/unbraced-if-body`, `statements/unbraced-loop-body`, `refuse/break-in-switch-section`, `refuse/braced-if-body`.
 - Move Static Member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
   Initializers are under H-14.
@@ -173,6 +183,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Their delegates, which were equal, would no longer be.
   A label outside that block, or a loop, enters the block again, which makes a new variable, so they are not refused.
   Cases: `refuse/captured-declaration-run-again-by-goto`, `statements/captured-declaration-before-forward-goto`.
+  A lambda that returns from the function around it returns no variables, because only disposal and the caller run after the call; what they can see, captured variables and `ref` and `out` parameters, is refused as above.
+  Cases: `tail-return/variable-written-and-not-returned`, `refuse/tail-return-writes-captured-variable`, `refuse/tail-return-writes-ref-parameter`, `refuse/tail-return-assigns-out-parameter`, `refuse/tail-return-of-reference`.
   Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/using-variable-changed-before-dispose`, `refuse/address-from-unsafe-class`, `refuse/address-kept-by-callee`, `refuse/address-returned-by-callee`, `refuse/address-kept-by-struct-member`, `refuse/address-kept-by-operator`, `refuse/address-pinned-through-get-pinnable-reference`, `refuse/fixed-size-buffer-read-as-pointer`, `refuse/struct-this`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-positional-pattern`, `refuse/struct-changed-by-index-from-end`, `refuse/type-parameter-changed-by-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/static-readonly-struct-field-in-static-constructor`, `refuse/reference-kept-in-ref-struct`, `refuse/variable-with-ref-local`, `refuse/extension-block-changes-receiver`, `refuse/extension-block-returns-reference`, `refuse/nullable-calls-value-in-place`, `refuse/union-changed-by-pattern`.
 - Extract Method: **Refused** for a variable that something other than the selected code can change or see while the method runs, as for Extract Non-capturing Lambda / IIFE.
   `this` is not copied: an instance method runs on the same object, or in a struct on the same variable, and it is `readonly` exactly when the member is, so `this` is copied before the same calls as before.
@@ -182,6 +194,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/captured-variable-never-changed`, `expression/captured-by-linq-lambda`, `refuse/captured-variable-declared-again-by-goto`, `refuse/captured-variable-never-changed-by-stored-lambda`.
   A variable that the selection declares and a lambda or local function in it captures is refused, as for Extract Non-capturing Lambda / IIFE, when a `goto` can run the selection again without entering the variable's scope again: a `goto` to a label before the selection in the block that holds it, or, in a `switch` section, to a label in the same `switch`, or any `goto case` or `goto default`.
   Cases: `refuse/captured-declaration-run-again-by-goto`, `refuse/captured-declaration-run-again-by-goto-case`, `statements/captured-declaration-before-forward-goto`, `statements/captured-declaration-in-block-entered-again-by-goto`.
+  A method that returns from the function around it returns no variables, because only disposal and the caller run after the call; what they can see, captured variables and `ref` and `out` parameters, is refused as above.
+  Cases: `tail-return/variable-written-and-not-returned`, `refuse/tail-return-writes-captured-variable`, `refuse/tail-return-writes-ref-parameter`, `refuse/tail-return-assigns-out-parameter`, `refuse/tail-return-of-reference`.
   Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/using-variable-changed-before-dispose`, `refuse/address-kept-by-callee`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/reference-kept-in-ref-struct`, `this/struct-writes-field`, `this/struct-readonly-member`, `this/struct-readonly-member-calls-mutator`, `this/struct-assigns-this`, `this/struct-constructor`, `this/struct-lambda`.
 - Move Static Member: **Cannot arise** because a static field is one variable wherever it is declared.
   A readonly field that a static constructor mutates is refused under H-14.
@@ -254,9 +268,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Cannot arise** because no expression moves.
 - Extract Non-capturing Lambda / IIFE: **Refused** for `await` and `yield`, which can't suspend the method from inside the lambda.
   A `lock` around the selection is held by the same thread.
+  A `return` of an async function becomes a `return` of the value in a lambda that is not async, and an exception in it still ends in the task; an async function with another task type is refused.
+  Cases: `tail-return/async-value`, `tail-return/async-without-value`, `refuse/tail-return-from-async-function-with-own-task-type`.
   Cases: `refuse/await-in-selection`.
 - Extract Method: **Refused** for `await` and `yield`, which can't suspend the member from inside the method.
   A lock around the selection, also the one of `[MethodImpl(MethodImplOptions.Synchronized)]`, is held by the same thread while the method runs.
+  A `return` of an async function becomes a `return` of the value in a method that is not async, and an exception in it still ends in the task; an async function with another task type is refused.
+  Cases: `tail-return/async-value`, `tail-return/async-without-value`, `refuse/tail-return-from-async-function-with-own-task-type`.
   Cases: `refuse/await-in-selection`, `context/synchronized-member`.
 - Move Static Member: **Refused** for a lock on the type the member is in, also by `[MethodImpl]`.
   Cases: `refuse/lock-on-type`, `refuse/synchronized-as-number`.

@@ -12,9 +12,10 @@ public static class ExtractedCodeText
 
     public static string Escape(string name) => SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None ? name : "@" + name;
 
-    /// <summary>The type the function returns for statements: nothing, the one returned variable's type, or a tuple of them.</summary>
+    /// <summary>The type the function returns for statements: what the function around them returns when their own <c>return</c> returns from it, or else nothing, the one returned variable's type, or a tuple of them.</summary>
     public static ITypeSymbol? ReturnedType(Compilation compilation, ExtractionPlan plan) => plan.VariablesReturned switch
     {
+        [] when plan.TailReturn is { } tailReturn => tailReturn.ValueType,
         [] => null,
         [var single] => plan.ReturnedTypeOf(single),
         var several => compilation.CreateTupleTypeSymbol(
@@ -22,8 +23,11 @@ public static class ExtractedCodeText
             elementNullableAnnotations: [.. several.Select(variable => plan.ReturnedTypeOf(variable).NullableAnnotation)]),
     };
 
-    /// <summary>What the call's result is assigned to, ending with <c>=</c>: the returned variables, declared there when the selection declared them.</summary>
-    public static string Assignment(ExtractionPlan plan, Func<ITypeSymbol, string> display)
+    /// <summary>
+    /// What is written before the call of the function: <c>return</c> when the call returns the value of the function around the selection,
+    /// or what the call's result is assigned to, ending with <c>=</c>: the returned variables, declared there when the selection declared them.
+    /// </summary>
+    public static string BeforeCall(ExtractionPlan plan, Func<ITypeSymbol, string> display)
     {
         string Target(ISymbol variable) => plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)
             ? $"{display(ExtractionPlan.TypeOf(variable))} {Escape(variable.Name)}"
@@ -31,6 +35,7 @@ public static class ExtractedCodeText
 
         return plan.VariablesReturned switch
         {
+            [] when plan.TailReturn is { ValueType: not null } => "return ",
             [] => string.Empty,
             [var single] => $"{Target(single)} = ",
             var several => $"({string.Join(", ", several.Select(Target))}) = ",

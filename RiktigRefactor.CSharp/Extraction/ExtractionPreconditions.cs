@@ -14,7 +14,8 @@ public static class ExtractionPreconditions
     public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
         => FindSyntaxProblem(plan.Selection, form)
             ?? FindContextProblem(model, plan.Selection, form, cancellationToken)
-            ?? FindControlFlowProblem(model, plan.Selection, form)
+            ?? FindControlFlowProblem(model, plan, form)
+            ?? FindReturnProblem(plan, form)
             ?? FindThisProblem(plan, form)
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
@@ -159,8 +160,9 @@ public static class ExtractionPreconditions
         _ => false,
     };
 
-    static RefusalReason? FindControlFlowProblem(SemanticModel model, SelectedCode selection, ExtractionForm form)
+    static RefusalReason? FindControlFlowProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form)
     {
+        var selection = plan.Selection;
         if (selection.IsExpression)
         {
             return null;
@@ -172,13 +174,15 @@ public static class ExtractionPreconditions
             return Refuse(RefusalCodes.InvalidSelection, "Roslyn could not analyze the control flow of the selection.", selection.Statements[0], null);
         }
 
-        if (controlFlow.ExitPoints.FirstOrDefault() is { } exit)
+        if (plan.TailReturn is null && controlFlow.ExitPoints.FirstOrDefault() is { } exit)
         {
             return Refuse(
                 RefusalCodes.NonLocalControlFlow,
                 $"`{Truncate(exit)}` leaves the selection, which it could not do from inside a {form.Noun}.",
                 exit,
-                "Shrink the selection to exclude it, or restructure the code so control leaves only at the end.");
+                exit is ReturnStatementSyntax
+                    ? "Extend the selection to the last statement of the function that returns, starting at a statement directly in its body, or shrink it to exclude the `return`."
+                    : "Shrink the selection to exclude it, or restructure the code so control leaves only at the end.");
         }
 
         if (controlFlow.EntryPoints.FirstOrDefault() is { } entry)
@@ -187,6 +191,38 @@ public static class ExtractionPreconditions
         }
 
         return null;
+    }
+
+    /// <summary>The new function returns what the function around the selection returned, so it must be able to return that type, and the call must return it unchanged.</summary>
+    static RefusalReason? FindReturnProblem(ExtractionPlan plan, ExtractionForm form)
+    {
+        if (plan.TailReturn is not { } tailReturn)
+        {
+            return null;
+        }
+
+        var at = plan.Selection.Statements[0];
+        if (tailReturn.Function.ReturnsByRef || tailReturn.Function.ReturnsByRefReadonly)
+        {
+            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection returns a reference, and a {form.Noun} would return a copy of its value instead.", at, null);
+        }
+
+        if (tailReturn.HasUnknownAsyncReturnType)
+        {
+            return Refuse(
+                RefusalCodes.UnsupportedConstruct,
+                $"The selection returns from an async function whose return type `{tailReturn.Function.ReturnType.ToDisplayString()}` is not `Task` or `ValueTask`, so the type of the value it returns is not known.",
+                at,
+                null);
+        }
+
+        if (tailReturn.ValueType is not { } valueType || UnnameableTypePart(valueType) is not { } unnameable)
+        {
+            return null;
+        }
+
+        var code = IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
+        return Refuse(code, $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
     }
 
     static RefusalReason? FindThisProblem(ExtractionPlan plan, ExtractionForm form)

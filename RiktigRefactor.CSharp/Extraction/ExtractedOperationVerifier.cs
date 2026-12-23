@@ -140,7 +140,25 @@ public class ExtractedOperationVerifier
 
         var assigned = this._call.Parent is AssignmentExpressionSyntax assignment && !this._plan.Selection.IsExpression ? AssignedVariables(assignment.Left, cancellationToken) : [];
         var expected = this._plan.Selection.IsExpression ? [] : this._plan.VariablesReturned.Where(variable => !this._plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)).ToList();
-        return AreSame(expected, assigned) ? null : $"The {this._form.Noun}'s result would not be assigned to the same variables.";
+        return AreSame(expected, assigned)
+            ? FindProblemWithReturn(invocation, cancellationToken)
+            : $"The {this._form.Noun}'s result would not be assigned to the same variables.";
+    }
+
+    /// <summary>When the selection returned from the function around it, the call must end that function, and return the call's own value, of the type it returned, without converting it.</summary>
+    string? FindProblemWithReturn(IInvocationOperation invocation, CancellationToken cancellationToken)
+    {
+        if (this._plan.TailReturn is not { } tailReturn)
+        {
+            return null;
+        }
+
+        var statement = this._call.FirstAncestorOrSelf<StatementSyntax>()!;
+        var isLastInFunction = statement.Parent is BlockSyntax { Parent: { } function } body && body.Statements[^1] == statement && ExtractionPreconditions.IsFunction(function);
+        var returnsTheCall = tailReturn.ValueType is { } valueType
+            ? this._newModel.GetOperation(statement, cancellationToken) is IReturnOperation { ReturnedValue: { } returned } && returned == invocation && this._outsideBefore.Describe(valueType) == this._outsideAfter.Describe(invocation.Type)
+            : statement is ExpressionStatementSyntax && invocation.Type?.SpecialType == SpecialType.System_Void;
+        return isLastInFunction && returnsTheCall ? null : $"The {this._form.Noun}'s result would not be returned as the selection returned it.";
     }
 
     bool AreSame(IReadOnlyList<ISymbol> oldVariables, IReadOnlyList<ISymbol?> newVariables)
@@ -164,8 +182,12 @@ public class ExtractedOperationVerifier
             newRoots,
             this._outsideBefore,
             this._outsideAfter,
-            (root, isOld) => FlattenAround(root, operation => isOld ? IsSelectedOrScopeOfSelected(operation, selected) : operation == replacementOperation));
+            (root, isOld) => FlattenAround(root, operation => IsEndOfFunctionThatTheSelectionEnded(operation) || (isOld ? IsSelectedOrScopeOfSelected(operation, selected) : operation == replacementOperation)));
     }
+
+    /// <summary>The compiler adds a `return` without a value where the end of a function can be reached, as it can after a call that replaced a `return;`, and returning there is the same.</summary>
+    bool IsEndOfFunctionThatTheSelectionEnded(IOperation operation)
+        => this._plan.TailReturn is { ValueType: null } && operation is IReturnOperation { IsImplicit: true, ReturnedValue: null };
 
     /// <summary>
     /// An embedded statement that is not a block, such as the body of an `if`, is the scope of the variables it declares, which the compiler gives an implicit block of its own.

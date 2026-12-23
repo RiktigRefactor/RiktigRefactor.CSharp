@@ -29,6 +29,7 @@ public static class MethodTypeParameters
         var types = NamedIn(model, plan.Selection, cancellationToken)
             .Concat(plan.VariablesFromOutside.Concat(plan.VariablesReturned).Select(ExtractionPlan.TypeOf))
             .Append(plan.ExpressionType)
+            .Append(plan.TailReturn?.ValueType)
             .Concat(operations.SelectMany(TypesUsedBy));
         foreach (var type in types)
         {
