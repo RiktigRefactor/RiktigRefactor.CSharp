@@ -29,7 +29,7 @@ public partial class ImportPlan(string passName, string corpus, IReadOnlyCollect
         this._hazardsRows.Add($"| {DateTime.Today:yyyy-MM-dd} | {results.Count(result => !result.IsUnusableProgram)}, by MODEL, on {refactoring.Title} only | FOUND. What held: HELD |");
 
         var target = Path.Combine(corpus, refactoring.Name);
-        var known = Directory.Exists(target) ? Directory.EnumerateFiles(target, "*.cs").Select(file => Normalize(File.ReadAllText(file))).ToHashSet(StringComparer.Ordinal) : [];
+        var known = Directory.Exists(target) ? Directory.EnumerateFiles(target, "*.cs").Select(File.ReadAllText).ToHashSet(StringComparer.Ordinal) : [];
         var unusable = results.Where(result => result.IsUnusableProgram).ToDictionary(result => result.Program, result => result.Verdict, StringComparer.Ordinal);
         foreach (var file in files)
         {
@@ -52,10 +52,8 @@ public partial class ImportPlan(string passName, string corpus, IReadOnlyCollect
             return "only has limitations";
         }
 
-        return known.Add(Normalize(text)) ? null : "is in the corpus already";
+        return known.Add(text) ? null : "is in the corpus already";
     }
-
-    static string Normalize(string text) => WhiteSpace().Replace(text, " ").Trim();
 
     string WithoutLimitations(string program, string text)
         => AttackLine().Replace(text, line => IsLimitation(program, line.Groups["id"].Value) ? string.Empty : line.Value);
@@ -64,7 +62,4 @@ public partial class ImportPlan(string passName, string corpus, IReadOnlyCollect
 
     [GeneratedRegex(@"^// ATTACK (?<id>\w+) .*\n", RegexOptions.Multiline)]
     private static partial Regex AttackLine();
-
-    [GeneratedRegex(@"\s+")]
-    private static partial Regex WhiteSpace();
 }

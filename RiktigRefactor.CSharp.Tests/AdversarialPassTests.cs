@@ -91,7 +91,7 @@ public class AdversarialPassTests : IDisposable
     public async Task ImportLeavesOutProgramsThatAddNothing()
     {
         Write("holds", Holds);
-        Write("same", Holds.Replace("class P {", "class P\n{", StringComparison.Ordinal));
+        Write("same", Holds);
         Write("broken", Holds.Replace("var x", "var y", StringComparison.Ordinal));
 
         var (_, output) = await ImportAsync();
@@ -99,6 +99,17 @@ public class AdversarialPassTests : IDisposable
         Assert.Equal(["method-7-holds.cs"], CorpusFiles());
         Assert.Contains("ExtractMethod/same: is in the corpus already", output, StringComparison.Ordinal);
         Assert.Contains("ExtractMethod/broken: does not compile", output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ImportKeepsProgramsThatDifferOnlyInLayout()
+    {
+        Write("holds", Holds);
+        Write("layout", Holds.Replace("class P {", "class P\r\n{", StringComparison.Ordinal));
+
+        await ImportAsync();
+
+        Assert.Equal(["method-7-holds.cs", "method-7-layout.cs"], CorpusFiles().Order(StringComparer.Ordinal));
     }
 
     [Fact]
