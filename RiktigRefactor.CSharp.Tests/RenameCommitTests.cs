@@ -27,7 +27,7 @@ public partial class RenameCommitTests : IDisposable
     const string ExpectedMessage = """
         . r Rename `Calculator.Double` -> `Calculator.Twice`
 
-        Behavior-preserving rename in 2 files.
+        Behavior-preserving Rename in 2 files.
 
         Refactor: rename csharp Calculator.cs:3:23 Double -> Twice
         Refactor-Tool: riktig-cs <version>

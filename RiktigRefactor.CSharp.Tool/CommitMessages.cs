@@ -12,12 +12,20 @@ public static class CommitMessages
     public static CommitMessage Build(CommitDescription description, string relativeFile, int editedFileCount)
     {
         var subject = NotationPrefix + description.Subject;
-        var name = description.Name.Replace('-', ' ');
-        var body = $"Behavior-preserving {name} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
+        var body = $"Behavior-preserving {TitleOf(description.Name)} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
         var options = description.Options.Length == 0 ? string.Empty : $" {description.Options}";
         var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{options}\nRefactor-Tool: riktig-cs {Version()}";
         return new CommitMessage(subject, body, trailer);
     }
+
+    /// <summary>The refactoring's name as the documentation writes it, such as <c>Replace Parameter with Value</c> for <c>replace-parameter-with-value</c>.</summary>
+    static string TitleOf(string commandName)
+        => commandName switch
+        {
+            "extract-iife" => "Extract IIFE",
+            "split-and-condition" => "Split And-Condition",
+            _ => string.Join(' ', commandName.Split('-').Select(word => word is "from" or "into" or "to" or "with" ? word : char.ToUpperInvariant(word[0]) + word[1..])),
+        };
 
     static string Version()
     {
