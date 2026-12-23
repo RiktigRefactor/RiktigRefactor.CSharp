@@ -9,7 +9,7 @@ What a refactoring handles today can break when a rule is relaxed or a check is 
 mise run corpus
 ```
 
-It takes a few minutes, so `./build-and-test` skips it; CI runs it every night.
+It takes about five minutes on two cores, so `./build-and-test` skips it; CI runs it every night.
 Run it before you push a change to what a refactoring accepts or how it edits.
 To run one refactoring, use `RIKTIG_CORPUS=1 ./build-and-test --filter-method "*CorpusTests.Rename"`.
 
@@ -54,6 +54,7 @@ Leave out:
 - Attacks that need a project file, build options, a source generator or another encoding, which the runner does not have.
   When one finds something, it gets a workspace or command test.
 - Changes of behavior that are documented [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md).
-- Programs that only repeat another one.
+- Programs that repeat another one exactly.
+  One that differs only in layout or line endings is another attack.
 
 Every behavior change that a pass finds also gets a test case of its own, which explains the hazard and runs on every build.

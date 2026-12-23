@@ -60,8 +60,9 @@ The chain has an `else`, and every branch that gets a copy has braces.
 | `disposal-would-move` | A branch that would get a copy has a `using` declaration, which disposes when the branch ends. |
 | `unsupported-layout` | The statement shares a line with other code, or the closing brace of a branch that would get a copy is not at the start of a line of its own. |
 | `unsupported-construct` | The statement has a label, or a construct that can't be checked in a second copy, such as a member of an anonymous type. |
-| `preprocessor-region` | A directive is inside the chain or the statement, or between them. |
+| `preprocessor-region` | A directive is inside the chain or the statement, or between them, or one of them or the code around them differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because indenting changes the text of an argument that spans lines. |
+| `conditional-source-file` | The project may compile other files in another configuration. |
 | `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
 | `generated-code` | The file is generated, and would be overwritten. |
 | `would-introduce-errors` | The changed code does not compile. |

@@ -54,8 +54,9 @@ The chain has an `else`, every branch has braces, and it is directly in a block 
 | `comment-would-be-lost` | The copies have different comments. |
 | `unsupported-layout` | A copy shares a line with other code. |
 | `unsupported-construct` | The statement has a label. |
-| `preprocessor-region` | A directive is inside the chain. |
+| `preprocessor-region` | A directive is inside the chain, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because un-indenting changes the text of an argument that spans lines, or the copies pass different texts. |
+| `conditional-source-file` | The project may compile other files in another configuration. |
 | `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
 | `generated-code` | The file is generated, and would be overwritten. |
 | `would-introduce-errors` | The changed code does not compile. |

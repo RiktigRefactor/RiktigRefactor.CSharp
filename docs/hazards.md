@@ -1,9 +1,9 @@
 # Hazards
 
-How the four refactorings that claim to keep behavior answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the experimental refactorings have no answers here.
+How the core refactorings, and the five that restructure `if` statements, answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
 
 - **Cannot arise**, **Refused**, **Preserved** and **Limitation** are the kinds of answer the catalogue defines.
-- Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring.
+- Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring; those of Consolidate Duplicate Conditional Fragments are in `ConsolidateConditionalFragments`.
 - `HazardAnswersTests` checks that every hazard has an answer for each refactoring, and that the cases and tests named here exist.
 
 ## What the answers rely on
@@ -44,6 +44,17 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/lambda-in-one-overload-inside-overloaded-call`, `refuse/lambda-expression-body-becomes-call`, `refuse/lambda-throw-only-body`, `refuse/lambda-operand-of-user-defined-operator`, `refuse/lambda-overload-in-base-type`, `refuse/lambda-overload-instance-and-extension`, `refuse/lambda-overload-constructor`, `refuse/lambda-overload-indexer`, `refuse/lambda-overload-collection-initializer-add`, `expression/lambda-argument-of-one-overload`.
 - Move Static Member: **Refused** by `RewriteVerifier`, which re-binds every name in the solution, moved or not.
   Cases: `refuse/overload-captured`, `refuse/import-captures-extension`, `refuse/hides-base-member`.
+- Split And-Condition: **Refused** by `ConditionVariables`, which refuses when the name of a variable that a later operand declares is written anywhere in its scope outside the `if`; a variable of the first operand keeps its scope.
+  `RewriteVerifier` re-binds every name in the solution.
+  Cases: `refuse/variable-assigned-after`, `refuse/variable-named-in-local-function`, `basic/first-operand-variable-used-after`.
+- Join Nested Ifs: **Refused** by `ConditionVariables`, which refuses when the name of a variable that the inner condition declares is written anywhere in the scope that it joins, and by `RewriteVerifier`, which re-binds every name in the solution.
+  Cases: `refuse/variable-named-like-assigned-field`, `refuse/variable-named-in-outer-condition`, `refuse/variable-declared-by-later-if`.
+- Chain Exclusive Ifs: **Cannot arise** because no name moves to another scope: `else` goes before the second `if`, whose conditions declare no variable.
+  `RewriteVerifier` re-binds every name in the solution anyway.
+- Consolidate Duplicate Conditional Fragments: **Refused** by `MovableStatement` when the statement declares a name into its block, and by the comparison of the copies when a name in one refers to something else than in another; `RewriteVerifier` re-binds every name at its new place.
+  Cases: `refuse/local-of-branch`, `refuse/last-branch-uses-field`, `refuse/out-variable`, `refuse/pattern-variable-of-else-if`.
+- Move Statement into Branches: **Refused** by `RewriteVerifier`, as every name of every copy must refer to what it did after the `if`, and by `MovableStatement` when the statement declares a name into its block.
+  Cases: `refuse/local-named-like-assigned-field`, `refuse/local-function-of-branch`, `refuse/pattern-variable-of-else-if`, `refuse/out-variable`.
 
 ## [H-2](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-2-choices-made-without-a-name): Choices made without a name
 
@@ -56,6 +67,17 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/whole-argument`, `expression/implicit-numeric-conversion`, `generic/type-parameter-only-in-body`.
 - Move Static Member: **Refused** by `OperationVerifier`, which compares them in the whole solution, and by `CompiledCodeVerifier`, which compares the code that the compiler writes for every method, so also choices that its analysis API does not tell.
   Cases: `refuse/private-constructor-overload`, `refuse/widening-constructor-changes-overload`, `refuse/spread-with-other-usings`, `refuse/private-add`, `refuse/private-dispose-async`, `refuse/private-dispose-ref-struct`.
+- Split And-Condition: **Refused** by `AndOperands`, which accepts only the predefined `&&` on operands whose own type is `bool`, so that no operator or conversion tests them.
+  `RestructuringVerifier` compares every other choice of the compiler in the member.
+  Cases: `refuse/user-defined-and`, `refuse/converted-operand`.
+- Join Nested Ifs: **Refused** by `AndOperands`, as in Split And-Condition; `RestructuringVerifier` compares every other choice of the compiler in the member.
+  Cases: `refuse/user-defined-true`, `refuse/converted-condition`.
+- Chain Exclusive Ifs: **Refused** by `ConstantTest`, which accepts only the predefined `==` on built-in types, and by `UnwrittenReferences` when an operator, a conversion, a pattern, a deconstruction or a loop calls a member that gets a reference to the variable, which can change it.
+  Cases: `refuse/user-defined-equality`, `refuse/user-defined-conversion`, `refuse/conversion-with-in-parameter`, `refuse/operator-with-in-parameter`, `refuse/compound-operator-with-in-parameter`, `refuse/positional-pattern-with-in-receiver`, `refuse/property-pattern-with-ref-receiver`, `refuse/property-pattern-in-tuple`, `refuse/foreach-with-in-receiver`, `basic/members-that-take-the-value`.
+- Consolidate Duplicate Conditional Fragments: **Preserved** as `RestructuringVerifier` checks: it compares every constructor, operator, conversion and pattern member of each copy with those of the statement that stays, and of the rest of the member.
+  Cases: `basic/nested-declarations`, `basic/discards-and-anonymous-types`.
+- Move Statement into Branches: **Preserved** as `RestructuringVerifier` checks: it compares every constructor, operator, conversion and pattern member of the statement with those of each copy, and of the rest of the member.
+  Cases: `basic/declarations-of-many-kinds`, `basic/named-arguments-and-generics`.
 
 ## [H-3](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-3-relationships-that-no-reference-names): Relationships that no reference names
 
@@ -69,6 +91,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `name/interface-member`, `name/inherited-private-member`.
 - Move Static Member: **Refused** by `DispatchVerifier`.
   Cases: `refuse/static-virtual-slot`, `refuse/widening-implements-interface`.
+- Split And-Condition: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Join Nested Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Chain Exclusive Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Move Statement into Branches: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
@@ -81,6 +108,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `name/convention-dispose`, `name/convention-main`, `name/convention-get-enumerator`, `name/convention-should-serialize`, `name/engine-calls-by-name`, `name/formatting-character`.
 - Move Static Member: **Refused** by the planner: `Main`, module initializers, and extension methods with a looked-up name don't move. `CompileErrors` writes the assembly, because the compiler looks up the members of an `async` method builder only then.
   Cases: `refuse/module-initializer`, `refuse/widening-pattern-name`, `refuse/async-method-builder`.
+- Split And-Condition: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Join Nested Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Chain Exclusive Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Move Statement into Branches: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-5-binding-at-run-time): Binding at run time
 
@@ -95,6 +127,16 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`, `name/dynamic-call-with-the-name`.
 - Move Static Member: **Refused** by `DynamicAccess` for uses of the member and of every member that is made more accessible, and by `MovableOperations` for the member's own code.
   Cases: `refuse/overload-chosen-by-dynamic-argument`, `refuse/dynamic-access-to-private-member`, `refuse/widened-overload-found-by-dynamic`, `refuse/widened-constructor-found-by-dynamic`.
+- Split And-Condition: **Refused** for an operand that is `dynamic`, whose truth is tested by operators found at run time.
+  A `dynamic` call elsewhere in the `if` binds in the same type and with the same arguments.
+  Cases: `refuse/dynamic-operand`.
+- Join Nested Ifs: **Refused** for a condition that is `dynamic`, as in Split And-Condition.
+  Cases: `refuse/dynamic-condition`.
+- Chain Exclusive Ifs: **Refused** by `ConstantTest` when the variable is `dynamic`, and by `UnchangedVariable` when it is used in a dynamic operation.
+  Cases: `refuse/dynamic`.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because a `dynamic` call in the statement binds from the same type, with arguments of the same types, wherever in the method it is.
+- Move Statement into Branches: **Preserved** because a `dynamic` call in the statement binds from the same type, with arguments of the same types, wherever in the method it is.
+  Cases: `basic/names-without-declaration`.
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-6-names-in-strings): Names in strings
 
@@ -111,6 +153,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Move Static Member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, and when an `[UnsafeAccessor]` names the member.
   A string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`.
+- Split And-Condition: **Cannot arise** because no declaration changes its name or its container.
+- Join Nested Ifs: **Cannot arise** because no declaration changes its name or its container.
+- Chain Exclusive Ifs: **Cannot arise** because no declaration changes its name or its container.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because no declaration changes its name or its container.
+- Move Statement into Branches: **Cannot arise** because no declaration changes its name or its container.
 
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-7-order-and-count): Order and count
 
@@ -126,6 +173,20 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/evaluation-order`, `statements/loop-carried-write`, `refuse/tuple-literal-converted-to-nullable-tuple`, `refuse/range-of-implicit-indexer`, `statements/switch-section`, `statements/unbraced-if-body`, `statements/unbraced-loop-body`, `refuse/break-in-switch-section`, `refuse/braced-if-body`.
 - Move Static Member: **Cannot arise** for code in bodies, because a type name before a static member evaluates nothing.
   Initializers are under H-14.
+- Split And-Condition: **Preserved** because nested `if` statements evaluate the same operands in the same order, each only when those before it are true, and testing a `bool` runs no code.
+  A `bool` that is neither 0 nor 1, which only unsafe code, overlapping fields or native code make, can be true in one form and false in the other; that is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-the-language-does-not-allow).
+  Cases: `basic/two-operands`, `basic/three-operands`, `basic/and-in-argument`, `basic/await-in-operand`.
+- Join Nested Ifs: **Preserved** because `&&` evaluates the same conditions in the same order, the inner one only when the outer one is true; a condition that binds less tightly gets parentheses.
+  A `bool` that is neither 0 nor 1, which only unsafe code, overlapping fields or native code make, can be true in one form and false in the other; that is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-the-language-does-not-allow).
+  Cases: `basic/two-conditions`, `basic/or-in-outer`, `basic/coalesce`, `basic/assignment`, `basic/query-as-condition`.
+- Chain Exclusive Ifs: **Refused** unless the comparisons that the chain skips would have been false and have no effect: `ConstantTest` accepts only a variable compared with a constant, and the constants must differ.
+  Cases: `refuse/same-constant`, `refuse/same-constant-in-else-if`, `refuse/second-has-else`, `refuse/field`, `basic/body-that-leaves`.
+- Consolidate Duplicate Conditional Fragments: **Preserved** because exactly one branch runs, and the statement ran at its end and runs right after it now; a branch that leaves before its end skips the statement either way.
+  A chain without `else` is refused.
+  Cases: `basic/branch-that-can-leave`, `basic/in-try-in-loop`, `refuse/no-else`, `refuse/chain-without-else`, `refuse/branch-returns`.
+- Move Statement into Branches: **Preserved** because exactly one branch runs, and has a copy at its end unless the compiler finds its end unreachable.
+  A chain without `else` is refused.
+  Cases: `basic/branch-that-returns`, `basic/goto`, `basic/endless-loop`, `basic/in-try-in-loop`, `refuse/no-else`, `refuse/chain-without-else`.
 
 ## [H-8](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-8-arguments-that-are-not-always-evaluated): Arguments that are not always evaluated
 
@@ -139,6 +200,15 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `expression/short-circuit`, `refuse/conditional-call-writes-argument`, `refuse/conditional-call-ref-argument`, `refuse/conditional-call-mutates-struct`, `refuse/conditional-call-reads-after`, `refuse/conditional-call-debug-assert`, `statements/conditional-call-reads-only`.
 - Move Static Member: **Refused** when the member's or the target's file has `#define` or `#undef`, which decide whether calls to `[Conditional]` methods are compiled.
   Cases: `refuse/conditional-call-in-target-file`, `refuse/create-target-conditional-call`.
+- Split And-Condition: **Preserved** because an operand after `&&` becomes a condition in the outer `if`, which is evaluated under the same condition.
+  Nothing moves into or out of an argument.
+  Cases: `basic/three-operands`, `basic/grouped-rest`, `refuse/or-with-and-inside`.
+- Join Nested Ifs: **Preserved** because the inner condition becomes an operand after `&&`, which is evaluated under the same condition.
+  Nothing moves into or out of an argument.
+  Cases: `basic/and-chains`, `basic/conditional-in-inner`.
+- Chain Exclusive Ifs: **Cannot arise** because no expression moves; the conditions that the chain does not evaluate are under H-7.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because a whole statement moves, with everything that decides whether its parts are evaluated.
+- Move Statement into Branches: **Cannot arise** because a whole statement moves, with everything that decides whether its parts are evaluated.
 
 ## [H-9](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-9-constants): Constants
 
@@ -150,6 +220,14 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/constant-sum-argument-of-dynamic-call`, `refuse/constant-string-in-constant-concatenation`, `refuse/constant-local-used-after`, `scope/constant-local`.
 - Move Static Member: **Preserved** because a moved constant is still a constant, as `OperationVerifier` checks at every use.
   Cases: `basic/constant`.
+- Split And-Condition: **Refused** when an operand has a constant value, which decides what the compiler finds reachable and assigned.
+  Cases: `refuse/constant-operand`.
+- Join Nested Ifs: **Refused** when a condition or an operand of it has a constant value.
+  Cases: `refuse/constant-condition`.
+- Chain Exclusive Ifs: **Refused** when two constants are equal after conversion to the type they are compared in, or when a constant is a named one, whose value can change.
+  Cases: `refuse/character-and-its-code`, `refuse/enumeration-members-with-one-value`, `refuse/uint-with-negative`, `refuse/named-constant`.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because the statement keeps its text, so an expression in it that is a constant stays one; `RestructuringVerifier` compares the constants.
+- Move Statement into Branches: **Cannot arise** because the statement keeps its text, so an expression in it that is a constant stays one; `RestructuringVerifier` compares the constants.
 
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-10-arithmetic-context): Arithmetic context
 
@@ -160,6 +238,12 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   The method is in the same project, which has one overflow option, and `ExtractedOperationVerifier` compares every operator and conversion.
   Cases: `context/checked-expression-around`, `context/unchecked-statement-around`.
 - Move Static Member: **Cannot arise** because a `checked` statement moves with the member, and the target is in the same project, which has one overflow option. `OperationVerifier` compares every operator.
+- Split And-Condition: **Cannot arise** because the operands stay in the same `checked` or `unchecked` context, which `RestructuringVerifier` compares.
+- Join Nested Ifs: **Cannot arise** because the conditions stay in the same `checked` or `unchecked` context, which `RestructuringVerifier` compares.
+- Chain Exclusive Ifs: **Refused** for `float`, `double` and `decimal` variables, and for an integer that is compared as one, as rounding can make different constants equal.
+  Cases: `refuse/double-variable`, `refuse/decimal-variable`, `refuse/int-compared-as-float`.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because a `checked` or `unchecked` statement around the copy would be the branch itself, which must be a plain block; `RestructuringVerifier` compares the context of every operation.
+- Move Statement into Branches: **Cannot arise** because every branch that gets a copy is a plain block; `RestructuringVerifier` compares the context of every operation.
 
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-11-copies-of-values): Copies of values
 
@@ -185,6 +269,17 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/captured-variable`, `refuse/ref-local`, `refuse/address-stored-in-field`, `refuse/using-variable-changed-before-dispose`, `refuse/address-kept-by-callee`, `refuse/struct-variable-receiver`, `refuse/struct-changed-by-property-pattern`, `refuse/struct-changed-by-foreach`, `refuse/readonly-struct-field-in-constructor`, `refuse/reference-kept-in-ref-struct`, `this/struct-writes-field`, `this/struct-readonly-member`, `this/struct-readonly-member-calls-mutator`, `this/struct-assigns-this`, `this/struct-constructor`, `this/struct-lambda`.
 - Move Static Member: **Cannot arise** because a static field is one variable wherever it is declared.
   A readonly field that a static constructor mutates is refused under H-14.
+- Split And-Condition: **Refused** by `ConditionVariables` when a lambda, a local function, a query, a `ref` local or a pointer can keep a variable that a later operand declares, as a `goto` back to before the `if` would make a new one.
+  Cases: `refuse/variable-captured-with-goto`, `refuse/variable-aliased-by-ref-local`, `refuse/variable-aliased-by-pointer`, `basic/first-operand-variable-captured`.
+- Join Nested Ifs: **Refused** by `ConditionVariables`, as in Split And-Condition: a `goto` back to before the `if` made a new variable, and would reuse it.
+  Cases: `refuse/variable-captured-with-goto`.
+- Chain Exclusive Ifs: **Refused** by `UnchangedVariable` unless every use of the variable in the function is a read of its value, or an assignment outside the first `if` and outside every lambda, local function and query.
+  An `out` argument counts as an assignment when the call can't return or store the reference.
+  A use in an expression tree is refused, as code can build an assignment from the tree.
+  A pointer that unsafe code keeps from an `out` argument, and a string whose characters are overwritten, are [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-the-language-does-not-allow).
+  Cases: `refuse/body-assigns-variable`, `refuse/closure-that-assigns`, `refuse/query-that-assigns`, `refuse/local-function-that-assigns`, `refuse/ref-local-made-before`, `refuse/pointer-made-before`, `refuse/reference-kept-by-out-call`, `refuse/extension-with-ref-this`, `refuse/extension-block-with-ref-receiver`, `refuse/primary-constructor-parameter`, `refuse/expression-tree-that-reads`, `refuse/query-as-expression-tree`, `basic/closure-that-reads`, `basic/query-that-reads`.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because no variable is replaced or copied: a statement that declares or uses a variable of its branch is refused, as H-1 tells.
+- Move Statement into Branches: **Cannot arise** because no variable is replaced or copied: a statement that declares a variable into its block is refused, as H-1 tells.
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
@@ -207,6 +302,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Move Static Member: **Refused** (`method-identity-observable`) by `SharedDelegates` when the member makes a delegate that shares something with one made elsewhere in the source or the target: the lambdas of a type that capture nothing have one object as their `Target`, and the places in a type that convert the same static method get the same delegate.
   Delegates passed to LINQ to Objects are not refused, as it does not compare them or hand them out, nor is a lambda that captures a variable, whose object belongs to the method around it.
   Cases: `refuse/lambda-shares-target`, `refuse/lambda-would-share-target`, `refuse/query-lambda-shares-target`, `refuse/method-group-shares-delegate`, `basic/lambdas-that-share-nothing`.
+- Split And-Condition: **Cannot arise** because every function and object creation is written as often as before, and in the scope of the same captured variables.
+- Join Nested Ifs: **Cannot arise** because every function and object creation is written as often as before, and in the scope of the same captured variables.
+- Chain Exclusive Ifs: **Cannot arise** because every function and object creation is written as often as before, and in the scope of the same captured variables.
+- Consolidate Duplicate Conditional Fragments: **Refused** when the statement has a lambda, an anonymous method, a query or a local function: the delegates of several copies differ, and those of one are equal.
+  Cases: `refuse/lambda`, `refuse/query`, `refuse/local-function`, `basic/discards-and-anonymous-types`.
+- Move Statement into Branches: **Refused** when the statement has a lambda, an anonymous method, a query or a local function, and more than one branch gets a copy.
+  Cases: `refuse/lambda`, `refuse/local-function`, `basic/lambda-in-only-copy`.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-13-lifetime): Lifetime
 
@@ -221,6 +323,13 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   When garbage is collected is out of scope.
   Cases: `refuse/using-declaration`, `refuse/address-of-selection-local-kept-by-unsafe`, `refuse/address-of-selection-local-kept-by-callee`, `refuse/address-of-selection-local-kept-through-span`.
 - Move Static Member: **Cannot arise** because static state lives as long as before.
+- Split And-Condition: **Cannot arise** because no `using` declaration, whose block decides when it disposes, moves to another block: the body stays as it is, and the new block has only the inner `if`.
+- Join Nested Ifs: **Cannot arise** because no `using` declaration, whose block decides when it disposes, moves to another block: the body stays as it is, and the outer block has only the inner `if`.
+- Chain Exclusive Ifs: **Cannot arise** because the bodies stay as they are, and the second `if` was not in the scope of anything the first one disposes.
+- Consolidate Duplicate Conditional Fragments: **Refused** by `UsingDeclarations` when a branch directly has a `using` or `await using` declaration, with a label or without, as the statement would run after the disposal.
+  Cases: `refuse/using-declaration`, `refuse/await-using-declaration`, `refuse/labeled-using-declaration`, `refuse/labeled-await-using-declaration`, `basic/using-statement-in-branch`.
+- Move Statement into Branches: **Refused** by `UsingDeclarations` when a branch that gets a copy directly has a `using` or `await using` declaration, with a label or without, as the copy would run before the disposal.
+  Cases: `refuse/using-declaration`, `refuse/labeled-using-declaration`, `refuse/using-declaration-as-statement`, `basic/using-declaration-in-branch-that-returns`.
 
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved
 
@@ -237,6 +346,12 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A method, or a property or event with written accessors that don't use `field`, is not stored in a field: without a static constructor, only an access to a static field starts a type's initializers (ECMA-335 §II.10.5.3.1), and the member's body accesses the same fields at the same points.
   Base types are not involved: using a static member initializes only the type that declares it.
   Cases: `refuse/source-static-constructor`, `refuse/target-static-constructor`, `refuse/non-constant-initializer`, `refuse/converted-initializer`, `refuse/converted-initializer-in-target`, `refuse/formattable-string-initializer`, `refuse/thread-static-initializer`, `refuse/field-beside-static-initializer`, `refuse/field-backed-property-beside-static-initializer`, `basic/method-beside-static-initializers`, `basic/method-reads-static-initializer`, `basic/computed-property-beside-static-initializers`, `basic/event-accessors-beside-static-initializers`.
+- Split And-Condition: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
+- Join Nested Ifs: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
+- Chain Exclusive Ifs: **Refused** for a constant that is read when the program runs, such as a `static readonly` field; reading a literal or a member of an enumeration initializes no type.
+  Cases: `refuse/named-constant`, `basic/enumeration`.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
+- Move Statement into Branches: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
 
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-15-failure): Failure
 
@@ -248,6 +363,16 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/writes-lost-on-exception`, `refuse/write-read-only-in-catch`.
 - Move Static Member: **Cannot arise** because the same code runs.
   Exceptions from static initialization are under H-14.
+- Split And-Condition: **Preserved** because the same expressions run in the same order inside the same `try` statements, so an exception leaves the same state and reaches the same handler.
+  Cases: `basic/two-operands`, `basic/await-in-operand`.
+- Join Nested Ifs: **Preserved** because the same expressions run in the same order inside the same `try` statements, so an exception leaves the same state and reaches the same handler.
+  Cases: `basic/two-conditions`.
+- Chain Exclusive Ifs: **Refused** for comparisons that could throw, as the chain can skip them: only those of a variable of a built-in type are accepted.
+  Cases: `refuse/user-defined-equality`, `refuse/object-variable`.
+- Consolidate Duplicate Conditional Fragments: **Preserved** because the same expressions run in the same order inside the same `try` statements, so an exception leaves the same state and reaches the same handler.
+  Cases: `basic/in-try-in-loop`.
+- Move Statement into Branches: **Preserved** because the same expressions run in the same order inside the same `try` statements, so an exception leaves the same state and reaches the same handler.
+  Cases: `basic/in-try-in-loop`.
 
 ## [H-16](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-16-suspension-and-concurrency): Suspension and concurrency
 
@@ -260,6 +385,17 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/await-in-selection`, `context/synchronized-member`.
 - Move Static Member: **Refused** for a lock on the type the member is in, also by `[MethodImpl]`.
   Cases: `refuse/lock-on-type`, `refuse/synchronized-as-number`.
+- Split And-Condition: **Preserved** because no code moves across an `await`, a `yield` or a `lock`: everything runs in the same order.
+  Cases: `basic/await-in-operand`.
+- Join Nested Ifs: **Preserved** because no code moves across an `await`, a `yield` or a `lock`: everything runs in the same order.
+  Cases: `basic/two-conditions`.
+- Chain Exclusive Ifs: **Preserved** because an `await` in the first body can't change the variable, which no other code can write.
+  Another thread that writes a variable without synchronization is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#threads).
+  Cases: `basic/await-in-body`.
+- Consolidate Duplicate Conditional Fragments: **Preserved** because no code moves across an `await`, a `yield` or a `lock`: everything runs in the same order.
+  Cases: `basic/await`.
+- Move Statement into Branches: **Preserved** because no code moves across an `await`, a `yield` or a `lock`: everything runs in the same order.
+  Cases: `basic/yield-break`.
 
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
@@ -274,6 +410,15 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `context/not-null-var-returned`, `context/not-null-assigned-returned`, `context/not-null-tuple-returned`, `context/nullable-value-returned-with-warning`, `expression/not-null-nullable-expression`, `place/field-initializer`, `place/constructor-initializer`, `place/interface-member`, `place/top-level-statement`, `scope/local-function-called`, `scope/field-keyword`, `scope/readonly-field-in-constructor`, `scope/init-only-property-in-constructor`, `context/pragma-before-end-of-member`, `context/nullable-directive-before-end-of-member`, `context/line-directive-before-end-of-member`, `context/unsafe-member`, `context/unsafe-statement`, `generic/constraints`, `generic/allows-ref-struct`, `refuse/anonymous-type`.
 - Move Static Member: **Refused** when the member or something it uses would not be accessible, and for generic types, whose type parameters and state belong to the type.
   Cases: `refuse/inaccessible`, `refuse/private-members`, `refuse/generic-source`.
+- Split And-Condition: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
+  A `#pragma` or `#nullable` inside the `if` is refused.
+- Join Nested Ifs: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
+  A `#pragma` or `#nullable` inside the `if` is refused.
+- Chain Exclusive Ifs: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
+  A `#pragma` or `#nullable` inside the `if` is refused.
+- Move Statement into Branches: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
+  A `#pragma` or `#nullable` inside the `if` or before the statement is refused.
 
 ## [H-18](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration): Attributes and markers tied to a declaration
 
@@ -288,6 +433,11 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Move Static Member: **Refused** when only one of the types has `[SkipLocalsInit]` or an attribute that lets its code use some APIs, such as `[SupportedOSPlatform]`, for `[MethodImpl(Synchronized)]`, and for a `[ThreadStatic]` field with an initializer.
   Cases: `refuse/skip-locals-init`, `refuse/lock-on-type`, `refuse/thread-static-initializer`, `refuse/thread-static-property-initializer`, `refuse/synchronized-local-function`, `refuse/requires-preview-features`.
   Attributes whose meaning depends on the containing type, such as test framework lifecycle attributes like MSTest's `[ClassInitialize]`, are moved with the member and not checked, so the caller must check them; this is a limitation.
+- Split And-Condition: **Cannot arise** because no declaration changes or moves.
+- Join Nested Ifs: **Cannot arise** because no declaration changes or moves.
+- Chain Exclusive Ifs: **Cannot arise** because no declaration changes or moves.
+- Consolidate Duplicate Conditional Fragments: **Cannot arise** because no declaration of a member or a type changes or moves; a statement with a local function is refused.
+- Move Statement into Branches: **Cannot arise** because no declaration of a member or a type changes or moves; a local function as the statement, or in one that is copied more than once, is refused.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
@@ -321,6 +471,31 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/conditional-type-elsewhere`.
 - Extract Variable: **Preserved** because the local is declared with `var`, so it takes the expression's type in every configuration.
   Cases: `success/conditional-type-elsewhere`.
+- Split And-Condition: **Refused** when a directive is inside the `if`, or when code that is left out mentions a variable that a later operand declares.
+  `OtherConfigurations` parses the file with every combination of the symbols that decide about the code around the change, and refuses unless each statement is the same there and has the same around it.
+  A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects would change differently are refused.
+  What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  Cases: `refuse/directive-in-body`, `refuse/pragma-in-body`, `refuse/variable-mentioned-in-left-out-code`, `refuse/else-in-other-configuration`, `refuse/braces-in-one-configuration`, `refuse/argument-around-if-in-other-configuration`, `basic/conditional-code-around`.
+- Join Nested Ifs: **Refused** when a directive is inside the outer `if`, or when code that is left out mentions a variable that the inner condition declares.
+  `OtherConfigurations` parses the file with every combination of the symbols that decide about the code around the change, and refuses unless each statement is the same there and has the same around it.
+  A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects would change differently are refused.
+  What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  Cases: `refuse/directive-in-body`, `refuse/pragma-between-ifs`, `refuse/else-in-other-configuration`.
+- Chain Exclusive Ifs: **Refused** when a directive is between the statements, a conditional one is in them, or code of the function that is left out mentions the variable, and when a constant is a member of an enumeration in a project where `#if` depends on the configuration, as two members could have one value there.
+  `OtherConfigurations` parses the file with every combination of the symbols that decide about the code around the change, and refuses unless each statement is the same there and has the same around it.
+  A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects would change differently are refused.
+  What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  Cases: `refuse/if-directive-between`, `refuse/region-between`, `refuse/variable-mentioned-in-left-out-code`, `refuse/enumeration-value-depends-on-configuration`, `refuse/else-in-other-configuration`.
+- Consolidate Duplicate Conditional Fragments: **Refused** when a directive is inside the `if`.
+  `OtherConfigurations` parses the file with every combination of the symbols that decide about the code around the change, and refuses unless each statement is the same there and has the same around it.
+  A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects would change differently are refused.
+  What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  Cases: `refuse/directive-in-branch`, `refuse/loop-around-if-in-other-configuration`.
+- Move Statement into Branches: **Refused** when a directive is inside the `if` or the statement, or between them.
+  `OtherConfigurations` parses the file with every combination of the symbols that decide about the code around the change, and refuses unless each statement is the same there and has the same around it.
+  A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects would change differently are refused.
+  What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
+  Cases: `refuse/directive-in-branch`, `refuse/directive-between`, `refuse/loop-around-if-in-other-configuration`, `refuse/else-in-other-configuration`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
@@ -339,6 +514,25 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Other caller information is refused by `CallerInfoChanges`.
   An interceptor, which names a call by its position, is refused, also when an alias names its attribute (`EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor`, `EditedFilesTests.EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias`).
   Cases: `refuse/create-target-caller-file-path`, `refuse/caller-file-path-dispose-async`.
+- Split And-Condition: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+  Caller information is refused by `CallerInfoChanges`, also when an argument that spans lines, or one that has the whole `if` in a lambda, gets another text.
+  An interceptor, which names a call by its position, is refused (`IfStatementWorkspaceTests.AnInterceptorIsRefusedBecauseItNamesItsCallByPosition`).
+  Cases: `refuse/caller-argument-expression`, `basic/caller-argument-expression-allowed`, `basic/multiline-strings`.
+- Join Nested Ifs: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+  Caller information is refused by `CallerInfoChanges`, also when an argument that spans lines, or one that has the whole `if` in a lambda, gets another text.
+  An interceptor, which names a call by its position, is refused (`IfStatementWorkspaceTests.AnInterceptorIsRefusedBecauseItNamesItsCallByPosition`).
+  Cases: `refuse/caller-argument-expression`, `basic/caller-argument-expression-allowed`, `basic/multiline-strings`.
+- Chain Exclusive Ifs: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change), though only columns change.
+  Nothing is indented again, and `CallerInfoChanges` refuses a call around the statements that receives their text.
+  An interceptor is refused, as in Split And-Condition.
+- Consolidate Duplicate Conditional Fragments: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+  Caller information is refused by `CallerInfoChanges`, also when an argument that spans lines, or one that has the whole `if` in a lambda, gets another text.
+  An interceptor, which names a call by its position, is refused (`IfStatementWorkspaceTests.AnInterceptorIsRefusedBecauseItNamesItsCallByPosition`).
+  Cases: `refuse/caller-argument-expression`, `refuse/caller-argument-expression-spaced-differently`, `basic/caller-argument-expression-on-one-line`.
+- Move Statement into Branches: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+  Caller information is refused by `CallerInfoChanges`, also when an argument that spans lines, or one that has the whole `if` in a lambda, gets another text.
+  An interceptor, which names a call by its position, is refused (`IfStatementWorkspaceTests.AnInterceptorIsRefusedBecauseItNamesItsCallByPosition`).
+  Cases: `refuse/caller-argument-expression`, `basic/caller-argument-expression-allowed`.
 
 ## Adversarial passes
 
@@ -369,3 +563,8 @@ A pass is made by a different model than the one that wrote the checks, which se
 | 2026-12-22 | 6214, by Fable, on Extract Non-capturing Lambda / IIFE only | 2 ways to change behavior: a `using` variable of a struct type changed in the selection, whose change `Dispose` no longer saw; and a range given to an indexer that the compiler makes from `Length` and `Slice`, which then read the length another number of times. Extract Method shared both, and Extract Variable the second. Each has a case above. `internal-verification-failed` caught 2 kinds of extraction, listed in [TODO.md](../TODO.md). What held: every expression and every run of up to three statements in 14 programs (4364); aliases and copies (110); constants and target typing (75); writes, among them 68 kinds of implicit throw in a `try` (100); closures and delegates (45); names and text (45); unions (87); language versions 7.3 to 9.0 (6). Not tried: NativeAOT, F#, ASP.NET conventions, source generators. The attacks are in the [corpus](corpus.md). |
 | 2026-12-22 | 1782, by Fable, on Move Static Member only | 4 ways to change behavior: a `[field: ThreadStatic]` property with an initializer; a synchronized local function or lambda in the member; the lambdas of query clauses, which share their `Target` with the other lambdas of the type; and caller information that `await using` gives `DisposeAsync`. Replace Duplicate Method shared the second. Each has a case above. `internal-verification-failed` caught 1 kind of move, listed in [TODO.md](../TODO.md). What held: static initialization (470); 60 places of a reference in 12 spellings (720); choices made without a name (90); names that enter the target's scope (70); 40 forms of delegates; caller information in 30 forms; `dynamic` (25); widening (20); `[SkipLocalsInit]`, module initializers, `#line`, file-local types, static virtual members and `--create-target`. Not tried: NativeAOT, F#, ASP.NET conventions, source generators. The attacks are in the [corpus](corpus.md). |
 | 2026-12-22 | 6216: the attacks on Extract Non-capturing Lambda / IIFE of the same day, rewritten, and two more, on Extract Method only | 1 way to change behavior beyond those that it shared: a lambda in a generic method that shares its `Target` with the lambda of a query clause outside the selection. It has a case above, and was found by asking whether a problem of Move Static Member was also here. What held: everything that the pass it comes from lists. The attacks are in the [corpus](corpus.md). |
+| 2026-12-23 | 525, by another model, on Split And-Condition only | 1 way to change behavior and a crash. Conditional code next to the `if` was ignored: an `else` that is left out, braces that only one configuration has, or a call around the `if` in another configuration. The other four, Introduce Guard Clause and Return from Each Branch shared it. An `if` in a lambda in the base arguments of a primary constructor crashed the tool, also in Consolidate Duplicate Conditional Fragments. Each has a case above. What held: variables of the later operands named elsewhere, in 41 ways to declare one and every place of a mention (115); captures with a `goto` back, and aliases (40); operators, conversions, `dynamic` and constants as operands (55); which `if` an `else` belongs to, labels, sections, tabs, line endings and up to 4000 operands (90); strings of every kind over lines (40); caller information (55); accessors, iterators, `async`, extension blocks and other contexts (85); directives inside the `if`, generated files, encodings, linked files and two target frameworks. Not tried: source generators, older language versions, warnings as errors. The attacks are in the [corpus](corpus.md). |
+| 2026-12-23 | 1730, by another model, on Join Nested Ifs only | 1 way to change behavior, a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-the-language-does-not-allow) that Split And-Condition shares: a `bool` that is neither 0 nor 1, which `&&` may combine with a bitwise `and`. A needless refusal of a query as a condition is fixed. What held: 61 forms of condition as the outer, the inner and both (190); the scope of the inner variable against everything that can have its name (150); 18 ways to capture or alias it with 5 ways to loop (93); caller information in 45 shapes of call and 5 styles of indentation (200); strings (110); 60 layouts with 7 line endings (420); conditions that are not plainly `bool` (32); constants (147); directives in 9 positions (70); bodies and contexts (115); interceptors, encodings, linked files, two target frameworks, a chain of 10 000 operands and 600 nested ifs. Not tried: source generators, warnings as errors, older language versions. The attacks are in the [corpus](corpus.md), without those that show the limitation. |
+| 2026-12-23 | 817, by another model, on Chain Exclusive Ifs only | 4 ways to change behavior: a user-defined operator or conversion with an `in` parameter that gets the variable; a query clause that assigns it, which Convert Static Method to Instance Method shared; a pattern or `foreach` that calls an extension whose receiver is a reference; and an expression tree that code makes an assignment from. Each has a case above. Three more are limitations: a pointer that unsafe code keeps from an `out` argument, a string whose [characters are overwritten](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-the-language-does-not-allow), and a `using` alias that names another type in [another configuration](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations). What held: constants that are equal after conversion, in every type and spelling (240); which `==` is used (20); conditions that are not `v == constant` (60); direct writes in the first body (45); lambdas and local functions (25); references that the code spells, from `&v` to interpolated-string handlers (60); every kind of variable (50); where the statements are, unbraced bodies, labels and directives (130). Not tried: source generators, linked files, older language versions, threads. The attacks are in the [corpus](corpus.md), without those that show a limitation. |
+| 2026-12-23 | 459, by another model, on Consolidate Duplicate Conditional Fragments only | 1 way to change behavior, a `using` declaration with a label, which Move Statement into Branches shared, and the crash that the pass on Split And-Condition found. Each has a case above. What held: branches that are not blocks (20); disposal (12); declarations that escape (35); the same text with another meaning (30); identity of delegates (20); caller information (75); strings and layout (70); directives (13); jumps, places and flow (110); statements of every kind, 61 branches and 25 levels of nesting (60); two target frameworks, interceptors and encodings. Not tried: source generators, linked files, the current form of `[InterceptsLocation]`, warnings as errors. The attacks are in the [corpus](corpus.md). |
+| 2026-12-23 | 648, by another model, on Move Statement into Branches only | 2 ways to change behavior: a `using` declaration with a label, and a project that compiles other files in another configuration, which every refactoring but the four core ones accepted. Each has a case or test above. What held: capture by names of the branch (75); reachability (80); disposal (30); identity of delegates (45); caller information (45); comments, layout and line endings (70); statements of every kind (70) in every place (40); 220 random combinations in a loop inside `try` and `finally`; encodings, linked and generated files. Not tried: interceptors, source generators, several target frameworks, older language versions. The attacks are in the [corpus](corpus.md). |

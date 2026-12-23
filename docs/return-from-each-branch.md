@@ -59,6 +59,8 @@ It refuses when it can't prove that returning directly keeps behavior.
 | `return-conversion-differs` | The function's return type is not the variable's type, or it is async or returns by reference, so `return value` could convert differently. |
 | `captured-variable` | A lambda, local function or query uses the variable, or it is passed by `ref` or has its address taken. |
 | `observable-after-return` | The `if` is inside a `try` with a `finally`, a `using` statement or a `fixed` statement, or a `using` declaration is in an enclosing block. |
+| `preprocessor-region` | Code that this configuration leaves out mentions the variable, or the `if`, the ends of its branches or the code around it differ in another configuration. |
+| `conditional-source-file` | The project may compile other files in another configuration. |
 | `comment-would-be-lost` | The `return` statement has a comment that would be deleted. |
 | `invalid-selection` | The `return` statement shares its line with other code. |
 

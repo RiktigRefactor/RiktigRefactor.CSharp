@@ -47,8 +47,9 @@ It may be the `if` of an `else if`, when no `else` follows.
 | `captured-variable` | A lambda, local function or query captures such a variable. |
 | `ref-or-pointer-across-boundary` | A `ref` local or a pointer may refer to such a variable. |
 | `comment-would-be-lost` | A comment is inside the condition. |
-| `preprocessor-region` | A directive is inside the `if`, or code that this configuration leaves out mentions a variable whose scope changes. |
+| `preprocessor-region` | A directive is inside the `if`, code that this configuration leaves out mentions a variable whose scope changes, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because indenting changes the text of an argument that spans lines. |
+| `conditional-source-file` | The project may compile other files in another configuration. |
 | `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
 | `generated-code` | The file is generated, and would be overwritten. |
 | `would-introduce-errors` | The changed code does not compile. |

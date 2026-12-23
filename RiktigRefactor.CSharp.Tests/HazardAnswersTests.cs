@@ -14,6 +14,11 @@ public partial class HazardAnswersTests
         { "Extract Non-capturing Lambda / IIFE", "ExtractIife" },
         { "Extract Method", "ExtractMethod" },
         { "Move Static Member", "MoveStaticMember" },
+        { "Split And-Condition", "SplitAndCondition" },
+        { "Join Nested Ifs", "JoinNestedIfs" },
+        { "Chain Exclusive Ifs", "ChainExclusiveIfs" },
+        { "Consolidate Duplicate Conditional Fragments", "ConsolidateConditionalFragments" },
+        { "Move Statement into Branches", "MoveStatementIntoBranches" },
     };
 
     [Theory]
