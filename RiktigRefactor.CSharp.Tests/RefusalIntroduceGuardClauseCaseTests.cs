@@ -145,6 +145,15 @@ public class RefusalIntroduceGuardClauseCaseTests
             .ExpectRefusal("no-guard-form")
             .RunAsync();
 
+    // Another configuration names the field before the `if`, where the name would mean the local from the body.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §7.7 Scopes")]
+    public Task LocalNamedInOtherConfiguration()
+        => IntroduceGuardClauseCase.InDirectory("refuse/local-named-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // The body is a single statement without braces.
     [Fact]
     [Spec("C# spec §13.10.2 The if statement")]
@@ -177,5 +186,13 @@ public class RefusalIntroduceGuardClauseCaseTests
         => IntroduceGuardClauseCase.InDirectory("refuse/outer-variable-conflict")
             .ExpectRefusal("would-introduce-errors")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // In another configuration, the `if` is not the last statement, and the guard would skip the one after it.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task StatementAfterIfInOtherConfiguration()
+        => IntroduceGuardClauseCase.InDirectory("refuse/statement-after-if-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
             .RunAsync();
 }

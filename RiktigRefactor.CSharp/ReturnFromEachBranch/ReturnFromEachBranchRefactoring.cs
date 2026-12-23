@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -54,6 +55,16 @@ public static class ReturnFromEachBranchRefactoring
             return Refuse(problem.Code, problem.Message);
         }
 
+        if (TriviaInside.LeftOutCodeMentions(function!, symbol.Name))
+        {
+            return Refuse(RefusalCodes.PreprocessorRegion, $"Code of the function that this configuration leaves out mentions `{symbol.Name}`, and could observe it after the return in another.");
+        }
+
+        if (OtherConfigurations.FindDifference(root, [ifChain, .. assignments.Select(assignment => assignment.Statement)], DescribeEnd, cancellationToken) is { } difference)
+        {
+            return RefactoringResult.Refuse(difference);
+        }
+
         if (HasComment(returned.GetLeadingTrivia()) || HasComment(returned.GetTrailingTrivia()))
         {
             return Refuse(RefusalCodes.CommentWouldBeLost, "The `return` statement has a comment that would be deleted.");
@@ -69,6 +80,13 @@ public static class ReturnFromEachBranchRefactoring
         edits.AddRange(assignments.Select(assignment => SourceEdit.Replace(documentId, TextSpan.FromBounds(assignment.Statement.SpanStart, assignment.Value.SpanStart), new LiteralPiece("return "))));
         var disappearing = assignments.Select(assignment => assignment.Target.Identifier.Span).Append(variable.Identifier.Span).ToHashSet();
         return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => disappearing.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>The branches of an `if`, and what comes after the statement.</summary>
+    static string DescribeEnd(StatementSyntax statement)
+    {
+        var branches = statement is IfStatementSyntax ifStatement ? IfChain.StartingAt(ifStatement).Branches.Select(branch => branch.SpanStart) : [];
+        return $"{string.Join(' ', branches)} then {(statement.Parent as BlockSyntax)?.Statements.SkipWhile(other => other != statement).ElementAtOrDefault(1)?.SpanStart}";
     }
 
     static bool HasComment(SyntaxTriviaList trivia)

@@ -59,6 +59,13 @@ public class SuccessSplitAndConditionCaseTests
         => SplitAndConditionCase.InDirectory("basic/condition-of-several-lines")
             .RunAsync();
 
+    // The `if` is the same statement in every configuration.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalCodeAround()
+        => SplitAndConditionCase.InDirectory("basic/conditional-code-around")
+            .RunAsync();
+
     // The last `else if` of a chain without `else` splits inside its clause.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]

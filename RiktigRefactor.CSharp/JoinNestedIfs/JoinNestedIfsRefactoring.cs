@@ -46,6 +46,7 @@ public static class JoinNestedIfsRefactoring
         }
 
         return TriviaInside.FindDirective(context.Root, outer.Span)
+            ?? OtherConfigurations.FindDifference(context.Root, [outer], cancellationToken)
             ?? TriviaInside.FindComment(context.Root, TextSpan.FromBounds(outer.SpanStart, inner.CloseParenToken.SpanStart))
             ?? TriviaInside.FindComment(context.Root, TextSpan.FromBounds(inner.Span.End, outer.Span.End))
             ?? AndOperands.FindProblem(context.Model, outer.Condition, cancellationToken)

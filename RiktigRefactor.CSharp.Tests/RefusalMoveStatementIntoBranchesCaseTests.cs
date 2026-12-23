@@ -62,6 +62,15 @@ public class RefusalMoveStatementIntoBranchesCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // The statement has an `else` in another configuration, which would stay behind.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task ElseInOtherConfiguration()
+        => MoveStatementIntoBranchesCase.InDirectory("refuse/else-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // No branch can reach the statement, so moving it would delete it.
     [Fact]
     [Spec("C# spec §13.2 End points and reachability")]
@@ -146,6 +155,15 @@ public class RefusalMoveStatementIntoBranchesCaseTests
         => MoveStatementIntoBranchesCase.InDirectory("refuse/local-named-like-assigned-field-in-last-branch")
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // In another configuration, the `if` is the body of a loop, which the statement would join.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.9.4 The for statement")]
+    public Task LoopAroundIfInOtherConfiguration()
+        => MoveStatementIntoBranchesCase.InDirectory("refuse/loop-around-if-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
     // The statement also runs when no branch does.

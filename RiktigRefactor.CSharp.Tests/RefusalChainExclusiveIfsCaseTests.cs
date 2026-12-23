@@ -135,6 +135,15 @@ public class RefusalChainExclusiveIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Another configuration has an `else`, which would not run any more when the first body does.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task ElseInOtherConfiguration()
+        => ChainExclusiveIfsCase.InDirectory("refuse/else-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // Two members have the same value, so the original runs both bodies.
     [Fact]
     [Spec("C# spec §12.15.6 Enumeration comparison operators")]

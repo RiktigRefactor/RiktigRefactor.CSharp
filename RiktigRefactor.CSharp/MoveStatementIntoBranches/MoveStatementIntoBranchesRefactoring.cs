@@ -51,6 +51,7 @@ public static class MoveStatementIntoBranchesRefactoring
         }
 
         return TriviaInside.FindDirective(context.Root, TextSpan.FromBounds(chain.First.SpanStart, statement.Span.End))
+            ?? OtherConfigurations.FindDifference(context.Root, [chain.First, statement], cancellationToken)
             ?? receivers.Select(branch => FindBranchProblem(context, branch)).FirstOrDefault(problem => problem is not null)
             ?? MovableStatement.FindProblem(context, list, statement, cancellationToken)
             ?? (receivers.Count > 1 ? MovableStatement.FindFunction(statement) : null);

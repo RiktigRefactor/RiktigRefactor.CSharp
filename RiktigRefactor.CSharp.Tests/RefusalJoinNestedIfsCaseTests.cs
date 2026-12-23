@@ -73,6 +73,15 @@ public class RefusalJoinNestedIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Another configuration has an `else`, which would also run when only the inner condition is false.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task ElseInOtherConfiguration()
+        => JoinNestedIfsCase.InDirectory("refuse/else-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // The `else` of the inner `if` would run when the outer condition is false too.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]

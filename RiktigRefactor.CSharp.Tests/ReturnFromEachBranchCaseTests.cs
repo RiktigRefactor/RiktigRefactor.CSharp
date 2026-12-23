@@ -4,6 +4,23 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class ReturnFromEachBranchCaseTests
 {
+    // In another configuration, the branch does not end with the assignment.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task AssignmentInOtherConfiguration()
+        => ReturnFromEachBranchCase.InDirectory("refuse/assignment-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // In another configuration, a `finally` reads the variable after the `return`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task FinallyInOtherConfiguration()
+        => ReturnFromEachBranchCase.InDirectory("refuse/finally-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // A label before the declaration does not change when it disposes.
     [Fact]
     [Spec("C# spec §13.14 The using statement")]

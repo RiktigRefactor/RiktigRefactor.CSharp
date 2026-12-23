@@ -36,6 +36,13 @@ public class SuccessIntroduceGuardClauseCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Conditional code before the `if` and in its body stays where it is.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalCodeThatStays()
+        => IntroduceGuardClauseCase.InDirectory("basic/conditional-code-that-stays")
+            .RunAsync();
+
     // A constructor body is left with return.
     [Fact]
     [Spec("C# spec §15.11 Instance constructors")]

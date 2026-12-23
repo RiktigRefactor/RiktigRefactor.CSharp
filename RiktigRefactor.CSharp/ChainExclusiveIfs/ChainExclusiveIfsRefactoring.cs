@@ -35,14 +35,14 @@ public static class ChainExclusiveIfsRefactoring
         }
 
         var problem = await context.FindUnsupportedWorkspaceAsync(cancellationToken).ConfigureAwait(false)
-            ?? FindShapeProblem(context, IfChain.StartingAt(first), IfChain.StartingAt(second))
+            ?? FindShapeProblem(context, IfChain.StartingAt(first), IfChain.StartingAt(second), cancellationToken)
             ?? await FindConditionProblemAsync(context, first, second, cancellationToken).ConfigureAwait(false);
         return problem is null
             ? await Plan(context, list, first, second).ApplyAsync(context, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false)
             : RefactoringResult.Refuse(problem);
     }
 
-    static RefusalReason? FindShapeProblem(CursorContext context, IfChain first, IfChain second)
+    static RefusalReason? FindShapeProblem(CursorContext context, IfChain first, IfChain second, CancellationToken cancellationToken)
     {
         if ((first.Last.Else ?? second.Last.Else) is { } otherwise)
         {
@@ -56,7 +56,8 @@ public static class ChainExclusiveIfsRefactoring
 
         return TriviaInside.FindDirective(context.Root, TextSpan.FromBounds(first.First.Span.End, second.First.SpanStart))
             ?? TriviaInside.FindConditionalDirective(first.First)
-            ?? TriviaInside.FindConditionalDirective(second.First);
+            ?? TriviaInside.FindConditionalDirective(second.First)
+            ?? OtherConfigurations.FindDifference(context.Root, [first.First, second.First], cancellationToken);
     }
 
     static async Task<RefusalReason?> FindConditionProblemAsync(CursorContext context, IfStatementSyntax first, IfStatementSyntax second, CancellationToken cancellationToken)

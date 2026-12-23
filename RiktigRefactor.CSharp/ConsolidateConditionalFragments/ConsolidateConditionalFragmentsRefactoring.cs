@@ -53,6 +53,7 @@ public static class ConsolidateConditionalFragmentsRefactoring
         var branches = chain.Branches.Cast<BlockSyntax>().ToList();
         var kept = branches[^1].Statements.Last();
         return TriviaInside.FindDirective(context.Root, chain.First.Span)
+            ?? OtherConfigurations.FindDifference(context.Root, [chain.First], cancellationToken)
             ?? branches.Select(branch => FindDifference(context, branch.Statements.Last(), kept, cancellationToken)).FirstOrDefault(problem => problem is not null)
             ?? branches.Select(branch => FindBranchProblem(context, branch, cancellationToken)).FirstOrDefault(problem => problem is not null);
     }

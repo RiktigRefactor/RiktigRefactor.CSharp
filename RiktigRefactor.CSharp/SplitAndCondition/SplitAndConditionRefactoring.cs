@@ -45,6 +45,7 @@ public static class SplitAndConditionRefactoring
         }
 
         return TriviaInside.FindDirective(context.Root, ifStatement.Span)
+            ?? OtherConfigurations.FindDifference(context.Root, [ifStatement], cancellationToken)
             ?? TriviaInside.FindComment(context.Root, TextSpan.FromBounds(ifStatement.SpanStart, ifStatement.CloseParenToken.SpanStart))
             ?? AndOperands.FindProblem(context.Model, condition, cancellationToken)
             ?? ConditionVariables.FindProblem(context.Model, operands.Skip(1), ifStatement, ifStatement, cancellationToken);

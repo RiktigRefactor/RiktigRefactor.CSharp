@@ -158,6 +158,15 @@ public class RefusalConsolidateConditionalFragmentsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // In another configuration, the `if` is the body of a loop, which the statement would leave.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.9.2 The while statement")]
+    public Task LoopAroundIfInOtherConfiguration()
+        => ConsolidateConditionalFragmentsCase.InDirectory("refuse/loop-around-if-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // The statement would also run when no branch does.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]

@@ -4,6 +4,24 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class RefusalSplitAndConditionCaseTests
 {
+    // In another configuration, a call around the `if` receives its text.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §23.5.6 Caller-info attributes")]
+    public Task ArgumentAroundIfInOtherConfiguration()
+        => SplitAndConditionCase.InDirectory("refuse/argument-around-if-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // In another configuration, which has no braces around the `if`, the assignment after it is in the scope of the variable.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §7.7 Scopes")]
+    public Task BracesInOneConfiguration()
+        => SplitAndConditionCase.InDirectory("refuse/braces-in-one-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // Indenting the second line of the argument changes the text that the call passes.
     [Fact]
     [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
@@ -72,6 +90,15 @@ public class RefusalSplitAndConditionCaseTests
         => SplitAndConditionCase.InDirectory("refuse/else-if-with-else")
             .ExpectRefusal("unsupported-if")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // Another configuration has an `else`, which would belong to the outer `if`.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task ElseInOtherConfiguration()
+        => SplitAndConditionCase.InDirectory("refuse/else-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
     // The `else` would have to run when either condition is false.

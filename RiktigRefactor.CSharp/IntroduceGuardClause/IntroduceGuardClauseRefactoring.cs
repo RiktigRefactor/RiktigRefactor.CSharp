@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -54,6 +55,11 @@ public static class IntroduceGuardClauseRefactoring
             return Refuse(RefusalCodes.UnsupportedLayout, "The `if` shares its line with other code.");
         }
 
+        if (OtherConfigurations.FindDifference(root, [ifStatement], DescribeRestOfBlock, cancellationToken) is { } difference)
+        {
+            return RefactoringResult.Refuse(difference);
+        }
+
         var pieces = new List<SourcePiece> { new LiteralPiece("if (") };
         pieces.AddRange(NegatedCondition(documentId, ifStatement.Condition));
         pieces.Add(new LiteralPiece(")" + lineBreak + ifIndentation + "    " + exit + ";" + lineBreak));
@@ -63,6 +69,25 @@ public static class IntroduceGuardClauseRefactoring
         var negation = (ifStatement.Condition as PrefixUnaryExpressionSyntax)?.OperatorToken.Span;
         return await RewriteAndVerify.RunAsync(solution, [edit], (name, _) => name.SyntaxTree == tree && negation is not null && negation.Value.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
+
+    /// <summary>Whether the `if` is the last statement of its block, and where else the block has the names that its body declares, which would be in scope there.</summary>
+    static string DescribeRestOfBlock(StatementSyntax ifStatement)
+    {
+        var declared = ((ifStatement as IfStatementSyntax)?.Statement as BlockSyntax)?.Statements.SelectMany(DeclaredNames).ToHashSet(StringComparer.Ordinal) ?? [];
+        var mentions = ifStatement.Parent!.DescendantTokens().Where(token => declared.Contains(token.ValueText) && !ifStatement.Span.Contains(token.Span)).Select(token => token.SpanStart);
+        var isLast = ifStatement.Parent is BlockSyntax block && block.Statements.Last() == ifStatement;
+        return $"{isLast} {string.Join(' ', mentions)}";
+    }
+
+    static IEnumerable<string> DeclaredNames(StatementSyntax statement)
+        => statement is LocalFunctionStatementSyntax function
+            ? [function.Identifier.ValueText]
+            : statement.DescendantNodes().Select(node => node switch
+            {
+                VariableDeclaratorSyntax variable => variable.Identifier.ValueText,
+                SingleVariableDesignationSyntax variable => variable.Identifier.ValueText,
+                _ => null,
+            }).OfType<string>();
 
     static string? FindExit(SemanticModel model, BlockSyntax block, CancellationToken cancellationToken)
         => block.Parent switch
