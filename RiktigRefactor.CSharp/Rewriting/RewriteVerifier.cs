@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
@@ -168,7 +169,7 @@ public class RewriteVerifier
         return token.SpanStart == start && token.ValueText == valueText && token.Parent is SimpleNameSyntax name ? name : null;
     }
 
-    static string Unescaped(string text) => text.StartsWith('@') ? text[1..] : text;
+    static string Unescaped(string text) => SyntaxFactory.ParseToken(text).ValueText;
 
     string ExpectedNewId(ISymbol oldSymbol)
     {

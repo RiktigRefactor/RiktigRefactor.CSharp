@@ -100,6 +100,13 @@ public class SuccessMoveStatementIntoBranchesCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `\u0076alue` and `@value` are the name `value`.
+    [Fact]
+    [Spec("C# spec §6.4.3 Identifiers")]
+    public Task NameWrittenWithEscape()
+        => MoveStatementIntoBranchesCase.InDirectory("basic/name-written-with-escape")
+            .RunAsync();
+
     // Named arguments, type arguments and local functions keep their meaning in every copy.
     [Fact]
     [Spec("C# spec §12.6.2.2 Corresponding parameters")]
