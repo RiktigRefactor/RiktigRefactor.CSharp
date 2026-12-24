@@ -1,18 +1,16 @@
 using System;
 using System.Linq;
-using System.Linq.Expressions;
 
 class Program
 {
     static string Run(int points)
     {
         var result = "";
-        var query = from number in new[] { 1 }.AsQueryable() select points;
+        var sums = from number in new[] { 1 }.AsQueryable() select number + points;
         /*|*/if (points == 0)
         {
             result += "A";
-            var selector = (LambdaExpression)((UnaryExpression)((MethodCallExpression)query.Expression).Arguments[1]).Operand;
-            Expression.Lambda<Action>(Expression.Assign(selector.Body, Expression.Constant(1))).Compile()();
+            result += sums.Single();
         }
         if (points == 1)
         {
@@ -24,7 +22,7 @@ class Program
 
     static void Main()
     {
-        if (Run(0) != "AB")
+        if (Run(0) != "A1")
         {
             throw new Exception(Run(0));
         }

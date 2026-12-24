@@ -3,14 +3,19 @@ using System.Linq.Expressions;
 
 class Program
 {
+    static void SetToOne(ref int number) => number = 1;
+
+    delegate void Setter(ref int number);
+
     static string Run(int points)
     {
         var result = "";
-        Expression<Func<int>> read = () => points;
+        Setter setter = SetToOne;
+        Expression<Action> write = () => setter(ref points);
         /*|*/if (points == 0)
         {
             result += "A";
-            Expression.Lambda<Action>(Expression.Assign(read.Body, Expression.Constant(1))).Compile()();
+            write.Compile()();
         }
         if (points == 1)
         {
