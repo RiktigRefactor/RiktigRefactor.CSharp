@@ -60,6 +60,46 @@ public class ConvertToInstanceMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `this` in a struct is a value, which the receiver changes by calling another method.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderOfStructThis()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/evaluation-order-struct-this")
+            .WithReceiver("order")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A parameter of a primary constructor is a field, which another method changes.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderOfPrimaryConstructorParameter()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/evaluation-order-primary-constructor-parameter")
+            .WithReceiver("order")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The receiver writes the variable by another name.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderOfVariableBehindReference()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/evaluation-order-variable-behind-reference")
+            .WithReceiver("order")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An extension method with a `ref` receiver writes the variable, without a `ref` at the call.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task EvaluationOrderOfVariableThatExtensionChanges()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/evaluation-order-extension-changes-receiver")
+            .WithReceiver("order")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The body never uses `order`, so a null argument works today; an instance call would throw.
     [Fact]
     [Spec("C# spec §12.8.10.2 Method invocations")]
