@@ -1,7 +1,9 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -52,6 +54,11 @@ public static class UnrollLoopRefactoring
             return RefactoringResult.Refuse(problem.Code, problem.Message, location);
         }
 
+        if (FindDelegateSharedByIterations(model, loop, plan, cancellationToken) is { } shared)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.MethodIdentityObservable, $"The delegates that each iteration makes of `{shared}` are equal, and those of the copies would not be.", location);
+        }
+
         var line = text.Lines.GetLineFromPosition(loop.SpanStart);
         var lineBreak = line.EndIncludingLineBreak == line.End ? "\n" : text.ToString(TextSpan.FromBounds(line.End, line.EndIncludingLineBreak));
         var lineText = text.ToString(line.Span);
@@ -68,6 +75,43 @@ public static class UnrollLoopRefactoring
         var loopTree = loop.SyntaxTree;
         return await RewriteAndVerify.RunAsync(solution, [edit], (name, _) => name.SyntaxTree == loopTree && loop.Span.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Delegates of one lambda or local function are equal when they have the same target, and each copy of the body has a lambda and a local function of its own.
+    /// A lambda that captures a variable that each iteration makes anew has a target of its own in each iteration, so its delegates are different already.
+    /// </summary>
+    static SyntaxNode? FindDelegateSharedByIterations(SemanticModel model, StatementSyntax loop, Plan plan, CancellationToken cancellationToken)
+    {
+        if (plan.Values!.Count == 1)
+        {
+            return null;
+        }
+
+        return model.GetOperation(plan.Body!, cancellationToken)?.DescendantsAndSelf()
+            .OfType<IDelegateCreationOperation>()
+            .Where(creation => !DelegateIdentity.IsPassedToEnumerable(creation))
+            .FirstOrDefault(creation => creation.Target switch
+            {
+                IAnonymousFunctionOperation lambda => !CapturesVariableOfIteration(lambda, loop, plan),
+                IMethodReferenceOperation { Method: { MethodKind: MethodKind.LocalFunction } function } => IsDeclaredIn(function.OriginalDefinition, plan.Body!),
+                _ => false,
+            })?.Syntax;
+    }
+
+    static bool CapturesVariableOfIteration(IAnonymousFunctionOperation lambda, StatementSyntax loop, Plan plan)
+        => OperationDescriber.Flatten(lambda.Body, operation => operation is INameOfOperation ? [] : operation.ChildOperations)
+            .Select(operation => operation switch
+            {
+                ILocalReferenceOperation { Local.IsConst: false } local => (ISymbol)local.Local,
+                IParameterReferenceOperation parameter => parameter.Parameter,
+                _ => null,
+            })
+            .OfType<ISymbol>()
+            .Any(variable => !IsDeclaredIn(variable, lambda.Syntax)
+                && (IsDeclaredIn(variable, plan.Body!) || (loop is ForEachStatementSyntax && SymbolEqualityComparer.Default.Equals(variable, plan.Variable))));
+
+    static bool IsDeclaredIn(ISymbol symbol, SyntaxNode node)
+        => symbol.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == node.SyntaxTree && node.Span.Contains(reference.Span));
 
     static StatementSyntax? FindLoop(SyntaxNode root, int position)
     {

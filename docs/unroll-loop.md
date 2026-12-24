@@ -56,6 +56,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 | `non-local-control-flow` | A `break` or `continue` in the body targets the loop. A `break` of a nested loop or `switch` is fine. |
 | `preprocessor-region` | The loop header has a directive. |
 | `unsupported-construct` | The body has a construct that can't be copied and checked: a query expression, an anonymous type, a label, a `goto` or a preprocessor directive. |
+| `method-identity-observable` | The loop runs more than once, and the body makes a delegate of a lambda that captures no variable of the iteration, or of a local function in the body. The delegates of all iterations are equal, and those of the copies would not be. LINQ to Objects never compares them, so a lambda passed to it is accepted. |
 | `would-introduce-errors` | The result doesn't compile, or a name in a copy would bind differently. |
 
 ## Command

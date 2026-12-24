@@ -105,7 +105,7 @@ public class UnrollLoopCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A `for` variable is one variable shared by all iterations (the specification page says each iteration has its own), so every lambda sees the value the loop ended with, 3; the unrolled code assigns 3 after the last copy.
+    // A `for` variable is one variable shared by all iterations (the specification page says each iteration has its own), so every lambda sees the value the loop ended with, 3; the unrolled code assigns 3 after the last copy. LINQ to Objects never compares the delegates.
     [Fact]
     [Spec("C# spec §13.9.4 The for statement")]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]
@@ -356,5 +356,48 @@ public class UnrollLoopCaseTests
     [Spec("C# spec §6.3.3 Comments")]
     public Task CommentInHeader()
         => UnrollLoopCase.InDirectory("for/comment-in-header")
+            .RunAsync();
+
+    // The compiler makes one delegate for the lambda, and would make one for each copy.
+    [Fact]
+    [Spec("C# spec §12.21.6 Evaluation of anonymous function conversions to delegate types")]
+    public Task LambdaIdentity()
+        => UnrollLoopCase.InDirectory("refuse/method-identity-observable-lambda")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Delegates of one lambda with the same target are equal, so the second one removes the first.
+    [Fact]
+    [Spec("C# spec §21.9.1 Delegate equality operators")]
+    public Task LambdaCapturingThis()
+        => UnrollLoopCase.InDirectory("refuse/method-identity-observable-lambda-capturing-this")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // All iterations of a `for` loop share its variable, so their delegates have the same target and are equal.
+    [Fact]
+    [Spec("C# spec §21.9.1 Delegate equality operators")]
+    public Task LambdaCapturingForVariable()
+        => UnrollLoopCase.InDirectory("refuse/method-identity-observable-lambda-capturing-for-variable")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Each copy of the body would have a local function of its own.
+    [Fact]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LocalFunctionIdentity()
+        => UnrollLoopCase.InDirectory("refuse/method-identity-observable-local-function")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Each iteration has a variable of its own, so the delegates are different already.
+    [Fact]
+    [Spec("C# spec §12.21.6 Evaluation of anonymous function conversions to delegate types")]
+    public Task LambdaCapturingLoopVariable()
+        => UnrollLoopCase.InDirectory("foreach/lambda-capturing-loop-variable")
             .RunAsync();
 }
