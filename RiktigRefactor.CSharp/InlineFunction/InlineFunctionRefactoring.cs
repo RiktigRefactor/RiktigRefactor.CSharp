@@ -92,7 +92,7 @@ public static class InlineFunctionRefactoring
             return RefactoringResult.Refuse(placementProblem);
         }
 
-        var statement = PlacementChecks.FindPlacement(call, location).Statement!;
+        var statement = PlacementChecks.FindPlacement(model, call, location).Statement!;
         var edits = WriteEdits(text, documentId, call, statement, arguments, declaration, returned, calleeModel, cancellationToken);
         if (edits is null)
         {

@@ -137,4 +137,36 @@ public class SuccessExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("success/named-tuple-literal")
             .Named("pair")
             .RunAsync();
+
+    // The local has the type of the call, and an int that is not a constant converts to long the same way from a variable.
+    [Fact]
+    [Spec("C# spec §10.2.3 Implicit numeric conversions")]
+    public Task NumericConversion()
+        => ExtractVariableCase.InDirectory("success/numeric-conversion")
+            .Named("half")
+            .RunAsync();
+
+    // A reference conversion changes only the type that the compiler knows, wherever it is made.
+    [Fact]
+    [Spec("C# spec §10.2.8 Implicit reference conversions")]
+    public Task ReferenceConversion()
+        => ExtractVariableCase.InDirectory("success/reference-conversion")
+            .Named("numbers")
+            .RunAsync();
+
+    // The collection of a `foreach` is evaluated once, before the loop.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task ForeachCollection()
+        => ExtractVariableCase.InDirectory("success/foreach-collection")
+            .Named("numbers")
+            .RunAsync();
+
+    // The value of a `switch` statement is evaluated once, before any section is chosen.
+    [Fact]
+    [Spec("C# spec §13.8.3 The switch statement")]
+    public Task SwitchValue()
+        => ExtractVariableCase.InDirectory("success/switch-value")
+            .Named("next")
+            .RunAsync();
 }

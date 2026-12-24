@@ -15,12 +15,12 @@ public static class PlacementChecks
     /// <summary>Checks the placement of <paramref name="position"/> in its statement, for an expression <paramref name="evaluated"/> that is evaluated there instead of where it was.</summary>
     public static RefusalReason? Find(SemanticModel model, StableExpressions stable, ExpressionSyntax position, SyntaxNode evaluated, FileRange location)
     {
-        var placement = FindPlacement(position, location);
+        var placement = FindPlacement(model, position, location);
         return placement.Problem ?? FindCodeThatMaySkip(model, position, location) ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
     }
 
     /// <summary>Walks up to the statement, refusing where the expression might be evaluated zero or several times, or where the statement can't take a statement before it.</summary>
-    public static Placement FindPlacement(ExpressionSyntax expression, FileRange location)
+    public static Placement FindPlacement(SemanticModel model, ExpressionSyntax expression, FileRange location)
     {
         RefusalReason Refuse(string code, string message) => new(code, message, location, null);
         SyntaxNode child = expression;
@@ -28,7 +28,7 @@ public static class PlacementChecks
         {
             if (parent is StatementSyntax statement)
             {
-                return CheckStatement(statement, child, expression, location);
+                return CheckStatement(model, statement, child, expression, location);
             }
 
             var problem = parent switch
@@ -60,7 +60,28 @@ public static class PlacementChecks
     static bool IsShortCircuit(BinaryExpressionSyntax binary)
         => binary.IsKind(SyntaxKind.LogicalAndExpression) || binary.IsKind(SyntaxKind.LogicalOrExpression) || binary.IsKind(SyntaxKind.CoalesceExpression);
 
-    static Placement CheckStatement(StatementSyntax statement, SyntaxNode child, ExpressionSyntax expression, FileRange location)
+    /// <summary>
+    /// The sequence of a `foreach`, the value of a `switch`, and the object of a `lock` or `using` are evaluated once, before anything else in the statement.
+    /// A struct that is one of them is left out, because the statement can use the variable itself, and not only its value, as a `foreach` does when it calls `GetEnumerator`.
+    /// </summary>
+    static bool IsObjectThatStatementStartsWith(SemanticModel model, StatementSyntax statement, SyntaxNode child, ExpressionSyntax expression)
+    {
+        var start = statement switch
+        {
+            CommonForEachStatementSyntax { AwaitKeyword.RawKind: 0 } loop => loop.Expression,
+            SwitchStatementSyntax switchStatement => switchStatement.Expression,
+            LockStatementSyntax lockStatement => lockStatement.Expression,
+            UsingStatementSyntax { AwaitKeyword.RawKind: 0 } usingStatement => usingStatement.Expression,
+            _ => null,
+        };
+        return start == child && (start != expression || IsOnlyUsedAsValue(statement, model.GetTypeInfo(expression)));
+    }
+
+    static bool IsOnlyUsedAsValue(StatementSyntax statement, TypeInfo type)
+        => type is { Type.IsReferenceType: true, ConvertedType.IsReferenceType: true }
+            || (statement is SwitchStatementSyntax && type.Type is { TypeKind: TypeKind.Enum } or { SpecialType: >= SpecialType.System_Boolean and <= SpecialType.System_Double });
+
+    static Placement CheckStatement(SemanticModel model, StatementSyntax statement, SyntaxNode child, ExpressionSyntax expression, FileRange location)
     {
         RefusalReason Refuse(string message) => new(RefusalCodes.InvalidSelection, message, location, null);
         if (statement.Parent is not BlockSyntax)
@@ -76,6 +97,7 @@ public static class PlacementChecks
             LocalDeclarationStatementSyntax declaration when declaration.Declaration.Variables[0] != expression.AncestorsAndSelf().OfType<VariableDeclaratorSyntax>().FirstOrDefault() => Refuse("An earlier declarator in the statement would be evaluated after the new variable."),
             LocalDeclarationStatementSyntax => null,
             IfStatementSyntax { Parent: BlockSyntax } ifStatement when ifStatement.Condition == child => null,
+            _ when IsObjectThatStatementStartsWith(model, statement, child, expression) => null,
             _ => Refuse($"The expression is in a {statement.Kind()}, which this refactoring does not support."),
         };
         return problem is null ? new Placement(statement, null) : new Placement(null, problem);

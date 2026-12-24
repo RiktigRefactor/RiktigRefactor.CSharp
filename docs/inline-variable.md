@@ -23,8 +23,8 @@ Two kinds of initializer are accepted:
 - A stable one: a literal, a signed literal, a constant, `this` of a class, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
   An `in` parameter is not stable, because it refers to a variable of the caller that other code can change, and neither is a parameter of a primary constructor, which every member can change.
   Each use gets a copy, however many there are.
-- Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration and not in one inside it, and moving the evaluation there can't be observed.
-  The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
+- Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration, which may be the first one of a plain block, and moving the evaluation there can't be observed.
+  The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if` (the collection of a `foreach`, the value of a `switch` and the object of a `lock` or `using` are fine), and nothing unstable is evaluated before it in that statement.
 
 After inlining, it checks that the result compiles, that every name binds as before, and that the compiler makes the same choices for everything without a name.
 
@@ -42,7 +42,7 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | `unsupported-layout` | The declaration shares its line with other code, or has a directive. |
 | `unsupported-construct` | The initializer has a construct that can't be copied and checked. |
 | `binding-would-change` | A name in the copied initializer would bind to something else at a use. Also when the initializer is a constant and the compiler would convert it differently than the variable, such as `0` to an enum, or join it with another constant string into one object, or when a use is in a `dynamic` operation. |
-| `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so the initializer could have another type there, and convert differently where it is inlined. |
+| `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, and that changes a declaration, or is in the member that changes, so the initializer could have another type there, and convert differently where it is inlined. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | A use is an argument whose text a `[CallerArgumentExpression]` parameter receives, which would change; `--allow-caller-info-changes` allows it with a warning. |
 | `method-identity-observable` | A lambda or local function captures the variable, and nothing else of its block, so without it, delegates that are made at different times would be equal. A lambda passed to LINQ to Objects, which never compares it, is accepted. |

@@ -224,7 +224,7 @@ public static class InlineVariableRefactoring
         }
 
         var use = uses[0];
-        var next = scope.Statements.ElementAtOrDefault(scope.Statements.IndexOf(declaration) + 1);
+        var next = FirstStatementIn(scope.Statements.ElementAtOrDefault(scope.Statements.IndexOf(declaration) + 1));
         if (next is null || !next.Span.Contains(use.Span))
         {
             return (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, so it can only be inlined into the statement right after the declaration.");
@@ -247,6 +247,10 @@ public static class InlineVariableRefactoring
             ? null
             : (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, and the use is in a statement inside the one right after the declaration, so it may run after other code, never, or several times.");
     }
+
+    /// <summary>Entering a plain block runs nothing, so its first statement runs right after what is before the block.</summary>
+    static StatementSyntax? FirstStatementIn(StatementSyntax? statement)
+        => statement is BlockSyntax { Statements: [var first, ..] } ? FirstStatementIn(first) : statement;
 
     static bool IsValueStable(SemanticModel model, StableExpressions stable, ExpressionSyntax value, BlockSyntax scope, ILocalSymbol local, CancellationToken cancellationToken)
     {

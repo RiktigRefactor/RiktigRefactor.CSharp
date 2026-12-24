@@ -413,4 +413,39 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("value-not-stable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The first statement of the block would run before the call.
+    [Fact]
+    [Spec("C# spec §13.3.1 Blocks")]
+    public Task SecondStatementOfBlock()
+        => InlineVariableCase.InDirectory("refuse/second-statement-of-block")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `try` would catch the exception of the call.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task TryBody()
+        => InlineVariableCase.InDirectory("refuse/try-body")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In the `checked` block, the sum would throw instead of wrapping around.
+    [Fact]
+    [Spec("C# spec §13.12 The checked and unchecked statements")]
+    public Task CheckedBody()
+        => InlineVariableCase.InDirectory("refuse/checked-body")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Another configuration uses the variable once more, and would not compile without its declaration.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task UsedInOtherConfiguration()
+        => InlineVariableCase.InDirectory("refuse/used-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

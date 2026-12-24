@@ -190,15 +190,6 @@ public class RefusalExtractVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The int is converted to long where it is used, and a var local would not convert it the same way, so this is refused conservatively.
-    [Fact]
-    [Spec("C# spec §10.2.3 Implicit numeric conversions")]
-    public Task ImplicitConversion()
-        => ExtractVariableCase.InDirectory("refuse/implicit-conversion")
-            .Named("half")
-            .ExpectRefusal("target-typed-expression")
-            .RunAsync();
-
     // As a var local it would be a string, which does not convert to FormattableString the way the interpolated string does.
     [Fact]
     [Spec("C# spec §10.2.5 Implicit interpolated string conversions")]
@@ -481,5 +472,43 @@ public class RefusalExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("refuse/evaluation-order-in-parameter-read-before")
             .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // A constant int converts to byte if it fits, and a local of type int does not convert at all.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantConversion()
+        => ExtractVariableCase.InDirectory("refuse/constant-conversion")
+            .Named("three")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A user-defined conversion runs code of the program, so this is refused conservatively.
+    [Fact]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task UserDefinedConversion()
+        => ExtractVariableCase.InDirectory("refuse/user-defined-conversion")
+            .Named("three")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
+    // A tuple literal converts each element right after evaluating it; a tuple in a local would be converted after both.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task TupleLiteralConverted()
+        => ExtractVariableCase.InDirectory("refuse/tuple-literal-converted")
+            .Named("steps")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A `foreach` calls `GetEnumerator` on a struct variable itself, and not on a copy, so a struct is refused conservatively.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task ForeachOverStruct()
+        => ExtractVariableCase.InDirectory("refuse/foreach-over-struct")
+            .Named("numbers")
+            .ExpectRefusal("invalid-selection")
             .RunAsync();
 }

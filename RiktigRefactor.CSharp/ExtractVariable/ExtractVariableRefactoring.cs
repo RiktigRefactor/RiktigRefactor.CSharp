@@ -57,7 +57,7 @@ public static class ExtractVariableRefactoring
             return RefactoringResult.Refuse(valueProblem);
         }
 
-        var placement = PlacementChecks.FindPlacement(expression, location);
+        var placement = PlacementChecks.FindPlacement(model, expression, location);
         if (placement.Problem is { } placementProblem)
         {
             return RefactoringResult.Refuse(placementProblem);
@@ -157,7 +157,8 @@ public static class ExtractVariableRefactoring
             return new RefusalReason(RefusalCodes.TargetTypedExpression, "The expression has no type that a `var` local could have.", location, null);
         }
 
-        if (!SymbolEqualityComparer.IncludeNullability.Equals(info.Type.WithNullableAnnotation(NullableAnnotation.None), info.ConvertedType?.WithNullableAnnotation(NullableAnnotation.None)))
+        var isSameType = SymbolEqualityComparer.IncludeNullability.Equals(info.Type.WithNullableAnnotation(NullableAnnotation.None), info.ConvertedType?.WithNullableAnnotation(NullableAnnotation.None));
+        if (!isSameType && !PlainConversions.IsPlainImplicit(model, expression, CancellationToken.None))
         {
             return new RefusalReason(RefusalCodes.TargetTypedExpression, "The expression is implicitly converted where it is used, and a `var` local would not convert it the same way.", location, null);
         }

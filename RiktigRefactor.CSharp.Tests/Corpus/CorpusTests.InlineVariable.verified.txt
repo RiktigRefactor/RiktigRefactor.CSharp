@@ -10,12 +10,12 @@ experimental-2026-12-24-cond-assign a: accepted
 experimental-2026-12-24-decimalconst a: accepted
 experimental-2026-12-24-divzero a: refused, would-introduce-errors
 experimental-2026-12-24-for-cond a: refused, invalid-selection
-experimental-2026-12-24-foreach a: refused, invalid-selection
+experimental-2026-12-24-foreach a: accepted
 experimental-2026-12-24-interp a: accepted
-experimental-2026-12-24-lock a: refused, invalid-selection
+experimental-2026-12-24-lock a: accepted
 experimental-2026-12-24-overflow a: refused, would-introduce-errors
 experimental-2026-12-24-precedence a: accepted
-experimental-2026-12-24-using-next a: refused, invalid-selection
+experimental-2026-12-24-using-next a: accepted
 experimental-2026-12-24-verb-generic a: accepted
 independent-2026-12-24-forms a0: refused, value-not-stable
 independent-2026-12-24-forms a100: refused, no-symbol
@@ -140,8 +140,8 @@ independent-2026-12-24-heads a13_0: refused, value-not-stable
 independent-2026-12-24-heads a13_1: refused, value-not-stable
 independent-2026-12-24-heads a14_0: refused, value-not-stable
 independent-2026-12-24-heads a14_1: refused, value-not-stable
-independent-2026-12-24-heads a15_0: refused, value-not-stable
-independent-2026-12-24-heads a15_1: refused, value-not-stable
+independent-2026-12-24-heads a15_0: accepted
+independent-2026-12-24-heads a15_1: accepted
 independent-2026-12-24-heads a16_0: refused, value-not-stable
 independent-2026-12-24-heads a16_1: refused, value-not-stable
 independent-2026-12-24-heads a17_0: refused, value-not-stable

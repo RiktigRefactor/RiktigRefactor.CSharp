@@ -733,39 +733,8 @@ public static class ExtractionPreconditions
             && constructor.DeclaringSyntaxReferences.Any(reference => reference.GetSyntax() is TypeDeclarationSyntax);
 
     static bool KeepsConversion(SemanticModel model, ExpressionSyntax expression, TypeInfo typeInfo, CancellationToken cancellationToken)
-    {
-        if (IsTupleLiteralConvertedToAnotherTupleType(expression, typeInfo))
-        {
-            return false;
-        }
-
-        var conversion = model.GetConversion(expression, cancellationToken);
-        if (conversion.IsIdentity)
-        {
-            return true;
-        }
-
-        var isConstant = model.GetConstantValue(expression, cancellationToken).HasValue;
-        var isPlainImplicit = conversion.IsImplicit && !conversion.IsUserDefined
-            && (conversion.IsNumeric || conversion.IsReference || conversion.IsBoxing || conversion.IsNullable);
-        return typeInfo.ConvertedType is not null && !isConstant && isPlainImplicit;
-    }
-
-    /// <summary>
-    /// A tuple literal converts each element to the element type of the tuple type it converts to as soon as the element is evaluated, and takes that type's element names,
-    /// even inside a nullable conversion, which Roslyn reports as the only conversion.
-    /// A value of a tuple type that a function returns converts its elements after all of them are evaluated, and keeps its own names.
-    /// </summary>
-    static bool IsTupleLiteralConvertedToAnotherTupleType(ExpressionSyntax expression, TypeInfo typeInfo)
-    {
-        var target = typeInfo.ConvertedType is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable ? nullable.TypeArguments[0] : typeInfo.ConvertedType;
-        return WithoutParentheses(expression) is TupleExpressionSyntax
-            && target is { IsTupleType: true }
-            && typeInfo.Type?.ToDisplayString() != target.ToDisplayString();
-    }
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
+        => PlainConversions.IsPlainImplicit(model, expression, cancellationToken)
+            || (model.GetConversion(expression, cancellationToken).IsIdentity && !PlainConversions.IsTupleLiteralConvertedToAnotherTupleType(expression, typeInfo));
 
     static bool IsNotAValue(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
     {

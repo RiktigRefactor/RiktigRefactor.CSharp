@@ -100,4 +100,25 @@ public class SuccessInlineVariableCaseTests
     public Task CapturedByLambdaForLinq()
         => InlineVariableCase.InDirectory("success/captured-by-lambda-for-linq")
             .RunAsync();
+
+    // The collection of a `foreach` is evaluated once, before the loop.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task ForeachCollection()
+        => InlineVariableCase.InDirectory("success/foreach-collection")
+            .RunAsync();
+
+    // Entering a block runs nothing, so the use is still evaluated right after the declaration.
+    [Fact]
+    [Spec("C# spec §13.3.1 Blocks")]
+    public Task FirstStatementOfBlock()
+        => InlineVariableCase.InDirectory("success/first-statement-of-block")
+            .RunAsync();
+
+    // What another method does in another configuration changes nothing that the initializer binds to.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalStatementInAnotherMember()
+        => InlineVariableCase.InDirectory("success/conditional-statement-in-another-member")
+            .RunAsync();
 }
