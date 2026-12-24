@@ -258,9 +258,9 @@ split-and-condition-2026-12-23-fmt-checked-unsafe c: accepted
 split-and-condition-2026-12-23-fmt-comment-after-body a: accepted
 split-and-condition-2026-12-23-fmt-comment-after-header a: accepted
 split-and-condition-2026-12-23-fmt-comment-block-before-brace a: accepted
-split-and-condition-2026-12-23-fmt-comment-in-cond a: refused, comment-would-be-lost
-split-and-condition-2026-12-23-fmt-comment-in-cond b: refused, comment-would-be-lost
-split-and-condition-2026-12-23-fmt-comment-in-cond c: refused, comment-would-be-lost
+split-and-condition-2026-12-23-fmt-comment-in-cond a: accepted
+split-and-condition-2026-12-23-fmt-comment-in-cond b: accepted
+split-and-condition-2026-12-23-fmt-comment-in-cond c: accepted
 split-and-condition-2026-12-23-fmt-comment-own-line a: accepted
 split-and-condition-2026-12-23-fmt-cr-only a: accepted
 split-and-condition-2026-12-23-fmt-crlf a: accepted
@@ -521,3 +521,467 @@ split-and-condition-2026-12-23-type-volatile-prop-ref a: accepted
 split-and-condition-2026-12-23-type-volatile-prop-ref b: accepted
 split-and-condition-2026-12-23-type-volatile-prop-ref c: accepted
 split-and-condition-2026-12-23-type-xor-operand a: accepted
+split-and-condition-round2-2026-12-23-allow_capture_goto a: refused, captured-variable
+split-and-condition-round2-2026-12-23-allow_capture_in_cae_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-allow_const_operand a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-allow_else a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-allow_else_cfg a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-allow_pragma_inside a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-allow_ref_alias a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-allow_scope_mention a: refused, variable-scope
+split-and-condition-round2-2026-12-23-allow_scope_mention_esc a: refused, variable-scope
+split-and-condition-round2-2026-12-23-allow_user_op a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-allow_verbatim_interp_arg a: accepted
+split-and-condition-round2-2026-12-23-base_member_name a: refused, variable-scope
+split-and-condition-round2-2026-12-23-basic a: accepted
+split-and-condition-round2-2026-12-23-cae_add_ext_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_add_init_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_add_init_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_attr_lambda_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_attr_localfn_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_await_ext_iflambda a: accepted
+split-and-condition-round2-2026-12-23-cae_base_ctor_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_collexpr_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_collexpr_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_comment_in_arg a: accepted
+split-and-condition-round2-2026-12-23-cae_ctor_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_decon_ext_iflambda a: accepted
+split-and-condition-round2-2026-12-23-cae_delegate_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_ext_this_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_ext_this_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_field_init_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_foreach_ext_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_ifcond_arg a: accepted
+split-and-condition-round2-2026-12-23-cae_ifcond_whole_parens a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_indexer_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_indexer_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_interp_arg_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_interp_handler_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_interp_handler_ml a: accepted
+split-and-condition-round2-2026-12-23-cae_lambda_default_iflambda a: accepted
+split-and-condition-round2-2026-12-23-cae_localfn_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_method_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_method_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_named_arg_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_nested_call_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_objinit_indexer_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_op_implicit_user a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_params_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_primary_base_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_query_select_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_query_where_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_switch_expr_arm_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_targetnew_iflambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_throwifnull_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_unbraced_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cae_using_dispose_iflambda a: accepted
+split-and-condition-round2-2026-12-23-cap_anon_method a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_async_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_collection_expr a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_createspan a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_default_lambda a: accepted
+split-and-condition-round2-2026-12-23-cap_expr_tree a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_fixed_addr a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_foreach_ref_span a: accepted
+split-and-condition-round2-2026-12-23-cap_in_arg_refstruct a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_in_cond_same_operand a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_in_later_operand a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_inline_array_span a: accepted
+split-and-condition-round2-2026-12-23-cap_interp_hole a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_iter_localfn a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_lambda_param_shadow a: accepted
+split-and-condition-round2-2026-12-23-cap_local_fn a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_local_fn_called_only a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_makeref a: accepted
+split-and-condition-round2-2026-12-23-cap_nested_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_objinit a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_out_unscoped a: accepted
+split-and-condition-round2-2026-12-23-cap_pattern_list a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_pattern_prop a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_pattern_var a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_pointer a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_query_from2 a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_group a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_join a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_let a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_orderby a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_select_into a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_query_where a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_ref_arg_only a: accepted
+split-and-condition-round2-2026-12-23-cap_ref_local a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_ref_return_call a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_span a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_static_lambda_nameof a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_struct_method_ref a: refused, ref-or-pointer-across-boundary
+split-and-condition-round2-2026-12-23-cap_switch_arm_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-cap_write_in_lambda a: refused, captured-variable
+split-and-condition-round2-2026-12-23-catch_filter_after a: accepted
+split-and-condition-round2-2026-12-23-cfg2_debug_symbol a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-cfg2_define_later_undef a: accepted
+split-and-condition-round2-2026-12-23-cfg2_else_error_directive a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_garbage_elsewhere a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_garbage_nested a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_garbage_y a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_langfeature a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_many_symbols_garbage a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_nested_deep a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_true_literal a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_x_and_y a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_else_x_eq a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-cfg2_line_directive_before a: accepted
+split-and-condition-round2-2026-12-23-cfg2_net_symbol a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-cfg2_nullable_directive_inside a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_pragma_before_after a: accepted
+split-and-condition-round2-2026-12-23-cfg2_region_inside a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_region_only a: accepted
+split-and-condition-round2-2026-12-23-cfg2_scope_far a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_scope_far_nested a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_scope_garbage_y a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_scope_inner_braces_far a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_scope_inner_braces_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg2_scope_lambda_far a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_error_directive_noty a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_error_directive_top a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_garbage_in_else_branch a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_garbage_noty_only a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_garbage_other_file a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_lexwarn_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_scope_garbage_elsewhere a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_unbalanced_two_symbols a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg3_warning_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg4_forty_symbols a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg4_forty_symbols_else a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg4_thirty_ifs_after a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg5_arg_multiline_caller_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg5_body_arg_multiline_x_callee a: accepted
+split-and-condition-round2-2026-12-23-cfg5_class_wrap_in_x a: accepted
+split-and-condition-round2-2026-12-23-cfg5_lambda_far_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg5_method_is_lambda_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg6_capture_disabled_two_symbols a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg6_mention_disabled_esc_two_symbols a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg6_mention_disabled_garbage a: accepted
+split-and-condition-round2-2026-12-23-cfg6_mention_disabled_in_string_like a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg6_mention_disabled_two_symbols a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_body_other a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_braces_notx_else a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_braces_notx_else_far a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_caller_lambda_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_capture_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_define_in_file a: accepted
+split-and-condition-round2-2026-12-23-cfg_disabled_text_weird a: accepted
+split-and-condition-round2-2026-12-23-cfg_else_elif a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_else_false a: accepted
+split-and-condition-round2-2026-12-23-cfg_else_if_chain_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_else_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_else_in_x_parent_if a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_else_nested_if a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_if_header_other a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_label_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_many_symbols a: accepted
+split-and-condition-round2-2026-12-23-cfg_scope_block_split a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_scope_block_split_esc a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_scope_lambda_boundary a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_scope_method_boundary a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-cfg_stmt_before_in_x a: accepted
+split-and-condition-round2-2026-12-23-cfg_unbraced_if_else_x a: accepted
+split-and-condition-round2-2026-12-23-cfg_while_in_x a: refused, preprocessor-region
+split-and-condition-round2-2026-12-23-color_color_first a: accepted
+split-and-condition-round2-2026-12-23-cond_attr_cae_debug a: refused, caller-info
+split-and-condition-round2-2026-12-23-cond_attr_cae_x a: refused, caller-info
+split-and-condition-round2-2026-12-23-cond_attr_if_in_lambda a: refused, caller-info
+split-and-condition-round2-2026-12-23-cond_debug_assert_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cond_throwif_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-cond_trace_assert_ml a: refused, caller-info
+split-and-condition-round2-2026-12-23-else_if_scope a: accepted
+split-and-condition-round2-2026-12-23-embedded_while a: accepted
+split-and-condition-round2-2026-12-23-esc_addr a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_at_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_decl_at a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_decl_unicode a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_decon a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_fmtchar_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_fmtchar_decl a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_foreach_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_interp a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_keyword_like a: accepted
+split-and-condition-round2-2026-12-23-esc_lambda_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_localfn_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_long_unicode a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_mixed_escape_mid a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_nameof a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_nested_block a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_out_arg a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_outvar a: refused, variable-scope
+split-and-condition-round2-2026-12-23-esc_unicode_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-for_incrementor a: accepted
+split-and-condition-round2-2026-12-23-ifdef_mention a: refused, variable-scope
+split-and-condition-round2-2026-12-23-lam_shadow_outer a: refused, variable-scope
+split-and-condition-round2-2026-12-23-lay_all_one_line a: accepted
+split-and-condition-round2-2026-12-23-lay_as_first a: accepted
+split-and-condition-round2-2026-12-23-lay_assign_operand a: accepted
+split-and-condition-round2-2026-12-23-lay_assign_whole a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-lay_bitand_first a: accepted
+split-and-condition-round2-2026-12-23-lay_bitor_second a: accepted
+split-and-condition-round2-2026-12-23-lay_block_comment_ml_in_body a: accepted
+split-and-condition-round2-2026-12-23-lay_body_empty a: accepted
+split-and-condition-round2-2026-12-23-lay_body_empty_block a: accepted
+split-and-condition-round2-2026-12-23-lay_body_goto_out a: accepted
+split-and-condition-round2-2026-12-23-lay_body_if_else a: accepted
+split-and-condition-round2-2026-12-23-lay_body_if_else_outer_else a: accepted
+split-and-condition-round2-2026-12-23-lay_body_less_indented a: accepted
+split-and-condition-round2-2026-12-23-lay_body_localfn a: accepted
+split-and-condition-round2-2026-12-23-lay_body_return a: accepted
+split-and-condition-round2-2026-12-23-lay_body_switch a: accepted
+split-and-condition-round2-2026-12-23-lay_body_throw a: accepted
+split-and-condition-round2-2026-12-23-lay_body_try a: accepted
+split-and-condition-round2-2026-12-23-lay_body_using_decl_block a: accepted
+split-and-condition-round2-2026-12-23-lay_brace_same_line a: accepted
+split-and-condition-round2-2026-12-23-lay_checked_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_col0 a: accepted
+split-and-condition-round2-2026-12-23-lay_comment_after_header_brace a: accepted
+split-and-condition-round2-2026-12-23-lay_comment_after_header_sameline a: accepted
+split-and-condition-round2-2026-12-23-lay_comment_after_header_unbraced a: accepted
+split-and-condition-round2-2026-12-23-lay_comment_ls_header a: accepted
+split-and-condition-round2-2026-12-23-lay_comment_nel_cond a: accepted
+split-and-condition-round2-2026-12-23-lay_comments_between_operands a: accepted
+split-and-condition-round2-2026-12-23-lay_cond_operand a: accepted
+split-and-condition-round2-2026-12-23-lay_cond_whole a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-lay_cr_only a: accepted
+split-and-condition-round2-2026-12-23-lay_crlf a: accepted
+split-and-condition-round2-2026-12-23-lay_dangling_in_else a: accepted
+split-and-condition-round2-2026-12-23-lay_do_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_fixed_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_for_parent_break a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-lay_for_parent_continue a: accepted
+split-and-condition-round2-2026-12-23-lay_foreach_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_formfeed a: accepted
+split-and-condition-round2-2026-12-23-lay_generic_call a: accepted
+split-and-condition-round2-2026-12-23-lay_in_switch_goto_case a: accepted
+split-and-condition-round2-2026-12-23-lay_in_switch_section_break a: accepted
+split-and-condition-round2-2026-12-23-lay_is_generic_first a: accepted
+split-and-condition-round2-2026-12-23-lay_is_nullable_first a: accepted
+split-and-condition-round2-2026-12-23-lay_is_pattern_and a: accepted
+split-and-condition-round2-2026-12-23-lay_labeled a: accepted
+split-and-condition-round2-2026-12-23-lay_lambda_invoke_operand a: accepted
+split-and-condition-round2-2026-12-23-lay_line_comment_after_and a: accepted
+split-and-condition-round2-2026-12-23-lay_line_comment_after_first a: accepted
+split-and-condition-round2-2026-12-23-lay_line_comment_after_if a: accepted
+split-and-condition-round2-2026-12-23-lay_line_comment_after_open a: accepted
+split-and-condition-round2-2026-12-23-lay_line_comment_before_close a: accepted
+split-and-condition-round2-2026-12-23-lay_lock_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_ls_sep a: accepted
+split-and-condition-round2-2026-12-23-lay_mixed_eol a: accepted
+split-and-condition-round2-2026-12-23-lay_mixed_tabs_spaces a: accepted
+split-and-condition-round2-2026-12-23-lay_nbsp a: accepted
+split-and-condition-round2-2026-12-23-lay_nested_inner a: accepted
+split-and-condition-round2-2026-12-23-lay_nested_inner_outer_else a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-lay_nested_same a: accepted
+split-and-condition-round2-2026-12-23-lay_newlines_everywhere a: accepted
+split-and-condition-round2-2026-12-23-lay_no_space a: accepted
+split-and-condition-round2-2026-12-23-lay_not_second a: accepted
+split-and-condition-round2-2026-12-23-lay_or_inside a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-lay_or_operand a: accepted
+split-and-condition-round2-2026-12-23-lay_outer_if_else_unbraced a: accepted
+split-and-condition-round2-2026-12-23-lay_paren_each a: accepted
+split-and-condition-round2-2026-12-23-lay_paren_group_left a: accepted
+split-and-condition-round2-2026-12-23-lay_paren_group_right a: accepted
+split-and-condition-round2-2026-12-23-lay_paren_whole a: accepted
+split-and-condition-round2-2026-12-23-lay_paren_whole_twice a: accepted
+split-and-condition-round2-2026-12-23-lay_second_if_one_line a: accepted
+split-and-condition-round2-2026-12-23-lay_switch_expr_operand a: accepted
+split-and-condition-round2-2026-12-23-lay_tabs a: accepted
+split-and-condition-round2-2026-12-23-lay_three a: accepted
+split-and-condition-round2-2026-12-23-lay_two_ifs_one_line a: accepted
+split-and-condition-round2-2026-12-23-lay_unbraced_parent_else a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-lay_using_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_while_parent a: accepted
+split-and-condition-round2-2026-12-23-lay_xor_second a: accepted
+split-and-condition-round2-2026-12-23-locfn_shadow_outer a: refused, variable-scope
+split-and-condition-round2-2026-12-23-method_group_name a: refused, variable-scope
+split-and-condition-round2-2026-12-23-mix_alias_out_ref a: accepted
+split-and-condition-round2-2026-12-23-mix_async_await_operands a: accepted
+split-and-condition-round2-2026-12-23-mix_async_iterator a: accepted
+split-and-condition-round2-2026-12-23-mix_async_out_var_await_body a: accepted
+split-and-condition-round2-2026-12-23-mix_body_comment_only_block a: accepted
+split-and-condition-round2-2026-12-23-mix_checked_overflow a: accepted
+split-and-condition-round2-2026-12-23-mix_comment_before_if a: accepted
+split-and-condition-round2-2026-12-23-mix_comment_in_operand a: accepted
+split-and-condition-round2-2026-12-23-mix_defassign_body_assign a: accepted
+split-and-condition-round2-2026-12-23-mix_defassign_first_out a: accepted
+split-and-condition-round2-2026-12-23-mix_defassign_not_pattern_return a: accepted
+split-and-condition-round2-2026-12-23-mix_do_while_goto a: accepted
+split-and-condition-round2-2026-12-23-mix_doc_comment_in_cond a: accepted
+split-and-condition-round2-2026-12-23-mix_doc_comment_line_in_cond a: accepted
+split-and-condition-round2-2026-12-23-mix_else_if_body_if_else a: accepted
+split-and-condition-round2-2026-12-23-mix_else_if_chain a: refused, unsupported-if
+split-and-condition-round2-2026-12-23-mix_else_if_chain b: accepted
+split-and-condition-round2-2026-12-23-mix_else_if_last a: accepted
+split-and-condition-round2-2026-12-23-mix_else_if_nested_dangling a: accepted
+split-and-condition-round2-2026-12-23-mix_else_if_then_outer_else a: accepted
+split-and-condition-round2-2026-12-23-mix_exception_filter_near a: accepted
+split-and-condition-round2-2026-12-23-mix_exception_order a: accepted
+split-and-condition-round2-2026-12-23-mix_expr_var_in_first_used_in_lambda_after a: accepted
+split-and-condition-round2-2026-12-23-mix_finally a: accepted
+split-and-condition-round2-2026-12-23-mix_for_no_cond_return a: accepted
+split-and-condition-round2-2026-12-23-mix_goto_into_label_after a: accepted
+split-and-condition-round2-2026-12-23-mix_if_in_cond_lambda a: accepted
+split-and-condition-round2-2026-12-23-mix_if_in_cond_lambda b: accepted
+split-and-condition-round2-2026-12-23-mix_in_filter_lambda a: accepted
+split-and-condition-round2-2026-12-23-mix_indexer_side_effects a: accepted
+split-and-condition-round2-2026-12-23-mix_iterator_yield a: accepted
+split-and-condition-round2-2026-12-23-mix_iterator_yield b: accepted
+split-and-condition-round2-2026-12-23-mix_local_fn_recursive a: accepted
+split-and-condition-round2-2026-12-23-mix_lock_body a: accepted
+split-and-condition-round2-2026-12-23-mix_long_chain a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-mix_null_conditional a: accepted
+split-and-condition-round2-2026-12-23-mix_out_assigned_later_read a: accepted
+split-and-condition-round2-2026-12-23-mix_same_text_twice a: accepted
+split-and-condition-round2-2026-12-23-mix_static_ctor_trigger a: accepted
+split-and-condition-round2-2026-12-23-mix_switch_when_inside a: accepted
+split-and-condition-round2-2026-12-23-mix_switch_when_inside b: accepted
+split-and-condition-round2-2026-12-23-mix_two_attacks_nested a: accepted
+split-and-condition-round2-2026-12-23-mix_two_attacks_nested b: accepted
+split-and-condition-round2-2026-12-23-mix_two_attacks_nested c: accepted
+split-and-condition-round2-2026-12-23-mix_using_decl_before a: accepted
+split-and-condition-round2-2026-12-23-mix_using_in_body_unbraced a: accepted
+split-and-condition-round2-2026-12-23-mix_volatile_property a: accepted
+split-and-condition-round2-2026-12-23-mix_while_true_break a: accepted
+split-and-condition-round2-2026-12-23-odd_body_starts_paren a: accepted
+split-and-condition-round2-2026-12-23-odd_comment_block_in_call_arg a: accepted
+split-and-condition-round2-2026-12-23-odd_comment_in_lambda_operand a: accepted
+split-and-condition-round2-2026-12-23-odd_comment_line_in_call_arg a: accepted
+split-and-condition-round2-2026-12-23-odd_const_conditional a: accepted
+split-and-condition-round2-2026-12-23-odd_const_folded_expr a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_const_in_inner_and a: accepted
+split-and-condition-round2-2026-12-23-odd_const_local a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_const_paren_not a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_default_literal a: accepted
+split-and-condition-round2-2026-12-23-odd_enum_const a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_first_ends_null_forgiving a: accepted
+split-and-condition-round2-2026-12-23-odd_first_is_generic_lt a: accepted
+split-and-condition-round2-2026-12-23-odd_first_is_type_question a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_first_is_type_question b: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_if_after_label_colon_same_line a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_anonymous_method a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_attribute_lambda_arg a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_collection_expr a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_interp_format_after a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_nested_interp a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_object_init a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_query_lambda a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_raw_interp_hole a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_raw_interp_hole_ml a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_regular_interp_hole a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_static_local_fn a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_switch_expr_lambda a: accepted
+split-and-condition-round2-2026-12-23-odd_if_in_verb_interp_hole a: accepted
+split-and-condition-round2-2026-12-23-odd_if_semicolon_body_sameline_next_stmt a: accepted
+split-and-condition-round2-2026-12-23-odd_is_constant_pattern_const a: accepted
+split-and-condition-round2-2026-12-23-odd_is_type_always a: accepted
+split-and-condition-round2-2026-12-23-odd_keyword_identifiers a: accepted
+split-and-condition-round2-2026-12-23-odd_nameof_eq a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-odd_range_index a: accepted
+split-and-condition-round2-2026-12-23-odd_readonly_static a: accepted
+split-and-condition-round2-2026-12-23-odd_typeof_sizeof a: accepted
+split-and-condition-round2-2026-12-23-odd_unreachable_after a: accepted
+split-and-condition-round2-2026-12-23-odd_unreachable_after b: accepted
+split-and-condition-round2-2026-12-23-odd_with_expr a: accepted
+split-and-condition-round2-2026-12-23-op_alias_bool a: accepted
+split-and-condition-round2-2026-12-23-op_await_none a: accepted
+split-and-condition-round2-2026-12-23-op_bitand_bool a: accepted
+split-and-condition-round2-2026-12-23-op_checked a: accepted
+split-and-condition-round2-2026-12-23-op_conv_assign a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_both a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_cond_inner a: accepted
+split-and-condition-round2-2026-12-23-op_conv_eq_result a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_explicit_cast a: accepted
+split-and-condition-round2-2026-12-23-op_conv_first a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_nullcoalesce a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_paren a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_second a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_switch_expr a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_conv_third a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_dyn_call_arg a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_dyn_cast a: accepted
+split-and-condition-round2-2026-12-23-op_dyn_cond a: accepted
+split-and-condition-round2-2026-12-23-op_dyn_eq a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_dyn_first a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_dyn_is a: accepted
+split-and-condition-round2-2026-12-23-op_dyn_member a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_dyn_object_eq a: accepted
+split-and-condition-round2-2026-12-23-op_dyn_second a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_fake_system_boolean a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_generic_bool a: accepted
+split-and-condition-round2-2026-12-23-op_in_out a: accepted
+split-and-condition-round2-2026-12-23-op_lifted_and a: accepted
+split-and-condition-round2-2026-12-23-op_nullable_coalesce a: accepted
+split-and-condition-round2-2026-12-23-op_nullable_eq_true a: accepted
+split-and-condition-round2-2026-12-23-op_nullable_getvalue a: accepted
+split-and-condition-round2-2026-12-23-op_nullable_is a: accepted
+split-and-condition-round2-2026-12-23-op_pointer_deref a: accepted
+split-and-condition-round2-2026-12-23-op_ref_return a: accepted
+split-and-condition-round2-2026-12-23-op_source_system_boolean a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_stackalloc_span a: accepted
+split-and-condition-round2-2026-12-23-op_suppress a: accepted
+split-and-condition-round2-2026-12-23-op_throw_expr a: accepted
+split-and-condition-round2-2026-12-23-op_tuple_eq_user a: accepted
+split-and-condition-round2-2026-12-23-op_user_and a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-op_user_and_mixed3 a: accepted
+split-and-condition-round2-2026-12-23-op_user_not a: refused, unsupported-condition
+split-and-condition-round2-2026-12-23-property_same_name a: refused, variable-scope
+split-and-condition-round2-2026-12-23-str_attr_arg_verb a: accepted
+split-and-condition-round2-2026-12-23-str_char_quote_decoy a: accepted
+split-and-condition-round2-2026-12-23-str_code_nel a: accepted
+split-and-condition-round2-2026-12-23-str_const_local_raw a: accepted
+split-and-condition-round2-2026-12-23-str_default_param_verb a: accepted
+split-and-condition-round2-2026-12-23-str_hole_lambda_verb a: accepted
+split-and-condition-round2-2026-12-23-str_interp_format_brace a: accepted
+split-and-condition-round2-2026-12-23-str_interp_hole_ml_regular a: accepted
+split-and-condition-round2-2026-12-23-str_interp_verb_text_ml a: accepted
+split-and-condition-round2-2026-12-23-str_lambda_body_verb a: accepted
+split-and-condition-round2-2026-12-23-str_nested_raw_in_raw_hole a: accepted
+split-and-condition-round2-2026-12-23-str_nested_verb_in_hole a: accepted
+split-and-condition-round2-2026-12-23-str_nested_verb_in_raw_hole a: accepted
+split-and-condition-round2-2026-12-23-str_operand_raw_first a: accepted
+split-and-condition-round2-2026-12-23-str_operand_verb a: accepted
+split-and-condition-round2-2026-12-23-str_raw_blank_lines a: accepted
+split-and-condition-round2-2026-12-23-str_raw_interp2_ml a: accepted
+split-and-condition-round2-2026-12-23-str_raw_interp_format a: accepted
+split-and-condition-round2-2026-12-23-str_raw_interp_hole_ml a: accepted
+split-and-condition-round2-2026-12-23-str_raw_interp_ml a: accepted
+split-and-condition-round2-2026-12-23-str_raw_many_quotes a: accepted
+split-and-condition-round2-2026-12-23-str_raw_ml a: accepted
+split-and-condition-round2-2026-12-23-str_raw_starts_col0 a: accepted
+split-and-condition-round2-2026-12-23-str_raw_tab_indent a: accepted
+split-and-condition-round2-2026-12-23-str_raw_u8_ml a: accepted
+split-and-condition-round2-2026-12-23-str_raw_ws_only_line a: accepted
+split-and-condition-round2-2026-12-23-str_sameline_block_raw a: accepted
+split-and-condition-round2-2026-12-23-str_sameline_verb a: accepted
+split-and-condition-round2-2026-12-23-str_switch_expr_raw a: accepted
+split-and-condition-round2-2026-12-23-str_two_on_line a: accepted
+split-and-condition-round2-2026-12-23-str_unbraced_raw a: accepted
+split-and-condition-round2-2026-12-23-str_unbraced_verb a: accepted
+split-and-condition-round2-2026-12-23-str_verb_crlf a: accepted
+split-and-condition-round2-2026-12-23-str_verb_in_comment_decoy a: accepted
+split-and-condition-round2-2026-12-23-str_verb_interp_format_ml a: accepted
+split-and-condition-round2-2026-12-23-str_verb_interp_hole_then_text a: accepted
+split-and-condition-round2-2026-12-23-str_verb_interp_text_ml a: accepted
+split-and-condition-round2-2026-12-23-str_verb_ml a: accepted
+split-and-condition-round2-2026-12-23-str_verb_nel a: accepted
+split-and-condition-round2-2026-12-23-str_verb_quote_escape a: accepted
+split-and-condition-round2-2026-12-23-str_verb_starts_line a: accepted
+split-and-condition-round2-2026-12-23-str_verb_u8_ml a: accepted
+split-and-condition-round2-2026-12-23-sw_case_guard a: refused, variable-scope
+split-and-condition-round2-2026-12-23-sw_case_guard_esc a: refused, variable-scope
+split-and-condition-round2-2026-12-23-sw_goto_case_capture a: refused, captured-variable
+split-and-condition-round2-2026-12-23-sw_labeled_section a: refused, variable-scope
+split-and-condition-round2-2026-12-23-sw_later_section a: refused, variable-scope
+split-and-condition-round2-2026-12-23-sw_nested_switch_inner a: refused, variable-scope
+split-and-condition-round2-2026-12-23-top_later_stmt a: refused, variable-scope
+split-and-condition-round2-2026-12-23-top_local_fn_after a: refused, variable-scope
+split-and-condition-round2-2026-12-23-top_only_body a: accepted
+split-and-condition-round2-2026-12-23-top_other_type_same_name a: refused, variable-scope
+split-and-condition-round2-2026-12-23-top_using_static a: refused, variable-scope
+split-and-condition-round2-2026-12-23-type_ctx_first a: accepted
+split-and-condition-round2-2026-12-23-using_alias_name a: refused, variable-scope

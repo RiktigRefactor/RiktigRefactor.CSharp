@@ -803,3 +803,771 @@ chain-exclusive-ifs-2026-12-23-var-kinds-ref m: refused, not-local-variable
 chain-exclusive-ifs-2026-12-23-var-kinds-ref n: refused, not-local-variable
 chain-exclusive-ifs-2026-12-23-var-toplevel a: refused, unsupported-if
 chain-exclusive-ifs-2026-12-23-var-toplevel b: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-cae-anon-method a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-attr-none a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae-base-ctor a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-collection-add a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-ctor a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-debug-assert-like a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-ext-receiver a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-indexer a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-interp-handler a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-lambda a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-localfn a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-multiline a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae-other-param a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae-query a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-attr-self a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae2-delegate a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-dynamic a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae2-ext-block a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-ext-block-receiver a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-func-ptr-like a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae2-generic a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-handler a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-indexer-set a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-interface a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-lambda-default a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae2-named a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-nested-deep a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-operator-arg a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cae2-override a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-params a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-primary-base a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-switch-expr-arm a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-target-new a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cae2-this-ctor a: refused, caller-info
+chain-exclusive-ifs-round2-2026-12-23-cr-bom a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-deep-nesting a: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-eof-toplevel a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-cr-lambda-expr-body-neighbors a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-cr-last-in-block a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-cr-last-in-block b: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a0: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a10: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a11: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a12: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a13: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a14: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a15: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a16: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a17: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a18: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a19: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a1: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a20: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a21: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a22: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a23: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a24: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a25: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a26: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a27: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a28: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a29: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a2: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a3: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a4: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a5: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a6: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a7: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a8: accepted
+chain-exclusive-ifs-round2-2026-12-23-cr-long-chain a9: accepted
+chain-exclusive-ifs-round2-2026-12-23-crlf-plain a: accepted
+chain-exclusive-ifs-round2-2026-12-23-crlf-raw a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-crlf-verbatim a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-dv-field-and-local a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-dv-field-and-local b: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-dv-field-and-local c: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-dv-field-and-local d: accepted
+chain-exclusive-ifs-round2-2026-12-23-enum-alias-using a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-enum-alias-using b: accepted
+chain-exclusive-ifs-round2-2026-12-23-enum-colorcolor a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-enum-if-other-file a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-enum-if-unrelated-file a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-enum-local-const-shadow a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-enum-partial-const-dep a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-enum-partial-const-dep b: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-enum-partial-const-dep c: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-enum-static-prop-lookalike a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-enum-static-prop-lookalike b: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k001-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k002-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k003-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k004-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k005-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k006-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k007-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k008-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k009-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k010-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k011-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k012-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k013-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k014-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k015-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k016-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k017-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k018-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k019-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k020-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k021-enum a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k022-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k023-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k024-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k025-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k026-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k027-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k028-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k029-enum a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k030-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k031-enumn a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k032-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k033-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k034-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k035-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k036-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k037-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k038-enumn a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k039-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k040-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k041-enumn a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k042-enumn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k043-enumu a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k044-enumu a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k045-enumu a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k046-enumsb a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k047-enumsb a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k048-flags a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k049-flags a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k050-flags a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k051-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k052-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k053-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k054-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k055-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k056-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k057-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k058-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k059-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k060-int a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k061-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k062-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k063-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k064-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k065-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k066-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k067-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k068-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k069-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k070-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k071-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k072-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k073-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k074-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k075-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k076-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k077-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k078-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k079-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k080-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k081-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k082-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k083-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k084-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k085-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k086-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k087-int a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k088-int a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k089-int a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k090-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k091-int a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k092-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k093-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k094-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k095-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k096-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k097-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k098-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k099-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k100-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k101-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k102-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k103-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k104-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k105-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k106-intn a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k107-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k108-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k109-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k110-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k111-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k112-intn a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k113-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k114-intn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k115-uint a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k116-uint a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k117-uint a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k118-uint a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k119-uint a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k120-uint a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k121-uint a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k122-uint a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k123-uint a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k124-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k125-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k126-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k127-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k128-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k129-ulong a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k130-long a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k131-long a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k132-long a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k133-long a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k134-long a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k135-long a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k136-long a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k137-long a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k138-long a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k139-byte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k140-byte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k141-byte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k142-byte a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k143-byte a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k144-byte a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k145-byte a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k146-sbyte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k147-sbyte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k148-sbyte a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k149-sbyte a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k150-short a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k151-short a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k152-short a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k153-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k154-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k155-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k156-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k157-char a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k158-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k159-char a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k160-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k161-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k162-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k163-char a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k164-char a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k165-char a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k166-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k167-char a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k168-char a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k169-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k170-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k171-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k172-char a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k173-charn a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k174-charn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k175-charn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k176-charn a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k177-bool a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k178-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k179-bool a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k180-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k181-bool a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k182-bool a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k183-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k184-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k185-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k186-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k187-bool a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k188-booln a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k189-booln a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k190-booln a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k191-booln a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k192-booln a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k193-booln a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k194-booln a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k195-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k196-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k197-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k198-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k199-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k200-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k201-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k202-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k203-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k204-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k205-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k206-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k207-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k208-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k209-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k210-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k211-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k212-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k213-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k214-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k215-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k216-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k217-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k218-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k219-str a: accepted
+chain-exclusive-ifs-round2-2026-12-23-k220-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k221-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k222-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k223-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k224-str a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-k225-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-k226-str a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-pat-captured a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-pat-catch-when a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-pat-generic-out a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-pat-generic-out b: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-pat-in-lambda a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-pat-minimal a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q008-tree-other-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-q009-refret-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q010-refret-lambda a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q011-refret-localfn-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q012-refret-localfn-read a: accepted
+chain-exclusive-ifs-round2-2026-12-23-q013-refret-localfn-in-arg a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q014-refret-localfn-implicit-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q015-refret-lambda-ext-ref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q016-refret-lambda-pattern-ext a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-q017-cross-0 a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-q018-cross-1 a: accepted
+chain-exclusive-ifs-round2-2026-12-23-q019-cross-2 a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-q020-cross-3 a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-q021-cross-4 a: accepted
+chain-exclusive-ifs-round2-2026-12-23-q022-cross-5 a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-q023-cross-6 a: accepted
+chain-exclusive-ifs-round2-2026-12-23-q024-cross-7 a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-field-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-field-assign-first a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-for-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-foreach-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-lambda-fixed a: accepted
+chain-exclusive-ifs-round2-2026-12-23-refmisc-lambda-fixed-read a: accepted
+chain-exclusive-ifs-round2-2026-12-23-refmisc-localfn-addr a: accepted
+chain-exclusive-ifs-round2-2026-12-23-refmisc-out-in-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-ref-reassign-loop a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-refret-prop-like a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-refret-switch a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-refret-via-id a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-scoped-local a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-typed-lambda-in-first a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refmisc-with-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-anon-method a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-block-lambda a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-block-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-in-first-body a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-min-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-nested a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-paren a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-query a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-readonly-lambda a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-readonly-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-ref-local-in-fn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-static-other a: accepted
+chain-exclusive-ifs-round2-2026-12-23-refret-ternary a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-typed-lambda a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-refret-uncalled a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-st-comment-eol a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-elseif-cursor a: refused, no-symbol
+chain-exclusive-ifs-round2-2026-12-23-st-elseif-cursor2 a: refused, no-symbol
+chain-exclusive-ifs-round2-2026-12-23-st-elseif-last-unbraced-if a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-empty-stmt-between a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-first-else a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-first-elseif-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-st-first-elseif-other a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-st-first-elseif-samec a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-st-first-elseif-unbraced-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-brace a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-else-after a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-outer a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-ref a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-second-header a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-if-foo-write a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-inner-if-in-body a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-inner-while-if a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-last-checked-block a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-last-foreach-if a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-last-lock-if-else-missing a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-last-try a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-last-using-if a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-nullable-between a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-outer-do a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-outer-for a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-outer-lock a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-outer-unbraced-else a: refused, no-symbol
+chain-exclusive-ifs-round2-2026-12-23-st-outer-unbraced-if a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-outer-unbraced-while a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-pragma-between a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-st-same-line a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-second-else a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-second-elseif-else a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-st-second-elseif-ne a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-st-second-elseif-other a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-st-second-elseif-samec a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-st-second-nested-in-elseif-else a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-second-unbraced-inner-else a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-switch-section a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-switch-section b: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-three a: accepted
+chain-exclusive-ifs-round2-2026-12-23-st-three b: accepted
+chain-exclusive-ifs-round2-2026-12-23-top-level-global a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-top-level-global b: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-top-level-plain a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-top-level-write a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-var-anon-method-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-async-param a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-async-param b: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-catch-when a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-const-local a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-const-local b: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-discard-name a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-enclosing-lambda a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-enclosing-readonly a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-in a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-prop-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-refreadonly a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-static-captured a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-extblock-val a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-field-keyword a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-for-loop-captured a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-for-loop-incr a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-foreach a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-foreach-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-foreach-refreadonly a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-indexer-in a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-indexer-val a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-iterator-param a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-iterator-param b: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-lambda-implicit-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-lambda-in-param a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-lambda-own-param a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-lambda-ref-param a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-let-variable a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-localfn-refreadonly a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-operator-in a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-out-param a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-out-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-params-span a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-pattern a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-pattern-captured-write a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-var-primary-class a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-primary-init-lambda a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-primary-record-param-in-init a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-primary-struct a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-property a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-range-variable a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-record-prop a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-ref-local-ternary a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-ref-readonly-local a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-scoped-ref a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-setter-value a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-setter-value-write a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-var-static-local a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-this-in-classic a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-this-ref-classic a: refused, not-local-variable
+chain-exclusive-ifs-round2-2026-12-23-var-this-struct-field a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-threadstatic a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-tuple-elem a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-var-unicode-escape a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-var-using-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-verbatim a: accepted
+chain-exclusive-ifs-round2-2026-12-23-var-volatile-field a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w001-lam-out a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w002-lam-deconstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w003-lam-incr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w004-lam-compound a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w005-lam-ref-arg a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w006-lam-read-only a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w007-localfn-after a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w008-localfn-static-shadow a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w009-lam-in-lam a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w010-anon-method a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w011-localfn-in-first-uncalled a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w012-localfn-in-first-called a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w013-lam-in-second-stored a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w014-query-select a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w015-query-let a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w016-query-where-out a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w017-query-orderby a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w018-query-group a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w019-query-join a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w020-query-from2 a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w021-query-read a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w022-query-first-from a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w023-query-into a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w024-lazy a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w025-event a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w026-lam-nullcoalesce a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w027-lam-switch-when a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w028-lam-static-noncapture a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w029-fb-named-arg a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w030-fb-anon-type a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w031-fb-obj-init a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w032-fb-with a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w033-fb-tuple-name a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w034-fb-nested-deconstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w035-fb-deconstruct-swap a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w036-fb-paren-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w037-fb-unsigned-shift a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w038-fb-catch-when a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w039-fb-switch-case-when a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w040-fb-out-discard-then a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w041-fb-interp a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w042-fb-coll-expr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w043-fb-is-pattern-noassign a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w044-fb-foreach-shadow-ok a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w045-fb-ref-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w046-fb-ref-ternary a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w047-fb-span-ctor a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w048-fb-memorymarshal a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w049-fb-pointer a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w050-fb-unsafe-as a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w051-fb-makeref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w052-fb-volatile-write a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w053-fb-nullcond-assign a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w054-fb-lambda-param-attr a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w055-fb-goto-back a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-w056-fb-goto-write-outside a: refused, unsupported-if
+chain-exclusive-ifs-round2-2026-12-23-w057-fb-return a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w058-fb-throw-caught a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w059-pre-ref-local a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w060-pre-ref-local-unused a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w061-pre-ref-readonly a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w062-pre-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w063-pre-rospan-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w064-pre-pointer a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w065-pre-fixed-like a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w066-pre-typedref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w067-pre-refstruct-field a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w068-pre-refstruct-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w069-pre-refstruct-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w070-pre-out-refstruct-ret a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w071-pre-out-refstruct-out a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w072-pre-out-refstruct-refarg a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w073-pre-out-refstruct-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w074-pre-out-refstruct-ext-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w075-pre-out-ref-ret a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w076-pre-out-ref-ret-discard a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w077-pre-out-ctor-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w078-pre-out-ctor-class a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w079-pre-out-delegate-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w080-pre-out-fnptr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w081-pre-out-generic-allows a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w082-pre-out-dynamic a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w083-pre-deconstruct-refstruct a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w084-pre-deconstruct-refstruct-decl a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w085-pre-deconstruct-class a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w086-pre-in-arg-method a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w087-pre-in-implicit a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w088-pre-refreadonly-implicit a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w089-pre-in-implicit-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w090-pre-in-ctor-implicit a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w091-pre-in-target-new a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w092-pre-in-conversion a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w093-pre-in-operator a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w094-pre-in-indexer a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w095-pre-in-ext-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w096-pre-extblock-ref-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w097-pre-extblock-ref-prop a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w098-pre-extblock-in-prop a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w099-fb-extblock-ref-method a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w100-fb-extblock-ref-prop-get a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w101-fb-extblock-ref-prop-set a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w102-fb-extblock-ref-prop-compound a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w103-fb-extblock-ref-prop-pattern a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w104-fb-extblock-ref-prop-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w105-fb-extblock-val-method a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w106-fb-extblock-ref-method-group a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w107-pre-extblock-ref-method-group a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w108-fb-extblock-static-call a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w109-fb-extblock-getprop-static-call a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w110-fb-ext-enum-compound-op a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w111-fb-ext-enum-operator-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w112-fb-ext-enum-operator-unary-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w113-fb-ext-enum-instance-incr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w114-fb-ext-string-operator-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-w115-fb-ext-string-compound-instance a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w116-eq-ext-int-enum a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w117-eq-ext-string-int a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w118-eq-ext-enum-enum a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w119-eq-ext-enum-nullable a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w120-eq-user-String a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w121-eq-user-struct-conv a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w122-eq-user-struct-nullable-conv a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w123-eq-user-class-conv-string a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w124-eq-user-class-null a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w125-eq-object-string a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w126-eq-object-cast a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w127-eq-dynamic a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w128-eq-nint a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w129-eq-double a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w130-eq-decimal a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w131-eq-record a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w132-eq-tuple a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w133-eq-is a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w134-eq-equals a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w135-eq-generic-enum a: accepted
+chain-exclusive-ifs-round2-2026-12-23-w136-eq-framework-enum-alias a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-w137-eq-framework-enum-alias2 a: refused, not-exclusive
+chain-exclusive-ifs-round2-2026-12-23-w138-eq-Enum-base a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-w139-eq-string-char-span a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-x001-dec-span-assign a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x002-dec-span-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x003-dec-span-mixed a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x004-dec-span-pattern a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x005-dec-span-pattern-typed a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x006-dec-span-nested a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x007-dec-span-switch a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x008-dec-out-var-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x009-dec-out-var-discard a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x010-dec-out-refstruct-wrapped a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x011-dec-out-generic-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x012-dec-out-in-second-cond a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x013-dec-out-later-loop a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x014-dec-out-later-loop-ok a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x015-dec-out-await a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x016-dec-out-ext-refstruct-ret a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x017-dec-out-op-like a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x018-dec-out-conditional a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x019-dec-out-nested-call a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x020-dec-out-rospan a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x021-dec-out-typedref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x022-dec-out-ptr-ret a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x023-dec-out-refstruct-implicit-conv a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x024-dec-out-lambda-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x025-dec-out-localfn-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-x026-da-both-assign a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x027-da-return-in-first a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x028-da-doesnotreturn a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x029-da-nullable-flow a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x030-da-string-null-flow a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x031-da-string-null-flow2 a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x032-da-while-true a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x033-da-const-true-pattern a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x034-da-unreachable-after a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x035-da-lambda-capture-scope a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x036-da-var-same-name-both a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x037-da-localfn-same-name-both a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x038-da-label-same-name a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x039-da-out-decl-second-body a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x040-da-pattern-in-second-cond a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-x041-da-pattern-in-second-elseif a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-x042-da-pattern-first-cond a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-x043-da-outvar-second-cond a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-x044-da-second-declares-later-used a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x045-da-stackalloc a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x046-da-using-decl-first a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x047-lp-write-later-in-loop a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x048-lp-continue a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x049-lp-for-header-write a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x050-lp-while-cond-write a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x051-lp-do-while a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x052-lp-goto-before a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x053-lp-switch-goto-case a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x054-lp-finally-write a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x055-lp-try-first-body a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x056-lp-catch-filter-outer a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x057-tv-comment-with-if a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x058-tv-second-multiline-header a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x059-tv-first-paren-heavy a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x060-tv-region-inside-first a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x061-tv-pragma-inside-first a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x062-tv-line-directive-inside a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x063-tv-if-true-inside a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-x064-tv-if-inside-second a: refused, preprocessor-region
+chain-exclusive-ifs-round2-2026-12-23-x065-tv-doc-comment-between a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x066-tv-error-disabled a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x067-tv-define-after a: accepted
+chain-exclusive-ifs-round2-2026-12-23-x068-tv-nullable-directive-inside a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y004-pat-switch-stmt a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y005-pat-switch-expr a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y006-pat-nested a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y007-pat-ext-deconstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y008-pat-wrapped-refstruct a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y009-pat-rospan a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y010-pat-recursive-inner a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y011-pat-benign-class a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y012-pat-benign-span-noalias a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y013-pat-discard-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y014-pat-refstruct-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y015-pat-and-const a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y016-pat-named a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y017-pat-while-loop a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y018-pat-ituple a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y019-pat-tuple-literal a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y020-pat-record a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y021-pat-prop-ref-return a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y022-pat-list a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y023-pat-list-custom-ref-indexer a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y024-pat-foreach-current-ref a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y025-pat-foreach-ref-readonly-current a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y026-pat-foreach-span a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y027-pat-foreach-array a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y028-pat-foreach-deconstruct-out a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y029-pat-using-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y030-pat-fixed a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y031-pat-is-var-ref-local a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y032-pat-is-var-of-ref a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y033-pat-switch-expr-var a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y034-pat-tuple-deconstruct-refs a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y035-pat-out-var-in-pattern-call a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y036-pat-out-typed a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y037-dec-var-k a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y038-dec-mixed-k a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-y039-dec-nested-k a: accepted
+chain-exclusive-ifs-round2-2026-12-23-y040-pat-switch-expr-direct a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z001-conv-fixed-pinnable-ref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z002-conv-fixed-pinnable-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z003-conv-fixed-pinnable-pre a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z004-conv-fixed-pinnable-extblock a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z005-conv-await-ext-ref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z006-conv-await-getawaiter-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z007-conv-spread-ext-enumerator a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z008-conv-foreach-extblock a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z009-conv-foreach-ext-val a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z010-conv-deconstruct-extblock a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z011-conv-positional-extblock a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z012-conv-positional-extblock-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z013-conv-switch-expr-ext a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z014-conv-nullable-cond-access a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z015-conv-nullable-ext-ref a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z016-conv-nullable-member a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z017-conv-paren-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z018-conv-suppress-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z019-conv-arglist a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z020-conv-arglist-val a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z021-conv-handler-implicit-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z022-conv-handler-hole-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z023-conv-handler-receiver a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z024-conv-collection-params-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z025-conv-collection-expr-span a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z026-conv-string-span a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z027-conv-ref-field-of-tuple a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z028-conv-in-user-conv a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z029-conv-in-user-op-pre a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z030-conv-in-compound-instance a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z031-conv-in-index a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z032-conv-in-index-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z033-conv-in-ctor-attr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z034-conv-in-base-new a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z035-conv-in-delegate a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z036-conv-in-fnptr a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z037-conv-in-localfn a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z038-conv-in-add-init a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z039-conv-in-coll-expr-add a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z040-conv-in-dynamic-arg a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z041-conv-in-params-in a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z042-conv-in-named-arg a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z043-conv-refreadonly-implicit-fb a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z044-conv-in-attr-ctor-this a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z045-conv-in-query-ext a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z046-conv-in-using-dispose a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z047-conv-in-binary-ext-op-int-enum a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z048-conv-in-unary-ext a: refused, variable-may-change
+chain-exclusive-ifs-round2-2026-12-23-z049-conv-in-cond-with-ext-eq a: refused, unsupported-condition
+chain-exclusive-ifs-round2-2026-12-23-z050-cr-empty-bodies a: accepted
+chain-exclusive-ifs-round2-2026-12-23-z051-cr-second-empty-stmt a: accepted

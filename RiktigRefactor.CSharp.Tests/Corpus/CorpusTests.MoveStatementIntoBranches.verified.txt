@@ -643,3 +643,356 @@ move-statement-into-branches-2026-12-23-triv-tabs a: accepted
 move-statement-into-branches-2026-12-23-triv-verbatim a: accepted
 move-statement-into-branches-2026-12-23-triv-verbatim-interp a: accepted
 move-statement-into-branches-2026-12-23-type-param-static-abstract a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-cae-await-extension a: accepted
+move-statement-into-branches-round2-2026-12-23-cae-base-attribute-local a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-collection-expression a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-collection-init-add a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-deconstruct-extension a: accepted
+move-statement-into-branches-round2-2026-12-23-cae-dict-init-foreach a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-dict-init-foreach b: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-extension-block a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-handler-hole a: accepted
+move-statement-into-branches-round2-2026-12-23-cae-indexer-ctor a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-indexer-ctor b: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-indexer-ctor c: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-library-multiline a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-null-conditional-indexer a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-odd-spacing a: accepted
+move-statement-into-branches-round2-2026-12-23-cae-odd-spacing b: accepted
+move-statement-into-branches-round2-2026-12-23-cae-one-copy-lambda a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-params-and-named a: refused, caller-info
+move-statement-into-branches-round2-2026-12-23-cae-raw-handler a: accepted
+move-statement-into-branches-round2-2026-12-23-cae-using-pattern-dispose a: accepted
+move-statement-into-branches-round2-2026-12-23-caller-option-sanity b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-deep-nest j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-else-returns j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-goto-label j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-locals-closure j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-lock-using j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-nested-all-leave j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-plain j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-switch-for j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-then-throws j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-try-shapes j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-while-true-break j: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside a: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside b: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside c: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside d: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside e: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside f: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside g: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside h: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside i: accepted
+move-statement-into-branches-round2-2026-12-23-combo-iter-yield-inside j: accepted
+move-statement-into-branches-round2-2026-12-23-directives-conditional-define a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-conditional-define b: accepted
+move-statement-into-branches-round2-2026-12-23-directives-conditional-undef a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-define-undef a: accepted
+move-statement-into-branches-round2-2026-12-23-directives-define-undef b: accepted
+move-statement-into-branches-round2-2026-12-23-directives-error-directive-elsewhere a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-many-symbols a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around b: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around c: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around d: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around e: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around f: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around g: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around h: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around i: accepted
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around j: accepted
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around k: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-config-around l: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-member-shapes a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-member-shapes b: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-other-member-shapes c: accepted
+move-statement-into-branches-round2-2026-12-23-directives-symbol-elsewhere-in-method a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-symbol-elsewhere-in-method b: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-unparsable-other-config a: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-unparsable-other-config b: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-directives-unparsable-other-config c: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-discard-deconstruct-local a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-discard-local-closure a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-discard-local-conversion a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-discard-out-local a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-dispose-variants a: refused, disposal-would-move
+move-statement-into-branches-round2-2026-12-23-dispose-variants b: refused, disposal-would-move
+move-statement-into-branches-round2-2026-12-23-dispose-variants c: accepted
+move-statement-into-branches-round2-2026-12-23-dispose-variants d: accepted
+move-statement-into-branches-round2-2026-12-23-dispose-variants e: refused, disposal-would-move
+move-statement-into-branches-round2-2026-12-23-dispose-variants f: accepted
+move-statement-into-branches-round2-2026-12-23-dispose-variants g: refused, disposal-would-move
+move-statement-into-branches-round2-2026-12-23-dynamic-local-delegate a: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-dynamic-local-function a: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-dynamic-member-local a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs a: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs b: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs c: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs d: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs e: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs f: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs g: accepted
+move-statement-into-branches-round2-2026-12-23-flow-nullable-assignment-refs h: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 a: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 b: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 c: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 d: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 e: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 f: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 g: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 h: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 i: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 j: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 k: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 l: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 m: refused, declaration-escapes
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-1 n: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 a: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 b: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 c: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 d: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 e: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 f: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 g: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 h: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 i: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 j: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 k: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-exotic-2 l: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps a: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps b: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-kinds-jumps c: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps d: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps e: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps f: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps g: accepted
+move-statement-into-branches-round2-2026-12-23-kinds-jumps h: accepted
+move-statement-into-branches-round2-2026-12-23-layout-comments-in-branch a: accepted
+move-statement-into-branches-round2-2026-12-23-layout-comments-in-branch b: accepted
+move-statement-into-branches-round2-2026-12-23-layout-comments-in-branch c: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-comments-in-branch d: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-comments-in-branch e: accepted
+move-statement-into-branches-round2-2026-12-23-layout-same-line a: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line b: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line c: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line d: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line e: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line f: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line g: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-same-line h: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 a: accepted
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 b: refused, unsupported-layout
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 c: accepted
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 d: accepted
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 e: accepted
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 f: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-layout-shapes-2 g: accepted
+move-statement-into-branches-round2-2026-12-23-methodgroup-identity a: accepted
+move-statement-into-branches-round2-2026-12-23-methodgroup-identity b: accepted
+move-statement-into-branches-round2-2026-12-23-methodgroup-identity c: accepted
+move-statement-into-branches-round2-2026-12-23-methodgroup-identity-generic a: accepted
+move-statement-into-branches-round2-2026-12-23-methodgroup-identity-generic b: accepted
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels b: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels c: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels d: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels e: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-misc-header-vars-labels f: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-mixed-endings-tabs-bom a: accepted
+move-statement-into-branches-round2-2026-12-23-mixed-endings-tabs-bom b: accepted
+move-statement-into-branches-round2-2026-12-23-nameof-local-delegate a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-nameof-local-function a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-color-color a: accepted
+move-statement-into-branches-round2-2026-12-23-names-color-color b: accepted
+move-statement-into-branches-round2-2026-12-23-names-color-color c: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-color-color d: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-names-escapes-keywords a: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-escapes-keywords b: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-escapes-keywords c: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-escapes-keywords d: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-escapes-keywords e: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-local-function-groups a: refused, would-introduce-errors
+move-statement-into-branches-round2-2026-12-23-names-local-function-groups b: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-names-local-function-groups c: refused, unsupported-construct
+move-statement-into-branches-round2-2026-12-23-names-local-function-groups d: accepted
+move-statement-into-branches-round2-2026-12-23-names-local-function-groups e: accepted
+move-statement-into-branches-round2-2026-12-23-names-pattern-header a: accepted
+move-statement-into-branches-round2-2026-12-23-names-pattern-header b: refused, would-introduce-errors
+move-statement-into-branches-round2-2026-12-23-names-pattern-header c: accepted
+move-statement-into-branches-round2-2026-12-23-names-pattern-header d: refused, would-introduce-errors
+move-statement-into-branches-round2-2026-12-23-names-pattern-header e: accepted
+move-statement-into-branches-round2-2026-12-23-names-pattern-header f: accepted
+move-statement-into-branches-round2-2026-12-23-noncaller-option-doesnt-unlock a: refused, method-identity-observable
+move-statement-into-branches-round2-2026-12-23-noncaller-option-doesnt-unlock b: refused, disposal-would-move
+move-statement-into-branches-round2-2026-12-23-noncaller-option-doesnt-unlock c: refused, binding-would-change
+move-statement-into-branches-round2-2026-12-23-noncaller-option-doesnt-unlock d: refused, declaration-escapes
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas a: accepted
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas b: accepted
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas c: accepted
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas d: accepted
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas e: accepted
+move-statement-into-branches-round2-2026-12-23-one-copy-lambdas f: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic a: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic b: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic c: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic d: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic e: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic f: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic g: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic h: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic i: accepted
+move-statement-into-branches-round2-2026-12-23-places-exotic j: accepted
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives a: accepted
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives b: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives c: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives d: accepted
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives e: accepted
+move-statement-into-branches-round2-2026-12-23-pragma-region-nullable-directives f: refused, preprocessor-region
+move-statement-into-branches-round2-2026-12-23-raw-string-dedent a: accepted
+move-statement-into-branches-round2-2026-12-23-raw-string-dedent b: accepted
+move-statement-into-branches-round2-2026-12-23-raw-string-dedent c: accepted
+move-statement-into-branches-round2-2026-12-23-raw-string-dedent d: accepted
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions a: accepted
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions b: accepted
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions c: accepted
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions d: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions e: accepted
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions f: refused, method-identity-observable
+move-statement-into-branches-round2-2026-12-23-reach-const-conditions g: refused, method-identity-observable
+move-statement-into-branches-round2-2026-12-23-reach-iterators-async a: accepted
+move-statement-into-branches-round2-2026-12-23-reach-iterators-async b: accepted
+move-statement-into-branches-round2-2026-12-23-reach-iterators-async c: accepted
+move-statement-into-branches-round2-2026-12-23-reach-iterators-async d: accepted
+move-statement-into-branches-round2-2026-12-23-reach-iterators-async e: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops a: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops b: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops c: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops d: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops e: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops f: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops g: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops h: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops i: accepted
+move-statement-into-branches-round2-2026-12-23-reach-loops j: accepted
+move-statement-into-branches-round2-2026-12-23-shape-dangling-inner-if a: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-dangling-inner-if b: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-shape-dangling-inner-if c: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock a: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock b: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock c: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock d: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock e: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-nonblock f: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-while-if a: refused, unsupported-if
+move-statement-into-branches-round2-2026-12-23-shape-else-while-if b: accepted
+move-statement-into-branches-round2-2026-12-23-text-unicode-tricky-tokens a: accepted
+move-statement-into-branches-round2-2026-12-23-text-unicode-tricky-tokens b: accepted
+move-statement-into-branches-round2-2026-12-23-text-unicode-tricky-tokens c: accepted
+move-statement-into-branches-round2-2026-12-23-text-unicode-tricky-tokens d: accepted
+move-statement-into-branches-round2-2026-12-23-text-unicode-tricky-tokens e: refused, declaration-escapes
+move-statement-into-branches-round2-2026-12-23-toplevel-statements a: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-toplevel-statements b: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-toplevel-statements c: refused, no-symbol
+move-statement-into-branches-round2-2026-12-23-unicode-line-separators a: accepted
+move-statement-into-branches-round2-2026-12-23-unicode-line-separators b: accepted
+move-statement-into-branches-round2-2026-12-23-unicode-line-separators c: accepted

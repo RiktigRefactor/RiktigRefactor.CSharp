@@ -534,7 +534,7 @@ join-nested-ifs-2026-12-23-layout-cr-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-cr-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-cr-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-cr-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-cr-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-cr-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a11: accepted
@@ -544,7 +544,7 @@ join-nested-ifs-2026-12-23-layout-cr-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-cr-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-cr-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-cr-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-cr-2 a21: accepted
@@ -567,12 +567,12 @@ join-nested-ifs-2026-12-23-layout-cr-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-cr-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-cr-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-cr-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-cr-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-cr-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-cr-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-cr-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-cr-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-cr-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-cr-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-cr-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-cr-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-cr-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-cr-4 a49: accepted
@@ -594,7 +594,7 @@ join-nested-ifs-2026-12-23-layout-crlf-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-crlf-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-crlf-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-crlf-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-crlf-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-crlf-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a11: accepted
@@ -604,7 +604,7 @@ join-nested-ifs-2026-12-23-layout-crlf-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-crlf-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-crlf-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-crlf-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-crlf-2 a21: accepted
@@ -627,12 +627,12 @@ join-nested-ifs-2026-12-23-layout-crlf-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-crlf-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-crlf-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-crlf-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-crlf-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-crlf-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-crlf-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-crlf-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-crlf-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-crlf-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-crlf-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-crlf-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-crlf-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-crlf-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-crlf-4 a49: accepted
@@ -654,7 +654,7 @@ join-nested-ifs-2026-12-23-layout-lf-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-lf-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-lf-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-lf-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-lf-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-lf-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a11: accepted
@@ -664,7 +664,7 @@ join-nested-ifs-2026-12-23-layout-lf-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-lf-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-lf-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-lf-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-lf-2 a21: accepted
@@ -687,12 +687,12 @@ join-nested-ifs-2026-12-23-layout-lf-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-lf-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-lf-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-lf-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-lf-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-lf-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-lf-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-lf-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-lf-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-lf-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-lf-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-lf-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-lf-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-lf-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-lf-4 a49: accepted
@@ -714,7 +714,7 @@ join-nested-ifs-2026-12-23-layout-ls-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-ls-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-ls-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-ls-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-ls-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-ls-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a11: accepted
@@ -724,7 +724,7 @@ join-nested-ifs-2026-12-23-layout-ls-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-ls-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-ls-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-ls-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-ls-2 a21: accepted
@@ -747,12 +747,12 @@ join-nested-ifs-2026-12-23-layout-ls-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-ls-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-ls-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-ls-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-ls-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ls-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ls-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ls-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ls-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ls-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ls-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-ls-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-ls-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-ls-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-ls-4 a49: accepted
@@ -774,7 +774,7 @@ join-nested-ifs-2026-12-23-layout-mixed-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-mixed-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-mixed-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-mixed-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-mixed-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-mixed-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a11: accepted
@@ -784,7 +784,7 @@ join-nested-ifs-2026-12-23-layout-mixed-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-mixed-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-mixed-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-mixed-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-mixed-2 a21: accepted
@@ -807,12 +807,12 @@ join-nested-ifs-2026-12-23-layout-mixed-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-mixed-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-mixed-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-mixed-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-mixed-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-mixed-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-mixed-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-mixed-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-mixed-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-mixed-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-mixed-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-mixed-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-mixed-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-mixed-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-mixed-4 a49: accepted
@@ -834,7 +834,7 @@ join-nested-ifs-2026-12-23-layout-nel-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-nel-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-nel-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-nel-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-nel-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-nel-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a11: accepted
@@ -844,7 +844,7 @@ join-nested-ifs-2026-12-23-layout-nel-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-nel-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-nel-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-nel-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-nel-2 a21: accepted
@@ -867,12 +867,12 @@ join-nested-ifs-2026-12-23-layout-nel-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-nel-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-nel-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-nel-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-nel-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-nel-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-nel-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-nel-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-nel-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-nel-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-nel-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-nel-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-nel-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-nel-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-nel-4 a49: accepted
@@ -894,7 +894,7 @@ join-nested-ifs-2026-12-23-layout-ps-0 a4: accepted
 join-nested-ifs-2026-12-23-layout-ps-0 a5: accepted
 join-nested-ifs-2026-12-23-layout-ps-0 a6: accepted
 join-nested-ifs-2026-12-23-layout-ps-0 a7: accepted
-join-nested-ifs-2026-12-23-layout-ps-0 a8: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-0 a8: accepted
 join-nested-ifs-2026-12-23-layout-ps-0 a9: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a10: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a11: accepted
@@ -904,7 +904,7 @@ join-nested-ifs-2026-12-23-layout-ps-1 a14: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a15: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a16: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a17: accepted
-join-nested-ifs-2026-12-23-layout-ps-1 a18: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-1 a18: accepted
 join-nested-ifs-2026-12-23-layout-ps-1 a19: accepted
 join-nested-ifs-2026-12-23-layout-ps-2 a20: accepted
 join-nested-ifs-2026-12-23-layout-ps-2 a21: accepted
@@ -927,12 +927,12 @@ join-nested-ifs-2026-12-23-layout-ps-3 a37: accepted
 join-nested-ifs-2026-12-23-layout-ps-3 a38: accepted
 join-nested-ifs-2026-12-23-layout-ps-3 a39: accepted
 join-nested-ifs-2026-12-23-layout-ps-4 a40: accepted
-join-nested-ifs-2026-12-23-layout-ps-4 a41: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ps-4 a42: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ps-4 a43: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ps-4 a44: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ps-4 a45: refused, comment-would-be-lost
-join-nested-ifs-2026-12-23-layout-ps-4 a46: refused, comment-would-be-lost
+join-nested-ifs-2026-12-23-layout-ps-4 a41: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a42: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a43: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a44: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a45: accepted
+join-nested-ifs-2026-12-23-layout-ps-4 a46: accepted
 join-nested-ifs-2026-12-23-layout-ps-4 a47: accepted
 join-nested-ifs-2026-12-23-layout-ps-4 a48: accepted
 join-nested-ifs-2026-12-23-layout-ps-4 a49: accepted
@@ -1634,3 +1634,1410 @@ join-nested-ifs-2026-12-23-toplevel-eof-nonewline a: accepted
 join-nested-ifs-2026-12-23-toplevel-partial-program a: accepted
 join-nested-ifs-2026-12-23-toplevel-partial-program-otherfile a: accepted
 join-nested-ifs-2026-12-23-unicode-line a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_collexpr a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_collexpr b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_collexpr self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_collinit a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_collinit b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_collinit self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_comment a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_comment b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_comment c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_comment self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_condaccess a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_condaccess b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_condaccess self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_ctor a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_ctor b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_ctor c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_ctor self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_explicit a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_explicit b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_explicit c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_explicit self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_ext14 a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_ext14 b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_ext14 self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_extrecv a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_extrecv b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_extrecv self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_foreach a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_foreach b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_foreach self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_hole a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_hole b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_hole c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_hole self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeraw a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeraw b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeraw c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeraw self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeverb a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeverb b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeverb c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_holeverb self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_idxcompound a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxcompound b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxcompound self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_idxget a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxget b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxget self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_idxset a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxset b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_idxset self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_lambdabody a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_lambdabody b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_lambdabody self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_local a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_local b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_local self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_nested a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_nested b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_nested self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_objinitidx a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_objinitidx b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_objinitidx self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_params a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_params b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_params self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_query a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_query b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_query self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_rawstr a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_rawstr b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_rawstr c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_rawstr self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_tabs a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_tabs b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_tabs c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_tabs self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_thisarg a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_thisarg b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_thisarg c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_thisarg self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_verbstr a: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_verbstr b: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_verbstr c: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_verbstr self: accepted
+join-nested-ifs-round2-2026-12-23-cae_body_where a: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_where b: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_body_where self: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_before v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_before v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_before v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_cond_var v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_cond_var v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_cond_var v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_ident v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_ident v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_astral_ident v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_body_cond_chain v0: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_cond_body_cond_chain v1: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_cond_body_cond_chain v2: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_cond_body_single_line_cae v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_body_single_line_cae v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_body_single_line_cae v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_both_ml v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_both_ml v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_both_ml v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_combining_before v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_combining_before v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_combining_before v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_cond_firstline v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_cond_firstline v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_cond_firstline v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_lambda v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_lambda v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_lambda v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml_tab v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml_tab v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_ml_tab v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_or_wrapped v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_or_wrapped v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_or_wrapped v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_pattern_var v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_pattern_var v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_pattern_var v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_verb v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_verb v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_inner_verb v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_long_line v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_long_line v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_long_line v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_outer_ml v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_outer_ml v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_outer_ml v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_tab_before v0: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_tab_before v1: accepted
+join-nested-ifs-round2-2026-12-23-cae_cond_tab_before v2: accepted
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda basector: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda collexpr: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda collinit: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda ctor: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda ctornew: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda ext14: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda extrecv: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda foreach: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda hole: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda idxget: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda idxset: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda lamdef: accepted
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda localfn: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda named: accepted
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda objinit: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda query: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda querywhere: refused, caller-info
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda two1: accepted
+join-nested-ifs-round2-2026-12-23-cae_implicit_lambda two2: refused, caller-info
+join-nested-ifs-round2-2026-12-23-conds_0 andassign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 andassign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 andassign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 andassign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 andassign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assignprop_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assignprop_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assignprop_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assignprop_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 assignprop_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cast_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cast_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cast_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cast_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cast_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal2_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal2_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal2_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal2_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal2_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coal_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalassign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalassign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalassign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalassign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalassign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalthrow_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalthrow_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalthrow_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalthrow_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 coalthrow_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cond_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cond_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cond_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cond_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 cond_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 condnest_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 condnest_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 condnest_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 condnest_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 condnest_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isnotand_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isnotand_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isnotand_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isnotand_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isnotand_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isor_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isor_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isor_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isor_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isor_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isrel_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isrel_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isrel_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isrel_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isrel_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isvar_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isvar_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isvar_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isvar_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 isvar_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 or_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 or_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 or_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 or_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 or_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orand_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orand_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orand_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orand_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orand_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orassign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orassign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orassign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orassign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 orassign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 switch_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 switch_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 switch_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 switch_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 switch_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 xorassign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 xorassign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 xorassign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 xorassign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_0 xorassign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and3_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and3_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and3_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and3_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and3_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 and_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andparen_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andparen_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andparen_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andparen_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andparen_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andright_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andright_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andright_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andright_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 andright_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 astype_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 astype_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 astype_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 astype_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 astype_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 await_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 await_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 await_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 await_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 await_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 awaitcfg_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 awaitcfg_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 awaitcfg_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 awaitcfg_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 awaitcfg_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitand_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitand_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitand_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitand_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitand_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitor_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitor_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitor_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitor_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 bitor_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 eq_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 eq_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 eq_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 eq_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 eq_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 isnullable_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 isnullable_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 isnullable_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 isnullable_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 isnullable_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 istype_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 istype_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 istype_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 istype_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 istype_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambda_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambda_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambda_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambda_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambda_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambdablock_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambdablock_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambdablock_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambdablock_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 lambdablock_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 neq_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 neq_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 neq_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 neq_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 neq_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 not_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 not_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 not_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 not_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 not_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 paren_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 paren_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 paren_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 paren_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 paren_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 parenor_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 parenor_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 parenor_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 parenor_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 parenor_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 xor_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 xor_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 xor_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 xor_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_1 xor_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 checked_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 checked_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 checked_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 checked_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 checked_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumalias_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumalias_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumalias_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumalias_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumalias_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumis_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumis_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumis_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumis_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 enumis_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 gt_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 gt_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 gt_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 gt_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 gt_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 index_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 index_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 index_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 index_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 index_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 isgeneric_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 isgeneric_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 isgeneric_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 isgeneric_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 isgeneric_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 lt_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 lt_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 lt_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 lt_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 lt_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 ltgeneric_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 ltgeneric_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 ltgeneric_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 ltgeneric_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 ltgeneric_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond2_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond2_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond2_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond2_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond2_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 nullcond_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 prop_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 prop_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 prop_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 prop_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 prop_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond2_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond2_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond2_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond2_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond2_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refcond_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refret_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refret_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refret_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refret_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 refret_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 stackalloc_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 stackalloc_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 stackalloc_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 stackalloc_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 stackalloc_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 throwing_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 throwing_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 throwing_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 throwing_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 throwing_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 tupleeq_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 tupleeq_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 tupleeq_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 tupleeq_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 tupleeq_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 vol_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 vol_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 vol_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 vol_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 vol_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 with_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 with_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 with_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 with_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_2 with_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 anon_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 anon_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 anon_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 anon_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 anon_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 coll_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 coll_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 coll_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 coll_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 coll_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 comment_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 comment_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 comment_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 comment_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 comment_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 condaccessassign_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 condaccessassign_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 condaccessassign_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 condaccessassign_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 condaccessassign_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 default_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 default_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 default_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 default_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 default_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 delegatecall_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 delegatecall_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 delegatecall_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 delegatecall_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 delegatecall_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 dictinit_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 dictinit_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 dictinit_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 dictinit_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 dictinit_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 interp_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 interp_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 interp_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 interp_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 interp_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 isnull_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 isnull_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 isnull_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 isnull_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 isnull_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 outvar_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 outvar_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 outvar_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 outvar_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 outvar_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 pointer_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 pointer_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 pointer_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 pointer_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 pointer_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 query_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 query_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 query_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 query_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 query_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 queryraw_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 queryraw_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 queryraw_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 queryraw_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 queryraw_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 range_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 range_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 range_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 range_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 range_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 sizeof_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 sizeof_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 sizeof_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 sizeof_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 sizeof_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 suppress_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 suppress_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 suppress_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 suppress_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 suppress_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 typeof_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 typeof_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 typeof_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 typeof_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 typeof_o: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 unary_b: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 unary_f: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 unary_g: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 unary_i: accepted
+join-nested-ifs-round2-2026-12-23-conds_3 unary_o: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members anon: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members async: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members asynciter: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members catch: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members cctor: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members checked: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members conv: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members ctor: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members dim: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members do: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members elseblock: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members evadd: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members evremove: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members ext14: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members ext14prop: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members extm: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members fieldinit: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members finally: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members fixed: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members foreach: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members generic: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members indexer: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members indexerset: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members iter: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members localfn: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members lock: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members op: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members partial: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members primparam2: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members primparam: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-ctx_members propinit: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members querylam: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members recprop: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members staticabstract: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members staticlam: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members staticlocalfn: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members structctor: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members switcharm: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members switchblock: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members try: accepted
+join-nested-ifs-round2-2026-12-23-ctx_members unsafe: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-ctx_members using: accepted
+join-nested-ifs-round2-2026-12-23-directive2_brace_enclosing_differs a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive2_braces_bal a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_braces_bal2 a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_braces_far a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_comment_else a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_comment_scope a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive2_define_trick a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive2_else_in_true_else a: accepted
+join-nested-ifs-round2-2026-12-23-directive2_far_else_syms a: accepted
+join-nested-ifs-round2-2026-12-23-directive2_label_far a: accepted
+join-nested-ifs-round2-2026-12-23-directive2_loop_foo_wraps a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_many_braces a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_many_else a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_many_nested_else a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_many_scope a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_outer_if_foo_wraps a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive2_scope_in_false_elif a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive2_verb_scope a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive_before_if a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_before_if_else a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_before_lambda_cae a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_before_while a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_after_stmt_region a: accepted
+join-nested-ifs-round2-2026-12-23-directive_else_complex a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_debug a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_elif a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_else a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_else_keyword_split a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_foo a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_line a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_nested a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_net a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_region_pragma a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_release a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_else_two a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_before a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_braces a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_braces2 a: accepted
+join-nested-ifs-round2-2026-12-23-directive_scope_capture_goto a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_decl a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_elif a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive_scope_escaped a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive_scope_foo a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-directive_scope_goto a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_lambda_param a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_method_other_config a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-directive_scope_switch a: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-fakebool_Boolean a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_Boolean b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_Boolean c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_alias a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_alias b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_alias c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_at a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_at b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_at c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_generic a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_generic b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_ns a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_ns b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fakebool_ns c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-fmtchar_shy a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-fmtchar_shy b: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-fmtchar_zwj a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-fmtchar_zwj b: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-fmtchar_zwnj a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-fmtchar_zwnj b: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-generic_bool a: accepted
+join-nested-ifs-round2-2026-12-23-generic_bool b: accepted
+join-nested-ifs-round2-2026-12-23-generic_bool c: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures anon: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures async: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures boxed: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures defarg: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures exprtree: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures incond: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures iter: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures lambda: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures linqmeth: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures locfn: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures methodgroup: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures nestedlam: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures none: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures query: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures staticlam: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures structcopy: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures switchlam: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-goto_captures tostr: accepted
+join-nested-ifs-round2-2026-12-23-goto_captures writecap: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-kw_allows a: accepted
+join-nested-ifs-round2-2026-12-23-kw_allows b: accepted
+join-nested-ifs-round2-2026-12-23-kw_allows c: accepted
+join-nested-ifs-round2-2026-12-23-kw_and a: accepted
+join-nested-ifs-round2-2026-12-23-kw_and b: accepted
+join-nested-ifs-round2-2026-12-23-kw_and c: accepted
+join-nested-ifs-round2-2026-12-23-kw_args a: accepted
+join-nested-ifs-round2-2026-12-23-kw_args b: accepted
+join-nested-ifs-round2-2026-12-23-kw_args c: accepted
+join-nested-ifs-round2-2026-12-23-kw_async a: accepted
+join-nested-ifs-round2-2026-12-23-kw_async b: accepted
+join-nested-ifs-round2-2026-12-23-kw_async c: accepted
+join-nested-ifs-round2-2026-12-23-kw_await a: accepted
+join-nested-ifs-round2-2026-12-23-kw_await b: accepted
+join-nested-ifs-round2-2026-12-23-kw_await c: accepted
+join-nested-ifs-round2-2026-12-23-kw_dynamic a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_dynamic b: accepted
+join-nested-ifs-round2-2026-12-23-kw_dynamic c: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_extension a: accepted
+join-nested-ifs-round2-2026-12-23-kw_extension b: accepted
+join-nested-ifs-round2-2026-12-23-kw_extension c: accepted
+join-nested-ifs-round2-2026-12-23-kw_field a: accepted
+join-nested-ifs-round2-2026-12-23-kw_field b: accepted
+join-nested-ifs-round2-2026-12-23-kw_field c: accepted
+join-nested-ifs-round2-2026-12-23-kw_field_accessor a: accepted
+join-nested-ifs-round2-2026-12-23-kw_field_accessor b: accepted
+join-nested-ifs-round2-2026-12-23-kw_file a: accepted
+join-nested-ifs-round2-2026-12-23-kw_file b: accepted
+join-nested-ifs-round2-2026-12-23-kw_file c: accepted
+join-nested-ifs-round2-2026-12-23-kw_from a: accepted
+join-nested-ifs-round2-2026-12-23-kw_from b: accepted
+join-nested-ifs-round2-2026-12-23-kw_from c: accepted
+join-nested-ifs-round2-2026-12-23-kw_get a: accepted
+join-nested-ifs-round2-2026-12-23-kw_get b: accepted
+join-nested-ifs-round2-2026-12-23-kw_get c: accepted
+join-nested-ifs-round2-2026-12-23-kw_global a: accepted
+join-nested-ifs-round2-2026-12-23-kw_global b: accepted
+join-nested-ifs-round2-2026-12-23-kw_global c: accepted
+join-nested-ifs-round2-2026-12-23-kw_init a: accepted
+join-nested-ifs-round2-2026-12-23-kw_init b: accepted
+join-nested-ifs-round2-2026-12-23-kw_init c: accepted
+join-nested-ifs-round2-2026-12-23-kw_into a: accepted
+join-nested-ifs-round2-2026-12-23-kw_into b: accepted
+join-nested-ifs-round2-2026-12-23-kw_into c: accepted
+join-nested-ifs-round2-2026-12-23-kw_it a: accepted
+join-nested-ifs-round2-2026-12-23-kw_it b: accepted
+join-nested-ifs-round2-2026-12-23-kw_it c: accepted
+join-nested-ifs-round2-2026-12-23-kw_let a: accepted
+join-nested-ifs-round2-2026-12-23-kw_let b: accepted
+join-nested-ifs-round2-2026-12-23-kw_let c: accepted
+join-nested-ifs-round2-2026-12-23-kw_managed a: accepted
+join-nested-ifs-round2-2026-12-23-kw_managed b: accepted
+join-nested-ifs-round2-2026-12-23-kw_managed c: accepted
+join-nested-ifs-round2-2026-12-23-kw_nameof a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_nameof b: accepted
+join-nested-ifs-round2-2026-12-23-kw_nameof c: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_nint a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_nint b: accepted
+join-nested-ifs-round2-2026-12-23-kw_nint c: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_not a: accepted
+join-nested-ifs-round2-2026-12-23-kw_not b: accepted
+join-nested-ifs-round2-2026-12-23-kw_not c: accepted
+join-nested-ifs-round2-2026-12-23-kw_notnull a: accepted
+join-nested-ifs-round2-2026-12-23-kw_notnull b: accepted
+join-nested-ifs-round2-2026-12-23-kw_notnull c: accepted
+join-nested-ifs-round2-2026-12-23-kw_on a: accepted
+join-nested-ifs-round2-2026-12-23-kw_on b: accepted
+join-nested-ifs-round2-2026-12-23-kw_on c: accepted
+join-nested-ifs-round2-2026-12-23-kw_or a: accepted
+join-nested-ifs-round2-2026-12-23-kw_or b: accepted
+join-nested-ifs-round2-2026-12-23-kw_or c: accepted
+join-nested-ifs-round2-2026-12-23-kw_partial a: accepted
+join-nested-ifs-round2-2026-12-23-kw_partial b: accepted
+join-nested-ifs-round2-2026-12-23-kw_partial c: accepted
+join-nested-ifs-round2-2026-12-23-kw_record a: accepted
+join-nested-ifs-round2-2026-12-23-kw_record b: accepted
+join-nested-ifs-round2-2026-12-23-kw_record c: accepted
+join-nested-ifs-round2-2026-12-23-kw_required a: accepted
+join-nested-ifs-round2-2026-12-23-kw_required b: accepted
+join-nested-ifs-round2-2026-12-23-kw_required c: accepted
+join-nested-ifs-round2-2026-12-23-kw_scoped a: accepted
+join-nested-ifs-round2-2026-12-23-kw_scoped b: accepted
+join-nested-ifs-round2-2026-12-23-kw_scoped c: accepted
+join-nested-ifs-round2-2026-12-23-kw_select a: accepted
+join-nested-ifs-round2-2026-12-23-kw_select b: accepted
+join-nested-ifs-round2-2026-12-23-kw_select c: accepted
+join-nested-ifs-round2-2026-12-23-kw_set a: accepted
+join-nested-ifs-round2-2026-12-23-kw_set b: accepted
+join-nested-ifs-round2-2026-12-23-kw_set c: accepted
+join-nested-ifs-round2-2026-12-23-kw_unmanaged a: accepted
+join-nested-ifs-round2-2026-12-23-kw_unmanaged b: accepted
+join-nested-ifs-round2-2026-12-23-kw_unmanaged c: accepted
+join-nested-ifs-round2-2026-12-23-kw_value a: accepted
+join-nested-ifs-round2-2026-12-23-kw_value b: accepted
+join-nested-ifs-round2-2026-12-23-kw_value c: accepted
+join-nested-ifs-round2-2026-12-23-kw_var a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_var b: accepted
+join-nested-ifs-round2-2026-12-23-kw_var c: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-kw_when a: accepted
+join-nested-ifs-round2-2026-12-23-kw_when b: accepted
+join-nested-ifs-round2-2026-12-23-kw_when c: accepted
+join-nested-ifs-round2-2026-12-23-kw_where a: accepted
+join-nested-ifs-round2-2026-12-23-kw_where b: accepted
+join-nested-ifs-round2-2026-12-23-kw_where c: accepted
+join-nested-ifs-round2-2026-12-23-kw_with a: accepted
+join-nested-ifs-round2-2026-12-23-kw_with b: accepted
+join-nested-ifs-round2-2026-12-23-kw_with c: accepted
+join-nested-ifs-round2-2026-12-23-kw_yield a: accepted
+join-nested-ifs-round2-2026-12-23-kw_yield b: accepted
+join-nested-ifs-round2-2026-12-23-kw_yield c: accepted
+join-nested-ifs-round2-2026-12-23-layout_c1 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c1 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c1 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c10 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c10 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c10 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c11 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c11 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c11 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c12 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c12 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c12 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c13 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c13 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c13 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c14 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c14 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c14 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c15 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c15 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c15 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c16 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c16 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c16 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c17 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c17 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c17 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c18 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c18 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c18 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c19 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c19 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c19 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c2 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c2 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c2 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c20 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c20 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c20 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c21 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c21 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c21 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c22 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c22 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c22 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c23 v0: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c23 v1: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c23 v2: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c24 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c24 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c24 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c25 v0: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c25 v1: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c25 v2: refused, preprocessor-region
+join-nested-ifs-round2-2026-12-23-layout_c26 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c26 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c26 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c27 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c27 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c27 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c28 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c28 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c28 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c29 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c29 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c29 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c3 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c3 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c3 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c30 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c30 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c30 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c4 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c4 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c4 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c5 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c5 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c5 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c6 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c6 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c6 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c7 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c7 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c7 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c8 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c8 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c8 v2: accepted
+join-nested-ifs-round2-2026-12-23-layout_c9 v0: accepted
+join-nested-ifs-round2-2026-12-23-layout_c9 v1: accepted
+join-nested-ifs-round2-2026-12-23-layout_c9 v2: accepted
+join-nested-ifs-round2-2026-12-23-mention_decon at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_decon uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_deep uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is decon_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is decon_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is decon_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is for_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is for_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is for_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is foreachd_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is foreachd_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is foreachd_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is incr_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is incr_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is incr_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is interp_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is interp_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is interp_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is lam_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is lam_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is locfn_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is locfn_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nameof_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nameof_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nameof_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nested_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nested_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is nested_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is outarg_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is outarg_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is outarg_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is refarg_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is refarg_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is refarg_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is this_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is this_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is this_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni8_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni8_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni8_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_is uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_lam at_at: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam at_plain: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam at_uni: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam lam_plain: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam locfn_plain: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam plain_at: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam plain_plain: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam plain_uni: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam uni_at: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam uni_plain: accepted
+join-nested-ifs-round2-2026-12-23-mention_lam uni_uni: accepted
+join-nested-ifs-round2-2026-12-23-mention_list at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_list uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_notnot uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out decon_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out decon_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out decon_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out for_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out for_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out for_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out foreachd_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out foreachd_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out foreachd_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out incr_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out incr_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out incr_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out interp_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out interp_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out interp_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out lam_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out lam_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out locfn_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out locfn_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nameof_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nameof_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nameof_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nested_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nested_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out nested_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out outarg_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out outarg_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out outarg_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out refarg_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out refarg_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out refarg_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out this_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out this_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out this_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni8_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni8_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni8_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_out uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_outT uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_prop uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_recur uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_sw uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_tuple uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var at_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var at_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var at_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var lam_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var locfn_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var plain_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var plain_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var plain_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var uni_at: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var uni_plain: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-mention_var uni_uni: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-odd_generated a: refused, generated-code
+join-nested-ifs-round2-2026-12-23-odd_marker atif: refused, no-symbol
+join-nested-ifs-round2-2026-12-23-odd_marker blockonly: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker declonly: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker ifelseif: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker iflike: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker incomment: refused, no-symbol
+join-nested-ifs-round2-2026-12-23-odd_marker indisabled: refused, no-symbol
+join-nested-ifs-round2-2026-12-23-odd_marker inner: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker instr: refused, no-symbol
+join-nested-ifs-round2-2026-12-23-odd_marker single: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker sw: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker ternary: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker three2: accepted
+join-nested-ifs-round2-2026-12-23-odd_marker three: accepted
+join-nested-ifs-round2-2026-12-23-odd_marker twoifs: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_marker whilebody: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-odd_partial_files a: accepted
+join-nested-ifs-round2-2026-12-23-sample a: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_break v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_const v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_continue v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_decl_expr v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_decl_expr2 v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_empty v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_emptyblock v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_label v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_localfn v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_return v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_stackalloc v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_throw v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_using_decl v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_using_stmt v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_body_yield v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_cond v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_default v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_enum v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_false_outer v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_field v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_inor v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_ispat v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_ispat2 v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_local v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_nameof v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_nested v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_const_not v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_null v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_operand v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_paren v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_sizeof v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_const_true v1111: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-shape_definite v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_definite2 v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_definite3 v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_else_after_block v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_else_foreach v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_inner v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_innerbody_if v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_else_innerbody_if2 v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_else_lock v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_nobrace_outer v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_else_outer_braced v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_third v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_using v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_else_while v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_elseif v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_elseif_chain v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_elseif_else v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_elseif_inner_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_elseif_inner_var_emb v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_checked_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_do_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_else_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_fixed_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_for_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_if_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_label_var v1111: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-shape_emb_label_var2 v1111: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-shape_emb_lock_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_using_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_emb_while_var v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_outer_checked v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_extra_empty v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_label v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_lead_empty v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_localfn v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_nested_block v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_outer_unsafe v1111: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-shape_typeof_gen v1111: accepted
+join-nested-ifs-round2-2026-12-23-shape_unreach_after v1111: accepted
+join-nested-ifs-round2-2026-12-23-switch_gotocase a: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-switch_gotocase b: accepted
+join-nested-ifs-round2-2026-12-23-switch_gotocase c: refused, ref-or-pointer-across-boundary
+join-nested-ifs-round2-2026-12-23-switch_gotocase d: refused, ref-or-pointer-across-boundary
+join-nested-ifs-round2-2026-12-23-switch_gotocase e: refused, captured-variable
+join-nested-ifs-round2-2026-12-23-switch_sections a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections b: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections c: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections d: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections e: accepted
+join-nested-ifs-round2-2026-12-23-switch_sections f: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections g: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-switch_sections h: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-targettyped a: accepted
+join-nested-ifs-round2-2026-12-23-targettyped b: accepted
+join-nested-ifs-round2-2026-12-23-targettyped c: accepted
+join-nested-ifs-round2-2026-12-23-targettyped d: accepted
+join-nested-ifs-round2-2026-12-23-targettyped e: accepted
+join-nested-ifs-round2-2026-12-23-targettyped f: accepted
+join-nested-ifs-round2-2026-12-23-targettyped g: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-targettyped h: accepted
+join-nested-ifs-round2-2026-12-23-text_attr_lambda a: accepted
+join-nested-ifs-round2-2026-12-23-text_attr_lambda b: accepted
+join-nested-ifs-round2-2026-12-23-text_attr_lambda c: accepted
+join-nested-ifs-round2-2026-12-23-text_attr_lambda d: accepted
+join-nested-ifs-round2-2026-12-23-text_char_nl a: accepted
+join-nested-ifs-round2-2026-12-23-text_char_nl b: accepted
+join-nested-ifs-round2-2026-12-23-text_char_nl c: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-text_char_nl d: accepted
+join-nested-ifs-round2-2026-12-23-text_comment_then_verb a: accepted
+join-nested-ifs-round2-2026-12-23-text_comment_then_verb b: accepted
+join-nested-ifs-round2-2026-12-23-text_comment_then_verb c: accepted
+join-nested-ifs-round2-2026-12-23-text_comment_then_verb d: accepted
+join-nested-ifs-round2-2026-12-23-text_const_in_local a: accepted
+join-nested-ifs-round2-2026-12-23-text_const_in_local b: accepted
+join-nested-ifs-round2-2026-12-23-text_const_in_local c: accepted
+join-nested-ifs-round2-2026-12-23-text_const_in_local d: accepted
+join-nested-ifs-round2-2026-12-23-text_expr_tree a: accepted
+join-nested-ifs-round2-2026-12-23-text_expr_tree b: accepted
+join-nested-ifs-round2-2026-12-23-text_expr_tree c: accepted
+join-nested-ifs-round2-2026-12-23-text_expr_tree d: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw a: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw b: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw c: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw d: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw2 a: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw2 b: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw2 c: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw2 d: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_ml a: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_ml b: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_ml c: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_ml d: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_raw a: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_raw b: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_raw c: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_raw d: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_verb a: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_verb b: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_verb c: accepted
+join-nested-ifs-round2-2026-12-23-text_iraw_hole_verb d: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_lambda a: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_lambda b: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_lambda c: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_lambda d: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_ml a: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_ml b: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_ml c: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_ml d: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_verb a: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_verb b: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_verb c: accepted
+join-nested-ifs-round2-2026-12-23-text_ireg_hole_verb d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb2 a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb2 b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb2 c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb2 d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_fmt a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_fmt b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_fmt c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_fmt d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_ml a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_ml b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_ml c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_ml d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_str a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_str b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_str c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_hole_str d: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_ls a: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_ls b: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_ls c: accepted
+join-nested-ifs-round2-2026-12-23-text_iverb_ls d: accepted
+join-nested-ifs-round2-2026-12-23-text_raw a: accepted
+join-nested-ifs-round2-2026-12-23-text_raw b: accepted
+join-nested-ifs-round2-2026-12-23-text_raw c: accepted
+join-nested-ifs-round2-2026-12-23-text_raw d: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_ls a: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_ls b: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_ls c: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_ls d: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_oneline_after a: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_oneline_after b: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_oneline_after c: accepted
+join-nested-ifs-round2-2026-12-23-text_raw_oneline_after d: accepted
+join-nested-ifs-round2-2026-12-23-text_switch_expr a: accepted
+join-nested-ifs-round2-2026-12-23-text_switch_expr b: accepted
+join-nested-ifs-round2-2026-12-23-text_switch_expr c: accepted
+join-nested-ifs-round2-2026-12-23-text_switch_expr d: accepted
+join-nested-ifs-round2-2026-12-23-text_u8raw a: accepted
+join-nested-ifs-round2-2026-12-23-text_u8raw b: accepted
+join-nested-ifs-round2-2026-12-23-text_u8raw c: accepted
+join-nested-ifs-round2-2026-12-23-text_u8raw d: accepted
+join-nested-ifs-round2-2026-12-23-text_u8verb a: accepted
+join-nested-ifs-round2-2026-12-23-text_u8verb b: accepted
+join-nested-ifs-round2-2026-12-23-text_u8verb c: accepted
+join-nested-ifs-round2-2026-12-23-text_u8verb d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_concat a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_concat b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_concat c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_concat d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_cr a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_cr b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_cr c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_cr d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_endline_code a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_endline_code b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_endline_code c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_endline_code d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ff a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ff b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ff c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ff d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_first a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_first b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_first c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_first d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_in_comment_fake a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_in_comment_fake b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_in_comment_fake c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_in_comment_fake d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ls a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ls b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ls c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_ls d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_nbsp a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_nbsp b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_nbsp c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_nbsp d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_quote a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_quote b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_quote c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_quote d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_tab a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_tab b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_tab c: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_tab d: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_two_on_line a: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_two_on_line b: accepted
+join-nested-ifs-round2-2026-12-23-text_verb_two_on_line c: refused, unsupported-if
+join-nested-ifs-round2-2026-12-23-text_verb_two_on_line d: accepted
+join-nested-ifs-round2-2026-12-23-top_await a: accepted
+join-nested-ifs-round2-2026-12-23-top_basic a: accepted
+join-nested-ifs-round2-2026-12-23-top_goto a: accepted
+join-nested-ifs-round2-2026-12-23-top_localfn a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-top_localfn b: accepted
+join-nested-ifs-round2-2026-12-23-top_nameof a: refused, would-introduce-errors
+join-nested-ifs-round2-2026-12-23-top_otherfile a: refused, would-introduce-errors
+join-nested-ifs-round2-2026-12-23-top_type a: accepted
+join-nested-ifs-round2-2026-12-23-top_type_expr a: refused, would-introduce-errors
+join-nested-ifs-round2-2026-12-23-top_usingstatic a: refused, variable-scope
+join-nested-ifs-round2-2026-12-23-udand_00 a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 d: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 e: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 f: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 g: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 h: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 i: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 j: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_00 k: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 d: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 e: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 f: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 g: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 h: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 i: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 j: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_01 k: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 d: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 e: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 f: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 g: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 h: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 i: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 j: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_10 k: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 a: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 b: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 d: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 e: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 f: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 g: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 h: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 i: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 j: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_11 k: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc a: accepted
+join-nested-ifs-round2-2026-12-23-udand_misc b: accepted
+join-nested-ifs-round2-2026-12-23-udand_misc c: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc d: accepted
+join-nested-ifs-round2-2026-12-23-udand_misc e: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc f: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc g: accepted
+join-nested-ifs-round2-2026-12-23-udand_misc h: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc i: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc j: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc k: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc l: refused, unsupported-condition
+join-nested-ifs-round2-2026-12-23-udand_misc m: refused, unsupported-condition

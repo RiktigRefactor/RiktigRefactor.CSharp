@@ -67,7 +67,7 @@ consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver j: refused, 
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver k: refused, caller-info
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-receiver l: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing a: refused, caller-info
-consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing b: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing b: refused, caller-info
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing d: refused, branches-end-differently
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing e: refused, branches-end-differently
 consolidate-duplicate-conditional-fragments-2026-12-23-cae-spacing f: refused, branches-end-differently
@@ -92,10 +92,10 @@ consolidate-duplicate-conditional-fragments-2026-12-23-chain g: refused, branche
 consolidate-duplicate-conditional-fragments-2026-12-23-checked-branch a: refused, branches-end-differently
 consolidate-duplicate-conditional-fragments-2026-12-23-checked-branch2 a: refused, branches-end-differently
 consolidate-duplicate-conditional-fragments-2026-12-23-comments a: accepted
-consolidate-duplicate-conditional-fragments-2026-12-23-comments b: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-comments b: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-comments d: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-comments e: refused, unsupported-layout
-consolidate-duplicate-conditional-fragments-2026-12-23-comments f: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-comments f: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-comments g: refused, unsupported-if
 consolidate-duplicate-conditional-fragments-2026-12-23-conditional-attr a: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-conditional-attr b: accepted
@@ -224,7 +224,7 @@ consolidate-duplicate-conditional-fragments-2026-12-23-goto-label-after d: accep
 consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string a: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string b: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string d: accepted
-consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string e: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string e: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-hash-in-string f: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-identity a: refused, method-identity-observable
 consolidate-duplicate-conditional-fragments-2026-12-23-identity b: refused, method-identity-observable
@@ -356,7 +356,7 @@ consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses a: r
 consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses b: refused, disposal-would-move
 consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses d: refused, declaration-escapes
 consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses e: refused, disposal-would-move
-consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses f: refused, comment-would-be-lost
+consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses f: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-option-still-refuses g: refused, unsupported-if
 consolidate-duplicate-conditional-fragments-2026-12-23-otherfile a: accepted
 consolidate-duplicate-conditional-fragments-2026-12-23-placement a: accepted
@@ -455,3 +455,602 @@ consolidate-duplicate-conditional-fragments-2026-12-23-using-labeled-more b: ref
 consolidate-duplicate-conditional-fragments-2026-12-23-using-labeled-more d: refused, disposal-would-move
 consolidate-duplicate-conditional-fragments-2026-12-23-using-refstruct a: refused, disposal-would-move
 consolidate-duplicate-conditional-fragments-2026-12-23-using-refstruct b: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_at_ident a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_at_ident_rev a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_attr_param_default_other a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_base_ctor_free a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_char a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_coll_expr_add a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_coll_init_add a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_coll_init_add_ext a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_comment a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_comment_in_arg a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_comment_last a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_ctor a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_ctor_target a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_deconstruct_ext a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_delegate_named a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_dict_init a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_escape a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_ext_this a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_ext_this_chain a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_generic_ext_enumerator a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_handler a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_hex a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_in_nested_stmt a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_indexer a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_indexer_set a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_lead_ws a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_lib_throwifnull a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_local_fn a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_multiline_same a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_named a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_nested_call a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_nested_in_string a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_operator_like_await a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_raw_string_arg a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_string_verb a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_tab a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_trail_ws a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_two_params a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_verbatim_arg a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cae_ws a: refused, caller-info
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_after_else a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_after_stmt_glue a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_block_open_differs a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_comment_out a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_define_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_do_while a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_elif_chain a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_else_prefix a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_else_prefix_blank a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_else_prefix_block a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_else_prefix_far a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_if_defined_debug a: refused, no-symbol
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_if_true_else a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_label_other a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_lambda_wrap a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_nested_if a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_separated a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_try_other a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfg_using_other a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_before_class a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_before_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_method_start a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_near a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_other_class_between a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_comment_swallow_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-cfgfar_string_trick a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_assign_then_use a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_const_cond a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_const_true a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_if_false a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_if_true a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_nullable_generic_infer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_nullable_state a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_nullable_value a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_one_branch_unassigned_unreach a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_out_param a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_readonly_field_ctor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_struct_ctor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-da_struct_ctor_this_read a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_else_other_config a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_endregion_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_around a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_around_else a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_around_not a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_else_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_false_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_last_endif a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_if_true_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_after_blank a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_after_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_before a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_hidden_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_line_last_in_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_loop_other_config a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_nullable_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_pragma_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_pragma_inside a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_region_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dir_region_inside a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_deconstruct a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_local_capture a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_local_capture_last a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_out a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_out_one a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_param_lambda_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-discard_pattern_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_comment_multiline_diff_indent a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_hole_diff_indent a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_interp_verbatim_diff_indent a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_raw_diff_indent a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_raw_diff_inner_indent a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_raw_interp_diff_indent a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_verbatim_crlf_vs_lf a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_verbatim_diff_indent a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_verbatim_diff_indent_tab a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ds_verbatim_trailing_ws_diff a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dyn_arg_overload a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dyn_callsite_meta a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dyn_dynobj a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-dyn_plain a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_attr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_dir_generated a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_dir_obj a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_header_after_blank a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_header_auto a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_header_auto2 a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_header_autogenerated a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_assemblyinfo a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_designer a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_g a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_generated a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_gi a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-gen_name_temp a: refused, generated-code
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_anon_method a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_anon_type a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_array_empty a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_boxed a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_collection_expr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_collection_expr_empty a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_event_unsub a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_expr_tree a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_interp_handler a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_lambda a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_lambda_in_arg_deep a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_lambda_nested_stmt a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_lambda_static a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_local_fn_block a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_local_fn_static_block a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_local_static_fn_ref_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_methodgroup_generic a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_methodgroup_in_generic a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_methodgroup_inst a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_methodgroup_static a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_methodgroup_static_new a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_nameof_lambda_free a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_params_empty a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_params_span a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_query a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_span_const a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_stackalloc a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_static_lambda_field_init a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_string_concat_const a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_string_interp_const a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_string_literal a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_switch_expr_lambda a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_typeof a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_u8 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-id_with_expr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_block_stmt_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_char_quote a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_comment_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_col0_deep a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_col0_str a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_col2 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_fullwidth_space a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_cont_nbsp a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_crazy_comment_string a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_deep_to_shallow a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_diff_first_last a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_diff_last_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_if_deeper_than_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_interp_raw_hole_code a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_linecomment_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_mixed_tab_space a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_preproc_like_string a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_raw_then_code a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_shallow_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_stmt_col0 a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_tabs_if_spaces_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_tabs_vs_spaces a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_verb_endline_code a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ind_verbatim_then_code a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_await a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_await_val a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_branch_leaves_early a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_branch_throws_early a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_branch_unreachable_end a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_branch_whiletrue a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_branch_whiletrue_break a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_break_foreach_using a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_break_loop a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_break_switch_in_loop a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_continue_dowhile a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_continue_loop a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_different_jumps a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_goto_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_goto_before a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_goto_case a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_goto_default a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_rethrow a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_async a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_in_try_finally a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_lambda a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_localfn a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_ref a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_using_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_return_val a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_throw a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_throw_in_filter_try a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_yield_break a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_yield_in_try a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-j_yield_return a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_brace_then_else a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_comment_above_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_comment_after_stmt_line a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_if_brace_same_line_close a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_if_last_in_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_multi_stmt_diff_indent a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_multi_stmt_long a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_no_indent a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_oneline a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_oneline_follow a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_only_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_only_stmt_oneline a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_semicolon_empty a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_stmt_brace_line a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_stmt_same_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_stmt_shares_line a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_stmt_trailing_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_tabs a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_trailing_block_comment_stmt a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_trailing_comment_brace a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lay_two_dups a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_elseif_cond a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_expr_stmt a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_foreach_using a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_if_cond_assign a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_if_cond_out a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_if_field a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_if_field_lambda_after a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_if_field_unused a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_lock a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_return_field a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_switch_field a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_throw a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_while a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-leak_yield a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_at_discard a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_cast a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_char a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_checked a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_decimal_scale a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_decimal_scale2 a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_default_null a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_double_fmt a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_float_d a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_generic_arg a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_incr a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_interp_align a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_interp_fmt a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_interp_text a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_interp_verb a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_is_as a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_nameof_at a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_op a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_op2 a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_predefined a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_raw_dollars a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_refkind a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_str_verbatim a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_suffix a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_suffix_case a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_this_base a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_true_false a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_u8 a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-lit_uint a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_anon_member_name a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_args a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_await_ident a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_color_color a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_color_color_field a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_const_checked_ctx a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_const_conv a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_const_fold a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_const_local a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_default_lit a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_dynamic_checked a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_dynamic_local a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_dynamic_member a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_dynamic_outer_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_ext_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_ext_vs_localfn_delegate a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_foreach_var_not_in_scope a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_generic_infer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_generic_vs_less a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_label_name_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_lambda_param_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_local_both a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_local_fn_both a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_local_fn_vs_method a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_local_vs_field a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_local_vs_field_last a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_member_init_name a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_named_arg_same_as_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_nameof_local a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_out_var_branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_overload_nullable_state a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_pattern_var_branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_prop_pattern_name a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_target_new a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_this_field a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_tuple_name a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_type_vs_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_user_conv a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_user_op a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_value_ident a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_var_type a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-m_var_types a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_elseif_noelse_inner a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_elseif_pattern_scope a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_three_diff_mid a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_three_lambda_mid a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_three_missing_mid a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_three_ok a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_three_using_mid a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-mx_using_in_iterator_dup_yield a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_checked a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_checked_inside a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_checked_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_fixed_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_fixed_stmt_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_lock a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_lock_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_unchecked_branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_unsafe a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nb_unsafe_inside_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_block_with_verb a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_bom a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_char_multiline_concat a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_comment_multiline a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_interp_hole_multiline a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_interp_hole_nested a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_interp_hole_nested_raw a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_interp_verb_hole a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_cr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_crlf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_interp a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_interp_crlf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_lf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_raw_tabs_mixed a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_tab_in_verb a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_trailing_ws_in_verb a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_u8_raw a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verb_crlf_file_deep a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verb_in_call_args a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_cr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_crlf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_ff a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_lf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_lf_in_crlf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_ls a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-nl_verbatim_mixed_crlf_in_lf a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_diff_text a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_directive a: refused, preprocessor-region
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_elseif a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_lambda a: refused, method-identity-observable
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_local a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_multiline a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_outvar a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_using a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_verbatim_in_arg a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_cae_verbatim_in_arg_diff a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-op_plain_no_cae a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_anon_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_async_iterator a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_async_lambda a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_catch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_checked a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_checked_ctx a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_conversion a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_ctor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_do a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_else_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_event_add a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_ext_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_ext_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_field_kw a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_file_other a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_finalizer_like a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_finally a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_fixed_body a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_for_nested a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_generic_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_getter a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_if_in_branch_of_other a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_indexer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_init_accessor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_interface_default a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_interface_static_abstract a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_iterator a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_lambda a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_local_fn a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_lock a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_nested_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_operator a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_partial_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_primary_ctor_capture a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_readonly_struct_member a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_record_ctor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_second_file a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_setter_value a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_static_ctor a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_static_local_fn a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_struct_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_switch_expr_arm_lambda a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_try a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_twice_in_row a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_unsafe_method a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pl_using_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_dangling a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_else_block_if a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_else_block_if b: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_elseif a: refused, no-symbol
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_elseif_all a: refused, no-symbol
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_elseif_all b: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_label a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_label_after a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_label_before_last a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_label_in_branch a: refused, branches-end-differently
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_switch_label_stmt a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_switch_label_stmt b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_switch_section a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_switch_section b: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_switch_section d: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_toplevel a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_toplevel b: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_toplevel_last a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_toplevel_localfn_after a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_toplevel_return a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-pos_unbraced_outer_else a: refused, unsupported-if
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_closure_outer a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_coalesce_assign a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_compound_user_op a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_const_decl a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_deconstruct_decl a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_deconstruct_existing a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_deconstruct_mixed a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_foreach_var_clash_field a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_in_param a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_indexer_compound a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_is_pattern_decl a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_is_pattern_nodecl a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_label a: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_label_inside_block a: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_label_inside_block_clash a: refused, unsupported-construct
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_local_assign_ref_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_local_decl a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_local_fn a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_local_retarget a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_nested_decl_clash a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_null_cond_assign a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_out_alias a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_out_discard a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_out_existing a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_out_var a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_prop_side a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_ptr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_readonly_field_call a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_readonly_ref a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_span a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_stackalloc_decl_in_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_struct_field_copy a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_tuple_swap a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-ref_volatile a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_anon_type a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_await_foreach a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_checked_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_coll_expr_spread a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_cond_expr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_do a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_empty_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_for_multi a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_foreach_tuple a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_index_from_end a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_interp a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_is_not_null a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_list_pattern a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_list_pattern_nodecl a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_long_chain a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_method_group_arg a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_nameof a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_nested_if_else a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_nested_if_noelse a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_null_cond a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_obj_init a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_range a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_ref_assign_ternary a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_sizeof_default a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_stackalloc_init a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_string_switch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_switch_expr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_switch_patterns a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_switch_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_throw_expr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_trycatch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_tuple a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_two_stmt_on_copy a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_typeof_generic a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_unchecked_stmt a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_while_decl a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-sk_with a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_at_ident_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_blank_lines a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_block_comment_before_diff a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_block_comment_before_same_line a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_above_first_only a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_above_last_only a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_inside_first_only a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_inside_last_only a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_inside_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_comment_looks_like_code a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_doc_comment_above a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_else_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_emoji a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_ident_escape_same a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_if_block_comment_after_brace_line a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_if_comment_after_brace a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_if_cond_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_if_keyword_comment a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_multiline_comment_after a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_multiline_comment_after_code a: refused, unsupported-layout
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_multiline_comment_before a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_pragma_string a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_region_around_if a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_semicolon_next_line a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_stmt_split_weird a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-tv_trailing_ws a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_await_decl a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_await_stmt_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_after_if a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_first a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_in_switch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_is_dup a: refused, declaration-escapes
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_labeled a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_last a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_multi a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_nested_block a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_null a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_ref_struct a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_switch_section a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_decl_two_labels a: refused, disposal-would-move
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_dup_is_try a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_outer_using_decl a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_stmt_as_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_stmt_unbraced_decl a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_stmt_var_as_dup a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-use_try_finally_in_branch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_alias_qualified a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_arglist a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_await_in_catch a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_checked_op a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_default_interface_static a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_fnptr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_fnptr_eq a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_generic_math a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_generic_pattern a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_goto_label_after_if a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_implicit_index_init a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_index_init a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_label_after_if_sameline a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_lock_obj_new a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_makeref a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_nested_generic_shift a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_nint a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_query_free_linq a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_raw_interp a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_ref_readonly_local a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_scoped_ref a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_sizeof_ptr a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_span_pattern a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_static_init_order a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_switch_prop_pattern a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_using_lock_scope a: accepted
+consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_utf8 a: accepted
