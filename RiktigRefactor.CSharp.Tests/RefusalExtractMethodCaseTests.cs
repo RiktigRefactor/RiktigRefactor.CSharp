@@ -889,4 +889,13 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("declaration-escapes")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The element is called `Length` after the member it reads, and a call would give it no name.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple literals")]
+    public Task TupleElementNameInferred()
+        => ExtractMethodCase.InDirectory("refuse/tuple-element-name-inferred")
+            .ExpectRefusal("name-spelled-by-code")
+            .NaiveShouldFail()
+            .RunAsync();
 }

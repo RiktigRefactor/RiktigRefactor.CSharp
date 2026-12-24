@@ -78,7 +78,7 @@ The rows below name Extract Method only where it differs or adds a reason.
 | `arguments-differ` | Replace Parameter with Value: the calls do not all pass the same literal of the same type, or there are no calls. |
 | `non-contiguous-parameters` | Extract Object from Arguments: the grouped parameters are not adjacent, or a call writes other arguments between them. |
 | `parameter-assigned` | Extract Object from Arguments: the body assigns a grouped parameter or passes it by reference. |
-| `name-spelled-by-code` | Extract Object from Arguments: the body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. |
+| `name-spelled-by-code` | Extract Object from Arguments: the body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. Extract Non-capturing Lambda / IIFE: the selection is an element of a tuple or anonymous object that takes the member's name from it. |
 | `unsupported-body` | Inline Function: the body is not just `return expression;` or an expression body. |
 | `variable-is-read` | Remove Dead Assignment: the variable is read, passed by `ref` or `out`, incremented or compound-assigned in its scope, or the declaration was requested while other assignments exist. |
 | `value-has-effect` | Remove Dead Assignment: evaluating the value could do something or fail (method call, property read, division, new object). So could its conversion to the variable's type, when it is user-defined or `dynamic`. |

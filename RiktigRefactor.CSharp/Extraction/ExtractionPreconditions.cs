@@ -315,6 +315,16 @@ public static class ExtractionPreconditions
                 "Select a larger expression.");
         }
 
+        if (expression.Parent is ArgumentSyntax { NameColon: null, Parent: TupleExpressionSyntax } or AnonymousObjectMemberDeclaratorSyntax { NameEquals: null }
+            && SyntaxFacts.TryGetInferredMemberName(expression) is { } inferredName)
+        {
+            return Refuse(
+                RefusalCodes.NameSpelledByCode,
+                $"The tuple or anonymous object around `{Truncate(expression)}` gets the member name `{inferredName}` from it, and would get another one, or none, from a call of a {form.Noun}.",
+                expression,
+                "Write the member's name, or select the whole tuple or object.");
+        }
+
         if (UnnameableTypePart(typeInfo.Type) is { } unnameable)
         {
             return Refuse(RefusalCodes.TypeNotNameable, $"The expression's type `{unnameable.ToDisplayString()}` can't be written as the type a {form.Noun} returns.", expression, null);
