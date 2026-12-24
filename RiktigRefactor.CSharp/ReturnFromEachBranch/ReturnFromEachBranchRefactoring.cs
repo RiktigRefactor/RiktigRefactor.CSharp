@@ -16,12 +16,19 @@ namespace RiktigRefactor.CSharp.ReturnFromEachBranch;
 /// </summary>
 public static class ReturnFromEachBranchRefactoring
 {
-    public static async Task<RefactoringResult> ReturnAsync(
+    public static Task<RefactoringResult> ReturnAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => ReturnInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> ReturnInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;

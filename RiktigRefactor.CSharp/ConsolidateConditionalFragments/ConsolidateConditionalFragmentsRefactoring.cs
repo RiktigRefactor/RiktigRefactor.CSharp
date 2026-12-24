@@ -9,12 +9,19 @@ namespace RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 /// <summary>Consolidate Duplicate Conditional Fragments: when every branch of an <c>if</c>/<c>else if</c>/<c>else</c> chain ends with the same statement, one copy of it goes right after the chain, and none stays in the branches.</summary>
 public static class ConsolidateConditionalFragmentsRefactoring
 {
-    public static async Task<RefactoringResult> ConsolidateAsync(
+    public static Task<RefactoringResult> ConsolidateAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => ConsolidateInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> ConsolidateInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var context = await CursorContext.ReadAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
         if (context.FindIf() is not { } first || IfChain.IsElseIf(first))

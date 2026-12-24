@@ -15,12 +15,19 @@ namespace RiktigRefactor.CSharp.IntroduceGuardClause;
 /// </summary>
 public static class IntroduceGuardClauseRefactoring
 {
-    public static async Task<RefactoringResult> IntroduceAsync(
+    public static Task<RefactoringResult> IntroduceAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => IntroduceInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> IntroduceInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;

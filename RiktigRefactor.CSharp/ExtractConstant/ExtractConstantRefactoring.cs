@@ -16,7 +16,7 @@ public static class ExtractConstantRefactoring
 {
     const string Anchor = "extract-constant-new-field";
 
-    public static async Task<RefactoringResult> ExtractAsync(
+    public static Task<RefactoringResult> ExtractAsync(
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
@@ -24,6 +24,13 @@ public static class ExtractConstantRefactoring
         IReadOnlyList<TextSpan>? additionalOccurrences = null,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, name, additionalOccurrences, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> ExtractInOneProjectAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string name, IReadOnlyList<TextSpan>? additionalOccurrences, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;

@@ -17,13 +17,20 @@ public static class ExtractVariableRefactoring
 {
     const string Anchor = "extract-variable-new-local";
 
-    public static async Task<RefactoringResult> ExtractAsync(
+    public static Task<RefactoringResult> ExtractAsync(
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
         string newName,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, newName, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> ExtractInOneProjectAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;

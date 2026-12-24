@@ -11,12 +11,19 @@ namespace RiktigRefactor.CSharp.MoveStatementIntoBranches;
 /// <summary>Move Statement into Branches: copies the statement right after an <c>if</c>/<c>else if</c>/<c>else</c> chain to the end of each branch that can reach it, and removes it after the chain.</summary>
 public static class MoveStatementIntoBranchesRefactoring
 {
-    public static async Task<RefactoringResult> MoveAsync(
+    public static Task<RefactoringResult> MoveAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => MoveInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> MoveInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var context = await CursorContext.ReadAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
         if (context.FindInnermostStatement() is not { } statement || StatementList.Around(statement) is not { } list || list.Previous(statement) is not IfStatementSyntax first)

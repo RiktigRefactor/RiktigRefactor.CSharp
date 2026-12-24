@@ -11,12 +11,19 @@ namespace RiktigRefactor.CSharp.JoinNestedIfs;
 /// <summary>Join Nested Ifs: turns <c>if (a) { if (b) { ... } }</c> into <c>if (a &amp;&amp; b) { ... }</c>.</summary>
 public static class JoinNestedIfsRefactoring
 {
-    public static async Task<RefactoringResult> JoinAsync(
+    public static Task<RefactoringResult> JoinAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => JoinInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> JoinInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var context = await CursorContext.ReadAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
         if (context.FindIf() is not { } outer)

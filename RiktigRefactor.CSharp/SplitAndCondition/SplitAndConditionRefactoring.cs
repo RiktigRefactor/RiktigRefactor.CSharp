@@ -11,12 +11,19 @@ namespace RiktigRefactor.CSharp.SplitAndCondition;
 /// <summary>Split And-Condition: turns <c>if (a &amp;&amp; b) { ... }</c> into <c>if (a) { if (b) { ... } }</c>, splitting at the first <c>&amp;&amp;</c>.</summary>
 public static class SplitAndConditionRefactoring
 {
-    public static async Task<RefactoringResult> SplitAsync(
+    public static Task<RefactoringResult> SplitAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => SplitInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> SplitInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var context = await CursorContext.ReadAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
         if (context.FindIf() is not { } ifStatement)

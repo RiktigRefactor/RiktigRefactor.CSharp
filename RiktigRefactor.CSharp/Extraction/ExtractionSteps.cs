@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Extraction;
@@ -10,10 +11,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// <summary>The steps every extraction of a selection into a function shares, whatever form the function has.</summary>
 public static class ExtractionSteps
 {
-    /// <summary>
-    /// Extracts in the document and in every other project's copy of its file, and refuses unless all succeed with the same edits.
-    /// A file that several projects compile means something in each of them, so the change must be safe, and the same, in all.
-    /// </summary>
+    /// <summary>Refuses a workspace that no extraction supports, and extracts in the document and in every other project's copy of its file.</summary>
     /// <param name="extractInDocument">Extracts in one document of <paramref name="solution"/>, changing no other.</param>
     public static async Task<RefactoringResult> ExtractInEveryProjectAsync(Solution solution, DocumentId documentId, Func<DocumentId, Task<RefactoringResult>> extractInDocument, CancellationToken cancellationToken)
     {
@@ -23,25 +21,7 @@ public static class ExtractionSteps
             return RefactoringResult.Refuse(unsupportedWorkspace);
         }
 
-        var result = await extractInDocument(documentId).ConfigureAwait(false);
-        foreach (var linkedId in solution.GetDocument(documentId)!.GetLinkedDocumentIds())
-        {
-            var linked = await extractInDocument(linkedId).ConfigureAwait(false);
-            if (result.Status != RefactoringStatus.Success || linked.Status != RefactoringStatus.Success)
-            {
-                return result.Status != RefactoringStatus.Success ? result : linked;
-            }
-
-            if (!result.Edits.SequenceEqual(linked.Edits))
-            {
-                return RefactoringResult.Refuse(RefusalCodes.BindingWouldChange, "The file is shared by several projects, and the selection would have to be extracted differently in each.");
-            }
-
-            var text = await linked.NewSolution!.GetDocument(linkedId)!.GetTextAsync(cancellationToken).ConfigureAwait(false);
-            result = result with { NewSolution = result.NewSolution!.WithDocumentText(linkedId, text) };
-        }
-
-        return result;
+        return await EveryProject.RefactorAsync(solution, documentId, (_, copy) => extractInDocument(copy), cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Finds what is selected and how its variables flow, and checks the preconditions every form of function shares.</summary>

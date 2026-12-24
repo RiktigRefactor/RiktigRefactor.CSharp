@@ -16,12 +16,19 @@ namespace RiktigRefactor.CSharp.ChainExclusiveIfs;
 public static class ChainExclusiveIfsRefactoring
 {
     /// <param name="allowCallerInfoChanges">Allows nothing, because no call in the code changes its text or its place; every cursor command takes it.</param>
-    public static async Task<RefactoringResult> ChainAsync(
+    public static Task<RefactoringResult> ChainAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
+        => EveryProject.RefactorAsync(
+            solution,
+            documentId,
+            (oneProject, copy) => ChainInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken);
+
+    static async Task<RefactoringResult> ChainInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var context = await CursorContext.ReadAsync(solution, documentId, position, cancellationToken).ConfigureAwait(false);
         if (context.FindIf() is not { } first || IfChain.IsElseIf(first))
