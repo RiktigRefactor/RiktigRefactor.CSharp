@@ -114,6 +114,13 @@ public static class ExtractVariableRefactoring
 
     static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
 
+    /// <summary>True for a variable, an element or what a pointer refers to, also in parentheses, so that a member called on it can change it.</summary>
+    static bool IsVariable(ExpressionSyntax expression, ISymbol? symbol)
+        => expression is ParenthesizedExpressionSyntax parenthesized
+            ? IsVariable(parenthesized.Expression, symbol)
+            : symbol is ILocalSymbol or IParameterSymbol or IFieldSymbol { IsConst: false }
+                || expression is ElementAccessExpressionSyntax or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PointerIndirectionExpression };
+
     static RefusalReason? FindProblemWithValue(SemanticModel model, ExpressionSyntax expression, FileRange location)
     {
         if (expression is AnonymousFunctionExpressionSyntax or ThrowExpressionSyntax or SwitchExpressionSyntax or DefaultExpressionSyntax || expression.IsKind(SyntaxKind.DefaultLiteralExpression))
@@ -143,10 +150,9 @@ public static class ExtractVariableRefactoring
             return new RefusalReason(RefusalCodes.RefOrPointerAcrossBoundary, "The expression is a reference, and a local would copy its value.", location, null);
         }
 
-        var isVariable = symbol is ILocalSymbol or IParameterSymbol or IFieldSymbol { IsConst: false } || expression is ElementAccessExpressionSyntax;
-        if (isVariable && info.Type.IsValueType && info.Type.SpecialType == SpecialType.None)
+        if (IsVariable(expression, symbol) && !info.Type.IsReferenceType && info.Type.SpecialType == SpecialType.None)
         {
-            return new RefusalReason(RefusalCodes.SelectionIsVariable, "The expression is a variable of a struct type, and a local would hold a copy.", location, null);
+            return new RefusalReason(RefusalCodes.SelectionIsVariable, "The expression is a variable of a struct type, or of a type parameter that may be one, and a local would hold a copy.", location, null);
         }
 
         if (expression.Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None } || (expression.Parent is AssignmentExpressionSyntax assignment && assignment.Left == expression))

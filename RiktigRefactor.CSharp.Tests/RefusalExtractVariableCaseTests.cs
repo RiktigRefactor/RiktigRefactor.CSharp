@@ -340,4 +340,31 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("target-typed-expression")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The call changes the struct that the pointer refers to, and would change the copy in the local instead.
+    [Fact]
+    [Spec("C# spec §24.6.2 Pointer indirection")]
+    public Task DereferencedPointer()
+        => ExtractVariableCase.InDirectory("refuse/dereferenced-pointer")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Parentheses around an array element do not make it a value, so the call changes the element.
+    [Fact]
+    [Spec("C# spec §12.8.5 Parenthesized expressions")]
+    public Task ParenthesizedStructVariable()
+        => ExtractVariableCase.InDirectory("refuse/parenthesized-struct-variable")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type parameter stands for a struct here, which the call changes in place.
+    [Fact]
+    [Spec("C# spec §8.5 Type parameters")]
+    public Task VariableOfTypeParameter()
+        => ExtractVariableCase.InDirectory("refuse/variable-of-type-parameter")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

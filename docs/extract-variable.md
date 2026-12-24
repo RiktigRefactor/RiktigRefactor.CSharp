@@ -26,7 +26,7 @@ After extracting, it checks that the result compiles and that every name binds a
 | `invalid-identifier` | The name is not a valid identifier, or is a keyword. |
 | `invalid-selection` | The selection is not one expression, is an assignment target or a `ref`, `out` or `in` argument, is not a value (a type or a method group), or its statement can't take a statement before it: a loop condition, an `else if` condition, a statement that is not directly in a block, or one that shares its line with other code. |
 | `target-typed-expression` | The expression's meaning depends on where it is used: a lambda, `default`, a `throw` or `switch` expression, an expression with no type, or one converted to another type where it is used. |
-| `selection-is-variable` | The expression is a variable of a struct type, which a local would copy. |
+| `selection-is-variable` | The expression is a variable, an array element or what a pointer refers to, also in parentheses, and its type is a struct or a type parameter that may be one, so a local would hold a copy. |
 | `ref-or-pointer-across-boundary` | The expression returns a `ref`, which a local would copy. |
 | `evaluation-order` | The expression might run zero or several times (after `&&`, ` | | ` or `??`, in a branch of`?:`, after`?.`, in an initializer), or something the statement evaluates before it is not stable. |
 | `conditional-call` | The expression is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the expression would run where it did not. |
