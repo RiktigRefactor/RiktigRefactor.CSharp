@@ -119,7 +119,8 @@ public static class RenameRefactoring
 
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
-        return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution };
+        return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution }
+            .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
     }
 
     /// <summary>Finds a name that the program or the runtime uses as a value, and that would change.</summary>

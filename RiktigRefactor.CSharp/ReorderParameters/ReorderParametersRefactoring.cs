@@ -72,7 +72,7 @@ public static class ReorderParametersRefactoring
             (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
         var result = await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, RefusalCodesForErrors, allowCallerInfoChanges, checks, cancellationToken).ConfigureAwait(false);
         return result.Status == RefactoringStatus.Success
-            ? result with { Warnings = [.. result.Warnings, .. plans.Where(planned => planned.Plan!.ChangesEvaluationOrder).Select(planned => WarnAboutOrder(planned.Call)), .. WarnIfVisibleOutside(function)] }
+            ? result with { Warnings = [.. result.Warnings, .. plans.Where(planned => planned.Plan!.ChangesEvaluationOrder).Select(planned => WarnAboutOrder(planned.Call)), .. OutsideVisibility.FindWarnings([function], "where its calls are not updated. Where parameters have the same type, such a call still compiles, and passes the wrong values")] }
             : result;
     }
 
@@ -154,9 +154,4 @@ public static class ReorderParametersRefactoring
 
     static Warning WarnAboutOrder(FunctionCall call)
         => new(WarningCodes.EvaluationOrderChanged, "The arguments of this call are evaluated in another order, which may change behavior.", Ranges.FromLocation(call.Node.GetLocation()));
-
-    static IEnumerable<Warning> WarnIfVisibleOutside(IMethodSymbol function)
-        => OutsideVisibility.IsVisibleOutsideAssembly(function)
-            ? [new Warning(WarningCodes.VisibleOutsideWorkspace, $"`{SymbolIdentity.DeclaringTokenText(function)}` can be used from outside the workspace, where its calls are not updated. Where parameters have the same type, such a call still compiles, and passes the wrong values.", Ranges.FromLocation(function.Locations[0]))]
-            : [];
 }

@@ -32,6 +32,10 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--allow-evaluation-order-changes` (`reorder-parameters` only) lets a call evaluate its arguments in another order, where the order may matter and naming the arguments can't keep it, and reports each such call as an `evaluation-order-changed` warning.
   Without it, such a change is refused with `evaluation-order`.
 
+A change that renames, moves or removes a declaration that code outside the workspace could be using, or gives it another signature, reports a `visible-outside-workspace` warning at the declaration, because that code is not updated.
+It is never a reason to refuse.
+Code outside can use what is `public`, or `protected` in a type that is not sealed, and what is `internal` in an assembly with `[InternalsVisibleTo]`.
+
 A comment that a change has no place for is no reason to refuse: the change drops it, and reports a `comment-lost` warning with where it was.
 
 `riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file, and exits 0.

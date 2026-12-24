@@ -2,6 +2,7 @@
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.MoveStaticMember;
 
@@ -62,7 +63,8 @@ public static class MoveStaticMemberRefactoring
             cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
-            return result with { Warnings = [.. plan.Warnings, .. result.Warnings] };
+            return (result with { Warnings = [.. plan.Warnings, .. result.Warnings] })
+                .WithWarnings(OutsideVisibility.FindWarnings([plan.Member], "where its uses are not updated, and would no longer find it in the type it was in"));
         }
 
         if (!widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason])

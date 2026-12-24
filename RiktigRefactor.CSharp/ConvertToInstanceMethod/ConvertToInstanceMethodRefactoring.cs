@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.ConvertToInstanceMethod;
 
@@ -41,7 +42,7 @@ public static class ConvertToInstanceMethodRefactoring
             return RefactoringResult.Refuse(refusal);
         }
 
-        return await RewriteAndVerify.RunAsync(
+        var result = await RewriteAndVerify.RunAsync(
             solution,
             plan!.Edits,
             (name, _) => plan.DeletedSpans.Any(deleted => deleted.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == deleted.Document),
@@ -49,5 +50,6 @@ public static class ConvertToInstanceMethodRefactoring
             allowCallerInfoChanges,
             RewriteAndVerify.DispatchChecks,
             cancellationToken).ConfigureAwait(false);
+        return result.WithWarnings(OutsideVisibility.FindWarnings([plan.Method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
 }

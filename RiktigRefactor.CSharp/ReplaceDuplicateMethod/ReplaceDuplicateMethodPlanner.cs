@@ -104,7 +104,7 @@ public class ReplaceDuplicateMethodPlanner
             return (null, refusal);
         }
 
-        planner.WarnIfVisibleOutsideWorkspace();
+        planner._warnings.AddRange(OutsideVisibility.FindWarnings([planner.Duplicate], "where its references are not updated, and would no longer find it"));
         var callerInfoChanges = checkPreconditions ? planner.FindCallerInfoChangesInDuplicate() : [];
         return (new ReplaceDuplicateMethodPlan(planner._edits, planner._removedNames, planner._warnings, callerInfoChanges), null);
     }
@@ -567,14 +567,6 @@ public class ReplaceDuplicateMethodPlanner
         this._edits.InsertRange(0, widening.Edits);
         this._warnings.AddRange(widening.Warnings);
         return refusal;
-    }
-
-    void WarnIfVisibleOutsideWorkspace()
-    {
-        if (OutsideVisibility.IsVisibleOutsideAssembly(Duplicate))
-        {
-            this._warnings.Add(new Warning(WarningCodes.VisibleOutsideWorkspace, $"`{Duplicate.Name}` can be used from outside the workspace, where its references are not updated.", Ranges.FromLocation(Duplicate.Locations[0])));
-        }
     }
 
     static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)

@@ -34,6 +34,10 @@ public record RefactoringResult(
         };
     }
 
+    /// <summary>Returns a copy with more warnings, or the same result if it is a refusal.</summary>
+    public RefactoringResult WithWarnings(IEnumerable<Warning> warnings)
+        => Status == RefactoringStatus.Success ? this with { Warnings = [.. Warnings, .. warnings] } : this;
+
     public static RefactoringResult Refuse(RefusalReason reason)
         => new(RefactoringStatus.Refused, [], [], [reason]);
 
