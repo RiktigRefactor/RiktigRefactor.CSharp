@@ -50,7 +50,8 @@ public static class MethodPreconditions
     const string SkipLocalsInit = "System.Runtime.CompilerServices.SkipLocalsInitAttribute";
 
     public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
-        => FindThisProblem(plan, home)
+        => FindKeywordBeforeCall(plan)
+            ?? FindThisProblem(plan, home)
             ?? FindInitializationProblem(plan, home)
             ?? FindContextProblem(plan, home)
             ?? FindMarkerProblem(model, plan, home, cancellationToken)
@@ -72,6 +73,16 @@ public static class MethodPreconditions
                 "The selection is not in the body of a method, constructor, accessor, operator or local function of a class, struct or record, or in a lambda in one.",
                 First(plan),
                 "Select code in a method body.");
+    }
+
+    /// <summary>`return-x` and `else(a, b) = (b, a);` need no space, but the call that takes the place of the selection starts with a name.</summary>
+    static RefusalReason? FindKeywordBeforeCall(ExtractionPlan plan)
+    {
+        var first = First(plan).GetFirstToken();
+        var before = first.GetPreviousToken();
+        return before.Span.End == first.SpanStart && !before.Span.IsEmpty && SyntaxFacts.IsIdentifierPartCharacter(before.Text[^1])
+            ? Refuse(RefusalCodes.UnsupportedLayout, $"There is no space between `{before.Text}` and the selection, so the name of the new method would become part of it.", First(plan), "Add a space before the selection.")
+            : null;
     }
 
     static RefusalReason? FindThisProblem(ExtractionPlan plan, MethodHome home)

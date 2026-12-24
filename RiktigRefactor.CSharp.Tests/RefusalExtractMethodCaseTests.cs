@@ -907,4 +907,13 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("type-not-nameable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Without a space, the keyword and the name of the new method would be one name.
+    [Fact]
+    [Spec("C# spec §6.4.1 General")]
+    public Task SelectionTouchesKeyword()
+        => ExtractMethodCase.InDirectory("refuse/selection-touches-keyword")
+            .ExpectRefusal("unsupported-layout")
+            .NaiveShouldFail()
+            .RunAsync();
 }
