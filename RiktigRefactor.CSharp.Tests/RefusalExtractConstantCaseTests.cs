@@ -147,4 +147,13 @@ public class RefusalExtractConstantCaseTests
         => ExtractConstantCase.InDirectory("refuse/utf8-literal", "Bytes")
             .ExpectRefusal("invalid-selection")
             .RunAsync();
+
+    // The lookup at run time would find the constant instead of the inherited field, and fail.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicAccess()
+        => ExtractConstantCase.InDirectory("refuse/dynamic-access", "Limit")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

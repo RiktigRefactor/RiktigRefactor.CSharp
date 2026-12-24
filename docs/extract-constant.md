@@ -38,6 +38,7 @@ Refusing is always acceptable, and wrong output never is.
 | `occurrence-differs` | An additional occurrence is not written the same as the selection, or has another type. |
 | `invalid-target` | No class, struct or record with a body holds every occurrence, such as top-level statements or an interface. |
 | `binding-would-change` | A name would bind to something else, for example a local variable or an outer member that the new constant would hide. |
+| `dynamic-access-possible` | A `dynamic` operation uses the name, and could find the constant instead of an inherited member. |
 | `would-introduce-errors` | The result would not compile, for example because the type already declares a member with that name. |
 | `caller-info` | A `[CallerArgumentExpression]` parameter would receive the constant's name instead of the literal's text. Pass `--allow-caller-info-changes` to extract anyway. |
 

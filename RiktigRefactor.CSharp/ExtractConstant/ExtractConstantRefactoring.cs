@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -73,6 +74,11 @@ public static class ExtractConstantRefactoring
         if (containing is null or InterfaceDeclarationSyntax || containing.OpenBraceToken.IsKind(SyntaxKind.None))
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidTarget, "No class, struct or record with a body holds every occurrence.", Where(selectedSpan));
+        }
+
+        if (await DynamicAccess.FindAsync(solution, [name], cancellationToken).ConfigureAwait(false) is { } dynamicAccess)
+        {
+            return RefactoringResult.Refuse(dynamicAccess);
         }
 
         var typeKeyword = KeywordFor(type);
