@@ -1,4 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
@@ -9,7 +9,7 @@ namespace RiktigRefactor.CSharp.IfStatements;
 /// <summary>
 /// Checks that conditional compilation around a statement leaves it the same statement in the same place in every build configuration.
 /// In another one, an <c>else</c> can follow an <c>if</c>, a loop or a call can be around it, or a block can begin or end elsewhere.
-/// The file is parsed with every combination of the symbols that decide about the code around the statement; combinations that do not parse are no configuration of a program that compiles.
+/// The file is parsed with every combination of the symbols that <see cref="ConditionalSymbols"/> finds.
 /// </summary>
 public static class OtherConfigurations
 {
@@ -22,45 +22,48 @@ public static class OtherConfigurations
     /// <param name="describeMore">Tells what else about a statement must be the same, from the syntax tree of a configuration.</param>
     public static RefusalReason? FindDifference(SyntaxNode root, IReadOnlyList<StatementSyntax> statements, Func<StatementSyntax, string> describeMore, CancellationToken cancellationToken)
     {
-        var symbols = SymbolsThatDecideAround(root, statements[0]);
-        if (symbols.Count == 0)
+        var symbols = ConditionalSymbols.Read(root);
+        var around = symbols.ThatDecide(SpanAround(root, statements[0]));
+        var hasUnfinishedText = symbols.HaveUnfinishedText();
+        if (around.Count == 0 && !hasUnfinishedText)
         {
             return null;
         }
 
-        if (symbols.Count > MostSymbols)
+        var coversWholeFile = symbols.All.Count <= MostSymbols;
+        if (!coversWholeFile && (around.Count > MostSymbols || hasUnfinishedText))
         {
             return Refuse(statements[0], $"The code around the statement depends on more than {MostSymbols} symbols, so not every configuration can be checked.");
         }
 
         var here = statements.ToDictionary(statement => statement, statement => Describe(statement, describeMore));
-        return OtherRoots(root, symbols, cancellationToken)
-            .SelectMany(other => statements.Where(statement => FindSame(other, statement) is { } same && Describe(same, describeMore) != here[statement]))
+        return OtherRoots(root, coversWholeFile ? symbols.All : around, cancellationToken)
+            .Where(other => !coversWholeFile || Compiles(other))
+            .SelectMany(other => statements.Where(statement => IsDifferent(other, statement, here[statement], describeMore)))
             .Select(statement => Refuse(statement, "Conditional compilation makes this statement, or the code around it, different in another configuration."))
             .FirstOrDefault();
     }
 
+    /// <summary>
+    /// A combination of all the symbols of the file that does not parse, or that <c>#error</c> rejects, is no configuration of a program that compiles.
+    /// With only some of the symbols, another one can be what makes it valid, so every combination counts.
+    /// </summary>
+    static bool Compiles(SyntaxNode root) => !root.GetDiagnostics().Any(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
+
+    static bool IsDifferent(SyntaxNode otherRoot, StatementSyntax statement, string here, Func<StatementSyntax, string> describeMore)
+        => FindSame(otherRoot, statement) is { } same
+            ? Describe(same, describeMore) != here
+            : !otherRoot.FindTrivia(statement.SpanStart).IsKind(SyntaxKind.DisabledTextTrivia);
+
     static RefusalReason Refuse(StatementSyntax statement, string message) => CursorContext.RefuseAt(statement.GetFirstToken().GetLocation(), RefusalCodes.PreprocessorRegion, message);
 
-    static List<string> SymbolsThatDecideAround(SyntaxNode root, StatementSyntax statement)
+    static TextSpan SpanAround(SyntaxNode root, StatementSyntax statement)
     {
         var member = statement.Ancestors().OfType<MemberDeclarationSyntax>().First();
-        var span = member is GlobalStatementSyntax ? root.FullSpan : member.FullSpan;
-        return
-        [
-            .. root.DescendantTrivia(node => node.FullSpan.IntersectsWith(span))
-                .Where(trivia => trivia.IsDirective && span.Contains(trivia.Span))
-                .Select(trivia => trivia.GetStructure())
-                .OfType<BranchingDirectiveTriviaSyntax>()
-                .SelectMany(directive => directive.GetRelatedDirectives())
-                .OfType<ConditionalDirectiveTriviaSyntax>()
-                .SelectMany(directive => directive.Condition.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>())
-                .Select(name => name.Identifier.ValueText)
-                .Distinct(StringComparer.Ordinal),
-        ];
+        return member is GlobalStatementSyntax ? root.FullSpan : member.FullSpan;
     }
 
-    static IEnumerable<SyntaxNode> OtherRoots(SyntaxNode root, List<string> symbols, CancellationToken cancellationToken)
+    static IEnumerable<SyntaxNode> OtherRoots(SyntaxNode root, IReadOnlyList<string> symbols, CancellationToken cancellationToken)
     {
         var options = (CSharpParseOptions)root.SyntaxTree.Options;
         var text = root.SyntaxTree.GetText(cancellationToken);
@@ -68,15 +71,14 @@ public static class OtherConfigurations
         for (var combination = 0; combination < 1 << symbols.Count; combination++)
         {
             var defined = definedHere.Except(symbols).Concat(symbols.Where((_, index) => (combination & (1 << index)) != 0)).ToHashSet(StringComparer.Ordinal);
-            var tree = CSharpSyntaxTree.ParseText(text, options.WithPreprocessorSymbols(defined), cancellationToken: cancellationToken);
-            if (!defined.SetEquals(definedHere) && !tree.GetDiagnostics(cancellationToken).Any(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error))
+            if (!defined.SetEquals(definedHere))
             {
-                yield return tree.GetRoot(cancellationToken);
+                yield return CSharpSyntaxTree.ParseText(text, options.WithPreprocessorSymbols(defined), cancellationToken: cancellationToken).GetRoot(cancellationToken);
             }
         }
     }
 
-    /// <summary>The statement at the same place, or null in a configuration that leaves it out.</summary>
+    /// <summary>The statement at the same place, or null when it is left out, or part of something else.</summary>
     static StatementSyntax? FindSame(SyntaxNode otherRoot, StatementSyntax statement)
         => otherRoot.FindToken(statement.SpanStart).Parent?.AncestorsAndSelf()
             .OfType<StatementSyntax>()
