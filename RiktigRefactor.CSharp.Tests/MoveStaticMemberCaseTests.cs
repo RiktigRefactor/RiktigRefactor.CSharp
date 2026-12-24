@@ -1058,4 +1058,22 @@ public class MoveStaticMemberCaseTests
             .MoveTo("Outer.Target")
             .ExpectRefusal("invalid-target")
             .RunAsync();
+
+    // A build that names the type to start in, or code that asks for the entry point, would not find it.
+    [Fact]
+    [Spec("C# spec §7.1 Application startup")]
+    public Task NotMovableMain()
+        => MoveStaticMemberCase.InDirectory("refuse/not-movable-main")
+            .MoveTo("Target")
+            .ExpectRefusal("not-movable")
+            .RunAsync();
+
+    // The compiler finds the members that it calls in types of this namespace by their names.
+    [Fact]
+    [Spec("C# spec §23.5 Reserved attributes")]
+    public Task NotMovableRecognizedTarget()
+        => MoveStaticMemberCase.InDirectory("refuse/not-movable-recognized-target")
+            .MoveTo("System.Runtime.CompilerServices.Helpers")
+            .ExpectRefusal("not-movable")
+            .RunAsync();
 }

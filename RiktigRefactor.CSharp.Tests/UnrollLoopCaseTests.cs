@@ -444,4 +444,12 @@ public class UnrollLoopCaseTests
             .ExpectRefusal("caller-info")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A condition with `!=` is not one that the tool counts.
+    [Fact]
+    [Spec("C# spec §13.9.4 The for statement")]
+    public Task UnsupportedLoopNotEqual()
+        => UnrollLoopCase.InDirectory("refuse/unsupported-loop-not-equal")
+            .ExpectRefusal("unsupported-loop")
+            .RunAsync();
 }
