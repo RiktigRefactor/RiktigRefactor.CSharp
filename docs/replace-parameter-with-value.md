@@ -47,6 +47,7 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `call-does-not-bind` | A call does not pass the parameter, or can't be bound exactly, such as a call the runtime binds. |
 | `argument-not-literal` | An argument is not a number, string, character, boolean or null literal, such as a constant or an expression. |
 | `arguments-differ` | The calls do not all pass the same literal with the same type (`1`, `1L` and `true` differ), or there are no calls. |
+| `evaluation-order` | A user-defined conversion converts the literal to the parameter's type, and would run in the body, after the later arguments. |
 | `preprocessor-region` | A directive is in the parameter list or next to an argument. |
 | `binding-would-change` | After removing the parameter, a call binds to a different method, such as a different overload. |
 | `would-introduce-errors` | The result doesn't compile, such as when the new signature collides with another overload. |

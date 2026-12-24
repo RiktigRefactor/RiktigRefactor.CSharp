@@ -179,6 +179,11 @@ public static class ReplaceParameterWithValueRefactoring
                 return Refused(RefusalCodes.ArgumentNotLiteral, "An argument is not a literal number, string, character, boolean or null.");
             }
 
+            if (!ImplicitConversions.HaveNoEffect(argument))
+            {
+                return Refused(RefusalCodes.EvaluationOrder, "The literal is converted to the parameter's type by code, which would run in the body instead of before the arguments after it.");
+            }
+
             var type = model.GetTypeInfo(expression, cancellationToken).Type;
             if (literalText is null)
             {

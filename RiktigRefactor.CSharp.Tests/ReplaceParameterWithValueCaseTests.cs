@@ -259,4 +259,13 @@ public class ReplaceParameterWithValueCaseTests
     public Task CommentOnParameter()
         => ReplaceParameterWithValueCase.InDirectory("basic/comment-on-parameter")
             .RunAsync();
+
+    // The conversion of the argument runs before the next argument; in the body, it would run after it.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task UserDefinedConversion()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/user-defined-conversion")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }
