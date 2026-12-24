@@ -1,0 +1,1 @@
+﻿RemoveDeadAssignment/RemoveDeadAssignmentRefactoring.cs RemoveInOneProjectAsync: isDeclaration && uses.Count > 0

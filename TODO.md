@@ -7,6 +7,13 @@
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.
+- Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; they are recorded as they were found, and most are there because another check refuses the same.
+  Not shown to be so one by one, so add a case or remove the check:
+  - what checks the result: `OperationVerifier` in Rename and Reorder Parameters, `FindCallProblem` and `FindOtherReferenceAsync` of `MethodVerifier`, and the new compile errors in `ExtractionSteps`;
+  - Rename's check of names in generated code, and those of Replace Duplicate Method with Call;
+  - in Move Static Member, the checks of preprocessor directives and disabled text, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, or gets a file outside its directory.
+
+  `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over the refactorings that only the pass of 2026-12-24 attacked, whose author saw the source: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
   They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`.
 - Accept `selectionPattern` in every location, on the command line as `--selection-pattern`, `--keep-selection-pattern` and `--also-selection-pattern`.

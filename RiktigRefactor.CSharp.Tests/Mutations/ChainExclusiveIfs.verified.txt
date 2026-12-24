@@ -1,0 +1,2 @@
+﻿ChainExclusiveIfs/ChainExclusiveIfsRefactoring.cs FindShapeProblem: TriviaInside.FindConditionalDirective(first.First)
+ChainExclusiveIfs/ChainExclusiveIfsRefactoring.cs FindShapeProblem: TriviaInside.FindConditionalDirective(second.First)

@@ -1,0 +1,19 @@
+﻿MoveStaticMember/MoveStaticMemberPlanner.cs FindUnmovableMember: member is IMethodSymbol { IsStatic: false } or IPropertySymbol { IsStatic: false } or IEventSymbol { IsStatic:...
+MoveStaticMember/MoveStaticMemberPlanner.cs PlanImportsAsync: this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root)
+MoveStaticMember/MoveStaticMemberPlanner.cs FindProblemAsync: FindPreprocessorDirectiveInDeclaration()
+MoveStaticMember/MoveStaticMemberPlanner.cs FindProblemAsync: await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false)
+MoveStaticMember/MoveStaticMemberPlanner.cs FindPreprocessorDirectiveInDeclaration: this._declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(...
+MoveStaticMember/MoveStaticMemberPlanner.cs FindConditionalCompilationAround: declarations.Any(IsInConditionalRegion)
+MoveStaticMember/MoveStaticMemberPlanner.cs FindDisabledTextAsync: await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) i...
+MoveStaticMember/MoveStaticMemberPlanner.cs PlanReferencesAsync: this._checkPreconditions
+MoveStaticMember/MoveStaticMemberPlanner.cs PlanReference: this._checkPreconditions && model.GetSymbolInfo(qualifier, this._cancellationToken).Symbol is not INamedTypeSy...
+MoveStaticMember/MoveStaticMemberRefactoring.cs MoveAsync: !widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason]
+MoveStaticMember/NewFileBuildInclusion.cs FindProblemOnDisk: !string.Equals(Path.GetExtension(projectPath), ".csproj", StringComparison.OrdinalIgnoreCase)
+MoveStaticMember/NewFileBuildInclusion.cs FindProblemOnDisk: Path.IsPathRooted(segments[0]) || directories.Any(directory => directory == ".." || directory.StartsWith('.'))...
+MoveStaticMember/NewFileBuildInclusion.cs FindProblemInBuildFile: isProjectFile && FindSdkProblem(elements) is { } sdkProblem
+MoveStaticMember/NewFileBuildInclusion.cs FindSdkProblem: sdks.Count == 0
+MoveStaticMember/NewFileBuildInclusion.cs FindProblemInRestoreOutput: !File.Exists(Path.Combine(projectExtensions, projectFileName + ".nuget.g.props"))
+MoveStaticMember/NewFileBuildInclusion.cs FindProblemInPackageImport: parts.Length < 3
+MoveStaticMember/TargetCreation.cs PlanAsync: sourceDocument is SourceGeneratedDocument
+MoveStaticMember/TargetCreation.cs PlanAsync: await FindNewNameInDisabledTextAsync(solution, compilation, parts, cancellationToken).ConfigureAwait(false)
+MoveStaticMember/TargetCreation.cs FindNewNameInDisabledTextAsync: await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) i...

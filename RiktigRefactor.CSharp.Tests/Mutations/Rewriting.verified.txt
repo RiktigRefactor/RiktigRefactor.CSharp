@@ -1,0 +1,1 @@
+﻿Rewriting/DeclarationMove.cs ReindentLines: sourceIndent == targetIndent

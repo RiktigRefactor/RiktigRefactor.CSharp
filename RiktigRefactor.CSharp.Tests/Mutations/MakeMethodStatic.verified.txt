@@ -1,0 +1,1 @@
+﻿MakeMethodStatic/MakeMethodStaticPlanner.cs PlanCallsAsync: this._checkPreconditions

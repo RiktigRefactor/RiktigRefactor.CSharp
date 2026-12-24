@@ -1,0 +1,16 @@
+﻿Extraction/ExtractedNameVerifier.cs FindExpressionProblem: newExpression is null
+Extraction/ExtractedNameVerifier.cs FindExpressionProblem: oldNode.RawKind != newNode.RawKind
+Extraction/ExtractedOperationVerifier.cs FindProblemInside: oldOperations.Contains(null) || newOperations.Contains(null)
+Extraction/ExtractionPreconditions.cs FindSyntaxProblem: directive != default
+Extraction/ExtractionPreconditions.cs FindSyntaxProblem: nodes.FirstOrDefault(IsUnsafeOrRefOnly) is { } unsafeNode
+Extraction/ExtractionPreconditions.cs FindSyntaxProblem: jump is not null
+Extraction/ExtractionPreconditions.cs FindControlFlowProblem: controlFlow is null || !controlFlow.Succeeded
+Extraction/ExtractionPreconditions.cs FindControlFlowProblem: controlFlow.EntryPoints.FirstOrDefault() is { } entry
+Extraction/ExtractionPreconditions.cs FindExpressionProblem: IsNotAValue(model, expression, cancellationToken)
+Extraction/ExtractionPreconditions.cs FindVariableProblem: variable is not (ILocalSymbol or IParameterSymbol)
+Extraction/ExtractionPreconditions.cs FindVariableProblem: form.MaxParameters is { } maxParameters && parameterCount > maxParameters
+Extraction/ExtractionSteps.cs KeepingNotNullReturnsAsync: !plan.VariablesReturned.Any(variable => ExtractionPlan.TypeOf(variable) is { IsReferenceType: true, NullableAn...
+Extraction/ExtractionSteps.cs KeepingNotNullReturnsAsync: returnedNames.Count != plan.VariablesReturned.Count
+Extraction/ExtractionSteps.cs ApplyAndVerifyAsync: newErrors.Count > 0
+Extraction/ExtractionSteps.cs ApplyAndVerifyAsync: await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+Extraction/UnsafeCodeReach.cs MayUseUnsafeCode: this._answers.TryGetValue(assembly.Identity, out var known)

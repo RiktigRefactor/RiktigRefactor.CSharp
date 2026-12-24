@@ -1,0 +1,3 @@
+﻿InlineFunction/InlineFunctionRefactoring.cs InlineAsync: arguments is null
+InlineFunction/InlineFunctionRefactoring.cs FindCalleeAsync: calleeDocument is null
+InlineFunction/InlineFunctionRefactoring.cs FindProblemWithCall: calleeModel.GetConstantValue(returned, cancellationToken).HasValue && RunTimeBinding.SeesWhetherConstant(model...

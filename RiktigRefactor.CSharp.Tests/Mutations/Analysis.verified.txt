@@ -1,0 +1,3 @@
+﻿Analysis/PlacementChecks.cs FindCodeThatMaySkip: FindNameOf(model, position, location)
+Analysis/PlacementChecks.cs FindNameOf: position.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax).OfType<InvocationExpressionSyntax>...
+Analysis/StaticInitialization.cs FindNonConstant: FindStaticConstructor(type) is { } constructor

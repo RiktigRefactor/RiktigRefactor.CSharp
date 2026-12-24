@@ -1,0 +1,7 @@
+﻿ExtractMethod/MethodName.cs FindCollisionAsync: model.LookupNamespacesAndTypes(plan.Selection.Span.Start, name: name).FirstOrDefault()
+ExtractMethod/MethodName.cs FindCollisionAsync: ContainingTypes(home.Type).SelectMany(type => type.GetMembers(name)).FirstOrDefault()
+ExtractMethod/MethodPreconditions.cs FindMarkerProblem: unknownModifier != default
+ExtractMethod/MethodVerifier.cs FindProblemAsync: FindCallProblem(newModel, home, text, method, call, cancellationToken)
+ExtractMethod/MethodVerifier.cs FindProblemAsync: await FindOtherReferenceAsync(newDocument.Project.Solution, method, call, cancellationToken).ConfigureAwait(fa...
+ExtractMethod/MethodVerifier.cs FindDeclarationProblem: home.IsStructInstanceMethod && method.IsReadOnly != home.EnclosingMethod.IsReadOnly
+ExtractMethod/MethodVerifier.cs FindCallProblem: home.IsStatic ? invocation.Instance is not null : !isCalledOnThis

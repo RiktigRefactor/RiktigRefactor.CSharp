@@ -1,0 +1,1 @@
+﻿UnrollLoop/UnrollLoopRefactoring.cs PlanForEach: forEach.AwaitKeyword.RawKind != 0

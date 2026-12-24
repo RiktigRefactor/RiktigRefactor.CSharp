@@ -1,0 +1,13 @@
+﻿ReplaceDuplicateMethod/MethodEquivalence.cs FindDifference: equivalence.FindOperationDifference()
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindProblemAsync: FindUnsupportedMethod(this._keep)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindProblemAsync: DeclarationDependence.Find(this._duplicate, this._cancellationToken)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindProblemAsync: DeclarationDependence.Find(this._keep, this._cancellationToken)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindMismatchedKinds: !Duplicate.IsStatic && !IsSameContainingType
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindContainerProblem: FindDynamicOperation(this._duplicate)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindContainerProblem: FindDynamicOperation(this._keep)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindContainerProblem: new SharedDelegates(this._duplicate.Model.Compilation, this._duplicate.Declaration, this._cancellationToken).F...
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs PlanReferencesAsync: this._checkPreconditions
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindReferenceProblem: !IsSameContainingType && !isReduced && QualifierOf(name) is { } qualifier && model.GetSymbolInfo(qualifier, th...
+ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs PlanImportsAsync: this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root)
+ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceAsync: result.Status == RefactoringStatus.Success
+ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceAsync: !widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason]

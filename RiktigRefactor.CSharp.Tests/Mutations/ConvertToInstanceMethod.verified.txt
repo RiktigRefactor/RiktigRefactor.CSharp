@@ -1,0 +1,2 @@
+﻿ConvertToInstanceMethod/ConvertToInstanceMethodPlanner.cs PlanAsync: targetDeclaration is null
+ConvertToInstanceMethod/ConvertToInstanceMethodPlanner.cs PlanReferencesAsync: this._checkPreconditions
