@@ -76,6 +76,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [function.Name], cancellationToken).ConfigureAwait(false)
             ?? await FindAttributeNamingFunctionAsync().ConfigureAwait(false)
+            ?? (function.MethodKind == MethodKind.Ordinary ? await ReflectionLookups.FindAsync(solution, function.Name, function.ContainingType, cancellationToken).ConfigureAwait(false) : null)
             ?? await FindConditionalCodeAsync().ConfigureAwait(false);
 
     RefusalReason? FindUnsupportedFunction()

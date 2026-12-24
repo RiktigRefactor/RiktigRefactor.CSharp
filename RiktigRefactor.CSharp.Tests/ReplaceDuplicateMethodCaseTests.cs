@@ -520,4 +520,31 @@ public class ReplaceDuplicateMethodCaseTests
             .ExpectRefusal("lock-on-type")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection finds the duplicate by its name.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/string-names-symbol")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime finds the duplicate by its name.
+    [Fact]
+    [Spec("C# spec §12.3.2 Binding-time")]
+    public Task DynamicAccessPossible()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/dynamic-access-possible")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler keeps one delegate of a static method for all the code of a type, and the kept method is in another one.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task MethodIdentityObservableSharedDelegate()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/method-identity-observable-shared-delegate")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

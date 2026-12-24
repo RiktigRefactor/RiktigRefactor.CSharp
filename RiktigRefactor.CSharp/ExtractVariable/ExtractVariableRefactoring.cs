@@ -38,7 +38,7 @@ public static class ExtractVariableRefactoring
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
 
-        if (!SyntaxFacts.IsValidIdentifier(newName) || SyntaxFacts.GetKeywordKind(newName) != SyntaxKind.None || SyntaxFacts.GetContextualKeywordKind(newName) != SyntaxKind.None)
+        if (!NewNameLookups.IsPlainIdentifier(newName))
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{newName}` is not a valid identifier, or is a keyword.", location);
         }

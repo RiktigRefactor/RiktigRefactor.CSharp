@@ -156,9 +156,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Extract Method: **Refused** when an `[UnsafeAccessor]` method names the new name, by its attribute or by its own name, and when any string constant in the workspace, generated code included, equals it, a literal, a `nameof` or constant strings joined together, because the runtime or reflection that looks a method up by it would find the new method.
   Names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
   Cases: `name/unsafe-accessor-names-the-name`, `name/unsafe-accessor-named-like-the-name`, `name/name-in-string`.
-- Move Static Member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, and when an `[UnsafeAccessor]` names the member.
-  A string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`.
+- Move Static Member: **Refused** when an attribute is given the member's `nameof`, which test frameworks look up in the type around it, when an `[UnsafeAccessor]` names the member, and when a call of the reflection API is given its name as a constant string, as `ReflectionLookups` finds.
+  Any other string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
+  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`, `refuse/name-in-reflection`.
 - Split And-Condition: **Cannot arise** because no declaration changes its name or its container.
 - Join Nested Ifs: **Cannot arise** because no declaration changes its name or its container.
 - Chain Exclusive Ifs: **Cannot arise** because no declaration changes its name or its container.

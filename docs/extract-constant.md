@@ -41,6 +41,8 @@ Refusing is always acceptable, and wrong output never is.
 | `dynamic-access-possible` | A `dynamic` operation uses the name, and could find the constant instead of an inherited member. |
 | `would-introduce-errors` | The result would not compile, for example because the type already declares a member with that name. |
 | `caller-info` | A `[CallerArgumentExpression]` parameter would receive the constant's name instead of the literal's text. Pass `--allow-caller-info-changes` to extract anyway. |
+| `string-names-symbol` | A string constant equals the name, or an `[UnsafeAccessor]` has it, so reflection or the runtime could find the constant. |
+| `preprocessor-region` | Code that is conditionally compiled out mentions the name. |
 
 Mutable literals such as arrays are not supported.
 

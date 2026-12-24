@@ -156,4 +156,21 @@ public class RefusalExtractConstantCaseTests
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection would find the constant, where it found no field.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => ExtractConstantCase.InDirectory("refuse/string-names-symbol", "Factor")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Another configuration may give the name another meaning.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegion()
+        => ExtractConstantCase.InDirectory("refuse/preprocessor-region", "Factor")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

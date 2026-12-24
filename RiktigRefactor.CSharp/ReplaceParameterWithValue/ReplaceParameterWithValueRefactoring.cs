@@ -46,6 +46,11 @@ public static class ReplaceParameterWithValueRefactoring
             return Refuse(methodProblem.Code, methodProblem.Message);
         }
 
+        if (await MemberLookups.FindAsync(solution, method, cancellationToken).ConfigureAwait(false) is { } lookup)
+        {
+            return RefactoringResult.Refuse(lookup);
+        }
+
         var declaration = method.DeclaringSyntaxReferences.Single().GetSyntax(cancellationToken);
         var (parameterList, body) = declaration switch
         {
@@ -110,9 +115,9 @@ public static class ReplaceParameterWithValueRefactoring
             return new Problem(RefusalCodes.NotOrdinaryParameter, "The parameter is `ref`, `out`, `in`, `params`, `this`, `scoped` or optional.");
         }
 
-        if (parameter.GetAttributes().Any(attribute => attribute.AttributeClass?.Name.StartsWith("Caller", StringComparison.Ordinal) == true))
+        if (parameter.GetAttributes().Length > 0)
         {
-            return new Problem(RefusalCodes.NotOrdinaryParameter, "The parameter has a caller-information attribute.");
+            return new Problem(RefusalCodes.NotOrdinaryParameter, "The parameter has an attribute, which a local can't have.");
         }
 
         _ = method;
@@ -164,6 +169,11 @@ public static class ReplaceParameterWithValueRefactoring
             if (model.GetOperation(invocation, cancellationToken) is not IInvocationOperation operation)
             {
                 return Refused(RefusalCodes.CallDoesNotBind, "A call can't be analyzed.");
+            }
+
+            if (ExpressionTrees.IsInsideExpressionTreeOrQuery(model, invocation, cancellationToken))
+            {
+                return Refused(RefusalCodes.ExpressionTreeOrQuery, "A call is inside an expression tree or a query, whose shape would change.");
             }
 
             var argument = operation.Arguments.FirstOrDefault(candidate => SymbolEqualityComparer.Default.Equals(candidate.Parameter?.OriginalDefinition, parameter.OriginalDefinition));

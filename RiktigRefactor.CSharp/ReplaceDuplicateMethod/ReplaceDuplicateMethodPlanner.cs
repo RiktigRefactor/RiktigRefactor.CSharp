@@ -138,7 +138,7 @@ public class ReplaceDuplicateMethodPlanner
             ?? FindImplicitCalls()
             ?? FindPreprocessorDirective(this._duplicate)
             ?? FindPreprocessorDirective(this._keep)
-            ?? await FindDisabledTextAsync().ConfigureAwait(false)
+            ?? await MemberLookups.FindAsync(this._solution, Duplicate, this._cancellationToken).ConfigureAwait(false)
             ?? MethodEquivalence.FindDifference(this._duplicate, this._keep, this._cancellationToken)
             ?? DeclarationDependence.Find(this._duplicate, this._cancellationToken)
             ?? DeclarationDependence.Find(this._keep, this._cancellationToken)
@@ -213,11 +213,6 @@ public class ReplaceDuplicateMethodPlanner
             : null;
     }
 
-    async Task<RefusalReason?> FindDisabledTextAsync()
-        => await MethodTargets.FindDisabledTextMentioningAsync(this._solution, Duplicate.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled
-            ? Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{Duplicate.Name}`, so its references can't be updated in every configuration.", disabled, null)
-            : null;
-
     /// <summary>Calls that move to another type run that type's static initialization instead, and lock a different type object.</summary>
     RefusalReason? FindContainerProblem()
     {
@@ -246,6 +241,11 @@ public class ReplaceDuplicateMethodPlanner
         if ((FindDynamicOperation(this._duplicate) ?? FindDynamicOperation(this._keep)) is { } dynamicOperation)
         {
             return Refuse(RefusalCodes.NotEquivalent, "The body uses `dynamic`, which the runtime binds with the accessibility of the type the code is in, and the types differ.", dynamicOperation, null);
+        }
+
+        if (new SharedDelegates(this._duplicate.Model.Compilation, this._duplicate.Declaration, this._cancellationToken).FindChange(types) is { } shared)
+        {
+            return shared;
         }
 
         foreach (var type in types)

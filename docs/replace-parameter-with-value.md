@@ -48,10 +48,13 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `argument-not-literal` | An argument is not a number, string, character, boolean or null literal, such as a constant or an expression. |
 | `arguments-differ` | The calls do not all pass the same literal with the same type (`1`, `1L` and `true` differ), or there are no calls. |
 | `evaluation-order` | A user-defined conversion converts the literal to the parameter's type, and would run in the body, after the later arguments. |
-| `preprocessor-region` | A directive is in the parameter list or next to an argument. |
+| `preprocessor-region` | A directive is in the parameter list or next to an argument. Also when code that is conditionally compiled out mentions the method. |
 | `binding-would-change` | After removing the parameter, a call binds to a different method, such as a different overload. |
 | `would-introduce-errors` | The result doesn't compile, such as when the new signature collides with another overload. |
 | `caller-info` | A call's caller information would change, unless `--allow-caller-info-changes` is given. |
+| `dynamic-access-possible` | A dynamically bound call uses the name of the method. |
+| `string-names-symbol` | Reflection is given the name of the method as a string, such as `GetMethod("Total")`, or an `[UnsafeAccessor]` names it. |
+| `expression-tree-or-query` | A call is inside an expression tree or a query, whose shape would change. |
 
 ## Command
 

@@ -304,8 +304,7 @@ public class MoveStaticMemberPlanner
             ?? FindInitializationProblem()
             ?? FindContextAttributeDifference()
             ?? FindUnmovableOperation()
-            ?? await FindDynamicUseAsync().ConfigureAwait(false)
-            ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
+            ?? await FindLookupByNameAsync().ConfigureAwait(false)
             ?? FindPreprocessorDirectiveInDeclaration()
             ?? FindConditionalCompilationAround()
             ?? await FindDisabledTextAsync(this._solution, this._member.Name, this._cancellationToken).ConfigureAwait(false)
@@ -401,9 +400,11 @@ public class MoveStaticMemberPlanner
             : null;
     }
 
-    /// <summary>A dynamically bound call picks a member by name at run time, among the members the type then has.</summary>
-    Task<RefusalReason?> FindDynamicUseAsync()
-        => DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken);
+    /// <summary>A dynamically bound call picks a member by name at run time, among the members the type then has, and an `[UnsafeAccessor]` and reflection look for it in the source.</summary>
+    async Task<RefusalReason?> FindLookupByNameAsync()
+        => await DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false)
+            ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
+            ?? await ReflectionLookups.FindAsync(this._solution, this._member.Name, this._source, this._cancellationToken).ConfigureAwait(false);
 
     /// <summary>
     /// When a type's static state is initialized is observable, so the member's own initializer must be a constant,

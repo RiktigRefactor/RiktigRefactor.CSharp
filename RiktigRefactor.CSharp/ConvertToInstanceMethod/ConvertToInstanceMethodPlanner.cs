@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -199,9 +200,18 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.InitializationOrder, $"`{initialized.Name}` has a static constructor, which would run at a different time, because the calls would use `{this._receiverType.Name}` instead of `{this._method.ContainingType.Name}`.", location, null);
         }
 
-        return await MethodTargets.FindDisabledTextMentioningAsync(this._solution, this._method.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled
-            ? Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{this._method.Name}`, so its calls can't be updated in every configuration.", disabled, null)
-            : null;
+        if (LostCaptures.FindDelegateCapturingOnly(model, this._declaration, this._receiver, this._cancellationToken) is { } identified)
+        {
+            return Refuse(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are different, because they capture the parameter, and those that capture only `this` would be equal.", identified.GetLocation(), null);
+        }
+
+        if (!SymbolEqualityComparer.Default.Equals(this._method.ContainingType, this._receiverType)
+            && new SharedDelegates(model.Compilation, this._declaration, this._cancellationToken).FindChange([this._method.ContainingType, this._receiverType]) is { } shared)
+        {
+            return shared;
+        }
+
+        return await MemberLookups.FindAsync(this._solution, this._method, this._cancellationToken).ConfigureAwait(false);
     }
 
     async Task<ISymbol?> FindMemberWithSameNameInHierarchyAsync()

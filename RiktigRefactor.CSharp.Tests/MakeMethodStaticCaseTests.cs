@@ -262,4 +262,22 @@ public class MakeMethodStaticCaseTests
         => MakeMethodStaticCase.InDirectory("struct/static-constructor")
             .ExpectRefusal("initialization-order")
             .RunAsync();
+
+    // Reflection finds the method by its name and calls it without an argument.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => MakeMethodStaticCase.InDirectory("refuse/string-names-symbol")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Both delegates have the object as their target; those that capture a parameter each have a target of their own.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task LambdaCapturesOnlyThis()
+        => MakeMethodStaticCase.InDirectory("refuse/lambda-captures-only-this")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

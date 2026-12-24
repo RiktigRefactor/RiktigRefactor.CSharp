@@ -985,4 +985,14 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection looks for the method in the type it is in.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameInReflection()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-reflection")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

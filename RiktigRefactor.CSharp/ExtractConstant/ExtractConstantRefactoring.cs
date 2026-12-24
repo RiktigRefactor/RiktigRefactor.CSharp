@@ -39,7 +39,7 @@ public static class ExtractConstantRefactoring
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         FileRange Where(TextSpan span) => Ranges.FromSpan(document.FilePath ?? document.Name, text, span);
 
-        if (!SyntaxFacts.IsValidIdentifier(name) || SyntaxFacts.GetKeywordKind(name) != SyntaxKind.None || SyntaxFacts.GetContextualKeywordKind(name) != SyntaxKind.None)
+        if (!NewNameLookups.IsPlainIdentifier(name))
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{name}` is not a valid identifier, or is a keyword.", Where(selectedSpan));
         }
@@ -76,9 +76,9 @@ public static class ExtractConstantRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidTarget, "No class, struct or record with a body holds every occurrence.", Where(selectedSpan));
         }
 
-        if (await DynamicAccess.FindAsync(solution, [name], cancellationToken).ConfigureAwait(false) is { } dynamicAccess)
+        if (await NewNameLookups.FindAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } lookup)
         {
-            return RefactoringResult.Refuse(dynamicAccess);
+            return RefactoringResult.Refuse(lookup);
         }
 
         var typeKeyword = KeywordFor(type);

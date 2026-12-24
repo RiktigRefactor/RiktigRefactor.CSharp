@@ -38,18 +38,22 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `not-instance-method` | The method is partial, extern, an extension method, declared twice, or not in a class, struct or record. |
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member. |
 | `implicit-reference` | The method is `Main`, or has a name the compiler looks up by pattern, such as `Add` or `GetEnumerator`. |
-| `method-group-reference` | The method is used as a delegate, in `nameof`, or called dynamically, so it is not an ordinary call. |
+| `method-group-reference` | The method is used as a delegate or in `nameof`, so it is not an ordinary call. |
 | `invalid-receiver` | A named parameter does not exist, is named twice, or no parameter is named. |
 | `not-ordinary-parameter` | A grouped parameter is `ref`, `out`, `in`, `params`, `scoped`, optional, a `ref struct`, has attributes, or has a name that can't become a member name. |
 | `non-contiguous-parameters` | The grouped parameters are not next to each other, or a call writes other arguments between them. |
 | `call-does-not-bind` | A call does not pass every grouped parameter as an ordinary argument. |
 | `parameter-assigned` | The body assigns a grouped parameter, or passes it by reference. |
-| `struct-mutation-possible` | The body calls a member of a struct in a grouped parameter that may change it, and would change a copy of the record's property. |
+| `struct-mutation-possible` | The body calls a member of a struct in a grouped parameter that may change it, and would change a copy of the record's property. Also when the project has unsafe code and a grouped parameter is passed by reference, such as to an `in` parameter, through which that code could change it. |
 | `name-spelled-by-code` | The body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. |
 | `name-collision` | The type already exists, the new parameter clashes with a name in the body, or two members would have the same name. |
 | `binding-would-change` | A call, such as `Show(null)`, would bind to a different overload afterwards. |
 | `would-introduce-errors` | The result would not compile, such as a public record with a member of a less accessible type. |
 | `caller-info` | A call would receive different caller information. |
+| `dynamic-access-possible` | A dynamically bound call uses the name of the method. |
+| `string-names-symbol` | Reflection is given the name of the method as a string, such as `GetMethod("Total")`, or an `[UnsafeAccessor]` names it. Also when a string constant equals the name of the new type, which reflection would then find. |
+| `preprocessor-region` | Code that is conditionally compiled out mentions the method or the name of the new type. |
+| `expression-tree-or-query` | A call is inside an expression tree or a query, whose shape would change. |
 
 ## Limitations
 

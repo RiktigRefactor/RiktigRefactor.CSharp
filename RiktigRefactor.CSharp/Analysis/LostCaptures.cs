@@ -19,26 +19,76 @@ public static class LostCaptures
         return functions.FirstOrDefault(function => LosesCapture(model, function, removed, writtenInstead, cancellationToken) && MayBeCompared(model, function, block, cancellationToken));
     }
 
+    /// <summary>Finds a lambda or local function in <paramref name="member"/> that captures <c>this</c> and no variable, and is made a delegate that code could compare.</summary>
+    public static SyntaxNode? FindDelegateCapturingOnlyThis(SemanticModel model, MemberDeclarationSyntax member, CancellationToken cancellationToken)
+        => FindFunction(model, member, function => CapturedFrom(model, function, [], cancellationToken) is [TypeDeclarationSyntax], cancellationToken);
+
+    /// <summary>Finds a lambda or local function in <paramref name="member"/> that captures <paramref name="variable"/> and nothing else, and is made a delegate that code could compare.</summary>
+    public static SyntaxNode? FindDelegateCapturingOnly(SemanticModel model, MemberDeclarationSyntax member, ISymbol variable, CancellationToken cancellationToken)
+        => FindFunction(
+            model,
+            member,
+            function =>
+            {
+                var uses = member.DescendantNodes().OfType<IdentifierNameSyntax>().Where(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, variable)).ToList();
+                return CapturedFrom(model, function, [], cancellationToken).Count > 0 && CapturedFrom(model, function, uses, cancellationToken).Count == 0;
+            },
+            cancellationToken);
+
+    static SyntaxNode? FindFunction(SemanticModel model, MemberDeclarationSyntax member, Func<SyntaxNode, bool> isAffected, CancellationToken cancellationToken)
+        => member.DescendantNodes()
+            .Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
+            .FirstOrDefault(function => isAffected(function) && MayBeCompared(model, function, member, cancellationToken));
+
     static bool LosesCapture(SemanticModel model, SyntaxNode function, IReadOnlyList<SyntaxNode> removed, SyntaxNode? writtenInstead, CancellationToken cancellationToken)
     {
-        var before = CapturedFrom(model, function, [], cancellationToken);
-        before.ExceptWith(CapturedFrom(model, function, removed, cancellationToken));
-        before.ExceptWith((writtenInstead?.DescendantNodesAndSelf() ?? []).Select(node => PlaceCaptured(model, node, function, cancellationToken)).OfType<SyntaxNode>());
-        return before.Count > 0;
+        var lost = CapturedFrom(model, function, [], cancellationToken).ToHashSet();
+        lost.ExceptWith(CapturedFrom(model, function, removed, cancellationToken));
+        lost.ExceptWith((writtenInstead?.DescendantNodesAndSelf() ?? []).Select(node => PlaceCaptured(model, node, [function], cancellationToken)).OfType<SyntaxNode>());
+        return lost.Count > 0;
     }
 
     /// <summary>The blocks, or other nodes, that declare the variables a function captures, and the type of a captured <c>this</c>.</summary>
-    static HashSet<SyntaxNode> CapturedFrom(SemanticModel model, SyntaxNode function, IReadOnlyList<SyntaxNode> removed, CancellationToken cancellationToken)
-        => [.. function.DescendantNodes()
-            .Where(node => !removed.Any(gone => gone.Span.Contains(node.Span)))
-            .Select(node => PlaceCaptured(model, node, function, cancellationToken))
-            .OfType<SyntaxNode>()];
+    static List<SyntaxNode> CapturedFrom(SemanticModel model, SyntaxNode function, IReadOnlyList<SyntaxNode> removed, CancellationToken cancellationToken)
+    {
+        var functions = WithLocalFunctionsUsed(model, function, cancellationToken);
+        return [.. functions
+            .SelectMany(used => used.DescendantNodes())
+            .Where(node => !removed.Any(gone => gone.SyntaxTree == node.SyntaxTree && gone.Span.Contains(node.Span)))
+            .Select(node => PlaceCaptured(model, node, functions, cancellationToken))
+            .OfType<SyntaxNode>()
+            .Distinct()];
+    }
 
-    static SyntaxNode? PlaceCaptured(SemanticModel model, SyntaxNode node, SyntaxNode function, CancellationToken cancellationToken)
+    /// <summary>A function also captures what a local function that it uses captures.</summary>
+    static HashSet<SyntaxNode> WithLocalFunctionsUsed(SemanticModel model, SyntaxNode function, CancellationToken cancellationToken)
+    {
+        var used = new HashSet<SyntaxNode>();
+        var pending = new Stack<SyntaxNode>([function]);
+        while (pending.TryPop(out var current))
+        {
+            if (!used.Add(current))
+            {
+                continue;
+            }
+
+            foreach (var name in current.DescendantNodes().OfType<SimpleNameSyntax>())
+            {
+                if (model.GetSymbolInfo(name, cancellationToken).Symbol is IMethodSymbol { MethodKind: MethodKind.LocalFunction, DeclaringSyntaxReferences: [var declaration] })
+                {
+                    pending.Push(declaration.GetSyntax(cancellationToken));
+                }
+            }
+        }
+
+        return used;
+    }
+
+    static SyntaxNode? PlaceCaptured(SemanticModel model, SyntaxNode node, IReadOnlyCollection<SyntaxNode> functions, CancellationToken cancellationToken)
     {
         if (node is ThisExpressionSyntax or BaseExpressionSyntax)
         {
-            return ContainingType(function);
+            return ContainingType(functions.First());
         }
 
         if (node is not SimpleNameSyntax name)
@@ -50,14 +100,14 @@ public static class LostCaptures
         if (symbol is ILocalSymbol { IsConst: false } or IParameterSymbol)
         {
             var declaration = symbol.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax(cancellationToken);
-            return declaration is null || function.Contains(declaration)
+            return declaration is null || functions.Any(function => function.Contains(declaration))
                 ? null
                 : declaration.Ancestors().First(ancestor => ancestor is BlockSyntax or SwitchStatementSyntax or ForStatementSyntax or CommonForEachStatementSyntax or AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or MemberDeclarationSyntax or CompilationUnitSyntax);
         }
 
         var isQualified = name.Parent is MemberAccessExpressionSyntax access && access.Name == name;
         return !isQualified && symbol is IFieldSymbol { IsStatic: false } or IPropertySymbol { IsStatic: false } or IEventSymbol { IsStatic: false } or IMethodSymbol { IsStatic: false, MethodKind: MethodKind.Ordinary }
-            ? ContainingType(function)
+            ? ContainingType(functions.First())
             : null;
     }
 
@@ -72,6 +122,6 @@ public static class LostCaptures
             .Select(operation => operation is IDelegateCreationOperation ? operation : operation?.Parent)
             .OfType<IDelegateCreationOperation>()
             .Where(creation => function is not AnonymousFunctionExpressionSyntax || creation.Target.Syntax == function)
-            .Any(creation => !DelegateIdentity.IsPassedToEnumerable(creation));
+            .Any(creation => !DelegateIdentity.IsPassedToEnumerable(creation) && !DelegateIdentity.IsOnlyCalled(creation, model, cancellationToken));
     }
 }

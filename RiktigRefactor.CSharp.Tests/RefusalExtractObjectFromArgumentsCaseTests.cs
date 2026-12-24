@@ -174,12 +174,12 @@ public class RefusalExtractObjectFromArgumentsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The runtime binds the call, so the tool can't update it; the tool reports it as a use that is not an ordinary call.
+    // The runtime binds the call, so the tool can't update it.
     [Fact]
     [Spec("C# spec §12.3.3 Dynamic binding")]
     public Task DynamicCall()
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/dynamic-call", "Point", "x", "y")
-            .ExpectRefusal("method-group-reference")
+            .ExpectRefusal("dynamic-access-possible")
             .RunAsync();
 
     // The body changes the parameter, which a read-only member can't.
@@ -287,6 +287,42 @@ public class RefusalExtractObjectFromArgumentsCaseTests
     [Spec("C# spec §16.4.4 Struct constructors")]
     public Task StructParameterChanged()
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/struct-parameter-changed", "Arguments", "counter", "extra")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection finds the method by its name and passes a number.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/string-names-symbol", "Input", "number")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The tree would show an object that is created.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTreeOrQuery()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/expression-tree-or-query", "Input", "number")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection would find the new type, where it found none.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesNewType()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/string-names-new-type", "Input", "number")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Unsafe code changes the parameter through the reference it got, but a property gives it a copy.
+    [Fact]
+    [Spec("C# spec §24.3 Pointer types")]
+    public Task StructMutationPossibleThroughPointer()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/struct-mutation-possible-through-pointer", "Input", "number")
             .ExpectRefusal("struct-mutation-possible")
             .NaiveShouldFail()
             .RunAsync();

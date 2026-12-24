@@ -443,4 +443,14 @@ public class RefusalReorderParametersCaseTests
             .ExpectRefusal("implicit-reference")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection finds the method by its name and passes the arguments by position.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbolReflection()
+        => ReorderParametersCase.InDirectory("refuse/string-names-symbol-reflection")
+            .WithOrder("second", "first")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

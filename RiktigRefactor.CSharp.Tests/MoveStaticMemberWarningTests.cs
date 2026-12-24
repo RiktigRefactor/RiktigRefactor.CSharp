@@ -20,12 +20,12 @@ public class MoveStaticMemberWarningTests
         {
             static void Main()
             {
-                System.Console.WriteLine(typeof(Order).GetMethod("Tax"));
+                System.Console.WriteLine("Tax");
             }
         }
         """;
 
-    // Reflection looks for the member by its name in the type it was in.
+    // Nothing shows whether the string is used to find the member; one that is given to reflection is refused.
     [Fact]
     public async Task WarnsWhenAStringEqualsTheMembersName()
     {
@@ -38,6 +38,6 @@ public class MoveStaticMemberWarningTests
         Assert.Equal(RefactoringStatus.Success, result.Status);
         var warning = Assert.Single(result.Warnings);
         Assert.Equal(WarningCodes.StringMatchesOldName, warning.Code);
-        Assert.Equal(new Position(14, 58), warning.Location!.Start);
+        Assert.Equal(new Position(14, 34), warning.Location!.Start);
     }
 }

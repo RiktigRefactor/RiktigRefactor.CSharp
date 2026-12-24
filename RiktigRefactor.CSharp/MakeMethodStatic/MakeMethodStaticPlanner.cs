@@ -141,12 +141,12 @@ public class MakeMethodStaticPlanner
             return Refuse(RefusalCodes.InitializationOrder, $"`{method.ContainingType.Name}` is a struct with a static constructor, which a call of a static method starts, but not a call on a `default` value.", method.Locations[0], null);
         }
 
-        if (await MethodTargets.FindDisabledTextMentioningAsync(this._solution, method.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled)
+        if (LostCaptures.FindDelegateCapturingOnlyThis(model, this._declaration, this._cancellationToken) is { } identified)
         {
-            return Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{method.Name}`, so its calls can't be updated in every configuration.", disabled, null);
+            return Refuse(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are equal, because they capture only `this`, and those that capture a parameter would not be.", identified.GetLocation(), null);
         }
 
-        return await DynamicAccess.FindAsync(this._solution, [method.Name], this._cancellationToken).ConfigureAwait(false);
+        return await MemberLookups.FindAsync(this._solution, method, this._cancellationToken).ConfigureAwait(false);
     }
 
     async Task<RefusalReason?> PlanCallsAsync()

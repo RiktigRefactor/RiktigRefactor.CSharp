@@ -243,7 +243,7 @@ public class ReplaceParameterWithValueCaseTests
     [Spec("C# spec §12.3.3 Dynamic binding")]
     public Task DynamicCall()
         => ReplaceParameterWithValueCase.InDirectory("refuse/dynamic-call")
-            .ExpectRefusal("call-does-not-bind")
+            .ExpectRefusal("dynamic-access-possible")
             .RunAsync();
 
     // The comment goes away with the argument, with a warning.
@@ -276,5 +276,39 @@ public class ReplaceParameterWithValueCaseTests
         => ReplaceParameterWithValueCase.InDirectory("refuse/interface-member-with-default")
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection finds the method by its name and passes the argument that would go.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/string-names-symbol")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The tree has a node for the argument, which would go.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTreeOrQuery()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/expression-tree-or-query")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The call in the other configuration would keep its argument.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegionCall()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/preprocessor-region-call")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // A local variable can not have the attribute.
+    [Fact]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task NotOrdinaryParameterAttribute()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/not-ordinary-parameter-attribute")
+            .ExpectRefusal("not-ordinary-parameter")
             .RunAsync();
 }

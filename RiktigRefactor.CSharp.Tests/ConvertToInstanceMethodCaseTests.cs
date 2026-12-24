@@ -243,4 +243,24 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("lock-on-type")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection finds the static method by its name and passes the receiver.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task StringNamesSymbol()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/string-names-symbol")
+            .WithReceiver("program")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Each delegate has a target of its own, which holds the parameter; those that capture `this` would have the same one.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task LambdaCapturesOnlyTheReceiver()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/lambda-captures-only-the-receiver")
+            .WithReceiver("program")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

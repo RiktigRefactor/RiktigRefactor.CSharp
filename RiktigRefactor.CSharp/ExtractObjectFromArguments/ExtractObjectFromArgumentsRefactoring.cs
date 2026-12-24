@@ -44,7 +44,7 @@ public static class ExtractObjectFromArgumentsRefactoring
         RefactoringResult Refuse(string code, string message) => RefactoringResult.Refuse(code, message, location);
 
         var newParameterName = parameterName ?? MethodTargets.LocalNameFor(typeName);
-        if (!IsPlainIdentifier(typeName) || !IsPlainIdentifier(newParameterName))
+        if (!NewNameLookups.IsPlainIdentifier(typeName) || !NewNameLookups.IsPlainIdentifier(newParameterName))
         {
             return Refuse(RefusalCodes.InvalidIdentifier, "The type name or the parameter name is not a valid identifier, or is a keyword.");
         }
@@ -53,6 +53,11 @@ public static class ExtractObjectFromArgumentsRefactoring
         if (symbol is not IMethodSymbol { MethodKind: MethodKind.Ordinary } method || SymbolIdentity.Normalize(method) is not IMethodSymbol definition)
         {
             return Refuse(RefusalCodes.NoSymbol, "The cursor is not on a method or a call of one.");
+        }
+
+        if ((await MemberLookups.FindAsync(solution, definition, cancellationToken).ConfigureAwait(false) ?? await NewNameLookups.FindAsync(solution, typeName, cancellationToken).ConfigureAwait(false)) is { } lookup)
+        {
+            return RefactoringResult.Refuse(lookup);
         }
 
         var plan = await PlanAsync(solution, definition, parameterNames, cancellationToken).ConfigureAwait(false);
@@ -71,9 +76,6 @@ public static class ExtractObjectFromArgumentsRefactoring
         return await RewriteAndVerify.RunAsync(solution, edits.Edits!, [], (name, _) => removedNames.Any(removed => removed.Tree == name.SyntaxTree && removed.Span.Contains(name.Identifier.Span)), RefusalCodesForErrors, allowCallerInfoChanges, [], cancellationToken).ConfigureAwait(false);
     }
 
-    static bool IsPlainIdentifier(string name)
-        => SyntaxFacts.IsValidIdentifier(name) && SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None && SyntaxFacts.GetContextualKeywordKind(name) == SyntaxKind.None;
-
     static string MemberNameFor(string parameterName)
     {
         var trimmed = parameterName.TrimStart('_');
@@ -82,7 +84,7 @@ public static class ExtractObjectFromArgumentsRefactoring
 
     static async Task<Plan> PlanAsync(Solution solution, IMethodSymbol method, IReadOnlyList<string> parameterNames, CancellationToken cancellationToken)
     {
-        static Plan Refused(string code, string message) => new(new Problem(code, message), null!, [], [], null!);
+        static Plan Refused(string code, string message) => new(new CallSites.Problem(code, message), null!, [], [], null!);
         if (await FindMethodProblemAsync(solution, method, cancellationToken).ConfigureAwait(false) is { } methodProblem)
         {
             return Refused(methodProblem.Code, methodProblem.Message);
@@ -106,7 +108,7 @@ public static class ExtractObjectFromArgumentsRefactoring
             return Refused(RefusalCodes.InvalidReceiver, "Name at least one parameter, each once.");
         }
 
-        if (grouped.Any(parameter => parameter.RefKind != RefKind.None || parameter.IsParams || parameter.HasExplicitDefaultValue || parameter.ScopedKind != ScopedKind.None || parameter.Type.IsRefLikeType || parameter.GetAttributes().Length > 0 || !IsPlainIdentifier(parameter.Name) || MemberNameFor(parameter.Name).Length == 0))
+        if (grouped.Any(parameter => parameter.RefKind != RefKind.None || parameter.IsParams || parameter.HasExplicitDefaultValue || parameter.ScopedKind != ScopedKind.None || parameter.Type.IsRefLikeType || parameter.GetAttributes().Length > 0 || !NewNameLookups.IsPlainIdentifier(parameter.Name) || MemberNameFor(parameter.Name).Length == 0))
         {
             return Refused(RefusalCodes.NotOrdinaryParameter, "A parameter is `ref`, `out`, `in`, `params`, `scoped`, optional, a `ref struct`, has attributes, or has a name that can't become a member name.");
         }
@@ -120,7 +122,7 @@ public static class ExtractObjectFromArgumentsRefactoring
         var ordered = indexes.Select(index => method.Parameters[index]).ToList();
         var (calls, callProblem) = await CallSites.FindAsync(solution, method, cancellationToken).ConfigureAwait(false);
         return callProblem is not null
-            ? Refused(RefusalCodes.MethodGroupReference, callProblem)
+            ? new Plan(callProblem, null!, [], [], null!)
             : new Plan(null, declaration, ordered, calls!, containingType);
     }
 
@@ -209,6 +211,7 @@ public static class ExtractObjectFromArgumentsRefactoring
     static (string Code, string Message)? ReplaceBodyUses(SemanticModel model, MethodDeclarationSyntax declaration, List<IParameterSymbol> grouped, string parameterName, string parameterAnchor, Func<IParameterSymbol, string> memberAnchor, DocumentId documentId, List<SourceEdit> edits, List<(SyntaxTree Tree, TextSpan Span)> removed, CancellationToken cancellationToken)
     {
         var body = declaration.Body ?? (SyntaxNode?)declaration.ExpressionBody;
+        var mayKeepReferences = new Lazy<bool>(() => new UnsafeCodeReach(model.Compilation, cancellationToken).MayUseUnsafeCode(model.Compilation.Assembly));
         foreach (var name in body?.DescendantNodes().OfType<IdentifierNameSyntax>() ?? [])
         {
             var parameter = grouped.FirstOrDefault(candidate => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, candidate));
@@ -230,6 +233,11 @@ public static class ExtractObjectFromArgumentsRefactoring
             if (model.GetOperation(name, cancellationToken) is { } use && StructCopies.MayWrite(use))
             {
                 return (RefusalCodes.StructMutationPossible, $"`{name.Parent}` may change the struct in a grouped parameter, and would change a copy of the record's property instead.");
+            }
+
+            if (mayKeepReferences.Value && model.GetOperation(name, cancellationToken) is { } passed && UnwrittenReferences.PassesVariable(passed))
+            {
+                return (RefusalCodes.StructMutationPossible, $"`{name.Parent}` gets a reference to a grouped parameter, and unsafe code could change the parameter through it, but not the record's property.");
             }
 
             if (name.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" })
@@ -271,7 +279,7 @@ public static class ExtractObjectFromArgumentsRefactoring
 
     record Problem(string Code, string Message);
 
-    record Plan(Problem? Problem, MethodDeclarationSyntax Declaration, List<IParameterSymbol> Grouped, List<CallSites.Call> Calls, TypeDeclarationSyntax ContainingType);
+    record Plan(CallSites.Problem? Problem, MethodDeclarationSyntax Declaration, List<IParameterSymbol> Grouped, List<CallSites.Call> Calls, TypeDeclarationSyntax ContainingType);
 
     record Written(Problem? Problem, List<SourceEdit>? Edits, List<(SyntaxTree Tree, TextSpan Span)> RemovedNames);
 }
