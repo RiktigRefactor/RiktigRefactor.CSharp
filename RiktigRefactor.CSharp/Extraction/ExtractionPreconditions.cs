@@ -19,6 +19,7 @@ public static class ExtractionPreconditions
             ?? FindThisProblem(plan, form)
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
+            ?? FindLocalFunctionUsedOutside(model, plan, form, cancellationToken)
             ?? FindVariableProblem(model, plan, form, cancellationToken)
             ?? FindCaptureSharedByRunsAfterGoto(plan, form)
             ?? FindConditionalCallProblem(model, plan, form, cancellationToken)
@@ -368,6 +369,24 @@ public static class ExtractionPreconditions
         }
 
         return null;
+    }
+
+    /// <summary>A block can use its local functions before it declares them, and without the declaration a name may find a method instead.</summary>
+    static RefusalReason? FindLocalFunctionUsedOutside(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    {
+        var declared = plan.Selection.Statements.OfType<LocalFunctionStatementSyntax>().Select(function => model.GetDeclaredSymbol(function, cancellationToken)).OfType<ISymbol>().ToHashSet(SymbolEqualityComparer.Default);
+        if (declared.Count == 0)
+        {
+            return null;
+        }
+
+        var used = plan.Selection.Statements[0].Parent!.DescendantNodes()
+            .OfType<SimpleNameSyntax>()
+            .Where(name => !plan.Selection.Span.Contains(name.Span))
+            .FirstOrDefault(name => model.GetSymbolInfo(name, cancellationToken).Symbol is { } symbol && declared.Contains(symbol.OriginalDefinition));
+        return used is null
+            ? null
+            : Refuse(RefusalCodes.DeclarationEscapes, $"The local function `{used.Identifier.ValueText}` is declared in the selection and used outside it, where the {form.Noun}'s own would not be found.", used, null);
     }
 
     static RefusalReason? FindVariableProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)

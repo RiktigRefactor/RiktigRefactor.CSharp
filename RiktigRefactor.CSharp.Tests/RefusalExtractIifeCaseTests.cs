@@ -683,4 +683,13 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The call before the selection would find the method instead of the local function.
+    [Fact]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    public Task LocalFunctionUsedBeforeSelection()
+        => ExtractIifeCase.InDirectory("refuse/local-function-used-before-selection")
+            .ExpectRefusal("declaration-escapes")
+            .NaiveShouldFail()
+            .RunAsync();
 }
