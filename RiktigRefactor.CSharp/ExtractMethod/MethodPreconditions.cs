@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
@@ -58,9 +59,19 @@ public static class MethodPreconditions
             ?? FindLocalDeclarationProblem(model, plan, cancellationToken)
             ?? FindReadonlyWrite(model, plan, cancellationToken)
             ?? FindTypeParameterProblem(plan, home)
+            ?? FindDelegateSharingThis(model, plan, home, cancellationToken)
             ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken)
             ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken)
             ?? DelegateCaches.FindLambdaInGenericLocalFunction(model, plan, home.NestedFunctions, cancellationToken);
+
+    static RefusalReason? FindDelegateSharingThis(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+        => LostCaptures.FindDelegateSharingThis(model, home.Member, plan.Selection.Span, cancellationToken) is { } function
+            ? Refuse(
+                RefusalCodes.MethodIdentityObservable,
+                $"`{function}` uses `this`, and is a method of the object that holds the variables of another lambda or local function that also does. In different methods they would have different objects, which code can compare as the `Target` of their delegates.",
+                function,
+                null)
+            : null;
 
     /// <param name="home">Null when no member of a type holds the selection.</param>
     public static RefusalReason? FindPlaceProblem(ExtractionPlan plan, MethodHome? home)

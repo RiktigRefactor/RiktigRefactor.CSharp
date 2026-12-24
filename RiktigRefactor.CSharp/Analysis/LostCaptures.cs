@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.Text;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -34,6 +35,25 @@ public static class LostCaptures
                 return CapturedFrom(model, function, [], cancellationToken).Count > 0 && CapturedFrom(model, function, uses, cancellationToken).Count == 0;
             },
             cancellationToken);
+
+    /// <summary>
+    /// Finds a lambda or local function whose delegates would get another <c>Target</c> when the code in <paramref name="moved"/> goes to another method of the type.
+    /// Where a function captures both `this` and a variable, the object that holds the variable holds `this` too, and a function that captures only `this` is a method of that object, instead of one of `this`.
+    /// So the two must stay in one method.
+    /// </summary>
+    public static SyntaxNode? FindDelegateSharingThis(SemanticModel model, MemberDeclarationSyntax member, TextSpan moved, CancellationToken cancellationToken)
+    {
+        var functions = member.DescendantNodes()
+            .Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
+            .Select(node => (Node: node, IsMoved: moved.Contains(node.Span), Captured: CapturedFrom(model, node, [], cancellationToken)))
+            .Where(function => function.Captured.Any(place => place is TypeDeclarationSyntax))
+            .ToList();
+        return functions
+            .Where(function => function.Captured.Count == 1)
+            .Where(function => functions.Any(other => other.IsMoved != function.IsMoved && other.Captured.Any(place => place is not TypeDeclarationSyntax && place.Contains(function.Node))))
+            .Select(function => function.Node)
+            .FirstOrDefault(function => MayBeCompared(model, function, member, cancellationToken));
+    }
 
     static SyntaxNode? FindFunction(SemanticModel model, MemberDeclarationSyntax member, Func<SyntaxNode, bool> isAffected, CancellationToken cancellationToken)
         => member.DescendantNodes()

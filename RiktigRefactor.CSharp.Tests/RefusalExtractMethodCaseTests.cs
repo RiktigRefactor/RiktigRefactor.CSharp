@@ -996,4 +996,22 @@ public class RefusalExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("refuse/variable-changed-through-function-pointer")
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .RunAsync();
+
+    // The object that holds `offset` holds `this` too, so the lambda that uses only `this` is a method of it as well.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task ClosureSharedThroughThis()
+        => ExtractMethodCase.InDirectory("refuse/closure-shared-through-this")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The selected lambda uses only `this`, and is a method of the object that holds `offset` for the other one.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task ClosureSharedThroughThisByTheSelection()
+        => ExtractMethodCase.InDirectory("refuse/closure-shared-through-this-by-the-selection")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
