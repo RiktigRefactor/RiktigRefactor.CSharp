@@ -51,6 +51,20 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.StringNamesSymbol, Assert.Single(result.Reasons).Code);
     }
 
+    // The generator lists every method, so a new one changes the generated `MemberNames.All`.
+    [Fact]
+    public async Task RefusesWhenTheNewMethodChangesGeneratedCode()
+    {
+        var solution = ProjectWithGenerator("MemberNames.marker", string.Empty);
+        solution = AddDocument(solution, "Order.cs", "static class Order { public static int Tax(int amount) => amount / 4; }");
+        solution = AddDocument(solution, "Program.cs", "class Program { static void Main() { if (MemberNames.All != \"Main,Tax\" || Order.Tax(8) != 2) throw new System.Exception(); } }");
+
+        var result = await ExtractAsync(solution, "Order.cs", "amount / 4", "Quarter");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.BindingWouldChange, Assert.Single(result.Reasons).Code);
+    }
+
     // The variable is an int in one project and a long in the other, so each would need another method.
     [Fact]
     public async Task RefusesWhenProjectsSharingTheFileNeedDifferentMethods()

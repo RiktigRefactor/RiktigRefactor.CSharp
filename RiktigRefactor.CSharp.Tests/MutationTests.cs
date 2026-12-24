@@ -24,7 +24,7 @@ public partial class MutationTests(ITestOutputHelper output)
     /// <summary>What the names of the test classes have for a directory whose name they do not have, or not all; the files of any other directory are tried on all tests.</summary>
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
     {
-        ["Extraction"] = ["ExtractIife", "ExtractMethod"],
+        ["Extraction"] = ["ExtractIife", "ExtractMethod", "EditedFiles"],
         ["IfStatements"] = ["IfStatement", "OtherConfigurations", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
         ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
