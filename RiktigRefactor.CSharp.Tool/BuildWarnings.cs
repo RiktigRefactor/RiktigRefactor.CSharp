@@ -44,12 +44,15 @@ public static partial class BuildWarnings
         var start = new ProcessStartInfo("dotnet", ["msbuild", project.FilePath!, .. LoadingBuild, .. framework.Success ? [$"-property:TargetFramework={framework.Groups[1].Value}"] : Array.Empty<string>()])
         {
             WorkingDirectory = Path.GetDirectoryName(project.FilePath)!,
+            // As in GitRepository: the input of `riktig-cs mcp` is not the child's to read.
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
         };
         try
         {
             using var process = Process.Start(start)!;
+            process.StandardInput.Close();
             var output = process.StandardOutput.ReadToEndAsync(cancellationToken);
             var error = process.StandardError.ReadToEndAsync(cancellationToken);
             await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);

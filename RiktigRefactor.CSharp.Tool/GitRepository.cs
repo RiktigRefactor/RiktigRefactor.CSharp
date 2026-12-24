@@ -86,7 +86,8 @@ public class GitRepository
         var start = new ProcessStartInfo("git")
         {
             WorkingDirectory = workingDirectory,
-            RedirectStandardInput = standardInput is not null,
+            // A child that inherits the input of `riktig-cs mcp` could read the client's messages, or hang on Windows.
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             StandardOutputEncoding = Encoding.UTF8,
@@ -107,8 +108,9 @@ public class GitRepository
             if (standardInput is not null)
             {
                 await process.StandardInput.WriteAsync(standardInput).ConfigureAwait(false);
-                process.StandardInput.Close();
             }
+
+            process.StandardInput.Close();
 
             var output = process.StandardOutput.ReadToEndAsync();
             var error = process.StandardError.ReadToEndAsync();
