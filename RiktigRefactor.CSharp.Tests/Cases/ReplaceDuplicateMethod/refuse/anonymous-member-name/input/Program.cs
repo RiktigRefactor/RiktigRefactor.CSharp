@@ -1,6 +1,6 @@
 static class Show
 {
-    public static string /*keep*/Describe(int count) => new { count }.ToString()!;
+    public static string /*keep:|*/Describe(int count) => new { count }.ToString()!;
 
     public static string /*|*/Render(int total) => new { total }.ToString()!;
 }

@@ -39,7 +39,7 @@ namespace Billing
 
     static class Rules
     {
-        public static int /*keep*/Head(Pair pair)
+        public static int /*keep:|*/Head(Pair pair)
         {
             int[] items = [.. pair];
             return items[0];

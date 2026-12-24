@@ -10,7 +10,7 @@ static class Log
 
 static class Work
 {
-    public static void /*keep*/Run() => Log.Write();
+    public static void /*keep:|*/Run() => Log.Write();
 
     public static void /*|*/Go() => Log.Write();
 }

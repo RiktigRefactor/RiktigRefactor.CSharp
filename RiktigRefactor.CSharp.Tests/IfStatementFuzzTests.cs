@@ -20,7 +20,7 @@ public class IfStatementFuzzTests
 {
     static readonly bool IsEnabled = Environment.GetEnvironmentVariable("RIKTIG_FUZZ_IF_STATEMENTS") == "1";
 
-    static readonly string[] Markers = ["/*[*/", "/*]*/", "/*|*/", "/*keep*/", "/*(*/", "/*)*/"];
+    static readonly string[] Markers = ["/*[*/", "/*]*/", "/*|*/", "/*keep:|*/", "/*additionalOccurrences:[*/", "/*additionalOccurrences:]*/"];
 
     /// <summary>Programs that look at the line they run in, which these refactorings change as a documented limitation.</summary>
     static readonly string[] NamesThatObserveWhereCodeRuns = ["StackTrace", "StackFrame", "CallerLineNumber"];

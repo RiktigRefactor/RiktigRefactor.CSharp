@@ -1,6 +1,6 @@
 public static class First
 {
-    public static string /*keep*/Describe(int x) => $"{Log.Member()} {Log.File()} {Log.Expr(x * 2)} {Log.Line() > 0}";
+    public static string /*keep:|*/Describe(int x) => $"{Log.Member()} {Log.File()} {Log.Expr(x * 2)} {Log.Line() > 0}";
 }
 
 public static class Second

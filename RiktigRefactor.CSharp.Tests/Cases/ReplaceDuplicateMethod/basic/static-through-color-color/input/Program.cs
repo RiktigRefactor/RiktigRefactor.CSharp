@@ -5,7 +5,7 @@ class Pricing
 
 static class Rules
 {
-    public static int /*keep*/Twice(int value) => value * 2;
+    public static int /*keep:|*/Twice(int value) => value * 2;
 }
 
 class Shop

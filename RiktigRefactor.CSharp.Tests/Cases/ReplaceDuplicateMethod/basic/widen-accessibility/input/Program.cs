@@ -1,6 +1,6 @@
 class Pricing
 {
-    static int /*keep*/Round(int value) => (value + 5) / 10 * 10;
+    static int /*keep:|*/Round(int value) => (value + 5) / 10 * 10;
 
     public static int Price(int raw) => Round(raw);
 }

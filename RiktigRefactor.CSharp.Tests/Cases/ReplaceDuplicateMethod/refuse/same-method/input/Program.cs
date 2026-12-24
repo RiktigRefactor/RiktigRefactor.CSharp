@@ -1,6 +1,6 @@
 static class Ops
 {
-    public static int /*keep*/One() => 1;
+    public static int /*keep:|*/One() => 1;
 }
 
 class Program

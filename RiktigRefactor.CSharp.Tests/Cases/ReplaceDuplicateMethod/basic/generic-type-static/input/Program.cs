@@ -4,7 +4,7 @@ static class Cache<T>
 {
     public static readonly List<T> Items = new List<T>();
 
-    public static int /*keep*/Count() => Items.Count;
+    public static int /*keep:|*/Count() => Items.Count;
 
     public static int /*|*/Size() => Items.Count;
 

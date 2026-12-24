@@ -14,7 +14,7 @@ class Order
 
 class Pricing
 {
-    public static int /*keep*/Single() => 1;
+    public static int /*keep:|*/Single() => 1;
 }
 
 class Program

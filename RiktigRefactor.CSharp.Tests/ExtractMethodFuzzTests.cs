@@ -13,7 +13,7 @@ public class ExtractMethodFuzzTests
 {
     static readonly bool IsEnabled = Environment.GetEnvironmentVariable("RIKTIG_FUZZ_EXTRACT_METHOD") == "1";
 
-    static readonly string[] Markers = ["/*[*/", "/*]*/", "/*|*/", "/*keep*/", "/*(*/", "/*)*/"];
+    static readonly string[] Markers = ["/*[*/", "/*]*/", "/*|*/", "/*keep:|*/", "/*additionalOccurrences:[*/", "/*additionalOccurrences:]*/"];
 
     /// <summary>Programs that look at the method or the line they run in, which Extract Method changes as a documented limitation.</summary>
     static readonly string[] NamesThatObserveWhereCodeRuns = ["GetCurrentMethod", "StackTrace", "StackFrame", "CallerLineNumber"];

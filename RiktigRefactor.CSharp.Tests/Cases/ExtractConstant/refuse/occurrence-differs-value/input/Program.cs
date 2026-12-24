@@ -2,7 +2,7 @@ class Program
 {
     static int Net(int gross) => gross - /*[*/21/*]*/;
 
-    static int Gross(int net) => net + /*(*/22/*)*/;
+    static int Gross(int net) => net + /*additionalOccurrences:[*/22/*additionalOccurrences:]*/;
 
     static void Main()
     {

@@ -13,7 +13,7 @@ class Order
 
 class Pricing
 {
-    public static bool /*keep*/Held()
+    public static bool /*keep:|*/Held()
     {
         [MethodImpl(MethodImplOptions.Synchronized)]
         static bool Check() => Monitor.IsEntered(typeof(Order));

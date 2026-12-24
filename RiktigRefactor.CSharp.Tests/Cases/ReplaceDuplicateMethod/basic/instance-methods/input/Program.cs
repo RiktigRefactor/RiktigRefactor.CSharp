@@ -2,7 +2,7 @@ class Counter
 {
     int count;
 
-    public int /*keep*/Next(int step)
+    public int /*keep:|*/Next(int step)
     {
         count += step;
         return count;

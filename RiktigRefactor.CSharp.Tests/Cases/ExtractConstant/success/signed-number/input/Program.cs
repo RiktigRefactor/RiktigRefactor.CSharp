@@ -2,7 +2,7 @@ class Program
 {
     static int Flip(int value) => value * /*[*/-1/*]*/;
 
-    static int Mirror(int value) => value * /*(*/-1/*)*/;
+    static int Mirror(int value) => value * /*additionalOccurrences:[*/-1/*additionalOccurrences:]*/;
 
     static void Main()
     {

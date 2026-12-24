@@ -1,6 +1,6 @@
 static class Describer
 {
-    public static string /*keep*/Describe(object value) => "object " + value;
+    public static string /*keep:|*/Describe(object value) => "object " + value;
 
     public static string Describe(string text) => "string " + text;
 

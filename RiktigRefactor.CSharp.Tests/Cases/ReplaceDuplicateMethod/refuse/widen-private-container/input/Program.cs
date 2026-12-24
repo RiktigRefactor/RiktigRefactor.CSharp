@@ -2,7 +2,7 @@ static class Outer
 {
     private static class Inner
     {
-        public static int /*keep*/Twice(int value) => value * 2;
+        public static int /*keep:|*/Twice(int value) => value * 2;
     }
 
     public static int Four() => Inner.Twice(2);

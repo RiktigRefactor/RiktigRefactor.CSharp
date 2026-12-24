@@ -3,7 +3,7 @@ using System.Linq;
 
 static class Stats
 {
-    public static int /*keep*/SumOfDoubles(List<int> numbers)
+    public static int /*keep:|*/SumOfDoubles(List<int> numbers)
     {
         var total = numbers.Select(n => n * 2).Sum();
         foreach (var n in numbers)

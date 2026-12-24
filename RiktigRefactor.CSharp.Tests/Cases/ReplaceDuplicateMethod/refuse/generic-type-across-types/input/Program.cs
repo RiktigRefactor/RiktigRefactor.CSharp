@@ -5,7 +5,7 @@ static class Cache<T>
 
 static class Numbers<T>
 {
-    public static int /*keep*/Single() => 1;
+    public static int /*keep:|*/Single() => 1;
 }
 
 class Program

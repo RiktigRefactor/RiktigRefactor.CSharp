@@ -12,7 +12,7 @@ ref struct Shouting
 
     public void /*|*/AppendFormatted(int value) => _text.Append(value * 2);
 
-    public void /*keep*/AppendDoubled(int value) => _text.Append(value * 2);
+    public void /*keep:|*/AppendDoubled(int value) => _text.Append(value * 2);
 
     public void AppendFormatted<T>(T value) => _text.Append(value);
 

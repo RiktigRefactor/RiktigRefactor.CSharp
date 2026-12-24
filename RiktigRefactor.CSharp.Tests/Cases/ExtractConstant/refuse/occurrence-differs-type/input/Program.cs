@@ -4,7 +4,7 @@ class Program
 
     static void Main()
     {
-        if (Describe(/*[*/1/*]*/) != "1" || Describe(/*(*/1L/*)*/) != "1")
+        if (Describe(/*[*/1/*]*/) != "1" || Describe(/*additionalOccurrences:[*/1L/*additionalOccurrences:]*/) != "1")
         {
             throw new System.Exception("Describe should give 1.");
         }

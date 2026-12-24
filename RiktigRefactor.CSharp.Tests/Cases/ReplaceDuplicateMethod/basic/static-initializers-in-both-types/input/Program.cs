@@ -22,7 +22,7 @@ class Pricing
 {
     public static int Discount = Trace.Add("Pricing initialized");
 
-    public static int /*keep*/Double(int value) => value * 2;
+    public static int /*keep:|*/Double(int value) => value * 2;
 }
 
 class Program

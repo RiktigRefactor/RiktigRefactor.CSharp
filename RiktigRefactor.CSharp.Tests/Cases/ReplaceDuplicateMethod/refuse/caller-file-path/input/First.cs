@@ -1,4 +1,4 @@
 public static class First
 {
-    public static string /*keep*/Locate() => Log.File();
+    public static string /*keep:|*/Locate() => Log.File();
 }

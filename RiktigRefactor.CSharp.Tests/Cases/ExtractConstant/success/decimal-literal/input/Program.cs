@@ -2,7 +2,7 @@ class Program
 {
     static decimal WithMarkup(decimal price) => price * /*[*/1.25m/*]*/;
 
-    static decimal Wholesale(decimal price) => price / /*(*/1.25m/*)*/;
+    static decimal Wholesale(decimal price) => price / /*additionalOccurrences:[*/1.25m/*additionalOccurrences:]*/;
 
     static void Main()
     {

@@ -7,7 +7,7 @@ class Program
 
     class Printer
     {
-        public int Characters(int rows) => rows * /*(*/80/*)*/;
+        public int Characters(int rows) => rows * /*additionalOccurrences:[*/80/*additionalOccurrences:]*/;
     }
 
     static void Main()

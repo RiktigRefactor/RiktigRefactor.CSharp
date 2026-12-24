@@ -1,6 +1,6 @@
 static partial class Ops
 {
-    public static int /*keep*/Length(string text) => text == null ? 0 : text.Length;
+    public static int /*keep:|*/Length(string text) => text == null ? 0 : text.Length;
 }
 
 class Program

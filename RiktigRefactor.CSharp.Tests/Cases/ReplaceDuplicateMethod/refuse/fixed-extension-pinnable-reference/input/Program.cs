@@ -33,7 +33,7 @@ namespace Billing
 
     static unsafe class Rules
     {
-        public static int /*keep*/Peek(Holder holder)
+        public static int /*keep:|*/Peek(Holder holder)
         {
             fixed (int* pointer = holder)
             {

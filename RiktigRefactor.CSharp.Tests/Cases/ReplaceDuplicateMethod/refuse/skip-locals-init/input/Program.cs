@@ -12,7 +12,7 @@ class Order
 
 class Pricing
 {
-    public static int /*keep*/Lead()
+    public static int /*keep:|*/Lead()
     {
         System.Span<int> numbers = stackalloc int[4];
         return numbers[0];

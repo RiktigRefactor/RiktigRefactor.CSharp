@@ -1,6 +1,6 @@
 static class Greeting
 {
-    public static string /*keep*/Hello(string name = "world") => "Hello, " + name;
+    public static string /*keep:|*/Hello(string name = "world") => "Hello, " + name;
 
     public static string /*|*/Greet(string name = "you") => "Hello, " + name;
 }

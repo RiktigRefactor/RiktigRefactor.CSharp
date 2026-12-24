@@ -7,7 +7,7 @@ class Box : ISized
 {
     public int /*|*/Size() => 3;
 
-    public int /*keep*/Count() => 3;
+    public int /*keep:|*/Count() => 3;
 }
 
 class Program

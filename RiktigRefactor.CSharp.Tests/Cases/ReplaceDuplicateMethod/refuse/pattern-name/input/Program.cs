@@ -4,7 +4,7 @@ class Bag
 {
     readonly List<int> items = new List<int> { 1, 2 };
 
-    public List<int>.Enumerator /*keep*/Enumerate() => items.GetEnumerator();
+    public List<int>.Enumerator /*keep:|*/Enumerate() => items.GetEnumerator();
 
     public List<int>.Enumerator /*|*/GetEnumerator() => items.GetEnumerator();
 }

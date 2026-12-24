@@ -1,6 +1,6 @@
 static class Geometry
 {
-    public static int /*keep*/Area(int width, int height) => width * height;
+    public static int /*keep:|*/Area(int width, int height) => width * height;
 
     public static int /*|*/Size(int width, int height) => width * height;
 }

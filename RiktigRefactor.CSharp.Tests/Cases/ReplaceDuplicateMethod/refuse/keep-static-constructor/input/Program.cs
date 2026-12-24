@@ -14,7 +14,7 @@ class Pricing
 {
     static Pricing() => Trace.Lines.Add("Pricing initialized");
 
-    public static int /*keep*/Single() => 1;
+    public static int /*keep:|*/Single() => 1;
 }
 
 class Program

@@ -5,7 +5,7 @@ class Order
 
 class Pricing
 {
-    public int /*keep*/Twice(int value) => value * 2;
+    public int /*keep:|*/Twice(int value) => value * 2;
 }
 
 class Program

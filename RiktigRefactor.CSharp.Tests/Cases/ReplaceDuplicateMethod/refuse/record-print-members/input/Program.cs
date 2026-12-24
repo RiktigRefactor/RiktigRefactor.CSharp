@@ -8,7 +8,7 @@ sealed record Item(int Count)
         return true;
     }
 
-    private bool /*keep*/Describe(StringBuilder builder)
+    private bool /*keep:|*/Describe(StringBuilder builder)
     {
         builder.Append("hidden");
         return true;

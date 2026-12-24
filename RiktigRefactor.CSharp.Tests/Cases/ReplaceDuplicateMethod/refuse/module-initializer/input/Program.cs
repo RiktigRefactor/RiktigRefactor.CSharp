@@ -5,7 +5,7 @@ static class Setup
     public static int Runs;
 
     [ModuleInitializer]
-    internal static void /*keep*/Start() => Runs++;
+    internal static void /*keep:|*/Start() => Runs++;
 
     [ModuleInitializer]
     internal static void /*|*/Begin() => Runs++;

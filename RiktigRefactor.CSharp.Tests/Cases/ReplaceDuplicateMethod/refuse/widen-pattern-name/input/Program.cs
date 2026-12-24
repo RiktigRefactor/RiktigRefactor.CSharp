@@ -1,6 +1,6 @@
 static class Calc
 {
-    private static int /*keep*/Add(int a, int b) => a + b;
+    private static int /*keep:|*/Add(int a, int b) => a + b;
 
     public static int Three() => Add(1, 2);
 }

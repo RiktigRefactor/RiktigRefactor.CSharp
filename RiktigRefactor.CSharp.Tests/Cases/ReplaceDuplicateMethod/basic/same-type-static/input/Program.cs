@@ -4,7 +4,7 @@ using System.Linq;
 /// <summary>Prices; see <see cref="Pricing.Subtotal(int, int)"/>.</summary>
 static class Pricing
 {
-    public static int /*keep*/Total(int price, int quantity)
+    public static int /*keep:|*/Total(int price, int quantity)
     {
         var sum = price * quantity;
         return sum + 1;

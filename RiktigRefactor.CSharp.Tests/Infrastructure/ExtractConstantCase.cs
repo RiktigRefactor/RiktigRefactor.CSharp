@@ -6,7 +6,7 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
 /// An Extract Constant test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractConstant</c>.
-/// The input marks the selected literal with <c>/*[*/</c> and <c>/*]*/</c>, and each additional occurrence with <c>/*(*/</c> and <c>/*)*/</c>.
+/// The input marks the selected literal with <c>/*[*/</c> and <c>/*]*/</c>, and each additional occurrence with <c>/*additionalOccurrences:[*/</c> and <c>/*additionalOccurrences:]*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractConstant</c>, such as <c>success/string-literal</c>.</param>
 /// <param name="ConstantName">The name the new constant gets.</param>
@@ -14,8 +14,8 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="NaiveMustFail">True for edge cases: the naive extraction must produce a program that fails.</param>
 public record ExtractConstantCase(string CaseDirectory, string ConstantName, string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null)
 {
-    const string AdditionalStart = "/*(*/";
-    const string AdditionalEnd = "/*)*/";
+    const string AdditionalStart = "/*additionalOccurrences:[*/";
+    const string AdditionalEnd = "/*additionalOccurrences:]*/";
     static readonly string[] MarkerTokens = [SelectionMarkers.RangeStart, SelectionMarkers.RangeEnd, AdditionalStart, AdditionalEnd];
 
     public static ExtractConstantCase InDirectory(string caseDirectory, string constantName) => new(caseDirectory, constantName);

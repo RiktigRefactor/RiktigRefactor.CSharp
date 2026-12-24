@@ -1,6 +1,6 @@
 class Shape
 {
-    public virtual int /*keep*/Sides() => 0;
+    public virtual int /*keep:|*/Sides() => 0;
 
     public int /*|*/Corners() => 0;
 }

@@ -1,6 +1,6 @@
 static class Geometry
 {
-    public static int /*keep*/Difference(int b, int a) => b - a;
+    public static int /*keep:|*/Difference(int b, int a) => b - a;
 
     public static int /*|*/Subtract(int a, int b) => a - b;
 }

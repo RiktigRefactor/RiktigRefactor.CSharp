@@ -11,7 +11,7 @@ class Order
 
 class Pricing
 {
-    public static int /*keep*/Look(object order)
+    public static int /*keep:|*/Look(object order)
     {
         dynamic value = order;
         return value.secret;

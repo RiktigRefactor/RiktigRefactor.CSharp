@@ -9,7 +9,7 @@ class Pricing
 {
     const int Rate = 3;
 
-    public static int /*keep*/Fee(int amount) => amount * Rate;
+    public static int /*keep:|*/Fee(int amount) => amount * Rate;
 }
 
 class Program

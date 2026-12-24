@@ -36,7 +36,7 @@ namespace Billing
 
     static class Rules
     {
-        public static int /*keep*/LeadSum(Point[] points)
+        public static int /*keep:|*/LeadSum(Point[] points)
         {
             var sum = 0;
             foreach (var (first, _) in points)

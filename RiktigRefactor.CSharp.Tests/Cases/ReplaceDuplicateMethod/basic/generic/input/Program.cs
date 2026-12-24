@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 static class Lists
 {
-    public static T /*keep*/First<T>(IReadOnlyList<T> items)
+    public static T /*keep:|*/First<T>(IReadOnlyList<T> items)
         where T : notnull
         => items[0];
 

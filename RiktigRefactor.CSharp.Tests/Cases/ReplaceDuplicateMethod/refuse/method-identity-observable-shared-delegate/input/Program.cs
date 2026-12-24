@@ -1,6 +1,6 @@
 static class Kept
 {
-    public static System.Action /*keep*/Writer() => Program.Write;
+    public static System.Action /*keep:|*/Writer() => Program.Write;
 }
 
 class Program

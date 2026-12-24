@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 static class Describe
 {
-    public static string /*keep*/First(int a, int b, [CallerArgumentExpression("a")] string text = "") => text;
+    public static string /*keep:|*/First(int a, int b, [CallerArgumentExpression("a")] string text = "") => text;
 
     public static string /*|*/Leading(int b, int a, [CallerArgumentExpression("a")] string text = "") => text;
 }

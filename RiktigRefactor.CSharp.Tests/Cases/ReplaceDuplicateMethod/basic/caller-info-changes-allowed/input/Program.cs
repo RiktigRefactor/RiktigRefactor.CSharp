@@ -1,6 +1,6 @@
 static class Ops
 {
-    public static string /*keep*/Twice(int x) => Log.Expr(x * 2);
+    public static string /*keep:|*/Twice(int x) => Log.Expr(x * 2);
 
     public static string /*|*/Double(int y) => Log.Expr(y * 2);
 }

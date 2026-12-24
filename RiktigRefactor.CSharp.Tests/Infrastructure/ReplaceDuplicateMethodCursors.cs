@@ -4,7 +4,7 @@
 public record ReplaceDuplicateMethodCursors(Selection Keep, Selection Duplicate)
 {
     /// <summary>Marks the method to keep; the duplicate is marked with <see cref="SelectionMarkers.Cursor"/>.</summary>
-    public const string KeepCursor = "/*keep*/";
+    public const string KeepCursor = "/*keep:|*/";
 
     public static (IReadOnlyDictionary<string, string> Files, ReplaceDuplicateMethodCursors Cursors) Strip(IReadOnlyDictionary<string, string> files)
     {

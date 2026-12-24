@@ -36,7 +36,7 @@ namespace Billing
 
     static class Rules
     {
-        public static int /*keep*/Load()
+        public static int /*keep:|*/Load()
         {
             Bag bag = [1, 2];
             return bag.Total;

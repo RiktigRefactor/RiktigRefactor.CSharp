@@ -1,6 +1,6 @@
 class Program
 {
-    public int /*keep*/Double(int number) => number * 2;
+    public int /*keep:|*/Double(int number) => number * 2;
 
     public int /*|*/Twice(int number) => number * 2;
 
