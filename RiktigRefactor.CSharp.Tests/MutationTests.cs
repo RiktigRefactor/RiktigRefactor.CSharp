@@ -16,6 +16,9 @@ public partial class MutationTests(ITestOutputHelper output)
 {
     const string GlobalUsings = "global using System; global using System.Collections.Generic; global using System.IO; global using System.Linq; global using System.Threading; global using System.Threading.Tasks;";
 
+    /// <summary>In hexadecimal, 8 GB: without the check that ends a recursion, the tests would take all the memory of the machine, and stop it.</summary>
+    const string MostMemory = "200000000";
+
     static readonly string? Selected = Environment.GetEnvironmentVariable("RIKTIG_MUTATIONS");
 
     /// <summary>Tests that take long, or that are not about what is refused.</summary>
@@ -27,8 +30,9 @@ public partial class MutationTests(ITestOutputHelper output)
     /// <summary>What the names of the test classes have for a directory whose name they do not have, or not all; the files of any other directory are tried on all tests.</summary>
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
     {
-        ["Extraction"] = ["ExtractIife", "ExtractMethod"],
-        ["IfStatements"] = ["IfStatement", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
+        ["Extraction"] = ["ExtractIife", "ExtractMethod", "ExtractionVerifier"],
+        ["ExtractMethod"] = ["ExtractMethod", "ExtractionVerifier"],
+        ["IfStatements"] = ["IfStatement", "RestructuringVerifier", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
         ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
 
@@ -113,6 +117,7 @@ public partial class MutationTests(ITestOutputHelper output)
 
         var start = new ProcessStartInfo("dotnet", [Path.Combine(directory, "RiktigRefactor.CSharp.Tests.dll"), .. ClassesFor(changedFile).SelectMany(name => new[] { "-class", name }), "-stopOnFail"]) { RedirectStandardOutput = true, RedirectStandardError = true };
         start.Environment.Remove("RIKTIG_MUTATIONS");
+        start.Environment["DOTNET_GCHeapHardLimit"] = MostMemory;
         using var process = Process.Start(start)!;
         var printed = await Task.WhenAll(process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken), process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken));
         await process.WaitForExitAsync(TestContext.Current.CancellationToken);
