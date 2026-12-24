@@ -27,20 +27,22 @@ On Windows it needs the Visual C++ runtime; without it, the `jscpd` sensor fails
 ## Publishing
 
 Every push to `main` builds the NuGet and npm packages and uploads them as workflow artifacts, but publishes nothing.
-To publish a prerelease such as `0.1.1-ci.9`, run the workflows by hand:
+`./release` publishes what `main` on `origin` holds, not your local commits.
+To publish a prerelease such as `0.1.1-ci.9`:
 
 ```shell
-gh workflow run prerelease.yml
-gh workflow run npm-publish.yml
+./release prerelease
 ```
 
-The first publishes to nuget.org, and the second to npm, as `0.1.1-main.9`.
-To release to both, push a tag:
+It runs the workflows `prerelease.yml`, which publishes to nuget.org, and `npm-publish.yml`, which publishes to npm, as `0.1.1-main.9`.
+Starting them needs a GitHub login: run `mise exec -- gh auth login` once.
+To release to both, give the version:
 
 ```shell
-git tag v0.2.0
-git push origin v0.2.0
+./release 0.2.0
 ```
+
+It pushes the tag `v0.2.0`, which starts the release, and fails if the tag exists.
 
 [MinVer](https://github.com/adamralph/minver) computes the version from the tags.
 For nuget.org, both cases use `.github/workflows/_publish.yml`.

@@ -1,7 +1,8 @@
 name: Prerelease
 
 # Every push to main builds the NuGet package, as a workflow artifact, and publishes nothing.
-# A prerelease is published by hand: Actions > Prerelease > Run workflow (or: gh workflow run prerelease.yml).
+# A prerelease is published by hand: ./release prerelease, which also runs npm-publish.yml,
+# or Actions > Prerelease > Run workflow (or: gh workflow run prerelease.yml).
 
 on:
   push:

@@ -2,7 +2,7 @@ name: npm publish
 
 # Every push to main builds the npm package, as a workflow artifact, and publishes nothing.
 # Publishing to npm takes a v*.*.* tag, or a run by hand: Actions > npm publish > Run workflow
-# (or: gh workflow run npm-publish.yml).
+# (or: gh workflow run npm-publish.yml). `./release` does either.
 # It publishes riktig-cs: a prerelease X.Y.Z-ci.N from MinVer as X.Y.Z-main.N under the "next" tag,
 # and a release (from a v*.*.* tag) under "latest".
 # This is a top-level workflow, not part of _publish.yml, because npm trusted publishing names one workflow file.
