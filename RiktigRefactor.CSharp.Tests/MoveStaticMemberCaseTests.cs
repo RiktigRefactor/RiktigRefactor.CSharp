@@ -975,4 +975,14 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("caller-info")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A variable hides the target, so the reference needs `global::`, and the `:` would start a format of the variable `global`.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task AliasInInterpolation()
+        => MoveStaticMemberCase.InDirectory("refuse/alias-in-interpolation")
+            .MoveTo("Rates")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

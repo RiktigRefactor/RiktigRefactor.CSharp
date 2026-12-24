@@ -206,6 +206,11 @@ public class MoveStaticMemberPlanner
         }
 
         await PlanQualifiedNamesInDeclarationAsync().ConfigureAwait(false);
+        if (this._checkPreconditions && await FindAliasInInterpolationAsync().ConfigureAwait(false) is { } aliasProblem)
+        {
+            return aliasProblem;
+        }
+
         await PlanMoveAsync().ConfigureAwait(false);
         this._warnings.AddRange(await StringsMatchingName.FindAsync(this._solution, this._member.Name, $"A string equals the name `{this._member.Name}`. If it's used to find the member by reflection, it won't be found in `{this._source.Name}`.", this._cancellationToken).ConfigureAwait(false));
         return await PlanImportsAsync().ConfigureAwait(false);
@@ -577,6 +582,24 @@ public class MoveStaticMemberPlanner
     {
         var model = (await this._solution.GetDocument(this._sourceDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         this._edits.AddRange(SourceScopeNames.Qualify(model, this._sourceDocument, this._declaration, this._source, symbol => SymbolEqualityComparer.Default.Equals(SymbolIdentity.Normalize(symbol), this._member), this._cancellationToken));
+    }
+
+    /// <summary>In an interpolation, the `:` of `global::` starts a format, unless parentheses or brackets are around it.</summary>
+    async Task<RefusalReason?> FindAliasInInterpolationAsync()
+    {
+        foreach (var edit in this._edits.Where(edit => edit.Pieces.OfType<TypePiece>().Any(type => type.Text.Contains("::", StringComparison.Ordinal))))
+        {
+            var root = (await this._solution.GetDocument(edit.Document)!.GetSyntaxRootAsync(this._cancellationToken).ConfigureAwait(false))!;
+            var place = root.FindToken(edit.Span.Start, findInsideTrivia: true).Parent!;
+            var nearest = place.AncestorsAndSelf().FirstOrDefault(node => node is InterpolationSyntax or StatementSyntax
+                || (node is ParenthesizedExpressionSyntax or BaseArgumentListSyntax && node.SpanStart < edit.Span.Start));
+            if (nearest is InterpolationSyntax)
+            {
+                return Refuse(RefusalCodes.BindingWouldChange, $"The reference in `{nearest}` would need `global::`, whose `:` would start a format there.", place.GetLocation(), "Put parentheses around the expression in the interpolation.");
+            }
+        }
+
+        return null;
     }
 
     async Task PlanMoveAsync()

@@ -1316,22 +1316,22 @@ move-2026-12-22b-init-with b: refused, initialization-order
 move-2026-12-22b-init-with c: refused, initialization-order
 move-2026-12-22b-init-with d: refused, initialization-order
 move-2026-12-22b-init-with e: refused, initialization-order
-move-2026-12-22b-interp-global-alias a: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias b: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias c: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias2 a: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias2 b: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias2 c: refused, internal-verification-failed
-move-2026-12-22b-interp-global-alias2 d: refused, internal-verification-failed
+move-2026-12-22b-interp-global-alias a: refused, binding-would-change
+move-2026-12-22b-interp-global-alias b: refused, binding-would-change
+move-2026-12-22b-interp-global-alias c: refused, binding-would-change
+move-2026-12-22b-interp-global-alias2 a: refused, binding-would-change
+move-2026-12-22b-interp-global-alias2 b: refused, binding-would-change
+move-2026-12-22b-interp-global-alias2 c: refused, binding-would-change
+move-2026-12-22b-interp-global-alias2 d: refused, binding-would-change
 move-2026-12-22b-interp-global-body a: refused, would-introduce-errors
 move-2026-12-22b-interp-global-body b: refused, would-introduce-errors
 move-2026-12-22b-interp-global-body c: accepted
 move-2026-12-22b-interp-global-body d: refused, would-introduce-errors
-move-2026-12-22b-interp-global-more a: refused, would-introduce-errors
-move-2026-12-22b-interp-global-more b: refused, would-introduce-errors
-move-2026-12-22b-interp-global-more c: refused, would-introduce-errors
-move-2026-12-22b-interp-global-more d: refused, would-introduce-errors
-move-2026-12-22b-interp-global-more e: refused, would-introduce-errors
+move-2026-12-22b-interp-global-more a: refused, binding-would-change
+move-2026-12-22b-interp-global-more b: refused, binding-would-change
+move-2026-12-22b-interp-global-more c: refused, binding-would-change
+move-2026-12-22b-interp-global-more d: refused, binding-would-change
+move-2026-12-22b-interp-global-more e: refused, binding-would-change
 move-2026-12-22b-interp-global-more f: accepted
 move-2026-12-22b-kw-field-value a: refused, binding-would-change
 move-2026-12-22b-kw-field-value b: accepted
@@ -1743,7 +1743,7 @@ move-2026-12-22b-refs-shadowed a37: refused, binding-would-change
 move-2026-12-22b-refs-shadowed a38: refused, binding-would-change
 move-2026-12-22b-refs-shadowed a39: refused, binding-would-change
 move-2026-12-22b-refs-shadowed a3: refused, would-introduce-errors
-move-2026-12-22b-refs-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs-shadowed a40: refused, binding-would-change
 move-2026-12-22b-refs-shadowed a41: accepted
 move-2026-12-22b-refs-shadowed a42: accepted
 move-2026-12-22b-refs-shadowed a43: accepted
@@ -1760,7 +1760,7 @@ move-2026-12-22b-refs-shadowed a52: accepted
 move-2026-12-22b-refs-shadowed a53: accepted
 move-2026-12-22b-refs-shadowed a54: accepted
 move-2026-12-22b-refs-shadowed a55: accepted
-move-2026-12-22b-refs-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs-shadowed a56: refused, binding-would-change
 move-2026-12-22b-refs-shadowed a57: accepted
 move-2026-12-22b-refs-shadowed a58: accepted
 move-2026-12-22b-refs-shadowed a59: accepted
@@ -1863,7 +1863,7 @@ move-2026-12-22b-refs-usingstatic-shadowed a37: refused, binding-would-change
 move-2026-12-22b-refs-usingstatic-shadowed a38: refused, binding-would-change
 move-2026-12-22b-refs-usingstatic-shadowed a39: refused, binding-would-change
 move-2026-12-22b-refs-usingstatic-shadowed a3: refused, would-introduce-errors
-move-2026-12-22b-refs-usingstatic-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs-usingstatic-shadowed a40: refused, binding-would-change
 move-2026-12-22b-refs-usingstatic-shadowed a41: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a42: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a43: accepted
@@ -1880,7 +1880,7 @@ move-2026-12-22b-refs-usingstatic-shadowed a52: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a53: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a54: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a55: accepted
-move-2026-12-22b-refs-usingstatic-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs-usingstatic-shadowed a56: refused, binding-would-change
 move-2026-12-22b-refs-usingstatic-shadowed a57: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a58: accepted
 move-2026-12-22b-refs-usingstatic-shadowed a59: accepted
@@ -2103,7 +2103,7 @@ move-2026-12-22b-refs2-shadowed a37: accepted
 move-2026-12-22b-refs2-shadowed a38: accepted
 move-2026-12-22b-refs2-shadowed a39: accepted
 move-2026-12-22b-refs2-shadowed a3: refused, would-introduce-errors
-move-2026-12-22b-refs2-shadowed a40: refused, would-introduce-errors
+move-2026-12-22b-refs2-shadowed a40: refused, binding-would-change
 move-2026-12-22b-refs2-shadowed a41: accepted
 move-2026-12-22b-refs2-shadowed a42: accepted
 move-2026-12-22b-refs2-shadowed a43: accepted
@@ -2120,7 +2120,7 @@ move-2026-12-22b-refs2-shadowed a52: accepted
 move-2026-12-22b-refs2-shadowed a53: accepted
 move-2026-12-22b-refs2-shadowed a54: accepted
 move-2026-12-22b-refs2-shadowed a55: accepted
-move-2026-12-22b-refs2-shadowed a56: refused, would-introduce-errors
+move-2026-12-22b-refs2-shadowed a56: refused, binding-would-change
 move-2026-12-22b-refs2-shadowed a57: accepted
 move-2026-12-22b-refs2-shadowed a58: accepted
 move-2026-12-22b-refs2-shadowed a59: accepted
@@ -2315,8 +2315,8 @@ move-2026-12-22b-using-added-implicit a: refused, binding-would-change
 move-2026-12-22b-using-added-implicit b: accepted
 move-2026-12-22b-using-added-implicit c: refused, binding-would-change
 move-2026-12-22b-using-added-implicit d: accepted
-move-2026-12-22b-using-forms a: refused, would-introduce-errors
-move-2026-12-22b-using-forms b: refused, would-introduce-errors
+move-2026-12-22b-using-forms a: refused, binding-would-change
+move-2026-12-22b-using-forms b: refused, binding-would-change
 move-2026-12-22b-using-forms c: refused, would-introduce-errors
 move-2026-12-22b-using-forms d: refused, would-introduce-errors
 move-2026-12-22b-using-forms e: accepted
