@@ -153,4 +153,33 @@ public class StatementsExtractMethodCaseTests
     public Task CommentsEverywhere()
         => ExtractMethodCase.InDirectory("statements/comments-everywhere")
             .RunAsync();
+
+    // `limit` never changes, and no other lambda captures a variable, so nothing can tell that `above` captures the method's copy.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task CapturedByOnlyLambda()
+        => ExtractMethodCase.InDirectory("statements/captured-by-only-lambda")
+            .RunAsync();
+
+    // The lambda captures the `count` that is declared with what the method returns, and the method's own is gone by then.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DeclarationCapturedAfterSelection()
+        => ExtractMethodCase.InDirectory("statements/declaration-captured-after-selection")
+            .RunAsync();
+
+    // Each iteration of a `foreach` has a variable of its own, which nothing can assign.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    public Task CapturedLoopVariable()
+        => ExtractMethodCase.InDirectory("statements/captured-loop-variable")
+            .RunAsync();
+
+    // What another method does in another configuration changes nothing that the selection binds to.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConditionalStatementInAnotherMember()
+        => ExtractMethodCase.InDirectory("statements/conditional-statement-in-another-member")
+            .RunAsync();
 }

@@ -126,7 +126,7 @@ b1-variable_forms m: refused, selection-is-variable
 b1-variable_forms n: refused, selection-is-variable
 b1-variable_forms o: refused, selection-is-variable
 b1-variable_forms p: refused, selection-is-variable
-b1-variable_forms q: refused, captured-variable
+b1-variable_forms q: accepted
 b1-variable_forms r: refused, selection-is-variable
 b1-variable_forms u: refused, selection-is-variable
 b1-variable_forms v: refused, selection-is-variable
@@ -221,7 +221,7 @@ b11-this_capture_eq_flag f: refused, captured-variable
 b11-this_capture_eq_flag i: refused, captured-variable
 b11-this_capture_eq_flag u: refused, captured-variable
 b11-this_capture_eq_flag v: accepted
-b11-this_capture_eq_flag w: refused, captured-variable
+b11-this_capture_eq_flag w: accepted
 b12-ext14b a: refused, struct-mutation-possible
 b12-ext14b b: refused, struct-mutation-possible
 b12-ext14b c: refused, struct-mutation-possible
@@ -598,7 +598,7 @@ b3-exprtree c: refused, unsupported-construct
 b3-exprtree d: refused, expression-tree-or-query
 b3-exprtree e: refused, expression-tree-or-query
 b3-exprtree f: refused, target-typed-expression
-b3-exprtree g: refused, captured-variable
+b3-exprtree g: accepted
 b3-exprtree h: refused, expression-tree-or-query
 b3-exprtree i: refused, unsupported-construct
 b3-exprtree j: refused, unsupported-construct
@@ -733,7 +733,7 @@ b4-delegate_eq_noflag d: accepted
 b4-delegate_eq_noflag e: accepted
 b4-delegate_eq_noflag f: refused, captured-variable
 b4-delegate_eq_noflag g: accepted
-b4-delegate_eq_noflag h: refused, captured-variable
+b4-delegate_eq_noflag h: accepted
 b4-delegate_eq_noflag i: refused, method-identity-observable
 b4-inline_arr a: refused, ref-or-pointer-across-boundary
 b4-inline_arr b: refused, ref-or-pointer-across-boundary
@@ -1057,13 +1057,13 @@ b8-ctor_readonly2 x: refused, struct-mutation-possible
 b8-ctor_readonly2 y: refused, struct-mutation-possible
 b8-ctor_readonly2 z: accepted
 b8-queries_stmt a: refused, struct-mutation-possible
-b8-queries_stmt b: refused, captured-variable
-b8-queries_stmt c: refused, captured-variable
-b8-queries_stmt d: refused, captured-variable
-b8-queries_stmt e: refused, captured-variable
-b8-queries_stmt f: refused, captured-variable
+b8-queries_stmt b: accepted
+b8-queries_stmt c: accepted
+b8-queries_stmt d: accepted
+b8-queries_stmt e: accepted
+b8-queries_stmt f: accepted
 b8-queries_stmt g: refused, selection-is-variable
-b8-queries_stmt h: refused, captured-variable
+b8-queries_stmt h: accepted
 b9-alias_implicit a: refused, ref-or-pointer-across-boundary
 b9-alias_implicit b: refused, ref-or-pointer-across-boundary
 b9-alias_implicit c: refused, ref-or-pointer-across-boundary
@@ -1206,34 +1206,34 @@ iife-2026-12-22b-gen-asynclinq g105: accepted
 iife-2026-12-22b-gen-asynclinq g106: accepted
 iife-2026-12-22b-gen-asynclinq g107: accepted
 iife-2026-12-22b-gen-asynclinq g108: accepted
-iife-2026-12-22b-gen-asynclinq g109: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g109: accepted
 iife-2026-12-22b-gen-asynclinq g10: accepted
 iife-2026-12-22b-gen-asynclinq g110: accepted
-iife-2026-12-22b-gen-asynclinq g111: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g112: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g113: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g114: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g111: accepted
+iife-2026-12-22b-gen-asynclinq g112: accepted
+iife-2026-12-22b-gen-asynclinq g113: accepted
+iife-2026-12-22b-gen-asynclinq g114: accepted
 iife-2026-12-22b-gen-asynclinq g115: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g116: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g117: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g118: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g119: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g116: accepted
+iife-2026-12-22b-gen-asynclinq g117: accepted
+iife-2026-12-22b-gen-asynclinq g118: accepted
+iife-2026-12-22b-gen-asynclinq g119: accepted
 iife-2026-12-22b-gen-asynclinq g11: refused, contains-await
-iife-2026-12-22b-gen-asynclinq g120: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g121: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g122: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g123: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g124: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g125: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g126: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g127: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g128: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g129: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g120: accepted
+iife-2026-12-22b-gen-asynclinq g121: accepted
+iife-2026-12-22b-gen-asynclinq g122: accepted
+iife-2026-12-22b-gen-asynclinq g123: accepted
+iife-2026-12-22b-gen-asynclinq g124: accepted
+iife-2026-12-22b-gen-asynclinq g125: accepted
+iife-2026-12-22b-gen-asynclinq g126: accepted
+iife-2026-12-22b-gen-asynclinq g127: accepted
+iife-2026-12-22b-gen-asynclinq g128: accepted
+iife-2026-12-22b-gen-asynclinq g129: accepted
 iife-2026-12-22b-gen-asynclinq g12: refused, contains-await
-iife-2026-12-22b-gen-asynclinq g130: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g131: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g132: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g133: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g130: accepted
+iife-2026-12-22b-gen-asynclinq g131: accepted
+iife-2026-12-22b-gen-asynclinq g132: accepted
+iife-2026-12-22b-gen-asynclinq g133: accepted
 iife-2026-12-22b-gen-asynclinq g134: accepted
 iife-2026-12-22b-gen-asynclinq g135: accepted
 iife-2026-12-22b-gen-asynclinq g136: accepted
@@ -1291,7 +1291,7 @@ iife-2026-12-22b-gen-asynclinq g182: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g183: accepted
 iife-2026-12-22b-gen-asynclinq g184: refused, target-typed-expression
 iife-2026-12-22b-gen-asynclinq g185: refused, target-typed-expression
-iife-2026-12-22b-gen-asynclinq g186: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g186: accepted
 iife-2026-12-22b-gen-asynclinq g187: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g188: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g189: refused, unsupported-construct
@@ -1299,7 +1299,7 @@ iife-2026-12-22b-gen-asynclinq g18: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g190: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g191: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g192: refused, unsupported-construct
-iife-2026-12-22b-gen-asynclinq g193: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g193: accepted
 iife-2026-12-22b-gen-asynclinq g194: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g195: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g196: refused, unsupported-construct
@@ -1320,11 +1320,11 @@ iife-2026-12-22b-gen-asynclinq g208: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g209: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g20: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g210: refused, unsupported-construct
-iife-2026-12-22b-gen-asynclinq g211: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g211: accepted
 iife-2026-12-22b-gen-asynclinq g212: refused, invalid-selection
-iife-2026-12-22b-gen-asynclinq g213: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g213: accepted
 iife-2026-12-22b-gen-asynclinq g214: refused, invalid-selection
-iife-2026-12-22b-gen-asynclinq g215: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g215: accepted
 iife-2026-12-22b-gen-asynclinq g216: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g217: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g218: refused, selection-is-variable
@@ -1338,7 +1338,7 @@ iife-2026-12-22b-gen-asynclinq g224: accepted
 iife-2026-12-22b-gen-asynclinq g225: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g226: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g227: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g228: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g228: accepted
 iife-2026-12-22b-gen-asynclinq g229: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g22: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g230: refused, selection-is-variable
@@ -1346,9 +1346,9 @@ iife-2026-12-22b-gen-asynclinq g231: refused, target-typed-expression
 iife-2026-12-22b-gen-asynclinq g232: accepted
 iife-2026-12-22b-gen-asynclinq g233: accepted
 iife-2026-12-22b-gen-asynclinq g234: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g235: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g236: refused, captured-variable
-iife-2026-12-22b-gen-asynclinq g237: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g235: accepted
+iife-2026-12-22b-gen-asynclinq g236: accepted
+iife-2026-12-22b-gen-asynclinq g237: accepted
 iife-2026-12-22b-gen-asynclinq g238: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g239: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g23: refused, contains-await
@@ -1356,23 +1356,23 @@ iife-2026-12-22b-gen-asynclinq g240: refused, target-typed-expression
 iife-2026-12-22b-gen-asynclinq g241: accepted
 iife-2026-12-22b-gen-asynclinq g242: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g243: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g244: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g244: accepted
 iife-2026-12-22b-gen-asynclinq g245: refused, invalid-selection
-iife-2026-12-22b-gen-asynclinq g246: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g246: accepted
 iife-2026-12-22b-gen-asynclinq g247: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g248: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g249: refused, target-typed-expression
 iife-2026-12-22b-gen-asynclinq g24: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g250: accepted
 iife-2026-12-22b-gen-asynclinq g251: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g252: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g252: accepted
 iife-2026-12-22b-gen-asynclinq g253: refused, invalid-selection
-iife-2026-12-22b-gen-asynclinq g254: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g254: accepted
 iife-2026-12-22b-gen-asynclinq g255: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g256: refused, selection-is-variable
 iife-2026-12-22b-gen-asynclinq g257: refused, target-typed-expression
 iife-2026-12-22b-gen-asynclinq g258: refused, selection-is-variable
-iife-2026-12-22b-gen-asynclinq g259: refused, captured-variable
+iife-2026-12-22b-gen-asynclinq g259: accepted
 iife-2026-12-22b-gen-asynclinq g25: refused, contains-await
 iife-2026-12-22b-gen-asynclinq g260: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g261: refused, selection-is-variable
@@ -3251,7 +3251,7 @@ iife-2026-12-22b-gen-generics g320: accepted
 iife-2026-12-22b-gen-generics g321: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g322: refused, target-typed-expression
 iife-2026-12-22b-gen-generics g323: refused, target-typed-expression
-iife-2026-12-22b-gen-generics g324: refused, captured-variable
+iife-2026-12-22b-gen-generics g324: accepted
 iife-2026-12-22b-gen-generics g325: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g326: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g327: accepted
@@ -3444,16 +3444,16 @@ iife-2026-12-22b-gen-members g140: accepted
 iife-2026-12-22b-gen-members g141: refused, selection-is-variable
 iife-2026-12-22b-gen-members g142: accepted
 iife-2026-12-22b-gen-members g143: refused, invalid-selection
-iife-2026-12-22b-gen-members g144: refused, captured-variable
-iife-2026-12-22b-gen-members g145: refused, captured-variable
+iife-2026-12-22b-gen-members g144: accepted
+iife-2026-12-22b-gen-members g145: accepted
 iife-2026-12-22b-gen-members g146: refused, captured-variable
 iife-2026-12-22b-gen-members g147: accepted
-iife-2026-12-22b-gen-members g148: refused, captured-variable
-iife-2026-12-22b-gen-members g149: refused, captured-variable
+iife-2026-12-22b-gen-members g148: accepted
+iife-2026-12-22b-gen-members g149: accepted
 iife-2026-12-22b-gen-members g14: accepted
-iife-2026-12-22b-gen-members g150: refused, captured-variable
-iife-2026-12-22b-gen-members g151: refused, captured-variable
-iife-2026-12-22b-gen-members g152: refused, captured-variable
+iife-2026-12-22b-gen-members g150: accepted
+iife-2026-12-22b-gen-members g151: accepted
+iife-2026-12-22b-gen-members g152: accepted
 iife-2026-12-22b-gen-members g153: accepted
 iife-2026-12-22b-gen-members g154: accepted
 iife-2026-12-22b-gen-members g155: accepted
@@ -3479,14 +3479,14 @@ iife-2026-12-22b-gen-members g172: accepted
 iife-2026-12-22b-gen-members g173: accepted
 iife-2026-12-22b-gen-members g174: accepted
 iife-2026-12-22b-gen-members g175: accepted
-iife-2026-12-22b-gen-members g176: refused, captured-variable
+iife-2026-12-22b-gen-members g176: accepted
 iife-2026-12-22b-gen-members g177: accepted
-iife-2026-12-22b-gen-members g178: refused, captured-variable
-iife-2026-12-22b-gen-members g179: refused, captured-variable
+iife-2026-12-22b-gen-members g178: accepted
+iife-2026-12-22b-gen-members g179: accepted
 iife-2026-12-22b-gen-members g17: accepted
-iife-2026-12-22b-gen-members g180: refused, captured-variable
-iife-2026-12-22b-gen-members g181: refused, captured-variable
-iife-2026-12-22b-gen-members g182: refused, captured-variable
+iife-2026-12-22b-gen-members g180: accepted
+iife-2026-12-22b-gen-members g181: accepted
+iife-2026-12-22b-gen-members g182: accepted
 iife-2026-12-22b-gen-members g183: accepted
 iife-2026-12-22b-gen-members g184: accepted
 iife-2026-12-22b-gen-members g185: accepted
@@ -3534,13 +3534,13 @@ iife-2026-12-22b-gen-members g221: accepted
 iife-2026-12-22b-gen-members g222: refused, invalid-selection
 iife-2026-12-22b-gen-members g223: refused, selection-is-variable
 iife-2026-12-22b-gen-members g224: refused, selection-is-variable
-iife-2026-12-22b-gen-members g225: refused, captured-variable
+iife-2026-12-22b-gen-members g225: accepted
 iife-2026-12-22b-gen-members g226: refused, invalid-selection
 iife-2026-12-22b-gen-members g227: refused, invalid-selection
-iife-2026-12-22b-gen-members g228: refused, captured-variable
-iife-2026-12-22b-gen-members g229: refused, captured-variable
+iife-2026-12-22b-gen-members g228: accepted
+iife-2026-12-22b-gen-members g229: accepted
 iife-2026-12-22b-gen-members g22: refused, invalid-selection
-iife-2026-12-22b-gen-members g230: refused, captured-variable
+iife-2026-12-22b-gen-members g230: accepted
 iife-2026-12-22b-gen-members g231: accepted
 iife-2026-12-22b-gen-members g232: accepted
 iife-2026-12-22b-gen-members g233: accepted
@@ -3555,7 +3555,7 @@ iife-2026-12-22b-gen-members g240: refused, invalid-selection
 iife-2026-12-22b-gen-members g241: refused, selection-is-variable
 iife-2026-12-22b-gen-members g242: accepted
 iife-2026-12-22b-gen-members g243: refused, selection-is-variable
-iife-2026-12-22b-gen-members g244: refused, captured-variable
+iife-2026-12-22b-gen-members g244: accepted
 iife-2026-12-22b-gen-members g245: refused, selection-is-variable
 iife-2026-12-22b-gen-members g246: accepted
 iife-2026-12-22b-gen-members g247: refused, invalid-selection
@@ -4358,7 +4358,7 @@ iife-2026-12-22b-gen-places g141: refused, would-introduce-errors
 iife-2026-12-22b-gen-places g142: refused, target-typed-expression
 iife-2026-12-22b-gen-places g143: refused, unsupported-construct
 iife-2026-12-22b-gen-places g144: refused, unsupported-construct
-iife-2026-12-22b-gen-places g145: refused, captured-variable
+iife-2026-12-22b-gen-places g145: accepted
 iife-2026-12-22b-gen-places g146: refused, selection-is-variable
 iife-2026-12-22b-gen-places g147: refused, selection-is-variable
 iife-2026-12-22b-gen-places g148: refused, would-introduce-errors
@@ -7395,8 +7395,8 @@ tail2-contexts e: accepted
 tail2-contexts f: accepted
 tail2-contexts g: accepted
 tail2-contexts h: accepted
-tail2-contexts i: refused, captured-variable
-tail2-contexts j: refused, captured-variable
+tail2-contexts i: accepted
+tail2-contexts j: accepted
 tail2-contexts k: refused, unsupported-construct
 tail2-contexts l: refused, unsupported-construct
 tail2-contexts m: accepted

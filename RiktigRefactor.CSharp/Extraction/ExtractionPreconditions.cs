@@ -451,7 +451,7 @@ public static class ExtractionPreconditions
                 return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` is a reference to another variable; a {form.Noun} would copy its value instead.", at, null);
             }
 
-            var isCopyOfCapturedVariableTheSame = form.PassesCapturedVariablesThatNeverChange && NeverChangesAndOnlyLinqCapturesItInside(model, plan, variable, cancellationToken);
+            var isCopyOfCapturedVariableTheSame = NeverChangesAndIsCapturedUnnoticedInside(model, plan, variable, cancellationToken) || IsDeclaredForCodeAfterTheSelection(plan, variable);
             if ((captured.Contains(variable) && !isCopyOfCapturedVariableTheSame) || IsPrimaryConstructorParameter(variable))
             {
                 return Refuse(
@@ -562,9 +562,9 @@ public static class ExtractionPreconditions
     /// A variable that is only read, and assigned only where it is declared, before the selection, has the same value in the function's copy as everywhere else while the copy exists,
     /// so code that captures it can't see the difference.
     /// Without `goto`, a declaration runs once for each time its block or `switch` is entered, and each time is a new variable.
-    /// A lambda in the selection would capture the copy, in an object of its own, so only one whose delegate is passed to LINQ to Objects, which never compares it, may capture it there.
+    /// A lambda in the selection would capture the copy, in an object of its own, so one may only do that where nothing can notice.
     /// </summary>
-    static bool NeverChangesAndOnlyLinqCapturesItInside(SemanticModel model, ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
+    static bool NeverChangesAndIsCapturedUnnoticedInside(SemanticModel model, ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
     {
         var isOnlyPassedIn = plan.VariablesPassedIn.Contains(variable, SymbolEqualityComparer.Default)
             && !plan.VariablesReturned.Contains(variable, SymbolEqualityComparer.Default)
@@ -573,7 +573,7 @@ public static class ExtractionPreconditions
         {
             IParameterSymbol { RefKind: RefKind.None } => true,
             ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
-                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax },
+                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
             _ => false,
         };
         if (!isOnlyPassedIn || !isAssignedOnlyWhereDeclared)
@@ -596,10 +596,47 @@ public static class ExtractionPreconditions
             return false;
         }
 
-        return ExtractionPlanner.Operations(model, plan.Selection, cancellationToken)
-            .Where(operation => operation is IAnonymousFunctionOperation or ILocalFunctionOperation && operation.Descendants().Any(use => ReferencedVariable(use) is { } used && SymbolEqualityComparer.Default.Equals(used, variable)))
-            .All(capturing => capturing.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation));
+        var functions = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken).Where(operation => operation is IAnonymousFunctionOperation or ILocalFunctionOperation).ToList();
+        var capturing = functions.Where(function => function.Descendants().Any(use => ReferencedVariable(use) is { } used && SymbolEqualityComparer.Default.Equals(used, variable))).ToList();
+        return capturing.TrueForAll(function => function.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation))
+            || (functions is [{ Parent: IDelegateCreationOperation }] && IsOnlyCaptureOfItsScope(plan, variable, cancellationToken));
     }
+
+    /// <summary>
+    /// The delegate of the only lambda in the selection is the same to the program when it captures the function's copy:
+    /// Delegates are equal when one lambda made them with one object that holds its captured variables, and that object can be compared as their <c>Target</c>.
+    /// Before, each run of the selection made a delegate with an object of its own, because it runs at most once for each time the scope of the variable is entered, and no code outside it captures a variable.
+    /// In the function each call makes a new object too.
+    /// </summary>
+    static bool IsOnlyCaptureOfItsScope(ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
+    {
+        if (plan.DataFlow.CapturedOutside.Any(captured => captured is not IParameterSymbol { IsThis: true }))
+        {
+            return false;
+        }
+
+        var declaration = variable.DeclaringSyntaxReferences.Single().GetSyntax(cancellationToken);
+        var scope = declaration switch
+        {
+            ForEachStatementSyntax => declaration,
+            ParameterSyntax => declaration.Ancestors().First(IsFunction),
+            _ => declaration.Ancestors().First(ancestor => ancestor is BlockSyntax or SwitchStatementSyntax or CompilationUnitSyntax),
+        };
+        return !plan.Selection.TopLevelNodes.First().Ancestors()
+            .TakeWhile(ancestor => ancestor != scope)
+            .Any(ancestor => IsFunction(ancestor) || ancestor is CommonForEachStatementSyntax or ForStatementSyntax or WhileStatementSyntax or DoStatementSyntax);
+    }
+
+    /// <summary>
+    /// A variable that the selection declares and code after it uses is declared there again, with the value that the function returns, in the same scope.
+    /// Only code after the selection can capture it, because a function can't use a variable before its declaration, and nothing in the selection does,
+    /// so nobody sees the variable that the function has until it returns.
+    /// Without `goto`, the selection runs once for each time the scope is entered, so no earlier lambda captured the variable either.
+    /// </summary>
+    static bool IsDeclaredForCodeAfterTheSelection(ExtractionPlan plan, ISymbol variable)
+        => plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)
+            && !plan.DataFlow.CapturedInside.Contains(variable, SymbolEqualityComparer.Default)
+            && !OutermostFunctionAround(plan.Selection.TopLevelNodes.First()).DescendantNodes().Any(node => node is GotoStatementSyntax);
 
     /// <summary>
     /// A call of a <c>[Conditional]</c> method is compiled only where its symbol is defined, which can differ between configurations,

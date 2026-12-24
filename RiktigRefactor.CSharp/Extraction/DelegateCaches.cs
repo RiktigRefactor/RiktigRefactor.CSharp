@@ -127,13 +127,13 @@ public static class DelegateCaches
 
     /// <summary>
     /// The variables that lambdas capture from one scope live in one object, the &lt;c&gt;Target&lt;/c&gt; of their delegates.
-    /// A variable that the selection declares and captures would be in an object of its own, apart from those that code outside the selection captures.
+    /// A variable that the selection declares and captures would be in an object of its own, apart from those that code outside the selection captures, which it may declare too.
     /// </summary>
     static RefusalReason? FindClosureSharedWithCodeOutside(ExtractionPlan plan, ExtractionForm form)
     {
         var declaredInside = plan.DataFlow.VariablesDeclared.ToHashSet(SymbolEqualityComparer.Default);
         var capturedAndDeclaredInside = plan.DataFlow.CapturedInside.FirstOrDefault(declaredInside.Contains);
-        var capturedOutside = plan.DataFlow.CapturedOutside.Where(variable => !declaredInside.Contains(variable) && variable is not IParameterSymbol { IsThis: true });
+        var capturedOutside = plan.DataFlow.CapturedOutside.Where(variable => variable is not IParameterSymbol { IsThis: true });
         return capturedAndDeclaredInside is not null && capturedOutside.Any()
             ? Refuse(
                 $"A lambda or local function captures `{capturedAndDeclaredInside.Name}`, which the compiler may keep in one object with the variables captured outside the selection; in the {form.Noun} it would be in an object of its own.",

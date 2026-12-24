@@ -20,15 +20,16 @@ Nothing runs after the call but the disposal of earlier `using` declarations, so
 
 It accepts only kinds of code that are known to mean the same in a lambda, and refuses everything else, for example:
 
-- code that assigns or changes a variable that something else can see before the lambda returns (captured variables, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
+- code that assigns or changes a variable that something else can see before the lambda returns (captured variables that anything may assign after their declaration, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`: it would stop existing when the lambda returns;
 - `return` out of a selection that is not the end of the function, also when it is the end of a block nested in it, and in top-level statements;
 - the end of a function that returns a reference, a `ref struct`, a pointer or a type without a name, or of an async function whose type is not `void`, `Task` or `ValueTask`;
 - `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
 - a variable that the selection declares and a lambda or local function in it captures, when a `goto` to a label before the selection in its block can run the selection again: that does not make a new variable, so the lambdas of both runs share one, while each call of the lambda would make its own;
+- a captured variable that never changes, when a lambda in the selection captures it, unless LINQ to Objects takes the lambda, or it is the only lambda in the selection, no code outside captures a variable, and no loop or function between them makes the selection run twice for one variable: the delegates could be told apart otherwise;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;
 - a tuple literal that converts to a tuple type with other element types or names, also inside a nullable conversion, because it converts each element as soon as that is evaluated and takes the names of the type it converts to;
-- a selection in a method that is partly inside `#if`, or in a project that has, or uses one that has, an `#if` anywhere that depends on a symbol another configuration may define differently, such as `DEBUG`;
+- a selection in a method that is partly inside `#if`, or in a project that has, or uses one that has, an `#if` that depends on a symbol another configuration may define differently, such as `DEBUG`, and that changes a declaration, not only the body of a member;
 - a selection in a lambda that is an argument or operand where overloads are chosen, when the selection uses a parameter of the lambda that does not write its type, or when the call in its place would let the lambda fit a delegate that returns nothing;
 - a selection whose `[Conditional]` calls may change a variable through their arguments, or that assigns a variable that a `[Conditional]` call outside it uses: where such a call is left out, data-flow analysis sees nothing its arguments do, and another configuration may compile it.
 

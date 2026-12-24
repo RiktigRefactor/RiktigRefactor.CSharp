@@ -777,4 +777,50 @@ public class RefusalExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("refuse/jump-into-selection")
             .ExpectRefusal("non-local-control-flow")
             .RunAsync();
+
+    // Both runs of the loop make a delegate that captures the same `limit`, so they are equal; in the lambda each would capture a copy of its own.
+    [Fact]
+    [Spec("C# spec §12.15.9 Delegate equality operators")]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    public Task CapturedByLambdaInLoop()
+        => ExtractIifeCase.InDirectory("refuse/captured-by-lambda-in-loop")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variables are in two scopes, so the lambdas have different targets; as parameters of the lambda they would share one.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    public Task CapturedByLambdasFromTwoScopes()
+        => ExtractIifeCase.InDirectory("refuse/captured-by-lambdas-from-two-scopes")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The second run assigns the variable that the lambda of the first run captured, and the lambda would assign its own until it returns.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task DeclarationCapturedBeforeGoto()
+        => ExtractIifeCase.InDirectory("refuse/declaration-captured-before-goto")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In another configuration `Size` returns a long, which the new function, written for this one, could not return.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task DeclarationDependsOnConfiguration()
+        => ExtractIifeCase.InDirectory("refuse/declaration-depends-on-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The selection declares both variables, but only `first` is captured in it, so only that one would be in an object of the lambda.
+    [Fact]
+    [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
+    public Task ClosureSharedWithReturnedDeclaration()
+        => ExtractIifeCase.InDirectory("refuse/closure-shared-with-returned-declaration")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

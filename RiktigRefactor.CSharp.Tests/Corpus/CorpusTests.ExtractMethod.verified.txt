@@ -326,19 +326,19 @@ b6-cctor_static_method_lambda_thread sel: refused, initialization-order
 b6-cctor_struct_static_lambda sel: refused, initialization-order
 b6-fieldinit_lambda_thread sel: accepted
 b7-cap_catch_var sel: refused, writes-lost-on-exception
-b7-cap_in_arg sel: refused, captured-variable
+b7-cap_in_arg sel: accepted
 b7-cap_localfn_nowrite sel: refused, captured-variable
-b7-cap_nowrite sel: refused, captured-variable
+b7-cap_nowrite sel: accepted
 b7-cap_nowrite_decl sel: refused, captured-variable
-b7-cap_nowrite_param sel: refused, captured-variable
-b7-cap_nowrite_struct sel: refused, captured-variable
+b7-cap_nowrite_param sel: accepted
+b7-cap_nowrite_struct sel: accepted
 b7-cap_outvar_reassign_loop sel: refused, captured-variable
 b7-cap_param_lambda_outer_write sel: refused, captured-variable
 b7-cap_pattern_var_reassign sel: refused, captured-variable
 b7-cap_refarg_in_lambda sel: refused, captured-variable
 b7-cap_this_struct_copy sel: accepted
 b7-cap_using_var sel: refused, captured-variable
-b7-cap_w_before_loop sel: refused, captured-variable
+b7-cap_w_before_loop sel: accepted
 b7-cap_w_before_only sel: refused, captured-variable
 b7-cap_w_compound sel: refused, captured-variable
 b7-cap_w_declared_outside_loop sel: refused, captured-variable
@@ -346,7 +346,7 @@ b7-cap_w_decon sel: refused, captured-variable
 b7-cap_w_event sel: refused, captured-variable
 b7-cap_w_ext sel: refused, captured-variable
 b7-cap_w_field sel: refused, captured-variable
-b7-cap_w_foreachvar sel: refused, captured-variable
+b7-cap_w_foreachvar sel: accepted
 b7-cap_w_getter sel: refused, captured-variable
 b7-cap_w_goto_reassign sel: refused, captured-variable
 b7-cap_w_goto_shared sel: refused, captured-variable
@@ -1041,13 +1041,13 @@ method-2026-12-22b-gen-asynclinq g105: accepted
 method-2026-12-22b-gen-asynclinq g106: accepted
 method-2026-12-22b-gen-asynclinq g107: accepted
 method-2026-12-22b-gen-asynclinq g108: accepted
-method-2026-12-22b-gen-asynclinq g109: refused, captured-variable
+method-2026-12-22b-gen-asynclinq g109: accepted
 method-2026-12-22b-gen-asynclinq g10: accepted
 method-2026-12-22b-gen-asynclinq g110: accepted
-method-2026-12-22b-gen-asynclinq g111: refused, captured-variable
-method-2026-12-22b-gen-asynclinq g112: refused, captured-variable
-method-2026-12-22b-gen-asynclinq g113: refused, captured-variable
-method-2026-12-22b-gen-asynclinq g114: refused, captured-variable
+method-2026-12-22b-gen-asynclinq g111: accepted
+method-2026-12-22b-gen-asynclinq g112: refused, uses-local-declaration
+method-2026-12-22b-gen-asynclinq g113: accepted
+method-2026-12-22b-gen-asynclinq g114: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g115: refused, captured-variable
 method-2026-12-22b-gen-asynclinq g116: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g117: refused, uses-local-declaration
@@ -3279,16 +3279,16 @@ method-2026-12-22b-gen-members g140: accepted
 method-2026-12-22b-gen-members g141: refused, selection-is-variable
 method-2026-12-22b-gen-members g142: accepted
 method-2026-12-22b-gen-members g143: refused, invalid-selection
-method-2026-12-22b-gen-members g144: refused, captured-variable
-method-2026-12-22b-gen-members g145: refused, captured-variable
+method-2026-12-22b-gen-members g144: accepted
+method-2026-12-22b-gen-members g145: accepted
 method-2026-12-22b-gen-members g146: refused, captured-variable
 method-2026-12-22b-gen-members g147: accepted
-method-2026-12-22b-gen-members g148: refused, captured-variable
-method-2026-12-22b-gen-members g149: refused, captured-variable
+method-2026-12-22b-gen-members g148: accepted
+method-2026-12-22b-gen-members g149: accepted
 method-2026-12-22b-gen-members g14: accepted
-method-2026-12-22b-gen-members g150: refused, captured-variable
-method-2026-12-22b-gen-members g151: refused, captured-variable
-method-2026-12-22b-gen-members g152: refused, captured-variable
+method-2026-12-22b-gen-members g150: accepted
+method-2026-12-22b-gen-members g151: accepted
+method-2026-12-22b-gen-members g152: accepted
 method-2026-12-22b-gen-members g153: accepted
 method-2026-12-22b-gen-members g154: accepted
 method-2026-12-22b-gen-members g155: accepted
