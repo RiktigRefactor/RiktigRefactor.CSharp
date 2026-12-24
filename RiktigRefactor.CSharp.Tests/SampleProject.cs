@@ -1,4 +1,6 @@
-﻿namespace RiktigRefactor.CSharp.Tests;
+﻿using System.Diagnostics;
+
+namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>A small program in a project on disk, for tests that run the built tool.</summary>
 public class SampleProject : IDisposable
@@ -45,6 +47,16 @@ public class SampleProject : IDisposable
     public string PathOf(string name) => Path.Combine(this._directory, name);
 
     public string ReadProgram() => File.ReadAllText(ProgramFile);
+
+    /// <summary>Extraction needs the types of expressions, so without this every type is unknown and the tool refuses.</summary>
+    public async Task RestoreAsync()
+    {
+        var start = new ProcessStartInfo("dotnet", ["restore", this.Workspace]) { RedirectStandardOutput = true };
+        using var restore = Process.Start(start)!;
+        var output = await restore.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
+        await restore.WaitForExitAsync(TestContext.Current.CancellationToken);
+        Assert.True(restore.ExitCode == 0, output);
+    }
 
     public void Dispose()
     {

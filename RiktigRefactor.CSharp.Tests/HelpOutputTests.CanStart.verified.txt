@@ -16,13 +16,16 @@ Commands:
   install                                      Print instructions for an AI agent to install a riktig-cs skill. Installs nothing itself.
   report-issue                                 Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.
   doctor                                       Check whether riktig-cs can refactor in a workspace, and why not. Changes nothing. Exits 0, or 2 when the workspace does not load.
+  request <file>                               Run a refactoring request of the shared protocol, given as JSON. Exits 0 on success, 1 when refused, 2 on error.
+  explain-refusal <code>                       Say what a refusal or warning code means, and what to do about it. Exits 0, or 2 for a code that the tool does not have.
+  mcp                                          Run an MCP server on standard input and output, until the input ends.
   rename                                       Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.
   extract-iife                                 Extract Non-capturing Lambda / IIFE: wrap the selected expression or statements in an immediately-invoked static lambda. Exits 0 on success, 1 when refused, 2 on error.
   extract-method                               Move the selected expression or statements into a new private method declared after the enclosing member, and call it in their place. Exits 0 on success, 1 when refused, 2 on error.
   make-method-static                           Experimental, needs --experimental. Turn the instance method at the cursor into a static method that takes the receiver as its first parameter. Exits 0 on success, 1 when refused, 2 on error.
   move-static-member                           Move the static member at the cursor to another type, and update every reference. Exits 0 on success, 1 when refused, 2 on error.
   convert-to-instance-method                   Experimental, needs --experimental. Turn the static method at the cursor into an instance method on the type of one of its parameters. Exits 0 on success, 1 when refused, 2 on error.
-  replace-duplicate-method                     Experimental, needs --experimental. Retarget every reference to the duplicate method at the cursor (--file, --at) to an identical method (--keep-file, --keep-at), and delete the duplicate. Exits 0 on success, 1 when refused, 2 on error.
+  replace-duplicate-method                     Experimental, needs --experimental. Retarget every reference to the duplicate method at the cursor (location) to an identical method (keep), and delete the duplicate. Exits 0 on success, 1 when refused, 2 on error.
   extract-variable                             Experimental, needs --experimental. Assign the selected expression to a new local declared before its statement, and use the local in its place. Exits 0 on success, 1 when refused, 2 on error.
   extract-constant                             Experimental, needs --experimental. Move the selected literal to a new private const field of the innermost type that holds every occurrence, and use the constant in its place. Exits 0 on success, 1 when refused, 2 on error.
   return-from-each-branch                      Experimental, needs --experimental. Return the value from each branch of the if chain that assigns the variable returned right after it. Exits 0 on success, 1 when refused, 2 on error.
