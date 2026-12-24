@@ -61,6 +61,11 @@ requestCommand.SetAction((parseResult, cancellationToken) => RequestCommand.RunA
     cancellationToken));
 rootCommand.Subcommands.Insert(4, requestCommand);
 
+var codeArgument = new Argument<string>("code") { Description = "The code of a refusal or a warning, such as name-collision." };
+var explainRefusalCommand = new Command(ExplainRefusalCommand.Name, "Say what a refusal or warning code means, and what to do about it. Exits 0, or 2 for a code that the tool does not have.") { codeArgument, jsonOption };
+explainRefusalCommand.SetAction(parseResult => ExplainRefusalCommand.RunAsync(parseResult.GetRequiredValue(codeArgument), parseResult.GetValue(jsonOption), Console.Out, Console.Error));
+rootCommand.Subcommands.Insert(5, explainRefusalCommand);
+
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;
