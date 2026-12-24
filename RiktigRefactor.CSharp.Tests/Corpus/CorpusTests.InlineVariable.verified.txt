@@ -6,7 +6,7 @@ copies-2026-12-24-volatile-order a: refused, value-not-stable
 experimental-2026-12-24-await-order a: refused, evaluation-order
 experimental-2026-12-24-cast-prec a: accepted
 experimental-2026-12-24-closure-write-outer a: refused, value-not-stable
-experimental-2026-12-24-cond-assign a: accepted
+experimental-2026-12-24-cond-assign a: refused, evaluation-order
 experimental-2026-12-24-decimalconst a: accepted
 experimental-2026-12-24-divzero a: refused, would-introduce-errors
 experimental-2026-12-24-for-cond a: refused, invalid-selection

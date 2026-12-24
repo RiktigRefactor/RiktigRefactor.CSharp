@@ -56,6 +56,26 @@ public static class ReferencesPassed
     public static bool IsReferenceTaken(ExpressionSyntax expression)
         => WithParenthesesAround(expression).Parent is RefExpressionSyntax or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression };
 
+    /// <summary>
+    /// True for what is written to, also in parentheses or as a part of the target of a deconstruction, and for the operand of `ref`, `out`, `in`, `&amp;`, `++` or `--`.
+    /// The code names the variable there, and not its value.
+    /// </summary>
+    public static bool IsWrittenOrReferenced(ExpressionSyntax expression)
+    {
+        var written = WithParenthesesAround(expression);
+        return written.Parent switch
+        {
+            AssignmentExpressionSyntax assignment => assignment.Left == written,
+            ForEachVariableStatementSyntax loop => loop.Variable == written,
+            ArgumentSyntax { Parent: TupleExpressionSyntax tuple } => IsWrittenOrReferenced(tuple),
+            ArgumentSyntax argument => !argument.RefKindKeyword.IsKind(SyntaxKind.None),
+            RefExpressionSyntax or MakeRefExpressionSyntax => true,
+            PrefixUnaryExpressionSyntax unary => unary.RawKind is (int)SyntaxKind.AddressOfExpression or (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression,
+            PostfixUnaryExpressionSyntax unary => unary.RawKind is (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression,
+            _ => false,
+        };
+    }
+
     /// <summary>The expression, with all the parentheses directly around it.</summary>
     public static ExpressionSyntax WithParenthesesAround(ExpressionSyntax expression)
     {

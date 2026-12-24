@@ -141,9 +141,9 @@ public static class InlineVariableRefactoring
     {
         var info = model.GetTypeInfo(value, cancellationToken);
         var isSameType = SymbolEqualityComparer.Default.Equals(info.Type, local.Type) && SymbolEqualityComparer.Default.Equals(info.ConvertedType, local.Type);
-        var isStruct = local.Type.IsValueType && local.Type.SpecialType == SpecialType.None;
+        var isStruct = !local.Type.IsReferenceType && local.Type.SpecialType == SpecialType.None;
         return info.Type is null || !isSameType || local.Type.IsRefLikeType || isStruct
-            ? "The initializer is converted to the variable's type, has no type of its own, or the variable is a struct, so using it directly could mean something else."
+            ? "The initializer is converted to the variable's type, has no type of its own, or the variable is a struct or of a type parameter that may be one, so using it directly could mean something else."
             : null;
     }
 
@@ -193,9 +193,7 @@ public static class InlineVariableRefactoring
             return "The variable is assigned, or is in the target of an assignment.";
         }
 
-        if (ReferencesPassed.IsReferenceTaken(use) || ReferencesPassed.WithParenthesesAround(use).Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression }
-            or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
-            or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
+        if (ReferencesPassed.IsWrittenOrReferenced(use)
             || (model.GetOperation(use) is { } read && (UnwrittenReferences.MayPassReference(read) || UnwrittenReferences.PassesVariableToWrite(read))))
         {
             return "The variable is changed or passed by reference.";

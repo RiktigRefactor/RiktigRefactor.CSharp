@@ -39,6 +39,7 @@ public static class PlacementChecks
                 BinaryExpressionSyntax binary when !binary.IsKind(SyntaxKind.AsExpression) && !binary.IsKind(SyntaxKind.IsExpression) => null,
                 ConditionalExpressionSyntax conditional when conditional.Condition != child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is in a branch of a conditional expression."),
                 ConditionalExpressionSyntax => null,
+                AssignmentExpressionSyntax { RawKind: (int)SyntaxKind.CoalesceAssignmentExpression } assignment when assignment.Right == child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is assigned only if the variable is null."),
                 AssignmentExpressionSyntax assignment when assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) || assignment.Right == child => null,
                 ConditionalAccessExpressionSyntax conditionalAccess when conditionalAccess.Expression != child => Refuse(RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is after a null-conditional operator."),
                 ConditionalAccessExpressionSyntax => null,
@@ -168,14 +169,50 @@ public static class PlacementChecks
 
             foreach (var before in EvaluatedBefore(model, parent, child))
             {
-                if (!stable.IsStable(before, evaluated))
+                if (!stable.IsStable(before, evaluated) || CanFailAsMethodGroup(model, before))
                 {
                     return Unstable(before);
+                }
+
+                if (RunsCodeWhenConverted(model, parent, before))
+                {
+                    return new RefusalReason(RefusalCodes.EvaluationOrder, $"`{before}` is converted before the expression is evaluated, and a user-defined conversion runs code of the program.", location, null);
                 }
             }
         }
 
         return null;
+    }
+
+    /// <summary>Making a delegate from `value.Method` fails when the value is null, which `this` is not.</summary>
+    static bool CanFailAsMethodGroup(SemanticModel model, ExpressionSyntax before)
+        => before is MemberAccessExpressionSyntax { Expression: not (ThisExpressionSyntax or BaseExpressionSyntax) } && model.GetSymbolInfo(before).Symbol is IMethodSymbol { IsStatic: false } or IMethodSymbol { ReducedFrom: not null };
+
+    /// <summary>
+    /// A stable value can still run code of the program where it is used, which happens before the next operand is evaluated: in a user-defined conversion, also of the left side of a compound assignment.
+    /// The elements of a tuple literal are converted one by one, and Roslyn tells only that the tuple is.
+    /// </summary>
+    static bool RunsCodeWhenConverted(SemanticModel model, SyntaxNode parent, ExpressionSyntax before)
+    {
+        if (parent is AssignmentExpressionSyntax && model.GetOperation(parent) is ICompoundAssignmentOperation { InConversion.IsUserDefined: true })
+        {
+            return true;
+        }
+
+        if (parent is TupleExpressionSyntax tuple && model.GetTypeInfo(tuple) is var type && !SymbolEqualityComparer.Default.Equals(type.Type, type.ConvertedType))
+        {
+            return true;
+        }
+
+        for (var operation = WrittenOperations.Of(model, before, CancellationToken.None)?.Parent; operation is IConversionOperation conversion; operation = operation.Parent)
+        {
+            if (conversion.OperatorMethod is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

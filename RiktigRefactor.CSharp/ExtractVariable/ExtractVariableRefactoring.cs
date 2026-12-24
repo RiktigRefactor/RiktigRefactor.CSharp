@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -169,14 +170,19 @@ public static class ExtractVariableRefactoring
             return new RefusalReason(RefusalCodes.RefOrPointerAcrossBoundary, "The expression is a reference, and a local would copy its value.", location, null);
         }
 
+        if (WrittenOperations.Of(model, expression, CancellationToken.None) is IConditionalOperation { IsRef: true } or ISimpleAssignmentOperation { IsRef: true })
+        {
+            return new RefusalReason(RefusalCodes.RefOrPointerAcrossBoundary, "The expression is a reference to a variable, and a local would copy its value.", location, null);
+        }
+
         if (IsVariable(expression, symbol) && !info.Type.IsReferenceType && info.Type.SpecialType == SpecialType.None)
         {
             return new RefusalReason(RefusalCodes.SelectionIsVariable, "The expression is a variable of a struct type, or of a type parameter that may be one, and a local would hold a copy.", location, null);
         }
 
-        if (expression.Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None } || (expression.Parent is AssignmentExpressionSyntax assignment && assignment.Left == expression))
+        if (ReferencesPassed.IsWrittenOrReferenced(expression))
         {
-            return new RefusalReason(RefusalCodes.InvalidSelection, "The selection is an assignment target or a `ref`, `out` or `in` argument, not a value.", location, null);
+            return new RefusalReason(RefusalCodes.InvalidSelection, "The selection is written to, or is a `ref`, `out` or `in` argument, and not only a value.", location, null);
         }
 
         if (symbol is ITypeSymbol or INamespaceSymbol || (symbol is IMethodSymbol && expression is IdentifierNameSyntax or MemberAccessExpressionSyntax or GenericNameSyntax))

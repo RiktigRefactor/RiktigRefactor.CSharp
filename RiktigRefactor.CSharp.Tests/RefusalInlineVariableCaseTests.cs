@@ -448,4 +448,69 @@ public class RefusalInlineVariableCaseTests
         => InlineVariableCase.InDirectory("refuse/used-in-other-configuration")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The right side of `??=` is evaluated only when the variable is null.
+    [Fact]
+    [Spec("C# spec §12.21.4 Compound assignment")]
+    public Task EvaluationOrderCoalesceAssignment()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-coalesce-assignment")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The first argument is a literal, but converting it runs code before the second is evaluated.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task EvaluationOrderConvertedArgument()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-converted-argument")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The left operand is converted by the program before the right one is evaluated.
+    [Fact]
+    [Spec("C# spec §12.4.1 General")]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task EvaluationOrderConvertedOperand()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-converted-operand")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A tuple literal converts its first element before it evaluates the second.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task EvaluationOrderConvertedTupleElement()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-converted-tuple-element")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Making the delegate fails for a null object before the second argument is evaluated.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    public Task EvaluationOrderMethodGroupOfNull()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-method-group-of-null")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // No part of the class gives the method a body, so its call is left out with its argument.
+    [Fact]
+    [Spec("C# spec §15.6.9 Partial methods")]
+    public Task PartialMethodArgument()
+        => InlineVariableCase.InDirectory("refuse/partial-method-argument")
+            .ExpectRefusal("conditional-call")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type parameter is a struct here, so the variable is a copy that the call changes.
+    [Fact]
+    [Spec("C# spec §8.5 Type parameters")]
+    public Task VariableOfTypeParameter()
+        => InlineVariableCase.InDirectory("refuse/variable-of-type-parameter")
+            .ExpectRefusal("target-typed-expression")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -511,4 +511,96 @@ public class RefusalExtractVariableCaseTests
             .Named("numbers")
             .ExpectRefusal("invalid-selection")
             .RunAsync();
+
+    // The right side of `??=` is evaluated only when the variable is null.
+    [Fact]
+    [Spec("C# spec §12.21.4 Compound assignment")]
+    public Task EvaluationOrderCoalesceAssignment()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-coalesce-assignment")
+            .Named("extracted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The first argument is a literal, but converting it runs code before the second is evaluated.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task EvaluationOrderConvertedArgument()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-converted-argument")
+            .Named("extracted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The left operand is converted by the program before the right one is evaluated.
+    [Fact]
+    [Spec("C# spec §12.4.1 General")]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task EvaluationOrderConvertedOperand()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-converted-operand")
+            .Named("extracted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A tuple literal converts its first element before it evaluates the second.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task EvaluationOrderConvertedTupleElement()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-converted-tuple-element")
+            .Named("extracted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Making the delegate fails for a null object before the second argument is evaluated.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    public Task EvaluationOrderMethodGroupOfNull()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-method-group-of-null")
+            .Named("extracted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // No part of the class gives the method a body, so its call is left out with its argument.
+    [Fact]
+    [Spec("C# spec §15.6.9 Partial methods")]
+    public Task PartialMethodArgument()
+        => ExtractVariableCase.InDirectory("refuse/partial-method-argument")
+            .Named("extracted")
+            .ExpectRefusal("conditional-call")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The deconstruction writes to the element, and would write to the local instead.
+    [Fact]
+    [Spec("C# spec §12.7 Deconstruction")]
+    public Task DeconstructionTarget()
+        => ExtractVariableCase.InDirectory("refuse/deconstruction-target")
+            .Named("first")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The conditional chooses a variable, which is assigned through the parentheses.
+    [Fact]
+    [Spec("C# spec §12.20 Conditional operator")]
+    public Task RefConditionalTarget()
+        => ExtractVariableCase.InDirectory("refuse/ref-conditional-target")
+            .Named("chosen")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method changes the struct that the conditional chooses, and would change a copy.
+    [Fact]
+    [Spec("C# spec §12.20 Conditional operator")]
+    public Task RefConditionalReceiver()
+        => ExtractVariableCase.InDirectory("refuse/ref-conditional-receiver")
+            .Named("chosen")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

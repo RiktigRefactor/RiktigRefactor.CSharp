@@ -3,7 +3,7 @@
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Methods with <c>[Conditional]</c>: a call of one is compiled only where its symbol is defined, which can differ between configurations, and where it is left out, so are its arguments.
+/// Methods with <c>[Conditional]</c>, and partial methods without a body: a call of one is compiled only where its symbol or a body is defined, which can differ between configurations, and where it is left out, so are its arguments.
 /// </summary>
 public static class ConditionalMethods
 {
@@ -12,7 +12,7 @@ public static class ConditionalMethods
     {
         for (var current = (method.ReducedFrom ?? method).OriginalDefinition; current is not null; current = current.OverriddenMethod?.OriginalDefinition)
         {
-            if (current.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Diagnostics.ConditionalAttribute"))
+            if (HasNoBody(current) || current.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Diagnostics.ConditionalAttribute"))
             {
                 return true;
             }
@@ -20,4 +20,6 @@ public static class ConditionalMethods
 
         return false;
     }
+
+    static bool HasNoBody(IMethodSymbol method) => method.IsPartialDefinition && method.PartialImplementationPart is null;
 }
