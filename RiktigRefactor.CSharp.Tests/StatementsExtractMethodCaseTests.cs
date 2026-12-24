@@ -146,4 +146,11 @@ public class StatementsExtractMethodCaseTests
     [Spec("C# spec §12.8.6 Tuple expressions")]
     public Task NamedTupleLiteralDeclared()
         => ExtractMethodCase.InDirectory("statements/named-tuple-literal-declared").RunAsync();
+
+    // The selected text is copied whole, and what surrounds it stays, so no comment is lost.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentsEverywhere()
+        => ExtractMethodCase.InDirectory("statements/comments-everywhere")
+            .RunAsync();
 }

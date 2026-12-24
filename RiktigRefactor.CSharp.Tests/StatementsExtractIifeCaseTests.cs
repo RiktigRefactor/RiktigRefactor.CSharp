@@ -135,4 +135,11 @@ public class StatementsExtractIifeCaseTests
     public Task LocalFunctionWithAttribute()
         => ExtractIifeCase.InDirectory("statements/local-function-with-attribute")
             .RunAsync();
+
+    // The selected text is copied whole, and what surrounds it stays, so no comment is lost.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentsEverywhere()
+        => ExtractIifeCase.InDirectory("statements/comments-everywhere")
+            .RunAsync();
 }
