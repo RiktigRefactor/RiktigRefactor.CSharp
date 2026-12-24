@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -26,7 +27,7 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
     /// <summary>The arguments become the values of new variables, which are checked by their types: a declaration converts its value as the call converted the argument.</summary>
     Task<RefusalReason?> FindOtherChoiceAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
     {
-        var inlined = calleeModel.GetOperation(returned, cancellationToken);
+        var inlined = WrittenOperations.Of(calleeModel, returned, cancellationToken);
         var callOperation = model.GetOperation(call, cancellationToken);
         var newVariables = method.Parameters.Select(parameter => rewrite.FindDeclaration(InlineFunctionRefactoring.AnchorFor(parameter))!.Value.Start).ToList();
 

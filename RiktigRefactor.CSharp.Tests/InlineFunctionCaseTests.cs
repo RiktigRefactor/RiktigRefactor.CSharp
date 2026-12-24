@@ -4,6 +4,13 @@ namespace RiktigRefactor.CSharp.Tests;
 
 public class InlineFunctionCaseTests
 {
+    // The `!` after the returned call has no meaning of its own for the compiler.
+    [Fact]
+    [Spec("C# spec §12.8.9 Null-forgiving expressions")]
+    public Task ReturnsSuppressedWarning()
+        => InlineFunctionCase.InDirectory("success/returns-suppressed-warning")
+            .RunAsync();
+
     // The specification's example: each argument becomes a local named after its parameter, and the product is parenthesized because the call is an operand of `*`.
     [Fact]
     [Spec("C# spec §12.8.10 Invocation expressions")]

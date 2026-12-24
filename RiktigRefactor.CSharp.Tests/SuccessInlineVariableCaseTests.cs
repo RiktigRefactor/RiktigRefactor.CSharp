@@ -121,4 +121,11 @@ public class SuccessInlineVariableCaseTests
     public Task ConditionalStatementInAnotherMember()
         => InlineVariableCase.InDirectory("success/conditional-statement-in-another-member")
             .RunAsync();
+
+    // `unchecked` has no meaning of its own for the compiler, only what is in it.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task UncheckedInitializer()
+        => InlineVariableCase.InDirectory("success/unchecked-initializer")
+            .RunAsync();
 }

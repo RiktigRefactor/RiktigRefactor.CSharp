@@ -107,7 +107,7 @@ public static class InlineVariableRefactoring
             return RefactoringResult.Refuse(configurationProblem);
         }
 
-        var initializerOperation = model.GetOperation(value, cancellationToken)!;
+        var initializerOperation = WrittenOperations.Of(model, value, cancellationToken)!;
         var checks = RewriteAndVerify.NoFurtherChecks with
         {
             FindProblemAsync = (rewrite, token) => FindOtherChoiceAsync(rewrite, declaration, local, initializerOperation, token),
