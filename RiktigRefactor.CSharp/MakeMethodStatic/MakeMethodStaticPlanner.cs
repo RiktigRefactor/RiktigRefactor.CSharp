@@ -130,6 +130,12 @@ public class MakeMethodStaticPlanner
             return Refuse(RefusalCodes.ImplicitReference, $"`{method.Name}` is a name the compiler or runtime can look up implicitly, so making it static could change code that does not name it.", method.Locations[0], null);
         }
 
+        var model = (await this._solution.GetDocument(this._declarationDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
+        if (SynchronizedFunctions.AreIn(model, this._declaration, this._cancellationToken))
+        {
+            return Refuse(RefusalCodes.LockOnType, $"`{method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks the object it is called on, and a static one would lock the type.", method.Locations[0], null);
+        }
+
         if (await MethodTargets.FindDisabledTextMentioningAsync(this._solution, method.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled)
         {
             return Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{method.Name}`, so its calls can't be updated in every configuration.", disabled, null);

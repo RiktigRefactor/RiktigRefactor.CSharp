@@ -245,4 +245,13 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The method locks the order; a static method would lock the type.
+    [Fact]
+    [Spec("C# spec §13.13 The lock statement")]
+    public Task Synchronized()
+        => MakeMethodStaticCase.InDirectory("refuse/synchronized")
+            .ExpectRefusal("lock-on-type")
+            .NaiveShouldFail()
+            .RunAsync();
 }
