@@ -55,6 +55,7 @@ riktig-cs extract-iife --workspace App.sln --file src/Order.cs --from 12:19 --to
 ```
 
 `--workspace` is a `.sln`, `.slnx`, or `.csproj`; loading it needs the .NET SDK.
+Run `dotnet restore` first, and `dotnet build` if the build generates code: code that does not compile is refused (`input-has-errors`).
 Lines and columns are 1-based; columns count Unicode scalar values.
 `--to` is the position just after the selection.
 Line and column numbers are easy to get wrong, and a wrong location can still succeed, preserving behavior while changing the wrong code.

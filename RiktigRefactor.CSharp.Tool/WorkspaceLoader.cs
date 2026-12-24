@@ -62,9 +62,9 @@ public static class WorkspaceLoader
             await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         }
 
-        if (failures.Count > 0)
+        if (failures.Count > 0 && await BuildWarnings.WithoutWarningsAsync(failures, solution, cancellationToken).ConfigureAwait(false) is { Count: > 0 } errors)
         {
-            throw new WorkspaceLoadException($"Failed to load `{path}`:\n{string.Join("\n", failures.Distinct())}");
+            throw new WorkspaceLoadException($"Failed to load `{path}`:\n{string.Join("\n", errors.Distinct())}");
         }
     }
 }

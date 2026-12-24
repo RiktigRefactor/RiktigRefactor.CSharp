@@ -37,6 +37,15 @@ public class WorkspaceLoaderTests : IDisposable
         Assert.False(Directory.Exists(PathOf("obj")));
     }
 
+    // Source Link warns like this in a repository whose remote is a local path.
+    [Fact]
+    public async Task AWarningOfTheBuildIsNoReasonNotToLoad()
+    {
+        var solution = await LoadAsync("""<Target Name="Warn" BeforeTargets="CoreCompile"><Warning Text="The remote is not known: 'x'." /><Warning Code="ABC123" Text="Nor is this." /></Target>""");
+
+        Assert.Single(solution.Projects);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("""<Warning Text="Something else." />""")]
