@@ -1,4 +1,4 @@
-﻿# RiktigRefactor.CSharp
+# RiktigRefactor.CSharp
 
 **Safe refactoring, built for AI agents.**
 
@@ -82,6 +82,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Consolidate Duplicate Conditional Fragments](#consolidate-duplicate-conditional-fragments)
   * [Move Statement into Branches](#move-statement-into-branches)
 * [Using it](#using-it)
+  * [MCP server](#mcp-server)
 * [Reporting issues](#reporting-issues)
 * [Building and testing](#building-and-testing)<!-- endToc -->
 
