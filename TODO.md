@@ -2,6 +2,12 @@
 
 ## Remaining work
 
+- Fix changes of behavior that trying the refactorings at every place of the case inputs and the corpus found:
+  - Extract Variable: the right side of `a ??= F()`, which is not always evaluated (`JoinNestedIfs/join-nested-ifs-2026-12-23-prec-coalassign.cs`); a target of a deconstruction, `(s.x, _) = (5, 6)` (`ExtractIife/b1-variable_forms.cs`); a parenthesized `(c ? ref a : ref b) = 7` (`ExtractIife/b1-ref_inside.cs`);
+    an expression after an argument with a user-defined conversion, which then runs after it (`Cases/ReorderParameters/order/conversion-with-effect`); and a constant string whose concatenation is then made when the program runs, a new object (`ExtractIife/iife-2026-12-22b-const-fold.cs`).
+  - Both extractions: a variable that a user-defined conversion with an `in` parameter gets in a collection expression, `(List<E>)[v]`, and keeps a pointer to (`ChainExclusiveIfs/chain-exclusive-ifs-round2-2026-12-23-z039-conv-in-coll-expr-add.cs`); and a local that `Unsafe.SkipInit` leaves unassigned (`UnrollLoop/review-2026-12-24-skipinit.cs`), which `ExtractMethodFuzzTests` finds too.
+  - Move Static Member: a member with an attribute by which the program finds it through reflection (`Cases/ReplaceDuplicateMethod/refuse/attribute-that-may-call`), unless that is a limitation.
+  - Crashes instead of refusals: `LastingReferences.CanKeep` for function pointers (both extractions), and `OperationDescriber` in Inline Variable and Inline Function.
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   It also refuses in most test projects, because the build files of xunit 2 import `$(_Xunit_ImportPropsFile)`, which nothing defines.
