@@ -254,4 +254,12 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("lock-on-type")
             .NaiveShouldFail()
             .RunAsync();
+
+    // C# does not say that a call on a `default` value runs the static constructor of a struct, though .NET does, and a call of a static method must.
+    [Fact]
+    [Spec("C# spec §16.4.10 Static constructors")]
+    public Task StructStaticConstructor()
+        => MakeMethodStaticCase.InDirectory("struct/static-constructor")
+            .ExpectRefusal("initialization-order")
+            .RunAsync();
 }

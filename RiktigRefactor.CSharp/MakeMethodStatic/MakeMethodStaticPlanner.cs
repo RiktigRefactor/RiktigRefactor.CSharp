@@ -136,6 +136,11 @@ public class MakeMethodStaticPlanner
             return Refuse(RefusalCodes.LockOnType, $"`{method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks the object it is called on, and a static one would lock the type.", method.Locations[0], null);
         }
 
+        if (IsStruct && StaticInitialization.FindStaticConstructor(method.ContainingType) is not null)
+        {
+            return Refuse(RefusalCodes.InitializationOrder, $"`{method.ContainingType.Name}` is a struct with a static constructor, which a call of a static method starts, but not a call on a `default` value.", method.Locations[0], null);
+        }
+
         if (await MethodTargets.FindDisabledTextMentioningAsync(this._solution, method.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled)
         {
             return Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{method.Name}`, so its calls can't be updated in every configuration.", disabled, null);
