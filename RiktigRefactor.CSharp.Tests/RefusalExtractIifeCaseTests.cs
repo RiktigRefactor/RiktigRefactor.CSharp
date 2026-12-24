@@ -719,4 +719,62 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("type-not-nameable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The field that the property keeps its value in has no name that a lambda could use.
+    [Fact]
+    [Spec("C# spec §15.7.4 Automatically implemented properties")]
+    public Task FieldKeyword()
+        => ExtractIifeCase.InDirectory("refuse/field-keyword")
+            .ExpectRefusal("this-not-rewritable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A type is not a value.
+    [Fact]
+    [Spec("C# spec §12.2 Expression classifications")]
+    public Task TypeName()
+        => ExtractIifeCase.InDirectory("refuse/type-name")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // The variable would be declared in the lambda.
+    [Fact]
+    [Spec("C# spec §12.17 Declaration expressions")]
+    public Task ExpressionDeclaresVariableUsedAfter()
+        => ExtractIifeCase.InDirectory("refuse/expression-declares-variable-used-after")
+            .ExpectRefusal("declaration-escapes")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variable of a query is a member of an object that the compiler makes.
+    [Fact]
+    [Spec("C# spec §12.20.1 General (query expressions)")]
+    public Task RangeVariable()
+        => ExtractIifeCase.InDirectory("refuse/range-variable")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // `Func` has at most 16 parameters.
+    [Fact]
+    [Spec("C# spec §20.1 General (delegates)")]
+    public Task TooManyVariables()
+        => ExtractIifeCase.InDirectory("refuse/too-many-variables")
+            .ExpectRefusal("too-many-variables")
+            .RunAsync();
+
+    // The type argument may be a `ref struct`, which cannot be a type argument of `Func`.
+    [Fact]
+    [Spec("C# language reference: allows ref struct")]
+    public Task TypeParameterThatAllowsRefStruct()
+        => ExtractIifeCase.InDirectory("refuse/type-parameter-that-allows-ref-struct")
+            .ExpectRefusal("type-not-nameable")
+            .RunAsync();
+
+    // The `goto` outside the selection could not reach the label in the lambda.
+    [Fact]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task JumpIntoSelection()
+        => ExtractIifeCase.InDirectory("refuse/jump-into-selection")
+            .ExpectRefusal("non-local-control-flow")
+            .RunAsync();
 }

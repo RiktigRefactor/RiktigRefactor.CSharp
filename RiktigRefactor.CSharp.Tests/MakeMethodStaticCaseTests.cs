@@ -339,4 +339,29 @@ public class MakeMethodStaticCaseTests
         => MakeMethodStaticCase.InDirectory("refuse/unsupported-receiver-type-parameter")
             .ExpectRefusal("unsupported-receiver")
             .RunAsync();
+
+    // An abstract method has no body that could be static.
+    [Fact]
+    [Spec("C# spec §15.6.7 Abstract methods")]
+    public Task AbstractMethod()
+        => MakeMethodStaticCase.InDirectory("refuse/abstract-method")
+            .ExpectRefusal("not-instance-method")
+            .RunAsync();
+
+    // A game engine calls methods such as `Update` on types that derive from its own, by name, and the tool does not know all the names.
+    [Fact]
+    [Spec("C# spec §15.6.1 General (methods)")]
+    public Task EngineCallsByName()
+        => MakeMethodStaticCase.InDirectory("refuse/engine-calls-by-name")
+            .ExpectRefusal("implicit-reference")
+            .RunAsync();
+
+    // The accessor finds the instance method by its name when it runs.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task UnsafeAccessor()
+        => MakeMethodStaticCase.InDirectory("refuse/unsafe-accessor")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }
