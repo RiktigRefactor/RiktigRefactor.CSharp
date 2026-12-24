@@ -412,7 +412,7 @@ b2-blocks_sel o: refused, invalid-selection
 b2-blocks_sel p: refused, invalid-selection
 b2-blocks_sel q: accepted
 b2-blocks_sel r: refused, non-local-control-flow
-b2-blocks_sel s: refused, would-introduce-errors
+b2-blocks_sel s: refused, declaration-escapes
 b2-blocks_sel t: refused, invalid-selection
 b2-blocks_sel u: refused, expression-writes-variable
 b2-blocks_sel v: refused, invalid-selection
@@ -501,7 +501,7 @@ b2-names_infer z: accepted
 b2-targettyping a: refused, target-typed-expression
 b2-targettyping aa: refused, target-typed-expression
 b2-targettyping ab: accepted
-b2-targettyping ac: refused, internal-verification-failed
+b2-targettyping ac: refused, name-spelled-by-code
 b2-targettyping ad: accepted
 b2-targettyping ae: refused, target-typed-expression
 b2-targettyping af: refused, target-typed-expression
@@ -878,7 +878,7 @@ b6-ext14 u: refused, struct-mutation-possible
 b6-ext14 v: refused, struct-mutation-possible
 b6-ext14 w: refused, struct-mutation-possible
 b6-ext14 x: refused, struct-mutation-possible
-b6-ivf_tuple a: refused, internal-verification-failed
+b6-ivf_tuple a: refused, name-spelled-by-code
 b6-ivf_tuple b: accepted
 b6-ivf_tuple c: accepted
 b6-ivf_tuple d: accepted
@@ -890,7 +890,7 @@ b6-ivf_tuple i: accepted
 b6-ivf_tuple j: accepted
 b6-ivf_tuple k: accepted
 b6-ivf_tuple l: accepted
-b6-ivf_tuple m: refused, internal-verification-failed
+b6-ivf_tuple m: refused, name-spelled-by-code
 b6-ivf_tuple n: accepted
 b6-ivf_tuple o: accepted
 b6-ivf_tuple p: accepted
@@ -921,7 +921,7 @@ b6-struct_exc z: refused, writes-lost-on-exception
 b7-decl_inside_closure a: refused, captured-variable
 b7-decl_inside_closure b: refused, captured-variable
 b7-decl_inside_closure c: refused, captured-variable
-b7-decl_inside_closure d: refused, captured-variable
+b7-decl_inside_closure d: refused, declaration-escapes
 b7-decl_inside_closure e: refused, captured-variable
 b7-decl_inside_closure f: refused, captured-variable
 b7-decl_inside_closure g: refused, captured-variable
@@ -1193,9 +1193,9 @@ iife-2026-12-22b-ext-ref c: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-ext-ref d: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-ext-ref e: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-ext-ref f: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-forward-ref a: refused, internal-verification-failed
-iife-2026-12-22b-forward-ref b: refused, internal-verification-failed
-iife-2026-12-22b-forward-ref c: refused, internal-verification-failed
+iife-2026-12-22b-forward-ref a: refused, declaration-escapes
+iife-2026-12-22b-forward-ref b: refused, declaration-escapes
+iife-2026-12-22b-forward-ref c: refused, declaration-escapes
 iife-2026-12-22b-gen-asynclinq g0: refused, unsupported-construct
 iife-2026-12-22b-gen-asynclinq g100: refused, invalid-selection
 iife-2026-12-22b-gen-asynclinq g101: refused, contains-await
@@ -4192,7 +4192,7 @@ iife-2026-12-22b-gen-patterns g169: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g16: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g170: refused, would-introduce-errors
 iife-2026-12-22b-gen-patterns g171: refused, selection-is-variable
-iife-2026-12-22b-gen-patterns g172: refused, internal-verification-failed
+iife-2026-12-22b-gen-patterns g172: refused, name-spelled-by-code
 iife-2026-12-22b-gen-patterns g173: refused, selection-is-variable
 iife-2026-12-22b-gen-patterns g174: refused, invalid-selection
 iife-2026-12-22b-gen-patterns g175: refused, invalid-selection
@@ -4351,7 +4351,7 @@ iife-2026-12-22b-gen-places g135: refused, unsupported-construct
 iife-2026-12-22b-gen-places g136: refused, declaration-escapes
 iife-2026-12-22b-gen-places g137: refused, declaration-escapes
 iife-2026-12-22b-gen-places g138: refused, captured-variable
-iife-2026-12-22b-gen-places g139: refused, captured-variable
+iife-2026-12-22b-gen-places g139: refused, declaration-escapes
 iife-2026-12-22b-gen-places g13: refused, unsupported-construct
 iife-2026-12-22b-gen-places g140: refused, captured-variable
 iife-2026-12-22b-gen-places g141: refused, would-introduce-errors
@@ -5592,9 +5592,9 @@ iife-2026-12-22b-interp-handler c: refused, target-typed-expression
 iife-2026-12-22b-interp-handler d: refused, target-typed-expression
 iife-2026-12-22b-interp-handler e: accepted
 iife-2026-12-22b-interp-handler f: accepted
-iife-2026-12-22b-ivf-tuple-name a: refused, internal-verification-failed
-iife-2026-12-22b-ivf-tuple-name b: refused, internal-verification-failed
-iife-2026-12-22b-ivf-tuple-name c: refused, internal-verification-failed
+iife-2026-12-22b-ivf-tuple-name a: refused, name-spelled-by-code
+iife-2026-12-22b-ivf-tuple-name b: refused, name-spelled-by-code
+iife-2026-12-22b-ivf-tuple-name c: refused, name-spelled-by-code
 iife-2026-12-22b-lvalue-forms a: refused, selection-is-variable
 iife-2026-12-22b-lvalue-forms b: refused, selection-is-variable
 iife-2026-12-22b-lvalue-forms c: refused, unsupported-construct
@@ -5614,7 +5614,7 @@ iife-2026-12-22b-misc1 b: refused, selection-is-variable
 iife-2026-12-22b-misc1 c: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-misc1 d: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-misc1 e: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-misc1 f: refused, internal-verification-failed
+iife-2026-12-22b-misc1 f: refused, name-spelled-by-code
 iife-2026-12-22b-misc1 g: accepted
 iife-2026-12-22b-misc1 h: accepted
 iife-2026-12-22b-misc1 i: refused, type-not-nameable
@@ -7303,7 +7303,7 @@ t0-basic c: refused, selection-is-variable
 t0-basic s: accepted
 t0-basic sel: accepted
 tail1-generic a: accepted
-tail1-generic b: refused, would-introduce-errors
+tail1-generic b: refused, type-not-nameable
 tail1-generic c: accepted
 tail1-generic d: accepted
 tail1-generic e: accepted
