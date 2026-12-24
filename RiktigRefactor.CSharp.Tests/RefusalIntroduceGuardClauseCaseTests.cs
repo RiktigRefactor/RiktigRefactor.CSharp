@@ -171,4 +171,31 @@ public class RefusalIntroduceGuardClauseCaseTests
         => IntroduceGuardClauseCase.InDirectory("refuse/statement-after-if-in-other-configuration")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The value has an operator `true`, but no `!` for the inverted condition to call.
+    [Fact]
+    [Spec("C# spec §12.27 Boolean expressions")]
+    public Task DynamicCondition()
+        => IntroduceGuardClauseCase.InDirectory("refuse/dynamic-condition")
+            .ExpectRefusal("unsupported-condition")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type defines its own `!`, which does not give the opposite of its conversion to `bool`.
+    [Fact]
+    [Spec("C# spec §12.9.4 Logical negation operator")]
+    public Task UserDefinedNegation()
+        => IntroduceGuardClauseCase.InDirectory("refuse/user-defined-negation")
+            .ExpectRefusal("unsupported-condition")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The condition is converted to `bool`, but a `!` in front of it would call the operator of its own type.
+    [Fact]
+    [Spec("C# spec §12.27 Boolean expressions")]
+    public Task ConditionConvertedToBool()
+        => IntroduceGuardClauseCase.InDirectory("refuse/condition-converted-to-bool")
+            .ExpectRefusal("unsupported-condition")
+            .NaiveShouldFail()
+            .RunAsync();
 }

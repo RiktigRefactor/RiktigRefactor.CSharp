@@ -55,6 +55,7 @@ It refuses when it can't prove that the rewrite keeps behavior.
 | Code | Reason |
 | --- | --- |
 | `no-guard-form` | The cursor is not on an `if` without `else` that is the last statement of a block, or the block is not the body of a loop or of a void function with nowhere else to leave to: a method returning a value, an iterator, a lambda, an accessor, or the body of a `try`. |
+| `unsupported-condition` | The condition, or what its `!` negates, is not a `bool` itself: a `dynamic` value, or one of a type with its own `!`, `true` or conversion to `bool`, which need not agree. |
 | `unsupported-layout` | The `if` has a directive in its header or next to its braces, a brace shares a line with the `if` or with a statement, the body has no braces or is empty, or the `if` does not start its line. |
 | `preprocessor-region` | In another configuration, the `if` or the code around it differs, such as by an `else` or a statement after the `if`, or the block names something that the body declares. |
 | `conditional-source-file` | The project may compile other files in another configuration. |

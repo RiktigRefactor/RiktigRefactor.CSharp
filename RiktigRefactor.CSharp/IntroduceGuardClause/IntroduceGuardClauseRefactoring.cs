@@ -48,6 +48,11 @@ public static class IntroduceGuardClauseRefactoring
             return Refuse(RefusalCodes.NoGuardForm, "The block is not the body of a void method, constructor, accessor or local function, or of a loop, so the guard has nowhere to leave to.");
         }
 
+        if (!IsInvertedByPredefinedNegation(model, ifStatement.Condition, cancellationToken))
+        {
+            return Refuse(RefusalCodes.UnsupportedCondition, "The condition, or what its `!` negates, is not a `bool` itself, so an operator or a conversion decides whether it is true, and inverting it could call another one.");
+        }
+
         var region = BodyLines(text, ifStatement);
         if (region is null)
         {
@@ -137,6 +142,16 @@ public static class IntroduceGuardClauseRefactoring
     }
 
     static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
+
+    /// <summary>A type can define `!`, `true` and a conversion to `bool` that disagree, so only the `!` of `bool` is known to give the opposite.</summary>
+    static bool IsInvertedByPredefinedNegation(SemanticModel model, ExpressionSyntax condition, CancellationToken cancellationToken)
+    {
+        var negated = condition is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.LogicalNotExpression } negation ? negation.Operand : condition;
+        return IsBool(model, condition, cancellationToken) && IsBool(model, negated, cancellationToken);
+    }
+
+    static bool IsBool(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
+        => model.GetTypeInfo(expression, cancellationToken) is { Type.SpecialType: SpecialType.System_Boolean, ConvertedType.SpecialType: SpecialType.System_Boolean };
 
     /// <summary>`!x` becomes `x`, a simple condition gets a `!`, and any other gets `!(...)`; comparisons are not inverted.</summary>
     static IEnumerable<SourcePiece> NegatedCondition(DocumentId documentId, ExpressionSyntax condition)
