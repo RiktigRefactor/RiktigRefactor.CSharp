@@ -217,8 +217,20 @@ public static class UnrollLoopRefactoring
             return Plan.Refused(RefusalCodes.LoopVariableAssigned, "The body assigns the loop variable, so the next value depends on the body.");
         }
 
+        if (forStatement.Statement.DescendantNodes().OfType<IdentifierNameSyntax>().Any(name => MayBeChanged(name, variable, model, cancellationToken)))
+        {
+            return Plan.Refused(RefusalCodes.LoopVariableAssigned, "The body passes the loop variable by reference, so the next value may depend on the body.");
+        }
+
         return Plan.For(forStatement.Statement, [.. values.Select(value => value.ToString(System.Globalization.CultureInfo.InvariantCulture))], variable, current, forStatement.ForKeyword, forStatement.CloseParenToken, model, cancellationToken);
     }
+
+    /// <summary>Data flow analysis does not count a write through an extension that takes its receiver by reference.</summary>
+    static bool MayBeChanged(IdentifierNameSyntax name, ILocalSymbol variable, SemanticModel model, CancellationToken cancellationToken)
+        => name.Identifier.ValueText == variable.Name
+            && SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, variable)
+            && (ReferencesPassed.IsReferenceTaken(name)
+                || (model.GetOperation(name, cancellationToken) is { } use && (UnwrittenReferences.MayPassReference(use) || UnwrittenReferences.PassesVariableToWrite(use))));
 
     static bool IsLiteral(ExpressionSyntax element)
         => element is LiteralExpressionSyntax { RawKind: not ((int)SyntaxKind.NullLiteralExpression or (int)SyntaxKind.DefaultLiteralExpression) }
@@ -396,12 +408,20 @@ public static class UnrollLoopRefactoring
                 return Refused(RefusalCodes.PreprocessorRegion, "The loop header has a directive.");
             }
 
+            if (body.DescendantNodesAndSelf().Any(ReadsUnassignedStorage))
+            {
+                return Refused(RefusalCodes.UnsupportedConstruct, "The body takes the address of a variable or skips its initialization, so it can read what an earlier iteration left there, which each copy would have elsewhere.");
+            }
+
             _ = (firstToken, lastHeaderToken);
             var closures = body.DescendantNodes().Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
                 .SelectMany(node => node.DescendantNodes().OfType<IdentifierNameSyntax>())
                 .Any(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, variable));
             return new Plan(null, body, values, variable, finalValue, closures && finalValue is not null);
         }
+
+        static bool ReadsUnassignedStorage(SyntaxNode node)
+            => node is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression } or IdentifierNameSyntax { Identifier.ValueText: "SkipInit" };
 
         static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 

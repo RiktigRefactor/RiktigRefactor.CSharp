@@ -400,4 +400,22 @@ public class UnrollLoopCaseTests
     public Task LambdaCapturingLoopVariable()
         => UnrollLoopCase.InDirectory("foreach/lambda-capturing-loop-variable")
             .RunAsync();
+
+    // The extension changes the loop variable, so the loop runs only twice.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task LoopVariableAssignedByRefExtension()
+        => UnrollLoopCase.InDirectory("refuse/loop-variable-assigned-by-ref-extension")
+            .ExpectRefusal("loop-variable-assigned")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A variable whose initialization is skipped still has what the iteration before left in it.
+    [Fact]
+    [Spec("C# spec §9.2.9.1 General (local variables)")]
+    public Task UnsupportedConstructSkippedInitialization()
+        => UnrollLoopCase.InDirectory("refuse/unsupported-construct-skipped-initialization")
+            .ExpectRefusal("unsupported-construct")
+            .NaiveShouldFail()
+            .RunAsync();
 }
