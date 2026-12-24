@@ -9,7 +9,7 @@ What a refactoring handles today can break when a rule is relaxed or a check is 
 mise run corpus
 ```
 
-It takes about five minutes on two cores, so `./build-and-test` skips it; CI runs it every night.
+It takes five to ten minutes on two cores, so `./build-and-test` skips it; CI runs it every night.
 Run it before you push a change to what a refactoring accepts or how it edits.
 To run one refactoring, use `RIKTIG_CORPUS=1 ./build-and-test --filter-method "*CorpusTests.Rename"`.
 

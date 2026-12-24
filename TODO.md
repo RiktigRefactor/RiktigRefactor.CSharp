@@ -2,7 +2,7 @@
 
 ## Remaining work
 
-- Rename refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` (`conditional-source-file`: OpenRA, NServiceBus), and nearly everything in a multi-target project (Polly, Humanizer, NodaTime, Serilog).
+- Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus), and Rename refuses nearly everything in a multi-target project (Polly, Humanizer, NodaTime, Serilog).
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Check the 🟡 refactorings for what the pass of 2026-12-22 found in the core ones: `extension(ref …)` receivers, nullable structs that call their value in place, unions that a pattern changes, delegates shared by the code of one type (Convert Static Method to Instance Method, Replace Duplicate Method), and code that another configuration compiles.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
