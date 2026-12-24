@@ -556,4 +556,36 @@ public class ReplaceDuplicateMethodCaseTests
             .ExpectRefusal("unsupported-attribute-or-modifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A method named `Main` may be the entry point, also in another type.
+    [Fact]
+    [Spec("C# spec §7.1 Application startup")]
+    public Task NotReplaceableMain()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/not-replaceable-main")
+            .ExpectRefusal("not-replaceable")
+            .RunAsync();
+
+    // The duplicate implements an interface member, and only calls through the interface reach it.
+    [Fact]
+    [Spec("C# spec §18.6.2 Explicit interface member implementations")]
+    public Task NotReplaceableExplicitImplementation()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/not-replaceable-explicit-implementation")
+            .ExpectRefusal("not-replaceable")
+            .RunAsync();
+
+    // A call of the kept method would need an object of its type.
+    [Fact]
+    [Spec("C# spec §15.6.3 Static and instance methods")]
+    public Task NotReplaceableInstanceInOtherType()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/not-replaceable-instance-in-other-type")
+            .ExpectRefusal("not-replaceable")
+            .RunAsync();
+
+    // In another configuration, the kept method does more.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegionInKept()
+        => ReplaceDuplicateMethodCase.InDirectory("refuse/preprocessor-region-in-kept")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

@@ -327,4 +327,14 @@ public class ConvertToInstanceMethodCaseTests
             .WithReceiver("order")
             .ExpectRefusal("implicit-reference")
             .RunAsync();
+
+    // The compiler keeps one delegate of a static method for all the code of a type, and the method would go to another one.
+    [Fact]
+    [Spec("C# spec §10.8 Method group conversions")]
+    public Task MethodIdentityObservableSharedDelegate()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/method-identity-observable-shared-delegate")
+            .WithReceiver("order")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
