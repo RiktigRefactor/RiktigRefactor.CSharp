@@ -134,7 +134,8 @@ public static class ReorderParametersRefactoring
     static SourceEdit WriteName(FunctionCall call, ArgumentSyntax argument)
     {
         var parameter = call.OperationOf(argument)!.Parameter!;
-        var name = SyntaxFacts.GetKeywordKind(parameter.Name) == SyntaxKind.None ? parameter.Name : "@" + parameter.Name;
+        var isKeyword = SyntaxFacts.GetKeywordKind(parameter.Name) != SyntaxKind.None || parameter.Name == "await";
+        var name = isKeyword ? "@" + parameter.Name : parameter.Name;
         return SourceEdit.Insert(call.Document, argument.SpanStart, new NamePiece(name, new BindsToOriginal(parameter)), new LiteralPiece(": "));
     }
 

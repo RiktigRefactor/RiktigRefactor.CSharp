@@ -43,6 +43,18 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
         "System.Runtime.CompilerServices.MethodImplAttribute",
     };
 
+    /// <summary>Attributes whose strings are text for people, so a function's name in one is a word, and nothing looks the function up by it.</summary>
+    static readonly HashSet<string> AttributesWithText = new(StringComparer.Ordinal)
+    {
+        "System.ObsoleteAttribute",
+        "System.ComponentModel.CategoryAttribute",
+        "System.ComponentModel.DescriptionAttribute",
+        "System.ComponentModel.DisplayNameAttribute",
+        "System.Reflection.AssemblyDescriptionAttribute",
+        "System.Reflection.AssemblyProductAttribute",
+        "System.Reflection.AssemblyTitleAttribute",
+    };
+
     /// <summary>The parameters as they are declared, or null when the function is not one that this refactoring handles.</summary>
     public static BaseParameterListSyntax? ParameterListOf(IMethodSymbol function, CancellationToken cancellationToken)
         => function.DeclaringSyntaxReferences is [var reference]
@@ -164,7 +176,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
     bool MayNameFunction(SemanticModel model, AttributeSyntax attribute)
         => function.MethodKind == MethodKind.Constructor
             ? model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.Name == "UnsafeAccessorAttribute"
-            : model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString() != "System.ObsoleteAttribute"
+            : !AttributesWithText.Contains(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString() ?? string.Empty)
                 && attribute.ArgumentList?.DescendantNodes().OfType<ExpressionSyntax>().Any(expression => model.GetConstantValue(expression, cancellationToken).Value is string text && IdentifierText.Mentions(text, function.Name)) == true;
 
     /// <summary>

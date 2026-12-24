@@ -127,9 +127,10 @@ public class VariableUses
         IConversionOperation conversion => IsConversionOfValue(conversion),
         IBinaryOperation binary => TakesValues(binary.OperatorMethod),
         IUnaryOperation unary => TakesValues(unary.OperatorMethod),
-        IInvocationOperation invocation => invocation.Instance == variable && CanCallWithoutReference(),
-        IMemberReferenceOperation member => member.Instance == variable && CanCallWithoutReference(),
-        IConditionalAccessOperation or IIsPatternOperation => CanCallWithoutReference(),
+        IInvocationOperation invocation => invocation.Instance == variable && CanCallWithoutReference(invocation.TargetMethod),
+        IMemberReferenceOperation member => member.Instance == variable && CanCallWithoutReference(member.Member),
+        IConditionalAccessOperation => CanCallWithoutReference(),
+        IIsPatternOperation pattern => CanCallWithoutReference() && (Type.IsReferenceType || !pattern.Pattern.DescendantsAndSelf().Any(part => part is IRecursivePatternOperation or IListPatternOperation)),
         IArrayElementReferenceOperation or IArrayInitializerOperation or IArrayCreationOperation => true,
         IConditionalOperation or ICoalesceOperation or IIsTypeOperation or IInterpolationOperation => true,
         IReturnOperation or IExpressionStatementOperation or INameOfOperation => true,
@@ -139,6 +140,10 @@ public class VariableUses
     /// <summary>A member of a struct gets a reference to it, which one from outside the runtime could keep.</summary>
     bool CanCallWithoutReference()
         => Type.IsReferenceType || Type.TypeKind == TypeKind.Enum || Type.SpecialType is (>= SpecialType.System_Boolean and <= SpecialType.System_Double) or SpecialType.System_DateTime;
+
+    /// <summary>An <c>extension</c> block can declare its receiver as <c>ref</c>, so its members can change a variable of any value type.</summary>
+    bool CanCallWithoutReference(ISymbol member)
+        => CanCallWithoutReference() && (Type.IsReferenceType || member.ContainingType is not { IsExtension: true });
 
     static bool TakesValues(IMethodSymbol? operatorMethod)
         => operatorMethod is null || (operatorMethod.IsStatic && operatorMethod.Parameters.All(parameter => parameter.RefKind == RefKind.None));

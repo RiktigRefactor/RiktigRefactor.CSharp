@@ -280,4 +280,21 @@ public class SuccessReorderParametersCaseTests
             .WithOrder("level", "name", "values")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A description for people can have a word that is also the name of the function.
+    [Fact]
+    [Spec("C# spec §23.1 General")]
+    public Task NameInDescription()
+        => ReorderParametersCase.InDirectory("basic/name-in-description")
+            .WithOrder("right", "left")
+            .RunAsync();
+
+    // `await` is a keyword only in an async function, and is always written with `@` before the argument.
+    [Fact]
+    [Spec("C# spec §6.4.4 Keywords")]
+    public Task ParameterNamedAwait()
+        => ReorderParametersCase.InDirectory("basic/parameter-named-await")
+            .WithOrder("name", "await")
+            .NaiveShouldFail()
+            .RunAsync();
 }

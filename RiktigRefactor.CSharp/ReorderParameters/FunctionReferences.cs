@@ -96,7 +96,7 @@ public class FunctionReferences
     RefusalReason? FindCallNotWritten(SemanticModel model, HashSet<SyntaxNode> writtenCalls)
         => OperationDescriber.Roots(model, this._cancellationToken)
             .SelectMany(root => root.DescendantsAndSelf())
-            .Where(operation => CallOf(operation) is { } call && this._function.Is(call.Function) && call.Arguments.Any(argument => argument.ArgumentKind != ArgumentKind.DefaultValue))
+            .Where(operation => (CallOf(operation) ?? CreationOf(operation)) is { } call && this._function.Is(call.Function) && call.Arguments.Any(argument => argument.ArgumentKind != ArgumentKind.DefaultValue))
             .Where(operation => !writtenCalls.Contains(operation.Syntax))
             .Select(operation => Refuse(operation.Syntax, RefusalCodes.ImplicitReference, "The compiler calls the function here, though the code does not write a call of it."))
             .FirstOrDefault();
@@ -107,6 +107,12 @@ public class FunctionReferences
         IObjectCreationOperation creation => (creation.Constructor, creation.Arguments),
         _ => null,
     };
+
+    /// <summary>A collection expression can pass arguments to the constructor or the builder of its type, with <c>with(...)</c>.</summary>
+    static (IMethodSymbol? Function, ImmutableArray<IArgumentOperation> Arguments)? CreationOf(IOperation operation)
+        => operation is ICollectionExpressionOperation collection
+            ? (collection.ConstructMethod, [.. collection.ConstructArguments.OfType<IArgumentOperation>()])
+            : null;
 
     bool MayRefer(SyntaxNode node) => this._function.IsConstructor
         ? node is BaseObjectCreationExpressionSyntax or ConstructorInitializerSyntax or PrimaryConstructorBaseTypeSyntax or AttributeSyntax or CrefSyntax

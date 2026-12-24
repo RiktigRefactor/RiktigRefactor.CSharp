@@ -433,4 +433,14 @@ public class RefusalReorderParametersCaseTests
             .WithOrder("right", "left")
             .ExpectRefusal("no-symbol")
             .RunAsync();
+
+    // `with(...)` in a collection expression calls the constructor, which it does not name.
+    [Fact]
+    [Spec("C# 15 feature spec: Collection expression arguments")]
+    public Task CollectionExpressionArguments()
+        => ReorderParametersCase.InDirectory("refuse/collection-expression-arguments")
+            .WithOrder("end", "start")
+            .ExpectRefusal("implicit-reference")
+            .NaiveShouldFail()
+            .RunAsync();
 }

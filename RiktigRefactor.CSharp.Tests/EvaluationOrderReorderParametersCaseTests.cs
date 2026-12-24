@@ -272,4 +272,14 @@ public class EvaluationOrderReorderParametersCaseTests
             .WithOrder("right", "left")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A member of an `extension` block with a `ref` receiver writes the variable it is called on.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    [Spec("C# 14 feature spec: Extensions")]
+    public Task ExtensionBlockChangesReceiver()
+        => ReorderParametersCase.InDirectory("order/extension-block-changes-receiver")
+            .WithOrder("right", "left")
+            .NaiveShouldFail()
+            .RunAsync();
 }
