@@ -221,14 +221,6 @@ public class InlineFunctionCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A comment in the argument list would be deleted.
-    [Fact]
-    [Spec("C# spec §6.4.4 Comments")]
-    public Task CommentWouldBeLost()
-        => InlineFunctionCase.InDirectory("refuse/comment-would-be-lost")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // The caller already has a local named width, so the new local would collide.
     [Fact]
     [Spec("C# spec §7.7.1 General (declaration spaces)")]
@@ -294,5 +286,12 @@ public class InlineFunctionCaseTests
     public Task ConditionalTypeElsewhere()
         => InlineFunctionCase.InDirectory("refuse/conditional-type-elsewhere")
             .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The comment before the argument has no place, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.4.4 Comments")]
+    public Task CommentInCall()
+        => InlineFunctionCase.InDirectory("success/comment-in-call")
             .RunAsync();
 }

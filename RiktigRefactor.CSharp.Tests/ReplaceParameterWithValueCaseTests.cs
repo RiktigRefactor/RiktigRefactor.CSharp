@@ -221,20 +221,6 @@ public class ReplaceParameterWithValueCaseTests
             .ExpectRefusal("arguments-differ")
             .RunAsync();
 
-    [Fact]
-    [Spec("C# spec §12.6.2 Argument lists")]
-    public Task CommentOnArgument()
-        => ReplaceParameterWithValueCase.InDirectory("refuse/comment-on-argument")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
-    [Fact]
-    [Spec("C# spec §15.6.2 Method parameters")]
-    public Task CommentOnParameter()
-        => ReplaceParameterWithValueCase.InDirectory("refuse/comment-on-parameter")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // After the change, `Show(1)` would bind to `Show(int)` instead of `Show(long)`.
     [Fact]
     [Spec("C# spec §12.6.4 Overload resolution")]
@@ -258,5 +244,19 @@ public class ReplaceParameterWithValueCaseTests
     public Task DynamicCall()
         => ReplaceParameterWithValueCase.InDirectory("refuse/dynamic-call")
             .ExpectRefusal("call-does-not-bind")
+            .RunAsync();
+
+    // The comment goes away with the argument, with a warning.
+    [Fact]
+    [Spec("C# spec §12.6.2 Argument lists")]
+    public Task CommentOnArgument()
+        => ReplaceParameterWithValueCase.InDirectory("basic/comment-on-argument")
+            .RunAsync();
+
+    // A comment after the parameter stays.
+    [Fact]
+    [Spec("C# spec §15.6.2 Method parameters")]
+    public Task CommentOnParameter()
+        => ReplaceParameterWithValueCase.InDirectory("basic/comment-on-parameter")
             .RunAsync();
 }

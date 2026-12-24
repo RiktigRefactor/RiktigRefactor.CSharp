@@ -13,22 +13,6 @@ public class RefusalJoinNestedIfsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A comment after the inner `if` would have no place.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentAfterInnerIf()
-        => JoinNestedIfsCase.InDirectory("refuse/comment-after-inner-if")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
-    // A comment between the headers would have no place.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentBetweenHeaders()
-        => JoinNestedIfsCase.InDirectory("refuse/comment-between-headers")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // A constant condition decides what the compiler finds reachable.
     [Fact]
     [Spec("C# spec §12.26 Constant expressions")]

@@ -29,7 +29,8 @@ Parentheses around the whole condition are dropped.
 The outer `if` always gets braces, on the header's line if the body has its opening brace there, and otherwise on lines of their own.
 The body stays as it is, one level deeper.
 Lines that begin inside a string or a comment keep their indentation, and an operand that spans lines keeps its text.
-A comment after the header goes with the inner header.
+A comment after the header goes with the inner header, and one inside an operand stays with the operand.
+Other comments in the condition are dropped, with the warning `comment-lost`.
 
 ## Input
 
@@ -46,7 +47,6 @@ It may be the `if` of an `else if`, when no `else` follows.
 | `variable-scope` | An operand after the first declares a variable (`out var x`, `is T x`) whose name the block around the `if` also uses. After the split, the variable is only in scope in the outer body. |
 | `captured-variable` | A lambda, local function or query captures such a variable. |
 | `ref-or-pointer-across-boundary` | A `ref` local or a pointer may refer to such a variable. |
-| `comment-would-be-lost` | A comment is inside the condition. |
 | `preprocessor-region` | A directive is inside the `if`, code that this configuration leaves out mentions a variable whose scope changes, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because indenting changes the text of an argument that spans lines. |
 | `conditional-source-file` | The project may compile other files in another configuration. |

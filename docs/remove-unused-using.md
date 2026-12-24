@@ -26,7 +26,7 @@ It deletes the directive's whole line.
 | `no-symbol` | The cursor is not on a `using` directive, or the directive is `global`, which affects other files. |
 | `name-is-used` | The compiler does not report the directive as unnecessary, because something uses it, or a documentation comment mentions its name. |
 | `preprocessor-region` | The file has a preprocessor directive, because code in a configuration that is not compiled might use the `using`. |
-| `comment-would-be-lost` | The directive shares its line with other code, or has a comment, which deleting the line would delete. |
+| `unsupported-layout` | The directive shares its line with other code. |
 | `binding-would-change` | A name in the file would bind to another symbol without the directive. |
 | `would-introduce-errors` | The result has a compile error that the original did not. |
 

@@ -5,26 +5,13 @@ using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.IfStatements;
 
-/// <summary>Finds the comments and directives in a span of code.</summary>
+/// <summary>Finds the directives in and around a span of code.</summary>
 public static class TriviaInside
 {
-    static readonly SyntaxKind[] CommentKinds =
-    [
-        SyntaxKind.SingleLineCommentTrivia, SyntaxKind.MultiLineCommentTrivia,
-        SyntaxKind.SingleLineDocumentationCommentTrivia, SyntaxKind.MultiLineDocumentationCommentTrivia,
-    ];
-
     static readonly SyntaxKind[] ConditionalDirectiveKinds =
     [
         SyntaxKind.IfDirectiveTrivia, SyntaxKind.ElifDirectiveTrivia, SyntaxKind.ElseDirectiveTrivia, SyntaxKind.EndIfDirectiveTrivia,
     ];
-
-    public static bool IsComment(SyntaxTrivia trivia) => CommentKinds.Contains(trivia.Kind());
-
-    public static RefusalReason? FindComment(SyntaxNode root, TextSpan span)
-        => Inside(root, span).Where(IsComment)
-            .Select(comment => CursorContext.RefuseAt(comment.GetLocation(), RefusalCodes.CommentWouldBeLost, $"The change has no place for the comment `{comment}`."))
-            .FirstOrDefault();
 
     public static RefusalReason? FindDirective(SyntaxNode root, TextSpan span)
         => FindDirective(root, span, _ => true);

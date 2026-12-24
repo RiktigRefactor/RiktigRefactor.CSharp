@@ -31,6 +31,7 @@ Record(cost);
 ```
 
 The kept copy is the one of the last branch, with the comments right above it, indented like the `if`.
+A comment that only another copy has is dropped, with the warning `comment-lost`.
 Lines that begin inside a string or a comment keep their indentation.
 A branch that had only the statement keeps an empty block.
 The statement may be a jump, such as `return result;` or `break;`.
@@ -51,7 +52,6 @@ The chain has an `else`, every branch has braces, and it is directly in a block 
 | `declaration-escapes` | The statement declares a variable or a local function into its block, such as `var x = ...`, `Get(out var x)`, or an `if` with `is T x`. |
 | `method-identity-observable` | The statement has a lambda, query or local function. The delegates of two copies are not equal, and those of one are. |
 | `disposal-would-move` | A branch has a `using` declaration, which disposes when the branch ends. |
-| `comment-would-be-lost` | The copies have different comments. |
 | `unsupported-layout` | A copy shares a line with other code. |
 | `unsupported-construct` | The statement has a label. |
 | `preprocessor-region` | A directive is inside the chain, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |

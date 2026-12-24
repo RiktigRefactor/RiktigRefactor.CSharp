@@ -49,7 +49,7 @@ public static class MovableStatement
     /// <summary>The lines of <paramref name="statement"/>, with the comments right above it, but without the blank lines above them.</summary>
     public static TextSpan LinesWithComments(CursorContext context, StatementSyntax statement)
     {
-        var start = statement.GetLeadingTrivia().Where(TriviaInside.IsComment).Select(comment => (int?)comment.FullSpan.Start).FirstOrDefault() ?? statement.SpanStart;
+        var start = statement.GetLeadingTrivia().Where(Comments.IsComment).Select(comment => (int?)comment.FullSpan.Start).FirstOrDefault() ?? statement.SpanStart;
         return TextSpan.FromBounds(context.Text.Lines.GetLineFromPosition(start).Start, statement.FullSpan.End);
     }
 

@@ -125,7 +125,7 @@ public static class RewriteAndVerify
                 Ranges.FromLocation(newErrors[0].Location));
         }
         var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
-            ?? await RewriteVerifier.FindProblemAsync(rewrite, mayDisappear, reboundSymbols, cancellationToken).ConfigureAwait(false)
+            ?? await RewriteVerifier.FindProblemAsync(rewrite, (name, model) => mayDisappear(name, model) || LostComments.Contain(rewrite, name), reboundSymbols, cancellationToken).ConfigureAwait(false)
             ?? await furtherChecks.FindProblemAsync(rewrite, cancellationToken).ConfigureAwait(false);
         if (problem is not null)
         {
@@ -143,7 +143,7 @@ public static class RewriteAndVerify
                 .ThenBy(change => change.Location?.Start.Line)
                 .ThenBy(change => change.Location?.Start.Column),
         ];
-        var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, [], []) { NewSolution = rewrite.NewSolution };
+        var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, await LostComments.FindAsync(rewrite, cancellationToken).ConfigureAwait(false), []) { NewSolution = rewrite.NewSolution };
         return CallerInfoChanges.Apply(result, [.. callerInfoChangesTheEditsHide, .. callerInfoChanges], allowCallerInfoChanges);
     }
 }

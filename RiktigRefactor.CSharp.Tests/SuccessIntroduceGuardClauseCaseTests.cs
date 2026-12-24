@@ -164,4 +164,25 @@ public class SuccessIntroduceGuardClauseCaseTests
     public Task WhileContinue()
         => IntroduceGuardClauseCase.InDirectory("basic/while-continue")
             .RunAsync();
+
+    // The comment stays after the last statement.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentAfterCloseBrace()
+        => IntroduceGuardClauseCase.InDirectory("basic/comment-after-close-brace")
+            .RunAsync();
+
+    // A comment after the condition is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInHeader()
+        => IntroduceGuardClauseCase.InDirectory("basic/comment-in-header")
+            .RunAsync();
+
+    // The comment goes away with the brace, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentOnOpenBrace()
+        => IntroduceGuardClauseCase.InDirectory("basic/comment-on-open-brace")
+            .RunAsync();
 }

@@ -165,4 +165,25 @@ public class SuccessJoinNestedIfsCaseTests
     public Task TwoConditions()
         => JoinNestedIfsCase.InDirectory("basic/two-conditions")
             .RunAsync();
+
+    // A comment after the inner `if` has no place, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentAfterInnerIf()
+        => JoinNestedIfsCase.InDirectory("basic/comment-after-inner-if")
+            .RunAsync();
+
+    // A comment between the headers has no place, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentBetweenHeaders()
+        => JoinNestedIfsCase.InDirectory("basic/comment-between-headers")
+            .RunAsync();
+
+    // Only the comments outside the operands are dropped.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentsInsideOperands()
+        => JoinNestedIfsCase.InDirectory("basic/comments-inside-operands")
+            .RunAsync();
 }

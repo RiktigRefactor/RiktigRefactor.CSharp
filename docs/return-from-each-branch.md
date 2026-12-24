@@ -55,13 +55,12 @@ It refuses when it can't prove that returning directly keeps behavior.
 | --- | --- |
 | `no-symbol` | The cursor is not on the variable of a `return` right after an `if`, or on the target of an assignment ending one of its branches. |
 | `not-local-variable` | The variable is a field, a `ref` or `out` parameter, or a variable of an enclosing function, so something could read it after the method returns. |
-| `branches-do-not-assign` | A branch does not end with a plain assignment (including a compound assignment such as `+=`, or a comment inside the assignment), the `else` is missing, or the `else` holds another `if`. |
+| `branches-do-not-assign` | A branch does not end with a plain assignment (but with a compound assignment such as `+=`, or one with a directive inside), the `else` is missing, or the `else` holds another `if`. |
 | `return-conversion-differs` | The function's return type is not the variable's type, or it is async or returns by reference, so `return value` could convert differently. |
 | `captured-variable` | A lambda, local function or query uses the variable, or it is passed by `ref` or has its address taken. |
 | `observable-after-return` | The `if` is inside a `try` with a `finally`, a `using` statement or a `fixed` statement, or a `using` declaration is in an enclosing block. |
 | `preprocessor-region` | Code that this configuration leaves out mentions the variable, or the `if`, the ends of its branches or the code around it differ in another configuration. |
 | `conditional-source-file` | The project may compile other files in another configuration. |
-| `comment-would-be-lost` | The `return` statement has a comment that would be deleted. |
 | `invalid-selection` | The `return` statement shares its line with other code. |
 
 After rewriting, it checks that the result compiles and that every name binds as before.

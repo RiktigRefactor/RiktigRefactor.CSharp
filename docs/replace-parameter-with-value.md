@@ -47,7 +47,7 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `call-does-not-bind` | A call does not pass the parameter, or can't be bound exactly, such as a call the runtime binds. |
 | `argument-not-literal` | An argument is not a number, string, character, boolean or null literal, such as a constant or an expression. |
 | `arguments-differ` | The calls do not all pass the same literal with the same type (`1`, `1L` and `true` differ), or there are no calls. |
-| `comment-would-be-lost` | A comment next to an argument or in the parameter's declaration would be deleted. |
+| `preprocessor-region` | A directive is in the parameter list or next to an argument. |
 | `binding-would-change` | After removing the parameter, a call binds to a different method, such as a different overload. |
 | `would-introduce-errors` | The result doesn't compile, such as when the new signature collides with another overload. |
 | `caller-info` | A call's caller information would change, unless `--allow-caller-info-changes` is given. |

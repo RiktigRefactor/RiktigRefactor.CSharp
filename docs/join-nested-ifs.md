@@ -25,7 +25,8 @@ if (order != null && (order.IsLate || order.Total > limit))
 A condition gets parentheses when it is an `||`, `??`, `?:`, an assignment or a query expression.
 An `&&` does not, so its operands and those of the other condition become one chain.
 The inner body stays as it is, one level less deep; lines that begin inside a string or a comment keep their indentation.
-A comment after the inner header goes with the joined header.
+A comment after the inner header goes with the joined header, and one inside a condition, or next to it in the parentheses, stays.
+Other comments between the two headers, and those after the inner `if`, are dropped, with the warning `comment-lost`.
 
 ## Input
 
@@ -42,7 +43,6 @@ It may be the `if` of an `else if`, when no `else` follows.
 | `variable-scope` | The inner condition declares a variable (`out var x`, `is T x`) whose name the block around the outer `if` also uses. After joining, the variable is in scope in that whole block. |
 | `captured-variable` | A lambda, local function or query captures such a variable. |
 | `ref-or-pointer-across-boundary` | A `ref` local or a pointer may refer to such a variable. |
-| `comment-would-be-lost` | A comment is in or between the headers, or after the inner `if`. |
 | `preprocessor-region` | A directive is inside the outer `if`, code that this configuration leaves out mentions a variable whose scope changes, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because un-indenting changes the text of an argument that spans lines. |
 | `conditional-source-file` | The project may compile other files in another configuration. |

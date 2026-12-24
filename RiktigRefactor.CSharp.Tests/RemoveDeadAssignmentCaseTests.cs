@@ -163,23 +163,22 @@ public class RemoveDeadAssignmentCaseTests
             .RunAsync();
 
     [Fact]
-    [Spec("C# spec §6.3.1 General (lexical analysis)")]
-    public Task Comment()
-        => RemoveDeadAssignmentCase.InDirectory("refuse/comment")
-            .ExpectRefusal(RefusalCodes.CommentWouldBeLost)
-            .RunAsync();
-
-    [Fact]
     [Spec("C# spec §13.2 Statement lists")]
     public Task SharesLine()
         => RemoveDeadAssignmentCase.InDirectory("refuse/shares-line")
-            .ExpectRefusal(RefusalCodes.CommentWouldBeLost)
+            .ExpectRefusal(RefusalCodes.UnsupportedLayout)
             .RunAsync();
 
     [Fact]
     [Spec("C# spec §13.8.3 The if statement")]
     public Task NotDirectlyInBlock()
         => RemoveDeadAssignmentCase.InDirectory("refuse/not-directly-in-block")
-            .ExpectRefusal(RefusalCodes.CommentWouldBeLost)
+            .ExpectRefusal(RefusalCodes.UnsupportedLayout)
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §6.3.1 General (lexical analysis)")]
+    public Task Comment()
+        => RemoveDeadAssignmentCase.InDirectory("success/comment")
             .RunAsync();
 }

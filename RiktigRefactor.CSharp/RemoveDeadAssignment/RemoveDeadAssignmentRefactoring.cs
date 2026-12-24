@@ -71,7 +71,7 @@ public static class RemoveDeadAssignmentRefactoring
 
         if (allStatement.Parent is not BlockSyntax || StatementDeletion.LinesOf(text, allStatement) is not { } deletion)
         {
-            return Refuse(RefusalCodes.CommentWouldBeLost, "The statement shares its line with other code, is not directly in a block, or has a comment that would be deleted.");
+            return Refuse(RefusalCodes.UnsupportedLayout, "The statement shares its line with other code or has a directive, or is not directly in a block.");
         }
 
         var tree = root.SyntaxTree;

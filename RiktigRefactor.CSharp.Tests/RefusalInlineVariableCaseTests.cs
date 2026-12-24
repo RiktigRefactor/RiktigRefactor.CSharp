@@ -213,15 +213,7 @@ public class RefusalInlineVariableCaseTests
     [Spec("C# spec §6.3.1 General")]
     public Task DeclarationSharesLine()
         => InlineVariableCase.InDirectory("refuse/declaration-shares-line")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
-    // Deleting the line would delete the comment.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentInDeclaration()
-        => InlineVariableCase.InDirectory("refuse/comment-in-declaration")
-            .ExpectRefusal("comment-would-be-lost")
+            .ExpectRefusal("unsupported-layout")
             .RunAsync();
 
     // A lambda parameter of the same name would capture the pasted name.

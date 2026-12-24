@@ -51,7 +51,7 @@ public static class IntroduceGuardClauseRefactoring
         var region = BodyLines(text, ifStatement);
         if (region is null)
         {
-            return Refuse(RefusalCodes.UnsupportedLayout, "The body of the `if` shares a line with its braces or the `if`, or the `if` has a comment inside its header or braces.");
+            return Refuse(RefusalCodes.UnsupportedLayout, "The body of the `if` shares a line with its braces or the `if`, or the `if` has a directive inside its header or next to its braces.");
         }
 
         var line = text.Lines.GetLineFromPosition(ifStatement.SpanStart);
@@ -116,7 +116,7 @@ public static class IntroduceGuardClauseRefactoring
     static TextSpan? BodyLines(SourceText text, IfStatementSyntax ifStatement)
     {
         var tokensBetween = ifStatement.DescendantTokens().Where(token => token.SpanStart < ifStatement.Statement.SpanStart).ToList();
-        if (tokensBetween.Any(token => HasComment(token.LeadingTrivia) || HasComment(token.TrailingTrivia)) || ifStatement.Statement is not BlockSyntax body || body.Statements.Count == 0)
+        if (tokensBetween.Any(token => HasDirective(token.LeadingTrivia) || HasDirective(token.TrailingTrivia)) || ifStatement.Statement is not BlockSyntax body || body.Statements.Count == 0)
         {
             return null;
         }
@@ -124,9 +124,9 @@ public static class IntroduceGuardClauseRefactoring
         var openLine = text.Lines.GetLineFromPosition(body.OpenBraceToken.SpanStart);
         var closeLine = text.Lines.GetLineFromPosition(body.CloseBraceToken.SpanStart);
         var ifLine = text.Lines.GetLineFromPosition(ifStatement.SpanStart);
-        var braceAloneOnOpenLine = text.ToString(TextSpan.FromBounds(openLine.Start, body.OpenBraceToken.SpanStart)).Trim().Length == 0 && text.ToString(TextSpan.FromBounds(body.OpenBraceToken.Span.End, openLine.End)).Trim().Length == 0;
+        var braceAloneOnOpenLine = text.ToString(TextSpan.FromBounds(openLine.Start, body.OpenBraceToken.SpanStart)).Trim().Length == 0 && body.OpenBraceToken.GetNextToken().SpanStart > openLine.End && body.OpenBraceToken.TrailingTrivia.All(trivia => trivia.Span.End <= openLine.EndIncludingLineBreak);
         var braceAloneOnCloseLine = text.ToString(TextSpan.FromBounds(closeLine.Start, body.CloseBraceToken.SpanStart)).Trim().Length == 0;
-        if (!braceAloneOnOpenLine || !braceAloneOnCloseLine || openLine.LineNumber == ifLine.LineNumber || HasComment(body.OpenBraceToken.LeadingTrivia) || HasComment(body.CloseBraceToken.TrailingTrivia))
+        if (!braceAloneOnOpenLine || !braceAloneOnCloseLine || openLine.LineNumber == ifLine.LineNumber || HasDirective(body.OpenBraceToken.LeadingTrivia) || HasDirective(body.CloseBraceToken.TrailingTrivia))
         {
             return null;
         }
@@ -136,8 +136,7 @@ public static class IntroduceGuardClauseRefactoring
         return last.LineNumber < first.LineNumber ? null : TextSpan.FromBounds(first.Start, last.End);
     }
 
-    static bool HasComment(SyntaxTriviaList trivia)
-        => trivia.Any(item => item.IsKind(SyntaxKind.SingleLineCommentTrivia) || item.IsKind(SyntaxKind.MultiLineCommentTrivia) || item.IsDirective);
+    static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 
     /// <summary>`!x` becomes `x`, a simple condition gets a `!`, and any other gets `!(...)`; comparisons are not inverted.</summary>
     static IEnumerable<SourcePiece> NegatedCondition(DocumentId documentId, ExpressionSyntax condition)

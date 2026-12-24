@@ -174,22 +174,6 @@ public class ReturnFromEachBranchCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A comment between the target and the value would be lost when the assignment becomes a return, so the implementation refuses it as a branch that is not a plain assignment.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentInsideAssignment()
-        => ReturnFromEachBranchCase.InDirectory("refuse/comment-inside-assignment")
-            .ExpectRefusal("branches-do-not-assign")
-            .RunAsync();
-
-    // Deleting the return statement would delete its comment.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentOnReturn()
-        => ReturnFromEachBranchCase.InDirectory("refuse/comment-on-return")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // Deleting the line would delete the closing brace sharing it.
     [Fact]
     [Spec("C# spec §13.10.5 The return statement")]
@@ -280,5 +264,19 @@ public class ReturnFromEachBranchCaseTests
     public Task AliasedInParentheses()
         => ReturnFromEachBranchCase.InDirectory("refuse/aliased-in-parentheses")
             .ExpectRefusal("captured-variable")
+            .RunAsync();
+
+    // A comment between the target and the value is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInsideAssignment()
+        => ReturnFromEachBranchCase.InDirectory("basic/comment-inside-assignment")
+            .RunAsync();
+
+    // The comment goes away with the `return`, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentOnReturn()
+        => ReturnFromEachBranchCase.InDirectory("basic/comment-on-return")
             .RunAsync();
 }

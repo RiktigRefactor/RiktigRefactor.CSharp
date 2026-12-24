@@ -207,4 +207,18 @@ public class SuccessSplitAndConditionCaseTests
     public Task UnbracedBody()
         => SplitAndConditionCase.InDirectory("basic/unbraced-body")
             .RunAsync();
+
+    // A comment between the operands has no place, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInCondition()
+        => SplitAndConditionCase.InDirectory("basic/comment-in-condition")
+            .RunAsync();
+
+    // Only the comments outside the operands are dropped.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentsInsideOperands()
+        => SplitAndConditionCase.InDirectory("basic/comments-inside-operands")
+            .RunAsync();
 }

@@ -71,6 +71,7 @@ public static class CaseRunner
             }
 
             Assert.Null(ProgramRunner.Run(outputFiles, projects).Failure);
+            LostCommentCheck.AssertWarnedAbout(inputFiles, outputFiles, result);
             foreach (var (file, text) in outputFiles)
             {
                 // A file the refactoring creates is written by an edit at its start.

@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
@@ -53,7 +54,6 @@ public static class SplitAndConditionRefactoring
 
         return TriviaInside.FindDirective(context.Root, ifStatement.Span)
             ?? OtherConfigurations.FindDifference(context.Root, [ifStatement], cancellationToken)
-            ?? TriviaInside.FindComment(context.Root, TextSpan.FromBounds(ifStatement.SpanStart, ifStatement.CloseParenToken.SpanStart))
             ?? AndOperands.FindProblem(context.Model, condition, cancellationToken)
             ?? ConditionVariables.FindProblem(context.Model, operands.Skip(1), ifStatement, ifStatement, cancellationToken);
     }
@@ -97,7 +97,7 @@ public static class SplitAndConditionRefactoring
     static int EndOfLastLine(SourceText text, IfStatementSyntax ifStatement)
     {
         var line = text.Lines.GetLineFromPosition(ifStatement.Span.End);
-        var comment = ifStatement.GetTrailingTrivia().LastOrDefault(trivia => TriviaInside.IsComment(trivia) && trivia.Span.End <= line.End);
+        var comment = ifStatement.GetTrailingTrivia().LastOrDefault(trivia => Comments.IsComment(trivia) && trivia.Span.End <= line.End);
         var nextToken = ifStatement.GetLastToken().GetNextToken(includeZeroWidth: true);
         return comment == default || nextToken.SpanStart < line.End ? ifStatement.Span.End : comment.Span.End;
     }

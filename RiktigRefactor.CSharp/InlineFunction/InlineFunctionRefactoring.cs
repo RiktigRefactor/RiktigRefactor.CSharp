@@ -54,7 +54,7 @@ public static class InlineFunctionRefactoring
         }
 
         var (declaration, returned, calleeModel) = (callee.Declaration!, callee.Returned!, callee.Model!);
-        if (FindProblemWithCall(model, call, method, declaration, returned, calleeModel, cancellationToken) is { } callProblem)
+        if (FindProblemWithCall(model, call, method, returned, calleeModel, cancellationToken) is { } callProblem)
         {
             return Refuse(callProblem.Code, callProblem.Message);
         }
@@ -129,7 +129,7 @@ public static class InlineFunctionRefactoring
             : new Callee(null, declaration, returned, (await calleeDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!);
     }
 
-    static Problem? FindProblemWithCall(SemanticModel model, InvocationExpressionSyntax call, IMethodSymbol method, MethodDeclarationSyntax declaration, ExpressionSyntax returned, SemanticModel calleeModel, CancellationToken cancellationToken)
+    static Problem? FindProblemWithCall(SemanticModel model, InvocationExpressionSyntax call, IMethodSymbol method, ExpressionSyntax returned, SemanticModel calleeModel, CancellationToken cancellationToken)
     {
         if (method.Parameters.Any(parameter => parameter.RefKind != RefKind.None || parameter.IsParams || parameter.HasExplicitDefaultValue || parameter.ScopedKind != ScopedKind.None || parameter.GetAttributes().Length > 0))
         {
@@ -170,13 +170,8 @@ public static class InlineFunctionRefactoring
             return new Problem(RefusalCodes.InitializationOrder, "The method's type has a static constructor, and the call is what starts it.");
         }
 
-        return HasComment(call.ArgumentList) || HasComment(call.Expression) || HasComment(declaration.ParameterList)
-            ? new Problem(RefusalCodes.CommentWouldBeLost, "A comment in the call or in the method's parameters would be deleted.")
-            : null;
+        return null;
     }
-
-    static bool HasComment(SyntaxNode node)
-        => node.DescendantTrivia().Any(trivia => trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineCommentTrivia));
 
     /// <summary>The arguments in written order, each with its parameter, or null if the call does not pass every parameter explicitly.</summary>
     static List<(ArgumentSyntax Argument, IParameterSymbol Parameter)>? BindArguments(SemanticModel model, InvocationExpressionSyntax call, IMethodSymbol method, CancellationToken cancellationToken)

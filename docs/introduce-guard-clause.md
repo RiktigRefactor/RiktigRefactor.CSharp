@@ -55,7 +55,7 @@ It refuses when it can't prove that the rewrite keeps behavior.
 | Code | Reason |
 | --- | --- |
 | `no-guard-form` | The cursor is not on an `if` without `else` that is the last statement of a block, or the block is not the body of a loop or of a void function with nowhere else to leave to: a method returning a value, an iterator, a lambda, an accessor, or the body of a `try`. |
-| `unsupported-layout` | The `if` has a comment in its header or next to its braces, a brace shares a line with the `if` or with a statement, the body has no braces or is empty, or the `if` does not start its line. |
+| `unsupported-layout` | The `if` has a directive in its header or next to its braces, a brace shares a line with the `if` or with a statement, the body has no braces or is empty, or the `if` does not start its line. |
 | `preprocessor-region` | In another configuration, the `if` or the code around it differs, such as by an `else` or a statement after the `if`, or the block names something that the body declares. |
 | `conditional-source-file` | The project may compile other files in another configuration. |
 | `would-introduce-errors` | The rewritten code does not compile, for example because a local declared in the body would clash with a variable that is nested in the same block. |

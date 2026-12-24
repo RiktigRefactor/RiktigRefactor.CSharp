@@ -56,30 +56,6 @@ public class RefusalIntroduceGuardClauseCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A comment after the closing brace would be lost or misplaced.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentAfterCloseBrace()
-        => IntroduceGuardClauseCase.InDirectory("refuse/comment-after-close-brace")
-            .ExpectRefusal("unsupported-layout")
-            .RunAsync();
-
-    // A comment in the header would be lost or misplaced.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentInHeader()
-        => IntroduceGuardClauseCase.InDirectory("refuse/comment-in-header")
-            .ExpectRefusal("unsupported-layout")
-            .RunAsync();
-
-    // A comment after the opening brace would be lost or misplaced.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentOnOpenBrace()
-        => IntroduceGuardClauseCase.InDirectory("refuse/comment-on-open-brace")
-            .ExpectRefusal("unsupported-layout")
-            .RunAsync();
-
     // The cursor is not on an if statement at all.
     [Fact]
     [Spec("C# spec §13.10.2 The if statement")]

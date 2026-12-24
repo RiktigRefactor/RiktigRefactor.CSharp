@@ -88,7 +88,6 @@ public static class RefusalCodes
     public const string BranchesDoNotAssign = "branches-do-not-assign";
     public const string ReturnConversionDiffers = "return-conversion-differs";
     public const string ObservableAfterReturn = "observable-after-return";
-    public const string CommentWouldBeLost = "comment-would-be-lost";
     public const string OccurrenceDiffers = "occurrence-differs";
     public const string LiteralInConstantExpression = "literal-in-constant-expression";
     public const string NotAGitRepository = "not-a-git-repository";

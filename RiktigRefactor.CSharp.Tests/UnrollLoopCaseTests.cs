@@ -331,13 +331,6 @@ public class UnrollLoopCaseTests
             .RunAsync();
 
     [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentWouldBeLostCommentInHeader()
-        => UnrollLoopCase.InDirectory("refuse/comment-would-be-lost-comment-in-header")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
-    [Fact]
     [Spec("C# spec §12.20 Query expressions")]
     public Task UnsupportedConstructQueryExpression()
         => UnrollLoopCase.InDirectory("refuse/unsupported-construct-query-expression")
@@ -356,5 +349,12 @@ public class UnrollLoopCaseTests
     public Task UnsupportedConstructPreprocessorDirective()
         => UnrollLoopCase.InDirectory("refuse/unsupported-construct-preprocessor-directive")
             .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // The comment goes away with the header, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInHeader()
+        => UnrollLoopCase.InDirectory("for/comment-in-header")
             .RunAsync();
 }

@@ -29,6 +29,8 @@ Positions are 1-based, and columns count Unicode scalar values.
   Without it, such a change is refused with `method-identity-observable`.
   A change that `==` or `Equals` could see, such as a lambda that captures `this` in `extract-iife`, is refused either way.
 
+A comment that a change has no place for is no reason to refuse: the change drops it, and reports a `comment-lost` warning with where it was.
+
 `riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file, and exits 0.
 It never sends anything itself.
 When the tool crashes, it ends its error output with how to run it.

@@ -327,7 +327,7 @@ public static class UnrollLoopRefactoring
     {
         public static Plan Refused(string code, string message) => new(new Problem(code, message), null, null, null, null, false);
 
-        /// <summary>Checks everything the two kinds of loop share: no jumps out of or back into the loop, and no comments in the header.</summary>
+        /// <summary>Checks everything the two kinds of loop share: no jumps out of or back into the loop, and no directives in the header.</summary>
         public static Plan For(StatementSyntax body, IReadOnlyList<string> values, ILocalSymbol variable, long? finalValue, SyntaxToken firstToken, SyntaxToken lastHeaderToken, SemanticModel model, CancellationToken cancellationToken)
         {
             var loop = body.Parent!;
@@ -347,10 +347,9 @@ public static class UnrollLoopRefactoring
             }
 
             var header = loop.DescendantTokens().TakeWhile(token => token != body.GetFirstToken()).ToList();
-            var hasComment = header.Select((token, index) => (token, index)).Any(pair => (pair.index > 0 && HasComment(pair.token.LeadingTrivia)) || HasComment(pair.token.TrailingTrivia));
-            if (hasComment)
+            if (header.Select((token, index) => (token, index)).Any(pair => (pair.index > 0 && HasDirective(pair.token.LeadingTrivia)) || HasDirective(pair.token.TrailingTrivia)))
             {
-                return Refused(RefusalCodes.CommentWouldBeLost, "The loop header has a comment that would be deleted.");
+                return Refused(RefusalCodes.PreprocessorRegion, "The loop header has a directive.");
             }
 
             _ = (firstToken, lastHeaderToken);
@@ -360,8 +359,7 @@ public static class UnrollLoopRefactoring
             return new Plan(null, body, values, variable, finalValue, closures && finalValue is not null);
         }
 
-        static bool HasComment(SyntaxTriviaList trivia)
-            => trivia.Any(item => item.IsKind(SyntaxKind.SingleLineCommentTrivia) || item.IsKind(SyntaxKind.MultiLineCommentTrivia) || item.IsDirective || item.HasStructure);
+        static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 
         static bool TargetsLoop(SyntaxNode node, StatementSyntax body)
         {

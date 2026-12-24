@@ -228,14 +228,6 @@ public class RefusalExtractObjectFromArgumentsCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The comment sits in the text that is replaced.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentBetweenParameters()
-        => ExtractObjectFromArgumentsCase.InDirectory("refuse/comment-between-parameters", "Point", "x", "y")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // A type named Point already exists, so the record would clash with it.
     [Fact]
     [Spec("C# spec §15.3.9 Nested types")]

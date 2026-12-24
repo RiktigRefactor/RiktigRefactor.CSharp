@@ -132,4 +132,11 @@ public class SuccessConsolidateConditionalFragmentsCaseTests
     public Task UsingStatementInBranch()
         => ConsolidateConditionalFragmentsCase.InDirectory("basic/using-statement-in-branch")
             .RunAsync();
+
+    // Only the copy that goes away has the comment, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task DifferentComments()
+        => ConsolidateConditionalFragmentsCase.InDirectory("basic/different-comments")
+            .RunAsync();
 }

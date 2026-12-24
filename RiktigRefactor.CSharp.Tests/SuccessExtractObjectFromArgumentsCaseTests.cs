@@ -98,4 +98,11 @@ public class SuccessExtractObjectFromArgumentsCaseTests
     public Task ExpressionBodiedGenericTypes()
         => ExtractObjectFromArgumentsCase.InDirectory("basic/expression-bodied-generic-types", "Inputs", "names", "weights")
             .RunAsync();
+
+    // The comment has no place in the shorter parameter list, so it is dropped, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentBetweenParameters()
+        => ExtractObjectFromArgumentsCase.InDirectory("basic/comment-between-parameters", "Point", "x", "y")
+            .RunAsync();
 }

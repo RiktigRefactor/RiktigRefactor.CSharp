@@ -74,9 +74,9 @@ public static class InlineVariableRefactoring
         }
 
         var deletion = StatementDeletion.LinesOf(text, declaration);
-        if (deletion is null || value.DescendantTrivia().Any(trivia => trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineCommentTrivia)))
+        if (deletion is null)
         {
-            return Refuse(RefusalCodes.CommentWouldBeLost, "The declaration shares its line with other code, or has a comment that would be deleted.");
+            return Refuse(RefusalCodes.UnsupportedLayout, "The declaration shares its line with other code, or has a directive.");
         }
 
         var edits = WriteUses(model, documentId, value, uses, deletion.Value, cancellationToken);

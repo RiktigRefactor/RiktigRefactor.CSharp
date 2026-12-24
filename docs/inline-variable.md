@@ -38,7 +38,7 @@ After inlining, it checks that the result compiles and that every name binds as 
 | `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. |
 | `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the initializer would not run where it did. |
 | `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
-| `comment-would-be-lost` | The declaration shares its line with other code, or has a comment that would be deleted. |
+| `unsupported-layout` | The declaration shares its line with other code, or has a directive. |
 | `unsupported-construct` | The initializer has a construct that can't be copied and checked. |
 | `binding-would-change` | A name in the copied initializer would bind to something else at a use. |
 | `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so the initializer could have another type there, and convert differently where it is inlined. |

@@ -41,7 +41,7 @@ The variable is declared in the same scope as in the loop, so the block also kee
 - `foreach (var x in new[] { ... })` and `new T[] { ... }`, with 1 to 10 literal elements of the array's element type, where the loop variable has that type, and not `await foreach`.
 - `for (int i = A; i < B; i++)` where `A` and `B` are int literals, also with `<=`, `>`, `>=`, `i--`, `++i`, `i += K`, `i -= K` and `var i`, running 1 to 10 times.
 
-The loop header must not have a comment, because the header is deleted.
+A comment in the loop header is deleted with it.
 Comments in the body are repeated in each copy.
 After unrolling, it checks that the result compiles and that every name in each copy binds as before.
 
@@ -54,7 +54,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 | `iteration-count` | The loop runs 0 times or more than 10 times; a loop that never runs is refused rather than deleted. |
 | `loop-variable-assigned` | The body assigns the `for` variable or passes it by `ref`, `out` or `in`, so the next value depends on the body. |
 | `non-local-control-flow` | A `break` or `continue` in the body targets the loop. A `break` of a nested loop or `switch` is fine. |
-| `comment-would-be-lost` | The loop header has a comment. |
+| `preprocessor-region` | The loop header has a directive. |
 | `unsupported-construct` | The body has a construct that can't be copied and checked: a query expression, an anonymous type, a label, a `goto` or a preprocessor directive. |
 | `would-introduce-errors` | The result doesn't compile, or a name in a copy would bind differently. |
 

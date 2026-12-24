@@ -82,18 +82,10 @@ public static class ConsolidateConditionalFragmentsRefactoring
             return CursorContext.RefuseAt(copy, RefusalCodes.BranchesEndDifferently, "This branch does not end with the same statement as the last one.");
         }
 
-        if (!Comments(copy).SequenceEqual(Comments(kept), StringComparer.Ordinal))
-        {
-            return CursorContext.RefuseAt(copy, RefusalCodes.CommentWouldBeLost, "The comments of this copy of the statement differ from those of the copy that would be kept.");
-        }
-
         return Names(copy).Zip(Names(kept)).Any(pair => !MeansTheSame(context.Model, pair.First, copy, pair.Second, kept, cancellationToken))
             ? CursorContext.RefuseAt(copy, RefusalCodes.BranchesEndDifferently, "A name in this copy of the statement refers to something else than in the last branch.")
             : null;
     }
-
-    static IEnumerable<string> Comments(StatementSyntax statement)
-        => statement.DescendantTrivia().Where(TriviaInside.IsComment).Select(comment => string.Join('\n', comment.ToString().Split('\n').Select(line => line.Trim())));
 
     static IEnumerable<SimpleNameSyntax> Names(StatementSyntax statement) => statement.DescendantNodes().OfType<SimpleNameSyntax>();
 

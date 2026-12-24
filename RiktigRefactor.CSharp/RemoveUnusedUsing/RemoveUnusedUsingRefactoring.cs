@@ -61,7 +61,7 @@ public static class RemoveUnusedUsingRefactoring
 
         if (StatementDeletion.LinesOf(text, directive) is not { } deletion)
         {
-            return Refuse(RefusalCodes.CommentWouldBeLost, "The directive shares its line with other code, or has a comment that would be deleted.");
+            return Refuse(RefusalCodes.UnsupportedLayout, "The directive shares its line with other code.");
         }
 
         var tree = root.SyntaxTree;

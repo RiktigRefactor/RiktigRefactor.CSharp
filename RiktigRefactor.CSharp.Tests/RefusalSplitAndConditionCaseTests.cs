@@ -31,14 +31,6 @@ public class RefusalSplitAndConditionCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A comment between the operands would have no place.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task CommentInCondition()
-        => SplitAndConditionCase.InDirectory("refuse/comment-in-condition")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // A constant operand decides what the compiler finds reachable.
     [Fact]
     [Spec("C# spec §12.26 Constant expressions")]

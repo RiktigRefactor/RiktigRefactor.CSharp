@@ -73,16 +73,16 @@ public static class ReplaceParameterWithValueRefactoring
             var span = ArgumentRemovalSpan(call);
             if (span is null)
             {
-                return Refuse(RefusalCodes.CommentWouldBeLost, "A comment next to an argument would be deleted.");
+                return Refuse(RefusalCodes.PreprocessorRegion, "A directive next to an argument would be deleted.");
             }
 
             edits.Add(SourceEdit.Delete(solution.GetDocumentId(call.SyntaxTree)!, span.Value));
             removed.Add((call.SyntaxTree, span.Value));
         }
 
-        if (HasComment(parameterSyntax))
+        if (HasDirective(parameterList))
         {
-            return Refuse(RefusalCodes.CommentWouldBeLost, "A comment in the parameter's declaration would be deleted.");
+            return Refuse(RefusalCodes.PreprocessorRegion, "The parameter list has a directive.");
         }
 
         edits.Add(SourceEdit.Delete(documentId, ParameterRemovalSpan(parameterList, parameterSyntax)));
@@ -100,8 +100,7 @@ public static class ReplaceParameterWithValueRefactoring
             cancellationToken).ConfigureAwait(false);
     }
 
-    static bool HasComment(SyntaxNode node)
-        => node.DescendantTrivia().Any(trivia => trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineCommentTrivia) || trivia.IsDirective);
+    static bool HasDirective(SyntaxNode node) => node.DescendantTrivia().Any(trivia => trivia.IsDirective);
 
     static Problem? FindProblemWithParameter(IParameterSymbol parameter, IMethodSymbol method)
     {
@@ -204,7 +203,7 @@ public static class ReplaceParameterWithValueRefactoring
         var list = (ArgumentListSyntax)argument.Parent!;
         var index = list.Arguments.IndexOf(argument);
         var span = RemovalSpan(list.Arguments.GetWithSeparators(), list.Arguments.Count, index, argument.Span);
-        return list.DescendantTrivia(span).Any(trivia => !trivia.IsKind(SyntaxKind.WhitespaceTrivia) && !trivia.IsKind(SyntaxKind.EndOfLineTrivia)) ? null : span;
+        return list.DescendantTrivia(span).Any(trivia => trivia.IsDirective) ? null : span;
     }
 
     static TextSpan ParameterRemovalSpan(ParameterListSyntax list, ParameterSyntax parameter)

@@ -79,4 +79,11 @@ public class SuccessInlineVariableCaseTests
             .AllowingCallerInfoChanges()
             .ExpectCallerInfoWarningsAt("Program.cs:15")
             .RunAsync();
+
+    // The comment goes away with the line of the declaration, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task CommentInDeclaration()
+        => InlineVariableCase.InDirectory("success/comment-in-declaration")
+            .RunAsync();
 }

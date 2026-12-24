@@ -72,18 +72,17 @@ public static class ReturnFromEachBranchRefactoring
             return RefactoringResult.Refuse(difference);
         }
 
-        if (HasComment(returned.GetLeadingTrivia()) || HasComment(returned.GetTrailingTrivia()))
+        if (TriviaInside.FindDirective(root, returned.FullSpan) is { } directive)
         {
-            return Refuse(RefusalCodes.CommentWouldBeLost, "The `return` statement has a comment that would be deleted.");
+            return RefactoringResult.Refuse(directive);
         }
 
-        var line = text.Lines.GetLineFromPosition(returned.SpanStart);
-        if (text.ToString(TextSpan.FromBounds(line.Start, returned.SpanStart)).Trim().Length > 0 || (returned.Span.End < line.End && text.ToString(TextSpan.FromBounds(returned.Span.End, line.End)).Trim().Length > 0))
+        if (StatementDeletion.LinesOf(text, returned) is not { } deletion)
         {
             return Refuse(RefusalCodes.InvalidSelection, "The `return` statement shares its line with other code.");
         }
 
-        var edits = new List<SourceEdit> { SourceEdit.Delete(documentId, TextSpan.FromBounds(line.Start, line.EndIncludingLineBreak)) };
+        var edits = new List<SourceEdit> { SourceEdit.Delete(documentId, deletion) };
         edits.AddRange(assignments.Select(assignment => SourceEdit.Replace(documentId, TextSpan.FromBounds(assignment.Statement.SpanStart, assignment.Value.SpanStart), new LiteralPiece("return "))));
         var disappearing = assignments.Select(assignment => assignment.Target.Identifier.Span).Append(variable.Identifier.Span).ToHashSet();
         return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => disappearing.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
@@ -96,8 +95,7 @@ public static class ReturnFromEachBranchRefactoring
         return $"{string.Join(' ', branches)} then {(statement.Parent as BlockSyntax)?.Statements.SkipWhile(other => other != statement).ElementAtOrDefault(1)?.SpanStart}";
     }
 
-    static bool HasComment(SyntaxTriviaList trivia)
-        => trivia.Any(item => item.IsKind(SyntaxKind.SingleLineCommentTrivia) || item.IsKind(SyntaxKind.MultiLineCommentTrivia) || item.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia) || item.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia) || item.IsDirective);
+    static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 
     static Shape? FindShape(SyntaxNode root, int position)
     {
@@ -180,7 +178,7 @@ public static class ReturnFromEachBranchRefactoring
         }
 
         var value = assignment.Right;
-        if (HasComment(target.GetTrailingTrivia()) || HasComment(assignment.OperatorToken.LeadingTrivia) || HasComment(assignment.OperatorToken.TrailingTrivia) || HasComment(value.GetLeadingTrivia()))
+        if (HasDirective(target.GetTrailingTrivia()) || HasDirective(assignment.OperatorToken.LeadingTrivia) || HasDirective(assignment.OperatorToken.TrailingTrivia) || HasDirective(value.GetLeadingTrivia()))
         {
             return null;
         }

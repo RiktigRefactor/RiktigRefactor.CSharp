@@ -165,11 +165,6 @@ public static class ExtractObjectFromArgumentsRefactoring
         Written Failed(string code, string message) => new(new Problem(code, message), null, removed);
 
         var signatureSpan = TextSpan.FromBounds(first.SpanStart, last.Span.End);
-        if (declaration.ParameterList.DescendantTrivia(signatureSpan).Any(IsComment))
-        {
-            return Failed(RefusalCodes.CommentWouldBeLost, "A comment between the grouped parameters would be deleted.");
-        }
-
         edits.Add(SourceEdit.Replace(documentId, signatureSpan, new NamePiece(typeName, new BindsToDeclaration(TypeAnchor)), new LiteralPiece(" "), new DeclarationPiece(parameterName, parameterAnchor)));
 
         var bodyProblem = ReplaceBodyUses(model, declaration, plan.Grouped, parameterName, parameterAnchor, MemberAnchor, documentId, edits, removed, cancellationToken);
@@ -195,11 +190,6 @@ public static class ExtractObjectFromArgumentsRefactoring
             }
 
             var range = TextSpan.FromBounds(list[positions[0]].SpanStart, list[positions[^1]].Span.End);
-            if (call.Invocation.ArgumentList.DescendantTrivia(range).Any(IsComment) && false)
-            {
-                return Failed(RefusalCodes.CommentWouldBeLost, "A comment would be deleted.");
-            }
-
             edits.Add(SourceEdit.Replace(callDocumentId, range, new LiteralPiece("new "), new NamePiece(typeName, new BindsToDeclaration(TypeAnchor)), new LiteralPiece("("), new CopyPiece(callDocumentId, range), new LiteralPiece(")")));
             foreach (var (argument, parameter) in arguments.Zip(plan.Grouped))
             {
@@ -214,8 +204,6 @@ public static class ExtractObjectFromArgumentsRefactoring
         edits.Add(InsertRecord(text, documentId, plan, typeName, parameterSyntaxes, MemberAnchor));
         return new Written(null, edits, removed);
     }
-
-    static bool IsComment(SyntaxTrivia trivia) => trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineCommentTrivia);
 
     static (string Code, string Message)? ReplaceBodyUses(SemanticModel model, MethodDeclarationSyntax declaration, List<IParameterSymbol> grouped, string parameterName, string parameterAnchor, Func<IParameterSymbol, string> memberAnchor, DocumentId documentId, List<SourceEdit> edits, List<(SyntaxTree Tree, TextSpan Span)> removed, CancellationToken cancellationToken)
     {

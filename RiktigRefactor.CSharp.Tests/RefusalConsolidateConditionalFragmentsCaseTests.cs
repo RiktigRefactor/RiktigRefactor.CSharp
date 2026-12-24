@@ -68,14 +68,6 @@ public class RefusalConsolidateConditionalFragmentsCaseTests
             .ExpectRefusal("no-symbol")
             .RunAsync();
 
-    // Only one copy has the comment.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task DifferentComments()
-        => ConsolidateConditionalFragmentsCase.InDirectory("refuse/different-comments")
-            .ExpectRefusal("comment-would-be-lost")
-            .RunAsync();
-
     // Another configuration may have another branch.
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]

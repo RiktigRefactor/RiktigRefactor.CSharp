@@ -74,19 +74,11 @@ public class RefusalRemoveUnusedUsingCaseTests
             .ExpectRefusal(RefusalCodes.NameIsUsed)
             .RunAsync();
 
-    // Deleting the line would delete the comment.
-    [Fact]
-    [Spec("C# spec §6.3.3 Comments")]
-    public Task TrailingComment()
-        => RemoveUnusedUsingCase.InDirectory("refusal/trailing-comment")
-            .ExpectRefusal(RefusalCodes.CommentWouldBeLost)
-            .RunAsync();
-
     // Deleting the line would delete the other directive.
     [Fact]
     [Spec("C# spec §14.5.1 General")]
     public Task SharesLine()
         => RemoveUnusedUsingCase.InDirectory("refusal/shares-line")
-            .ExpectRefusal(RefusalCodes.CommentWouldBeLost)
+            .ExpectRefusal(RefusalCodes.UnsupportedLayout)
             .RunAsync();
 }

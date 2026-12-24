@@ -61,4 +61,11 @@ public class SuccessRemoveUnusedUsingCaseTests
     public Task UnusedAliasBesideUsedAlias()
         => RemoveUnusedUsingCase.InDirectory("success/alias-of-used-type-neighbor")
             .RunAsync();
+
+    // The comment goes away with the line of the directive, with a warning.
+    [Fact]
+    [Spec("C# spec §6.3.3 Comments")]
+    public Task TrailingComment()
+        => RemoveUnusedUsingCase.InDirectory("success/trailing-comment")
+            .RunAsync();
 }
