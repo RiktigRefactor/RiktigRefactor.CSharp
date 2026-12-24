@@ -51,7 +51,7 @@ Mutable literals such as arrays are not supported.
 Extract the literal at line 12, columns 19 up to 24 into a constant named `Markup`, and replace the literal at line 20, columns 30 up to 35 too:
 
 ```shell
-riktig-cs extract-constant --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:24 --name Markup --also 20:30-20:35 --experimental
+riktig-cs extract-constant --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:24 --new-name Markup --also 20:30-20:35 --experimental
 ```
 
 `--also` can be repeated.

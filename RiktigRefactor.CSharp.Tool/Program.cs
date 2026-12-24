@@ -199,14 +199,13 @@ replaceDuplicateMethodCommand.SetAction((parseResult, cancellationToken) => Repl
     Console.Error,
     cancellationToken));
 
-var variableNameOption = new Option<string>("--name") { Description = "The name of the new variable or constant.", Required = true };
 var extractVariableCommand = new Command("extract-variable", "Assign the selected expression to a new local declared before its statement, and use the local in its place. Exits 0 on success, 1 when refused, 2 on error.")
 {
     workspaceOption,
     fileOption,
     fromOption,
     toOption,
-    variableNameOption,
+    newNameOption,
     allowCallerInfoChangesOption,
     applyOption,
     jsonOption,
@@ -219,7 +218,7 @@ extractVariableCommand.SetAction((parseResult, cancellationToken) => ExtractVari
         parseResult.GetRequiredValue(fileOption),
         parseResult.GetRequiredValue(fromOption),
         parseResult.GetRequiredValue(toOption),
-        parseResult.GetRequiredValue(variableNameOption),
+        parseResult.GetRequiredValue(newNameOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
         parseResult.GetValue(allowCallerInfoChangesOption),
@@ -263,7 +262,7 @@ var extractConstantCommand = new Command("extract-constant", "Move the selected 
     fileOption,
     fromOption,
     toOption,
-    variableNameOption,
+    newNameOption,
     additionalOption,
     allowCallerInfoChangesOption,
     applyOption,
@@ -277,7 +276,7 @@ extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractCons
         parseResult.GetRequiredValue(fileOption),
         parseResult.GetRequiredValue(fromOption),
         parseResult.GetRequiredValue(toOption),
-        parseResult.GetRequiredValue(variableNameOption),
+        parseResult.GetRequiredValue(newNameOption),
         parseResult.GetValue(additionalOption) ?? [],
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),

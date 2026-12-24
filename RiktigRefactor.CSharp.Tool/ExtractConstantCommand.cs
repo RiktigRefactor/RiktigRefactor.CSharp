@@ -13,7 +13,7 @@ public static class ExtractConstantCommand
                 document.Project.Solution,
                 document.Id,
                 Span(text, arguments.From, arguments.To),
-                arguments.Name,
+                arguments.NewName,
                 [.. arguments.Additional.Select(additional => AdditionalSpan(text, additional))],
                 experimental: true,
                 arguments.AllowCallerInfoChanges,

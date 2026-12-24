@@ -42,7 +42,7 @@ With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success th
 Preview an Extract Variable of the text from line 12, column 19 up to (not including) column 30, naming the variable `subtotal`:
 
 ```shell
-riktig-cs extract-variable --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --name subtotal --experimental
+riktig-cs extract-variable --workspace App.sln --file src/Foo.cs --from 12:19 --to 12:30 --new-name subtotal --experimental
 ```
 
 See [the command line](command-line.md) for the options every command accepts.

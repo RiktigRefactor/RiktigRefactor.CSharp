@@ -21,7 +21,7 @@ public static class ExtractConstantRefactoring
         Solution solution,
         DocumentId documentId,
         TextSpan selectedSpan,
-        string name,
+        string newName,
         IReadOnlyList<TextSpan>? additionalOccurrences = null,
         bool experimental = false,
         bool allowCallerInfoChanges = false,
@@ -31,10 +31,10 @@ public static class ExtractConstantRefactoring
             : EveryProject.RefactorAsync(
                 solution,
                 documentId,
-                (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, name, additionalOccurrences, allowCallerInfoChanges, cancellationToken),
+                (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, newName, additionalOccurrences, allowCallerInfoChanges, cancellationToken),
                 cancellationToken);
 
-    static async Task<RefactoringResult> ExtractInOneProjectAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string name, IReadOnlyList<TextSpan>? additionalOccurrences, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    static async Task<RefactoringResult> ExtractInOneProjectAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string newName, IReadOnlyList<TextSpan>? additionalOccurrences, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
@@ -42,9 +42,9 @@ public static class ExtractConstantRefactoring
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         FileRange Where(TextSpan span) => Ranges.FromSpan(document.FilePath ?? document.Name, text, span);
 
-        if (!NewNameLookups.IsPlainIdentifier(name))
+        if (!NewNameLookups.IsPlainIdentifier(newName))
         {
-            return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{name}` is not a valid identifier, or is a keyword.", Where(selectedSpan));
+            return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{newName}` is not a valid identifier, or is a keyword.", Where(selectedSpan));
         }
 
         var spans = new List<TextSpan> { selectedSpan };
@@ -79,14 +79,14 @@ public static class ExtractConstantRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidTarget, "No class, struct or record with a body holds every occurrence.", Where(selectedSpan));
         }
 
-        if (await NewNameLookups.FindAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } lookup)
+        if (await NewNameLookups.FindAsync(solution, newName, cancellationToken).ConfigureAwait(false) is { } lookup)
         {
             return RefactoringResult.Refuse(lookup);
         }
 
         var typeKeyword = KeywordFor(type);
-        var edits = new List<SourceEdit> { InsertField(text, documentId, containing, typeKeyword, name, selectedSpan) };
-        var use = new NamePiece(name, new BindsToDeclaration(Anchor));
+        var edits = new List<SourceEdit> { InsertField(text, documentId, containing, typeKeyword, newName, selectedSpan) };
+        var use = new NamePiece(newName, new BindsToDeclaration(Anchor));
         foreach (var occurrence in occurrences)
         {
             var needsSpace = occurrence.SpanStart > 0 && (char.IsLetterOrDigit(text[occurrence.SpanStart - 1]) || text[occurrence.SpanStart - 1] == '_');
@@ -96,7 +96,7 @@ public static class ExtractConstantRefactoring
         return await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
 
-    static SourceEdit InsertField(SourceText text, DocumentId documentId, TypeDeclarationSyntax containing, string typeKeyword, string name, TextSpan selectedSpan)
+    static SourceEdit InsertField(SourceText text, DocumentId documentId, TypeDeclarationSyntax containing, string typeKeyword, string newName, TextSpan selectedSpan)
     {
         var typeLine = text.Lines.GetLineFromPosition(containing.SpanStart);
         var lineBreak = typeLine.EndIncludingLineBreak == typeLine.End ? "\n" : text.ToString(TextSpan.FromBounds(typeLine.End, typeLine.EndIncludingLineBreak));
@@ -105,7 +105,7 @@ public static class ExtractConstantRefactoring
             documentId,
             containing.OpenBraceToken.Span.End,
             new LiteralPiece(lineBreak + indentation + "private const " + typeKeyword + " "),
-            new DeclarationPiece(name, Anchor),
+            new DeclarationPiece(newName, Anchor),
             new LiteralPiece(" = "),
             new CopyPiece(documentId, selectedSpan),
             new LiteralPiece(";"));

@@ -29,8 +29,8 @@ Review the diff and run the tests after using one.
 | `make-method-static [--receiver-name NAME]` | cursor on the method | Makes an instance method static, taking its receiver as the first parameter. |
 | `convert-to-instance-method --receiver NAME` | cursor on the method | Makes a static method an instance method on the type of its parameter `NAME`. |
 | `replace-duplicate-method --keep-at LINE:COLUMN [--keep-file FILE]` | cursor on the duplicate | Calls the identical method at `--keep-at` instead, and deletes the duplicate. |
-| `extract-variable --name NAME` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place. |
-| `extract-constant --name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
+| `extract-variable --new-name NAME` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place. |
+| `extract-constant --new-name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
 | `inline-variable` | cursor on the variable | Replaces the uses of a local that is assigned once with its value. |
 | `inline-function` | cursor on the call | Replaces a call of a static method that returns one expression with that expression. |
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |

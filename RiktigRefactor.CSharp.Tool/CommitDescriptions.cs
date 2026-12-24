@@ -33,7 +33,7 @@ public static class CommitDescriptions
     }
 
     public static async Task<CommitDescription> ExtractVariableAsync(Document document, SourceText text, ExtractVariableArguments arguments, CancellationToken cancellationToken)
-        => new("extract-variable", $"Extract Variable `{arguments.NewName}` in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Join("--name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges)));
+        => new("extract-variable", $"Extract Variable `{arguments.NewName}` in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To), Join("--new-name", arguments.NewName, Flag(arguments.AllowCallerInfoChanges)));
 
     public static async Task<CommitDescription> ExtractConstantAsync(Document document, SourceText text, ExtractConstantArguments arguments, CancellationToken cancellationToken)
     {
@@ -48,7 +48,7 @@ public static class CommitDescriptions
         }
 
         var also = arguments.Additional.Select(additional => $"--also {additional}");
-        return new("extract-constant", $"Extract Constant `{Qualified(holder)}.{arguments.Name}`", Range(arguments.From, arguments.To), Join("--name", arguments.Name, string.Join(' ', also), Flag(arguments.AllowCallerInfoChanges)));
+        return new("extract-constant", $"Extract Constant `{Qualified(holder)}.{arguments.NewName}`", Range(arguments.From, arguments.To), Join("--new-name", arguments.NewName, string.Join(' ', also), Flag(arguments.AllowCallerInfoChanges)));
     }
 
     public static async Task<CommitDescription> ExtractObjectAsync(Document document, SourceText text, ExtractObjectArguments arguments, CancellationToken cancellationToken)
