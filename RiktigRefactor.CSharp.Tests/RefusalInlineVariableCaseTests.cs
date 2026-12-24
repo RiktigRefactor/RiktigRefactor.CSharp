@@ -513,4 +513,76 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("target-typed-expression")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The sizes of an array are evaluated from left to right, and both read the same input.
+    [Fact]
+    [Spec("C# spec §12.8.17.5 Array creation expressions")]
+    public Task EvaluationOrderEarlierArraySize()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-earlier-array-size")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The left operand of a concatenation is made into text before the right one is evaluated.
+    [Fact]
+    [Spec("C# spec §12.10.5 Addition operator")]
+    public Task EvaluationOrderEarlierOperandMadeIntoText()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-earlier-operand-made-into-text")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The collection for the `params` parameter is made before its elements are evaluated.
+    [Fact]
+    [Spec("C# spec §15.6.2.4 Parameter arrays")]
+    public Task EvaluationOrderParamsCollectionMade()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-params-collection-made")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The conversion of the tuple converts an element with an operator of the program, before the next argument.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task EvaluationOrderConvertedTupleVariable()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-converted-tuple-variable")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type parameter is a struct, and the call changes the variable, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task EvaluationOrderTypeParameterChangedByMember()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-type-parameter-changed-by-member")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The span refers to the inline array, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §10.2.8 Implicit reference conversions")]
+    public Task EvaluationOrderInlineArrayChangedThroughSpan()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-inline-array-changed-through-span")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls a getter that changes the struct, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task EvaluationOrderStructChangedByPattern()
+        => InlineVariableCase.InDirectory("refuse/evaluation-order-struct-changed-by-pattern")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The query runs after the block, when the variable that the initializer reads has another value.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task VariableWrittenAfterTheBlock()
+        => InlineVariableCase.InDirectory("refuse/variable-written-after-the-block")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
 }

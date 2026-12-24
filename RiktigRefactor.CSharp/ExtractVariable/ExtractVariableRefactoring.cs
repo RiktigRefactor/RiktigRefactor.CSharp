@@ -70,8 +70,7 @@ public static class ExtractVariableRefactoring
         }
 
         var statement = placement.Statement!;
-        var stable = new StableExpressions(model, statement.AncestorsAndSelf().Last());
-        if (PlacementChecks.FindOrderProblem(model, stable, expression, expression, statement, location) is { } orderProblem)
+        if (PlacementChecks.FindOrderProblem(model, new OperationEffects(model, cancellationToken), expression, expression, statement, location) is { } orderProblem)
         {
             return RefactoringResult.Refuse(orderProblem);
         }

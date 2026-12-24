@@ -79,6 +79,9 @@ public static class ConfigurationDependentCode
             : null;
     }
 
+    /// <summary>True if another configuration may compile other code in <paramref name="root"/>.</summary>
+    public static bool IsIn(SyntaxNode root) => Find(root) is not null;
+
     static DirectiveTriviaSyntax? Find(SyntaxNode root)
     {
         if (!root.ContainsDirectives)

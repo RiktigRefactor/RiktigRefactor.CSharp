@@ -7,7 +7,8 @@ namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
 /// Decides whether a local or parameter can change only where the code assigns it by name.
-/// It can also change through a reference to it, so every use must be one that is known not to make a reference; any other use counts as making one.
+/// It can also change through a reference to it, so every use must be one that is known not to make a reference that lasts; any other use counts as making one.
+/// The operations that can use one are those of <see cref="ReviewedOperations.ReadingVariables"/>.
 /// </summary>
 public class VariableUses
 {
@@ -16,6 +17,7 @@ public class VariableUses
     readonly CancellationToken _cancellationToken;
     readonly List<SyntaxNode> _writes = [];
     readonly bool _isPlain;
+    SyntaxNode? _declaration;
 
     public VariableUses(SemanticModel model, ISymbol variable, CancellationToken cancellationToken)
     {
@@ -25,17 +27,49 @@ public class VariableUses
         this._isPlain = FindUses();
     }
 
-    enum Use
+    /// <summary>What a use does with the variable.</summary>
+    public enum Use
     {
+        /// <summary>It reads the value, and nothing else.</summary>
         Reads,
+
+        /// <summary>It can change the variable while it runs, but not later.</summary>
         Writes,
+
+        /// <summary>It can make a reference that other code changes the variable through, or is not known.</summary>
         MayMakeReference,
     }
 
-    ITypeSymbol Type => this._variable is ILocalSymbol local ? local.Type : ((IParameterSymbol)this._variable).Type;
+    bool HasGoto { get; set; }
 
-    /// <summary>True if running <paramref name="code"/>, which does not declare the variable, can't change it.</summary>
-    public bool IsUnchangedBy(SyntaxNode code) => this._isPlain && !this._writes.Any(write => code.Span.Contains(write.Span));
+    /// <summary>
+    /// Gets a value indicating whether the variable has only the value that it is declared with.
+    /// A `goto` can run the declaration again without a new variable for what captures it.
+    /// </summary>
+    bool IsNeverWritten => this._writes.Count == 0 && !HasGoto && this._declaration is ParameterSyntax or VariableDeclaratorSyntax or ForEachStatementSyntax;
+
+    /// <summary>
+    /// True if running <paramref name="code"/> can't change the variable for the code next to it.
+    /// The function that has <paramref name="code"/> waits while it runs, so only what is in <paramref name="code"/>, or in a function that it can call, can write the variable then.
+    /// Where that function captures the variable, the variable's own function can go on meanwhile, so then nothing may write it at all.
+    /// </summary>
+    public bool IsUnchangedBy(SyntaxNode code)
+        => this._isPlain
+            && !code.Span.Contains(this._declaration!.Span)
+            && !this._writes.Any(write => code.Span.Contains(write.Span))
+            && (FunctionAround(code.Parent) == FunctionAround(this._declaration) ? !this._writes.Any(IsInOtherFunction) : IsNeverWritten);
+
+    /// <summary>
+    /// True if the variable keeps the value it has at <paramref name="declaration"/> for the uses of the variable declared there, which are all in <paramref name="scope"/>.
+    /// </summary>
+    /// <param name="isUsedInOtherFunction">Whether a use is in a function that can run after <paramref name="scope"/>.</param>
+    public bool KeepsValueIn(SyntaxNode scope, SyntaxNode declaration, bool isUsedInOtherFunction)
+        => this._isPlain
+            && (isUsedInOtherFunction || IsInOtherFunction(declaration)
+                ? IsNeverWritten
+                : !this._writes.Any(write => IsInOtherFunction(write) || scope.Span.Contains(write.Span)));
+
+    bool IsInOtherFunction(SyntaxNode node) => FunctionAround(node) != FunctionAround(this._declaration);
 
     bool FindUses()
     {
@@ -45,6 +79,7 @@ public class VariableUses
         }
 
         var declaration = reference.GetSyntax(this._cancellationToken);
+        this._declaration = declaration;
         if (!IsPlainDeclaration(declaration))
         {
             return false;
@@ -52,10 +87,10 @@ public class VariableUses
 
         var scope = (SyntaxNode?)declaration.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault(member => member is not GlobalStatementSyntax)
             ?? declaration.SyntaxTree.GetRoot(this._cancellationToken);
-        var isCaptured = false;
+        HasGoto = scope.DescendantNodes().Any(node => node is GotoStatementSyntax);
         foreach (var name in scope.DescendantNodes().OfType<IdentifierNameSyntax>().Where(IsVariable))
         {
-            switch (Classify(name))
+            switch (Classify(this._model, name, this._cancellationToken))
             {
                 case Use.MayMakeReference:
                     return false;
@@ -63,87 +98,143 @@ public class VariableUses
                     this._writes.Add(name);
                     break;
             }
-
-            isCaptured |= FunctionAround(name) != FunctionAround(declaration);
         }
 
-        // A function that captures the variable can run, or can let the variable's own function go on, while any other code runs.
-        return !isCaptured || (this._writes.Count == 0 && declaration is ParameterSyntax or VariableDeclaratorSyntax or ForEachStatementSyntax);
+        return true;
     }
 
-    /// <summary>A variable declared by <c>out</c> is one that a reference was made to.</summary>
     bool IsPlainDeclaration(SyntaxNode declaration) => declaration switch
     {
         ParameterSyntax => this._variable is IParameterSymbol { RefKind: RefKind.None, ContainingSymbol: IMethodSymbol } && declaration.Parent?.Parent is not TypeDeclarationSyntax,
-        VariableDeclaratorSyntax { Parent.Parent: LocalDeclarationStatementSyntax or ForStatementSyntax } => this._variable is ILocalSymbol { IsRef: false },
+        VariableDeclaratorSyntax { Parent.Parent: LocalDeclarationStatementSyntax or ForStatementSyntax or UsingStatementSyntax }
+            => this._variable is ILocalSymbol { IsRef: false } local && (!local.IsUsing || local.Type.IsReferenceType),
         ForEachStatementSyntax => this._variable is ILocalSymbol { IsRef: false },
-        SingleVariableDesignationSyntax { Parent: DeclarationPatternSyntax } => true,
+        CatchDeclarationSyntax => true,
+        SingleVariableDesignationSyntax variable when IsInPattern(variable) => !ReferencesPassed.MayOutliveDeconstruct(this._model, variable, this._cancellationToken),
+        SingleVariableDesignationSyntax { Parent: DeclarationExpressionSyntax { Parent: ArgumentSyntax argument } }
+            => argument.Parent is TupleExpressionSyntax
+                || (this._model.GetOperation(argument, this._cancellationToken) is IArgumentOperation { Parent: { } call } passed && !References.MayKeep(this._model.Compilation, call, passed.Parameter)),
+
+        // The `Deconstruct` that `var (a, b) = value` calls gets other variables, whose values are then assigned to these.
+        SingleVariableDesignationSyntax { Parent: ParenthesizedVariableDesignationSyntax } => true,
         _ => false,
     };
+
+    static bool IsInPattern(SingleVariableDesignationSyntax variable)
+        => variable.Ancestors().First(ancestor => ancestor is not VariableDesignationSyntax) is PatternSyntax;
 
     bool IsVariable(IdentifierNameSyntax name)
         => name.Identifier.ValueText == this._variable.Name
             && SymbolEqualityComparer.Default.Equals(this._model.GetSymbolInfo(name, this._cancellationToken).Symbol, this._variable);
 
     /// <summary>A query's clauses are lambdas, though they don't look like it.</summary>
-    static SyntaxNode? FunctionAround(SyntaxNode node)
-        => node.AncestorsAndSelf().FirstOrDefault(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or QueryExpressionSyntax);
+    static SyntaxNode? FunctionAround(SyntaxNode? node)
+        => node?.AncestorsAndSelf().FirstOrDefault(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or QueryExpressionSyntax);
 
-    Use Classify(IdentifierNameSyntax name)
+    /// <param name="name">A use of a local, a parameter or a field.</param>
+    public static Use Classify(SemanticModel model, ExpressionSyntax name, CancellationToken cancellationToken)
+        => model.GetOperation(name, cancellationToken) is { } operation ? Classify(operation, model.Compilation) : Use.MayMakeReference;
+
+    static Use Classify(IOperation variable, Compilation compilation)
     {
-        SyntaxNode outermost = name;
-        while (outermost.Parent is ParenthesizedExpressionSyntax)
-        {
-            outermost = outermost.Parent;
-        }
-
-        if (outermost.Parent is RefExpressionSyntax || this._model.GetOperation(name, this._cancellationToken) is not { Parent: { } parent } operation)
+        var syntax = variable.Syntax is ExpressionSyntax expression ? ReferencesPassed.WithParenthesesAround(expression) : variable.Syntax;
+        if (syntax.Parent is RefExpressionSyntax || variable.Parent is not { } parent || !ReviewedOperations.ReadingVariables.ContainsKey(parent.Kind))
         {
             return Use.MayMakeReference;
         }
 
-        if (IsWrittenBy(parent, operation))
+        return parent switch
         {
-            return Use.Writes;
+            // Only a part of a struct is used, and what happens to it happens to the variable.
+            IFieldReferenceOperation field when variable.Type is { IsReferenceType: false } => Classify(field, compilation),
+            IConversionOperation conversion when conversion.GetConversion().IsIdentity => Classify(conversion, compilation),
+            ITupleOperation tuple when IsTargetOfDeconstruction(tuple) => Use.Writes,
+            IArgumentOperation { Parent: { } call } argument => ClassifyArgument(argument, call, compilation),
+            IInvocationOperation invocation when invocation.Instance == variable => ClassifyReceiver(variable, invocation, invocation.TargetMethod.IsReadOnly, compilation),
+            IPropertyReferenceOperation property when property.Instance == variable
+                => ClassifyReceiver(variable, property, (property.Property.GetMethod?.IsReadOnly ?? true) && (property.Property.SetMethod?.IsReadOnly ?? true), compilation),
+            _ when IsWrittenBy(parent, variable) => Use.Writes,
+            _ when IsReadBy(parent, variable) => Use.Reads,
+            _ => Use.MayMakeReference,
+        };
+    }
+
+    static bool IsTargetOfDeconstruction(ITupleOperation tuple) => tuple.Parent switch
+    {
+        IDeconstructionAssignmentOperation assignment => assignment.Target == tuple,
+        ITupleOperation around => IsTargetOfDeconstruction(around),
+        _ => false,
+    };
+
+    static Use ClassifyArgument(IArgumentOperation argument, IOperation call, Compilation compilation)
+    {
+        if (argument.Parameter is not { } parameter)
+        {
+            return Use.MayMakeReference;
         }
 
-        return IsReadBy(parent, operation) ? Use.Reads : Use.MayMakeReference;
+        if (parameter.RefKind == RefKind.None)
+        {
+            return Use.Reads;
+        }
+
+        return References.MayKeep(compilation, call, parameter) ? Use.MayMakeReference : Use.Writes;
     }
+
+    /// <summary>A member of a struct gets a reference to it, and so does a member that an <c>extension(ref T)</c> block adds to any value.</summary>
+    static Use ClassifyReceiver(IOperation variable, IOperation call, bool isReadOnlyMember, Compilation compilation)
+    {
+        var extended = References.MemberOf(call)?.ContainingType?.ExtensionParameter;
+        if (extended is null ? variable.Type is { IsReferenceType: true } || IsPrimitive(variable.Type) : extended.RefKind == RefKind.None)
+        {
+            return Use.Reads;
+        }
+
+        if (References.MayKeep(compilation, call, extended))
+        {
+            return Use.MayMakeReference;
+        }
+
+        var isUnchanged = extended is null && (isReadOnlyMember || variable.Type is { IsReadOnly: true });
+        return isUnchanged ? Use.Reads : Use.Writes;
+    }
+
+    /// <summary>Older versions of .NET do not declare these as <c>readonly</c>, though none of their members changes them. A nullable value is not one: it calls the members of the value in it.</summary>
+    static bool IsPrimitive(ITypeSymbol? type)
+        => type is { TypeKind: TypeKind.Enum } || type?.SpecialType is (>= SpecialType.System_Boolean and <= SpecialType.System_Double) or SpecialType.System_DateTime;
 
     static bool IsWrittenBy(IOperation parent, IOperation variable) => parent switch
     {
         ISimpleAssignmentOperation assignment => assignment.Target == variable && !assignment.IsRef,
-        ICompoundAssignmentOperation assignment => assignment.Target == variable && TakesValues(assignment.OperatorMethod),
+        ICompoundAssignmentOperation assignment => assignment.Target == variable && TakesValues(assignment.OperatorMethod) && TakesValues(assignment.InConversion.MethodSymbol),
+        ICoalesceAssignmentOperation assignment => assignment.Target == variable,
         IIncrementOrDecrementOperation increment => TakesValues(increment.OperatorMethod),
         _ => false,
     };
 
-    bool IsReadBy(IOperation parent, IOperation variable) => parent switch
+    static bool IsReadBy(IOperation parent, IOperation variable) => parent switch
     {
-        IArgumentOperation argument => argument.Parameter is { RefKind: RefKind.None },
         ISimpleAssignmentOperation assignment => !assignment.IsRef,
-        ICompoundAssignmentOperation assignment => TakesValues(assignment.OperatorMethod),
+        ICompoundAssignmentOperation assignment => assignment.Value == variable && TakesValues(assignment.OperatorMethod),
         IVariableInitializerOperation { Parent: IVariableDeclaratorOperation declarator } => !declarator.Symbol.IsRef,
         IConversionOperation conversion => IsConversionOfValue(conversion),
         IBinaryOperation binary => TakesValues(binary.OperatorMethod),
         IUnaryOperation unary => TakesValues(unary.OperatorMethod),
-        IInvocationOperation invocation => invocation.Instance == variable && CanCallWithoutReference(invocation.TargetMethod),
-        IMemberReferenceOperation member => member.Instance == variable && CanCallWithoutReference(member.Member),
-        IConditionalAccessOperation => CanCallWithoutReference(),
-        IIsPatternOperation pattern => CanCallWithoutReference() && (Type.IsReferenceType || !pattern.Pattern.DescendantsAndSelf().Any(part => part is IRecursivePatternOperation or IListPatternOperation)),
-        IArrayElementReferenceOperation or IArrayInitializerOperation or IArrayCreationOperation => true,
-        IConditionalOperation or ICoalesceOperation or IIsTypeOperation or IInterpolationOperation => true,
-        IReturnOperation or IExpressionStatementOperation or INameOfOperation => true,
-        _ => false,
+        IInvocationOperation or IPropertyReferenceOperation => false,
+        IMemberReferenceOperation => variable.Type is { IsReferenceType: true },
+        ICoalesceOperation coalesce => TakesValues(coalesce.ValueConversion.MethodSymbol),
+        IDeconstructionAssignmentOperation => variable.Type is { IsTupleType: true } || (variable.Type is { IsReferenceType: true } && !UnwrittenReferences.MayPassReference(variable)),
+        IConditionalOperation conditional => !conditional.IsRef,
+        IAwaitOperation or IConditionalAccessOperation or IForEachLoopOperation or ILockOperation or IUsingOperation or ICollectionExpressionOperation or ISpreadOperation or IImplicitIndexerReferenceOperation
+            or IIsPatternOperation or ISwitchOperation or ISwitchExpressionOperation
+            => IsOnlyLookedAt(variable) && !UnwrittenReferences.MayPassReference(variable),
+        _ => true,
     };
 
-    /// <summary>A member of a struct gets a reference to it, which one from outside the runtime could keep.</summary>
-    bool CanCallWithoutReference()
-        => Type.IsReferenceType || Type.TypeKind == TypeKind.Enum || Type.SpecialType is (>= SpecialType.System_Boolean and <= SpecialType.System_Double) or SpecialType.System_DateTime;
-
-    /// <summary>An <c>extension</c> block can declare its receiver as <c>ref</c>, so its members can change a variable of any value type.</summary>
-    bool CanCallWithoutReference(ISymbol member)
-        => CanCallWithoutReference() && (Type.IsReferenceType || member.ContainingType is not { IsExtension: true });
+    /// <summary>These call members that the code does not name, which can't change a variable that holds an object or a primitive value.</summary>
+    static bool IsOnlyLookedAt(IOperation variable)
+        => variable.Type is { IsReferenceType: true }
+            || ((IsPrimitive(variable.Type) || IsPrimitive(NullableTypes.ValueTypeIn(variable.Type))) && variable.Parent is not IAwaitOperation);
 
     static bool TakesValues(IMethodSymbol? operatorMethod)
         => operatorMethod is null || (operatorMethod.IsStatic && operatorMethod.Parameters.All(parameter => parameter.RefKind == RefKind.None));
@@ -153,6 +244,6 @@ public class VariableUses
         var conversion = operation.GetConversion();
         return conversion.IsUserDefined
             ? TakesValues(conversion.MethodSymbol)
-            : conversion.IsIdentity || conversion.IsNumeric || conversion.IsReference || conversion.IsBoxing || conversion.IsUnboxing || conversion.IsNullable || conversion.IsEnumeration;
+            : conversion.IsNumeric || conversion.IsReference || conversion.IsBoxing || conversion.IsUnboxing || conversion.IsNullable || conversion.IsEnumeration;
     }
 }

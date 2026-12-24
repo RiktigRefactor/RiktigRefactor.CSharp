@@ -76,8 +76,8 @@ public static class InlineVariableRefactoring
             return Refuse(RefusalCodes.BindingWouldChange, "The initializer is a constant and a use is in a dynamic operation, which converts a constant in more ways than a variable at run time.");
         }
 
-        var stable = new StableExpressions(model, scope.AncestorsAndSelf().Last());
-        if (FindProblemWithTiming(model, stable, scope, declaration, value, uses, local, cancellationToken) is { } timingProblem)
+        var effects = new OperationEffects(model, cancellationToken);
+        if (FindProblemWithTiming(model, effects, scope, declaration, value, uses, cancellationToken) is { } timingProblem)
         {
             return Refuse(timingProblem.Code, timingProblem.Message);
         }
@@ -207,9 +207,9 @@ public static class InlineVariableRefactoring
         return use.Ancestors().Any(ancestor => ancestor is QueryExpressionSyntax) ? "The variable is used in a query expression." : null;
     }
 
-    static (string Code, string Message)? FindProblemWithTiming(SemanticModel model, StableExpressions stable, BlockSyntax scope, LocalDeclarationStatementSyntax declaration, ExpressionSyntax value, List<IdentifierNameSyntax> uses, ILocalSymbol local, CancellationToken cancellationToken)
+    static (string Code, string Message)? FindProblemWithTiming(SemanticModel model, OperationEffects effects, BlockSyntax scope, LocalDeclarationStatementSyntax declaration, ExpressionSyntax value, List<IdentifierNameSyntax> uses, CancellationToken cancellationToken)
     {
-        if (IsValueStable(model, stable, value, scope, local, cancellationToken))
+        if (IsValueStable(model, effects, value, declaration, scope, uses, cancellationToken))
         {
             return uses.Any(use => ExpressionTrees.IsInsideExpressionTreeOrQuery(model, use, cancellationToken))
                 ? (RefusalCodes.ExpressionTreeOrQuery, "A use is inside an expression tree.")
@@ -234,7 +234,7 @@ public static class InlineVariableRefactoring
         }
 
         var location = Ranges.FromSpan(use.SyntaxTree, use.Span);
-        var placement = PlacementChecks.Find(model, stable, use, value, location);
+        var placement = PlacementChecks.Find(model, effects, use, value, location);
         if (placement is not null)
         {
             return (placement.Code, placement.Message);
@@ -250,23 +250,27 @@ public static class InlineVariableRefactoring
     static StatementSyntax? FirstStatementIn(StatementSyntax? statement)
         => statement is BlockSyntax { Statements: [var first, ..] } ? FirstStatementIn(first) : statement;
 
-    static bool IsValueStable(SemanticModel model, StableExpressions stable, ExpressionSyntax value, BlockSyntax scope, ILocalSymbol local, CancellationToken cancellationToken)
+    /// <summary>
+    /// True if the initializer gives the same value at each use as where the variable is declared: a constant, `this`, or a variable that nothing writes meanwhile.
+    /// A use in a lambda or local function can run at any later time.
+    /// </summary>
+    static bool IsValueStable(SemanticModel model, OperationEffects effects, ExpressionSyntax value, LocalDeclarationStatementSyntax declaration, BlockSyntax scope, List<IdentifierNameSyntax> uses, CancellationToken cancellationToken)
     {
-        _ = local;
-        var names = value.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>().ToList();
-        if (!IsPure(value) || !stable.IsStable(value, value))
+        if (!IsPure(value) || WrittenOperations.Of(model, value, cancellationToken) is not { } operation)
         {
             return false;
         }
 
-        // A local or parameter that the initializer reads must never be written after the declaration, anywhere in the block.
-        var read = names.Select(name => model.GetSymbolInfo(name, cancellationToken).Symbol).Where(symbol => symbol is ILocalSymbol or IParameterSymbol).ToList();
-        var flow = model.AnalyzeDataFlow(scope);
-        return flow is { Succeeded: true } && !read.Any(symbol => flow.WrittenInside.Contains(symbol!, SymbolEqualityComparer.Default) && IsWrittenBesidesDeclaration(scope, symbol!, model, cancellationToken));
+        var isUsedInFunction = uses.Any(use => use.Ancestors().TakeWhile(ancestor => ancestor != scope).Any(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax));
+        return operation switch
+        {
+            { ConstantValue.HasValue: true } => true,
+            ILocalReferenceOperation { Local: { IsRef: false } local } => effects.UsesOf(local).KeepsValueIn(scope, declaration, isUsedInFunction),
+            IParameterReferenceOperation { Parameter: { RefKind: RefKind.None } parameter } => effects.UsesOf(parameter).KeepsValueIn(scope, declaration, isUsedInFunction),
+            IFieldReferenceOperation or IPropertyReferenceOperation or IDelegateCreationOperation or IMethodReferenceOperation => false,
+            _ => effects.Of(operation, value) == Effects.None,
+        };
     }
-
-    static bool IsWrittenBesidesDeclaration(BlockSyntax scope, ISymbol symbol, SemanticModel model, CancellationToken cancellationToken)
-        => scope.DescendantNodes().OfType<IdentifierNameSyntax>().Where(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, symbol)).Any(name => FindProblemWithUse(model, name) is not null);
 
     static bool IsPure(ExpressionSyntax value)
         => value switch

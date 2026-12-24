@@ -15,8 +15,11 @@ return subtotal + shipping;
 ```
 
 The selection must be exactly one expression, and the name must be a valid identifier that is not a keyword.
-It refuses unless the expression is evaluated exactly once each time its statement runs, as the condition of an `if`, the collection of a `foreach` or the value of a `switch` is, and everything the statement evaluates before it is stable.
-Stable means literals, `this`, constants, and locals and parameters that nothing can write while the statement runs.
+It refuses unless the expression is evaluated exactly once each time its statement runs, as the condition of an `if`, the collection of a `foreach` or the value of a `switch` is, and everything the statement evaluates before it is independent of it, so that either can come first.
+One of the two must be fixed, which means that it does nothing, can't fail and gives the same whatever else runs, or neither may run code of the program and only one of them may fail.
+Fixed are literals, `this`, constants, lambdas, private `readonly` fields and get-only properties of `this`, locals and parameters that nothing can write while the statement runs, and arithmetic on them that can't fail.
+What a statement evaluates, and in which order, comes from the compiler, with what it does without saying so in the code, such as conversions, the collection of a `params` parameter and making the operands of a concatenation into text.
+Each kind of operation is accepted only when it is in a list of those whose order and effects are known.
 After extracting, it checks that the result compiles and that every name binds as before, which catches a new name that would hide or capture another.
 
 ## What is refused
@@ -28,7 +31,7 @@ After extracting, it checks that the result compiles and that every name binds a
 | `target-typed-expression` | The expression's meaning depends on where it is used: a lambda, `default`, a `throw` or `switch` expression, an expression with no type, or one converted to another type where it is used, unless it is not a constant and the conversion is a numeric, reference, boxing or nullable one, which a local of its type gets too. |
 | `selection-is-variable` | The expression is a variable, an array element or what a pointer refers to, also in parentheses, and its type is a struct or a type parameter that may be one, so a local would hold a copy. Also a variable of any type that is passed itself, and not only its value: to an `in` parameter, as the receiver of an extension that takes it by reference, or as a number that a member with arguments is called on. |
 | `ref-or-pointer-across-boundary` | The expression returns a `ref`, or chooses a variable, as `c ? ref a : ref b` does, which a local would copy. |
-| `evaluation-order` | An operand before the expression is converted by a user-defined conversion, or is a method of a value that may be null, taken as a delegate. The expression might run zero or several times (after `??=`, after `&&`, ` | | ` or `??`, in a branch of`?:`, after`?.`, in an initializer), or something the statement evaluates before it is not stable. The expression is in an interpolated string that becomes a handler of its own type, such as that of`Debug.Assert`, which runs code before the expression and can leave it out, or after a hole that is made into text first, or it is in`nameof`. |
+| `evaluation-order` | The expression might run zero or several times (after `??=`, after `&&`, ` | | ` or `??`, in a branch of`?:`, after`?.`, in an initializer), or something the statement evaluates before it, converts, or makes into text is not independent of it. The expression is in an interpolated string that becomes a handler of its own type, such as that of`Debug.Assert`, which runs code before the expression and can leave it out, or after a hole that is made into text first, or it is in`nameof`. |
 | `conditional-call` | The expression is an argument of a call of a `[Conditional]` method, or of a partial method without a body, which can be left out with its arguments, so the expression would run where it did not. |
 | `expression-tree-or-query` | The expression is inside a lambda, an expression tree or a query expression. |
 | `would-introduce-errors` | The result would not compile, such as when the name is already declared, or the expression is in `checked(...)`. |

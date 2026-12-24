@@ -86,8 +86,7 @@ public static class InlineFunctionRefactoring
             return Refuse(RefusalCodes.CallDoesNotBind, "The call does not pass every parameter as an ordinary argument, or can't be bound exactly.");
         }
 
-        var stable = new StableExpressions(model, root);
-        if (PlacementChecks.Find(model, stable, call, call, location) is { } placementProblem)
+        if (PlacementChecks.Find(model, new OperationEffects(model, cancellationToken), call, call, location) is { } placementProblem)
         {
             return RefactoringResult.Refuse(placementProblem);
         }

@@ -20,11 +20,11 @@ The initializer must have a type of its own that is the variable's type, so no c
 
 Two kinds of initializer are accepted:
 
-- A stable one: a literal, a signed literal, a constant, `this` of a class, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
+- A stable one: a literal, a signed literal, a constant, `this` of a class, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration, or at all when a use is in a lambda or local function.
   An `in` parameter is not stable, because it refers to a variable of the caller that other code can change, and neither is a parameter of a primary constructor, which every member can change.
   Each use gets a copy, however many there are.
 - Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration, which may be the first one of a plain block, and moving the evaluation there can't be observed.
-  The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if` (the collection of a `foreach`, the value of a `switch` and the object of a `lock` or `using` are fine), and nothing unstable is evaluated before it in that statement.
+  The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if` (the collection of a `foreach`, the value of a `switch` and the object of a `lock` or `using` are fine), and everything evaluated before it in that statement is independent of it, as [Extract Variable](extract-variable.md) defines it.
 
 After inlining, it checks that the result compiles, that every name binds as before, and that the compiler makes the same choices for everything without a name.
 
@@ -36,7 +36,7 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. Also when it is the receiver of an extension that takes it as `ref`. |
 | `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct, or of a type parameter that may be one. |
 | `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement, or is in a statement inside that one, such as the body of an `if` or a loop, where it could run after other code, never, or several times. Also when the initializer reads a field or another variable that may change, and the use passes the variable itself, such as to an `in` parameter. |
-| `evaluation-order` | Something unstable would be evaluated before the moved initializer, a user-defined conversion would run before it, or the use is in a short-circuit or conditional position, such as after `??=`. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
+| `evaluation-order` | Something that is not independent of the initializer would be evaluated, converted or made into text before it, or the use is in a short-circuit or conditional position, such as after `??=`. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
 | `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, or of a partial method without a body, which can be left out with its arguments, so the initializer would not run where it did. |
 | `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
 | `unsupported-layout` | The declaration shares its line with other code, or has a directive. |

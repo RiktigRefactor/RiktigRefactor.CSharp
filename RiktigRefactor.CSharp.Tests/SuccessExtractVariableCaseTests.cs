@@ -169,4 +169,52 @@ public class SuccessExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("success/switch-value")
             .Named("next")
             .RunAsync();
+
+    // The arguments of a constructor are evaluated before it runs, and the one before the selection is a constant.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task ConstructorArgument()
+        => ExtractVariableCase.InDirectory("success/constructor-argument")
+            .Named("value")
+            .RunAsync();
+
+    // The first element is a parameter that nothing writes, so it can be read after the selection.
+    [Fact]
+    [Spec("C# spec §12.8.17.5 Array creation expressions")]
+    public Task ArrayElement()
+        => ExtractVariableCase.InDirectory("success/array-element")
+            .Named("value")
+            .RunAsync();
+
+    // Making a delegate runs nothing, and the lambda reads the variable only when it is called.
+    [Fact]
+    [Spec("C# spec §12.22 Anonymous function expressions")]
+    public Task LambdaBefore()
+        => ExtractVariableCase.InDirectory("success/lambda-before")
+            .Named("value")
+            .RunAsync();
+
+    // The selection reads a variable that nothing can change, so it gives the same before the call.
+    [Fact]
+    [Spec("C# spec §12.10.2 Multiplication operator")]
+    public Task ArithmeticAfterCall()
+        => ExtractVariableCase.InDirectory("success/arithmetic-after-call")
+            .Named("value")
+            .RunAsync();
+
+    // Nothing can write the readonly field after the constructor, whatever the selection runs.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task ReadonlyFieldBefore()
+        => ExtractVariableCase.InDirectory("success/readonly-field-before")
+            .Named("value")
+            .RunAsync();
+
+    // The assignment writes the property after the value is evaluated, and `this` is never null.
+    [Fact]
+    [Spec("C# spec §12.24.2 Simple assignment")]
+    public Task AssignedToMemberOfThis()
+        => ExtractVariableCase.InDirectory("success/assigned-to-member-of-this")
+            .Named("value")
+            .RunAsync();
 }

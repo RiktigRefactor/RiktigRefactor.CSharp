@@ -603,4 +603,144 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The sizes of an array are evaluated from left to right, and both read the same input.
+    [Fact]
+    [Spec("C# spec §12.8.17.5 Array creation expressions")]
+    public Task EvaluationOrderEarlierArraySize()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-earlier-array-size")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The left operand of a concatenation is made into text before the right one is evaluated.
+    [Fact]
+    [Spec("C# spec §12.10.5 Addition operator")]
+    public Task EvaluationOrderEarlierOperandMadeIntoText()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-earlier-operand-made-into-text")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The text of a number depends on the current culture, which the right operand changes.
+    [Fact]
+    [Spec("C# spec §12.10.5 Addition operator")]
+    public Task EvaluationOrderEarlierNumberMadeIntoText()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-earlier-number-made-into-text")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The collection for the `params` parameter is made before its elements are evaluated.
+    [Fact]
+    [Spec("C# spec §15.6.2.4 Parameter arrays")]
+    public Task EvaluationOrderParamsCollectionMade()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-params-collection-made")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The conversion of the tuple converts an element with an operator of the program, before the next argument.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task EvaluationOrderConvertedTupleVariable()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-converted-tuple-variable")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The type parameter is a struct, and the call changes the variable, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task EvaluationOrderTypeParameterChangedByMember()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-type-parameter-changed-by-member")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The span refers to the inline array, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §10.2.8 Implicit reference conversions")]
+    public Task EvaluationOrderInlineArrayChangedThroughSpan()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-inline-array-changed-through-span")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern calls a getter that changes the struct, of which the first argument is a copy.
+    [Fact]
+    [Spec("C# spec §11.2.6 Property pattern")]
+    public Task EvaluationOrderStructChangedByPattern()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-struct-changed-by-pattern")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A deconstruction finds its targets first, so the index fails before the call runs.
+    [Fact]
+    [Spec("C# spec §12.24.3 Deconstructing assignment")]
+    public Task EvaluationOrderDeconstructionIntoElement()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-deconstruction-into-element")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The constructor calls the method, and assigns the field while the method waits.
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task EvaluationOrderReadonlyFieldBeforeAwait()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-readonly-field-before-await")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The constructor keeps a reference to the readonly field, which the selection writes through.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task EvaluationOrderReadonlyFieldWithReference()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-readonly-field-with-reference")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Both arguments fail, and the first one decides with which exception.
+    [Fact]
+    [Spec("C# spec §12.10.3 Division operator")]
+    public Task EvaluationOrderBothMayFail()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-both-may-fail")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The property is written like one that only reads a field, but another class overrides it.
+    [Fact]
+    [Spec("C# spec §15.7.6 Virtual, sealed, override, and abstract accessors")]
+    public Task EvaluationOrderOverriddenProperty()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-overridden-property")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The operator belongs to the program, though it adds a string and returns one.
+    [Fact]
+    [Spec("C# spec §12.4.5 Binary operator overload resolution")]
+    public Task EvaluationOrderOperatorThatReturnsString()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-operator-that-returns-string")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }
