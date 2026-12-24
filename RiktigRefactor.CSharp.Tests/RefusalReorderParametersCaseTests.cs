@@ -453,4 +453,13 @@ public class RefusalReorderParametersCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Another configuration has another parameter.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task DirectiveInParameters()
+        => ReorderParametersCase.InDirectory("refuse/directive-in-parameters")
+            .WithOrder("right", "left")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

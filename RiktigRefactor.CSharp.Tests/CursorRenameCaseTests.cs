@@ -19,4 +19,13 @@ public class CursorRenameCaseTests
             .RenameTo("other")
             .ExpectRefusal("no-symbol")
             .RunAsync();
+
+    // Tuple types whose elements have other names convert to each other, so other code can use the element by another name.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task TupleElement()
+        => RenameCase.InDirectory("cursor/tuple-element")
+            .RenameTo("Breadth")
+            .ExpectRefusal("not-renameable")
+            .RunAsync();
 }

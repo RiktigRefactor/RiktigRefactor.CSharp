@@ -21,11 +21,14 @@ public partial class MutationTests(ITestOutputHelper output)
     /// <summary>Tests that take long, or that are not about what is refused.</summary>
     static readonly string[] KindsOfTestsLeftOut = ["CommandTests", "CommitTests", "CoverageTests", "FuzzTests", "CorpusTests", "EveryPlaceTests", "MutationTests", "AdversarialPassTests", "NpmLauncherTests", "NpmNewerVersionTests", "HazardAnswersTests", "HelpOutputTests"];
 
+    /// <summary>Tests of what several refactorings share, which their own test classes leave to these.</summary>
+    static readonly string[] TestsOfSeveralRefactorings = ["EditedFiles", "ConditionalSourceFiles", "SharedFile", "OtherConfigurations"];
+
     /// <summary>What the names of the test classes have for a directory whose name they do not have, or not all; the files of any other directory are tried on all tests.</summary>
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
     {
-        ["Extraction"] = ["ExtractIife", "ExtractMethod", "EditedFiles"],
-        ["IfStatements"] = ["IfStatement", "OtherConfigurations", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
+        ["Extraction"] = ["ExtractIife", "ExtractMethod"],
+        ["IfStatements"] = ["IfStatement", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
         ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
 
@@ -124,7 +127,7 @@ public partial class MutationTests(ITestOutputHelper output)
             .Select(type => type.FullName!)
             .ToList();
         var ofRefactoring = classes.Where(name => (CasesOfSharedCode.GetValueOrDefault(directory) ?? [directory]).Any(part => name.Contains(part, StringComparison.Ordinal))).ToList();
-        return ofRefactoring.Count > 0 ? ofRefactoring : classes;
+        return ofRefactoring.Count > 0 ? [.. ofRefactoring.Union(classes.Where(name => TestsOfSeveralRefactorings.Any(part => name.Contains(part, StringComparison.Ordinal))))] : classes;
     }
 
     static string LibraryDirectory([CallerFilePath] string thisFile = "") => Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "RiktigRefactor.CSharp");
