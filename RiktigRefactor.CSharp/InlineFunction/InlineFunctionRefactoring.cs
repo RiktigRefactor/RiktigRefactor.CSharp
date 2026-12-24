@@ -46,6 +46,15 @@ public static class InlineFunctionRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => InlineInOneCopyAsync(separated, copies[0], position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> InlineInOneCopyAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;

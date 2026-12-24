@@ -41,6 +41,15 @@ public static class MoveStaticMemberRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => MoveInOneCopyAsync(separated, copies[0], position, target, widenAccessibility, createTarget, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> MoveInOneCopyAsync(Solution solution, DocumentId documentId, int position, string target, bool widenAccessibility, bool createTarget, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var unsupportedWorkspace = await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false);
         if (unsupportedWorkspace is not null)
         {

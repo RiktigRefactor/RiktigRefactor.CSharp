@@ -75,7 +75,7 @@ It also compares every other choice the compiler makes in the whole solution.
 | `generated-code` | Generated code declares or calls the function. |
 | `input-has-errors` | A project that matters to the file does not compile, or its packages are not restored; see [the command line](command-line.md#a-workspace-that-compiles). |
 | `conflicting-declaration` | An overload already has the new signature. |
-| `binding-would-change` | A call would mean another overload, the method would implement or override something else, or a file is linked into several projects. |
+| `binding-would-change` | A call would mean another overload, the method would implement or override something else, or a file that several projects or target frameworks compile would change differently in each. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | A call receives the text of a changed call as `[CallerArgumentExpression]`; `--allow-caller-info-changes` accepts that. |
 

@@ -41,6 +41,15 @@ public static class ConvertToInstanceMethodRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => MoveInOneCopyAsync(separated, copies[0], position, receiverName, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> MoveInOneCopyAsync(Solution solution, DocumentId documentId, int position, string receiverName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var (plan, refusal) = await ConvertToInstanceMethodPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

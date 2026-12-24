@@ -39,6 +39,15 @@ public static class ReorderParametersRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => ReorderInOneCopyAsync(separated, copies[0], position, parameterNames, allowEvaluationOrderChanges, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> ReorderInOneCopyAsync(Solution solution, DocumentId documentId, int position, IReadOnlyList<string> parameterNames, bool allowEvaluationOrderChanges, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var cursor = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));

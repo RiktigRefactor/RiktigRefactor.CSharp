@@ -36,6 +36,15 @@ public static class ReplaceParameterWithValueRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => ReplaceInOneCopyAsync(separated, copies[0], position, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> ReplaceInOneCopyAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));

@@ -149,7 +149,7 @@ public class MoveStaticMemberCommandTests : IDisposable
         }
     }
 
-    // B compiles A's `Program.cs` too, so the move would change B's code, which it doesn't check, and B wouldn't compile the new file.
+    // B compiles A's `Program.cs` too, so the move changes B's code too, and B would not compile the new file.
     [Fact]
     public async Task CreateTargetIsRefusedForAFileLinkedIntoAnotherProject()
     {
@@ -167,7 +167,7 @@ public class MoveStaticMemberCommandTests : IDisposable
         var exitCode = await MoveStaticMemberCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
 
         Assert.True(exitCode == RefactoringCommand.ExitRefused, error.ToString());
-        Assert.Contains("shared by several projects", error.ToString(), StringComparison.Ordinal);
+        Assert.Contains("new-file-not-in-build", error.ToString(), StringComparison.Ordinal);
         Assert.Equal(ProgramSource, File.ReadAllText(PathOf("A/Program.cs")));
         Assert.False(File.Exists(PathOf("A/Billing.cs")));
     }

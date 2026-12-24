@@ -33,7 +33,7 @@ public class MoveStaticMemberWorkspaceTests
         }
         """;
 
-    // Each project has its own copy of the file's text, so editing one copy would change the other project's code, unverified, once the file is written.
+    // Each project would need the new file, and only the one it was created in would be checked with it.
     [Fact]
     public async Task RefusesToCreateTheTargetFromAFileLinkedIntoTwoProjects()
     {
@@ -45,13 +45,14 @@ public class MoveStaticMemberWorkspaceTests
     }
 
     [Fact]
-    public async Task RefusesToMoveWithinAFileLinkedIntoTwoProjects()
+    public async Task MovesWithinAFileLinkedIntoTwoProjectsInBoth()
     {
         var solution = LinkedIntoTwoProjects(Shared);
 
         var result = await MoveAsync(solution, "Shared.cs", "Tax", "Pricing", createTarget: false);
 
-        Assert.Equal(RefusalCodes.BindingWouldChange, Assert.Single(result.Reasons).Code);
+        Assert.Equal(RefactoringStatus.Success, result.Status);
+        Assert.Single(result.NewSolution!.Projects.SelectMany(project => project.Documents).Select(document => document.GetTextAsync(TestContext.Current.CancellationToken).Result.ToString()).Distinct());
     }
 
     // The generator lists every class, so a new class changes the generated `TypeNames.All`.

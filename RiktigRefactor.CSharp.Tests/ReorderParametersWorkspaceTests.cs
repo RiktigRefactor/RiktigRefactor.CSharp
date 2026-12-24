@@ -40,10 +40,9 @@ public class ReorderParametersWorkspaceTests
         Assert.Equal(RefactoringStatus.Success, (await SwapAsync(solution)).Status);
     }
 
-    // Each project has its own copy of the function, and only one is found.
     [Fact]
-    public async Task AFileLinkedIntoTwoProjectsIsRefused()
-        => Assert.Equal(RefusalCodes.BindingWouldChange, Assert.Single((await SwapAsync(LinkedIntoTwoProjects(Calculator))).Reasons).Code);
+    public async Task AFileLinkedIntoTwoProjectsIsChangedInBoth()
+        => Assert.Equal(RefactoringStatus.Success, (await SwapAsync(LinkedIntoTwoProjects(Calculator))).Status);
 
     [Fact]
     public async Task APublicFunctionIsWarnedAboutBecauseOtherCallersStillCompile()

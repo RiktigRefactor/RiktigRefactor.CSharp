@@ -41,6 +41,15 @@ public static class ReplaceDuplicateMethodRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [keepDocumentId, duplicateDocumentId],
+            (separated, copies) => ReplaceInOneCopyAsync(separated, copies[0], keepPosition, copies[1], duplicatePosition, widenAccessibility, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> ReplaceInOneCopyAsync(Solution solution, DocumentId keepDocumentId, int keepPosition, DocumentId duplicateDocumentId, int duplicatePosition, bool widenAccessibility, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var (plan, refusal) = await ReplaceDuplicateMethodPlanner.PlanAsync(solution, keepDocumentId, keepPosition, duplicateDocumentId, duplicatePosition, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

@@ -49,6 +49,15 @@ public static class ExtractObjectFromArgumentsRefactoring
             return inputRefusal;
         }
 
+        return await EveryCopy.RefactorAsync(
+            solution,
+            [documentId],
+            (separated, copies) => ExtractInOneCopyAsync(separated, copies[0], position, parameterNames, typeName, parameterName, allowCallerInfoChanges, cancellationToken),
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static async Task<RefactoringResult> ExtractInOneCopyAsync(Solution solution, DocumentId documentId, int position, IReadOnlyList<string> parameterNames, string typeName, string? parameterName, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+    {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));
