@@ -17,6 +17,8 @@ Its output preserves behavior (unless you pass an `--allow-...` option or `--exp
 | `move-static-member --target NAMESPACE.TYPE [--create-target] [--widen-accessibility]` | cursor on the member | Moves a static member to another type in the same project and updates every reference; `--create-target` creates the target as a static class. |
 | `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |
 
+Statements extracted with `extract-iife` or `extract-method` may contain a `return` only when they run to the end of the function's body; the call is then returned.
+
 ## Experimental refactorings
 
 These might change behavior in cases that nobody has found yet, so they are refused unless you pass `--experimental`.

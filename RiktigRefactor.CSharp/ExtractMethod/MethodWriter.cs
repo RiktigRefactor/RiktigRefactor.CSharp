@@ -17,8 +17,8 @@ public static class MethodWriter
 
         var variableNames = plan.VariablesPassedIn.Select(variable => ExtractedCodeText.Escape(variable.Name)).ToList();
         var typeArguments = home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
-        var assignment = selection.IsExpression ? string.Empty : ExtractedCodeText.Assignment(plan, Display);
-        var call = $"{assignment}{name}{typeArguments}({string.Join(", ", variableNames)}){(selection.IsExpression ? string.Empty : ";")}";
+        var beforeCall = selection.IsExpression ? string.Empty : ExtractedCodeText.BeforeCall(plan, Display);
+        var call = $"{beforeCall}{name}{typeArguments}({string.Join(", ", variableNames)}){(selection.IsExpression ? string.Empty : ";")}";
 
         var returnType = selection.IsExpression ? plan.ExpressionType ?? expressionTypeFallback : ExtractedCodeText.ReturnedType(model.Compilation, plan);
         var newLine = ExtractedCodeText.NewLineAt(text, position);
@@ -74,7 +74,7 @@ public static class MethodWriter
         }
 
         function.Append(newLine).Append(indent).Append('}');
-        return new ExtractedText(selection.Span, call, new TextSpan(position, assignment.Length), TextSpan.FromBounds(declarationsStart, declarationsEnd), declarationsEnd + bodyIndent.Length, edits)
+        return new ExtractedText(selection.Span, call, new TextSpan(position, beforeCall.Length), TextSpan.FromBounds(declarationsStart, declarationsEnd), declarationsEnd + bodyIndent.Length, edits)
         {
             InsertedFunction = (home.InsertionPosition, function.ToString()),
             DeclarationsRepeatedInFunction = repeated,

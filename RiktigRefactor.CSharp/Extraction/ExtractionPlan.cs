@@ -40,6 +40,13 @@ public record ExtractionPlan(
     /// </summary>
     public IReadOnlyDictionary<ISymbol, ITypeSymbol> ReturnedTypes { get; init; } = new Dictionary<ISymbol, ITypeSymbol>(SymbolEqualityComparer.Default);
 
+    /// <summary>
+    /// How the function around the selection returns when the selection is its end and contains its own <c>return</c>, which then returns from the new function,
+    /// and the call takes its place; null when no <c>return</c> leaves the selection, or when one does that can't be extracted.
+    /// Nothing runs after the call, so <see cref="VariablesReturned"/> is empty.
+    /// </summary>
+    public TailReturn? TailReturn { get; init; }
+
     /// <summary>Uses of <c>this</c> that can't be rewritten to <c>@this</c>, such as the <c>field</c> keyword.</summary>
     public IReadOnlyList<SyntaxNode> UnrewritableThisUses { get; init; } = [];
 

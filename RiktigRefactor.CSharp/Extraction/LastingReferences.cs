@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
 /// Finds the variables that code may use through a pointer or a reference, which data flow analysis doesn't count as a use:
-/// the operands of <c>&amp;</c>, <c>ref</c> and <c>__makeref</c>, the variables passed by reference to something that can keep the reference after the call,
+/// the operands of <c>&amp;</c>, <c>ref</c> and <c>__makeref</c>, the variables passed by reference to something that can keep the reference after the call, also as the operand of a conversion or the receiver of an indexer,
 /// the variables a <c>fixed</c> statement pins, and the variables whose fixed-size buffers are read as pointers.
 /// </summary>
 public class LastingReferences(SemanticModel model, CancellationToken cancellationToken)
@@ -30,9 +30,11 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
         ArgumentSyntax argument when IsKeptByCall(argument) => [argument.Expression],
         MemberAccessExpressionSyntax access when IsReceiverKept(access) || IsFixedSizeBuffer(access) => [access.Expression],
         FixedStatementSyntax statement => statement.Declaration.Variables.Select(variable => variable.Initializer?.Value).OfType<ExpressionSyntax>(),
-        ElementAccessExpressionSyntax access when IsReceiverKeptByExtension(model.GetSymbolInfo(access, cancellationToken).Symbol) => [access.Expression],
+        CastExpressionSyntax cast when IsConversionThatCanKeepReferences(model.GetSymbolInfo(cast, cancellationToken).Symbol as IMethodSymbol) => [cast.Expression],
+        ElementAccessExpressionSyntax access when IsElementReceiverKept(access) => [access.Expression],
         IdentifierNameSyntax name when HasTypeWhoseMembersCanKeepReferences(name) => [name],
         ExpressionSyntax expression when IsOperandOfOperatorThatCanKeepReferences(expression) => [expression],
+        ExpressionSyntax expression when IsConversionThatCanKeepReferences(model.GetConversion(expression, cancellationToken).MethodSymbol) => [expression],
         ExpressionSyntax expression when IsInlineArrayUsedAsSpan(expression) => [expression],
         _ => [],
     };
@@ -50,8 +52,30 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     bool IsValueType(ExpressionSyntax expression) => model.GetTypeInfo(expression, cancellationToken).Type is { IsReferenceType: false };
 
     bool IsKeptByCall(ArgumentSyntax argument)
-        => model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter: { RefKind: not RefKind.None, ContainingSymbol: IMethodSymbol method } }
-            && (CanKeepReference(method) || MayRunUnsafeCode(method));
+        => model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter: { RefKind: not RefKind.None, ContainingSymbol: var member } }
+            && member switch
+            {
+                IMethodSymbol method => CanKeepReference(method) || MayRunUnsafeCode(method),
+                IPropertySymbol indexer => AccessorsCanKeepReferences(indexer),
+                _ => false,
+            };
+
+    bool AccessorsCanKeepReferences(IPropertySymbol property)
+        => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && (CanKeepReference(accessor) || MayRunUnsafeCode(accessor)));
+
+    /// <summary>A user-defined conversion can take its operand by <c>in</c>, with no syntax at all when it is implicit.</summary>
+    bool IsConversionThatCanKeepReferences(IMethodSymbol? conversion)
+        => conversion is { MethodKind: MethodKind.Conversion, Parameters: [{ RefKind: not RefKind.None }] }
+            && (CanKeepReference(conversion) || MayRunUnsafeCode(conversion));
+
+    /// <summary>An indexer, or the <c>Slice</c> that a range calls, gets a reference to the struct it is called on.</summary>
+    bool IsElementReceiverKept(ElementAccessExpressionSyntax access)
+    {
+        var member = model.GetOperation(access, cancellationToken) is IImplicitIndexerReferenceOperation implicitAccess
+            ? implicitAccess.IndexerSymbol
+            : model.GetSymbolInfo(access, cancellationToken).Symbol;
+        return IsReceiverKeptByExtension(member) || IsReceiverKept(member, access.Expression);
+    }
 
     /// <summary>Safe code can keep a reference only in a <c>ref struct</c>, or return it.</summary>
     static bool CanKeepReference(IMethodSymbol method)
@@ -77,13 +101,15 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
             || method.IsAbstract
             || ((method.IsVirtual || method.IsOverride) && !method.IsSealed && !method.ContainingType.IsSealed);
 
-    bool IsReceiverKept(MemberAccessExpressionSyntax access) => model.GetSymbolInfo(access, cancellationToken).Symbol switch
+    bool IsReceiverKept(MemberAccessExpressionSyntax access) => IsReceiverKept(model.GetSymbolInfo(access, cancellationToken).Symbol, access.Expression);
+
+    bool IsReceiverKept(ISymbol? accessed, ExpressionSyntax receiver) => accessed switch
     {
         IMethodSymbol { ReducedFrom: { } extension } => extension.Parameters[0].RefKind != RefKind.None && (CanKeepReference(extension) || MayRunUnsafeCode(extension)),
         { ContainingType.ExtensionParameter: not null } member => IsReceiverKeptByExtension(member),
-        IMethodSymbol method => IsUnscoped(method) || (IsValueType(access.Expression) && MayRunUnsafeCode(method)),
-        IPropertySymbol property => IsUnscoped(property) || (property.GetMethod is { } getter && IsUnscoped(getter)) || (IsValueType(access.Expression) && AccessorsMayRunUnsafeCode(property)),
-        IEventSymbol @event => IsValueType(access.Expression) && new[] { @event.AddMethod, @event.RemoveMethod }.Any(accessor => accessor is not null && MayRunUnsafeCode(accessor)),
+        IMethodSymbol method => IsUnscoped(method) || (IsValueType(receiver) && MayRunUnsafeCode(method)),
+        IPropertySymbol property => IsUnscoped(property) || (property.GetMethod is { } getter && IsUnscoped(getter)) || (IsValueType(receiver) && AccessorsMayRunUnsafeCode(property)),
+        IEventSymbol @event => IsValueType(receiver) && new[] { @event.AddMethod, @event.RemoveMethod }.Any(accessor => accessor is not null && MayRunUnsafeCode(accessor)),
         _ => false,
     };
 

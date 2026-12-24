@@ -426,7 +426,7 @@ fuzz-p1 p1_sA_0_0: accepted
 fuzz-p1 p1_sA_0_10: accepted
 fuzz-p1 p1_sA_0_11: accepted
 fuzz-p1 p1_sA_0_12: accepted
-fuzz-p1 p1_sA_0_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_0_13: accepted
 fuzz-p1 p1_sA_0_1: accepted
 fuzz-p1 p1_sA_0_2: accepted
 fuzz-p1 p1_sA_0_3: accepted
@@ -439,17 +439,17 @@ fuzz-p1 p1_sA_0_9: accepted
 fuzz-p1 p1_sA_10_10: accepted
 fuzz-p1 p1_sA_10_11: accepted
 fuzz-p1 p1_sA_10_12: accepted
-fuzz-p1 p1_sA_10_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_10_13: accepted
 fuzz-p1 p1_sA_11_11: accepted
 fuzz-p1 p1_sA_11_12: accepted
-fuzz-p1 p1_sA_11_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_11_13: accepted
 fuzz-p1 p1_sA_12_12: accepted
-fuzz-p1 p1_sA_12_13: refused, non-local-control-flow
-fuzz-p1 p1_sA_13_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_12_13: accepted
+fuzz-p1 p1_sA_13_13: accepted
 fuzz-p1 p1_sA_1_10: accepted
 fuzz-p1 p1_sA_1_11: accepted
 fuzz-p1 p1_sA_1_12: accepted
-fuzz-p1 p1_sA_1_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_1_13: accepted
 fuzz-p1 p1_sA_1_1: accepted
 fuzz-p1 p1_sA_1_2: accepted
 fuzz-p1 p1_sA_1_3: accepted
@@ -462,7 +462,7 @@ fuzz-p1 p1_sA_1_9: accepted
 fuzz-p1 p1_sA_2_10: accepted
 fuzz-p1 p1_sA_2_11: accepted
 fuzz-p1 p1_sA_2_12: accepted
-fuzz-p1 p1_sA_2_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_2_13: accepted
 fuzz-p1 p1_sA_2_2: accepted
 fuzz-p1 p1_sA_2_3: accepted
 fuzz-p1 p1_sA_2_4: accepted
@@ -474,7 +474,7 @@ fuzz-p1 p1_sA_2_9: accepted
 fuzz-p1 p1_sA_3_10: accepted
 fuzz-p1 p1_sA_3_11: accepted
 fuzz-p1 p1_sA_3_12: accepted
-fuzz-p1 p1_sA_3_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_3_13: accepted
 fuzz-p1 p1_sA_3_3: accepted
 fuzz-p1 p1_sA_3_4: accepted
 fuzz-p1 p1_sA_3_5: accepted
@@ -485,7 +485,7 @@ fuzz-p1 p1_sA_3_9: accepted
 fuzz-p1 p1_sA_4_10: accepted
 fuzz-p1 p1_sA_4_11: accepted
 fuzz-p1 p1_sA_4_12: accepted
-fuzz-p1 p1_sA_4_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_4_13: accepted
 fuzz-p1 p1_sA_4_4: accepted
 fuzz-p1 p1_sA_4_5: accepted
 fuzz-p1 p1_sA_4_6: accepted
@@ -495,7 +495,7 @@ fuzz-p1 p1_sA_4_9: accepted
 fuzz-p1 p1_sA_5_10: accepted
 fuzz-p1 p1_sA_5_11: accepted
 fuzz-p1 p1_sA_5_12: accepted
-fuzz-p1 p1_sA_5_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_5_13: accepted
 fuzz-p1 p1_sA_5_5: accepted
 fuzz-p1 p1_sA_5_6: accepted
 fuzz-p1 p1_sA_5_7: accepted
@@ -504,7 +504,7 @@ fuzz-p1 p1_sA_5_9: accepted
 fuzz-p1 p1_sA_6_10: accepted
 fuzz-p1 p1_sA_6_11: accepted
 fuzz-p1 p1_sA_6_12: accepted
-fuzz-p1 p1_sA_6_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_6_13: accepted
 fuzz-p1 p1_sA_6_6: accepted
 fuzz-p1 p1_sA_6_7: accepted
 fuzz-p1 p1_sA_6_8: accepted
@@ -512,20 +512,20 @@ fuzz-p1 p1_sA_6_9: accepted
 fuzz-p1 p1_sA_7_10: accepted
 fuzz-p1 p1_sA_7_11: accepted
 fuzz-p1 p1_sA_7_12: accepted
-fuzz-p1 p1_sA_7_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_7_13: accepted
 fuzz-p1 p1_sA_7_7: accepted
 fuzz-p1 p1_sA_7_8: accepted
 fuzz-p1 p1_sA_7_9: accepted
 fuzz-p1 p1_sA_8_10: accepted
 fuzz-p1 p1_sA_8_11: accepted
 fuzz-p1 p1_sA_8_12: accepted
-fuzz-p1 p1_sA_8_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_8_13: accepted
 fuzz-p1 p1_sA_8_8: accepted
 fuzz-p1 p1_sA_8_9: accepted
 fuzz-p1 p1_sA_9_10: accepted
 fuzz-p1 p1_sA_9_11: accepted
 fuzz-p1 p1_sA_9_12: accepted
-fuzz-p1 p1_sA_9_13: refused, non-local-control-flow
+fuzz-p1 p1_sA_9_13: accepted
 fuzz-p1 p1_sA_9_9: accepted
 fuzz-p1 p1_sB_0_0: refused, non-local-control-flow
 fuzz-p1 p1_sB_0_1: refused, non-local-control-flow
@@ -597,13 +597,13 @@ fuzz-p2 p2_sA_0_3: refused, contains-await
 fuzz-p2 p2_sA_10_10: accepted
 fuzz-p2 p2_sA_10_11: accepted
 fuzz-p2 p2_sA_10_12: accepted
-fuzz-p2 p2_sA_10_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_10_13: accepted
 fuzz-p2 p2_sA_11_11: accepted
 fuzz-p2 p2_sA_11_12: accepted
-fuzz-p2 p2_sA_11_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_11_13: accepted
 fuzz-p2 p2_sA_12_12: accepted
-fuzz-p2 p2_sA_12_13: refused, non-local-control-flow
-fuzz-p2 p2_sA_13_13: refused, non-local-control-flow
+fuzz-p2 p2_sA_12_13: accepted
+fuzz-p2 p2_sA_13_13: accepted
 fuzz-p2 p2_sA_1_1: accepted
 fuzz-p2 p2_sA_1_2: accepted
 fuzz-p2 p2_sA_1_3: refused, contains-await
@@ -707,13 +707,13 @@ fuzz-p3 p3_sA_10_13: accepted
 fuzz-p3 p3_sA_11_11: accepted
 fuzz-p3 p3_sA_11_12: accepted
 fuzz-p3 p3_sA_11_13: accepted
-fuzz-p3 p3_sA_11_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_11_14: accepted
 fuzz-p3 p3_sA_12_12: accepted
 fuzz-p3 p3_sA_12_13: accepted
-fuzz-p3 p3_sA_12_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_12_14: accepted
 fuzz-p3 p3_sA_13_13: accepted
-fuzz-p3 p3_sA_13_14: refused, non-local-control-flow
-fuzz-p3 p3_sA_14_14: refused, non-local-control-flow
+fuzz-p3 p3_sA_13_14: accepted
+fuzz-p3 p3_sA_14_14: accepted
 fuzz-p3 p3_sA_1_1: accepted
 fuzz-p3 p3_sA_1_2: accepted
 fuzz-p3 p3_sA_1_3: accepted
@@ -779,13 +779,13 @@ fuzz-p3 p3_sC_0_3: accepted
 fuzz-p3 p3_sC_1_1: accepted
 fuzz-p3 p3_sC_1_2: accepted
 fuzz-p3 p3_sC_1_3: accepted
-fuzz-p3 p3_sC_1_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_1_4: accepted
 fuzz-p3 p3_sC_2_2: accepted
 fuzz-p3 p3_sC_2_3: accepted
-fuzz-p3 p3_sC_2_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_2_4: accepted
 fuzz-p3 p3_sC_3_3: accepted
-fuzz-p3 p3_sC_3_4: refused, non-local-control-flow
-fuzz-p3 p3_sC_4_4: refused, non-local-control-flow
+fuzz-p3 p3_sC_3_4: accepted
+fuzz-p3 p3_sC_4_4: accepted
 fuzz-p3 p3_sD_0_0: accepted
 fuzz-p3 p3_sD_0_1: accepted
 fuzz-p3 p3_sD_0_2: accepted
@@ -805,13 +805,13 @@ fuzz-p3 p3_sD_3_6: accepted
 fuzz-p3 p3_sD_4_4: accepted
 fuzz-p3 p3_sD_4_5: accepted
 fuzz-p3 p3_sD_4_6: accepted
-fuzz-p3 p3_sD_4_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_4_7: accepted
 fuzz-p3 p3_sD_5_5: accepted
 fuzz-p3 p3_sD_5_6: accepted
-fuzz-p3 p3_sD_5_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_5_7: accepted
 fuzz-p3 p3_sD_6_6: accepted
-fuzz-p3 p3_sD_6_7: refused, non-local-control-flow
-fuzz-p3 p3_sD_7_7: refused, non-local-control-flow
+fuzz-p3 p3_sD_6_7: accepted
+fuzz-p3 p3_sD_7_7: accepted
 fuzz-p4 p4_e0: accepted
 fuzz-p4 p4_e1: accepted
 fuzz-p4 p4_e2: accepted
@@ -836,13 +836,13 @@ fuzz-p4 p4_sA_12_15: accepted
 fuzz-p4 p4_sA_13_13: accepted
 fuzz-p4 p4_sA_13_14: accepted
 fuzz-p4 p4_sA_13_15: accepted
-fuzz-p4 p4_sA_13_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_13_16: accepted
 fuzz-p4 p4_sA_14_14: accepted
 fuzz-p4 p4_sA_14_15: accepted
-fuzz-p4 p4_sA_14_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_14_16: accepted
 fuzz-p4 p4_sA_15_15: accepted
-fuzz-p4 p4_sA_15_16: refused, non-local-control-flow
-fuzz-p4 p4_sA_16_16: refused, non-local-control-flow
+fuzz-p4 p4_sA_15_16: accepted
+fuzz-p4 p4_sA_16_16: accepted
 fuzz-p4 p4_sA_1_1: accepted
 fuzz-p4 p4_sA_1_2: accepted
 fuzz-p4 p4_sA_1_3: accepted
@@ -920,13 +920,13 @@ fuzz-p4 p4_sC_3_6: refused, non-local-control-flow
 fuzz-p4 p4_sC_4_4: refused, unsupported-construct
 fuzz-p4 p4_sC_4_5: refused, unsupported-construct
 fuzz-p4 p4_sC_4_6: refused, unsupported-construct
-fuzz-p4 p4_sC_4_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_4_7: refused, unsupported-construct
 fuzz-p4 p4_sC_5_5: refused, unsupported-construct
 fuzz-p4 p4_sC_5_6: refused, unsupported-construct
-fuzz-p4 p4_sC_5_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_5_7: refused, unsupported-construct
 fuzz-p4 p4_sC_6_6: accepted
-fuzz-p4 p4_sC_6_7: refused, non-local-control-flow
-fuzz-p4 p4_sC_7_7: refused, non-local-control-flow
+fuzz-p4 p4_sC_6_7: accepted
+fuzz-p4 p4_sC_7_7: accepted
 method-2026-12-22b-cae-trivia a: accepted
 method-2026-12-22b-cae-trivia b: accepted
 method-2026-12-22b-cae-trivia c: accepted
@@ -1253,7 +1253,7 @@ method-2026-12-22b-gen-asynclinq g297: accepted
 method-2026-12-22b-gen-asynclinq g298: accepted
 method-2026-12-22b-gen-asynclinq g299: accepted
 method-2026-12-22b-gen-asynclinq g29: refused, contains-await
-method-2026-12-22b-gen-asynclinq g2: refused, non-local-control-flow
+method-2026-12-22b-gen-asynclinq g2: accepted
 method-2026-12-22b-gen-asynclinq g300: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g301: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g302: refused, selection-is-variable
@@ -1264,7 +1264,7 @@ method-2026-12-22b-gen-asynclinq g306: refused, contains-await
 method-2026-12-22b-gen-asynclinq g307: refused, contains-await
 method-2026-12-22b-gen-asynclinq g308: refused, contains-await
 method-2026-12-22b-gen-asynclinq g309: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g30: refused, non-local-control-flow
+method-2026-12-22b-gen-asynclinq g30: accepted
 method-2026-12-22b-gen-asynclinq g310: accepted
 method-2026-12-22b-gen-asynclinq g311: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g312: accepted
@@ -1338,7 +1338,7 @@ method-2026-12-22b-gen-asynclinq g373: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g37: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g38: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g39: accepted
-method-2026-12-22b-gen-asynclinq g3: refused, non-local-control-flow
+method-2026-12-22b-gen-asynclinq g3: accepted
 method-2026-12-22b-gen-asynclinq g40: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g41: accepted
 method-2026-12-22b-gen-asynclinq g42: refused, invalid-selection
@@ -1693,8 +1693,8 @@ method-2026-12-22b-gen-collections g49: refused, invalid-selection
 method-2026-12-22b-gen-collections g4: accepted
 method-2026-12-22b-gen-collections g50: refused, selection-is-variable
 method-2026-12-22b-gen-collections g51: accepted
-method-2026-12-22b-gen-collections g52: refused, non-local-control-flow
-method-2026-12-22b-gen-collections g53: refused, non-local-control-flow
+method-2026-12-22b-gen-collections g52: accepted
+method-2026-12-22b-gen-collections g53: accepted
 method-2026-12-22b-gen-collections g54: accepted
 method-2026-12-22b-gen-collections g55: refused, invalid-selection
 method-2026-12-22b-gen-collections g56: refused, invalid-selection
@@ -1707,10 +1707,10 @@ method-2026-12-22b-gen-collections g61: refused, invalid-selection
 method-2026-12-22b-gen-collections g62: refused, selection-is-variable
 method-2026-12-22b-gen-collections g63: accepted
 method-2026-12-22b-gen-collections g64: refused, invalid-selection
-method-2026-12-22b-gen-collections g65: refused, non-local-control-flow
+method-2026-12-22b-gen-collections g65: refused, ref-or-pointer-across-boundary
 method-2026-12-22b-gen-collections g66: refused, ref-or-pointer-across-boundary
-method-2026-12-22b-gen-collections g67: refused, non-local-control-flow
-method-2026-12-22b-gen-collections g68: refused, non-local-control-flow
+method-2026-12-22b-gen-collections g67: refused, ref-or-pointer-across-boundary
+method-2026-12-22b-gen-collections g68: accepted
 method-2026-12-22b-gen-collections g69: refused, invalid-selection
 method-2026-12-22b-gen-collections g6: accepted
 method-2026-12-22b-gen-collections g70: refused, selection-is-variable
@@ -1845,7 +1845,7 @@ method-2026-12-22b-gen-cs14 g186: accepted
 method-2026-12-22b-gen-cs14 g187: refused, selection-is-variable
 method-2026-12-22b-gen-cs14 g188: accepted
 method-2026-12-22b-gen-cs14 g189: refused, invalid-selection
-method-2026-12-22b-gen-cs14 g18: refused, non-local-control-flow
+method-2026-12-22b-gen-cs14 g18: refused, uses-local-declaration
 method-2026-12-22b-gen-cs14 g190: accepted
 method-2026-12-22b-gen-cs14 g191: refused, selection-is-variable
 method-2026-12-22b-gen-cs14 g192: accepted
@@ -1856,7 +1856,7 @@ method-2026-12-22b-gen-cs14 g196: refused, invalid-selection
 method-2026-12-22b-gen-cs14 g197: accepted
 method-2026-12-22b-gen-cs14 g198: refused, invalid-selection
 method-2026-12-22b-gen-cs14 g199: refused, selection-is-variable
-method-2026-12-22b-gen-cs14 g19: refused, non-local-control-flow
+method-2026-12-22b-gen-cs14 g19: refused, uses-local-declaration
 method-2026-12-22b-gen-cs14 g1: accepted
 method-2026-12-22b-gen-cs14 g200: accepted
 method-2026-12-22b-gen-cs14 g201: accepted
@@ -1938,9 +1938,9 @@ method-2026-12-22b-gen-cs14 g65: refused, unsupported-place
 method-2026-12-22b-gen-cs14 g66: refused, unsupported-place
 method-2026-12-22b-gen-cs14 g67: refused, unsupported-place
 method-2026-12-22b-gen-cs14 g68: accepted
-method-2026-12-22b-gen-cs14 g69: refused, non-local-control-flow
+method-2026-12-22b-gen-cs14 g69: accepted
 method-2026-12-22b-gen-cs14 g6: refused, uses-local-declaration
-method-2026-12-22b-gen-cs14 g70: refused, non-local-control-flow
+method-2026-12-22b-gen-cs14 g70: accepted
 method-2026-12-22b-gen-cs14 g71: accepted
 method-2026-12-22b-gen-cs14 g72: refused, invalid-selection
 method-2026-12-22b-gen-cs14 g73: refused, invalid-selection
@@ -2278,7 +2278,7 @@ method-2026-12-22b-gen-exceptions g106: accepted
 method-2026-12-22b-gen-exceptions g107: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g108: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g109: accepted
-method-2026-12-22b-gen-exceptions g10: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g10: accepted
 method-2026-12-22b-gen-exceptions g110: refused, invalid-selection
 method-2026-12-22b-gen-exceptions g111: refused, invalid-selection
 method-2026-12-22b-gen-exceptions g112: accepted
@@ -2366,7 +2366,7 @@ method-2026-12-22b-gen-exceptions g186: accepted
 method-2026-12-22b-gen-exceptions g187: accepted
 method-2026-12-22b-gen-exceptions g188: accepted
 method-2026-12-22b-gen-exceptions g189: refused, writes-lost-on-exception
-method-2026-12-22b-gen-exceptions g18: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g18: accepted
 method-2026-12-22b-gen-exceptions g190: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g191: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g192: refused, writes-lost-on-exception
@@ -2377,7 +2377,7 @@ method-2026-12-22b-gen-exceptions g196: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g197: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g198: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g199: accepted
-method-2026-12-22b-gen-exceptions g19: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g19: accepted
 method-2026-12-22b-gen-exceptions g1: refused, unsupported-place
 method-2026-12-22b-gen-exceptions g200: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g201: refused, invalid-selection
@@ -2447,8 +2447,8 @@ method-2026-12-22b-gen-exceptions g259: refused, invalid-selection
 method-2026-12-22b-gen-exceptions g25: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g260: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g26: accepted
-method-2026-12-22b-gen-exceptions g27: refused, non-local-control-flow
-method-2026-12-22b-gen-exceptions g28: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g27: accepted
+method-2026-12-22b-gen-exceptions g28: accepted
 method-2026-12-22b-gen-exceptions g29: accepted
 method-2026-12-22b-gen-exceptions g2: refused, unsupported-place
 method-2026-12-22b-gen-exceptions g30: refused, invalid-selection
@@ -2457,10 +2457,10 @@ method-2026-12-22b-gen-exceptions g32: accepted
 method-2026-12-22b-gen-exceptions g33: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g34: accepted
 method-2026-12-22b-gen-exceptions g35: accepted
-method-2026-12-22b-gen-exceptions g36: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g36: accepted
 method-2026-12-22b-gen-exceptions g37: accepted
-method-2026-12-22b-gen-exceptions g38: refused, non-local-control-flow
-method-2026-12-22b-gen-exceptions g39: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g38: accepted
+method-2026-12-22b-gen-exceptions g39: accepted
 method-2026-12-22b-gen-exceptions g3: refused, unsupported-place
 method-2026-12-22b-gen-exceptions g40: refused, writes-lost-on-exception
 method-2026-12-22b-gen-exceptions g41: refused, writes-lost-on-exception
@@ -2527,7 +2527,7 @@ method-2026-12-22b-gen-exceptions g96: refused, selection-is-variable
 method-2026-12-22b-gen-exceptions g97: refused, invalid-selection
 method-2026-12-22b-gen-exceptions g98: accepted
 method-2026-12-22b-gen-exceptions g99: accepted
-method-2026-12-22b-gen-exceptions g9: refused, non-local-control-flow
+method-2026-12-22b-gen-exceptions g9: accepted
 method-2026-12-22b-gen-flow g0: refused, unsupported-place
 method-2026-12-22b-gen-flow g100: accepted
 method-2026-12-22b-gen-flow g101: accepted
@@ -2750,7 +2750,7 @@ method-2026-12-22b-gen-flow g297: refused, arithmetic-context
 method-2026-12-22b-gen-flow g298: refused, unsupported-construct
 method-2026-12-22b-gen-flow g299: refused, unsupported-construct
 method-2026-12-22b-gen-flow g29: refused, non-local-control-flow
-method-2026-12-22b-gen-flow g2: refused, non-local-control-flow
+method-2026-12-22b-gen-flow g2: accepted
 method-2026-12-22b-gen-flow g300: refused, arithmetic-context
 method-2026-12-22b-gen-flow g301: refused, selection-is-variable
 method-2026-12-22b-gen-flow g302: refused, arithmetic-context
@@ -2770,7 +2770,7 @@ method-2026-12-22b-gen-flow g36: refused, invalid-selection
 method-2026-12-22b-gen-flow g37: refused, selection-is-variable
 method-2026-12-22b-gen-flow g38: accepted
 method-2026-12-22b-gen-flow g39: accepted
-method-2026-12-22b-gen-flow g3: refused, non-local-control-flow
+method-2026-12-22b-gen-flow g3: accepted
 method-2026-12-22b-gen-flow g40: refused, selection-is-variable
 method-2026-12-22b-gen-flow g41: refused, non-local-control-flow
 method-2026-12-22b-gen-flow g42: refused, non-local-control-flow
@@ -2849,8 +2849,8 @@ method-2026-12-22b-gen-generics g107: refused, invalid-selection
 method-2026-12-22b-gen-generics g108: refused, unsupported-place
 method-2026-12-22b-gen-generics g109: accepted
 method-2026-12-22b-gen-generics g10: refused, selection-is-variable
-method-2026-12-22b-gen-generics g110: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g111: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g110: accepted
+method-2026-12-22b-gen-generics g111: refused, struct-mutation-possible
 method-2026-12-22b-gen-generics g112: accepted
 method-2026-12-22b-gen-generics g113: refused, invalid-selection
 method-2026-12-22b-gen-generics g114: refused, invalid-selection
@@ -2900,8 +2900,8 @@ method-2026-12-22b-gen-generics g153: refused, unsupported-place
 method-2026-12-22b-gen-generics g154: refused, selection-is-variable
 method-2026-12-22b-gen-generics g155: refused, unsupported-place
 method-2026-12-22b-gen-generics g156: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g157: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g158: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g157: accepted
+method-2026-12-22b-gen-generics g158: accepted
 method-2026-12-22b-gen-generics g159: refused, invalid-selection
 method-2026-12-22b-gen-generics g15: refused, would-introduce-errors
 method-2026-12-22b-gen-generics g160: refused, selection-is-variable
@@ -3125,7 +3125,7 @@ method-2026-12-22b-gen-generics g356: accepted
 method-2026-12-22b-gen-generics g357: accepted
 method-2026-12-22b-gen-generics g358: accepted
 method-2026-12-22b-gen-generics g359: refused, selection-is-variable
-method-2026-12-22b-gen-generics g35: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g35: accepted
 method-2026-12-22b-gen-generics g360: refused, selection-is-variable
 method-2026-12-22b-gen-generics g361: accepted
 method-2026-12-22b-gen-generics g362: refused, invalid-selection
@@ -3147,7 +3147,7 @@ method-2026-12-22b-gen-generics g376: refused, selection-is-variable
 method-2026-12-22b-gen-generics g377: refused, selection-is-variable
 method-2026-12-22b-gen-generics g378: accepted
 method-2026-12-22b-gen-generics g379: refused, invalid-selection
-method-2026-12-22b-gen-generics g37: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g37: accepted
 method-2026-12-22b-gen-generics g380: refused, selection-is-variable
 method-2026-12-22b-gen-generics g381: accepted
 method-2026-12-22b-gen-generics g382: refused, selection-is-variable
@@ -3158,7 +3158,7 @@ method-2026-12-22b-gen-generics g386: refused, selection-is-variable
 method-2026-12-22b-gen-generics g387: refused, selection-is-variable
 method-2026-12-22b-gen-generics g388: accepted
 method-2026-12-22b-gen-generics g389: refused, invalid-selection
-method-2026-12-22b-gen-generics g38: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g38: accepted
 method-2026-12-22b-gen-generics g390: accepted
 method-2026-12-22b-gen-generics g391: refused, selection-is-variable
 method-2026-12-22b-gen-generics g392: refused, selection-is-variable
@@ -3176,8 +3176,8 @@ method-2026-12-22b-gen-generics g48: refused, selection-is-variable
 method-2026-12-22b-gen-generics g49: refused, unsupported-place
 method-2026-12-22b-gen-generics g4: accepted
 method-2026-12-22b-gen-generics g50: accepted
-method-2026-12-22b-gen-generics g51: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g52: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g51: accepted
+method-2026-12-22b-gen-generics g52: accepted
 method-2026-12-22b-gen-generics g53: refused, invalid-selection
 method-2026-12-22b-gen-generics g54: refused, selection-is-variable
 method-2026-12-22b-gen-generics g55: accepted
@@ -3191,10 +3191,10 @@ method-2026-12-22b-gen-generics g61: refused, selection-is-variable
 method-2026-12-22b-gen-generics g62: refused, selection-is-variable
 method-2026-12-22b-gen-generics g63: accepted
 method-2026-12-22b-gen-generics g64: refused, invalid-selection
-method-2026-12-22b-gen-generics g65: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g65: accepted
 method-2026-12-22b-gen-generics g66: accepted
-method-2026-12-22b-gen-generics g67: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g68: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g67: accepted
+method-2026-12-22b-gen-generics g68: accepted
 method-2026-12-22b-gen-generics g69: accepted
 method-2026-12-22b-gen-generics g6: refused, would-introduce-errors
 method-2026-12-22b-gen-generics g70: refused, invalid-selection
@@ -3206,9 +3206,9 @@ method-2026-12-22b-gen-generics g75: refused, selection-is-variable
 method-2026-12-22b-gen-generics g76: refused, selection-is-variable
 method-2026-12-22b-gen-generics g77: refused, selection-is-variable
 method-2026-12-22b-gen-generics g78: accepted
-method-2026-12-22b-gen-generics g79: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g79: accepted
 method-2026-12-22b-gen-generics g7: refused, selection-is-variable
-method-2026-12-22b-gen-generics g80: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g80: accepted
 method-2026-12-22b-gen-generics g81: accepted
 method-2026-12-22b-gen-generics g82: refused, invalid-selection
 method-2026-12-22b-gen-generics g83: refused, invalid-selection
@@ -3220,10 +3220,10 @@ method-2026-12-22b-gen-generics g88: refused, unsupported-place
 method-2026-12-22b-gen-generics g89: accepted
 method-2026-12-22b-gen-generics g8: refused, selection-is-variable
 method-2026-12-22b-gen-generics g90: refused, invalid-selection
-method-2026-12-22b-gen-generics g91: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g91: accepted
 method-2026-12-22b-gen-generics g92: accepted
-method-2026-12-22b-gen-generics g93: refused, non-local-control-flow
-method-2026-12-22b-gen-generics g94: refused, non-local-control-flow
+method-2026-12-22b-gen-generics g93: accepted
+method-2026-12-22b-gen-generics g94: accepted
 method-2026-12-22b-gen-generics g95: accepted
 method-2026-12-22b-gen-generics g96: refused, invalid-selection
 method-2026-12-22b-gen-generics g97: refused, invalid-selection
@@ -3456,8 +3456,8 @@ method-2026-12-22b-gen-members g2: refused, unsupported-place
 method-2026-12-22b-gen-members g300: refused, selection-is-variable
 method-2026-12-22b-gen-members g301: accepted
 method-2026-12-22b-gen-members g302: refused, invalid-selection
-method-2026-12-22b-gen-members g30: refused, non-local-control-flow
-method-2026-12-22b-gen-members g31: refused, non-local-control-flow
+method-2026-12-22b-gen-members g30: accepted
+method-2026-12-22b-gen-members g31: accepted
 method-2026-12-22b-gen-members g32: accepted
 method-2026-12-22b-gen-members g33: refused, invalid-selection
 method-2026-12-22b-gen-members g34: refused, invalid-selection
@@ -3476,9 +3476,9 @@ method-2026-12-22b-gen-members g45: accepted
 method-2026-12-22b-gen-members g46: accepted
 method-2026-12-22b-gen-members g47: refused, selection-is-variable
 method-2026-12-22b-gen-members g48: accepted
-method-2026-12-22b-gen-members g49: refused, non-local-control-flow
+method-2026-12-22b-gen-members g49: accepted
 method-2026-12-22b-gen-members g4: refused, selection-is-variable
-method-2026-12-22b-gen-members g50: refused, non-local-control-flow
+method-2026-12-22b-gen-members g50: accepted
 method-2026-12-22b-gen-members g51: accepted
 method-2026-12-22b-gen-members g52: refused, selection-is-variable
 method-2026-12-22b-gen-members g53: refused, target-typed-expression
@@ -3499,7 +3499,7 @@ method-2026-12-22b-gen-members g66: refused, assigns-readonly-member
 method-2026-12-22b-gen-members g67: refused, assigns-readonly-member
 method-2026-12-22b-gen-members g68: accepted
 method-2026-12-22b-gen-members g69: refused, assigns-readonly-member
-method-2026-12-22b-gen-members g6: refused, non-local-control-flow
+method-2026-12-22b-gen-members g6: accepted
 method-2026-12-22b-gen-members g70: refused, selection-is-variable
 method-2026-12-22b-gen-members g71: refused, selection-is-variable
 method-2026-12-22b-gen-members g72: refused, selection-is-variable
@@ -3510,7 +3510,7 @@ method-2026-12-22b-gen-members g76: accepted
 method-2026-12-22b-gen-members g77: refused, selection-is-variable
 method-2026-12-22b-gen-members g78: accepted
 method-2026-12-22b-gen-members g79: accepted
-method-2026-12-22b-gen-members g7: refused, non-local-control-flow
+method-2026-12-22b-gen-members g7: accepted
 method-2026-12-22b-gen-members g80: accepted
 method-2026-12-22b-gen-members g81: accepted
 method-2026-12-22b-gen-members g82: accepted
@@ -3524,10 +3524,10 @@ method-2026-12-22b-gen-members g89: accepted
 method-2026-12-22b-gen-members g8: accepted
 method-2026-12-22b-gen-members g90: accepted
 method-2026-12-22b-gen-members g91: accepted
-method-2026-12-22b-gen-members g92: refused, non-local-control-flow
+method-2026-12-22b-gen-members g92: accepted
 method-2026-12-22b-gen-members g93: accepted
-method-2026-12-22b-gen-members g94: refused, non-local-control-flow
-method-2026-12-22b-gen-members g95: refused, non-local-control-flow
+method-2026-12-22b-gen-members g94: accepted
+method-2026-12-22b-gen-members g95: accepted
 method-2026-12-22b-gen-members g96: accepted
 method-2026-12-22b-gen-members g97: refused, invalid-selection
 method-2026-12-22b-gen-members g98: refused, selection-is-variable
@@ -3535,8 +3535,8 @@ method-2026-12-22b-gen-members g99: accepted
 method-2026-12-22b-gen-members g9: refused, invalid-selection
 method-2026-12-22b-gen-operators g0: refused, unsupported-place
 method-2026-12-22b-gen-operators g100: accepted
-method-2026-12-22b-gen-operators g101: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g102: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g101: accepted
+method-2026-12-22b-gen-operators g102: accepted
 method-2026-12-22b-gen-operators g103: accepted
 method-2026-12-22b-gen-operators g104: refused, invalid-selection
 method-2026-12-22b-gen-operators g105: refused, invalid-selection
@@ -3547,8 +3547,8 @@ method-2026-12-22b-gen-operators g109: refused, selection-is-variable
 method-2026-12-22b-gen-operators g10: refused, invalid-selection
 method-2026-12-22b-gen-operators g110: refused, unsupported-place
 method-2026-12-22b-gen-operators g111: accepted
-method-2026-12-22b-gen-operators g112: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g113: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g112: accepted
+method-2026-12-22b-gen-operators g113: accepted
 method-2026-12-22b-gen-operators g114: accepted
 method-2026-12-22b-gen-operators g115: refused, invalid-selection
 method-2026-12-22b-gen-operators g116: refused, invalid-selection
@@ -3558,8 +3558,8 @@ method-2026-12-22b-gen-operators g119: accepted
 method-2026-12-22b-gen-operators g11: refused, invalid-selection
 method-2026-12-22b-gen-operators g120: refused, selection-is-variable
 method-2026-12-22b-gen-operators g121: accepted
-method-2026-12-22b-gen-operators g122: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g123: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g122: accepted
+method-2026-12-22b-gen-operators g123: accepted
 method-2026-12-22b-gen-operators g124: accepted
 method-2026-12-22b-gen-operators g125: refused, invalid-selection
 method-2026-12-22b-gen-operators g126: refused, invalid-selection
@@ -3567,8 +3567,8 @@ method-2026-12-22b-gen-operators g127: refused, selection-is-variable
 method-2026-12-22b-gen-operators g128: refused, selection-is-variable
 method-2026-12-22b-gen-operators g129: accepted
 method-2026-12-22b-gen-operators g12: accepted
-method-2026-12-22b-gen-operators g130: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g131: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g130: accepted
+method-2026-12-22b-gen-operators g131: accepted
 method-2026-12-22b-gen-operators g132: accepted
 method-2026-12-22b-gen-operators g133: refused, invalid-selection
 method-2026-12-22b-gen-operators g134: refused, invalid-selection
@@ -3579,8 +3579,8 @@ method-2026-12-22b-gen-operators g138: refused, selection-is-variable
 method-2026-12-22b-gen-operators g139: refused, selection-is-variable
 method-2026-12-22b-gen-operators g13: refused, selection-is-variable
 method-2026-12-22b-gen-operators g140: accepted
-method-2026-12-22b-gen-operators g141: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g142: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g141: accepted
+method-2026-12-22b-gen-operators g142: accepted
 method-2026-12-22b-gen-operators g143: accepted
 method-2026-12-22b-gen-operators g144: refused, invalid-selection
 method-2026-12-22b-gen-operators g145: refused, invalid-selection
@@ -3607,8 +3607,8 @@ method-2026-12-22b-gen-operators g163: refused, selection-is-variable
 method-2026-12-22b-gen-operators g164: refused, selection-is-variable
 method-2026-12-22b-gen-operators g165: refused, unsupported-place
 method-2026-12-22b-gen-operators g166: accepted
-method-2026-12-22b-gen-operators g167: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g168: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g167: accepted
+method-2026-12-22b-gen-operators g168: accepted
 method-2026-12-22b-gen-operators g169: accepted
 method-2026-12-22b-gen-operators g16: refused, selection-is-variable
 method-2026-12-22b-gen-operators g170: refused, invalid-selection
@@ -3643,7 +3643,7 @@ method-2026-12-22b-gen-operators g196: accepted
 method-2026-12-22b-gen-operators g197: accepted
 method-2026-12-22b-gen-operators g198: accepted
 method-2026-12-22b-gen-operators g199: accepted
-method-2026-12-22b-gen-operators g19: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g19: accepted
 method-2026-12-22b-gen-operators g1: accepted
 method-2026-12-22b-gen-operators g200: accepted
 method-2026-12-22b-gen-operators g201: accepted
@@ -3655,7 +3655,7 @@ method-2026-12-22b-gen-operators g206: accepted
 method-2026-12-22b-gen-operators g207: accepted
 method-2026-12-22b-gen-operators g208: accepted
 method-2026-12-22b-gen-operators g209: accepted
-method-2026-12-22b-gen-operators g20: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g20: accepted
 method-2026-12-22b-gen-operators g210: accepted
 method-2026-12-22b-gen-operators g211: accepted
 method-2026-12-22b-gen-operators g212: accepted
@@ -3788,7 +3788,7 @@ method-2026-12-22b-gen-operators g326: accepted
 method-2026-12-22b-gen-operators g327: refused, selection-is-variable
 method-2026-12-22b-gen-operators g328: accepted
 method-2026-12-22b-gen-operators g329: refused, selection-is-variable
-method-2026-12-22b-gen-operators g32: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g32: accepted
 method-2026-12-22b-gen-operators g330: refused, selection-is-variable
 method-2026-12-22b-gen-operators g331: accepted
 method-2026-12-22b-gen-operators g332: accepted
@@ -3799,7 +3799,7 @@ method-2026-12-22b-gen-operators g336: accepted
 method-2026-12-22b-gen-operators g337: refused, invalid-selection
 method-2026-12-22b-gen-operators g338: accepted
 method-2026-12-22b-gen-operators g339: accepted
-method-2026-12-22b-gen-operators g33: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g33: accepted
 method-2026-12-22b-gen-operators g340: accepted
 method-2026-12-22b-gen-operators g341: accepted
 method-2026-12-22b-gen-operators g342: accepted
@@ -3888,8 +3888,8 @@ method-2026-12-22b-gen-operators g43: refused, selection-is-variable
 method-2026-12-22b-gen-operators g44: refused, selection-is-variable
 method-2026-12-22b-gen-operators g45: refused, unsupported-place
 method-2026-12-22b-gen-operators g46: accepted
-method-2026-12-22b-gen-operators g47: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g48: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g47: accepted
+method-2026-12-22b-gen-operators g48: accepted
 method-2026-12-22b-gen-operators g49: accepted
 method-2026-12-22b-gen-operators g4: refused, selection-is-variable
 method-2026-12-22b-gen-operators g50: refused, invalid-selection
@@ -3905,8 +3905,8 @@ method-2026-12-22b-gen-operators g59: refused, selection-is-variable
 method-2026-12-22b-gen-operators g5: refused, selection-is-variable
 method-2026-12-22b-gen-operators g60: refused, unsupported-place
 method-2026-12-22b-gen-operators g61: accepted
-method-2026-12-22b-gen-operators g62: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g63: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g62: accepted
+method-2026-12-22b-gen-operators g63: accepted
 method-2026-12-22b-gen-operators g64: accepted
 method-2026-12-22b-gen-operators g65: refused, invalid-selection
 method-2026-12-22b-gen-operators g66: refused, invalid-selection
@@ -3918,13 +3918,13 @@ method-2026-12-22b-gen-operators g70: refused, selection-is-variable
 method-2026-12-22b-gen-operators g71: refused, selection-is-variable
 method-2026-12-22b-gen-operators g72: refused, unsupported-place
 method-2026-12-22b-gen-operators g73: accepted
-method-2026-12-22b-gen-operators g74: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g75: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g74: accepted
+method-2026-12-22b-gen-operators g75: accepted
 method-2026-12-22b-gen-operators g76: accepted
 method-2026-12-22b-gen-operators g77: refused, invalid-selection
 method-2026-12-22b-gen-operators g78: refused, invalid-selection
 method-2026-12-22b-gen-operators g79: accepted
-method-2026-12-22b-gen-operators g7: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g7: accepted
 method-2026-12-22b-gen-operators g80: refused, unsupported-construct
 method-2026-12-22b-gen-operators g81: refused, arithmetic-context
 method-2026-12-22b-gen-operators g82: refused, selection-is-variable
@@ -3933,9 +3933,9 @@ method-2026-12-22b-gen-operators g84: refused, selection-is-variable
 method-2026-12-22b-gen-operators g85: refused, selection-is-variable
 method-2026-12-22b-gen-operators g86: refused, unsupported-place
 method-2026-12-22b-gen-operators g87: accepted
-method-2026-12-22b-gen-operators g88: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g89: refused, non-local-control-flow
-method-2026-12-22b-gen-operators g8: refused, non-local-control-flow
+method-2026-12-22b-gen-operators g88: accepted
+method-2026-12-22b-gen-operators g89: accepted
+method-2026-12-22b-gen-operators g8: accepted
 method-2026-12-22b-gen-operators g90: accepted
 method-2026-12-22b-gen-operators g91: refused, invalid-selection
 method-2026-12-22b-gen-operators g92: refused, invalid-selection
@@ -3958,7 +3958,7 @@ method-2026-12-22b-gen-patterns g106: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g107: accepted
 method-2026-12-22b-gen-patterns g108: accepted
 method-2026-12-22b-gen-patterns g109: refused, invalid-selection
-method-2026-12-22b-gen-patterns g10: refused, non-local-control-flow
+method-2026-12-22b-gen-patterns g10: accepted
 method-2026-12-22b-gen-patterns g110: refused, invalid-selection
 method-2026-12-22b-gen-patterns g111: accepted
 method-2026-12-22b-gen-patterns g112: accepted
@@ -4065,7 +4065,7 @@ method-2026-12-22b-gen-patterns g26: refused, invalid-selection
 method-2026-12-22b-gen-patterns g27: refused, invalid-selection
 method-2026-12-22b-gen-patterns g28: refused, invalid-selection
 method-2026-12-22b-gen-patterns g29: accepted
-method-2026-12-22b-gen-patterns g2: refused, non-local-control-flow
+method-2026-12-22b-gen-patterns g2: accepted
 method-2026-12-22b-gen-patterns g30: accepted
 method-2026-12-22b-gen-patterns g31: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g32: accepted
@@ -4076,7 +4076,7 @@ method-2026-12-22b-gen-patterns g36: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g37: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g38: accepted
 method-2026-12-22b-gen-patterns g39: accepted
-method-2026-12-22b-gen-patterns g3: refused, non-local-control-flow
+method-2026-12-22b-gen-patterns g3: accepted
 method-2026-12-22b-gen-patterns g40: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g41: refused, invalid-selection
 method-2026-12-22b-gen-patterns g42: refused, selection-is-variable
@@ -4142,7 +4142,7 @@ method-2026-12-22b-gen-patterns g96: refused, selection-is-variable
 method-2026-12-22b-gen-patterns g97: accepted
 method-2026-12-22b-gen-patterns g98: accepted
 method-2026-12-22b-gen-patterns g99: refused, invalid-selection
-method-2026-12-22b-gen-patterns g9: refused, non-local-control-flow
+method-2026-12-22b-gen-patterns g9: accepted
 method-2026-12-22b-gen-places g0: refused, unsupported-place
 method-2026-12-22b-gen-places g100: accepted
 method-2026-12-22b-gen-places g101: refused, invalid-selection
@@ -4156,8 +4156,8 @@ method-2026-12-22b-gen-places g108: refused, invalid-selection
 method-2026-12-22b-gen-places g109: refused, unsupported-place
 method-2026-12-22b-gen-places g10: refused, unsupported-place
 method-2026-12-22b-gen-places g110: accepted
-method-2026-12-22b-gen-places g111: refused, non-local-control-flow
-method-2026-12-22b-gen-places g112: refused, non-local-control-flow
+method-2026-12-22b-gen-places g111: accepted
+method-2026-12-22b-gen-places g112: accepted
 method-2026-12-22b-gen-places g113: accepted
 method-2026-12-22b-gen-places g114: refused, selection-is-variable
 method-2026-12-22b-gen-places g115: refused, selection-is-variable
@@ -4185,11 +4185,11 @@ method-2026-12-22b-gen-places g134: refused, invalid-selection
 method-2026-12-22b-gen-places g135: refused, unsupported-place
 method-2026-12-22b-gen-places g136: refused, declaration-escapes
 method-2026-12-22b-gen-places g137: refused, declaration-escapes
-method-2026-12-22b-gen-places g138: refused, non-local-control-flow
+method-2026-12-22b-gen-places g138: refused, captured-variable
 method-2026-12-22b-gen-places g139: refused, captured-variable
 method-2026-12-22b-gen-places g13: refused, unsupported-place
-method-2026-12-22b-gen-places g140: refused, non-local-control-flow
-method-2026-12-22b-gen-places g141: refused, non-local-control-flow
+method-2026-12-22b-gen-places g140: refused, captured-variable
+method-2026-12-22b-gen-places g141: refused, unsupported-attribute-or-modifier
 method-2026-12-22b-gen-places g142: refused, target-typed-expression
 method-2026-12-22b-gen-places g143: refused, unsupported-place
 method-2026-12-22b-gen-places g144: refused, unsupported-place
@@ -4202,8 +4202,8 @@ method-2026-12-22b-gen-places g14: accepted
 method-2026-12-22b-gen-places g150: refused, invalid-selection
 method-2026-12-22b-gen-places g151: refused, selection-is-variable
 method-2026-12-22b-gen-places g152: accepted
-method-2026-12-22b-gen-places g153: refused, non-local-control-flow
-method-2026-12-22b-gen-places g154: refused, non-local-control-flow
+method-2026-12-22b-gen-places g153: accepted
+method-2026-12-22b-gen-places g154: accepted
 method-2026-12-22b-gen-places g155: accepted
 method-2026-12-22b-gen-places g156: refused, invalid-selection
 method-2026-12-22b-gen-places g157: refused, invalid-selection
@@ -4656,7 +4656,7 @@ method-2026-12-22b-gen-strings g186: refused, type-not-nameable
 method-2026-12-22b-gen-strings g187: refused, invalid-selection
 method-2026-12-22b-gen-strings g188: refused, selection-is-variable
 method-2026-12-22b-gen-strings g189: refused, type-not-nameable
-method-2026-12-22b-gen-strings g18: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g18: accepted
 method-2026-12-22b-gen-strings g190: refused, invalid-selection
 method-2026-12-22b-gen-strings g191: refused, selection-is-variable
 method-2026-12-22b-gen-strings g192: accepted
@@ -4667,7 +4667,7 @@ method-2026-12-22b-gen-strings g196: refused, selection-is-variable
 method-2026-12-22b-gen-strings g197: refused, selection-is-variable
 method-2026-12-22b-gen-strings g198: accepted
 method-2026-12-22b-gen-strings g199: refused, invalid-selection
-method-2026-12-22b-gen-strings g19: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g19: accepted
 method-2026-12-22b-gen-strings g1: refused, unsupported-place
 method-2026-12-22b-gen-strings g200: refused, selection-is-variable
 method-2026-12-22b-gen-strings g201: refused, selection-is-variable
@@ -4723,7 +4723,7 @@ method-2026-12-22b-gen-strings g246: accepted
 method-2026-12-22b-gen-strings g247: accepted
 method-2026-12-22b-gen-strings g248: accepted
 method-2026-12-22b-gen-strings g249: refused, invalid-selection
-method-2026-12-22b-gen-strings g24: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g24: accepted
 method-2026-12-22b-gen-strings g250: accepted
 method-2026-12-22b-gen-strings g251: refused, invalid-selection
 method-2026-12-22b-gen-strings g252: refused, invalid-selection
@@ -4734,7 +4734,7 @@ method-2026-12-22b-gen-strings g256: accepted
 method-2026-12-22b-gen-strings g257: accepted
 method-2026-12-22b-gen-strings g258: refused, selection-is-variable
 method-2026-12-22b-gen-strings g259: refused, invalid-selection
-method-2026-12-22b-gen-strings g25: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g25: accepted
 method-2026-12-22b-gen-strings g260: refused, unsupported-construct
 method-2026-12-22b-gen-strings g261: refused, selection-is-variable
 method-2026-12-22b-gen-strings g262: refused, invalid-selection
@@ -4812,14 +4812,14 @@ method-2026-12-22b-gen-strings g326: refused, invalid-selection
 method-2026-12-22b-gen-strings g327: refused, invalid-selection
 method-2026-12-22b-gen-strings g328: refused, invalid-selection
 method-2026-12-22b-gen-strings g32: accepted
-method-2026-12-22b-gen-strings g33: refused, non-local-control-flow
-method-2026-12-22b-gen-strings g34: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g33: accepted
+method-2026-12-22b-gen-strings g34: accepted
 method-2026-12-22b-gen-strings g35: accepted
 method-2026-12-22b-gen-strings g36: refused, invalid-selection
 method-2026-12-22b-gen-strings g37: refused, invalid-selection
 method-2026-12-22b-gen-strings g38: accepted
 method-2026-12-22b-gen-strings g39: refused, selection-is-variable
-method-2026-12-22b-gen-strings g3: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g3: accepted
 method-2026-12-22b-gen-strings g40: accepted
 method-2026-12-22b-gen-strings g41: refused, invalid-selection
 method-2026-12-22b-gen-strings g42: refused, selection-is-variable
@@ -4830,7 +4830,7 @@ method-2026-12-22b-gen-strings g46: accepted
 method-2026-12-22b-gen-strings g47: accepted
 method-2026-12-22b-gen-strings g48: accepted
 method-2026-12-22b-gen-strings g49: accepted
-method-2026-12-22b-gen-strings g4: refused, non-local-control-flow
+method-2026-12-22b-gen-strings g4: accepted
 method-2026-12-22b-gen-strings g50: accepted
 method-2026-12-22b-gen-strings g51: accepted
 method-2026-12-22b-gen-strings g52: accepted
@@ -5019,7 +5019,7 @@ method-2026-12-22b-gen-structs g216: refused, selection-is-variable
 method-2026-12-22b-gen-structs g217: refused, selection-is-variable
 method-2026-12-22b-gen-structs g218: refused, selection-is-variable
 method-2026-12-22b-gen-structs g219: refused, selection-is-variable
-method-2026-12-22b-gen-structs g21: refused, non-local-control-flow
+method-2026-12-22b-gen-structs g21: accepted
 method-2026-12-22b-gen-structs g220: accepted
 method-2026-12-22b-gen-structs g221: accepted
 method-2026-12-22b-gen-structs g222: refused, selection-is-variable
@@ -5030,7 +5030,7 @@ method-2026-12-22b-gen-structs g226: refused, invalid-selection
 method-2026-12-22b-gen-structs g227: accepted
 method-2026-12-22b-gen-structs g228: refused, selection-is-variable
 method-2026-12-22b-gen-structs g229: refused, selection-is-variable
-method-2026-12-22b-gen-structs g22: refused, non-local-control-flow
+method-2026-12-22b-gen-structs g22: accepted
 method-2026-12-22b-gen-structs g230: refused, selection-is-variable
 method-2026-12-22b-gen-structs g231: accepted
 method-2026-12-22b-gen-structs g232: refused, selection-is-variable
@@ -7007,7 +7007,7 @@ method-2026-12-22b-struct-implicit-calls g: refused, ref-or-pointer-across-bound
 method-2026-12-22b-struct-this-alias a: accepted
 method-2026-12-22b-struct-this-alias b: accepted
 method-2026-12-22b-struct-this-alias c: accepted
-method-2026-12-22b-struct-this-alias d: refused, non-local-control-flow
+method-2026-12-22b-struct-this-alias d: accepted
 method-2026-12-22b-struct-this-alias e: accepted
 method-2026-12-22b-switch-section a: accepted
 method-2026-12-22b-switch-section b: accepted
@@ -7136,3 +7136,125 @@ method-2026-12-22b-writes-ref i: accepted
 method-2026-12-22b-writes-ref j: refused, declaration-escapes
 method-2026-12-22b-writes-ref k: accepted
 method-2026-12-22b-writes-ref l: accepted
+tail1-generic a: accepted
+tail1-generic b: refused, would-introduce-errors
+tail1-generic c: accepted
+tail1-generic d: accepted
+tail1-generic e: accepted
+tail1-generic f: accepted
+tail1-generic g: refused, uses-local-declaration
+tail1-generic h: accepted
+tail1-generic i: accepted
+tail1-lambdas a: accepted
+tail1-lambdas b: accepted
+tail1-lambdas c: refused, would-introduce-errors
+tail1-lambdas d: refused, would-introduce-errors
+tail1-lambdas e: accepted
+tail1-lambdas f: accepted
+tail1-lambdas g: accepted
+tail1-lambdas h: accepted
+tail1-lambdas i: accepted
+tail1-lambdas j: accepted
+tail1-lambdas k: accepted
+tail1-lambdas l: accepted
+tail1-lambdas m: accepted
+tail1-lambdas n: accepted
+tail1-lambdas o: accepted
+tail1-lambdas q: refused, captured-variable
+tail1-lambdas r: accepted
+tail1-lambdas s: accepted
+tail1-members a: accepted
+tail1-members aa: accepted
+tail1-members b: accepted
+tail1-members c: accepted
+tail1-members d: accepted
+tail1-members e: accepted
+tail1-members f: accepted
+tail1-members g: accepted
+tail1-members h: accepted
+tail1-members i: refused, unsupported-construct
+tail1-members j: accepted
+tail1-members k: accepted
+tail1-members l: accepted
+tail1-members m: accepted
+tail1-members n: accepted
+tail1-members o: accepted
+tail1-members q: accepted
+tail1-members r: refused, non-local-control-flow
+tail1-members s: accepted
+tail1-members t: accepted
+tail1-members u: accepted
+tail1-members v: accepted
+tail1-members w: accepted
+tail1-members x: refused, non-local-control-flow
+tail1-members y: accepted
+tail1-members z: accepted
+tail1-state a: refused, struct-mutation-possible
+tail1-state aa: accepted
+tail1-state ab: accepted
+tail1-state b: refused, captured-variable
+tail1-state c: refused, ref-or-pointer-across-boundary
+tail1-state d: refused, ref-or-pointer-across-boundary
+tail1-state e: accepted
+tail1-state f: refused, ref-or-pointer-across-boundary
+tail1-state g: accepted
+tail1-state h: accepted
+tail1-state i: accepted
+tail1-state j: refused, captured-variable
+tail1-state k: accepted
+tail1-state l: refused, non-local-control-flow
+tail1-state m: refused, non-local-control-flow
+tail1-state n: accepted
+tail1-state o: accepted
+tail1-state pa: refused, captured-variable
+tail1-state pb: accepted
+tail1-state pc: accepted
+tail1-state q: refused, uses-local-declaration
+tail1-state r: refused, uses-local-declaration
+tail1-state s: refused, non-local-control-flow
+tail1-state t: accepted
+tail1-state u: refused, ref-or-pointer-across-boundary
+tail1-state v: accepted
+tail1-state w: accepted
+tail1-state x: refused, ref-or-pointer-across-boundary
+tail1-state y: accepted
+tail1-state z: accepted
+tail2-array_pattern a: refused, ref-or-pointer-across-boundary
+tail2-cast a: refused, ref-or-pointer-across-boundary
+tail2-contexts a: accepted
+tail2-contexts b: refused, unsupported-place
+tail2-contexts c: refused, unsupported-place
+tail2-contexts d: refused, unsupported-place
+tail2-contexts e: accepted
+tail2-contexts f: refused, unsupported-place
+tail2-contexts g: refused, unsupported-place
+tail2-contexts h: refused, unsupported-place
+tail2-contexts i: refused, arithmetic-context
+tail2-contexts j: refused, arithmetic-context
+tail2-contexts k: refused, unsupported-construct
+tail2-contexts l: refused, unsupported-construct
+tail2-contexts m: refused, uses-local-declaration
+tail2-contexts o: refused, uses-local-declaration
+tail2-contexts q: refused, name-collision
+tail2-contexts r: accepted
+tail2-contexts s: accepted
+tail2-contexts t: accepted
+tail2-conversion a: refused, ref-or-pointer-across-boundary
+tail2-ctor a: refused, ref-or-pointer-across-boundary
+tail2-delegate a: refused, ref-or-pointer-across-boundary
+tail2-extension a: refused, ref-or-pointer-across-boundary
+tail2-extension_block_deconstruct a: accepted
+tail2-extension_deconstruct a: accepted
+tail2-foreach_conv a: refused, ref-or-pointer-across-boundary
+tail2-indexer a: refused, ref-or-pointer-across-boundary
+tail2-inline_array a: refused, ref-or-pointer-across-boundary
+tail2-inside_read a: refused, ref-or-pointer-across-boundary
+tail2-local_fn a: refused, ref-or-pointer-across-boundary
+tail2-operator a: refused, ref-or-pointer-across-boundary
+tail2-plain a: refused, ref-or-pointer-across-boundary
+tail2-prop_in_ctor_named a: refused, ref-or-pointer-across-boundary
+tail2-query a: accepted
+tail2-unscoped_deconstruct a: accepted
+tail2-unscoped_fromend a: refused, ref-or-pointer-across-boundary
+tail2-unscoped_indexer a: refused, ref-or-pointer-across-boundary
+tail2-unscoped_range a: refused, ref-or-pointer-across-boundary

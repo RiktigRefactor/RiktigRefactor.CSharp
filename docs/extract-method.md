@@ -26,6 +26,7 @@ It is [Extract Non-capturing Lambda / IIFE](extract-iife.md) with a name and a n
 Variables from outside become parameters, in the order the selection first uses them.
 Variables the statements assign and the code after them reads, or declare and the code after them uses, are returned in a tuple and assigned at the call.
 It never uses `ref` or `out` parameters.
+Statements that end the function around them may contain its `return`, as in Extract Non-capturing Lambda / IIFE: the method returns what that function returns, and the call is written `return Subtotal(price, qty);`, or without `return` where the function returns no value.
 A nullable reference that is not null where the method returns it, such as a `var` local or an expression of `var` locals, is returned as not nullable, so the code after the call still knows it is not null and gets no warning.
 A compiler warning that the change still adds, such as for a nullable value type that is not null, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.
 
@@ -35,7 +36,7 @@ A compiler warning that the change still adds, such as for a nullable value type
   An instance method runs on the same `this`, so nothing is copied, and `base` means the same.
 - In a struct, a selection in an instance member always becomes an instance method, which is `readonly` when the member is.
 - In a class with a static constructor, a selection directly in an instance member, not in a lambda or local function, becomes an instance method, whose call does not start the static constructor or wait for it.
-- Type parameters of the method and local functions around the selection that it mentions are declared again, with their constraints, and the call names them.
+- Type parameters of the method and local functions around the selection that it mentions, or that are in the type it returns, are declared again, with their constraints, and the call names them.
   A selection with a lambda, a local function or a method group gets all of them, because the compiler keeps one delegate for each set of type arguments.
   A lambda in a generic local function is the exception: the compiler makes a new delegate for it each time, so it is refused.
 - It is `unsafe` when a member, a local function or a statement around the selection is.
