@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;

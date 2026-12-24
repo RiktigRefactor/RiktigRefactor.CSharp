@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.Protocol;
+﻿using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tool;
 

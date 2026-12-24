@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tests;
+﻿namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>A small program in a project on disk, for tests that run the built tool.</summary>
 public class SampleProject : IDisposable
@@ -44,7 +44,7 @@ public class SampleProject : IDisposable
 
     public string PathOf(string name) => Path.Combine(this._directory, name);
 
-    public string ReadProgram() => File.ReadAllText(this.ProgramFile);
+    public string ReadProgram() => File.ReadAllText(ProgramFile);
 
     public void Dispose()
     {

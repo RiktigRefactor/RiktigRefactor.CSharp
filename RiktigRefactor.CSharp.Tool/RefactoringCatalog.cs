@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ChainExclusiveIfs;
+﻿using RiktigRefactor.CSharp.ChainExclusiveIfs;
 using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;

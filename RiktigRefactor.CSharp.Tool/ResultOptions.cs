@@ -1,4 +1,4 @@
-using System.CommandLine;
+﻿using System.CommandLine;
 
 namespace RiktigRefactor.CSharp.Tool;
 
@@ -7,19 +7,19 @@ public record ResultOptions(Option<bool> Apply, Option<bool> Json, Option<bool> 
 {
     public CommitRequest CommitRequestOf(ParseResult parseResult)
     {
-        if (parseResult.GetValue(this.Commit))
+        if (parseResult.GetValue(Commit))
         {
             return CommitRequest.Commit;
         }
 
-        return parseResult.GetValue(this.CommitMessage) ? CommitRequest.MessageOnly : CommitRequest.None;
+        return parseResult.GetValue(CommitMessage) ? CommitRequest.MessageOnly : CommitRequest.None;
     }
 
     public void AddTo(Command command)
     {
-        command.Options.Add(this.Apply);
-        command.Options.Add(this.Json);
-        command.Options.Add(this.CommitMessage);
-        command.Options.Add(this.Commit);
+        command.Options.Add(Apply);
+        command.Options.Add(Json);
+        command.Options.Add(CommitMessage);
+        command.Options.Add(Commit);
     }
 }

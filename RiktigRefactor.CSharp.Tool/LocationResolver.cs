@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -124,18 +124,18 @@ public static class LocationResolver
                 return (null, invalid);
             }
 
-            var actedOn = this._kind == LocationKind.Range ? given : this.TokenAt(given.Start);
-            if (actedOn is { } target && this.MatchesAt(regex, pattern, hasGroup, this.ToSeen(target)))
+            var actedOn = this._kind == LocationKind.Range ? given : TokenAt(given.Start);
+            if (actedOn is { } target && MatchesAt(regex, pattern, hasGroup, ToSeen(target)))
             {
                 return (given, null);
             }
 
             var position = Ranges.ToPosition(this._text, given.Start);
             var actual = actedOn is { } found ? $"`{this._text.ToString(found)}`" : "no identifier or keyword";
-            var elsewhere = this.Targets(regex, hasGroup).Select(target => this.ToFile(target.Start)).ToList();
-            var matches = elsewhere.Count == 0 ? "It matches nowhere in the file." : $"It matches at {this.Places(elsewhere)}.";
+            var elsewhere = Targets(regex, hasGroup).Select(target => ToFile(target.Start)).ToList();
+            var matches = elsewhere.Count == 0 ? "It matches nowhere in the file." : $"It matches at {Places(elsewhere)}.";
             var message = $"`selectionPattern` does not match at {position.Line}:{position.Column}, where there is {actual}. {matches}";
-            return (null, this.Refuse(RefusalCodes.SelectionPatternMismatch, message, given));
+            return (null, Refuse(RefusalCodes.SelectionPatternMismatch, message, given));
         }
 
         /// <summary>Finds the one place that the pattern's group matches.</summary>
@@ -149,30 +149,30 @@ public static class LocationResolver
 
             if (!hasGroup)
             {
-                return (null, this.Refuse(RefusalCodes.InvalidSelectionPattern, "A location without a position needs a `selectionPattern` with one capturing group around what to act on."));
+                return (null, Refuse(RefusalCodes.InvalidSelectionPattern, "A location without a position needs a `selectionPattern` with one capturing group around what to act on."));
             }
 
-            var targets = this.Targets(regex, hasGroup);
+            var targets = Targets(regex, hasGroup);
             if (targets.Count == 0)
             {
-                return (null, this.Refuse(RefusalCodes.PatternNotFound, "`selectionPattern` matches nowhere in the file."));
+                return (null, Refuse(RefusalCodes.PatternNotFound, "`selectionPattern` matches nowhere in the file."));
             }
 
             if (targets.Count > 1)
             {
-                var places = this.Places([.. targets.Select(target => this.ToFile(target.Start))]);
-                return (null, this.Refuse(RefusalCodes.PatternAmbiguous, $"`selectionPattern` matches more than once in the file, at {places}."));
+                var places = Places([.. targets.Select(target => ToFile(target.Start))]);
+                return (null, Refuse(RefusalCodes.PatternAmbiguous, $"`selectionPattern` matches more than once in the file, at {places}."));
             }
 
-            var found = TextSpan.FromBounds(this.ToFile(targets[0].Start), this.ToFile(targets[0].End));
+            var found = TextSpan.FromBounds(ToFile(targets[0].Start), ToFile(targets[0].End));
             if (this._kind == LocationKind.Range)
             {
                 return (found, null);
             }
 
-            return this.TokenAt(found.Start) == found
+            return TokenAt(found.Start) == found
                 ? (new TextSpan(found.Start, 0), null)
-                : (null, this.Refuse(RefusalCodes.SelectionPatternMismatch, "The capturing group is not the whole identifier or keyword that it starts in.", found));
+                : (null, Refuse(RefusalCodes.SelectionPatternMismatch, "The capturing group is not the whole identifier or keyword that it starts in.", found));
         }
 
         static (Regex? Regex, bool HasGroup, RefactoringResult? Refusal) Parse(string pattern)
@@ -238,7 +238,7 @@ public static class LocationResolver
             return isNameOrKeyword && token.Span.Contains(offset) ? token.Span : null;
         }
 
-        TextSpan ToSeen(TextSpan span) => TextSpan.FromBounds(this.ToSeen(span.Start), this.ToSeen(span.End));
+        TextSpan ToSeen(TextSpan span) => TextSpan.FromBounds(ToSeen(span.Start), ToSeen(span.End));
 
         int ToSeen(int offset) => offset - this._removed.Count(removed => removed < offset);
 

@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>Runs a request of the shared protocol that is given as JSON.</summary>
 public static class RequestCommand

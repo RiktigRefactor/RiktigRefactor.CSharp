@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>What the location of a refactoring marks.</summary>
 public enum LocationKind

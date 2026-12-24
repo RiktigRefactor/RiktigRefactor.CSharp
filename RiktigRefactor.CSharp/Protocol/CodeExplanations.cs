@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Protocol;
+﻿namespace RiktigRefactor.CSharp.Protocol;
 
 /// <summary>
 /// The explanation of every code in <see cref="RefusalCodes"/> and <see cref="WarningCodes"/>.

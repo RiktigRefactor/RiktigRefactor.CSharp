@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>A request of the shared protocol, however it was given: by command line flags, as JSON, or through MCP.</summary>
 /// <param name="FileBaseDirectory">What the relative files of the locations are relative to.</param>

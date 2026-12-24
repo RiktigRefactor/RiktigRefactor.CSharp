@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>A request whose locations have been found, from which a refactoring takes its arguments.</summary>
 public record ResolvedRequest(
@@ -7,19 +7,19 @@ public record ResolvedRequest(
     IReadOnlyDictionary<string, object> Options,
     IReadOnlyDictionary<string, IReadOnlyList<ResolvedLocation>> FurtherLocations)
 {
-    public string File => this.Location.File;
+    public string File => Location.File;
 
-    public string At => this.Location.At;
+    public string At => Location.At;
 
-    public string To => this.Location.To;
+    public string To => Location.To;
 
-    public bool Flag(string name) => this.Options.GetValueOrDefault(name) is true;
+    public bool Flag(string name) => Options.GetValueOrDefault(name) is true;
 
-    public string Text(string name) => (string)this.Options[name];
+    public string Text(string name) => (string)Options[name];
 
-    public string? TextOrNull(string name) => (string?)this.Options.GetValueOrDefault(name);
+    public string? TextOrNull(string name) => (string?)Options.GetValueOrDefault(name);
 
-    public IReadOnlyList<string> List(string name) => (IReadOnlyList<string>)this.Options[name];
+    public IReadOnlyList<string> List(string name) => (IReadOnlyList<string>)Options[name];
 
-    public IReadOnlyList<ResolvedLocation> Further(string name) => this.FurtherLocations.GetValueOrDefault(name) ?? [];
+    public IReadOnlyList<ResolvedLocation> Further(string name) => FurtherLocations.GetValueOrDefault(name) ?? [];
 }

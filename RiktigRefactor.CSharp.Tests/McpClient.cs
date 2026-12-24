@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using RiktigRefactor.CSharp.Tool;
@@ -65,7 +65,7 @@ public class McpClient : IAsyncDisposable
             };
         }
 
-        await this.SendLineAsync(new JsonObject { ["jsonrpc"] = "2.0", ["id"] = id, ["method"] = method, ["params"] = parameters }.ToJsonString());
+        await SendLineAsync(new JsonObject { ["jsonrpc"] = "2.0", ["id"] = id, ["method"] = method, ["params"] = parameters }.ToJsonString());
         while (true)
         {
             var response = Parse(await this._process.StandardOutput.ReadLineAsync(Cancellation));
@@ -79,7 +79,7 @@ public class McpClient : IAsyncDisposable
     /// <summary>Calls a tool and gives its result.</summary>
     public async Task<JsonElement> CallAsync(string tool, JsonObject arguments)
     {
-        var response = await this.RequestAsync("tools/call", new JsonObject { ["name"] = tool, ["arguments"] = arguments });
+        var response = await RequestAsync("tools/call", new JsonObject { ["name"] = tool, ["arguments"] = arguments });
         return response.GetProperty("result");
     }
 

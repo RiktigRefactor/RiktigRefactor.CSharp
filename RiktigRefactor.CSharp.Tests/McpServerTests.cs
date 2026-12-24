@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Nodes;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tool;
@@ -169,5 +169,5 @@ public class McpServerTests : IDisposable
         };
 
     JsonObject Rename(string newName = "total", bool apply = false)
-        => this.Arguments("var (count)", new JsonObject { ["newName"] = newName }, apply);
+        => Arguments("var (count)", new JsonObject { ["newName"] = newName }, apply);
 }

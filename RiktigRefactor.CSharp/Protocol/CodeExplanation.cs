@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Protocol;
+﻿namespace RiktigRefactor.CSharp.Protocol;
 
 /// <summary>What <c>explain_refusal</c> says about one refusal or warning code.</summary>
 /// <param name="Meaning">What the tool found, and why going on could change behavior.</param>

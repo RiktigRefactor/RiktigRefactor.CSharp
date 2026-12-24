@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.Protocol;
+﻿using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tool;
 
@@ -7,9 +7,9 @@ namespace RiktigRefactor.CSharp.Tool;
 /// <param name="RequestedFile">The file as the request wrote it, or null when it left it out.</param>
 public record ResolvedLocation(string File, string? RequestedFile, Position Start, Position End)
 {
-    public string At => Format(this.Start);
+    public string At => Format(Start);
 
-    public string To => Format(this.End);
+    public string To => Format(End);
 
     static string Format(Position position) => $"{position.Line}:{position.Column}";
 }

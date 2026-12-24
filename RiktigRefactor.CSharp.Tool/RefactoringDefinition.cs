@@ -1,4 +1,4 @@
-namespace RiktigRefactor.CSharp.Tool;
+﻿namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>What the command line and the MCP server need to offer and run one refactoring.</summary>
 /// <param name="Name">The command's name, such as <c>extract-method</c>.</param>
@@ -26,20 +26,20 @@ public record RefactoringDefinition(
     public bool IsProven { get; init; }
 
     /// <summary>Gets the name of the MCP tool.</summary>
-    public string ToolName => this.Name.Replace('-', '_');
+    public string ToolName => Name.Replace('-', '_');
 
     /// <summary>Gets the refactoring's own options and the ones that every refactoring takes.</summary>
     public IReadOnlyList<RefactoringOption> AllOptions
     {
         get
         {
-            List<RefactoringOption> options = [.. this.Options];
-            if (this.Name != "rename")
+            List<RefactoringOption> options = [.. Options];
+            if (Name != "rename")
             {
                 options.Add(new(AllowCallerInfoChanges, OptionKind.Boolean, "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change."));
             }
 
-            var experimental = this.IsProven ? "Allow experimental refactorings; this one is not experimental, so it makes no difference." : "Must be true: the refactoring is experimental.";
+            var experimental = IsProven ? "Allow experimental refactorings; this one is not experimental, so it makes no difference." : "Must be true: the refactoring is experimental.";
             options.Add(new(Experimental, OptionKind.Boolean, experimental));
             return options;
         }
