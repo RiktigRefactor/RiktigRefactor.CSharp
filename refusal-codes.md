@@ -108,3 +108,7 @@ The rows below name Extract Method only where it differs or adds a reason.
 | `not-a-git-repository` | `--commit`: the workspace is not in a git repository, or git can't tell whether a file the refactoring edits is in it. |
 | `uncommitted-changes` | `--commit`: a file the refactoring would edit has staged or unstaged changes, or is not tracked, which would mix them into the commit; or another source or build file of the workspace does, so that the commit would not compile what was checked. |
 | `internal-verification-failed` | The tool's own check of its result failed. This is a bug in the tool; please report it. |
+| `selection-pattern-mismatch` | Every refactoring: `selectionPattern` does not match at the location: the whole selection of a range, or the whole identifier or keyword at a cursor. |
+| `invalid-selection-pattern` | Every refactoring: `selectionPattern` is not a regular expression, has more than one capturing group, or has none where the location gives no position. |
+| `pattern-not-found` | Every refactoring: a location without a position, whose `selectionPattern` matches nowhere in the file. |
+| `pattern-ambiguous` | Every refactoring: a location without a position, whose `selectionPattern` matches more than once in the file. |

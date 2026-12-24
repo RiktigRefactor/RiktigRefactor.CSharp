@@ -149,7 +149,7 @@ public static class RefactoringCommand
         }
         else
         {
-            await WriteTextAsync(result, solution, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
+            await WriteTextAsync(result, solution!, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
         }
 
         if (result.Status == RefactoringStatus.Refused)

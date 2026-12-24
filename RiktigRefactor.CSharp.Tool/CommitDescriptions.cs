@@ -94,7 +94,7 @@ public static class CommitDescriptions
         var keepDocument = arguments.KeepFile is null ? document : RefactoringCommand.FindDocument(document.Project.Solution, arguments.KeepFile);
         var keepText = await keepDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var kept = await SymbolAtAsync(keepDocument, keepText, arguments.KeepAt, cancellationToken).ConfigureAwait(false);
-        var keepFile = arguments.KeepFile is null ? null : $"--keep-file {arguments.KeepFile}";
+        var keepFile = arguments.KeepFileAsRequested is null ? null : $"--keep-file {arguments.KeepFileAsRequested}";
         var options = Join(keepFile, "--keep-at", arguments.KeepAt, Flag(arguments.WidenAccessibility, "--widen-accessibility"), Flag(arguments.AllowCallerInfoChanges));
         return new("replace-duplicate-method", $"Replace `{Qualified(duplicate)}` with `{Qualified(kept)}`", arguments.At, options);
     }

@@ -101,4 +101,8 @@ public static class RefusalCodes
     public const string ConditionalCall = "conditional-call";
     public const string InvalidOrder = "invalid-order";
     public const string UnsupportedFunction = "unsupported-function";
+    public const string SelectionPatternMismatch = "selection-pattern-mismatch";
+    public const string InvalidSelectionPattern = "invalid-selection-pattern";
+    public const string PatternNotFound = "pattern-not-found";
+    public const string PatternAmbiguous = "pattern-ambiguous";
 }

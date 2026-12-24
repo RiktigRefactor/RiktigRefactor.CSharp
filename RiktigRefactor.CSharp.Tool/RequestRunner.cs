@@ -1,0 +1,91 @@
+using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Protocol;
+
+namespace RiktigRefactor.CSharp.Tool;
+
+/// <summary>The one way the command line and the MCP server run a request.</summary>
+public static class RequestRunner
+{
+    /// <exception cref="ArgumentException">The request is a mistake.</exception>
+    public static async Task<Outcome> RunAsync(
+        RefactoringRequest request,
+        bool apply,
+        CommitRequest commit,
+        CancellationToken cancellationToken)
+    {
+        var definition = RefactoringCatalog.Find(request.Refactoring) ?? throw new ArgumentException($"There is no refactoring `{request.Refactoring}`.");
+        CheckOptions(definition, request.Options);
+
+        // The experimental gate comes before anything looks at the workspace.
+        var isAllowed = definition.IsProven || request.Options.GetValueOrDefault(RefactoringDefinition.Experimental) is true;
+        if (ExperimentalRefactorings.FindRefusal(definition.Name, isAllowed, "options.experimental: true") is { } refusal)
+        {
+            return new Outcome(null, RefactoringCommand.WorkspaceRootOf(request.Workspace), refusal, CommitFailed: false);
+        }
+
+        return await RefactoringCommand.ExecuteAsync(
+            request.Workspace,
+            (solution, token) => PrepareAsync(solution, definition, request, token),
+            apply,
+            commit,
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    static void CheckOptions(RefactoringDefinition definition, IReadOnlyDictionary<string, object> options)
+    {
+        if (options.Keys.FirstOrDefault(name => definition.AllOptions.All(option => option.Name != name)) is { } unknown)
+        {
+            throw new ArgumentException($"`{definition.Name}` has no option `{unknown}`.");
+        }
+
+        if (definition.Options.FirstOrDefault(option => option.IsRequired && !options.ContainsKey(option.Name)) is { } missing)
+        {
+            throw new ArgumentException($"The option `{missing.Name}` is required.");
+        }
+    }
+
+    static async Task<Prepared> PrepareAsync(Solution solution, RefactoringDefinition definition, RefactoringRequest request, CancellationToken cancellationToken)
+    {
+        var file = request.Location.File ?? throw new ArgumentException("The location needs a `file`.");
+        var document = RefactoringCommand.FindDocument(solution, Path.GetFullPath(file, request.FileBaseDirectory));
+        var (location, refusal) = await LocationResolver.ResolveAsync(document, request.Location, definition.Location, cancellationToken).ConfigureAwait(false);
+        if (refusal is not null)
+        {
+            return new Prepared(null, null, refusal);
+        }
+
+        var further = new Dictionary<string, IReadOnlyList<ResolvedLocation>>(StringComparer.Ordinal);
+        foreach (var option in definition.Options.Where(option => request.Options.ContainsKey(option.Name)))
+        {
+            if (option.Kind is not (OptionKind.Location or OptionKind.LocationList))
+            {
+                continue;
+            }
+
+            var value = request.Options[option.Name];
+            var requested = value is RequestedLocation one ? [one] : (IReadOnlyList<RequestedLocation>)value;
+            var resolved = new List<ResolvedLocation>();
+            foreach (var other in requested)
+            {
+                var otherDocument = other.File is null ? document : RefactoringCommand.FindDocument(solution, Path.GetFullPath(other.File, request.FileBaseDirectory));
+                if (option.Kind == OptionKind.LocationList && otherDocument.Id != document.Id)
+                {
+                    throw new ArgumentException($"`{option.Name}` are replaced only in the file of the location.");
+                }
+
+                var (otherLocation, otherRefusal) = await LocationResolver.ResolveAsync(otherDocument, other, definition.Location, cancellationToken).ConfigureAwait(false);
+                if (otherRefusal is not null)
+                {
+                    return new Prepared(null, null, otherRefusal);
+                }
+
+                resolved.Add(otherLocation!);
+            }
+
+            further[option.Name] = resolved;
+        }
+
+        var prepared = definition.Prepare(new ResolvedRequest(request.Workspace, location!, request.Options, further));
+        return new Prepared(document, prepared, null);
+    }
+}
