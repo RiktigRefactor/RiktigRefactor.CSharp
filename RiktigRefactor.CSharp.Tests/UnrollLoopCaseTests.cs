@@ -418,4 +418,12 @@ public class UnrollLoopCaseTests
             .ExpectRefusal("unsupported-construct")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The directive in the header would go with it.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegionInHeader()
+        => UnrollLoopCase.InDirectory("refuse/preprocessor-region-in-header")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

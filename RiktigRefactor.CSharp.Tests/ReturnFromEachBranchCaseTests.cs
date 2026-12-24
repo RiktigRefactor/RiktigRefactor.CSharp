@@ -279,4 +279,36 @@ public class ReturnFromEachBranchCaseTests
     public Task CommentOnReturn()
         => ReturnFromEachBranchCase.InDirectory("basic/comment-on-return")
             .RunAsync();
+
+    // Another configuration would use the variable after the change, which then has no value.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegionMentionsVariable()
+        => ReturnFromEachBranchCase.InDirectory("refuse/preprocessor-region-mentions-variable")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // Another configuration has a statement after the `if`, which would no longer run.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task PreprocessorRegionOtherElse()
+        => ReturnFromEachBranchCase.InDirectory("refuse/preprocessor-region-other-else")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The directive before the `return` would go with it.
+    [Fact]
+    [Spec("C# spec §6.5.9 Pragma directives")]
+    public Task PreprocessorRegionPragmaAtReturn()
+        => ReturnFromEachBranchCase.InDirectory("refuse/preprocessor-region-pragma-at-return")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The compiler could infer another type for a lambda with other `return` statements.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task NotLocalVariableInLambda()
+        => ReturnFromEachBranchCase.InDirectory("refuse/not-local-variable-in-lambda")
+            .ExpectRefusal("not-local-variable")
+            .RunAsync();
 }
