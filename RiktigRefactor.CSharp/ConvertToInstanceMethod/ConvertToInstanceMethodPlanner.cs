@@ -246,9 +246,9 @@ public class ConvertToInstanceMethodPlanner
                 continue;
             }
 
-            if (this._checkPreconditions && (IsWrittenPosition(name) || IsInsideNameof(model, name, this._cancellationToken)))
+            if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && IsInsideNameof(model, name, this._cancellationToken))))
             {
-                return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or names it with `nameof`, which `this` can't be.", name.GetLocation(), null);
+                return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or takes its own name with `nameof`, which `this` can't be.", name.GetLocation(), null);
             }
 
             this._deletedSpans.Add((this._declarationDocument, name.Span));

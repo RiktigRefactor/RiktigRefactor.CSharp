@@ -356,4 +356,12 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("unsupported-receiver")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The name in `nameof` is that of the member, which is the same through `this`.
+    [Fact]
+    [Spec("C# spec §12.8.23 Nameof expressions")]
+    public Task NameofMemberOfReceiver()
+        => ConvertToInstanceMethodCase.InDirectory("basic/nameof-member-of-receiver")
+            .WithReceiver("order")
+            .RunAsync();
 }
