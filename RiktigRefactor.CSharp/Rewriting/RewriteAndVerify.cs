@@ -12,6 +12,12 @@ public static class RewriteAndVerify
 {
     public static FurtherChecks NoFurtherChecks { get; } = new((_, _) => Task.FromResult<RefusalReason?>(null), (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
 
+    /// <summary>For a change of a member's signature: refuses if another member would then fill an interface slot, or override another member (<see cref="DispatchVerifier"/>).</summary>
+    public static FurtherChecks DispatchChecks { get; } = NoFurtherChecks with
+    {
+        FindProblemAsync = (rewrite, cancellationToken) => DispatchVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken),
+    };
+
     /// <param name="mayDisappear">True for an original name that the refactoring deletes on purpose.</param>
     /// <param name="refusalCodesForErrors">Refusal codes for compiler errors that have a more specific meaning than <c>would-introduce-errors</c>, by error ID.</param>
     /// <param name="allowCallerInfoChanges">True to warn, instead of refusing, when a call would receive different caller information.</param>

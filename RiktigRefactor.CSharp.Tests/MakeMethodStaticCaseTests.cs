@@ -227,4 +227,13 @@ public class MakeMethodStaticCaseTests
     public Task CallerInfoUnchanged()
         => MakeMethodStaticCase.InDirectory("basic/caller-info-unchanged")
             .RunAsync();
+
+    // The new static method would implement the interface member that has a default.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task StaticVirtualInterfaceMember()
+        => MakeMethodStaticCase.InDirectory("refuse/static-virtual-interface-member")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

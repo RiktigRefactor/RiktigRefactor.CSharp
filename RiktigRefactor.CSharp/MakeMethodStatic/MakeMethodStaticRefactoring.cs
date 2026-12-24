@@ -31,7 +31,7 @@ public static class MakeMethodStaticRefactoring
             return RefactoringResult.Refuse(refusal);
         }
 
-        return await RewriteAndVerify.RunAsync(solution, plan!.Edits, (name, model) => IsCallTo(plan.Method, name, model), RefusalCodesForErrors, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+        return await RewriteAndVerify.RunAsync(solution, plan!.Edits, (name, model) => IsCallTo(plan.Method, name, model), RefusalCodesForErrors, allowCallerInfoChanges, RewriteAndVerify.DispatchChecks, cancellationToken).ConfigureAwait(false);
     }
 
     static bool IsCallTo(IMethodSymbol method, SimpleNameSyntax name, SemanticModel model)
