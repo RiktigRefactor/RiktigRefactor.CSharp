@@ -7136,6 +7136,33 @@ method-2026-12-22b-writes-ref i: accepted
 method-2026-12-22b-writes-ref j: refused, declaration-escapes
 method-2026-12-22b-writes-ref k: accepted
 method-2026-12-22b-writes-ref l: accepted
+round2-2026-12-24-alias inlarr2: refused, ref-or-pointer-across-boundary
+round2-2026-12-24-alias inlarr: refused, ref-or-pointer-across-boundary
+round2-2026-12-24-alias tparamcap: refused, captured-variable
+round2-2026-12-24-captured condlam: refused, captured-variable
+round2-2026-12-24-captured each: accepted
+round2-2026-12-24-captured eachnested: refused, captured-variable
+round2-2026-12-24-captured exprlam: refused, target-typed-expression
+round2-2026-12-24-captured gotoa: refused, invalid-selection
+round2-2026-12-24-captured lamthis: refused, method-identity-observable
+round2-2026-12-24-captured later: accepted
+round2-2026-12-24-captured localfn: refused, captured-variable
+round2-2026-12-24-captured loopin: accepted
+round2-2026-12-24-captured recur: accepted
+round2-2026-12-24-captured single: accepted
+round2-2026-12-24-captured sw: accepted
+round2-2026-12-24-captured tparam2: refused, captured-variable
+round2-2026-12-24-captured tparam: refused, captured-variable
+round2-2026-12-24-captured tryl: refused, captured-variable
+round2-2026-12-24-captured twolam: refused, captured-variable
+round2-2026-12-24-checkedctx chk: refused, arithmetic-context
+round2-2026-12-24-checkedctx chkexpr: refused, arithmetic-context
+round2-2026-12-24-checkedctx unchk: refused, arithmetic-context
+round2-2026-12-24-query anon: refused, captured-variable
+round2-2026-12-24-query lf: refused, method-identity-observable
+round2-2026-12-24-query pc: refused, captured-variable
+round2-2026-12-24-query q2: refused, unsupported-construct
+round2-2026-12-24-query q: refused, unsupported-construct
 tail1-generic a: accepted
 tail1-generic b: refused, type-not-nameable
 tail1-generic c: accepted

@@ -64,11 +64,11 @@ independent-2026-12-24-inparam b: accepted
 independent-2026-12-24-inparam c: accepted
 review-2026-12-24-callerarg a: accepted
 review-2026-12-24-callermember a: refused, caller-info
-review-2026-12-24-const-bytector a: refused, evaluation-order
+review-2026-12-24-const-bytector a: refused, binding-would-change
 review-2026-12-24-const-byteoverload a: refused, binding-would-change
 review-2026-12-24-const-divzero a: refused, unsupported-construct
 review-2026-12-24-const-dynamicarg a: refused, binding-would-change
-review-2026-12-24-const-enumzero a: refused, evaluation-order
+review-2026-12-24-const-enumzero a: refused, binding-would-change
 review-2026-12-24-cs3 a: refused, conditional-call
 review-2026-12-24-cs4-append a: refused, evaluation-order
 review-2026-12-24-cs4-custom a: refused, evaluation-order
@@ -87,3 +87,10 @@ review-2026-12-24-struct-prop a: refused, struct-mutation-possible
 review-2026-12-24-structarr-method a: refused, struct-mutation-possible
 review-2026-12-24-structarr-pattern a: refused, struct-mutation-possible
 review-2026-12-24-structarr-prop a: refused, struct-mutation-possible
+round2-2026-12-24-checkedctx bang: accepted
+round2-2026-12-24-checkedctx chk2: refused, expression-tree-or-query
+round2-2026-12-24-checkedctx chk: refused, expression-tree-or-query
+round2-2026-12-24-checkedctx paren: refused, unsupported-construct
+round2-2026-12-24-order concat: refused, evaluation-order
+round2-2026-12-24-order paramsc: refused, evaluation-order
+round2-2026-12-24-order rank: refused, evaluation-order

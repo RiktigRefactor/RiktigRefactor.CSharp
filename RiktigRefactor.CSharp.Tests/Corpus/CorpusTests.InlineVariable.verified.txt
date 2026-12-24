@@ -239,6 +239,125 @@ independent-2026-12-24-stable a6: refused, target-typed-expression
 independent-2026-12-24-stable a7: refused, target-typed-expression
 independent-2026-12-24-stable a8: refused, value-not-stable
 independent-2026-12-24-stable a9: refused, value-not-stable
+order-2026-12-24-effects addstr: accepted
+order-2026-12-24-effects arrel2: refused, evaluation-order
+order-2026-12-24-effects arrel3: accepted
+order-2026-12-24-effects arrel: accepted
+order-2026-12-24-effects asop: refused, evaluation-order
+order-2026-12-24-effects bothfail: refused, evaluation-order
+order-2026-12-24-effects castfail: refused, evaluation-order
+order-2026-12-24-effects charbool: accepted
+order-2026-12-24-effects checkedfail: refused, evaluation-order
+order-2026-12-24-effects closure: refused, evaluation-order
+order-2026-12-24-effects closurepure: refused, evaluation-order
+order-2026-12-24-effects condacc: refused, evaluation-order
+order-2026-12-24-effects ctor2: refused, evaluation-order
+order-2026-12-24-effects ctor: accepted
+order-2026-12-24-effects ctorinit: accepted
+order-2026-12-24-effects deconvar: accepted
+order-2026-12-24-effects empty: accepted
+order-2026-12-24-effects enumtext: refused, evaluation-order
+order-2026-12-24-effects formattable: refused, evaluation-order
+order-2026-12-24-effects gotocap: refused, evaluation-order
+order-2026-12-24-effects governing: accepted
+order-2026-12-24-effects hole: accepted
+order-2026-12-24-effects holefield: refused, evaluation-order
+order-2026-12-24-effects holeobj: refused, evaluation-order
+order-2026-12-24-effects indexfail: refused, evaluation-order
+order-2026-12-24-effects inlambda: refused, evaluation-order
+order-2026-12-24-effects isdecl: refused, evaluation-order
+order-2026-12-24-effects isprop: refused, evaluation-order
+order-2026-12-24-effects istype: accepted
+order-2026-12-24-effects itercap: refused, evaluation-order
+order-2026-12-24-effects jag: accepted
+order-2026-12-24-effects kept: refused, evaluation-order
+order-2026-12-24-effects known: accepted
+order-2026-12-24-effects lambda: accepted
+order-2026-12-24-effects lambdaset: accepted
+order-2026-12-24-effects len: refused, evaluation-order
+order-2026-12-24-effects limit: refused, expression-tree-or-query
+order-2026-12-24-effects named2: accepted
+order-2026-12-24-effects named3: accepted
+order-2026-12-24-effects named: refused, evaluation-order
+order-2026-12-24-effects nullablevalue: refused, evaluation-order
+order-2026-12-24-effects nulltext: refused, evaluation-order
+order-2026-12-24-effects objadd: refused, evaluation-order
+order-2026-12-24-effects opconv: refused, evaluation-order
+order-2026-12-24-effects opeq: refused, evaluation-order
+order-2026-12-24-effects opstring2: refused, evaluation-order
+order-2026-12-24-effects opstring: refused, evaluation-order
+order-2026-12-24-effects outarg: accepted
+order-2026-12-24-effects outthen: refused, evaluation-order
+order-2026-12-24-effects outvar: accepted
+order-2026-12-24-effects parr: accepted
+order-2026-12-24-effects plist: refused, evaluation-order
+order-2026-12-24-effects pseq: accepted
+order-2026-12-24-effects pspan: accepted
+order-2026-12-24-effects pure: accepted
+order-2026-12-24-effects pureafterinc: refused, evaluation-order
+order-2026-12-24-effects pureafterset: refused, evaluation-order
+order-2026-12-24-effects purefail: refused, evaluation-order
+order-2026-12-24-effects refeq: accepted
+order-2026-12-24-effects size: accepted
+order-2026-12-24-effects tup: refused, evaluation-order
+order-2026-12-24-effects tupconv: refused, evaluation-order
+order-2026-12-24-effects tupeq: refused, evaluation-order
+order-2026-12-24-effects tuple: accepted
+order-2026-12-24-members autofix: accepted
+order-2026-12-24-members autoset: refused, evaluation-order
+order-2026-12-24-members compound: refused, evaluation-order
+order-2026-12-24-members compprop: refused, evaluation-order
+order-2026-12-24-members fieldread: accepted
+order-2026-12-24-members fieldrun: refused, evaluation-order
+order-2026-12-24-members getawait: refused, evaluation-order
+order-2026-12-24-members laterro: accepted
+order-2026-12-24-members leakro: refused, evaluation-order
+order-2026-12-24-members plainro: accepted
+order-2026-12-24-members prim: refused, evaluation-order
+order-2026-12-24-members roawait: refused, evaluation-order
+order-2026-12-24-members staticinit: refused, evaluation-order
+order-2026-12-24-members staticpart: refused, evaluation-order
+order-2026-12-24-members thisfield: accepted
+order-2026-12-24-members thisprop: accepted
+order-2026-12-24-members virt: refused, evaluation-order
+order-2026-12-24-targets arrcall: refused, evaluation-order
+order-2026-12-24-targets arrpart: refused, evaluation-order
+order-2026-12-24-targets arrstore: accepted
+order-2026-12-24-targets decon: refused, target-typed-expression
+order-2026-12-24-targets deconarr: refused, target-typed-expression
+order-2026-12-24-targets deconcall: refused, evaluation-order
+order-2026-12-24-targets defensive: refused, evaluation-order
+order-2026-12-24-targets ev: accepted
+order-2026-12-24-targets grid: refused, not-assigned-once
+order-2026-12-24-targets gridread: refused, evaluation-order
+order-2026-12-24-targets inarg: refused, evaluation-order
+order-2026-12-24-targets indexarg: refused, not-assigned-once
+order-2026-12-24-targets indexcall: refused, evaluation-order
+order-2026-12-24-targets indexcomp: refused, evaluation-order
+order-2026-12-24-targets indexset: accepted
+order-2026-12-24-targets nullchain: refused, evaluation-order
+order-2026-12-24-targets nullfield: accepted
+order-2026-12-24-targets nullpart: refused, evaluation-order
+order-2026-12-24-targets outtarget: accepted
+order-2026-12-24-targets refcomp: refused, evaluation-order
+order-2026-12-24-targets refplain: accepted
+order-2026-12-24-targets refre: refused, evaluation-order
+order-2026-12-24-targets refread: refused, evaluation-order
+order-2026-12-24-targets refself: refused, evaluation-order
+order-2026-12-24-targets reftarget: accepted
+order-2026-12-24-targets selfbump: accepted
+order-2026-12-24-targets selfget: accepted
+order-2026-12-24-targets starg: accepted
+order-2026-12-24-targets stforeach: accepted
+order-2026-12-24-targets stpeek: accepted
+order-2026-12-24-targets stpure: accepted
+order-2026-12-24-targets structnew: refused, target-typed-expression
+order-2026-12-24-targets structpart: accepted
+order-2026-12-24-targets stself: accepted
+order-2026-12-24-targets stusing: accepted
+order-2026-12-24-targets swap2: accepted
+order-2026-12-24-targets swap: refused, evaluation-order
+order-2026-12-24-targets thisstruct: accepted
 review-2026-12-24-closure-loop-literal a: refused, method-identity-observable
 review-2026-12-24-closure-loop-localfn a: refused, method-identity-observable
 review-2026-12-24-closure-loop-param a: refused, method-identity-observable
@@ -263,3 +382,38 @@ review-2026-12-24-ref-ext-block a: refused, not-assigned-once
 review-2026-12-24-ref-ext-old a: refused, not-assigned-once
 review-2026-12-24-ref-ext-pattern a: refused, not-assigned-once
 review-2026-12-24-ref-ext-prop a: refused, not-assigned-once
+round2-2026-12-24-alias dtconcat: refused, evaluation-order
+round2-2026-12-24-alias inlarr2: refused, evaluation-order
+round2-2026-12-24-alias inlarr: refused, evaluation-order
+round2-2026-12-24-defer constlam: refused, expression-tree-or-query
+round2-2026-12-24-defer forcap: refused, expression-tree-or-query
+round2-2026-12-24-defer iter: accepted
+round2-2026-12-24-defer lam: refused, expression-tree-or-query
+round2-2026-12-24-defer later: accepted
+round2-2026-12-24-defer localfn: refused, invalid-selection
+round2-2026-12-24-defer paramlam: refused, expression-tree-or-query
+round2-2026-12-24-omitted cond: refused, conditional-call
+round2-2026-12-24-omitted partial: refused, conditional-call
+round2-2026-12-24-omitted partialnested: refused, conditional-call
+round2-2026-12-24-order1 arrstore: refused, evaluation-order
+round2-2026-12-24-order1 block: accepted
+round2-2026-12-24-order1 concat2: refused, evaluation-order
+round2-2026-12-24-order1 concat: refused, evaluation-order
+round2-2026-12-24-order1 culture: refused, evaluation-order
+round2-2026-12-24-order1 rank: refused, evaluation-order
+round2-2026-12-24-order1 tparam: refused, evaluation-order
+round2-2026-12-24-order1 tpstable: refused, target-typed-expression
+round2-2026-12-24-order1 tupconv: refused, evaluation-order
+round2-2026-12-24-paramscoll first: refused, evaluation-order
+round2-2026-12-24-paramscoll second: refused, evaluation-order
+round2-2026-12-24-structhidden aw: refused, evaluation-order
+round2-2026-12-24-structhidden concat: accepted
+round2-2026-12-24-structhidden hat: refused, evaluation-order
+round2-2026-12-24-structhidden idx: refused, evaluation-order
+round2-2026-12-24-structhidden interp: accepted
+round2-2026-12-24-structhidden listpat: refused, evaluation-order
+round2-2026-12-24-structhidden pat: refused, evaluation-order
+round2-2026-12-24-structhidden patprop: refused, evaluation-order
+round2-2026-12-24-structhidden prop: refused, evaluation-order
+round2-2026-12-24-structhidden spread: refused, evaluation-order
+round2-2026-12-24-structhidden tostr: refused, evaluation-order

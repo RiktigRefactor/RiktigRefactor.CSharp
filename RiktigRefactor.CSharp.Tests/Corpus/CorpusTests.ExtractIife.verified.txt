@@ -7299,6 +7299,33 @@ iife-2026-12-22b-writes-ref i: accepted
 iife-2026-12-22b-writes-ref j: refused, declaration-escapes
 iife-2026-12-22b-writes-ref k: accepted
 iife-2026-12-22b-writes-ref l: accepted
+round2-2026-12-24-alias inlarr2: refused, ref-or-pointer-across-boundary
+round2-2026-12-24-alias inlarr: refused, ref-or-pointer-across-boundary
+round2-2026-12-24-alias tparamcap: refused, captured-variable
+round2-2026-12-24-captured condlam: refused, captured-variable
+round2-2026-12-24-captured each: accepted
+round2-2026-12-24-captured eachnested: refused, captured-variable
+round2-2026-12-24-captured exprlam: refused, target-typed-expression
+round2-2026-12-24-captured gotoa: refused, invalid-selection
+round2-2026-12-24-captured lamthis: refused, captured-variable
+round2-2026-12-24-captured later: accepted
+round2-2026-12-24-captured localfn: refused, captured-variable
+round2-2026-12-24-captured loopin: accepted
+round2-2026-12-24-captured recur: accepted
+round2-2026-12-24-captured single: accepted
+round2-2026-12-24-captured sw: refused, invalid-selection
+round2-2026-12-24-captured tparam2: refused, captured-variable
+round2-2026-12-24-captured tparam: refused, captured-variable
+round2-2026-12-24-captured tryl: refused, captured-variable
+round2-2026-12-24-captured twolam: refused, captured-variable
+round2-2026-12-24-checkedctx chk: accepted
+round2-2026-12-24-checkedctx chkexpr: accepted
+round2-2026-12-24-checkedctx unchk: accepted
+round2-2026-12-24-query anon: refused, captured-variable
+round2-2026-12-24-query lf: refused, captured-variable
+round2-2026-12-24-query pc: refused, captured-variable
+round2-2026-12-24-query q2: refused, unsupported-construct
+round2-2026-12-24-query q: refused, unsupported-construct
 t0-basic c: refused, selection-is-variable
 t0-basic s: accepted
 t0-basic sel: accepted

@@ -942,3 +942,93 @@ rename-2026-12-22b-wk-modinit f: refused, not-renameable
 rename-2026-12-22b-wk-threadstatic a: refused, not-renameable
 rename-2026-12-22b-wk-threadstatic b: refused, not-renameable
 rename-2026-12-22b-wk-threadstatic c: refused, not-renameable
+round2-2026-12-24-callerarg cae2: accepted
+round2-2026-12-24-callerarg cae: refused, string-names-symbol
+round2-2026-12-24-filelocal a: refused, binding-would-change
+round2-2026-12-24-filelocal b: refused, binding-would-change
+round2-2026-12-24-filelocal c: refused, binding-would-change
+round2-2026-12-24-filelocal d: refused, binding-would-change
+round2-2026-12-24-host_asynclambda a: refused, binding-would-change
+round2-2026-12-24-host_asynclambda b: refused, binding-would-change
+round2-2026-12-24-host_asyncm a: refused, binding-would-change
+round2-2026-12-24-host_asyncm b: refused, binding-would-change
+round2-2026-12-24-host_cctor a: refused, binding-would-change
+round2-2026-12-24-host_cctor b: refused, binding-would-change
+round2-2026-12-24-host_ctor a: refused, binding-would-change
+round2-2026-12-24-host_ctor b: refused, binding-would-change
+round2-2026-12-24-host_enumerclass a: refused, binding-would-change
+round2-2026-12-24-host_enumerclass b: refused, binding-would-change
+round2-2026-12-24-host_event a: refused, binding-would-change
+round2-2026-12-24-host_event b: refused, binding-would-change
+round2-2026-12-24-host_explicitgeneric a: refused, binding-would-change
+round2-2026-12-24-host_explicitgeneric b: refused, binding-would-change
+round2-2026-12-24-host_explicitimpl a: refused, binding-would-change
+round2-2026-12-24-host_explicitimpl b: refused, binding-would-change
+round2-2026-12-24-host_exprtree a: refused, binding-would-change
+round2-2026-12-24-host_exprtree b: refused, binding-would-change
+round2-2026-12-24-host_extblock a: refused, binding-would-change
+round2-2026-12-24-host_extblock b: refused, binding-would-change
+round2-2026-12-24-host_extmethod a: refused, binding-would-change
+round2-2026-12-24-host_extmethod b: refused, binding-would-change
+round2-2026-12-24-host_fieldinit a: refused, binding-would-change
+round2-2026-12-24-host_fieldinit b: refused, binding-would-change
+round2-2026-12-24-host_filestatic a: refused, binding-would-change
+round2-2026-12-24-host_filestatic b: refused, binding-would-change
+round2-2026-12-24-host_filetype a: refused, binding-would-change
+round2-2026-12-24-host_filetype b: refused, binding-would-change
+round2-2026-12-24-host_finalizer_like a: refused, binding-would-change
+round2-2026-12-24-host_finalizer_like b: refused, binding-would-change
+round2-2026-12-24-host_generic a: refused, binding-would-change
+round2-2026-12-24-host_generic b: refused, binding-would-change
+round2-2026-12-24-host_iface a: refused, binding-would-change
+round2-2026-12-24-host_iface b: refused, binding-would-change
+round2-2026-12-24-host_indexer a: refused, binding-would-change
+round2-2026-12-24-host_indexer b: refused, binding-would-change
+round2-2026-12-24-host_iterator a: refused, binding-would-change
+round2-2026-12-24-host_iterator b: refused, binding-would-change
+round2-2026-12-24-host_lambda a: refused, binding-would-change
+round2-2026-12-24-host_lambda b: refused, binding-would-change
+round2-2026-12-24-host_localfn a: refused, binding-would-change
+round2-2026-12-24-host_localfn b: refused, binding-would-change
+round2-2026-12-24-host_localfngroup a: refused, binding-would-change
+round2-2026-12-24-host_localfngroup b: refused, binding-would-change
+round2-2026-12-24-host_localstaticgeneric a: refused, binding-would-change
+round2-2026-12-24-host_localstaticgeneric b: refused, binding-would-change
+round2-2026-12-24-host_method a: refused, binding-would-change
+round2-2026-12-24-host_method b: refused, binding-would-change
+round2-2026-12-24-host_nestedinfile a: refused, binding-would-change
+round2-2026-12-24-host_nestedinfile b: refused, binding-would-change
+round2-2026-12-24-host_op a: refused, binding-would-change
+round2-2026-12-24-host_op b: refused, binding-would-change
+round2-2026-12-24-host_partial a: refused, binding-would-change
+round2-2026-12-24-host_partial b: refused, binding-would-change
+round2-2026-12-24-host_primary a: refused, binding-would-change
+round2-2026-12-24-host_primary b: refused, binding-would-change
+round2-2026-12-24-host_prop a: refused, binding-would-change
+round2-2026-12-24-host_prop b: refused, binding-would-change
+round2-2026-12-24-host_staticfield a: refused, binding-would-change
+round2-2026-12-24-host_staticfield b: refused, binding-would-change
+round2-2026-12-24-host_structm a: refused, binding-would-change
+round2-2026-12-24-host_structm b: refused, binding-would-change
+round2-2026-12-24-host_switchexpr a: refused, binding-would-change
+round2-2026-12-24-host_switchexpr b: refused, binding-would-change
+round2-2026-12-24-host_toplevel a: refused, binding-would-change
+round2-2026-12-24-host_toplevel b: refused, binding-would-change
+round2-2026-12-24-implicit2 addc: refused, binding-would-change
+round2-2026-12-24-implicit2 appf: refused, binding-would-change
+round2-2026-12-24-implicit2 aw: refused, binding-would-change
+round2-2026-12-24-implicit2 cnt: accepted
+round2-2026-12-24-implicit2 cur: accepted
+round2-2026-12-24-implicit2 dec: refused, binding-would-change
+round2-2026-12-24-implicit2 disp: accepted
+round2-2026-12-24-implicit2 dispa: refused, binding-would-change
+round2-2026-12-24-implicit2 idx: accepted
+round2-2026-12-24-implicit2 len: refused, binding-would-change
+round2-2026-12-24-implicit2 sel: accepted
+round2-2026-12-24-implicit2 slice: accepted
+round2-2026-12-24-implicit2 whr: refused, binding-would-change
+round2-2026-12-24-misc anon: accepted
+round2-2026-12-24-misc len: refused, binding-would-change
+round2-2026-12-24-misc main: refused, binding-would-change
+round2-2026-12-24-misc range: refused, not-renameable
+round2-2026-12-24-misc tup: refused, would-introduce-errors
