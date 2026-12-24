@@ -36,6 +36,7 @@ After extracting, it checks that the result compiles and that every name binds a
 | `expression-tree-or-query` | The expression is inside a lambda, an expression tree or a query expression. |
 | `would-introduce-errors` | The result would not compile, such as when the name is already declared, or the expression is in `checked(...)`. |
 | `binding-would-change` | The new name would hide or capture another name. Also when the expression is a constant in a `dynamic` operation, which converts a constant in more ways than a variable. |
+| `preprocessor-region` | The member has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so other code could be evaluated before the expression there. |
 | `caller-info` | The expression is an argument whose text a `[CallerArgumentExpression]` parameter receives. |
 
 With `--allow-caller-info-changes`, a `caller-info` refusal becomes a success that warns at each affected call.

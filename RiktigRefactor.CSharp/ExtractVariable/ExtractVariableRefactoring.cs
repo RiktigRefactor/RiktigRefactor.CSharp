@@ -75,6 +75,11 @@ public static class ExtractVariableRefactoring
             return RefactoringResult.Refuse(orderProblem);
         }
 
+        if (ConfigurationDependentCode.FindInMember(expression) is { } configurationProblem)
+        {
+            return RefactoringResult.Refuse(configurationProblem);
+        }
+
         var line = text.Lines.GetLineFromPosition(statement.SpanStart);
         var indentation = text.ToString(TextSpan.FromBounds(line.Start, statement.SpanStart));
         if (indentation.Trim().Length > 0)

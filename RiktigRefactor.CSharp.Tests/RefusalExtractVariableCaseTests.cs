@@ -684,6 +684,15 @@ public class RefusalExtractVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Another configuration has an argument before the selection, which is evaluated first.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ArgumentInOtherConfiguration()
+        => ExtractVariableCase.InDirectory("refuse/argument-in-other-configuration")
+            .Named("next")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // A deconstruction finds its targets first, so the index fails before the call runs.
     [Fact]
     [Spec("C# spec §12.24.3 Deconstructing assignment")]
