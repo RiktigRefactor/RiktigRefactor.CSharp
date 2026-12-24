@@ -439,6 +439,11 @@ public static class ExtractionPreconditions
         var at = plan.Selection.TopLevelNodes.First();
         var captured = plan.DataFlow.CapturedInside.Concat(plan.DataFlow.CapturedOutside).ToHashSet(SymbolEqualityComparer.Default);
         var addressTaken = new LastingReferences(model, cancellationToken).FindVariables(OutermostFunctionAround(at));
+        if (FindVariableWithSkippedInitialization(model, plan, cancellationToken) is { } unassigned)
+        {
+            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{unassigned.Name}` gets no value from `SkipInit`, so it keeps what was in its place before, and in the {form.Noun} it would have another place.", at, null);
+        }
+
         foreach (var variable in plan.VariablesFromOutside.Concat(plan.VariablesReturned))
         {
             if (variable is not (ILocalSymbol or IParameterSymbol))
@@ -498,6 +503,18 @@ public static class ExtractionPreconditions
         }
 
         return null;
+    }
+
+    /// <summary>`Unsafe.SkipInit(out x)` makes the compiler take a variable for assigned that has only what its storage happens to hold.</summary>
+    static ISymbol? FindVariableWithSkippedInitialization(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
+    {
+        var used = plan.VariablesFromOutside.Concat(plan.DataFlow.VariablesDeclared).ToHashSet(SymbolEqualityComparer.Default);
+        return OutermostFunctionAround(plan.Selection.TopLevelNodes.First()).DescendantNodes()
+            .OfType<InvocationExpressionSyntax>()
+            .Where(call => model.GetSymbolInfo(call, cancellationToken).Symbol is IMethodSymbol { Name: "SkipInit", ContainingType.Name: "Unsafe" })
+            .SelectMany(call => call.ArgumentList.DescendantNodes())
+            .Select(node => node is SingleVariableDesignationSyntax ? model.GetDeclaredSymbol(node, cancellationToken) : model.GetSymbolInfo(node, cancellationToken).Symbol)
+            .FirstOrDefault(variable => variable is not null && used.Contains(variable));
     }
 
     /// <summary>

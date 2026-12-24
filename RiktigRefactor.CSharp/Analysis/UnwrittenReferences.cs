@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
 /// Finds the members that get a reference to a variable, although the code says neither <c>ref</c> nor <c>in</c> nor calls anything by name:
-/// user-defined operators and conversions with an <c>in</c> parameter, and the members that patterns, deconstruction and <c>foreach</c> find in extensions whose receiver is a reference.
+/// user-defined operators and conversions with an <c>in</c> parameter, the <c>Add</c> of a collection expression, and the members that patterns, deconstruction and <c>foreach</c> find in extensions whose receiver is a reference.
 /// </summary>
 public static class UnwrittenReferences
 {
@@ -56,6 +56,7 @@ public static class UnwrittenReferences
     {
         IConversionOperation conversion => conversion.GetConversion().IsIdentity ? MembersThatGetReference(conversion) : TakingReference(conversion.OperatorMethod),
         ITupleOperation tuple => MembersThatGetReference(tuple),
+        ICollectionExpressionOperation collection => TakingReference([.. AddMethods(collection)]),
         ICoalesceOperation coalesce => TakingReference(coalesce.ValueConversion.MethodSymbol),
         IBinaryOperation binary => TakingReference(binary.OperatorMethod),
         IUnaryOperation unary => TakingReference(unary.OperatorMethod),
@@ -68,6 +69,12 @@ public static class UnwrittenReferences
         IDeconstructionAssignmentOperation { Syntax: AssignmentExpressionSyntax syntax } assignment => TakingReference(assignment.SemanticModel!.GetDeconstructionInfo(syntax).Method),
         _ => [],
     };
+
+    /// <summary>The methods that a collection expression may pass an element to. The compiler does not say which it chose, so all with the name count.</summary>
+    static IEnumerable<ISymbol> AddMethods(ICollectionExpressionOperation collection)
+        => collection.Type is { TypeKind: TypeKind.Class or TypeKind.Struct or TypeKind.TypeParameter } type
+            ? collection.SemanticModel!.LookupSymbols(collection.Syntax.SpanStart, type, "Add", includeReducedExtensionMethods: true)
+            : [];
 
     static IEnumerable<ISymbol> MembersOf(IPatternOperation pattern) => pattern.DescendantsAndSelf().SelectMany(part => part switch
     {

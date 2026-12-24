@@ -970,4 +970,30 @@ public class RefusalExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("refuse/value-of-setter-captured-by-lambda")
             .ExpectRefusal("captured-variable")
             .RunAsync();
+
+    // The variable keeps what the last iteration left in its place, and in the method it would have another place.
+    [Fact]
+    [Spec("C# spec §9.4 Definite assignment")]
+    public Task SkippedInitialization()
+        => ExtractMethodCase.InDirectory("refuse/skipped-initialization")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Add` gets a reference to the variable, without a word in the code, and would change the method's copy.
+    [Fact]
+    [Spec("C# feature: collection expressions")]
+    public Task VariableChangedByCollectionExpression()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-collection-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // What a function pointer calls is unknown, and can change the variable that it gets a reference to.
+    [Fact]
+    [Spec("C# spec §23.3.1 General")]
+    public Task VariableChangedThroughFunctionPointer()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-through-function-pointer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .RunAsync();
 }

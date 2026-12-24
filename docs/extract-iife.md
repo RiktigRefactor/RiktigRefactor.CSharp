@@ -22,6 +22,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables that anything may assign after their declaration, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`: it would stop existing when the lambda returns;
+- a local that `Unsafe.SkipInit` leaves without a value, which keeps what was in its place before;
 - `return` out of a selection that is not the end of the function, also when it is the end of a block nested in it, and in top-level statements;
 - the end of a function that returns a reference, a `ref struct`, a pointer or a type without a name, or of an async function whose type is not `void`, `Task` or `ValueTask`;
 - `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;

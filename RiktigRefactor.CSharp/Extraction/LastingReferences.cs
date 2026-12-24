@@ -80,10 +80,11 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     }
 
     /// <summary>Safe code can keep a reference only in a <c>ref struct</c>, or return it.</summary>
+    /// <param name="method">A method, or the signature of a function pointer, which is in no type.</param>
     static bool CanKeepReference(IMethodSymbol method)
         => method.RefKind != RefKind.None
             || method.ReturnType.IsRefLikeType
-            || method.ContainingType.IsRefLikeType
+            || method.ContainingType is { IsRefLikeType: true }
             || method.Parameters.Any(parameter => parameter.Type.IsRefLikeType);
 
     /// <summary>
