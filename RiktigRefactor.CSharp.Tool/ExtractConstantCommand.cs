@@ -9,6 +9,13 @@ public static class ExtractConstantCommand
     public static Task<int> RunAsync(ExtractConstantArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
+            Runnable(arguments),
+            standardOutput,
+            standardError,
+            cancellationToken);
+
+    public static RunnableRefactoring Runnable(ExtractConstantArguments arguments)
+        => new(
             (document, text, token) => ExtractConstantRefactoring.ExtractAsync(
                 document.Project.Solution,
                 document.Id,
@@ -18,10 +25,7 @@ public static class ExtractConstantCommand
                 experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
-            (document, text, token) => CommitDescriptions.ExtractConstantAsync(document, text, arguments, token),
-            standardOutput,
-            standardError,
-            cancellationToken);
+            (document, text, token) => CommitDescriptions.ExtractConstantAsync(document, text, arguments, token));
 
     static TextSpan AdditionalSpan(SourceText text, string additional)
     {

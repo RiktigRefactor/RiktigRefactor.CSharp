@@ -8,6 +8,13 @@ public static class ConvertToInstanceMethodCommand
     public static Task<int> RunAsync(ConvertToInstanceMethodArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
+            Runnable(arguments),
+            standardOutput,
+            standardError,
+            cancellationToken);
+
+    public static RunnableRefactoring Runnable(ConvertToInstanceMethodArguments arguments)
+        => new(
             (document, text, token) => ConvertToInstanceMethodRefactoring.MoveAsync(
                 document.Project.Solution,
                 document.Id,
@@ -16,8 +23,5 @@ public static class ConvertToInstanceMethodCommand
                 experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
-            (document, text, token) => CommitDescriptions.ConvertToInstanceMethodAsync(document, text, arguments, token),
-            standardOutput,
-            standardError,
-            cancellationToken);
+            (document, text, token) => CommitDescriptions.ConvertToInstanceMethodAsync(document, text, arguments, token));
 }

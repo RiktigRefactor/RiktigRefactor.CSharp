@@ -17,9 +17,16 @@ public static class CursorCommand
         CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
-            (document, text, token) => refactor(document.Project.Solution, document.Id, Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)), true, arguments.AllowCallerInfoChanges, token),
-            (document, text, token) => describe(document, text, arguments, token),
+            Runnable(arguments, refactor, describe),
             standardOutput,
             standardError,
             cancellationToken);
+
+    public static RunnableRefactoring Runnable(
+        CursorArguments arguments,
+        Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>> refactor,
+        Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> describe)
+        => new(
+            (document, text, token) => refactor(document.Project.Solution, document.Id, Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)), true, arguments.AllowCallerInfoChanges, token),
+            (document, text, token) => describe(document, text, arguments, token));
 }

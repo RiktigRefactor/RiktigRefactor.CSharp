@@ -8,6 +8,13 @@ public static class ReplaceDuplicateMethodCommand
     public static Task<int> RunAsync(ReplaceDuplicateMethodArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
+            Runnable(arguments),
+            standardOutput,
+            standardError,
+            cancellationToken);
+
+    public static RunnableRefactoring Runnable(ReplaceDuplicateMethodArguments arguments)
+        => new(
             async (document, text, token) =>
             {
                 var keepDocument = arguments.KeepFile is null ? document : RefactoringCommand.FindDocument(document.Project.Solution, arguments.KeepFile);
@@ -23,8 +30,5 @@ public static class ReplaceDuplicateMethodCommand
                     arguments.AllowCallerInfoChanges,
                     token).ConfigureAwait(false);
             },
-            (document, text, token) => CommitDescriptions.ReplaceDuplicateMethodAsync(document, text, arguments, token),
-            standardOutput,
-            standardError,
-            cancellationToken);
+            (document, text, token) => CommitDescriptions.ReplaceDuplicateMethodAsync(document, text, arguments, token));
 }

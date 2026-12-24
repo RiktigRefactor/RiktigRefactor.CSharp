@@ -12,6 +12,13 @@ public static class RenameCommand
     public static Task<int> RunAsync(RenameArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
+            Runnable(arguments),
+            standardOutput,
+            standardError,
+            cancellationToken);
+
+    public static RunnableRefactoring Runnable(RenameArguments arguments)
+        => new(
             (document, text, token) => RenameRefactoring.RenameAsync(
                 document.Project.Solution,
                 document.Id,
@@ -19,8 +26,5 @@ public static class RenameCommand
                 arguments.NewName,
                 arguments.AllowDynamicAccess,
                 token),
-            (document, text, token) => CommitDescriptions.RenameAsync(document, text, arguments, token),
-            standardOutput,
-            standardError,
-            cancellationToken);
+            (document, text, token) => CommitDescriptions.RenameAsync(document, text, arguments, token));
 }

@@ -9,11 +9,15 @@ public static class ExtractMethodCommand
     public static Task<int> RunAsync(ExtractMethodArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
-            (document, text, token) => ExtractMethodRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, arguments.AllowCallerInfoChanges, token),
-            (document, text, token) => CommitDescriptions.ExtractMethodAsync(document, text, arguments, token),
+            Runnable(arguments),
             standardOutput,
             standardError,
             cancellationToken);
+
+    public static RunnableRefactoring Runnable(ExtractMethodArguments arguments)
+        => new(
+            (document, text, token) => ExtractMethodRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, arguments.AllowCallerInfoChanges, token),
+            (document, text, token) => CommitDescriptions.ExtractMethodAsync(document, text, arguments, token));
 
     static TextSpan SelectedSpan(SourceText text, ExtractMethodArguments arguments)
     {

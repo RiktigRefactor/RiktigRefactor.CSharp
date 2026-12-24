@@ -2,7 +2,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tool;
@@ -31,21 +30,33 @@ public static class RefactoringCommand
         (WarningCodes.DynamicAccess, "allowDynamicAccess"),
     ];
 
-    /// <param name="refactor">Runs the refactoring on the document named by <paramref name="arguments"/>, given its text.</param>
-    /// <param name="describe">Names what the refactoring did, for the commit message.</param>
-    public static async Task<int> RunAsync(
+    public static Task<int> RunAsync(
         CommonArguments arguments,
-        Func<Document, SourceText, CancellationToken, Task<RefactoringResult>> refactor,
-        Func<Document, SourceText, CancellationToken, Task<CommitDescription>> describe,
+        RunnableRefactoring runnable,
         TextWriter standardOutput,
         TextWriter standardError,
         CancellationToken cancellationToken)
+        => ReportingErrorsAsync(
+            async () =>
+            {
+                var outcome = await ExecuteAsync(
+                    arguments.Workspace,
+                    (solution, _) => Task.FromResult(new Prepared(FindDocument(solution, arguments.File), runnable, null)),
+                    arguments.Apply,
+                    arguments.Commit,
+                    cancellationToken).ConfigureAwait(false);
+                return await WriteAsync(outcome, arguments.Json, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
+            },
+            standardError);
+
+    /// <summary>Runs <paramref name="run"/>, telling a mistake in the request apart from a crash.</summary>
+    public static async Task<int> ReportingErrorsAsync(Func<Task<int>> run, TextWriter standardError)
     {
         try
         {
-            return await RunCoreAsync(arguments, refactor, describe, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
+            return await run().ConfigureAwait(false);
         }
-        catch (Exception exception) when (exception is WorkspaceLoadException or ArgumentException or IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (IsMistakeInRequest(exception))
         {
             await standardError.WriteLineAsync(exception.Message).ConfigureAwait(false);
             return ExitError;
@@ -58,6 +69,10 @@ public static class RefactoringCommand
         }
     }
 
+    /// <summary>Whether the message of <paramref name="exception"/> says what to correct in the request or in the files.</summary>
+    public static bool IsMistakeInRequest(Exception exception)
+        => exception is WorkspaceLoadException or ArgumentException or IOException or UnauthorizedAccessException;
+
     /// <summary>Prints a crash, ending with how to report it.</summary>
     public static async Task WriteInternalErrorAsync(Exception exception, TextWriter standardError)
     {
@@ -65,20 +80,24 @@ public static class RefactoringCommand
         await standardError.WriteLineAsync(ReportIssueCommand.CrashNotice(ReportIssueCommand.ToolVersion())).ConfigureAwait(false);
     }
 
-    static async Task<int> RunCoreAsync(
-        CommonArguments arguments,
-        Func<Document, SourceText, CancellationToken, Task<RefactoringResult>> refactor,
-        Func<Document, SourceText, CancellationToken, Task<CommitDescription>> describe,
-        TextWriter standardOutput,
-        TextWriter standardError,
+    /// <summary>Loads the workspace, runs the refactoring that <paramref name="prepare"/> gives, and applies or commits it if asked.</summary>
+    public static async Task<Outcome> ExecuteAsync(
+        string workspace,
+        Func<Solution, CancellationToken, Task<Prepared>> prepare,
+        bool apply,
+        CommitRequest commit,
         CancellationToken cancellationToken)
     {
-        var solution = await WorkspaceLoader.LoadAsync(Path.GetFullPath(arguments.Workspace), cancellationToken).ConfigureAwait(false);
-        var document = FindDocument(solution, arguments.File);
+        var solution = await WorkspaceLoader.LoadAsync(Path.GetFullPath(workspace), cancellationToken).ConfigureAwait(false);
+        var workspaceRoot = WorkspaceRootOf(workspace);
+        var (document, runnable, refusal) = await prepare(solution, cancellationToken).ConfigureAwait(false);
+        if (refusal is not null)
+        {
+            return new Outcome(solution, workspaceRoot, refusal, CommitFailed: false);
+        }
 
-        var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
-        var result = await refactor(document, text, cancellationToken).ConfigureAwait(false);
-        var workspaceRoot = WorkspaceRootOf(arguments.Workspace);
+        var text = await document!.GetTextAsync(cancellationToken).ConfigureAwait(false);
+        var result = await runnable!.Refactor(document, text, cancellationToken).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
             var files = EditedFiles(solution, result.NewSolution!);
@@ -89,21 +108,21 @@ public static class RefactoringCommand
         var filesToWrite = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FilesToWrite([], []);
         GitRepository? repository = null;
         IReadOnlyList<string> editedFiles = [];
-        if (result.Status == RefactoringStatus.Success && arguments.Commit != CommitRequest.None)
+        if (result.Status == RefactoringStatus.Success && commit != CommitRequest.None)
         {
             editedFiles = EditedFiles(solution, result.NewSolution!);
-            var description = await describe(document, text, cancellationToken).ConfigureAwait(false);
+            var description = await runnable.Describe(document, text, cancellationToken).ConfigureAwait(false);
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
             result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count, AllowOptionsReliedOn(result)) };
         }
 
-        if (result.Status == RefactoringStatus.Success && arguments.Commit == CommitRequest.Commit)
+        if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)
         {
-            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles, new BuildInputs(solution, arguments.Workspace)).ConfigureAwait(false);
+            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles, new BuildInputs(solution, workspace)).ConfigureAwait(false);
         }
 
         var commitFailed = false;
-        if (result.Status == RefactoringStatus.Success && (arguments.Apply || arguments.Commit == CommitRequest.Commit))
+        if (result.Status == RefactoringStatus.Success && (apply || commit == CommitRequest.Commit))
         {
             await ApplyAsync(filesToWrite).ConfigureAwait(false);
             if (repository is not null)
@@ -114,9 +133,19 @@ public static class RefactoringCommand
             }
         }
 
-        if (arguments.Json)
+        return new Outcome(solution, workspaceRoot, result, commitFailed);
+    }
+
+    /// <summary>The result as JSON, with paths relative to the workspace's directory.</summary>
+    public static string ToJson(RefactoringResult result) => JsonSerializer.Serialize(result, JsonOptions);
+
+    /// <summary>Prints what <see cref="ExecuteAsync"/> did, and gives the exit code for it.</summary>
+    public static async Task<int> WriteAsync(Outcome outcome, bool json, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
+    {
+        var (solution, workspaceRoot, result, commitFailed) = outcome;
+        if (json)
         {
-            await standardOutput.WriteLineAsync(JsonSerializer.Serialize(result.WithWorkspaceRelativePaths(workspaceRoot), JsonOptions)).ConfigureAwait(false);
+            await standardOutput.WriteLineAsync(ToJson(result.WithWorkspaceRelativePaths(workspaceRoot))).ConfigureAwait(false);
         }
         else
         {
@@ -248,7 +277,7 @@ public static class RefactoringCommand
     static Document? FindBehindLinks(List<Document> documents, string realPath)
         => documents.Where(candidate => Path.GetFileName(candidate.FilePath!) == Path.GetFileName(realPath)).FirstOrDefault(candidate => RealPath.Of(candidate.FilePath!) == realPath);
 
-    static string WorkspaceRootOf(string workspace) => Path.GetDirectoryName(Path.GetFullPath(workspace))!;
+    public static string WorkspaceRootOf(string workspace) => Path.GetDirectoryName(Path.GetFullPath(workspace))!;
 
     public static Position ParsePosition(string at)
     {

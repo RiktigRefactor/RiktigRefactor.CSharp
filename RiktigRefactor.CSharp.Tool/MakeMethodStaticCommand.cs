@@ -8,6 +8,13 @@ public static class MakeMethodStaticCommand
     public static Task<int> RunAsync(MakeMethodStaticArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
+            Runnable(arguments),
+            standardOutput,
+            standardError,
+            cancellationToken);
+
+    public static RunnableRefactoring Runnable(MakeMethodStaticArguments arguments)
+        => new(
             (document, text, token) => MakeMethodStaticRefactoring.MakeStaticAsync(
                 document.Project.Solution,
                 document.Id,
@@ -16,8 +23,5 @@ public static class MakeMethodStaticCommand
                 experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
-            (document, text, token) => CommitDescriptions.MakeMethodStaticAsync(document, text, arguments, token),
-            standardOutput,
-            standardError,
-            cancellationToken);
+            (document, text, token) => CommitDescriptions.MakeMethodStaticAsync(document, text, arguments, token));
 }
