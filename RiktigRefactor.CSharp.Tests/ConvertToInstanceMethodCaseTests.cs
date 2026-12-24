@@ -233,4 +233,14 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("initialization-order")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The method locks its type; an instance method would lock the order.
+    [Fact]
+    [Spec("C# spec §13.13 The lock statement")]
+    public Task Synchronized()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/synchronized")
+            .WithReceiver("order")
+            .ExpectRefusal("lock-on-type")
+            .NaiveShouldFail()
+            .RunAsync();
 }

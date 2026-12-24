@@ -187,6 +187,12 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.NameCollision, $"`{existing.ContainingType.Name}` in the hierarchy of `{this._receiverType.Name}` already has a member named `{this._method.Name}`, which the new method would hide, override, or collide with.", location, "Rename the method first.");
         }
 
+        var model = (await this._solution.GetDocument(this._declarationDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
+        if (SynchronizedFunctions.AreIn(model, this._declaration, this._cancellationToken))
+        {
+            return Refuse(RefusalCodes.LockOnType, $"`{this._method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks its type, and an instance method would lock the object it is called on.", location, null);
+        }
+
         if (!SymbolEqualityComparer.Default.Equals(this._method.ContainingType, this._receiverType)
             && new[] { this._method.ContainingType, this._receiverType }.FirstOrDefault(type => StaticInitialization.FindStaticConstructor(type) is not null) is { } initialized)
         {
