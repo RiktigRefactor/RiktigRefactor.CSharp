@@ -426,4 +426,22 @@ public class UnrollLoopCaseTests
         => UnrollLoopCase.InDirectory("refuse/preprocessor-region-in-header")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // Only the first copy would be the body of the `if`.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task UnsupportedLoopBodyWithoutBraces()
+        => UnrollLoopCase.InDirectory("refuse/unsupported-loop-body-without-braces")
+            .ExpectRefusal("unsupported-loop")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The text of the argument has the indentation of its second line, which would change.
+    [Fact]
+    [Spec("C# spec §23.5.6.5 The CallerArgumentExpression attribute")]
+    public Task CallerInfoArgumentSpansLines()
+        => UnrollLoopCase.InDirectory("refuse/caller-info-argument-spans-lines")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
 }

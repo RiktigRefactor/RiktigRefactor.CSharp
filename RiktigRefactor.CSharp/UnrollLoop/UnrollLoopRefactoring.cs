@@ -76,7 +76,23 @@ public static class UnrollLoopRefactoring
 
         var edit = SourceEdit.Replace(documentId, loop.Span, [.. pieces]);
         var loopTree = loop.SyntaxTree;
-        return await RewriteAndVerify.RunAsync(solution, [edit], (name, _) => name.SyntaxTree == loopTree && loop.Span.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+        var checks = RewriteAndVerify.NoFurtherChecks with
+        {
+            FindCallerInfoChangesInCopiesAsync = (rewrite, token) => FindCallerInfoChangesAsync(rewrite, documentId, model, loop, plan.Body!, token),
+        };
+        return await RewriteAndVerify.RunAsync(solution, [edit], (name, _) => name.SyntaxTree == loopTree && loop.Span.Contains(name.Identifier.Span), allowCallerInfoChanges, checks, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>The copies have no original text to compare their calls by, and a `for` loop's have another indentation, which is part of an argument that spans lines.</summary>
+    static async Task<IReadOnlyList<CallerInfoChange>> FindCallerInfoChangesAsync(RewrittenSolution rewrite, DocumentId documentId, SemanticModel model, StatementSyntax loop, StatementSyntax body, CancellationToken cancellationToken)
+    {
+        var (document, start) = rewrite.MapOld(documentId, loop.GetLastToken().GetNextToken().SpanStart)!.Value;
+        var newModel = (await rewrite.NewSolution.GetDocument(document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+        var last = (await newModel.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false)).FindToken(start).GetPreviousToken().Parent!;
+
+        // Every iteration has the same text, so the last copy stands for all.
+        var copy = loop is ForStatementSyntax ? last.ChildNodes().OfType<BlockSyntax>().Last() : last;
+        return CallerInfoChanges.FindInReplacedCode(model, body, newModel, copy, cancellationToken);
     }
 
     /// <summary>
@@ -140,6 +156,11 @@ public static class UnrollLoopRefactoring
         if (forEach.AwaitKeyword.RawKind != 0)
         {
             return Plan.Refused(RefusalCodes.UnsupportedLoop, "An `await foreach` is not unrolled.");
+        }
+
+        if (forEach.Parent is not (BlockSyntax or SwitchSectionSyntax or GlobalStatementSyntax))
+        {
+            return Plan.Refused(RefusalCodes.UnsupportedLoop, "The loop is the body of another statement without braces, which can hold only the first copy.");
         }
 
         var elements = forEach.Expression switch

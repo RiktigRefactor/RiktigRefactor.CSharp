@@ -50,7 +50,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 | Code | When |
 | --- | --- |
 | `no-symbol` | The cursor is not on the header of a `for` or `foreach`. |
-| `unsupported-loop` | The loop is not one of the shapes above: elements that are not literals, a list or a variable instead of an array creation, `await foreach`, a loop variable of another type than the elements, other `for` shapes, or a labeled loop. |
+| `unsupported-loop` | The loop is not one of the shapes above: elements that are not literals, a list or a variable instead of an array creation, `await foreach`, a loop variable of another type than the elements, other `for` shapes, or a labeled loop. Also a `foreach` that is the body of an `if` or another statement without braces, which could hold only the first copy. |
 | `iteration-count` | The loop runs 0 times or more than 10 times; a loop that never runs is refused rather than deleted. |
 | `loop-variable-assigned` | The body assigns the `for` variable or passes it by `ref`, `out` or `in`, so the next value depends on the body. Taking its address, and an extension that takes its receiver by reference, count too. |
 | `non-local-control-flow` | A `break` or `continue` in the body targets the loop. A `break` of a nested loop or `switch` is fine. |
@@ -58,6 +58,7 @@ After unrolling, it checks that the result compiles and that every name in each 
 | `unsupported-construct` | The body has a construct that can't be copied and checked: a query expression, an anonymous type, a label, a `goto` or a preprocessor directive. Also `&` and `Unsafe.SkipInit`, with which an iteration can read what an earlier one left in a variable. |
 | `method-identity-observable` | The loop runs more than once, and the body makes a delegate of a lambda that captures no variable of the iteration, or of a local function in the body. The delegates of all iterations are equal, and those of the copies would not be. LINQ to Objects never compares them, so a lambda passed to it is accepted. |
 | `would-introduce-errors` | The result doesn't compile, or a name in a copy would bind differently. |
+| `caller-info` | A `[CallerArgumentExpression]` value would change, because an argument in the body spans lines, whose indentation changes. Pass `--allow-caller-info-changes` to unroll anyway. |
 
 ## Command
 
