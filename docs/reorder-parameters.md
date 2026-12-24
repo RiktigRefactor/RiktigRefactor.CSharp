@@ -73,7 +73,7 @@ It also compares every other choice the compiler makes in the whole solution.
 | `preprocessor-region` | The function, a call, or something with the function's name is in conditional code. |
 | `evaluation-order` | The order of the arguments of a call may matter, and naming them can't keep it. |
 | `generated-code` | Generated code declares or calls the function. |
-| `input-has-errors` | A project that can call the function does not compile. |
+| `input-has-errors` | A project that matters to the file does not compile, or its packages are not restored; see [the command line](command-line.md#a-workspace-that-compiles). |
 | `conflicting-declaration` | An overload already has the new signature. |
 | `binding-would-change` | A call would mean another overload, the method would implement or override something else, or a file is linked into several projects. |
 | `would-introduce-errors` | The result would not compile. |

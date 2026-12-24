@@ -48,3 +48,16 @@ When the tool crashes, it ends its error output with how to run it.
 It changes nothing, and exits 2 only when the workspace does not load.
 
 The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.
+
+## A workspace that compiles
+
+Every refactoring first checks that the code compiles, and refuses with `input-has-errors` when it does not.
+In code with errors a reference can bind to nothing, or to another declaration than in the build, so the change could miss or break it.
+An error counts in the project of the file, in every project that it uses or that uses it, directly or not, and in every project that compiles one of the same files; errors in other projects of the solution don't matter.
+
+Often the project does build, and the tool sees less than the build does:
+
+- The packages are not restored: run `dotnet restore`.
+  This is refused even when the code compiles without them, because a call could then bind to something else.
+- A source generator, or another program that writes source files, is not built, or has not run: run `dotnet build`.
+  A source file that is not there yet is reported as an error, with exit code 2.

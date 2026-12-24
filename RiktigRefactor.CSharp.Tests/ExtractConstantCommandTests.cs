@@ -76,6 +76,7 @@ public class ExtractConstantCommandTests : IDisposable
     public async Task KeywordNameIsRefused()
     {
         WriteProject();
+        await RestoreAsync();
 
         var (exitCode, _, error) = await RunAsync(from: "6:25", to: "6:26", name: "class", additional: [], apply: true, json: false);
 

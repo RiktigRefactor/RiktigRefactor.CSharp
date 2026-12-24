@@ -57,7 +57,7 @@ The chain has an `else`, every branch has braces, and it is directly in a block 
 | `preprocessor-region` | A directive is inside the chain, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because un-indenting changes the text of an argument that spans lines, or the copies pass different texts. |
 | `conditional-source-file` | The project may compile other files in another configuration. |
-| `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
+| `input-has-errors` | A project that matters to the file does not compile, or its packages are not restored; see [the command line](command-line.md#a-workspace-that-compiles). |
 | `generated-code` | The file is generated, and would be overwritten. |
 | `would-introduce-errors` | The changed code does not compile. |
 | `binding-would-change` | After the change, a name, operator or conversion would mean something else. |

@@ -36,6 +36,11 @@ public static class MoveStaticMemberRefactoring
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
+        }
+
         var unsupportedWorkspace = await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false);
         if (unsupportedWorkspace is not null)
         {

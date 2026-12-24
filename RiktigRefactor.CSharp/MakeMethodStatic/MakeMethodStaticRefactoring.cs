@@ -31,6 +31,11 @@ public static class MakeMethodStaticRefactoring
             return notAllowed;
         }
 
+        if (await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
+        }
+
         var (plan, refusal) = await MakeMethodStaticPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

@@ -22,6 +22,10 @@ public static class RenameRefactoring
         string newName,
         bool allowDynamicAccess = false,
         CancellationToken cancellationToken = default)
+        => await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false)
+            ?? await RenameInCompilingCodeAsync(solution, documentId, position, newName, allowDynamicAccess, cancellationToken).ConfigureAwait(false);
+
+    static async Task<RefactoringResult> RenameInCompilingCodeAsync(Solution solution, DocumentId documentId, int position, string newName, bool allowDynamicAccess, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var symbol = await FindRenameableSymbolAsync(document, position, cancellationToken).ConfigureAwait(false);
@@ -305,7 +309,7 @@ public static class RenameRefactoring
                 continue;
             }
 
-            foreach (var error in compilation.GetDiagnostics(cancellationToken).Where(CompileErrors.IsError))
+            foreach (var error in CompileErrors.In(compilation, cancellationToken))
             {
                 var key = (error.Location.SourceTree?.FilePath ?? project.Name, error.Id);
                 counts[key] = counts.GetValueOrDefault(key) + 1;

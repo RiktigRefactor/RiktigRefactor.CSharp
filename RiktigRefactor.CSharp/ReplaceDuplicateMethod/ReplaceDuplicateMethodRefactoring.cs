@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 
@@ -33,6 +34,11 @@ public static class ReplaceDuplicateMethodRefactoring
         if (ExperimentalRefactorings.FindRefusal("Replace Duplicate Method with Call", experimental) is { } notAllowed)
         {
             return notAllowed;
+        }
+
+        if (await InputErrors.FindRefusalAsync(solution, [keepDocumentId, duplicateDocumentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
         }
 
         var (plan, refusal) = await ReplaceDuplicateMethodPlanner.PlanAsync(solution, keepDocumentId, keepPosition, duplicateDocumentId, duplicatePosition, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);

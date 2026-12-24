@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Rewriting;
 
@@ -13,6 +14,11 @@ public static class EveryProject
     /// <param name="refactorInDocument">Refactors in one document, changing no other. The solution it is given has the other copies as files of their own, which stay as they are.</param>
     public static async Task<RefactoringResult> RefactorAsync(Solution solution, DocumentId documentId, Func<Solution, DocumentId, Task<RefactoringResult>> refactorInDocument, CancellationToken cancellationToken)
     {
+        if (await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
+        }
+
         var copies = solution.GetDocument(documentId)?.GetLinkedDocumentIds() ?? [];
         var result = await refactorInDocument(WithoutLinks(solution, copies), documentId).ConfigureAwait(false);
         foreach (var copy in copies)

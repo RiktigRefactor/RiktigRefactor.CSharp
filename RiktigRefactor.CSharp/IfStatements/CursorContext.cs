@@ -19,10 +19,9 @@ public record CursorContext(Document Document, SyntaxNode Root, SemanticModel Mo
         return new CursorContext(document, root, model, text, position);
     }
 
-    /// <summary>Refuses what no refactoring here can check: a project that does not compile, and calls that are named by their position.</summary>
+    /// <summary>Refuses what no refactoring here can check: calls that are named by their position.</summary>
     public async Task<RefusalReason?> FindUnsupportedWorkspaceAsync(CancellationToken cancellationToken)
-        => await CompileErrors.FindInInputAsync(Document, cancellationToken).ConfigureAwait(false)
-            ?? await InterceptorLocations.FindAsync(Document.Project.Solution, cancellationToken).ConfigureAwait(false);
+        => await InterceptorLocations.FindAsync(Document.Project.Solution, cancellationToken).ConfigureAwait(false);
 
     /// <summary>The <c>if</c> whose keyword or header holds the cursor, also when it is the <c>if</c> of an <c>else if</c>.</summary>
     public IfStatementSyntax? FindIf()

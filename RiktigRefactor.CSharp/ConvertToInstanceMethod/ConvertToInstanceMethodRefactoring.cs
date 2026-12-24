@@ -36,6 +36,11 @@ public static class ConvertToInstanceMethodRefactoring
             return notAllowed;
         }
 
+        if (await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
+        }
+
         var (plan, refusal) = await ConvertToInstanceMethodPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

@@ -170,8 +170,8 @@ public class RenameWorkspaceTests
     public async Task EditsALinkedFileOnce()
     {
         var solution = new AdhocWorkspace().CurrentSolution;
-        var first = AddProject(ref solution, "First");
-        var second = AddProject(ref solution, "Second");
+        var first = AddProject(ref solution, "First", OutputKind.DynamicallyLinkedLibrary);
+        var second = AddProject(ref solution, "Second", OutputKind.DynamicallyLinkedLibrary);
         var text = "class C { public int /*|*/M() => 1; public int N() => M(); }".Replace("/*|*/", "");
         solution = solution.AddDocument(DocumentId.CreateNewId(first), "Shared.cs", SourceText.From(text), filePath: "/src/Shared.cs");
         solution = solution.AddDocument(DocumentId.CreateNewId(second), "Shared.cs", SourceText.From(text), filePath: "/src/Shared.cs");

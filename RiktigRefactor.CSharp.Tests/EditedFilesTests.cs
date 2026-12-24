@@ -101,13 +101,7 @@ public class EditedFilesTests
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor()
     {
-        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>
-        {
-            ["Program.cs"] = Code,
-            ["Zero.cs"] = "static class Zero { [System.Runtime.CompilerServices.InterceptsLocation(\"Program.cs\", 1, 82)] public static int Two() => 0; }",
-        });
-
-        var results = await RefactorAsync(solution);
+        var results = await RefactorAsync(WithInterceptor("static class Zero { [System.Runtime.CompilerServices.InterceptsLocation(\"Program.cs\", 1, 79)] public static int Two() => 0; }"));
 
         Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
     }
@@ -116,15 +110,21 @@ public class EditedFilesTests
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptorThroughAnAlias()
     {
+        var results = await RefactorAsync(WithInterceptor("using At = System.Runtime.CompilerServices.InterceptsLocationAttribute;\nstatic class Zero { [At(\"Program.cs\", 1, 79)] public static int Two() => 0; }"));
+
+        Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
+    }
+
+    static Solution WithInterceptor(string interceptor)
+    {
         var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>
         {
             ["Program.cs"] = Code,
-            ["Zero.cs"] = "using At = System.Runtime.CompilerServices.InterceptsLocationAttribute;\nstatic class Zero { [At(\"Program.cs\", 1, 82)] public static int Two() => 0; }",
+            ["Zero.cs"] = $"namespace Interceptors {{ {interceptor} }}",
+            ["Support.cs"] = "namespace System.Runtime.CompilerServices { class InterceptsLocationAttribute(string file, int line, int column) : Attribute { public object[] Place => [file, line, column]; } }",
         });
-
-        var results = await RefactorAsync(solution);
-
-        Assert.All(results, result => Assert.Equal("unsupported-construct", Assert.Single(result.Reasons).Code));
+        var project = solution.Projects.Single();
+        return solution.WithProjectParseOptions(project.Id, project.ParseOptions!.WithFeatures([new("InterceptorsNamespaces", "Interceptors")]));
     }
 
     static async Task<RefactoringResult[]> RefactorInProjectAsync(string projectContent)

@@ -62,7 +62,7 @@ One risk remains, a [limitation](https://github.com/RiktigRefactor/riktigrefacto
 | `variable-may-change` | The variable is used in another way, such as an assignment in the first statement, or in a lambda or a query; `ref`, `in` or `&`; a user-defined operator or conversion with an `in` parameter; a reference that a lambda or local function returns; a positional pattern that declares it when `Deconstruct` can keep a reference to it; a pattern, deconstruction or `foreach` that calls an extension whose receiver is a reference. |
 | `preprocessor-region` | A directive is between the statements, an `#if` is inside one, code that this configuration leaves out mentions the variable, a statement or the code around it differs in another configuration, such as by an `else` after it, or the project has an `#if` that depends on a symbol such as `DEBUG` and a constant is a member of an enumeration it declares. |
 | `conditional-source-file` | The project may compile other files in another configuration. |
-| `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |
+| `input-has-errors` | A project that matters to the file does not compile, or its packages are not restored; see [the command line](command-line.md#a-workspace-that-compiles). |
 | `generated-code` | The file is generated, and would be overwritten. |
 | `would-introduce-errors` | The changed code does not compile. |
 | `binding-would-change` | After the change, a name, operator or conversion would mean something else. |

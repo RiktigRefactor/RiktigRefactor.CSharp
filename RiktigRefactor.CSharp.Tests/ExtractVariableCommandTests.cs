@@ -73,6 +73,7 @@ public class ExtractVariableCommandTests : IDisposable
     public async Task InvalidNameIsRefused()
     {
         WriteProject();
+        await RestoreAsync();
 
         var (exitCode, _, error) = await RunAsync(from: "6:34", to: "6:39", name: "class", apply: true, json: false);
 
@@ -85,6 +86,7 @@ public class ExtractVariableCommandTests : IDisposable
     public async Task PartialExpressionIsRefused()
     {
         WriteProject();
+        await RestoreAsync();
 
         var (exitCode, _, error) = await RunAsync(from: "6:35", to: "6:39", name: "doubled", apply: true, json: false);
 

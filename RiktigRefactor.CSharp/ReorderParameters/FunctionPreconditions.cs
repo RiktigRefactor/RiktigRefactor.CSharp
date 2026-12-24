@@ -43,7 +43,6 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
             ?? await FindDispatchAsync().ConfigureAwait(false)
             ?? FindImplicitUse()
             ?? MethodRoles.FindUnknownAttribute(function, [])
-            ?? await FindInputErrorsAsync().ConfigureAwait(false)
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [function.Name], cancellationToken).ConfigureAwait(false)
             ?? await FindAttributeNamingFunctionAsync().ConfigureAwait(false)
@@ -83,22 +82,6 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
             || (!isCalledOnlyByName && MethodTargets.PatternNames.Contains(function.Name))
             ? Refuse(RefusalCodes.ImplicitReference, "The compiler or the runtime may call the function without a call in the code, because of its name or its type.")
             : null;
-    }
-
-    /// <summary>A call in code that does not compile may bind to nothing, so it would be missed.</summary>
-    async Task<RefusalReason?> FindInputErrorsAsync()
-    {
-        var declaring = solution.GetDocument(function.DeclaringSyntaxReferences[0].SyntaxTree)!.Project.Id;
-        foreach (var project in solution.GetProjectDependencyGraph().GetProjectsThatTransitivelyDependOnThisProject(declaring).Prepend(declaring))
-        {
-            if (solution.GetProject(project)!.Documents.FirstOrDefault() is { } document
-                && await CompileErrors.FindInInputAsync(document, cancellationToken).ConfigureAwait(false) is { } refusal)
-            {
-                return refusal;
-            }
-        }
-
-        return null;
     }
 
     /// <summary>

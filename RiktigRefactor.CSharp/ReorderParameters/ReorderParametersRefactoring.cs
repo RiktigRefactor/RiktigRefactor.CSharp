@@ -34,6 +34,11 @@ public static class ReorderParametersRefactoring
             return notAllowed;
         }
 
+        if (await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false) is { } inputRefusal)
+        {
+            return inputRefusal;
+        }
+
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var cursor = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));

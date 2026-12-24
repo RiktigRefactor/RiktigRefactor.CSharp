@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.CompiledCode;
 using RiktigRefactor.CSharp.Protocol;
 
@@ -7,6 +8,21 @@ namespace RiktigRefactor.CSharp.Verification;
 /// <summary>Finds compile errors that a change adds.</summary>
 public static class CompileErrors
 {
+    /// <summary>The errors of a compilation are asked for before a refactoring and by the checks after it, and finding them compiles every method.</summary>
+    static readonly ConditionalWeakTable<Compilation, IReadOnlyList<Diagnostic>> Known = [];
+
+    /// <summary>The errors of the compiler, without the warnings that the project's options make errors.</summary>
+    public static IReadOnlyList<Diagnostic> In(Compilation compilation, CancellationToken cancellationToken)
+    {
+        if (!Known.TryGetValue(compilation, out var errors))
+        {
+            errors = [.. compilation.GetDiagnostics(cancellationToken).Where(IsError)];
+            Known.AddOrUpdate(compilation, errors);
+        }
+
+        return errors;
+    }
+
     /// <returns>The first new error of each kind and file, or an empty list.</returns>
     /// <remarks>
     /// A warning is not counted, even where the project treats it as an error: adding or removing one changes nothing the program does, so it is no reason to refuse.
@@ -59,7 +75,7 @@ public static class CompileErrors
         foreach (var project in solution.Projects)
         {
             var compilation = await project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var error in compilation?.GetDiagnostics(cancellationToken).Where(IsError) ?? [])
+            foreach (var error in compilation is null ? [] : In(compilation, cancellationToken))
             {
                 var key = (error.Location.SourceTree?.FilePath ?? project.Name, error.Id);
                 var existing = counts.TryGetValue(key, out var found) ? found : (Count: 0, First: error);
@@ -71,22 +87,5 @@ public static class CompileErrors
     }
 
     /// <summary>An error, and not a warning that the project's options make one.</summary>
-    public static bool IsError(Diagnostic diagnostic) => diagnostic.Severity == DiagnosticSeverity.Error && !diagnostic.IsWarningAsError;
-
-    /// <summary>
-    /// Code that does not compile has no certain meaning, and its errors hide those the change would add,
-    /// since the checks after a change can only compare errors before and after.
-    /// </summary>
-    public static async Task<RefusalReason?> FindInInputAsync(Document document, CancellationToken cancellationToken)
-    {
-        var compilation = await document.Project.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
-        var error = compilation?.GetDiagnostics(cancellationToken).FirstOrDefault(IsError);
-        return error is null
-            ? null
-            : new RefusalReason(
-                RefusalCodes.InputHasErrors,
-                $"The project does not compile, so the meaning of its code can't be known: {error.Id}: {error.GetMessage(System.Globalization.CultureInfo.InvariantCulture)}",
-                error.Location.IsInSource ? Ranges.FromLocation(error.Location) : null,
-                "Fix the compile errors first.");
-    }
+    static bool IsError(Diagnostic diagnostic) => diagnostic.Severity == DiagnosticSeverity.Error && !diagnostic.IsWarningAsError;
 }

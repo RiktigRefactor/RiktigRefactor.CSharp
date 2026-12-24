@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
-using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.ExtractMethod;
 
@@ -40,11 +39,6 @@ public static class ExtractMethodRefactoring
         if (plan is null)
         {
             return RefactoringResult.Refuse(problem!);
-        }
-
-        if (await CompileErrors.FindInInputAsync(document, cancellationToken).ConfigureAwait(false) is { } inputError)
-        {
-            return RefactoringResult.Refuse(inputError);
         }
 
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;

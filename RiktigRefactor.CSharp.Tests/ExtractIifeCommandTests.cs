@@ -62,6 +62,7 @@ public class ExtractIifeCommandTests : IDisposable
     public async Task PartialTokenIsRefused()
     {
         WriteProject();
+        await RestoreAsync();
 
         var (exitCode, _, error) = await RunAsync(from: "6:22", to: "6:26", apply: true, json: false);
 
