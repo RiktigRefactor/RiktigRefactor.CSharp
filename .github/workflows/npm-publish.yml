@@ -25,7 +25,7 @@ jobs:
         with:
           # MinVer computes the version from the tags in the history.
           fetch-depth: 0
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - run: ./build-and-test
       - name: Set version
         run: |
@@ -37,7 +37,7 @@ jobs:
           npm version "$version" --no-git-tag-version
           echo "DIST_TAG=$dist_tag" >> "$GITHUB_ENV"
       # Trusted publishing needs npm 11.5.1 or later.
-      - run: npm install --global npm@11
+      - run: npm install --global npm@12
       # prepack publishes the tool into the package.
       # Verbose, so a failed trusted-publishing token exchange says why.
       - run: npm publish --tag "$DIST_TAG" --loglevel verbose

@@ -18,6 +18,13 @@ updates:
     commit-message:
       prefix: "^ r "
 
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: ". e "
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
