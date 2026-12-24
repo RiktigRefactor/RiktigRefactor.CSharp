@@ -58,4 +58,13 @@ public class PreprocessorRenameCaseTests
             .RenameTo("sum")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // In another configuration the last use of the name is in another member, and means the field.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task MemberClosedInDisabledRegion()
+        => RenameCase.InDirectory("preprocessor/member-closed-in-disabled-region")
+            .RenameTo("y")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

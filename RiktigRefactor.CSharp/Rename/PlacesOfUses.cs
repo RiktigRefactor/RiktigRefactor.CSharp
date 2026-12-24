@@ -14,11 +14,7 @@ public static class PlacesOfUses
     /// </summary>
     public static async Task<IReadOnlyList<SyntaxNode>> FindAsync(Solution solution, ISymbol symbol, CancellationToken cancellationToken)
     {
-        if (IsOnlyKnownInItsMember(symbol)
-            && symbol.DeclaringSyntaxReferences is [var reference]
-            && SymbolIdentity.RegularDocumentId(solution, reference.SyntaxTree) is not null
-            && (await reference.GetSyntaxAsync(cancellationToken).ConfigureAwait(false)).Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault(ancestor => ancestor is not GlobalStatementSyntax) is { } member
-            && !IsPartlyConditional(member))
+        if (await FindOnlyMemberAsync(solution, symbol, cancellationToken).ConfigureAwait(false) is { } member && !IsPartlyConditional(member))
         {
             return [member];
         }
@@ -34,6 +30,12 @@ public static class PlacesOfUses
 
         return roots;
     }
+
+    /// <summary>The member in which <paramref name="symbol"/> is declared, if only code in that member can use it; otherwise null.</summary>
+    public static async Task<MemberDeclarationSyntax?> FindOnlyMemberAsync(Solution solution, ISymbol symbol, CancellationToken cancellationToken)
+        => IsOnlyKnownInItsMember(symbol) && symbol.DeclaringSyntaxReferences is [var reference] && SymbolIdentity.RegularDocumentId(solution, reference.SyntaxTree) is not null
+            ? (await reference.GetSyntaxAsync(cancellationToken).ConfigureAwait(false)).Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault(ancestor => ancestor is not GlobalStatementSyntax)
+            : null;
 
     static bool IsOnlyKnownInItsMember(ISymbol symbol)
         => symbol is ILocalSymbol or ILabelSymbol or IRangeVariableSymbol

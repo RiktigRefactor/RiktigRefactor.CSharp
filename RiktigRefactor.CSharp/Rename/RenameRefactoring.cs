@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.Rename;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.CompiledCode;
+using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -293,6 +294,15 @@ public static class RenameRefactoring
         string newName,
         CancellationToken cancellationToken)
     {
+        if (await PlacesOfUses.FindOnlyMemberAsync(solution, target, cancellationToken).ConfigureAwait(false) is { } member && OtherConfigurations.MayEndElsewhere(member, cancellationToken))
+        {
+            return new RefusalReason(
+                RefusalCodes.PreprocessorRegion,
+                "Conditional compilation can end the member that declares the name elsewhere, so in another configuration a use of the name may belong to another member.",
+                Ranges.FromSpan(member.SyntaxTree, member.Span),
+                null);
+        }
+
         // An attribute can be used without the suffix of its name.
         var names = new[] { oldName, newName }.SelectMany(name => new[] { name, name.EndsWith("Attribute", StringComparison.Ordinal) ? name[..^"Attribute".Length] : name }).Where(name => name.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         foreach (var place in await PlacesOfUses.FindAsync(solution, target, cancellationToken).ConfigureAwait(false))

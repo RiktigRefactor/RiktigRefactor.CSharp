@@ -45,6 +45,37 @@ public static class OtherConfigurations
     }
 
     /// <summary>
+    /// True if an <c>#if</c> inside the member can give it another end, by closing it and beginning another member, so that code in it belongs to the other one in some configuration.
+    /// </summary>
+    public static bool MayEndElsewhere(MemberDeclarationSyntax member, CancellationToken cancellationToken)
+    {
+        if (!member.ContainsDirectives)
+        {
+            return false;
+        }
+
+        var root = member.SyntaxTree.GetRoot(cancellationToken);
+        var symbols = ConditionalSymbols.Read(root);
+        var inside = symbols.ThatDecide(member.FullSpan);
+        if (inside.Count == 0)
+        {
+            return false;
+        }
+
+        var coversWholeFile = symbols.All.Count <= MostSymbols;
+        return (!coversWholeFile && inside.Count > MostSymbols)
+            || OtherRoots(root, coversWholeFile ? symbols.All : inside, cancellationToken)
+                .Where(other => !coversWholeFile || Compiles(other))
+                .Any(other => !HasSame(other, member));
+    }
+
+    static bool HasSame(SyntaxNode otherRoot, MemberDeclarationSyntax member)
+    {
+        var isLeftOut = otherRoot.FindTrivia(member.SpanStart) is var start && start.IsKind(SyntaxKind.DisabledTextTrivia) && start.Span.Contains(member.Span);
+        return isLeftOut || otherRoot.FindToken(member.SpanStart).Parent!.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().Any(other => other.Span == member.Span);
+    }
+
+    /// <summary>
     /// A combination of all the symbols of the file that does not parse, or that <c>#error</c> rejects, is no configuration of a program that compiles.
     /// With only some of the symbols, another one can be what makes it valid, so every combination counts.
     /// </summary>
