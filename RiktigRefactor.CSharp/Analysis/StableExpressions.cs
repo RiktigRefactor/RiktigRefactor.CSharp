@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -76,6 +77,9 @@ public class StableExpressions
                     break;
                 case RefExpressionSyntax refExpression:
                     AddReferencedVariable(refExpression.Expression);
+                    break;
+                case IdentifierNameSyntax name when this._model.GetOperation(name) is ILocalReferenceOperation or IParameterReferenceOperation && UnwrittenReferences.MayPassReference(this._model.GetOperation(name)!):
+                    AddReferencedVariable(name);
                     break;
                 case SingleVariableDesignationSyntax variable when ReferencesPassed.MayOutliveDeconstruct(this._model, variable, CancellationToken.None):
                     this._symbolsThatMayBeWrittenElsewhere.Add(this._model.GetDeclaredSymbol(variable)!);

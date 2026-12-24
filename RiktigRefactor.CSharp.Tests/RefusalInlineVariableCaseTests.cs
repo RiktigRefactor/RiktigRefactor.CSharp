@@ -305,4 +305,13 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The property that the pattern reads has a `ref` receiver, so it changes the variable.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task ChangedByPattern()
+        => InlineVariableCase.InDirectory("refuse/changed-by-pattern")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
 }

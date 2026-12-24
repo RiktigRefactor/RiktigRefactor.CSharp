@@ -194,7 +194,6 @@ public static class InlineVariableRefactoring
 
     static string? FindProblemWithUse(SemanticModel model, IdentifierNameSyntax use)
     {
-        _ = model;
         if (use.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(use.Span)))
         {
             return "The variable is assigned, or is in the target of an assignment.";
@@ -202,7 +201,8 @@ public static class InlineVariableRefactoring
 
         if (ReferencesPassed.IsReferenceTaken(use) || ReferencesPassed.WithParenthesesAround(use).Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression }
             or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
-            or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None })
+            or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
+            || (model.GetOperation(use) is { } read && UnwrittenReferences.MayPassReference(read)))
         {
             return "The variable is changed or passed by reference.";
         }

@@ -367,4 +367,13 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("selection-is-variable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The property that the pattern reads has a `ref` receiver, so it changes the variable that is read before it.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task EvaluationOrderVariableChangedByPattern()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-variable-changed-by-pattern")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }
