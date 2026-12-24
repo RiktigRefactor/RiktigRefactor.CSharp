@@ -636,7 +636,7 @@ move-2026-12-22b-caller-path-implicit d: refused, caller-info
 move-2026-12-22b-caller-path-implicit e: refused, caller-info
 move-2026-12-22b-callerpat-aforeach-dispose a: refused, caller-info
 move-2026-12-22b-callerpat-aforeach-movenext a: refused, caller-info
-move-2026-12-22b-callerpat-attr-ctor a: refused, caller-info
+move-2026-12-22b-callerpat-attr-ctor a: refused, string-names-symbol
 move-2026-12-22b-callerpat-await-using-configure a: refused, caller-info
 move-2026-12-22b-callerpat-await-using-decl a: refused, caller-info
 move-2026-12-22b-callerpat-await-using-multi a: refused, caller-info
@@ -1408,7 +1408,7 @@ move-2026-12-22b-record-synth m: refused, invalid-target
 move-2026-12-22b-record-synth n: refused, invalid-target
 move-2026-12-22b-record-synth o: refused, binding-would-change
 move-2026-12-22b-record-synth p: refused, would-introduce-errors
-move-2026-12-22b-reflection-nameof b: refused, binding-would-change
+move-2026-12-22b-reflection-nameof b: refused, string-names-symbol
 move-2026-12-22b-refs-alias a0: accepted
 move-2026-12-22b-refs-alias a10: accepted
 move-2026-12-22b-refs-alias a11: accepted

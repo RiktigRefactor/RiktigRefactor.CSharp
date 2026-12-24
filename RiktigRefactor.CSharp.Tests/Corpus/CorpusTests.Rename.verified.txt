@@ -461,7 +461,7 @@ rename-2026-12-22b-cf-oldname e: accepted
 rename-2026-12-22b-cf-oldname f: refused, binding-would-change
 rename-2026-12-22b-cf-oldname g: refused, binding-would-change
 rename-2026-12-22b-cf-oldname h: refused, dynamic-access-possible
-rename-2026-12-22b-cf-oldname i: refused, dynamic-access-possible
+rename-2026-12-22b-cf-oldname i: refused, binding-would-change
 rename-2026-12-22b-collinit a: refused, binding-would-change
 rename-2026-12-22b-collinit b: refused, binding-would-change
 rename-2026-12-22b-collinit c: refused, binding-would-change
@@ -767,7 +767,7 @@ rename-2026-12-22b-record-synth e: refused, binding-would-change
 rename-2026-12-22b-record-synth f: refused, binding-would-change
 rename-2026-12-22b-record-synth g: refused, binding-would-change
 rename-2026-12-22b-record-synth h: refused, binding-would-change
-rename-2026-12-22b-reflect-str e: refused, conflicting-declaration
+rename-2026-12-22b-reflect-str e: refused, dynamic-access-possible
 rename-2026-12-22b-slice a: refused, binding-would-change
 rename-2026-12-22b-slice b: refused, binding-would-change
 rename-2026-12-22b-slice c: refused, binding-would-change
