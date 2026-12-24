@@ -135,7 +135,7 @@ public class MakeMethodStaticPlanner
             return Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{method.Name}`, so its calls can't be updated in every configuration.", disabled, null);
         }
 
-        return null;
+        return await DynamicAccess.FindAsync(this._solution, [method.Name], this._cancellationToken).ConfigureAwait(false);
     }
 
     async Task<RefusalReason?> PlanCallsAsync()

@@ -236,4 +236,13 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The call finds the method at run time, with no argument for the new parameter.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicReceiver()
+        => MakeMethodStaticCase.InDirectory("refuse/dynamic-receiver")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }
