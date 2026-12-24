@@ -17,6 +17,228 @@ experimental-2026-12-24-overflow a: refused, would-introduce-errors
 experimental-2026-12-24-precedence a: accepted
 experimental-2026-12-24-using-next a: refused, invalid-selection
 experimental-2026-12-24-verb-generic a: accepted
+independent-2026-12-24-forms a0: refused, value-not-stable
+independent-2026-12-24-forms a100: refused, no-symbol
+independent-2026-12-24-forms a101: refused, no-symbol
+independent-2026-12-24-forms a102: refused, no-symbol
+independent-2026-12-24-forms a103: refused, value-not-stable
+independent-2026-12-24-forms a104: accepted
+independent-2026-12-24-forms a105: refused, evaluation-order
+independent-2026-12-24-forms a106: refused, value-not-stable
+independent-2026-12-24-forms a107: refused, target-typed-expression
+independent-2026-12-24-forms a108: refused, evaluation-order
+independent-2026-12-24-forms a109: accepted
+independent-2026-12-24-forms a10: refused, evaluation-order
+independent-2026-12-24-forms a110: refused, target-typed-expression
+independent-2026-12-24-forms a11: refused, target-typed-expression
+independent-2026-12-24-forms a12: accepted
+independent-2026-12-24-forms a13: refused, target-typed-expression
+independent-2026-12-24-forms a14: refused, target-typed-expression
+independent-2026-12-24-forms a15: refused, value-not-stable
+independent-2026-12-24-forms a16: accepted
+independent-2026-12-24-forms a17: refused, evaluation-order
+independent-2026-12-24-forms a18: refused, evaluation-order
+independent-2026-12-24-forms a19: refused, evaluation-order
+independent-2026-12-24-forms a1: refused, evaluation-order
+independent-2026-12-24-forms a20: refused, evaluation-order
+independent-2026-12-24-forms a21: refused, evaluation-order
+independent-2026-12-24-forms a22: refused, expression-tree-or-query
+independent-2026-12-24-forms a23: refused, value-not-stable
+independent-2026-12-24-forms a24: refused, evaluation-order
+independent-2026-12-24-forms a25: refused, evaluation-order
+independent-2026-12-24-forms a26: refused, evaluation-order
+independent-2026-12-24-forms a27: refused, evaluation-order
+independent-2026-12-24-forms a28: refused, evaluation-order
+independent-2026-12-24-forms a29: refused, evaluation-order
+independent-2026-12-24-forms a2: accepted
+independent-2026-12-24-forms a30: refused, evaluation-order
+independent-2026-12-24-forms a31: refused, value-not-stable
+independent-2026-12-24-forms a32: refused, value-not-stable
+independent-2026-12-24-forms a33: refused, value-not-stable
+independent-2026-12-24-forms a34: refused, evaluation-order
+independent-2026-12-24-forms a35: refused, would-introduce-errors
+independent-2026-12-24-forms a36: refused, invalid-selection
+independent-2026-12-24-forms a37: refused, value-not-stable
+independent-2026-12-24-forms a38: refused, value-not-stable
+independent-2026-12-24-forms a39: refused, not-assigned-once
+independent-2026-12-24-forms a3: refused, evaluation-order
+independent-2026-12-24-forms a40: refused, value-not-stable
+independent-2026-12-24-forms a41: refused, evaluation-order
+independent-2026-12-24-forms a42: refused, evaluation-order
+independent-2026-12-24-forms a43: refused, evaluation-order
+independent-2026-12-24-forms a44: refused, evaluation-order
+independent-2026-12-24-forms a45: refused, evaluation-order
+independent-2026-12-24-forms a46: accepted
+independent-2026-12-24-forms a47: refused, evaluation-order
+independent-2026-12-24-forms a48: refused, evaluation-order
+independent-2026-12-24-forms a49: accepted
+independent-2026-12-24-forms a4: accepted
+independent-2026-12-24-forms a50: accepted
+independent-2026-12-24-forms a51: accepted
+independent-2026-12-24-forms a52: refused, target-typed-expression
+independent-2026-12-24-forms a53: refused, target-typed-expression
+independent-2026-12-24-forms a54: refused, target-typed-expression
+independent-2026-12-24-forms a55: accepted
+independent-2026-12-24-forms a56: refused, target-typed-expression
+independent-2026-12-24-forms a57: accepted
+independent-2026-12-24-forms a58: accepted
+independent-2026-12-24-forms a59: refused, target-typed-expression
+independent-2026-12-24-forms a5: refused, value-not-stable
+independent-2026-12-24-forms a60: refused, target-typed-expression
+independent-2026-12-24-forms a61: refused, value-not-stable
+independent-2026-12-24-forms a62: accepted
+independent-2026-12-24-forms a63: refused, no-symbol
+independent-2026-12-24-forms a64: refused, target-typed-expression
+independent-2026-12-24-forms a65: accepted
+independent-2026-12-24-forms a66: refused, target-typed-expression
+independent-2026-12-24-forms a67: refused, target-typed-expression
+independent-2026-12-24-forms a68: refused, value-not-stable
+independent-2026-12-24-forms a69: refused, value-not-stable
+independent-2026-12-24-forms a6: refused, evaluation-order
+independent-2026-12-24-forms a70: refused, target-typed-expression
+independent-2026-12-24-forms a71: refused, not-assigned-once
+independent-2026-12-24-forms a72: accepted
+independent-2026-12-24-forms a73: refused, value-not-stable
+independent-2026-12-24-forms a74: accepted
+independent-2026-12-24-forms a75: refused, target-typed-expression
+independent-2026-12-24-forms a76: refused, target-typed-expression
+independent-2026-12-24-forms a77: refused, target-typed-expression
+independent-2026-12-24-forms a78: refused, target-typed-expression
+independent-2026-12-24-forms a79: refused, target-typed-expression
+independent-2026-12-24-forms a7: refused, target-typed-expression
+independent-2026-12-24-forms a80: refused, target-typed-expression
+independent-2026-12-24-forms a81: accepted
+independent-2026-12-24-forms a82: accepted
+independent-2026-12-24-forms a83: refused, value-not-stable
+independent-2026-12-24-forms a84: refused, value-not-stable
+independent-2026-12-24-forms a85: accepted
+independent-2026-12-24-forms a86: refused, value-not-stable
+independent-2026-12-24-forms a87: refused, evaluation-order
+independent-2026-12-24-forms a88: refused, value-not-stable
+independent-2026-12-24-forms a89: refused, evaluation-order
+independent-2026-12-24-forms a8: refused, target-typed-expression
+independent-2026-12-24-forms a90: refused, evaluation-order
+independent-2026-12-24-forms a91: refused, value-not-stable
+independent-2026-12-24-forms a92: refused, value-not-stable
+independent-2026-12-24-forms a93: accepted
+independent-2026-12-24-forms a94: accepted
+independent-2026-12-24-forms a95: refused, target-typed-expression
+independent-2026-12-24-forms a96: refused, target-typed-expression
+independent-2026-12-24-forms a97: refused, target-typed-expression
+independent-2026-12-24-forms a98: refused, no-symbol
+independent-2026-12-24-forms a99: refused, no-symbol
+independent-2026-12-24-forms a9: refused, target-typed-expression
+independent-2026-12-24-heads a0_0: refused, value-not-stable
+independent-2026-12-24-heads a0_1: refused, value-not-stable
+independent-2026-12-24-heads a10_0: refused, value-not-stable
+independent-2026-12-24-heads a10_1: refused, value-not-stable
+independent-2026-12-24-heads a11_0: refused, value-not-stable
+independent-2026-12-24-heads a11_1: refused, value-not-stable
+independent-2026-12-24-heads a12_0: refused, value-not-stable
+independent-2026-12-24-heads a12_1: refused, value-not-stable
+independent-2026-12-24-heads a13_0: refused, value-not-stable
+independent-2026-12-24-heads a13_1: refused, value-not-stable
+independent-2026-12-24-heads a14_0: refused, value-not-stable
+independent-2026-12-24-heads a14_1: refused, value-not-stable
+independent-2026-12-24-heads a15_0: refused, value-not-stable
+independent-2026-12-24-heads a15_1: refused, value-not-stable
+independent-2026-12-24-heads a16_0: refused, value-not-stable
+independent-2026-12-24-heads a16_1: refused, value-not-stable
+independent-2026-12-24-heads a17_0: refused, value-not-stable
+independent-2026-12-24-heads a17_1: refused, value-not-stable
+independent-2026-12-24-heads a18_0: refused, value-not-stable
+independent-2026-12-24-heads a18_1: refused, value-not-stable
+independent-2026-12-24-heads a19_0: refused, value-not-stable
+independent-2026-12-24-heads a19_1: refused, value-not-stable
+independent-2026-12-24-heads a1_0: refused, value-not-stable
+independent-2026-12-24-heads a1_1: refused, value-not-stable
+independent-2026-12-24-heads a20_0: refused, value-not-stable
+independent-2026-12-24-heads a20_1: refused, value-not-stable
+independent-2026-12-24-heads a21_0: refused, invalid-selection
+independent-2026-12-24-heads a21_1: refused, invalid-selection
+independent-2026-12-24-heads a22_0: refused, evaluation-order
+independent-2026-12-24-heads a22_1: refused, evaluation-order
+independent-2026-12-24-heads a23_0: refused, invalid-selection
+independent-2026-12-24-heads a23_1: refused, invalid-selection
+independent-2026-12-24-heads a24_0: refused, value-not-stable
+independent-2026-12-24-heads a24_1: refused, value-not-stable
+independent-2026-12-24-heads a26_0: refused, value-not-stable
+independent-2026-12-24-heads a26_1: refused, value-not-stable
+independent-2026-12-24-heads a27_0: refused, value-not-stable
+independent-2026-12-24-heads a27_1: refused, value-not-stable
+independent-2026-12-24-heads a28_0: refused, value-not-stable
+independent-2026-12-24-heads a28_1: refused, value-not-stable
+independent-2026-12-24-heads a2_0: refused, value-not-stable
+independent-2026-12-24-heads a2_1: refused, value-not-stable
+independent-2026-12-24-heads a3_0: refused, invalid-selection
+independent-2026-12-24-heads a3_1: refused, invalid-selection
+independent-2026-12-24-heads a4_0: refused, value-not-stable
+independent-2026-12-24-heads a4_1: refused, value-not-stable
+independent-2026-12-24-heads a5_0: refused, value-not-stable
+independent-2026-12-24-heads a5_1: refused, value-not-stable
+independent-2026-12-24-heads a6_0: refused, invalid-selection
+independent-2026-12-24-heads a6_1: refused, invalid-selection
+independent-2026-12-24-heads a7_0: refused, value-not-stable
+independent-2026-12-24-heads a7_1: refused, value-not-stable
+independent-2026-12-24-heads a8_0: refused, value-not-stable
+independent-2026-12-24-heads a8_1: refused, value-not-stable
+independent-2026-12-24-heads a9_0: refused, invalid-selection
+independent-2026-12-24-heads a9_1: refused, invalid-selection
+independent-2026-12-24-label a: refused, invalid-selection
+independent-2026-12-24-label b: refused, expression-tree-or-query
+independent-2026-12-24-label c: accepted
+independent-2026-12-24-skip a: refused, value-not-stable
+independent-2026-12-24-skip b: refused, value-not-stable
+independent-2026-12-24-skip c: refused, value-not-stable
+independent-2026-12-24-skip d: refused, value-not-stable
+independent-2026-12-24-skip e: refused, invalid-selection
+independent-2026-12-24-skip f: refused, value-not-stable
+independent-2026-12-24-skip g: refused, value-not-stable
+independent-2026-12-24-stable a0: refused, target-typed-expression
+independent-2026-12-24-stable a10: refused, value-not-stable
+independent-2026-12-24-stable a11: refused, target-typed-expression
+independent-2026-12-24-stable a12: refused, value-not-stable
+independent-2026-12-24-stable a13: refused, value-not-stable
+independent-2026-12-24-stable a14: refused, value-not-stable
+independent-2026-12-24-stable a15: refused, value-not-stable
+independent-2026-12-24-stable a16: refused, value-not-stable
+independent-2026-12-24-stable a17: refused, value-not-stable
+independent-2026-12-24-stable a18: refused, value-not-stable
+independent-2026-12-24-stable a19: refused, value-not-stable
+independent-2026-12-24-stable a1: refused, target-typed-expression
+independent-2026-12-24-stable a20: refused, value-not-stable
+independent-2026-12-24-stable a21: refused, target-typed-expression
+independent-2026-12-24-stable a22: refused, value-not-stable
+independent-2026-12-24-stable a23: refused, value-not-stable
+independent-2026-12-24-stable a24: refused, value-not-stable
+independent-2026-12-24-stable a25: refused, target-typed-expression
+independent-2026-12-24-stable a26: refused, value-not-stable
+independent-2026-12-24-stable a27: refused, value-not-stable
+independent-2026-12-24-stable a28: refused, value-not-stable
+independent-2026-12-24-stable a29: refused, value-not-stable
+independent-2026-12-24-stable a2: refused, target-typed-expression
+independent-2026-12-24-stable a30: refused, value-not-stable
+independent-2026-12-24-stable a31: refused, value-not-stable
+independent-2026-12-24-stable a32: refused, value-not-stable
+independent-2026-12-24-stable a33: refused, value-not-stable
+independent-2026-12-24-stable a34: refused, value-not-stable
+independent-2026-12-24-stable a35: refused, value-not-stable
+independent-2026-12-24-stable a36: refused, value-not-stable
+independent-2026-12-24-stable a37: refused, value-not-stable
+independent-2026-12-24-stable a38: refused, value-not-stable
+independent-2026-12-24-stable a39: refused, value-not-stable
+independent-2026-12-24-stable a3: refused, target-typed-expression
+independent-2026-12-24-stable a40: refused, value-not-stable
+independent-2026-12-24-stable a41: refused, value-not-stable
+independent-2026-12-24-stable a42: refused, value-not-stable
+independent-2026-12-24-stable a43: accepted
+independent-2026-12-24-stable a44: refused, target-typed-expression
+independent-2026-12-24-stable a4: refused, target-typed-expression
+independent-2026-12-24-stable a5: refused, target-typed-expression
+independent-2026-12-24-stable a6: refused, target-typed-expression
+independent-2026-12-24-stable a7: refused, target-typed-expression
+independent-2026-12-24-stable a8: refused, value-not-stable
+independent-2026-12-24-stable a9: refused, value-not-stable
 review-2026-12-24-closure-loop-literal a: refused, method-identity-observable
 review-2026-12-24-closure-loop-localfn a: refused, method-identity-observable
 review-2026-12-24-closure-loop-param a: refused, method-identity-observable

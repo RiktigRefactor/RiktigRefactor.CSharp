@@ -390,6 +390,42 @@ c8-h2_spread_count c: refused, binding-would-change
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
+independent-2026-12-24-extblock a: refused, binding-would-change
+independent-2026-12-24-extblock b: accepted
+independent-2026-12-24-extblock c: refused, binding-would-change
+independent-2026-12-24-extblock d: refused, binding-would-change
+independent-2026-12-24-fieldkw a: refused, would-introduce-errors
+independent-2026-12-24-fieldkw b: accepted
+independent-2026-12-24-fieldkw c: refused, would-introduce-errors
+independent-2026-12-24-fieldkw d: refused, binding-would-change
+independent-2026-12-24-fieldkw e: refused, binding-would-change
+independent-2026-12-24-nameofm a: refused, binding-would-change
+independent-2026-12-24-nameofm b: refused, binding-would-change
+independent-2026-12-24-nameofm c: refused, invalid-identifier
+independent-2026-12-24-nameofm d: refused, invalid-identifier
+independent-2026-12-24-nameofm e: accepted
+independent-2026-12-24-nameofm f: accepted
+independent-2026-12-24-primaryparam a: refused, would-introduce-errors
+independent-2026-12-24-primaryparam b: refused, binding-would-change
+independent-2026-12-24-primaryparam c: refused, binding-would-change
+independent-2026-12-24-primaryparam d: refused, binding-would-change
+independent-2026-12-24-recordgen a: refused, binding-would-change
+independent-2026-12-24-recordgen b: refused, binding-would-change
+independent-2026-12-24-recordgen c: refused, binding-would-change
+independent-2026-12-24-recordgen d: refused, binding-would-change
+independent-2026-12-24-recordgen e: refused, binding-would-change
+independent-2026-12-24-recordgen f: refused, binding-would-change
+independent-2026-12-24-recordgen g: refused, binding-would-change
+independent-2026-12-24-varname a: refused, binding-would-change
+independent-2026-12-24-varname b: refused, binding-would-change
+independent-2026-12-24-varname c: refused, binding-would-change
+independent-2026-12-24-varname d: refused, would-introduce-errors
+independent-2026-12-24-varname e: refused, would-introduce-errors
+independent-2026-12-24-varname f: refused, binding-would-change
+independent-2026-12-24-varname g: accepted
+independent-2026-12-24-varname h: refused, would-introduce-errors
+independent-2026-12-24-varname i: refused, would-introduce-errors
+independent-2026-12-24-varname j: refused, would-introduce-errors
 rename-2026-12-22b-asyncbuilder a: accepted
 rename-2026-12-22b-asyncbuilder b: accepted
 rename-2026-12-22b-asyncbuilder c: accepted

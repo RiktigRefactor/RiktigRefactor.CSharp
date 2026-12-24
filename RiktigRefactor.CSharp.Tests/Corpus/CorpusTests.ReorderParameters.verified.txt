@@ -1,3 +1,38 @@
 ﻿copies-2026-12-24-callerarg-call a: refused, caller-info
+independent-2026-12-24-alias a: accepted
+independent-2026-12-24-alias b: accepted
+independent-2026-12-24-alias c: accepted
+independent-2026-12-24-alias d: accepted
+independent-2026-12-24-collinit a: refused, implicit-reference
+independent-2026-12-24-collinitext a: refused, implicit-reference
+independent-2026-12-24-ctorchain a: accepted
+independent-2026-12-24-deconstruct a: refused, implicit-reference
+independent-2026-12-24-deconstructext a: refused, implicit-reference
+independent-2026-12-24-extstatic a: accepted
+independent-2026-12-24-fnptr a: refused, method-group-reference
+independent-2026-12-24-forms a: accepted
+independent-2026-12-24-generic a: accepted
+independent-2026-12-24-generic b: accepted
+independent-2026-12-24-handler a: refused, implicit-reference
+independent-2026-12-24-handler b: refused, implicit-reference
+independent-2026-12-24-localfn a: refused, invalid-order
+independent-2026-12-24-paramsone a: refused, evaluation-order
+independent-2026-12-24-paramsone b: refused, invalid-order
+independent-2026-12-24-primarybase a: accepted
+independent-2026-12-24-query a: refused, implicit-reference
+independent-2026-12-24-query b: refused, implicit-reference
+independent-2026-12-24-query c: refused, implicit-reference
+independent-2026-12-24-recordbase a: accepted
+independent-2026-12-24-refclass a: accepted
+independent-2026-12-24-refclass b: accepted
+independent-2026-12-24-slice a: refused, implicit-reference
+independent-2026-12-24-statfield a: accepted
+independent-2026-12-24-statfield b: accepted
+independent-2026-12-24-throwing a: accepted
+independent-2026-12-24-throwing b: accepted
+independent-2026-12-24-throwing c: accepted
+independent-2026-12-24-throwing d: accepted
+independent-2026-12-24-throwing e: accepted
+independent-2026-12-24-tuplesnull a: accepted
 review-2026-12-24-dynamic a: refused, dynamic-access-possible
 review-2026-12-24-invoke a: refused, string-names-symbol

@@ -19,6 +19,22 @@ experimental-2026-12-24-struct-foreach a: refused, receiver-not-variable
 experimental-2026-12-24-struct-prop a: refused, receiver-not-variable
 experimental-2026-12-24-struct-readonlyfield a: refused, receiver-not-variable
 experimental-2026-12-24-struct-self a: accepted
+independent-2026-12-24-capture a: refused, method-identity-observable
+independent-2026-12-24-capture b: refused, receiver-may-be-null
+independent-2026-12-24-capture c: refused, receiver-may-be-null
+independent-2026-12-24-inherit a: refused, receiver-may-be-null
+independent-2026-12-24-inherit b: accepted
+independent-2026-12-24-inherit c: accepted
+independent-2026-12-24-inherit d: refused, base-access
+independent-2026-12-24-inherit e: accepted
+independent-2026-12-24-nullrecv a: refused, receiver-may-be-null
+independent-2026-12-24-nullrecv b: refused, receiver-may-be-null
+independent-2026-12-24-nullrecv c: refused, receiver-may-be-null
+independent-2026-12-24-nullrecv d: refused, receiver-may-be-null
+independent-2026-12-24-structrecv a: refused, receiver-not-variable
+independent-2026-12-24-structrecv b: accepted
+independent-2026-12-24-structrecv c: accepted
+independent-2026-12-24-structrecv d: accepted
 review-2026-12-24-callerarg a: refused, caller-info
 review-2026-12-24-closure a: accepted
 review-2026-12-24-closure-this a: refused, method-identity-observable

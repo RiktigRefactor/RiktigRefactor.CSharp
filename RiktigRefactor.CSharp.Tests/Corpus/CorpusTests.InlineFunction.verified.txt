@@ -23,6 +23,45 @@ experimental-2026-12-24-overflow a: refused, would-introduce-errors
 experimental-2026-12-24-throwarg a: refused, unsupported-construct
 experimental-2026-12-24-type-hidden a: accepted
 experimental-2026-12-24-unreach a: accepted
+independent-2026-12-24-forms a0: accepted
+independent-2026-12-24-forms a10: accepted
+independent-2026-12-24-forms a11: accepted
+independent-2026-12-24-forms a12: refused, evaluation-order
+independent-2026-12-24-forms a13: refused, evaluation-order
+independent-2026-12-24-forms a14: refused, not-ordinary-parameter
+independent-2026-12-24-forms a15: refused, not-ordinary-parameter
+independent-2026-12-24-forms a16: refused, unsupported-construct
+independent-2026-12-24-forms a17: refused, expression-tree-or-query
+independent-2026-12-24-forms a18: refused, not-ordinary-parameter
+independent-2026-12-24-forms a19: refused, not-ordinary-parameter
+independent-2026-12-24-forms a1: accepted
+independent-2026-12-24-forms a20: accepted
+independent-2026-12-24-forms a21: accepted
+independent-2026-12-24-forms a22: accepted
+independent-2026-12-24-forms a23: refused, not-static-method
+independent-2026-12-24-forms a24: refused, not-ordinary-parameter
+independent-2026-12-24-forms a25: accepted
+independent-2026-12-24-forms a26: refused, binding-would-change
+independent-2026-12-24-forms a27: refused, unsupported-construct
+independent-2026-12-24-forms a28: refused, binding-would-change
+independent-2026-12-24-forms a29: accepted
+independent-2026-12-24-forms a2: accepted
+independent-2026-12-24-forms a30: accepted
+independent-2026-12-24-forms a31: accepted
+independent-2026-12-24-forms a32: accepted
+independent-2026-12-24-forms a33: accepted
+independent-2026-12-24-forms a34: accepted
+independent-2026-12-24-forms a35: accepted
+independent-2026-12-24-forms a3: accepted
+independent-2026-12-24-forms a4: accepted
+independent-2026-12-24-forms a5: accepted
+independent-2026-12-24-forms a6: accepted
+independent-2026-12-24-forms a7: accepted
+independent-2026-12-24-forms a8: accepted
+independent-2026-12-24-forms a9: accepted
+independent-2026-12-24-inparam a: accepted
+independent-2026-12-24-inparam b: accepted
+independent-2026-12-24-inparam c: accepted
 review-2026-12-24-callerarg a: accepted
 review-2026-12-24-callermember a: refused, caller-info
 review-2026-12-24-const-bytector a: refused, evaluation-order

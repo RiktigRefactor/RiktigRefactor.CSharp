@@ -490,6 +490,17 @@ i7_struct_s 1: refused, initialization-order
 i7_struct_t 1: refused, initialization-order
 i7_threadstatic_s 1: refused, initialization-order
 i7_threadstatic_t 1: refused, initialization-order
+independent-2026-12-24-extops a: refused, binding-would-change
+independent-2026-12-24-extops b: refused, binding-would-change
+independent-2026-12-24-extops c: refused, binding-would-change
+independent-2026-12-24-extops d: refused, binding-would-change
+independent-2026-12-24-extops e: refused, binding-would-change
+independent-2026-12-24-extops f: refused, binding-would-change
+independent-2026-12-24-extops g: refused, binding-would-change
+independent-2026-12-24-extops h: refused, binding-would-change
+independent-2026-12-24-extops i: refused, binding-would-change
+independent-2026-12-24-extops j: refused, binding-would-change
+independent-2026-12-24-extops k: refused, binding-would-change
 init01 1: accepted
 init01 1_2: refused, initialization-order
 init01 1_3: accepted

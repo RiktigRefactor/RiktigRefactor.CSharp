@@ -1,4 +1,43 @@
 ﻿copies-2026-12-24-callerarg a: accepted
+independent-2026-12-24-forms a0: refused, return-conversion-differs
+independent-2026-12-24-forms a10: refused, return-conversion-differs
+independent-2026-12-24-forms a11: refused, return-conversion-differs
+independent-2026-12-24-forms a12: refused, return-conversion-differs
+independent-2026-12-24-forms a13: refused, return-conversion-differs
+independent-2026-12-24-forms a14: refused, captured-variable
+independent-2026-12-24-forms a15: refused, observable-after-return
+independent-2026-12-24-forms a16: refused, no-symbol
+independent-2026-12-24-forms a17: refused, not-local-variable
+independent-2026-12-24-forms a18: refused, captured-variable
+independent-2026-12-24-forms a19: refused, captured-variable
+independent-2026-12-24-forms a1: refused, return-conversion-differs
+independent-2026-12-24-forms a20: accepted
+independent-2026-12-24-forms a21: refused, branches-do-not-assign
+independent-2026-12-24-forms a22: accepted
+independent-2026-12-24-forms a23: refused, no-symbol
+independent-2026-12-24-forms a24: refused, no-symbol
+independent-2026-12-24-forms a25: refused, no-symbol
+independent-2026-12-24-forms a26: accepted
+independent-2026-12-24-forms a27: refused, branches-do-not-assign
+independent-2026-12-24-forms a28: refused, return-conversion-differs
+independent-2026-12-24-forms a29: accepted
+independent-2026-12-24-forms a2: refused, return-conversion-differs
+independent-2026-12-24-forms a30: refused, return-conversion-differs
+independent-2026-12-24-forms a31: refused, return-conversion-differs
+independent-2026-12-24-forms a32: refused, return-conversion-differs
+independent-2026-12-24-forms a33: refused, return-conversion-differs
+independent-2026-12-24-forms a34: accepted
+independent-2026-12-24-forms a35: refused, return-conversion-differs
+independent-2026-12-24-forms a36: refused, return-conversion-differs
+independent-2026-12-24-forms a37: refused, return-conversion-differs
+independent-2026-12-24-forms a38: refused, branches-do-not-assign
+independent-2026-12-24-forms a3: refused, return-conversion-differs
+independent-2026-12-24-forms a4: refused, return-conversion-differs
+independent-2026-12-24-forms a5: refused, return-conversion-differs
+independent-2026-12-24-forms a6: refused, return-conversion-differs
+independent-2026-12-24-forms a7: refused, return-conversion-differs
+independent-2026-12-24-forms a8: refused, return-conversion-differs
+independent-2026-12-24-forms a9: refused, return-conversion-differs
 review-2026-12-24-ref-ext-block a: accepted
 review-2026-12-24-ref-ext-old a: accepted
 review-2026-12-24-ref-ext-pattern a: accepted

@@ -8,6 +8,13 @@ experimental-2026-12-24-order a: refused, evaluation-order
 experimental-2026-12-24-record a: refused, invalid-receiver
 experimental-2026-12-24-shadowfield a: refused, inaccessible
 experimental-2026-12-24-typeof a: refused, inaccessible
+independent-2026-12-24-nullarg a: refused, receiver-may-be-null
+independent-2026-12-24-nullarg b: refused, receiver-may-be-null
+independent-2026-12-24-nullarg c: refused, receiver-may-be-null
+independent-2026-12-24-nullarg d: refused, receiver-may-be-null
+independent-2026-12-24-nullarg e: refused, unsupported-receiver
+independent-2026-12-24-nullarg f: accepted
+independent-2026-12-24-nullarg g: refused, receiver-may-be-null
 review-2026-12-24-callerarg a: refused, caller-info
 review-2026-12-24-closure-this a: refused, method-identity-observable
 review-2026-12-24-dynamicarg a: refused, dynamic-access-possible

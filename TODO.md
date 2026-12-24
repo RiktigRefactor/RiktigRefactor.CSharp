@@ -24,6 +24,8 @@
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
+  - Inline Variable: a call or field read whose use is in the first statement of a plain, `checked` or `try` block that comes right after the declaration.
+  - Every refactoring: a file with several names on disk (hard links), when every name is loaded.
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, primary constructor parameters, and closures that only read a variable that never changes.
   - Both extractions: a variable that the selection declares and a lambda captures, when a label before the selection in its block has a `goto` that can't run after the selection, or when the variable is declared in a block inside the selection, which each run enters again; and in Extract Method, any `goto case` or `goto default` in a `switch` around the selection.
   - Move Static Member: a member whose body uses `typeof` or `nameof` of its own type, a member called in a `let` clause, and `--create-target` when the body needs a `using` alias or `using static`.

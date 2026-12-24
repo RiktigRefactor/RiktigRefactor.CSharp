@@ -14,6 +14,45 @@ experimental-2026-12-24-raw a: accepted
 experimental-2026-12-24-static-local a: accepted
 experimental-2026-12-24-verbatim a: accepted
 experimental-2026-12-24-verbatim2 a: accepted
+independent-2026-12-24-forms a0: refused, method-identity-observable
+independent-2026-12-24-forms a10: refused, loop-variable-assigned
+independent-2026-12-24-forms a11: accepted
+independent-2026-12-24-forms a12: refused, method-identity-observable
+independent-2026-12-24-forms a13: accepted
+independent-2026-12-24-forms a14: refused, unsupported-loop
+independent-2026-12-24-forms a15: accepted
+independent-2026-12-24-forms a16: accepted
+independent-2026-12-24-forms a17: accepted
+independent-2026-12-24-forms a18: accepted
+independent-2026-12-24-forms a19: accepted
+independent-2026-12-24-forms a1: refused, method-identity-observable
+independent-2026-12-24-forms a20: refused, unsupported-loop
+independent-2026-12-24-forms a21: refused, unsupported-loop
+independent-2026-12-24-forms a22: refused, non-local-control-flow
+independent-2026-12-24-forms a23: refused, unsupported-loop
+independent-2026-12-24-forms a24: refused, no-symbol
+independent-2026-12-24-forms a25: refused, unsupported-loop
+independent-2026-12-24-forms a26: accepted
+independent-2026-12-24-forms a27: refused, unsupported-loop
+independent-2026-12-24-forms a28: accepted
+independent-2026-12-24-forms a29: accepted
+independent-2026-12-24-forms a2: refused, method-identity-observable
+independent-2026-12-24-forms a30: accepted
+independent-2026-12-24-forms a31: refused, unsupported-loop
+independent-2026-12-24-forms a32: refused, unsupported-loop
+independent-2026-12-24-forms a33: accepted
+independent-2026-12-24-forms a34: refused, unsupported-loop
+independent-2026-12-24-forms a35: refused, unsupported-loop
+independent-2026-12-24-forms a36: accepted
+independent-2026-12-24-forms a37: refused, unsupported-loop
+independent-2026-12-24-forms a38: refused, unsupported-loop
+independent-2026-12-24-forms a3: refused, unsupported-loop
+independent-2026-12-24-forms a4: refused, unsupported-loop
+independent-2026-12-24-forms a5: refused, unsupported-loop
+independent-2026-12-24-forms a6: refused, unsupported-loop
+independent-2026-12-24-forms a7: refused, unsupported-loop
+independent-2026-12-24-forms a8: refused, non-local-control-flow
+independent-2026-12-24-forms a9: refused, non-local-control-flow
 review-2026-12-24-delegate-lambda a: refused, method-identity-observable
 review-2026-12-24-delegate-methodgroup a: accepted
 review-2026-12-24-pointer a: refused, loop-variable-assigned

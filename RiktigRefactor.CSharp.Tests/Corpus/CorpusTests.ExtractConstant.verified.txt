@@ -1,4 +1,45 @@
-﻿review-2026-12-24-bytector a: accepted
+﻿independent-2026-12-24-forms a0: refused, literal-in-constant-expression
+independent-2026-12-24-forms a10: refused, literal-in-constant-expression
+independent-2026-12-24-forms a11: refused, invalid-selection
+independent-2026-12-24-forms a12: refused, literal-in-constant-expression
+independent-2026-12-24-forms a13: accepted
+independent-2026-12-24-forms a14: refused, literal-in-constant-expression
+independent-2026-12-24-forms a15: refused, literal-in-constant-expression
+independent-2026-12-24-forms a16: refused, invalid-selection
+independent-2026-12-24-forms a17: accepted
+independent-2026-12-24-forms a18: refused, binding-would-change
+independent-2026-12-24-forms a19: accepted
+independent-2026-12-24-forms a1: refused, literal-in-constant-expression
+independent-2026-12-24-forms a20: refused, binding-would-change
+independent-2026-12-24-forms a21: accepted
+independent-2026-12-24-forms a22: refused, binding-would-change
+independent-2026-12-24-forms a23: accepted
+independent-2026-12-24-forms a24: refused, invalid-selection
+independent-2026-12-24-forms a25: refused, literal-in-constant-expression
+independent-2026-12-24-forms a26: refused, binding-would-change
+independent-2026-12-24-forms a27: refused, literal-in-constant-expression
+independent-2026-12-24-forms a28: refused, literal-in-constant-expression
+independent-2026-12-24-forms a29: refused, literal-in-constant-expression
+independent-2026-12-24-forms a2: refused, binding-would-change
+independent-2026-12-24-forms a30: refused, binding-would-change
+independent-2026-12-24-forms a32: refused, binding-would-change
+independent-2026-12-24-forms a33: accepted
+independent-2026-12-24-forms a34: refused, would-introduce-errors
+independent-2026-12-24-forms a35: accepted
+independent-2026-12-24-forms a36: refused, literal-in-constant-expression
+independent-2026-12-24-forms a37: refused, literal-in-constant-expression
+independent-2026-12-24-forms a38: refused, literal-in-constant-expression
+independent-2026-12-24-forms a39: refused, literal-in-constant-expression
+independent-2026-12-24-forms a3: accepted
+independent-2026-12-24-forms a4: refused, binding-would-change
+independent-2026-12-24-forms a5: accepted
+independent-2026-12-24-forms a6: refused, would-introduce-errors
+independent-2026-12-24-forms a7: refused, literal-in-constant-expression
+independent-2026-12-24-forms a8: refused, literal-in-constant-expression
+independent-2026-12-24-forms a9: refused, literal-in-constant-expression
+independent-2026-12-24-forms b30: refused, binding-would-change
+independent-2026-12-24-forms opt: refused, binding-would-change
+review-2026-12-24-bytector a: accepted
 review-2026-12-24-byteoverload a: accepted
 review-2026-12-24-cs11-dynamic a: refused, dynamic-access-possible
 review-2026-12-24-cs11-getfield a: refused, string-names-symbol
