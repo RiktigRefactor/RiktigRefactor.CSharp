@@ -26,7 +26,8 @@ public partial record AttackProgram(string Name, IReadOnlyDictionary<string, str
                 ? place
                 : throw new InvalidOperationException($"{name}: no marker for attack {header.Groups["id"].Value}."),
             header.Groups["argument"].Value,
-            [.. header.Groups["option"].Captures.Select(option => option.Value)]));
+            [.. header.Groups["option"].Captures.Select(option => option.Value)],
+            positions));
         return new AttackProgram(name, files, [.. attacks]);
     }
 

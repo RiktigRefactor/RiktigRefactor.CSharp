@@ -2,14 +2,28 @@
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ChainExclusiveIfs;
 using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
+using RiktigRefactor.CSharp.ConvertToInstanceMethod;
+using RiktigRefactor.CSharp.ExtractConstant;
 using RiktigRefactor.CSharp.ExtractIife;
 using RiktigRefactor.CSharp.ExtractMethod;
+using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+using RiktigRefactor.CSharp.ExtractVariable;
+using RiktigRefactor.CSharp.InlineFunction;
+using RiktigRefactor.CSharp.InlineVariable;
+using RiktigRefactor.CSharp.IntroduceGuardClause;
 using RiktigRefactor.CSharp.JoinNestedIfs;
+using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.Rename;
+using RiktigRefactor.CSharp.ReorderParameters;
+using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
+using RiktigRefactor.CSharp.ReplaceParameterWithValue;
+using RiktigRefactor.CSharp.ReturnFromEachBranch;
 using RiktigRefactor.CSharp.SplitAndCondition;
+using RiktigRefactor.CSharp.UnrollLoop;
 
 namespace RiktigRefactor.CSharp.Attacks;
 
@@ -34,6 +48,11 @@ public record AttackedRefactoring(
     const string AllowCallerInfoChanges = "--allow-caller-info-changes";
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
+    const string AllowEvaluationOrderChanges = "--allow-evaluation-order-changes";
+    const string NoArgument = "`-`, as it takes none";
+
+    /// <summary>The list of refactorings, for one that has no page of its own yet.</summary>
+    const string NoPage = "README.md";
 
     const string CallTwice = """
             static int Twice(int x) => 2 * x;
@@ -276,6 +295,194 @@ public record AttackedRefactoring(
         RelatedSpecPages = ["consolidate-duplicate-conditional-fragments.md"],
     };
 
+    public static AttackedRefactoring ExtractVariable { get; } = ForStatements(
+        "ExtractVariable",
+        "Extract Variable",
+        "extract-variable.md",
+        "extract-variable --from LINE:COLUMN --to LINE:COLUMN --new-name NAME",
+        "the name of the new variable",
+        "Added",
+        "var count = 1; Console.WriteLine(/*[a*/count + 1/*]a*/);",
+        (solution, document, attack, cancellationToken) => ExtractVariableRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
+    public static AttackedRefactoring InlineVariable { get; } = ForStatements(
+        "InlineVariable",
+        "Inline Variable",
+        NoPage,
+        "inline-variable --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        "var /*@a*/count = 1;\n        Console.WriteLine(count + 1);",
+        AtCursor(InlineVariableRefactoring.InlineAsync));
+
+    public static AttackedRefactoring ExtractConstant { get; } = ForStatements(
+        "ExtractConstant",
+        "Extract Constant",
+        "extract-constant.md",
+        "extract-constant --from LINE:COLUMN --to LINE:COLUMN --new-name NAME",
+        "the name of the constant",
+        "Added",
+        "Console.WriteLine(/*[a*/1/*]a*/);",
+        (solution, document, attack, cancellationToken) => ExtractConstantRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
+    public static AttackedRefactoring RemoveDeadAssignment { get; } = ForStatements(
+        "RemoveDeadAssignment",
+        "Remove Dead Assignment",
+        NoPage,
+        "remove-dead-assignment --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        "var count = 1;\n        /*@a*/count = 2;\n        count = 3;\n        Console.WriteLine(count);",
+        AtCursor(RemoveDeadAssignmentRefactoring.RemoveAsync));
+
+    public static AttackedRefactoring IntroduceGuardClause { get; } = ForStatements(
+        "IntroduceGuardClause",
+        "Introduce Guard Clause",
+        NoPage,
+        "introduce-guard-clause --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        "var count = 1;\n        /*@a*/if (count > 0)\n        {\n            Console.WriteLine(count);\n        }",
+        AtCursor(IntroduceGuardClauseRefactoring.IntroduceAsync));
+
+    public static AttackedRefactoring UnrollLoop { get; } = ForStatements(
+        "UnrollLoop",
+        "Unroll Loop",
+        "unroll-loop.md",
+        "unroll-loop --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        "/*@a*/for (var i = 0; i < 2; i++)\n        {\n            Console.WriteLine(i);\n        }",
+        AtCursor(UnrollLoopRefactoring.UnrollAsync));
+
+    public static AttackedRefactoring ReturnFromEachBranch { get; } = ForMembers(
+        "ReturnFromEachBranch",
+        "Return from Each Branch",
+        "return-from-each-branch.md",
+        "return-from-each-branch --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        """
+            static string Size(int x)
+            {
+                string size;
+                /*@a*/if (x > 1)
+                {
+                    size = "big";
+                }
+                else
+                {
+                    size = "small";
+                }
+
+                return size;
+            }
+
+            static void Main() => Console.WriteLine(Size(1));
+        """,
+        AtCursor(ReturnFromEachBranchRefactoring.ReturnAsync));
+
+    public static AttackedRefactoring InlineFunction { get; } = ForMembers(
+        "InlineFunction",
+        "Inline Function",
+        "inline-function.md",
+        "inline-function --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        CallTwice,
+        AtCursor(InlineFunctionRefactoring.InlineAsync));
+
+    public static AttackedRefactoring ReplaceParameterWithValue { get; } = ForMembers(
+        "ReplaceParameterWithValue",
+        "Replace Parameter with Value",
+        "replace-parameter-with-value.md",
+        "replace-parameter-with-value --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        """
+            static int Twice(int /*@a*/x) => 2 * x;
+            static void Main() { Console.WriteLine(Twice(3)); }
+        """,
+        AtCursor(ReplaceParameterWithValueRefactoring.ReplaceAsync));
+
+    public static AttackedRefactoring ExtractObjectFromArguments { get; } = ForMembers(
+        "ExtractObjectFromArguments",
+        "Extract Object from Arguments",
+        "extract-object-from-arguments.md",
+        "extract-object-from-arguments --at LINE:COLUMN --parameters NAME,NAME --type-name NAME",
+        "the parameters, separated by commas, then `:` and the name of the new type",
+        "x,y:Point",
+        """
+            static int /*@a*/Sum(int x, int y) => x + y;
+            static void Main() { Console.WriteLine(Sum(1, 2)); }
+        """,
+        (solution, document, attack, cancellationToken) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, attack.Place.Start, attack.Argument.Split(':')[0].Split(','), attack.Argument.Split(':')[^1], null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
+    public static AttackedRefactoring MakeMethodStatic { get; } = ForMembers(
+        "MakeMethodStatic",
+        "Make Method Static",
+        "make-method-static.md",
+        "make-method-static --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        """
+            int _x = 3;
+            int /*@a*/Twice() => 2 * this._x;
+            static void Main() { Console.WriteLine(new P().Twice()); }
+        """,
+        (solution, document, attack, cancellationToken) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, attack.Place.Start, null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
+    public static AttackedRefactoring ConvertToInstanceMethod { get; } = ForMembers(
+        "ConvertToInstanceMethod",
+        "Convert Static Method to Instance Method",
+        "convert-to-instance-method.md",
+        "convert-to-instance-method --at LINE:COLUMN --receiver NAME",
+        "the parameter that becomes the receiver",
+        "p",
+        """
+            int _x = 3;
+            static int /*@a*/Twice(P p) => 2 * p._x;
+            static void Main() { Console.WriteLine(Twice(new P())); }
+        """,
+        (solution, document, attack, cancellationToken) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
+    public static AttackedRefactoring ReorderParameters { get; } = ForMembers(
+        "ReorderParameters",
+        "Reorder Parameters",
+        "reorder-parameters.md",
+        "reorder-parameters --at LINE:COLUMN --parameters NAME,NAME",
+        "every parameter in the new order, separated by commas",
+        "y,x",
+        """
+            static int /*@a*/Minus(int x, int y) => x - y;
+            static void Main() { Console.WriteLine(Minus(1, 2)); }
+        """,
+        (solution, document, attack, cancellationToken) => ReorderParametersRefactoring.ReorderAsync(solution, document, attack.Place.Start, attack.Argument.Split(','), attack.Has(AllowEvaluationOrderChanges), attack.Has(AllowCallerInfoChanges), cancellationToken),
+        AllowEvaluationOrderChanges);
+
+    public static AttackedRefactoring ReplaceDuplicateMethod { get; } = ForMembers(
+        "ReplaceDuplicateMethod",
+        "Replace Duplicate Method with Call",
+        "replace-duplicate-method.md",
+        "replace-duplicate-method --at LINE:COLUMN --keep-at LINE:COLUMN",
+        "the id of another marker, before the name of the method to keep",
+        "kept",
+        """
+            static int /*@kept*/Twice(int x) => 2 * x;
+            static int /*@a*/Double(int x) => 2 * x;
+            static void Main() { Console.WriteLine(Twice(1) + Double(2)); }
+        """,
+        (solution, document, attack, cancellationToken) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(
+            solution,
+            TestWorkspace.FindDocument(solution, attack.OtherPlaces[attack.Argument].File),
+            attack.OtherPlaces[attack.Argument].Start,
+            document,
+            attack.Place.Start,
+            attack.Has(WidenAccessibility),
+            attack.Has(AllowCallerInfoChanges),
+            cancellationToken),
+        WidenAccessibility);
+
     public static IReadOnlyList<AttackedRefactoring> All { get; } =
     [
         Rename,
@@ -287,9 +494,44 @@ public record AttackedRefactoring(
         ChainExclusiveIfs,
         ConsolidateDuplicateConditionalFragments,
         MoveStatementIntoBranches,
+        ExtractVariable,
+        InlineVariable,
+        ExtractConstant,
+        RemoveDeadAssignment,
+        IntroduceGuardClause,
+        UnrollLoop,
+        ReturnFromEachBranch,
+        InlineFunction,
+        ReplaceParameterWithValue,
+        ExtractObjectFromArguments,
+        MakeMethodStatic,
+        ConvertToInstanceMethod,
+        ReorderParameters,
+        ReplaceDuplicateMethod,
     ];
 
     static Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> AtCursor(
         Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactorAsync)
         => (solution, document, attack, cancellationToken) => refactorAsync(solution, document, attack.Place.Start, attack.Has(AllowCallerInfoChanges), cancellationToken);
+
+    static TextSpan SelectionOf(Attack attack) => TextSpan.FromBounds(attack.Place.Start, attack.Place.End);
+
+    static AttackedRefactoring ForStatements(string name, string title, string specPage, string commandLine, string argument, string exampleArgument, string exampleStatements, Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> refactorAsync)
+        => ForMembers(name, title, specPage, commandLine, argument, exampleArgument, "    static void Main()\n    {\n        " + exampleStatements + "\n    }", refactorAsync);
+
+    /// <summary>An experimental refactoring; it attacks a selection if its example does.</summary>
+    static AttackedRefactoring ForMembers(string name, string title, string specPage, string commandLine, string argument, string exampleArgument, string exampleMembers, Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> refactorAsync, params string[] otherOptions)
+        => new(
+            name,
+            title,
+            specPage,
+            commandLine + " --experimental",
+            argument,
+            AttacksSelections: exampleMembers.Contains("/*[a*/", StringComparison.Ordinal),
+            [AllowCallerInfoChanges, .. otherOptions],
+            refactorAsync)
+        {
+            ExampleArgument = exampleArgument,
+            ExampleMembers = exampleMembers.ReplaceLineEndings("\n"),
+        };
 }
