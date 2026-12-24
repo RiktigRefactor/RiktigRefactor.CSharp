@@ -43,10 +43,12 @@ Every condition is `variable == constant` or `constant == variable`, with the sa
 
 Nothing may change the variable while the first statement runs, so only these uses of it are accepted anywhere in the function:
 
-- Reading its value, also in a lambda, local function or query, but not in an expression tree.
+- Reading its value, also in a lambda, local function or query, whether that becomes a delegate or an expression tree, such as `db.Users.Where(u => u.Id == id)`.
 - Outside the first statement and outside lambdas, local functions and query expressions, assigning it, and passing it as `out` to a call that can't keep the reference.
 
 For conditions on a field or property, first [extract a variable](extract-variable.md).
+
+One risk remains, a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#expression-trees-rewritten-into-assignments): code that takes an expression tree over the variable apart, rewrites it into an assignment, such as with `Expression.Assign`, and runs that in the first body changes the variable.
 
 ## What is refused
 
@@ -57,7 +59,7 @@ For conditions on a field or property, first [extract a variable](extract-variab
 | `unsupported-condition` | A condition is not a comparison as above, or two of them compare different variables or in different types, such as `u == -1` and `u == 1` for a `uint`. |
 | `not-exclusive` | Both statements test the same value, so both bodies can run. |
 | `not-local-variable` | The variable is a `ref`, `out` or `in` parameter, a `ref` local, a primary constructor parameter, or a variable of an enclosing function. |
-| `variable-may-change` | The variable is used in another way, such as an assignment in the first statement, or in a lambda or a query; `ref`, `in` or `&`; a user-defined operator or conversion with an `in` parameter; a reference that a lambda or local function returns; a positional pattern that declares it when `Deconstruct` can keep a reference to it; a pattern, deconstruction or `foreach` that calls an extension whose receiver is a reference; or in an expression tree. |
+| `variable-may-change` | The variable is used in another way, such as an assignment in the first statement, or in a lambda or a query; `ref`, `in` or `&`; a user-defined operator or conversion with an `in` parameter; a reference that a lambda or local function returns; a positional pattern that declares it when `Deconstruct` can keep a reference to it; a pattern, deconstruction or `foreach` that calls an extension whose receiver is a reference. |
 | `preprocessor-region` | A directive is between the statements, an `#if` is inside one, code that this configuration leaves out mentions the variable, a statement or the code around it differs in another configuration, such as by an `else` after it, or the project has an `#if` that depends on a symbol such as `DEBUG` and a constant is a member of an enumeration it declares. |
 | `conditional-source-file` | The project may compile other files in another configuration. |
 | `input-has-errors` | The project does not compile, so the meaning of its code can't be known. |

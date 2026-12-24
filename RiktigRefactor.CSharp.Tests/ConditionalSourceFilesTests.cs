@@ -19,6 +19,7 @@ using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.Rename;
+using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
@@ -45,6 +46,7 @@ public class ConditionalSourceFilesTests : IDisposable
         ["Make Method Static"] = (solution, document, position) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position),
         ["Move Statement into Branches"] = (solution, document, position) => MoveStatementIntoBranchesRefactoring.MoveAsync(solution, document, position),
         ["Remove Dead Assignment"] = (solution, document, position) => RemoveDeadAssignmentRefactoring.RemoveAsync(solution, document, position),
+        ["Reorder Parameters"] = (solution, document, position) => ReorderParametersRefactoring.ReorderAsync(solution, document, position, ["size", "count"]),
         ["Replace Duplicate Method with Call"] = (solution, document, position) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, position, document, position + "First() => 5; static int ".Length),
         ["Replace Parameter with Value"] = (solution, document, position) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, position),
         ["Return from Each Branch"] = (solution, document, position) => ReturnFromEachBranchRefactoring.ReturnAsync(solution, document, position),
@@ -69,6 +71,7 @@ public class ConditionalSourceFilesTests : IDisposable
         { "Make Method Static", "static void Run(Order order, bool isOpen, int count)\n{\nnew Program().Work();\n} void |Work() => Log(1);" },
         { "Move Statement into Branches", "static void Run(Order order, bool isOpen, int count)\n{\nif (isOpen)\n{\nLog(1);\n}\nelse\n{\nLog(2);\n}\n|Log(3);\n}" },
         { "Remove Dead Assignment", "static void Run(Order order, bool isOpen, int count)\n{\nint two;\n|two = 2;\nLog(1);\n}" },
+        { "Reorder Parameters", "static void Run(Order order, bool isOpen, int count)\n{\nArea(1, 2);\n} static int |Area(int count, int size) => count * size;" },
         { "Replace Duplicate Method with Call", "static void Run(Order order, bool isOpen, int count)\n{\nLog(First() + Second());\n} static int |First() => 5; static int Second() => 5;" },
         { "Replace Parameter with Value", "static void Run(Order order, bool isOpen, int count)\n{\nPrint(5);\n} static void Print(int |value) { Log(value); }" },
         { "Return from Each Branch", "static void Run(Order order, bool isOpen, int count)\n{\nPick(isOpen);\n} static int Pick(bool isOpen)\n{\nint result;\nif (isOpen)\n{\nresult = 1;\n}\nelse\n{\nresult = 2;\n}\nreturn |result;\n}" },

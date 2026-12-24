@@ -219,7 +219,7 @@ public class ConvertToInstanceMethodPlanner
                 continue;
             }
 
-            if (this._checkPreconditions && (Independence.IsWrittenPosition(name) || IsInsideNameof(model, name, this._cancellationToken)))
+            if (this._checkPreconditions && (IsWrittenPosition(name) || IsInsideNameof(model, name, this._cancellationToken)))
             {
                 return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or names it with `nameof`, which `this` can't be.", name.GetLocation(), null);
             }
@@ -361,15 +361,37 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.ReceiverMayBeNull, $"The receiver `{receiver}` might be null. The static method runs its body with a null argument, but an instance call would throw first.", receiver.GetLocation(), "Make it an extension method instead, which keeps the null behavior.");
         }
 
+        var independence = new ArgumentIndependence(model, this._cancellationToken);
         foreach (var earlier in call.ArgumentList.Arguments.TakeWhile(argument => argument != receiverArgument))
         {
-            if (!Independence.AreIndependent(model, earlier.Expression, receiver, this._cancellationToken))
+            if (model.GetOperation(earlier, this._cancellationToken) is not IArgumentOperation earlierOperation
+                || model.GetOperation(receiverArgument, this._cancellationToken) is not IArgumentOperation receiverOperation
+                || !independence.AreIndependent(earlierOperation, receiverOperation))
             {
                 return Refuse(RefusalCodes.EvaluationOrder, $"`{earlier.Expression}` is evaluated before the receiver `{receiver}` today, and would be evaluated after it.", earlier.GetLocation(), "Put the value in a local first.");
             }
         }
 
         return null;
+    }
+
+    static bool IsWrittenPosition(ExpressionSyntax name)
+    {
+        SyntaxNode node = name;
+        while (node.Parent is ParenthesizedExpressionSyntax or ArgumentSyntax { Parent: TupleExpressionSyntax } or TupleExpressionSyntax)
+        {
+            node = node.Parent;
+        }
+
+        return node.Parent switch
+        {
+            AssignmentExpressionSyntax assignment => assignment.Left == node,
+            PrefixUnaryExpressionSyntax prefix => prefix.IsKind(SyntaxKind.PreIncrementExpression) || prefix.IsKind(SyntaxKind.PreDecrementExpression) || prefix.IsKind(SyntaxKind.AddressOfExpression),
+            PostfixUnaryExpressionSyntax => true,
+            ArgumentSyntax argument => !argument.RefKindKeyword.IsKind(SyntaxKind.None),
+            RefExpressionSyntax => true,
+            _ => false,
+        };
     }
 
     /// <summary>The span of the item at <paramref name="index"/>, with the comma that separates it from the next item, or else from the previous one.</summary>

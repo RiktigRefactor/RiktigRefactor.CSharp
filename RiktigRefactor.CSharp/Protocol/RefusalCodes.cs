@@ -99,4 +99,6 @@ public static class RefusalCodes
     public const string UsesLocalDeclaration = "uses-local-declaration";
     public const string AssignsReadonlyMember = "assigns-readonly-member";
     public const string ConditionalCall = "conditional-call";
+    public const string InvalidOrder = "invalid-order";
+    public const string UnsupportedFunction = "unsupported-function";
 }

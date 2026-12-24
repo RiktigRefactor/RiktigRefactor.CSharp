@@ -7,6 +7,7 @@ public static class WarningCodes
     public const string TargetCreated = "target-created";
     public const string CallerInfoChanged = "caller-info-changed";
     public const string CommentLost = "comment-lost";
+    public const string EvaluationOrderChanged = "evaluation-order-changed";
     public const string VisibleOutsideWorkspace = "visible-outside-workspace";
     public const string CommitFailed = "commit-failed";
 }

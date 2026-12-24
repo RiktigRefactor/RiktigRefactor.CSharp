@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Tool;
@@ -55,6 +56,15 @@ public static class CommitDescriptions
         var method = Qualified(await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false));
         var parameterName = arguments.ParameterName is null ? null : $"--parameter-name {arguments.ParameterName}";
         return new("extract-object-from-arguments", $"Extract Object `{arguments.TypeName}` from Arguments of `{method}`", arguments.At, Join("--parameters", string.Join(' ', arguments.Parameters), "--type-name", arguments.TypeName, parameterName, Flag(arguments.AllowCallerInfoChanges)));
+    }
+
+    public static async Task<CommitDescription> ReorderParametersAsync(Document document, SourceText text, ReorderParametersArguments arguments, CancellationToken cancellationToken)
+    {
+        var offset = Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At));
+        var function = await ReorderParametersRefactoring.FindFunctionAtAsync(document, offset, cancellationToken).ConfigureAwait(false)
+            ?? throw new InvalidOperationException($"Found no function at {arguments.At} to name in the commit message.");
+        var options = Join("--parameters", string.Join(' ', arguments.Parameters), Flag(arguments.AllowEvaluationOrderChanges, "--allow-evaluation-order-changes"), Flag(arguments.AllowCallerInfoChanges));
+        return new("reorder-parameters", $"Reorder Parameters of `{Qualified(function)}`", arguments.At, options);
     }
 
     public static async Task<CommitDescription> MakeMethodStaticAsync(Document document, SourceText text, MakeMethodStaticArguments arguments, CancellationToken cancellationToken)

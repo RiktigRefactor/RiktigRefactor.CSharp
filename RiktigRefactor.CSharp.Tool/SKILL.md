@@ -45,6 +45,7 @@ Review the diff and run the tests after using one.
 | `return-from-each-branch` | cursor | Returns the value from each branch instead of assigning a variable that is then returned. |
 | `unroll-loop` | cursor on `for` or `foreach` | Replaces a small loop with a copy of its body per iteration. |
 | `extract-object-from-arguments --parameters A B --type-name NAME` | cursor on the method | Groups parameters into a new record and updates the calls. |
+| `reorder-parameters --parameters A B C` | cursor on the method or constructor | Puts the parameters in the given order, which names all of them, and updates the calls. |
 
 ## Locations
 
@@ -67,7 +68,7 @@ The exit code is 0 on success, 1 on a refusal, 2 on an error, and 3 when `--comm
 A refusal has a code, a message, usually a location, and sometimes a suggestion.
 Change the selection or the code as it says, then retry.
 Do not make the same change by hand to get around a refusal without telling the user that it is not verified.
-`--allow-caller-info-changes` can change behavior; ask the user before using it.
+`--allow-caller-info-changes` and `--allow-evaluation-order-changes` can change behavior; ask the user before using them.
 
 ## Reporting an issue
 

@@ -100,6 +100,13 @@ public class SuccessChainExclusiveIfsCaseTests
         => ChainExclusiveIfsCase.InDirectory("basic/enumeration")
             .RunAsync();
 
+    // A predicate that Entity Framework would translate reads the variable in an expression tree.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    public Task ExpressionTreeThatReads()
+        => ChainExclusiveIfsCase.InDirectory("basic/expression-tree-that-reads")
+            .RunAsync();
+
     // The first statement is already a chain.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]
@@ -135,6 +142,14 @@ public class SuccessChainExclusiveIfsCaseTests
     [Spec("C# spec §6.5.9 Nullable directive")]
     public Task PragmaInBody()
         => ChainExclusiveIfsCase.InDirectory("basic/pragma-in-body")
+            .RunAsync();
+
+    // The clauses of a query over an `IQueryable` are expression trees, which may read the variable.
+    [Fact]
+    [Spec("C# spec §8.6 Expression tree types")]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task QueryAsExpressionTree()
+        => ChainExclusiveIfsCase.InDirectory("basic/query-as-expression-tree")
             .RunAsync();
 
     // The clauses of a query are lambdas, which may read the variable.

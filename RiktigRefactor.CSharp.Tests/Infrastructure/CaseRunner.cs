@@ -11,6 +11,7 @@ public static class CaseRunner
     /// <param name="refactor">Runs the refactoring on the marker-free input, given the document and selection the markers named.</param>
     /// <param name="naive">Runs the naive implementation in the same way.</param>
     /// <param name="callerInfoWarnings">The calls, as <c>file:line</c>, that a successful refactoring must warn would receive different caller information.</param>
+    /// <param name="refusedPlaces">For a refactoring that refuses for each place that prevents it: all the places, as <c>file:line</c>. Without it, a refusal must have one reason.</param>
     public static Task RunAsync(
         string name,
         IReadOnlyDictionary<string, IReadOnlyList<string>>? projects,
@@ -18,7 +19,8 @@ public static class CaseRunner
         bool naiveMustFail,
         Func<Solution, DocumentId, Selection, Task<RefactoringResult>> refactor,
         Func<Solution, DocumentId, Selection, Task<Solution>> naive,
-        IReadOnlyList<string> callerInfoWarnings)
+        IReadOnlyList<string> callerInfoWarnings,
+        IReadOnlyList<string>? refusedPlaces = null)
         => RunAsync(
             name,
             projects,
@@ -27,10 +29,12 @@ public static class CaseRunner
             SelectionMarkers.Strip,
             (solution, selection) => refactor(solution, TestWorkspace.FindDocument(solution, selection.File), selection),
             (solution, selection) => naive(solution, TestWorkspace.FindDocument(solution, selection.File), selection),
-            callerInfoWarnings);
+            callerInfoWarnings,
+            refusedPlaces);
 
     /// <param name="stripMarkers">Removes the markers from the input files, and returns where they were.</param>
     /// <param name="callerInfoWarnings">The calls, as <c>file:line</c>, that a successful refactoring must warn would receive different caller information.</param>
+    /// <param name="refusedPlaces">For a refactoring that refuses for each place that prevents it: all the places, as <c>file:line</c>. Without it, a refusal must have one reason.</param>
     public static async Task RunAsync<TMarkers>(
         string name,
         IReadOnlyDictionary<string, IReadOnlyList<string>>? projects,
@@ -39,7 +43,8 @@ public static class CaseRunner
         Func<IReadOnlyDictionary<string, string>, (IReadOnlyDictionary<string, string> Files, TMarkers Markers)> stripMarkers,
         Func<Solution, TMarkers, Task<RefactoringResult>> refactor,
         Func<Solution, TMarkers, Task<Solution>> naive,
-        IReadOnlyList<string> callerInfoWarnings)
+        IReadOnlyList<string> callerInfoWarnings,
+        IReadOnlyList<string>? refusedPlaces = null)
     {
         var testCase = TestCase.Load(name);
         var (inputFiles, markers) = stripMarkers(testCase.InputFiles);
@@ -53,7 +58,15 @@ public static class CaseRunner
         if (refusalCode is { } expectedCode)
         {
             Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the refactoring succeeded.");
-            Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
+            if (refusedPlaces is null)
+            {
+                Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
+            }
+            else
+            {
+                Assert.Equal(refusedPlaces.Select(place => $"{expectedCode} {place}"), result.Reasons.Select(reason => $"{reason.Code} {reason.Location!.File}:{reason.Location.Start.Line}"));
+            }
+
             AssertCallerInfoRefusalSuggestsTheOption(result);
         }
         else

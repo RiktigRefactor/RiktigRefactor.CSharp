@@ -566,8 +566,7 @@ chain-exclusive-ifs-2026-12-23-mut-direct m6: refused, variable-may-change
 chain-exclusive-ifs-2026-12-23-mut-direct m7: refused, variable-may-change
 chain-exclusive-ifs-2026-12-23-mut-direct m8: refused, variable-may-change
 chain-exclusive-ifs-2026-12-23-mut-direct m9: refused, variable-may-change
-chain-exclusive-ifs-2026-12-23-mut-expression-tree a: refused, variable-may-change
-chain-exclusive-ifs-2026-12-23-mut-expression-tree b: refused, variable-may-change
+chain-exclusive-ifs-2026-12-23-mut-expression-tree b: accepted
 chain-exclusive-ifs-2026-12-23-mut-query m0: refused, variable-may-change
 chain-exclusive-ifs-2026-12-23-mut-query m10: refused, variable-may-change
 chain-exclusive-ifs-2026-12-23-mut-query m11: refused, variable-may-change
