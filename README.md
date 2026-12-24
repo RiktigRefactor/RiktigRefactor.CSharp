@@ -1,4 +1,4 @@
-# RiktigRefactor.CSharp
+﻿# RiktigRefactor.CSharp
 
 **Safe refactoring, built for AI agents.**
 
@@ -733,6 +733,25 @@ riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --new-name coun
 ```
 
 See [the command line](docs/command-line.md) for the options, exit codes and refusal codes.
+
+### MCP server
+
+`riktig-cs mcp` runs an [MCP](https://modelcontextprotocol.io/) server on stdin and stdout, for clients of protocol version 2026-07-28 or 2025-11-25.
+Add it to your agent's MCP configuration; for Claude Code:
+
+```shell
+claude mcp add riktig-cs -- riktig-cs mcp
+```
+
+Or, for clients that take JSON:
+
+```json
+{ "mcpServers": { "riktig-cs": { "command": "riktig-cs", "args": ["mcp"] } } }
+```
+
+It has a tool for each refactoring, such as `extract_method`, and `explain_refusal` and `list_refactorings`.
+A call writes nothing unless it has `apply: true`.
+There is no `batch` tool, as the tool has no batch mode yet.
 
 ## Reporting issues
 

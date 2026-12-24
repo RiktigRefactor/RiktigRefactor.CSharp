@@ -8,6 +8,28 @@ description: Use when renaming, extracting, inlining, or moving C# code. riktig-
 For the refactorings below, prefer this tool over editing by hand.
 Its output preserves behavior (unless you pass an `--allow-...` option or `--experimental`); a hand edit might not.
 
+## When to refactor
+
+A refactoring changes how code is written, not what it does.
+[When and why to refactor](https://raw.githubusercontent.com/RiktigRefactor/RiktigRefactor.Spec/main/refactorings/when-and-why.md) says what each one gains, and when to leave the code alone.
+
+- Use the tool for every change that one of these refactorings covers, also when the edit looks easy.
+- Refactor for a reason: to make the next change easy, to make code testable, or to understand it.
+- Refactor first, then change behavior, in separate commits, and take small steps.
+- When the user asked only for a fix or a feature, make only the refactorings that it needs, and say which.
+
+| You want to | Use |
+| --- | --- |
+| Say what something is | `rename`, `extract-variable`, `extract-constant` |
+| Shorten a long method | `extract-method`, after `extract-iife` where it is refused |
+| Test one part of a method | `extract-method`, then `make-method-static` if it needs no object |
+| Put behavior where its data is | `make-method-static`, `move-static-member`, `convert-to-instance-method` |
+| Remove duplication | `replace-duplicate-method`, `consolidate-duplicate-conditional-fragments`, `extract-constant` |
+| Simplify a signature | `extract-object-from-arguments`, `replace-parameter-with-value`, `reorder-parameters` |
+| Untangle conditions | `split-and-condition`, `join-nested-ifs`, `chain-exclusive-ifs`, `return-from-each-branch` |
+| Specialize code for one case, then simplify it | `inline-function`, `unroll-loop` |
+| Remove a needless layer | `inline-function` |
+
 ## Refactorings
 
 | Command | Location | What it does |
@@ -50,16 +72,43 @@ Review the diff and run the tests after using one.
 ## Locations
 
 ```shell
-riktig-cs rename --workspace App.sln --file src/Order.cs --at 12:5 --new-name total
-riktig-cs extract-iife --workspace App.sln --file src/Order.cs --from 12:19 --to 12:30
+riktig-cs rename --workspace App.sln --file src/Order.cs --selection-pattern 'decimal (Totl)\(' --new-name Total
+riktig-cs extract-method --workspace App.sln --file src/Order.cs --selection-pattern 'var sum = (price \* qty);' --new-name Subtotal
 ```
 
 `--workspace` is a `.sln`, `.slnx`, or `.csproj`; loading it needs the .NET SDK.
 Run `dotnet restore` first, and `dotnet build` if the build generates code: code that does not compile is refused (`input-has-errors`).
-Lines and columns are 1-based; columns count Unicode scalar values.
-`--to` is the position just after the selection.
-Line and column numbers are easy to get wrong, and a wrong location can still succeed, preserving behavior while changing the wrong code.
-Check the diff changes the code you meant before passing `--apply`.
+
+Always pass `--selection-pattern`.
+
+It is important to specify accurately the thing to be refactored: serious mistakes have been made by getting this wrong.
+A wrong location can still succeed, preserving behavior while changing the wrong code.
+Line and column numbers are easy to get wrong.
+In `selectionPattern`, give a regex for the code you intend to change: the whole identifier or keyword for a cursor, or the whole selection for a range.
+Write it from what you mean to change, not by reading back what is at your line and column, or it checks nothing.
+To say which occurrence you mean, include the surrounding code and put a group around the target, as in `var (count) = 0;`.
+Prefer to leave out the line and column: with a group around the target, the tool finds it, and refuses unless the regex matches exactly one place in the file.
+If you do give the line and column, they point at the target, not at the surrounding code.
+Use only one capturing group; write any others as `(?:…)`.
+Escape regex characters such as `(`, `.` and `[`.
+If the call is refused for a mismatch, correct the line and column or leave them out; do not loosen the regex to something like `.*`.
+
+The pattern is a .NET regular expression; `.` matches line breaks, and `\A` and `\z` are the start and end of the file.
+The position, if given, is `--at LINE:COLUMN` for a cursor and `--range LINE:COLUMN-LINE:COLUMN` for a range.
+Lines and columns are 1-based; columns count Unicode scalar values; the end of a range is just after the selection.
+The other locations have `--keep-selection-pattern` and `--also-selection-pattern`.
+
+## MCP and JSON
+
+`riktig-cs mcp` runs an MCP server on stdin and stdout, with one tool per refactoring, such as `extract_method` with `newName` in its `options` for `extract-method --new-name`.
+`riktig-cs request FILE` (or `-` for stdin) runs one request of the shared protocol, such as:
+
+```json
+{ "refactoring": "rename", "workspace": "App.sln", "location": { "file": "src/Order.cs", "selectionPattern": "decimal (Totl)\\(" }, "options": { "newName": "Total" } }
+```
+
+A file in a request is relative to the workspace's directory.
+An experimental refactoring needs `"experimental": true` in `options`.
 
 ## Results
 
@@ -67,6 +116,7 @@ By default the command prints a diff and writes nothing; `--apply` writes the fi
 The exit code is 0 on success, 1 on a refusal, 2 on an error, and 3 when `--commit` applied the change but could not commit it.
 
 A refusal has a code, a message, usually a location, and sometimes a suggestion.
+`riktig-cs explain-refusal CODE` says more about a code, of a refusal or a warning.
 Change the selection or the code as it says, then retry.
 Do not make the same change by hand to get around a refusal without telling the user that it is not verified.
 `--allow-caller-info-changes` and `--allow-evaluation-order-changes` can change behavior; ask the user before using them.

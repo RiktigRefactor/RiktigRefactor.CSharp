@@ -7,6 +7,10 @@ To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.
 Positions are 1-based, and columns count Unicode scalar values.
 `--workspace` accepts a `.sln`, `.slnx`, or `.csproj`.
 
+- `--at LINE:COLUMN` gives a cursor, and `--range LINE:COLUMN-LINE:COLUMN` (or `--from` and `--to`) a range, whose end is just after the selection.
+- `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
+  It is a .NET regular expression with the `Singleline` and `Multiline` options.
+  `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
 - `--apply` writes the changes to disk.
   A file that projects share through a symbolic link is checked for each project that compiles it, and written once, where the link leads.
   Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `file-outside-workspace`.
@@ -66,3 +70,14 @@ Often the project does build, and the tool sees less than the build does:
 
 Loading runs part of the build, but leaves no `obj` or `bin` directory behind that was not there before.
 In an `obj` directory that `dotnet restore` made, it writes a few files that the next build writes too.
+
+## Other commands
+
+`riktig-cs request FILE [--apply] [--json] [--commit-message] [--commit]` runs one [request of the shared protocol](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#request), read from `FILE`, or from stdin when `FILE` is `-`.
+`workspace` is relative to the current directory, and the files of the locations are relative to the workspace's directory.
+`location` is required: markers in files are not read.
+
+`riktig-cs explain-refusal CODE [--json]` says what a refusal or warning code means, and what to do about it.
+It exits 2 for a code that the tool does not have.
+
+`riktig-cs mcp` runs the [MCP server](../README.md#mcp-server).

@@ -1,4 +1,4 @@
-# To do
+﻿# To do
 
 ## Remaining work
 
@@ -16,7 +16,8 @@
   `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over the refactorings that only the pass of 2026-12-24 attacked, whose author saw the source: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
   They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`.
-- Accept `selectionPattern` in every location, on the command line as `--selection-pattern`, `--keep-selection-pattern` and `--also-selection-pattern`.
+- `riktig-cs mcp` has no `batch` tool, as there is no batch mode.
+  The command line does not read selection markers from files, so a request needs a `location`.
 - Extract Variable: accept `additionalOccurrences` (`--also`), as the specification says.
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
   The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
