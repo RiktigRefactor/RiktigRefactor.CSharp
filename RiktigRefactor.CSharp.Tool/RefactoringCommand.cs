@@ -77,6 +77,7 @@ public static class RefactoringCommand
             result = RefuseEditsOutside(workspaceRoot, EditedFiles(solution, result.NewSolution!)) ?? result;
         }
 
+        var files = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FilesToWrite([], []);
         GitRepository? repository = null;
         IReadOnlyList<string> editedFiles = [];
         if (result.Status == RefactoringStatus.Success && arguments.Commit != CommitRequest.None)
@@ -95,7 +96,7 @@ public static class RefactoringCommand
         var commitFailed = false;
         if (result.Status == RefactoringStatus.Success && (arguments.Apply || arguments.Commit == CommitRequest.Commit))
         {
-            await ApplyAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false);
+            await ApplyAsync(files).ConfigureAwait(false);
             if (repository is not null)
             {
                 var failure = await repository.CommitAsync(editedFiles, result.Commit!.ToString()).ConfigureAwait(false);
@@ -294,8 +295,8 @@ public static class RefactoringCommand
             .SelectMany(changes => changes.GetAddedDocuments())
             .Select(id => newSolution.GetDocument(id)!);
 
-    /// <summary>Prepares every file before writing any, so that a file that can't be rewritten leaves the workspace untouched.</summary>
-    static async Task ApplyAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
+    /// <summary>Prepares every file before writing any, also for a preview, so that a file that can't be rewritten leaves the workspace untouched and is not reported as a success.</summary>
+    static async Task<FilesToWrite> PrepareFilesAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
     {
         var creates = new Dictionary<string, (string Text, Encoding Encoding)>(StringComparer.Ordinal);
         foreach (var newDocument in AddedDocuments(oldSolution, newSolution))
@@ -319,20 +320,25 @@ public static class RefactoringCommand
             writes[path] = (text.ToString(), DetectEncoding(path, oldText.ToString()));
         }
 
+        return new FilesToWrite(creates, writes);
+    }
+
+    static async Task ApplyAsync(FilesToWrite files)
+    {
         // Opening each file for writing finds one that is read-only or locked before anything is written.
-        foreach (var path in writes.Keys)
+        foreach (var path in files.Changed.Keys)
         {
             await using var writable = new FileStream(path, FileMode.Open, FileAccess.ReadWrite);
         }
 
-        foreach (var (path, (text, encoding)) in creates)
+        foreach (var (path, (text, encoding)) in files.Created)
         {
             await using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
             await using var writer = new StreamWriter(stream, encoding);
             await writer.WriteAsync(text).ConfigureAwait(false);
         }
 
-        foreach (var (path, (text, encoding)) in writes)
+        foreach (var (path, (text, encoding)) in files.Changed)
         {
             await File.WriteAllTextAsync(path, text, encoding, CancellationToken.None).ConfigureAwait(false);
         }
@@ -371,4 +377,7 @@ public static class RefactoringCommand
             return false;
         }
     }
+
+    /// <summary>The text and encoding of every file that a change creates or changes, by path.</summary>
+    record FilesToWrite(Dictionary<string, (string Text, Encoding Encoding)> Created, Dictionary<string, (string Text, Encoding Encoding)> Changed);
 }

@@ -84,25 +84,31 @@ public class RenameCommandTests : IDisposable
         Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
     }
 
-    [Fact]
-    public async Task ApplyWritesNothingWhenAnyFileCannotBeRewritten()
+    // A preview fails like `--apply` would, instead of promising a change that can't be made.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task FailsAndWritesNothingWhenAnyFileCannotBeRewritten(bool apply)
     {
         WriteProject();
         var latin1Comment = new byte[] { (byte)'/', (byte)'/', (byte)' ', 0xE9, (byte)'\n' };
         File.WriteAllBytes(PathOf("Program.cs"), [.. System.Text.Encoding.UTF8.GetBytes(ProgramSource), .. latin1Comment]);
         File.WriteAllBytes(PathOf("A.cs"), System.Text.Encoding.UTF8.GetBytes("static class A\n{\n    static int Use() => Calculator.Double(1);\n}\n"));
 
-        var (exitCode, _, error) = await RunAsync(newName: "Twice", apply: true, json: false);
+        var (exitCode, output, error) = await RunAsync(newName: "Twice", apply: apply, json: false);
 
         Assert.Equal(RenameCommand.ExitError, exitCode);
+        Assert.Empty(output);
         Assert.Contains("UTF-8", error);
         Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
         Assert.Contains("Double", File.ReadAllText(PathOf("A.cs")));
     }
 
     // The compiler reads each byte of the `é` as a character of its own, so writing the file as UTF-8 would change the string.
-    [Fact]
-    public async Task ApplyWritesNothingWhenTheProjectReadsTheFileInAnotherEncoding()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task FailsAndWritesNothingWhenTheProjectReadsTheFileInAnotherEncoding(bool apply)
     {
         WriteProject();
         var projectPath = Directory.EnumerateFiles(Path.GetDirectoryName(PathOf("Calculator.cs"))!, "*.csproj").Single();
@@ -110,9 +116,10 @@ public class RenameCommandTests : IDisposable
         var source = CalculatorSource + "static class Word { public const string Accented = \"é\"; }\n";
         File.WriteAllText(PathOf("Calculator.cs"), source);
 
-        var (exitCode, _, error) = await RunAsync(newName: "Twice", apply: true, json: false);
+        var (exitCode, output, error) = await RunAsync(newName: "Twice", apply: apply, json: false);
 
         Assert.Equal(RenameCommand.ExitError, exitCode);
+        Assert.Empty(output);
         Assert.Contains("another encoding", error);
         Assert.Equal(source, File.ReadAllText(PathOf("Calculator.cs")));
     }
