@@ -464,4 +464,22 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("invalid-selection")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The argument is a copy of the struct, taken before the call that changes it.
+    [Fact]
+    [Spec("C# spec §12.8.14 This access")]
+    public Task EvaluationOrderStructThisReadBefore()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-struct-this-read-before")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The parameter is a reference to the field that the call changes.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task EvaluationOrderInParameterReadBefore()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-in-parameter-read-before")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }

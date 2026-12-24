@@ -7,7 +7,9 @@ namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
 /// Decides whether evaluating an expression has no observable effect, cannot fail, and gives the same value whatever else runs in the same statement.
-/// Only literals, `this`, type names, constants, and reads of locals and parameters that nothing can write count.
+/// Only literals, `this` of a class, type names, constants, and reads of locals and parameters that nothing can write count.
+/// An `in` parameter does not: it refers to a variable of the caller, which other code can write under its own name.
+/// Neither does a parameter of a primary constructor, which every member of its type can write.
 /// </summary>
 public class StableExpressions
 {
@@ -26,7 +28,8 @@ public class StableExpressions
     public bool IsStable(ExpressionSyntax expression, SyntaxNode evaluated)
         => expression switch
         {
-            LiteralExpressionSyntax or ThisExpressionSyntax or PredefinedTypeSyntax or TypeOfExpressionSyntax or DefaultExpressionSyntax => true,
+            LiteralExpressionSyntax or PredefinedTypeSyntax or TypeOfExpressionSyntax or DefaultExpressionSyntax => true,
+            ThisExpressionSyntax => this._model.GetTypeInfo(expression).Type is { IsReferenceType: true },
             ParenthesizedExpressionSyntax parenthesized => IsStable(parenthesized.Expression, evaluated),
             PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression } unary => unary.Operand is LiteralExpressionSyntax,
             IdentifierNameSyntax or MemberAccessExpressionSyntax => IsStableName(expression, evaluated),
@@ -39,9 +42,13 @@ public class StableExpressions
             ITypeSymbol or INamespaceSymbol or IMethodSymbol => true,
             IFieldSymbol { IsConst: true } => true,
             ILocalSymbol { IsRef: false } local => IsStableVariable(local, name, evaluated),
-            IParameterSymbol { RefKind: RefKind.None or RefKind.In } parameter => IsStableVariable(parameter, name, evaluated),
+            IParameterSymbol { RefKind: RefKind.None } parameter when !IsOfPrimaryConstructor(parameter) => IsStableVariable(parameter, name, evaluated),
             _ => false,
         };
+
+    static bool IsOfPrimaryConstructor(IParameterSymbol parameter)
+        => parameter.ContainingSymbol is IMethodSymbol { MethodKind: MethodKind.Constructor } constructor
+            && constructor.DeclaringSyntaxReferences.Any(reference => reference.GetSyntax() is TypeDeclarationSyntax);
 
     bool IsStableVariable(ISymbol variable, ExpressionSyntax read, SyntaxNode evaluated)
     {

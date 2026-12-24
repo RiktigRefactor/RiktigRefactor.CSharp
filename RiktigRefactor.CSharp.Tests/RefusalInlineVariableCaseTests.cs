@@ -395,4 +395,22 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("value-not-stable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The parameter is a reference to the caller's variable, here a field, which the method changes under another name.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task InParameterChangedByMethod()
+        => InlineVariableCase.InDirectory("refuse/in-parameter-changed-by-method")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The parameter of a primary constructor is shared by all members, so a call can change it.
+    [Fact]
+    [Spec("C# spec §15.2.8 Primary constructors")]
+    public Task PrimaryConstructorParameterChangedByCall()
+        => InlineVariableCase.InDirectory("refuse/primary-constructor-parameter-changed-by-call")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

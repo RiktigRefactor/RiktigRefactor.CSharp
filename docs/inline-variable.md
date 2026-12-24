@@ -20,7 +20,8 @@ The initializer must have a type of its own that is the variable's type, so no c
 
 Two kinds of initializer are accepted:
 
-- A stable one: a literal, a signed literal, a constant, `this`, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
+- A stable one: a literal, a signed literal, a constant, `this` of a class, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
+  An `in` parameter is not stable, because it refers to a variable of the caller that other code can change, and neither is a parameter of a primary constructor, which every member can change.
   Each use gets a copy, however many there are.
 - Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration and not in one inside it, and moving the evaluation there can't be observed.
   The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
