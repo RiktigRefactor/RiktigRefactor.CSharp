@@ -8,6 +8,7 @@ public static class WorkspaceLoader
     /// <summary>Loads a solution or project, throwing <see cref="WorkspaceLoadException"/> if anything fails to load.</summary>
     public static async Task<Solution> LoadAsync(string path, CancellationToken cancellationToken)
     {
+        var start = DateTime.UtcNow;
         var failures = new List<string>();
         using var workspace = MSBuildWorkspace.Create();
         workspace.RegisterWorkspaceFailedHandler(args =>
@@ -26,9 +27,28 @@ public static class WorkspaceLoader
             _ => throw new WorkspaceLoadException($"Unsupported workspace `{path}`. Use a .sln, .slnx or .csproj."),
         };
 
+        try
+        {
+            await CheckAsync(path, solution, failures, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            solution = await BuildLeftovers.RemoveAsync(solution, start, cancellationToken).ConfigureAwait(false);
+        }
+
+        return SharedFiles.WithOnePathEach(solution, Path.GetDirectoryName(path)!);
+    }
+
+    static async Task CheckAsync(string path, Solution solution, List<string> failures, CancellationToken cancellationToken)
+    {
         if (solution.Projects.FirstOrDefault(project => project.Language != LanguageNames.CSharp) is { } other)
         {
             throw new WorkspaceLoadException($"`{path}` has the {other.Language} project `{other.Name}`, which the tool can't change or check.");
+        }
+
+        if (solution.Projects.SelectMany(project => project.Documents).FirstOrDefault(document => document.FilePath is { } file && !File.Exists(file)) is { } missing)
+        {
+            throw new WorkspaceLoadException($"`{missing.Project.Name}` compiles `{missing.FilePath}`, which does not exist. If the build writes it, build the project first.");
         }
 
         // Roslyn reads a file when its text is first needed, and gives a file that can't be read empty text, so each one is read here first.
@@ -46,7 +66,5 @@ public static class WorkspaceLoader
         {
             throw new WorkspaceLoadException($"Failed to load `{path}`:\n{string.Join("\n", failures.Distinct())}");
         }
-
-        return SharedFiles.WithOnePathEach(solution, Path.GetDirectoryName(path)!);
     }
 }

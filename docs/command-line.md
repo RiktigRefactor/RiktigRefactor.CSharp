@@ -63,3 +63,6 @@ Often the project does build, and the tool sees less than the build does:
   This is refused even when the code compiles without them, because a call could then bind to something else.
 - A source generator, or another program that writes source files, is not built, or has not run: run `dotnet build`.
   A source file that is not there yet is reported as an error, with exit code 2.
+
+Loading runs part of the build, but leaves no `obj` or `bin` directory behind that was not there before.
+In an `obj` directory that `dotnet restore` made, it writes a few files that the next build writes too.
