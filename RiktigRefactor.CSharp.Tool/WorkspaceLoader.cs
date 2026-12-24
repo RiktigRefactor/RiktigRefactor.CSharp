@@ -47,6 +47,6 @@ public static class WorkspaceLoader
             throw new WorkspaceLoadException($"Failed to load `{path}`:\n{string.Join("\n", failures.Distinct())}");
         }
 
-        return solution;
+        return SharedFiles.WithOnePathEach(solution, Path.GetDirectoryName(path)!);
     }
 }

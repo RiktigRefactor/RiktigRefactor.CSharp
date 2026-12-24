@@ -4,6 +4,8 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>RiktigRefactor.CSharp.Tool</AssemblyName>
     <PackAsTool>true</PackAsTool>
+    <!-- For the code that `[LibraryImport]` generates. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ToolCommandName>riktig-cs</ToolCommandName>
     <PackageId>RiktigRefactor.CSharp.Tool</PackageId>
     <Description>Behavior-preserving C# refactorings. Refuses when it cannot prove a change is safe.</Description>

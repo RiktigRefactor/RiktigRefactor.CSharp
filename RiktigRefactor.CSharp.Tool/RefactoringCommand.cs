@@ -81,10 +81,12 @@ public static class RefactoringCommand
         var workspaceRoot = WorkspaceRootOf(arguments.Workspace);
         if (result.Status == RefactoringStatus.Success)
         {
-            result = RefuseEditsOutside(workspaceRoot, EditedFiles(solution, result.NewSolution!)) ?? result;
+            var files = EditedFiles(solution, result.NewSolution!);
+            ThrowIfLinkLeadsOutside(workspaceRoot, files);
+            result = RefuseEditsOutside(workspaceRoot, files) ?? RefuseHardLinked(files) ?? result;
         }
 
-        var files = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FilesToWrite([], []);
+        var filesToWrite = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FilesToWrite([], []);
         GitRepository? repository = null;
         IReadOnlyList<string> editedFiles = [];
         if (result.Status == RefactoringStatus.Success && arguments.Commit != CommitRequest.None)
@@ -103,7 +105,7 @@ public static class RefactoringCommand
         var commitFailed = false;
         if (result.Status == RefactoringStatus.Success && (arguments.Apply || arguments.Commit == CommitRequest.Commit))
         {
-            await ApplyAsync(files).ConfigureAwait(false);
+            await ApplyAsync(filesToWrite).ConfigureAwait(false);
             if (repository is not null)
             {
                 var failure = await repository.CommitAsync(editedFiles, result.Commit!.ToString()).ConfigureAwait(false);
@@ -180,7 +182,7 @@ public static class RefactoringCommand
     /// </summary>
     static RefactoringResult? RefuseEditsOutside(string workspaceRoot, IReadOnlyList<string> editedFiles)
     {
-        var outside = editedFiles.FirstOrDefault(file => !IsInside(workspaceRoot, file));
+        var outside = editedFiles.FirstOrDefault(file => !RealPath.IsInside(workspaceRoot, file));
         return outside is null
             ? null
             : RefactoringResult.Refuse(
@@ -189,10 +191,33 @@ public static class RefactoringCommand
                 suggestion: "Use a workspace in a directory that holds the file and every project that compiles it, such as a solution.");
     }
 
-    static bool IsInside(string directory, string file)
+    /// <summary>
+    /// The path of a file can be in the workspace and still lead out of it, through a link.
+    /// That is a mistake in the request, and a preview reports it too, because its change could not be applied.
+    /// </summary>
+    static void ThrowIfLinkLeadsOutside(string workspaceRoot, IReadOnlyList<string> editedFiles)
     {
-        var relative = Path.GetRelativePath(directory, Path.GetFullPath(file));
-        return !Path.IsPathRooted(relative) && !relative.StartsWith("..", StringComparison.Ordinal);
+        var realRoot = RealPath.Of(workspaceRoot);
+        foreach (var file in editedFiles.Where(file => RealPath.IsInside(workspaceRoot, file)))
+        {
+            var realPath = RealPath.Of(file);
+            if (!RealPath.IsInside(realRoot, realPath))
+            {
+                throw new IOException($"The refactoring would edit `{file}`, which leads through a link to `{realPath}`, outside the directory of the workspace, `{workspaceRoot}`. Nothing was changed.");
+            }
+        }
+    }
+
+    /// <summary>Writing a file with several names changes it under each of them, and nothing tells what the others are.</summary>
+    static RefactoringResult? RefuseHardLinked(IReadOnlyList<string> editedFiles)
+    {
+        var linked = editedFiles.FirstOrDefault(file => File.Exists(file) && HardLinks.CountNamesOf(file) > 1);
+        return linked is null
+            ? null
+            : RefactoringResult.Refuse(
+                RefusalCodes.FileOutsideWorkspace,
+                $"The refactoring would edit `{linked}`, which has more than one name on disk (hard links), so another project may compile it under a name that the tool does not know.",
+                suggestion: "Give the file one name, and add it to the other projects with `<Compile Include=\"...\" Link=\"...\" />`.");
     }
 
     /// <summary>The files that applying <paramref name="newSolution"/> would change or create.</summary>
@@ -212,11 +237,16 @@ public static class RefactoringCommand
     /// <summary>The document at <paramref name="file"/>; throws <see cref="ArgumentException"/> if the workspace has none.</summary>
     public static Document FindDocument(Solution solution, string file)
     {
+        var documents = solution.Projects.SelectMany(project => project.Documents).Where(candidate => candidate.FilePath is not null).ToList();
         var fullPath = Path.GetFullPath(file);
-        return solution.Projects.SelectMany(project => project.Documents)
-            .FirstOrDefault(candidate => candidate.FilePath is { } path && Path.GetFullPath(path) == fullPath)
+        return documents.FirstOrDefault(candidate => Path.GetFullPath(candidate.FilePath!) == fullPath)
+            ?? FindBehindLinks(documents, RealPath.Of(fullPath))
             ?? throw new ArgumentException($"`{file}` is not part of the workspace.");
     }
+
+    /// <summary>A file that is reached through a link is loaded with the path that the link leads to.</summary>
+    static Document? FindBehindLinks(List<Document> documents, string realPath)
+        => documents.Where(candidate => Path.GetFileName(candidate.FilePath!) == Path.GetFileName(realPath)).FirstOrDefault(candidate => RealPath.Of(candidate.FilePath!) == realPath);
 
     static string WorkspaceRootOf(string workspace) => Path.GetDirectoryName(Path.GetFullPath(workspace))!;
 
@@ -249,7 +279,7 @@ public static class RefactoringCommand
             return;
         }
 
-        foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, result.NewSolution))
+        foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, result.NewSolution).DistinctBy(changed => DisplayPath(changed.Old), StringComparer.Ordinal))
         {
             var oldText = (await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
