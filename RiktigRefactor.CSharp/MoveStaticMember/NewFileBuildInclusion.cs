@@ -265,7 +265,7 @@ public static class NewFileBuildInclusion
         }
 
         var isFromThisFile = imported.StartsWith(ThisFileDirectory, StringComparison.OrdinalIgnoreCase);
-        var relative = isFromThisFile ? imported[ThisFileDirectory.Length..] : imported;
+        var relative = (isFromThisFile ? imported[ThisFileDirectory.Length..] : imported).Replace("$(MSBuildThisFileName)", Path.GetFileNameWithoutExtension(importingFile), StringComparison.OrdinalIgnoreCase);
         var importingDirectory = Path.GetDirectoryName(importingFile)!;
         if (relative.IndexOfAny(['$', '@', '%', ';']) < 0)
         {

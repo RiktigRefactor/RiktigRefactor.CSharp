@@ -225,6 +225,20 @@ public class NewFileBuildInclusionTests : IDisposable
         await ExpectAsync(compiled: true);
     }
 
+    // Like SourceLink, whose `buildTransitive` file imports the file of its own name in `build`.
+    [Fact]
+    public async Task APackageWhoseFileImportsTheOneOfItsNameCompilesTheNewFile()
+    {
+        WriteProject(ProjectFile.Replace("</Project>", "  <ItemGroup>\n    <PackageReference Include=\"Riktig.Build\" Version=\"1.0.0\" />\n  </ItemGroup>\n</Project>", StringComparison.Ordinal));
+        WritePackage("build/Riktig.Build.props", """
+            <Project>
+              <Import Project="..\buildMultiTargeting\$(MSBuildThisFileName).props" />
+            </Project>
+            """, ("buildMultiTargeting/Riktig.Build.props", "<Project />"));
+
+        await ExpectAsync(compiled: true);
+    }
+
     // The package's file imports one four directories up, outside the package, which removes the file.
     [Fact]
     public async Task APackageThatImportsAFileOutsideItself()
