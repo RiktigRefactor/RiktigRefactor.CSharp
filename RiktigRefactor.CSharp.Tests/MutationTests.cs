@@ -33,6 +33,7 @@ public partial class MutationTests(ITestOutputHelper output)
         ["Extraction"] = ["ExtractIife", "ExtractMethod", "ExtractionVerifier"],
         ["ExtractMethod"] = ["ExtractMethod", "ExtractionVerifier"],
         ["IfStatements"] = ["IfStatement", "RestructuringVerifier", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
+        ["ReorderParameters"] = ["ReorderParameters", "ArgumentCheck"],
         ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
 
