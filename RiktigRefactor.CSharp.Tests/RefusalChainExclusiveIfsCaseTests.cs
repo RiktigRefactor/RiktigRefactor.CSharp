@@ -511,4 +511,20 @@ public class RefusalChainExclusiveIfsCaseTests
             .ExpectRefusal("variable-may-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // In another configuration, the body has code that was not checked.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task IfDirectiveInFirstBody()
+        => ChainExclusiveIfsCase.InDirectory("refuse/if-directive-in-first-body")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // In another configuration, the body has code that was not checked.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task IfDirectiveInSecondBody()
+        => ChainExclusiveIfsCase.InDirectory("refuse/if-directive-in-second-body")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

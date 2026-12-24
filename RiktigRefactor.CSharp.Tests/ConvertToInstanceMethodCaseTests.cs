@@ -337,4 +337,23 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A game engine calls methods such as `Update` on types that derive from its own, by name, and the tool does not know all the names.
+    [Fact]
+    [Spec("C# spec §15.6.1 General (methods)")]
+    public Task EngineCallsByName()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/engine-calls-by-name")
+            .WithReceiver("player")
+            .ExpectRefusal("implicit-reference")
+            .RunAsync();
+
+    // The argument is converted to the class, and a receiver would not be.
+    [Fact]
+    [Spec("C# spec §10.5 User-defined conversions")]
+    public Task UserDefinedConversionOfReceiver()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/user-defined-conversion-of-receiver")
+            .WithReceiver("order")
+            .ExpectRefusal("unsupported-receiver")
+            .NaiveShouldFail()
+            .RunAsync();
 }

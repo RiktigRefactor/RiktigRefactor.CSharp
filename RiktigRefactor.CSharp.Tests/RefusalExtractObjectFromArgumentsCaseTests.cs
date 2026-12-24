@@ -335,4 +335,12 @@ public class RefusalExtractObjectFromArgumentsCaseTests
             .ExpectRefusal("unsupported-attribute-or-modifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // No call shows that the parameters are apart, only the declaration does.
+    [Fact]
+    [Spec("C# spec §15.6.2 Method parameters")]
+    public Task NonContiguousDeclarationWithoutCalls()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/non-contiguous-declaration-without-calls", "Point", "x", "y")
+            .ExpectRefusal("non-contiguous-parameters")
+            .RunAsync();
 }

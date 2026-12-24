@@ -25,7 +25,7 @@ public partial class MutationTests(ITestOutputHelper output)
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
     {
         ["Extraction"] = ["ExtractIife", "ExtractMethod"],
-        ["IfStatements"] = ["SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
+        ["IfStatements"] = ["IfStatement", "OtherConfigurations", "SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
         ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
 

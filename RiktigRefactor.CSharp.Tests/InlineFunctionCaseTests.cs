@@ -364,4 +364,12 @@ public class InlineFunctionCaseTests
             .ExpectRefusal("caller-info")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The variables for the arguments would need a line of their own.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task UnsupportedConstructSharesLine()
+        => InlineFunctionCase.InDirectory("refuse/unsupported-construct-shares-line")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
 }
