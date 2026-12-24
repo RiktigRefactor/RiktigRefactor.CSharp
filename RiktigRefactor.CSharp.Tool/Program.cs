@@ -431,7 +431,37 @@ extractObjectCommand.SetAction((parseResult, cancellationToken) => ExtractObject
     Console.Error,
     cancellationToken));
 
-var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, splitAndConditionCommand, joinNestedIfsCommand, chainExclusiveIfsCommand, consolidateConditionalFragmentsCommand, moveStatementIntoBranchesCommand, inlineFunctionCommand, extractObjectCommand };
+var newOrderOption = new Option<string[]>("--parameters") { Description = "The names of all the parameters, in the new order. The receiver of an extension method is not listed.", AllowMultipleArgumentsPerToken = true, Required = true };
+var allowEvaluationOrderChangesOption = new Option<bool>("--allow-evaluation-order-changes") { Description = "Evaluate the arguments of a call in another order, with a warning at the call, where the order may matter and naming the arguments can't keep it." };
+var reorderParametersCommand = new Command("reorder-parameters", "Change the order of the parameters of the function at the cursor, and update every call so that each argument reaches the same parameter. Exits 0 on success, 1 when refused, 2 on error.")
+{
+    workspaceOption,
+    fileOption,
+    atOption,
+    newOrderOption,
+    allowEvaluationOrderChangesOption,
+    allowCallerInfoChangesOption,
+    applyOption,
+    jsonOption,
+    commitMessageOption,
+    commitOption,
+};
+reorderParametersCommand.SetAction((parseResult, cancellationToken) => ReorderParametersCommand.RunAsync(
+    new ReorderParametersArguments(
+        parseResult.GetRequiredValue(workspaceOption),
+        parseResult.GetRequiredValue(fileOption),
+        parseResult.GetRequiredValue(atOption),
+        parseResult.GetRequiredValue(newOrderOption),
+        parseResult.GetValue(applyOption),
+        parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowEvaluationOrderChangesOption),
+        parseResult.GetValue(allowCallerInfoChangesOption),
+        CommitRequestOf(parseResult)),
+    Console.Out,
+    Console.Error,
+    cancellationToken));
+
+var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { renameCommand, extractIifeCommand, extractMethodCommand, makeMethodStaticCommand, moveStaticMemberCommand, convertToInstanceMethodCommand, replaceDuplicateMethodCommand, extractVariableCommand, extractConstantCommand, returnFromEachBranchCommand, unrollLoopCommand, replaceParameterWithValueCommand, inlineVariableCommand, removeDeadAssignmentCommand, removeUnusedUsingCommand, introduceGuardClauseCommand, splitAndConditionCommand, joinNestedIfsCommand, chainExclusiveIfsCommand, consolidateConditionalFragmentsCommand, moveStatementIntoBranchesCommand, inlineFunctionCommand, extractObjectCommand, reorderParametersCommand };
 List<Command> provenCommands = [renameCommand, extractIifeCommand, extractMethodCommand, moveStaticMemberCommand];
 foreach (var command in rootCommand.Subcommands.Except(provenCommands))
 {

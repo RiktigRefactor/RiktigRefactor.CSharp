@@ -27,6 +27,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Extract Object from Arguments](docs/extract-object-from-arguments.md) (a record) | 🟡 |
 | [Replace Duplicate Method](docs/replace-duplicate-method.md) | 🟡 |
 | [Replace Parameter with Value](docs/replace-parameter-with-value.md) | 🟡 |
+| [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
@@ -64,6 +65,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Replace Duplicate Method with Call](#replace-duplicate-method-with-call)
   * [Extract Object from Arguments](#extract-object-from-arguments)
   * [Replace Parameter with Value](#replace-parameter-with-value)
+  * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
   * [Extract Constant](#extract-constant)
@@ -278,6 +280,30 @@ var score = RunningScore(game);
 ```
 
 See more details in [docs/replace-parameter-with-value.md](docs/replace-parameter-with-value.md).
+
+### Reorder Parameters
+
+This changes the order of a function's parameters, and updates every call across the whole workspace, so that each argument still reaches the same parameter.
+The arguments of a call change places when the order in which they are evaluated can't matter.
+Otherwise they stay where they are, and are named.
+
+#### Before
+
+```csharp
+static decimal Quote(string sku, decimal price, int qty) => price * qty;
+var three = Quote(sku, price, 3);
+var many = Quote(Sku(), Price(), Qty());
+```
+
+#### After
+
+```csharp
+static decimal Quote(string sku, int qty, decimal price) => price * qty;
+var three = Quote(sku, 3, price);
+var many = Quote(Sku(), price: Price(), qty: Qty());
+```
+
+See more details in [docs/reorder-parameters.md](docs/reorder-parameters.md).
 
 ### Return from Each Branch
 

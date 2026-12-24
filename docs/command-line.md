@@ -10,7 +10,7 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--apply` writes the changes to disk.
 - `--json` prints the result using the shared protocol, without the diff.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
-  The subject starts with `. r`, or with `! r` when the change relies on `--allow-caller-info-changes`, which the body then names, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
+  The subject starts with `. r`, or with `! r` when the change relies on `--allow-caller-info-changes` or `--allow-evaluation-order-changes`, which the body then names, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
   The specification has subjects for the refactorings it lists; for Inline Variable, Remove Dead Assignment, Remove Unused Using and Introduce Guard Clause the subject is `{refactoring} in`Member``.
 - `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
   It stages and commits only the files the refactoring edited, and never amends, pushes or skips hooks.
@@ -28,6 +28,8 @@ Positions are 1-based, and columns count Unicode scalar values.
   Delegates made by the same code still compare equal as before, so `==`, `Equals` and unsubscribing an event give the same answers; only `ReferenceEquals` could tell.
   Without it, such a change is refused with `method-identity-observable`.
   A change that `==` or `Equals` could see, such as a lambda that captures `this` in `extract-iife`, is refused either way.
+- `--allow-evaluation-order-changes` (`reorder-parameters` only) lets a call evaluate its arguments in another order, where the order may matter and naming the arguments can't keep it, and reports each such call as an `evaluation-order-changed` warning.
+  Without it, such a change is refused with `evaluation-order`.
 
 `riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file, and exits 0.
 It never sends anything itself.
