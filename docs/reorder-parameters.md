@@ -1,6 +1,6 @@
 # Reorder Parameters
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Reorder Parameters (also called Change Signature) changes the order of a function's parameters, and updates every call in the workspace so that each argument still reaches the same parameter.
 

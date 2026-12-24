@@ -1,6 +1,6 @@
 # Remove Unused Using
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Remove Unused Using deletes a `using` directive that the compiler reports as unnecessary.
 It works on namespace directives, alias directives and `using static` directives.

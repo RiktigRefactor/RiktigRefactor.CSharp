@@ -1,6 +1,6 @@
 # Extract Object from Arguments
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Extract Object from Arguments (also called Introduce Parameter Object) groups some of a method's parameters into a new record, and passes the record instead.
 

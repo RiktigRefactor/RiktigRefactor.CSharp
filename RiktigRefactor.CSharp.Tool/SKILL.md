@@ -43,7 +43,7 @@ Statements extracted with `extract-iife` or `extract-method` may contain a `retu
 
 ## Experimental refactorings
 
-These might change behavior in cases that nobody has found yet, so they are refused unless you pass `--experimental`.
+These may change behavior of your program in cases that nobody has found yet, so they are refused unless you pass `--experimental`.
 Review the diff and run the tests after using one.
 
 | Command | Location | What it does |

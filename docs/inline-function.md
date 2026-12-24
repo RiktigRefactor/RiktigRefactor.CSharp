@@ -1,6 +1,6 @@
 # Inline Function
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Inline Function replaces one call of a static method with the expression the method returns.
 

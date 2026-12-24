@@ -1,6 +1,6 @@
 # Extract Variable
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Extract Variable assigns a selected expression to a new local declared with `var`, and uses the local in its place.
 The declaration goes in a statement inserted immediately before the statement that holds the expression.

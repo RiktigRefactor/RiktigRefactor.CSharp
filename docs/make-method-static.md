@@ -1,6 +1,6 @@
 # Make Method Static
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Make Method Static turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
 

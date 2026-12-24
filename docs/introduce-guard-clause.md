@@ -1,6 +1,6 @@
 # Introduce Guard Clause
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Introduce Guard Clause inverts an `if` that has no `else` and is the last statement of a body, so it leaves early, and un-nests what was its body.
 

@@ -13,7 +13,7 @@ public static class ExperimentalOption
     public static void Require(Command command, Option<bool> jsonOption, TextWriter standardOutput, TextWriter standardError)
     {
         var run = (AsynchronousCommandLineAction)command.Action!;
-        var experimentalOption = new Option<bool>(Name) { Description = "Run this experimental refactoring, which may change behavior." };
+        var experimentalOption = new Option<bool>(Name) { Description = "Run this experimental refactoring, which may change behavior of your program." };
         command.Options.Add(experimentalOption);
         command.Description = "Experimental, needs --experimental. " + command.Description;
         command.SetAction((parseResult, cancellationToken) => parseResult.GetValue(experimentalOption)

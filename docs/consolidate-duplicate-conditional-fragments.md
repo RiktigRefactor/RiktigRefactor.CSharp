@@ -1,6 +1,6 @@
 # Consolidate Duplicate Conditional Fragments
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 When every branch of an `if`/`else if`/`else` chain ends with the same statement, this refactoring removes it from the branches and puts one copy right after the chain.
 [Move Statement into Branches](move-statement-into-branches.md) is the opposite.

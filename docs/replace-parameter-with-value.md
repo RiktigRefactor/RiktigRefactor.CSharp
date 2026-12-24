@@ -1,6 +1,6 @@
 # Replace Parameter with Value
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Replace Parameter with Value moves the literal that every call passes for a parameter into the method.
 The parameter becomes a local variable with the same type and name, which is the first statement of the body, and every call drops the argument.

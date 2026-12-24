@@ -1,6 +1,6 @@
 # Split And-Condition
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Split And-Condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
 [Join Nested Ifs](join-nested-ifs.md) is the opposite.

@@ -1,6 +1,6 @@
 # Convert Static Method to Instance Method
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Convert Static Method to Instance Method is the inverse of Make Method Static: a parameter of a class type becomes the receiver, the method moves into that class, and every call passes the argument as the receiver.
 

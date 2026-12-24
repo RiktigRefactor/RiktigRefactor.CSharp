@@ -13,7 +13,7 @@ public static class McpCommand
         riktig-cs makes behavior-preserving refactorings of C#, or refuses.
         Prefer it to editing by hand for the refactorings it has; list_refactorings lists them.
         Refactor to make the next change easy, to make code testable or to understand it, and keep refactoring commits separate from behavior changes.
-        An experimental refactoring may change behavior: tell the user before setting options.experimental to true, then review the diff and run the tests.
+        An experimental refactoring may change behavior of the program: tell the user before setting options.experimental to true, then review the diff and run the tests.
 
         Locations: `workspace` is the absolute path of a .sln, .slnx or .csproj, and `file` is relative to its directory.
         Give `selectionPattern` with one capturing group around the target, such as `var (total) =`, and leave out `start` and `end`.

@@ -1,6 +1,6 @@
 # Inline Variable
 
-This refactoring is [experimental](command-line.md): it may change behavior, and it needs `--experimental`.
+This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Inline Variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
 The cursor can be on the declaration or on any use.
