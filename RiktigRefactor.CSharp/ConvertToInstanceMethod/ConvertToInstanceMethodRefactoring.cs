@@ -41,6 +41,7 @@ public static class ConvertToInstanceMethodRefactoring
             (name, _) => plan.DeletedSpans.Any(deleted => deleted.Span.Contains(name.Span) && solution.GetDocumentId(name.SyntaxTree) == deleted.Document),
             RefusalCodesForErrors,
             allowCallerInfoChanges,
+            RewriteAndVerify.DispatchChecks,
             cancellationToken).ConfigureAwait(false);
     }
 }

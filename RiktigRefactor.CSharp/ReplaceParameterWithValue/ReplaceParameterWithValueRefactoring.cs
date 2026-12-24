@@ -97,6 +97,7 @@ public static class ReplaceParameterWithValueRefactoring
             new Dictionary<string, string>(),
             allowCallerInfoChanges,
             [],
+            RewriteAndVerify.DispatchChecks,
             cancellationToken).ConfigureAwait(false);
     }
 

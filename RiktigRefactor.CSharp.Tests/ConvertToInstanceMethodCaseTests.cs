@@ -213,4 +213,14 @@ public class ConvertToInstanceMethodCaseTests
         => ConvertToInstanceMethodCase.InDirectory("basic/caller-info-unchanged")
             .WithReceiver("order")
             .RunAsync();
+
+    // The new instance method would implement the interface member that has a default.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task InterfaceMemberWithDefault()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/interface-member-with-default")
+            .WithReceiver("order")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -99,7 +99,8 @@ public static class RewriteAndVerify
         CancellationToken cancellationToken)
         => RunAsync(solution, edits, createdDocuments, mayDisappear, reboundSymbols, refusalCodesForErrors, allowCallerInfoChanges, callerInfoChangesTheEditsHide, NoFurtherChecks, cancellationToken);
 
-    static async Task<RefactoringResult> RunAsync(
+    /// <summary>For a change that replaces declarations with others, and has checks of its own, which run after the shared ones.</summary>
+    public static async Task<RefactoringResult> RunAsync(
         Solution solution,
         IReadOnlyList<SourceEdit> edits,
         IReadOnlyList<CreatedDocument> createdDocuments,
