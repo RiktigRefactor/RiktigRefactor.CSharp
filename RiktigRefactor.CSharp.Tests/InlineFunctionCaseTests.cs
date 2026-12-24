@@ -294,4 +294,13 @@ public class InlineFunctionCaseTests
     public Task CommentInCall()
         => InlineFunctionCase.InDirectory("success/comment-in-call")
             .RunAsync();
+
+    // The method locks its type while it runs; the caller does not.
+    [Fact]
+    [Spec("C# spec §13.13 The lock statement")]
+    public Task Synchronized()
+        => InlineFunctionCase.InDirectory("refuse/synchronized")
+            .ExpectRefusal("not-static-method")
+            .NaiveShouldFail()
+            .RunAsync();
 }
