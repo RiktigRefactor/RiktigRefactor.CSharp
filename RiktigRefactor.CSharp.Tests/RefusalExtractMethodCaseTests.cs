@@ -872,4 +872,12 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The selection uses the range variable of a query, which is not a variable that a method could take.
+    [Fact]
+    [Spec("C# spec §12.23.2 Ambiguities in query expressions")]
+    public Task RangeVariableInGenericMethod()
+        => ExtractMethodCase.InDirectory("refuse/range-variable-in-generic-method")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
 }

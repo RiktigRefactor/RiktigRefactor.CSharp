@@ -11,6 +11,7 @@ namespace RiktigRefactor.CSharp.ExtractMethod;
 /// </summary>
 public static class MethodTypeParameters
 {
+    /// <remarks>A range variable of a query has no type to ask for, and a selection that uses one from outside is refused later.</remarks>
     public static IReadOnlyList<ITypeParameterSymbol> Find(SemanticModel model, ExtractionPlan plan, IMethodSymbol enclosingMethod, IReadOnlyList<SyntaxNode> nestedFunctions, CancellationToken cancellationToken)
     {
         var available = nestedFunctions.OfType<LocalFunctionStatementSyntax>()
@@ -27,7 +28,7 @@ public static class MethodTypeParameters
         var operations = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken).ToList();
         var mentioned = new HashSet<ITypeParameterSymbol>(SymbolEqualityComparer.Default);
         var types = NamedIn(model, plan.Selection, cancellationToken)
-            .Concat(plan.VariablesFromOutside.Concat(plan.VariablesReturned).Select(ExtractionPlan.TypeOf))
+            .Concat(plan.VariablesFromOutside.Concat(plan.VariablesReturned).Where(variable => variable is ILocalSymbol or IParameterSymbol).Select(ExtractionPlan.TypeOf))
             .Append(plan.ExpressionType)
             .Append(plan.TailReturn?.ValueType)
             .Concat(operations.SelectMany(TypesUsedBy));
