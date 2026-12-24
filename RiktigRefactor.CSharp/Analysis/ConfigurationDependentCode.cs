@@ -9,6 +9,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// <summary>
 /// Finds code that another build configuration may compile differently: an `#if` or `#elif` whose condition depends on a symbol that can differ between configurations, such as `DEBUG`.
 /// Only one configuration is loaded, and code it does not compile can change the types and members that any code binds to, so what was checked in this one may not hold in another.
+/// It can't where the file has the same declarations in every configuration (<see cref="DeclarationsByConfiguration"/>): then it matters only in the member that has the directive.
 /// The symbols of the target framework and platform are the same in every configuration, and every target framework is loaded, and so are symbols a file defines or undefines itself.
 /// </summary>
 public static class ConfigurationDependentCode
@@ -46,7 +47,7 @@ public static class ConfigurationDependentCode
             var compilation = await current.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
             foreach (var tree in compilation?.SyntaxTrees ?? [])
             {
-                if (Find(await tree.GetRootAsync(cancellationToken).ConfigureAwait(false)) is { } directive)
+                if (Find(await tree.GetRootAsync(cancellationToken).ConfigureAwait(false)) is { } directive && !DeclarationsByConfiguration.AreTheSame(tree, MayDiffer, cancellationToken))
                 {
                     return directive;
                 }
@@ -64,6 +65,20 @@ public static class ConfigurationDependentCode
         return null;
     }
 
+    /// <summary>Refuses if a member of which the refactoring changes the body has other code in another configuration.</summary>
+    /// <param name="node">Code in the member.</param>
+    public static RefusalReason? FindInMember(SyntaxNode node)
+    {
+        var member = node.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().FirstOrDefault(ancestor => ancestor is not GlobalStatementSyntax) ?? node.SyntaxTree.GetRoot();
+        return Find(member) is { } directive
+            ? new RefusalReason(
+                RefusalCodes.PreprocessorRegion,
+                $"`{directive.ToString().Trim()}` gives the member other code in another configuration, which can't be checked.",
+                Ranges.FromSpan(directive.SyntaxTree, directive.Span),
+                null)
+            : null;
+    }
+
     static DirectiveTriviaSyntax? Find(SyntaxNode root)
     {
         if (!root.ContainsDirectives)
@@ -75,17 +90,15 @@ public static class ConfigurationDependentCode
         var definedInFile = directives.OfType<DefineDirectiveTriviaSyntax>().Select(define => define.Name.ValueText)
             .Concat(directives.OfType<UndefDirectiveTriviaSyntax>().Select(undefine => undefine.Name.ValueText))
             .ToHashSet(StringComparer.Ordinal);
-        return directives.FirstOrDefault(directive => directive switch
-        {
-            IfDirectiveTriviaSyntax ifDirective => DependsOnConfiguration(ifDirective.Condition, definedInFile),
-            ElifDirectiveTriviaSyntax elifDirective => DependsOnConfiguration(elifDirective.Condition, definedInFile),
-            _ => false,
-        });
+        return directives.OfType<BranchingDirectiveTriviaSyntax>()
+            .FirstOrDefault(directive => directive.GetRelatedDirectives().OfType<ConditionalDirectiveTriviaSyntax>().Any(related => DependsOnConfiguration(related.Condition, definedInFile)));
     }
 
     static bool DependsOnConfiguration(ExpressionSyntax condition, HashSet<string> definedInFile)
         => condition.DescendantNodesAndSelf()
             .OfType<IdentifierNameSyntax>()
             .Select(name => name.Identifier.ValueText)
-            .Any(symbol => !FrameworkSymbol.IsMatch(symbol) && !definedInFile.Contains(symbol));
+            .Any(symbol => MayDiffer(symbol) && !definedInFile.Contains(symbol));
+
+    static bool MayDiffer(string symbol) => !FrameworkSymbol.IsMatch(symbol);
 }

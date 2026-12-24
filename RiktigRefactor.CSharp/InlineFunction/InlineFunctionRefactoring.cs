@@ -101,7 +101,10 @@ public static class InlineFunctionRefactoring
 
         var tree = root.SyntaxTree;
         var calleeName = call.Expression.Span;
-        if (await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined body might convert differently there", cancellationToken).ConfigureAwait(false) is { } configurationProblem)
+        var configurationProblem = ConfigurationDependentCode.FindInMember(call)
+            ?? ConfigurationDependentCode.FindInMember(declaration)
+            ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined body might convert differently there", cancellationToken).ConfigureAwait(false);
+        if (configurationProblem is not null)
         {
             return RefactoringResult.Refuse(configurationProblem);
         }

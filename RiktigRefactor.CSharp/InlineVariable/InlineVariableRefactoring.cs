@@ -102,7 +102,7 @@ public static class InlineVariableRefactoring
 
         var tree = root.SyntaxTree;
         var useSpans = uses.Select(use => use.Identifier.Span).ToHashSet();
-        if (await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined value might convert differently there", cancellationToken).ConfigureAwait(false) is { } configurationProblem)
+        if ((ConfigurationDependentCode.FindInMember(declaration) ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined value might convert differently there", cancellationToken).ConfigureAwait(false)) is { } configurationProblem)
         {
             return RefactoringResult.Refuse(configurationProblem);
         }

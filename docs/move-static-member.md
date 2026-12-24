@@ -10,7 +10,7 @@ It refuses when it can't prove that the move keeps behavior, for example when:
 
 - the source or the target has a static constructor;
 - the member is a field, or a property or event that the compiler stores in a field, and the source or the target has a static initializer that is not a constant or whose conversion runs code;
-- code in the project, or in a project it uses or that uses it, depends on a symbol such as `DEBUG`, because another configuration could give a type a static constructor or a name another meaning;
+- code in the project, or in a project it uses or that uses it, depends on a symbol such as `DEBUG` and changes a declaration, or is in either type, because another configuration could give a type a static constructor or a name another meaning;
 - the member makes a delegate that shares its object, or its `Target`, with one made elsewhere in the source or the target, as lambdas that capture nothing do;
 - the member would fill a slot of an interface that the target implements;
 - a `dynamic` operation uses the member's name, or is in the member;

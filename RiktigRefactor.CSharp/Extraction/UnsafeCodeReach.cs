@@ -1,5 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
+using RiktigRefactor.CSharp.Analysis;
 
 namespace RiktigRefactor.CSharp.Extraction;
 
@@ -51,12 +51,7 @@ public class UnsafeCodeReach(Compilation compilation, CancellationToken cancella
     }
 
     bool UsesUnsafeCode(Compilation source)
-        => source.SyntaxTrees.Any(tree => tree.GetRoot(cancellationToken).DescendantTokens().Any(IsUnsafeCodeToken));
-
-    static bool IsUnsafeCodeToken(SyntaxToken token)
-        => token.IsKind(SyntaxKind.UnsafeKeyword)
-            || token.IsKind(SyntaxKind.ExternKeyword)
-            || (token.IsKind(SyntaxKind.IdentifierToken) && token.ValueText is "Unsafe" or "MemoryMarshal");
+        => source.SyntaxTrees.Any(tree => UnsafeCode.IsIn(tree.GetRoot(cancellationToken)));
 
     static bool IsDotNetLibrary(IAssemblySymbol assembly)
         => assembly.Name is "mscorlib" or "netstandard" or "System" or "Microsoft.CSharp" or "Microsoft.VisualBasic" or "Microsoft.VisualBasic.Core" or "WindowsBase"

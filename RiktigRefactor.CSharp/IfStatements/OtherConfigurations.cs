@@ -48,7 +48,7 @@ public static class OtherConfigurations
     /// A combination of all the symbols of the file that does not parse, or that <c>#error</c> rejects, is no configuration of a program that compiles.
     /// With only some of the symbols, another one can be what makes it valid, so every combination counts.
     /// </summary>
-    static bool Compiles(SyntaxNode root) => !root.GetDiagnostics().Any(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
+    public static bool Compiles(SyntaxNode root) => !root.GetDiagnostics().Any(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
 
     static bool IsDifferent(SyntaxNode otherRoot, StatementSyntax statement, string here, Func<StatementSyntax, string> describeMore)
         => FindSame(otherRoot, statement) is { } same
@@ -63,7 +63,8 @@ public static class OtherConfigurations
         return member is GlobalStatementSyntax ? root.FullSpan : member.FullSpan;
     }
 
-    static IEnumerable<SyntaxNode> OtherRoots(SyntaxNode root, IReadOnlyList<string> symbols, CancellationToken cancellationToken)
+    /// <summary>The file as each other combination of <paramref name="symbols"/> has it, with the other symbols as they are here.</summary>
+    public static IEnumerable<SyntaxNode> OtherRoots(SyntaxNode root, IReadOnlyList<string> symbols, CancellationToken cancellationToken)
     {
         var options = (CSharpParseOptions)root.SyntaxTree.Options;
         var text = root.SyntaxTree.GetText(cancellationToken);

@@ -313,9 +313,16 @@ public class MoveStaticMemberPlanner
 
     /// <summary>
     /// Another configuration can give either type a static constructor, and can give a name that the move writes or moves another meaning, also in the projects that use the member.
+    /// In a member of either type it can also make a delegate that shares something with one that the moved member makes.
     /// </summary>
     async Task<RefusalReason?> FindConfigurationDependentCodeAsync()
     {
+        var typeParts = this._member.ContainingType.DeclaringSyntaxReferences.Concat(this._target.DeclaringSyntaxReferences);
+        if (typeParts.Select(part => ConfigurationDependentCode.FindInMember(part.GetSyntax(this._cancellationToken))).FirstOrDefault(problem => problem is not null) is { } inEitherType)
+        {
+            return inEitherType;
+        }
+
         var project = this._solution.GetDocument(this._sourceDocument)!.Project.Id;
         foreach (var affected in this._solution.GetProjectDependencyGraph().GetProjectsThatTransitivelyDependOnThisProject(project).Prepend(project))
         {

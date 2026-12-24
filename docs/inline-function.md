@@ -54,7 +54,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `inaccessible` | The expression uses a member the caller can't reach. |
 | `evaluation-order` | The call is not always evaluated exactly once (after `&&`, ` | | ` or `??`, in a conditional branch, in an initializer), or something unstable is evaluated before it in its statement. Also when the call is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
 | `invalid-selection` | The call has no statement to put the locals before, such as in a field initializer or a loop condition. |
-| `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so the expression could have another type there, which the method's return type converted. |
+| `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, and that changes a declaration, or is in the member that changes, so the expression could have another type there, which the method's return type converted. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | The result would change caller information, unless `--allow-caller-info-changes` is given. This includes the calls in the returned expression, which get the name of the method and the text of its arguments. |
 | `conditional-call` | The call is in an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the arguments of the call would run where they did not. |
