@@ -16,6 +16,41 @@ public static class UnwrittenReferences
     /// <summary>True if a member gets a reference that it can write through, because it is a <c>ref</c>.</summary>
     public static bool MayPassWritableReference(IOperation use) => MembersThatGetReference(use).Any(member => ReferencesTakenBy(member).Any(parameter => parameter.RefKind == RefKind.Ref));
 
+    /// <summary>
+    /// True if a member gets the variable itself, and not a copy of its value, at a place that does not say so:
+    /// an argument without <c>in</c> or <c>ref</c>, the receiver of an extension that takes a reference, or a value that a member with arguments is called on, which reads the variable after them.
+    /// A copy of the variable in its place would not show what is written to the variable meanwhile, or would get what is written to it.
+    /// </summary>
+    public static bool PassesVariable(IOperation use) => MayPassReference(use) || use.Parent switch
+    {
+        IConversionOperation conversion => conversion.GetConversion().IsIdentity && PassesVariable(conversion),
+        IArgumentOperation argument => argument.Parameter?.RefKind is not (null or RefKind.None),
+        IInvocationOperation invocation => invocation.Instance == use && (IsPassedByReference(invocation.TargetMethod) || (use.Type is { IsReferenceType: false } && invocation.Arguments.Length > 0)),
+        IPropertyReferenceOperation property => property.Instance == use && (IsPassedByReference(property.Property) || (use.Type is { IsReferenceType: false } && property.Arguments.Length > 0)),
+        _ => false,
+    };
+
+    /// <summary>True if the variable is the receiver of an extension that takes it as <c>ref</c>, and so can write to it.</summary>
+    public static bool PassesVariableToWrite(IOperation use) => MayPassWritableReference(use) || use.Parent switch
+    {
+        IArgumentOperation argument => argument.Parameter?.RefKind is RefKind.Ref or RefKind.Out,
+        IInvocationOperation invocation => invocation.Instance == use && ReceiverOf(invocation.TargetMethod) is { RefKind: RefKind.Ref },
+        IPropertyReferenceOperation property => property.Instance == use && ReceiverOf(property.Property) is { RefKind: RefKind.Ref },
+        _ => false,
+    };
+
+    /// <summary>True for what names a place that can be written to, and false for a value that was computed.</summary>
+    public static bool IsVariable(IOperation? operation) => operation switch
+    {
+        ILocalReferenceOperation or IParameterReferenceOperation or IArrayElementReferenceOperation or IInlineArrayAccessOperation => true,
+        IFieldReferenceOperation field => !field.Field.IsConst,
+        IInvocationOperation invocation => invocation.TargetMethod.ReturnsByRef || invocation.TargetMethod.ReturnsByRefReadonly,
+        IPropertyReferenceOperation property => property.Property.ReturnsByRef || property.Property.ReturnsByRefReadonly,
+        IConversionOperation conversion => conversion.GetConversion().IsIdentity && IsVariable(conversion.Operand),
+        IConditionalOperation { IsRef: true } or null => true,
+        _ => operation.Syntax is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PointerIndirectionExpression } or ElementAccessExpressionSyntax,
+    };
+
     /// <param name="use">A read of a variable, or of a part of one.</param>
     public static IEnumerable<ISymbol> MembersThatGetReference(IOperation use) => use.Parent switch
     {
@@ -42,6 +77,10 @@ public static class UnwrittenReferences
         ISlicePatternOperation slice => TakingReference(slice.SliceSymbol),
         _ => [],
     });
+
+    static bool IsPassedByReference(ISymbol member) => ReceiverOf(member) is { RefKind: not RefKind.None };
+
+    static IParameterSymbol? ReceiverOf(ISymbol member) => member.ContainingType?.ExtensionParameter;
 
     static IEnumerable<ISymbol> TakingReference(params ISymbol?[] members)
         => members.OfType<ISymbol>().Where(member => ReferencesTakenBy(member).Any());

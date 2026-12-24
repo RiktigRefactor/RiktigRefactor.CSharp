@@ -32,10 +32,10 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | Code | Refused when |
 | --- | --- |
 | `no-symbol` | The cursor is not on a local variable or a use of one, or the variable is never used. |
-| `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. |
+| `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. Also when it is the receiver of an extension that takes it as `ref`. |
 | `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct. |
-| `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement. |
-| `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. |
+| `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement. Also when the initializer reads a field or another variable that may change, and the use passes the variable itself, such as to an `in` parameter. |
+| `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
 | `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the initializer would not run where it did. |
 | `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
 | `unsupported-layout` | The declaration shares its line with other code, or has a directive. |
@@ -44,6 +44,7 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, so the initializer could have another type there, and convert differently where it is inlined. |
 | `would-introduce-errors` | The result would not compile. |
 | `caller-info` | A use is an argument whose text a `[CallerArgumentExpression]` parameter receives, which would change; `--allow-caller-info-changes` allows it with a warning. |
+| `method-identity-observable` | A lambda or local function captures the variable, and nothing else of its block, so without it, delegates that are made at different times would be equal. A lambda passed to LINQ to Objects, which never compares it, is accepted. |
 
 ## Command
 

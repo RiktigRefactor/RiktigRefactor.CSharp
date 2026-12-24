@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Analysis;
@@ -15,7 +16,7 @@ public static class PlacementChecks
     public static RefusalReason? Find(SemanticModel model, StableExpressions stable, ExpressionSyntax position, SyntaxNode evaluated, FileRange location)
     {
         var placement = FindPlacement(position, location);
-        return placement.Problem ?? FindConditionalCall(model, position, location) ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
+        return placement.Problem ?? FindCodeThatMaySkip(model, position, location) ?? FindOrderProblem(model, stable, position, evaluated, placement.Statement!, location);
     }
 
     /// <summary>Walks up to the statement, refusing where the expression might be evaluated zero or several times, or where the statement can't take a statement before it.</summary>
@@ -80,11 +81,17 @@ public static class PlacementChecks
         return problem is null ? new Placement(statement, null) : new Placement(null, problem);
     }
 
+    /// <summary>Refuses where the compiler may leave out the evaluation of the expression, or runs code of the program before it, although nothing written there says so.</summary>
+    public static RefusalReason? FindCodeThatMaySkip(SemanticModel model, ExpressionSyntax position, FileRange location)
+        => FindConditionalCall(model, position, location)
+            ?? FindInterpolatedStringHandler(model, position, location)
+            ?? FindNameOf(model, position, location);
+
     /// <summary>
     /// A call of a <c>[Conditional]</c> method, and its arguments with it, is left out where its symbol is not defined, which can differ between configurations.
     /// An expression evaluated in its arguments instead of elsewhere, or elsewhere instead of in them, would run where it did not, or not run where it did.
     /// </summary>
-    public static RefusalReason? FindConditionalCall(SemanticModel model, ExpressionSyntax position, FileRange location)
+    static RefusalReason? FindConditionalCall(SemanticModel model, ExpressionSyntax position, FileRange location)
     {
         var call = position.Ancestors()
             .TakeWhile(ancestor => ancestor is not StatementSyntax)
@@ -99,6 +106,32 @@ public static class PlacementChecks
                 null);
     }
 
+    /// <summary>
+    /// An interpolated string that becomes a handler, such as that of `Debug.Assert`, calls the handler's constructor and `Append` methods between the holes,
+    /// and does not evaluate the holes that come after a call that says so.
+    /// </summary>
+    static RefusalReason? FindInterpolatedStringHandler(SemanticModel model, ExpressionSyntax position, FileRange location)
+    {
+        for (var operation = model.GetOperation(position); operation is not null; operation = operation.Parent)
+        {
+            if (operation is IInterpolatedStringHandlerCreationOperation handler)
+            {
+                return new RefusalReason(
+                    RefusalCodes.EvaluationOrder,
+                    $"The expression is in an interpolated string that becomes a `{handler.Type?.Name}`, which runs code before the expression, and can leave it out.",
+                    location,
+                    null);
+            }
+        }
+
+        return null;
+    }
+
+    static RefusalReason? FindNameOf(SemanticModel model, ExpressionSyntax position, FileRange location)
+        => position.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax).OfType<InvocationExpressionSyntax>().Any(invocation => model.GetOperation(invocation) is INameOfOperation)
+            ? new RefusalReason(RefusalCodes.EvaluationOrder, "The expression is in `nameof`, which does not evaluate it.", location, null)
+            : null;
+
     /// <summary>Everything the statement evaluates before the expression must be stable, so that evaluating the expression first changes nothing.</summary>
     public static RefusalReason? FindOrderProblem(SemanticModel model, StableExpressions stable, ExpressionSyntax expression, SyntaxNode evaluated, StatementSyntax statement, FileRange location)
     {
@@ -106,6 +139,11 @@ public static class PlacementChecks
         SyntaxNode child = expression;
         for (var parent = expression.Parent; parent is not null && child != statement; child = parent, parent = parent.Parent)
         {
+            if (FindFormattedBefore(model, stable, parent, child, evaluated) is { } formatted)
+            {
+                return new RefusalReason(RefusalCodes.EvaluationOrder, $"`{formatted}` is made into text before the expression is evaluated, which can run code, or depend on what the expression does.", location, null);
+            }
+
             foreach (var before in EvaluatedBefore(model, parent, child))
             {
                 if (!stable.IsStable(before, evaluated))
@@ -117,6 +155,17 @@ public static class PlacementChecks
 
         return null;
     }
+
+    /// <summary>
+    /// An interpolated string can format each hole before it evaluates the next, so a hole whose text is not fixed by its value could see what the expression does:
+    /// an object can change, and the text of a number depends on the current culture.
+    /// </summary>
+    static ExpressionSyntax? FindFormattedBefore(SemanticModel model, StableExpressions stable, SyntaxNode parent, SyntaxNode child, SyntaxNode evaluated)
+        => parent is not InterpolatedStringExpressionSyntax interpolated || (evaluated is ExpressionSyntax expression && stable.IsStable(expression, evaluated))
+            ? null
+            : interpolated.Contents.OfType<InterpolationSyntax>().TakeWhile(interpolation => interpolation != child)
+                .Select(interpolation => interpolation.Expression)
+                .FirstOrDefault(earlier => model.GetTypeInfo(earlier).Type?.SpecialType is not (SpecialType.System_String or SpecialType.System_Char or SpecialType.System_Boolean));
 
     /// <summary>A method call evaluates its receiver first; a call of a delegate reads the delegate before the arguments.</summary>
     static ExpressionSyntax CalleeEvaluatedBeforeArguments(SemanticModel model, InvocationExpressionSyntax invocation)

@@ -68,7 +68,7 @@ public static class InlineVariableRefactoring
             return Refuse(RefusalCodes.NotAssignedOnce, useProblem);
         }
 
-        if (model.GetConstantValue(value, cancellationToken).HasValue && uses.Any(use => IsBoundAtRunTime(model, use, cancellationToken)))
+        if (model.GetConstantValue(value, cancellationToken).HasValue && uses.Any(use => RunTimeBinding.SeesWhetherConstant(model, use, cancellationToken)))
         {
             return Refuse(RefusalCodes.BindingWouldChange, "The initializer is a constant and a use is in a dynamic operation, which converts a constant in more ways than a variable at run time.");
         }
@@ -77,6 +77,11 @@ public static class InlineVariableRefactoring
         if (FindProblemWithTiming(model, stable, scope, declaration, value, uses, local, cancellationToken) is { } timingProblem)
         {
             return Refuse(timingProblem.Code, timingProblem.Message);
+        }
+
+        if (LostCaptures.FindDelegate(model, scope, [.. uses], value, cancellationToken) is { } delegateThatChanges)
+        {
+            return Refuse(RefusalCodes.MethodIdentityObservable, $"`{delegateThatChanges}` captures the variable, and without it, delegates made at different times could be equal.");
         }
 
         var deletion = StatementDeletion.LinesOf(text, declaration);
@@ -127,20 +132,6 @@ public static class InlineVariableRefactoring
             root => OperationDescriber.Flatten(root, WithoutDeclaration),
             OperationDescriber.Flatten,
             cancellationToken);
-    }
-
-    /// <summary>True in a call, operator or conversion that the runtime binds, which sees whether an operand is a constant.</summary>
-    static bool IsBoundAtRunTime(SemanticModel model, IdentifierNameSyntax use, CancellationToken cancellationToken)
-    {
-        for (var operation = model.GetOperation(use, cancellationToken)?.Parent; operation is not null and not IBlockOperation; operation = operation.Parent)
-        {
-            if (operation.Type is IDynamicTypeSymbol || operation.Kind is OperationKind.DynamicInvocation or OperationKind.DynamicObjectCreation or OperationKind.DynamicIndexerAccess or OperationKind.DynamicMemberReference)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     static string? FindProblemWithType(SemanticModel model, ExpressionSyntax value, ILocalSymbol local, CancellationToken cancellationToken)
@@ -202,7 +193,7 @@ public static class InlineVariableRefactoring
         if (ReferencesPassed.IsReferenceTaken(use) || ReferencesPassed.WithParenthesesAround(use).Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression }
             or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
             or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
-            || (model.GetOperation(use) is { } read && UnwrittenReferences.MayPassReference(read)))
+            || (model.GetOperation(use) is { } read && (UnwrittenReferences.MayPassReference(read) || UnwrittenReferences.PassesVariableToWrite(read))))
         {
             return "The variable is changed or passed by reference.";
         }
@@ -234,6 +225,11 @@ public static class InlineVariableRefactoring
         if (next is null || !next.Span.Contains(use.Span))
         {
             return (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, so it can only be inlined into the statement right after the declaration.");
+        }
+
+        if (UnwrittenReferences.IsVariable(model.GetOperation(value, cancellationToken)) && UnwrittenReferences.PassesVariable(model.GetOperation(use, cancellationToken)!))
+        {
+            return (RefusalCodes.ValueNotStable, "The use passes the variable itself, and not only its value, so with the initializer in its place, a later change of what the initializer reads would show.");
         }
 
         var location = Ranges.FromSpan(use.SyntaxTree, use.Span);

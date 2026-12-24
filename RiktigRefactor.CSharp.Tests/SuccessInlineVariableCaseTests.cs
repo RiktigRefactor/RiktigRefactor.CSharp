@@ -86,4 +86,18 @@ public class SuccessInlineVariableCaseTests
     public Task CommentInDeclaration()
         => InlineVariableCase.InDirectory("success/comment-in-declaration")
             .RunAsync();
+
+    // The lambda still captures another variable of the same block, so its delegates stay different.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task CapturedWithAnotherVariable()
+        => InlineVariableCase.InDirectory("success/captured-with-another-variable")
+            .RunAsync();
+
+    // LINQ to Objects does not compare the delegates it gets.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task CapturedByLambdaForLinq()
+        => InlineVariableCase.InDirectory("success/captured-by-lambda-for-linq")
+            .RunAsync();
 }

@@ -376,4 +376,67 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The handler says that it does not want the holes, so the call in one never runs.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task EvaluationOrderInterpolatedStringHandler()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-interpolated-string-handler")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The first hole is made into text before the second one is evaluated, which changes the object in the first.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task EvaluationOrderEarlierHoleFormatted()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-earlier-hole-formatted")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An argument of `nameof` is not evaluated, so its receiver can be null.
+    [Fact]
+    [Spec("C# spec §12.8.23 The nameof operator")]
+    public Task EvaluationOrderNameOf()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-nameof")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method sees its own change to the field through the reference; a local would not show it.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task VariablePassedByIn()
+        => ExtractVariableCase.InDirectory("refuse/variable-passed-by-in")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A member of a value type gets a reference to the field, and reads it after the argument changed it.
+    [Fact]
+    [Spec("C# spec §12.6.6 Function member invocation")]
+    public Task VariableReceiverReadAfterArgument()
+        => ExtractVariableCase.InDirectory("refuse/variable-receiver-read-after-argument")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The extension takes its receiver by reference and changes it.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task VariableReceiverOfRefExtension()
+        => ExtractVariableCase.InDirectory("refuse/variable-receiver-of-ref-extension")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime converts the constant 5 to a byte, but not a variable that holds it.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantInDynamicCall()
+        => ExtractVariableCase.InDirectory("refuse/constant-in-dynamic-call")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

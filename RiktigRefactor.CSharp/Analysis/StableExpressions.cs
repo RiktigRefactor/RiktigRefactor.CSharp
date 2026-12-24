@@ -78,7 +78,7 @@ public class StableExpressions
                 case RefExpressionSyntax refExpression:
                     AddReferencedVariable(refExpression.Expression);
                     break;
-                case IdentifierNameSyntax name when this._model.GetOperation(name) is ILocalReferenceOperation or IParameterReferenceOperation && UnwrittenReferences.MayPassReference(this._model.GetOperation(name)!):
+                case IdentifierNameSyntax name when this._model.GetOperation(name) is ILocalReferenceOperation or IParameterReferenceOperation && (UnwrittenReferences.MayPassReference(this._model.GetOperation(name)!) || UnwrittenReferences.PassesVariableToWrite(this._model.GetOperation(name)!)):
                     AddReferencedVariable(name);
                     break;
                 case SingleVariableDesignationSyntax variable when ReferencesPassed.MayOutliveDeconstruct(this._model, variable, CancellationToken.None):
@@ -93,7 +93,7 @@ public class StableExpressions
         var body = function switch
         {
             AnonymousFunctionExpressionSyntax lambda => (SyntaxNode?)lambda.Body,
-            LocalFunctionStatementSyntax local => (SyntaxNode?)local.Body ?? local.ExpressionBody,
+            LocalFunctionStatementSyntax local => (SyntaxNode?)local.Body ?? local.ExpressionBody?.Expression,
             _ => null,
         };
         if (body is null)

@@ -14,7 +14,7 @@ namespace RiktigRefactor.CSharp.Verification;
 /// <param name="mapDeclaration">Where a declaration of this solution is in the solution it is compared with; null when it is gone.</param>
 /// <param name="describeVariable">A description that replaces the one by position, for a local, a parameter or <c>this</c> that the change passes on as another variable.</param>
 /// <param name="compareStrings">False when constant strings may change by design, as <c>nameof</c> does in a rename.</param>
-/// <param name="compareOtherConstants">False when a value may become a constant by design. Only for a string can the program tell, because the runtime keeps one object for each constant string.</param>
+/// <param name="compareOtherConstants">False when a value may become a constant by design. Strings are still compared unless <paramref name="compareStrings"/> is false too, because the runtime keeps one object for each constant string.</param>
 public class OperationDescriber(
     Solution solution,
     Func<DocumentId, int, (DocumentId Document, int Start)?> mapDeclaration,
@@ -120,7 +120,7 @@ public class OperationDescriber(
 
     string DescribeConstant(IOperation operation) => operation.ConstantValue switch
     {
-        _ when !compareOtherConstants && operation.Type?.SpecialType != SpecialType.System_String => "not compared",
+        _ when !compareOtherConstants && (!compareStrings || operation.Type?.SpecialType != SpecialType.System_String) => "not compared",
         { HasValue: false } => "not constant",
         { Value: string } when !compareStrings => "constant string",
         { Value: double number } => BitConverter.DoubleToInt64Bits(number).ToString(System.Globalization.CultureInfo.InvariantCulture),

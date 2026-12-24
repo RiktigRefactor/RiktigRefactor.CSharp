@@ -314,4 +314,49 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("not-assigned-once")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The handler says that it does not want the holes, so the call would not run.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task UsedInInterpolatedStringHandler()
+        => InlineVariableCase.InDirectory("refuse/used-in-interpolated-string-handler")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The parameter would refer to the field, which the method changes, instead of the copy.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task FieldPassedByIn()
+        => InlineVariableCase.InDirectory("refuse/field-passed-by-in")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The extension takes its receiver by reference, so it would change the other variable.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task ReceiverOfRefExtension()
+        => InlineVariableCase.InDirectory("refuse/receiver-of-ref-extension")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Each call makes a new object for the captured variable, so its lambdas are not equal; without the variable, they would be.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task CapturedByComparedLambda()
+        => InlineVariableCase.InDirectory("refuse/captured-by-compared-lambda")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The delegates of a local function that captures the variable of its block are not equal either.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task CapturedByComparedLocalFunction()
+        => InlineVariableCase.InDirectory("refuse/captured-by-compared-local-function")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

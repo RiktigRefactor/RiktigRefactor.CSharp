@@ -49,7 +49,7 @@ public static class ExtractVariableRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one expression.", location, "Select a complete expression.");
         }
 
-        if (FindProblemWithValue(model, expression, location) is { } valueProblem)
+        if ((FindProblemWithValue(model, expression, location) ?? FindProblemWithUse(model, expression, location)) is { } valueProblem)
         {
             return RefactoringResult.Refuse(valueProblem);
         }
@@ -60,9 +60,9 @@ public static class ExtractVariableRefactoring
             return RefactoringResult.Refuse(placementProblem);
         }
 
-        if (PlacementChecks.FindConditionalCall(model, expression, location) is { } conditionalCall)
+        if (PlacementChecks.FindCodeThatMaySkip(model, expression, location) is { } skipping)
         {
-            return RefactoringResult.Refuse(conditionalCall);
+            return RefactoringResult.Refuse(skipping);
         }
 
         var statement = placement.Statement!;
@@ -120,6 +120,21 @@ public static class ExtractVariableRefactoring
             ? IsVariable(parenthesized.Expression, symbol)
             : symbol is ILocalSymbol or IParameterSymbol or IFieldSymbol { IsConst: false }
                 || expression is ElementAccessExpressionSyntax or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PointerIndirectionExpression };
+
+    static RefusalReason? FindProblemWithUse(SemanticModel model, ExpressionSyntax expression, FileRange location)
+    {
+        if (model.GetOperation(expression) is { } operation && UnwrittenReferences.IsVariable(operation) && UnwrittenReferences.PassesVariable(operation))
+        {
+            return new RefusalReason(RefusalCodes.SelectionIsVariable, "The variable itself is passed here, and not only its value, so a local would hide a change to it, or be changed instead.", location, null);
+        }
+
+        if (model.GetConstantValue(expression).HasValue && RunTimeBinding.SeesWhetherConstant(model, expression, CancellationToken.None))
+        {
+            return new RefusalReason(RefusalCodes.BindingWouldChange, "The expression is a constant in a dynamic operation, which converts a constant in more ways than a variable at run time.", location, null);
+        }
+
+        return null;
+    }
 
     static RefusalReason? FindProblemWithValue(SemanticModel model, ExpressionSyntax expression, FileRange location)
     {

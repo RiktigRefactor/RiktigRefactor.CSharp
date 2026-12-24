@@ -31,6 +31,7 @@ It refuses, with a refusal code, when it can't prove that deleting the statement
 - `unsupported-layout`: the statement shares its line with other code or has a directive, or is not directly in a block.
 - `would-introduce-errors`: the result would not compile, or a name would bind differently.
 - `caller-info`: a changed call would receive different caller information, unless `--allow-caller-info-changes` is given.
+- `method-identity-observable`: the statement is in a lambda or local function that captures a variable or `this` only for it, so without it, delegates that are made at different times would be equal.
 
 After deleting, it checks that the result compiles and that every name binds as before.
 

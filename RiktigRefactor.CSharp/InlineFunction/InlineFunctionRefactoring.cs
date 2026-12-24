@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -66,13 +67,13 @@ public static class InlineFunctionRefactoring
         }
 
         var stable = new StableExpressions(model, root);
-        var placement = PlacementChecks.FindPlacement(call, location);
-        if (placement.Problem is { } placementProblem || PlacementChecks.FindOrderProblem(model, stable, call, call, placement.Statement!, location) is not null)
+        if (PlacementChecks.Find(model, stable, call, call, location) is { } placementProblem)
         {
-            return RefactoringResult.Refuse(placement.Problem ?? PlacementChecks.FindOrderProblem(model, stable, call, call, placement.Statement!, location)!);
+            return RefactoringResult.Refuse(placementProblem);
         }
 
-        var edits = WriteEdits(text, documentId, call, placement.Statement!, arguments, declaration, returned, calleeModel, cancellationToken);
+        var statement = PlacementChecks.FindPlacement(call, location).Statement!;
+        var edits = WriteEdits(text, documentId, call, statement, arguments, declaration, returned, calleeModel, cancellationToken);
         if (edits is null)
         {
             return Refuse(RefusalCodes.UnsupportedConstruct, "The method's expression has a construct that can't be copied and checked, such as `nameof`.");
@@ -85,7 +86,7 @@ public static class InlineFunctionRefactoring
             return RefactoringResult.Refuse(configurationProblem);
         }
 
-        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && calleeName.Contains(name.Identifier.Span), RefusalCodesForErrors, allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && calleeName.Contains(name.Identifier.Span), RefusalCodesForErrors, allowCallerInfoChanges, new InlinedCallVerifier(model, call, method, calleeModel, returned).Checks, cancellationToken).ConfigureAwait(false);
     }
 
     static InvocationExpressionSyntax? FindCall(SyntaxNode root, int position)
@@ -157,6 +158,16 @@ public static class InlineFunctionRefactoring
             return new Problem(RefusalCodes.ExpressionTreeOrQuery, "The call is inside a `checked` or `unchecked` region, an expression tree or a query expression.");
         }
 
+        if (UnwrittenReferences.IsVariable(calleeModel.GetOperation(returned, cancellationToken)) && FindUseOfVariable(model, call, cancellationToken) is { } use)
+        {
+            return new Problem(RefusalCodes.StructMutationPossible, $"`{use}` works on a copy that the method returns, and would work on the variable that the method reads instead.");
+        }
+
+        if (calleeModel.GetConstantValue(returned, cancellationToken).HasValue && RunTimeBinding.SeesWhetherConstant(model, call, cancellationToken))
+        {
+            return new Problem(RefusalCodes.BindingWouldChange, "The method returns a constant, and the call is in a dynamic operation, which converts a constant in more ways than another value at run time.");
+        }
+
         var callerProject = model.Compilation;
         var calleeProject = calleeModel.Compilation;
         if (callerProject != calleeProject)
@@ -172,6 +183,10 @@ public static class InlineFunctionRefactoring
 
         return null;
     }
+
+    /// <summary>What uses the returned value in place, and so would use the variable itself if the call were one.</summary>
+    static SyntaxNode? FindUseOfVariable(SemanticModel model, InvocationExpressionSyntax call, CancellationToken cancellationToken)
+        => model.GetOperation(call, cancellationToken) is { } value && (UnwrittenReferences.PassesVariable(value) || !StructCopies.OnlyReads(value)) ? value.Parent?.Syntax ?? call : null;
 
     /// <summary>The arguments in written order, each with its parameter, or null if the call does not pass every parameter explicitly.</summary>
     static List<(ArgumentSyntax Argument, IParameterSymbol Parameter)>? BindArguments(SemanticModel model, InvocationExpressionSyntax call, IMethodSymbol method, CancellationToken cancellationToken)
@@ -206,7 +221,6 @@ public static class InlineFunctionRefactoring
         }
 
         var lineBreak = line.EndIncludingLineBreak == line.End ? "\n" : text.ToString(TextSpan.FromBounds(line.End, line.EndIncludingLineBreak));
-        static string AnchorFor(ISymbol symbol) => "inline-function-" + symbol.Name;
         var locals = new List<SourcePiece>();
         foreach (var (argument, parameter) in arguments)
         {
@@ -247,6 +261,8 @@ public static class InlineFunctionRefactoring
 
         return edits;
     }
+
+    internal static string AnchorFor(ISymbol symbol) => "inline-function-" + symbol.Name;
 
     static bool NeedsParentheses(ExpressionSyntax returned, InvocationExpressionSyntax call)
     {

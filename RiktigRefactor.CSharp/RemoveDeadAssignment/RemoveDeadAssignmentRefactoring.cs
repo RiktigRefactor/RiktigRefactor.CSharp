@@ -75,6 +75,11 @@ public static class RemoveDeadAssignmentRefactoring
             return Refuse(RefusalCodes.UnsupportedLayout, "The statement shares its line with other code or has a directive, or is not directly in a block.");
         }
 
+        if (LostCaptures.FindDelegate(model, allStatement.Ancestors().OfType<MemberDeclarationSyntax>().First(), [allStatement], null, cancellationToken) is not null)
+        {
+            return Refuse(RefusalCodes.MethodIdentityObservable, "The function around the statement captures something only for it, and without that, its delegates made at different times could be equal.");
+        }
+
         var tree = root.SyntaxTree;
         var removed = allStatement.Span;
         return await RewriteAndVerify.RunAsync(solution, [SourceEdit.Delete(documentId, deletion)], (name, _) => name.SyntaxTree == tree && removed.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);

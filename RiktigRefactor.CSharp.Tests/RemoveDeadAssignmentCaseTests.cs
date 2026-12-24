@@ -208,4 +208,22 @@ public class RemoveDeadAssignmentCaseTests
             .ExpectRefusal("value-has-effect")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Without the assignment, the lambda captures nothing, and every call would return an equal delegate.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task LastCaptureOfVariable()
+        => RemoveDeadAssignmentCase.InDirectory("refuse/last-capture-of-variable")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Without the assignment, the lambda does not capture the object, and the delegates of two objects would be equal.
+    [Fact]
+    [Spec("C# spec §12.21.6 Anonymous function expressions")]
+    public Task LastCaptureOfThis()
+        => RemoveDeadAssignmentCase.InDirectory("refuse/last-capture-of-this")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

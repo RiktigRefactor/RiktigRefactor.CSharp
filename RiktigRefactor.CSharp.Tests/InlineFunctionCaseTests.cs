@@ -303,4 +303,65 @@ public class InlineFunctionCaseTests
             .ExpectRefusal("not-static-method")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The argument of a conditional method is not evaluated where the symbol is not defined.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallArgument()
+        => InlineFunctionCase.InDirectory("refuse/conditional-call-argument")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // The handler says that it does not want the holes, so the argument of the call in one is never evaluated.
+    [Fact]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task EvaluationOrderInterpolatedStringHandler()
+        => InlineFunctionCase.InDirectory("refuse/evaluation-order-interpolated-string-handler")
+            .ExpectRefusal("evaluation-order")
+            .RunAsync();
+
+    // The method returns a copy of the struct in the field, which the member then changes.
+    [Fact]
+    [Spec("C# spec §16.4.4 Assignment")]
+    public Task StructMutationPossible()
+        => InlineFunctionCase.InDirectory("refuse/struct-mutation-possible")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The parameter would refer to the field, which the method changes, instead of the returned value.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task FieldPassedByIn()
+        => InlineFunctionCase.InDirectory("refuse/field-passed-by-in")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The constant 5 converts to a byte, and the result of the call does not, so another constructor would be chosen.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantConvertsToByte()
+        => InlineFunctionCase.InDirectory("refuse/constant-converts-to-byte")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime would convert the constant 5 to a byte, but not the result of the call.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task ConstantInDynamicCall()
+        => InlineFunctionCase.InDirectory("refuse/constant-in-dynamic-call")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The call in the returned expression gets the name of the method around it.
+    [Fact]
+    [Spec("C# spec §23.5.6.4 The CallerMemberName attribute")]
+    public Task CallerInfoInReturnedExpression()
+        => InlineFunctionCase.InDirectory("refuse/caller-info-in-returned-expression")
+            .ExpectRefusal("caller-info")
+            .NaiveShouldFail()
+            .RunAsync();
 }
