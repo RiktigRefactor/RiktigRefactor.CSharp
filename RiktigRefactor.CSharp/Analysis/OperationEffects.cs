@@ -158,7 +158,7 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
         var property = reference.Property;
         if (IsKnownProperty(property))
         {
-            return property.ContainingType.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && property.Name == nameof(Nullable<int>.HasValue) ? Effects.None : Effects.MayFail;
+            return property.ContainingType.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && property.Name == nameof(Nullable<>.HasValue) ? Effects.None : Effects.MayFail;
         }
 
         if (reference.Instance is null || !IsAutomatic(property))
@@ -187,7 +187,7 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
         => (method.ContainingType.OriginalDefinition.SpecialType, method.Name) is
             (SpecialType.System_String, nameof(string.IsNullOrEmpty) or nameof(string.IsNullOrWhiteSpace))
             or (SpecialType.System_Object, nameof(ReferenceEquals))
-            or (SpecialType.System_Nullable_T, nameof(Nullable<int>.GetValueOrDefault));
+            or (SpecialType.System_Nullable_T, nameof(Nullable<>.GetValueOrDefault));
 
     /// <summary>True for a property of a class whose getter is made by the compiler and can't be overridden, so that it only reads a field.</summary>
     bool IsAutomatic(IPropertySymbol property)
