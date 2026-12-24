@@ -995,4 +995,67 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A local variable is not a member.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task NoSymbolCursorOnLocal()
+        => MoveStaticMemberCase.InDirectory("refuse/no-symbol-cursor-on-local")
+            .MoveTo("Target")
+            .ExpectRefusal("no-symbol")
+            .RunAsync();
+
+    // Each object has a field of its own.
+    [Fact]
+    [Spec("C# spec §15.5.2 Static and instance fields")]
+    public Task NotMovableInstanceField()
+        => MoveStaticMemberCase.InDirectory("refuse/not-movable-instance-field")
+            .MoveTo("Target")
+            .ExpectRefusal("not-movable")
+            .RunAsync();
+
+    // An operator belongs to the type of its operands.
+    [Fact]
+    [Spec("C# spec §15.10 Operators")]
+    public Task NotMovableOperator()
+        => MoveStaticMemberCase.InDirectory("refuse/not-movable-operator")
+            .MoveTo("Target")
+            .ExpectRefusal("not-movable")
+            .RunAsync();
+
+    // The declaration has another field, which would stay.
+    [Fact]
+    [Spec("C# spec §15.5.1 General (fields)")]
+    public Task NotMovableOneOfTwoFields()
+        => MoveStaticMemberCase.InDirectory("refuse/not-movable-one-of-two-fields")
+            .MoveTo("Target")
+            .ExpectRefusal("not-movable")
+            .RunAsync();
+
+    // The member is already there.
+    [Fact]
+    [Spec("C# spec §15.3 Class members")]
+    public Task InvalidTargetSameType()
+        => MoveStaticMemberCase.InDirectory("refuse/invalid-target-same-type")
+            .MoveTo("Program")
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // Only a static class can have extension methods.
+    [Fact]
+    [Spec("C# spec §15.6.10 Extension methods")]
+    public Task InvalidTargetExtensionToInstanceClass()
+        => MoveStaticMemberCase.InDirectory("refuse/invalid-target-extension-to-instance-class")
+            .MoveTo("Target")
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
+
+    // Only a class that is not nested can have extension methods.
+    [Fact]
+    [Spec("C# spec §15.6.10 Extension methods")]
+    public Task InvalidTargetExtensionToNestedClass()
+        => MoveStaticMemberCase.InDirectory("refuse/invalid-target-extension-to-nested-class")
+            .MoveTo("Outer.Target")
+            .ExpectRefusal("invalid-target")
+            .RunAsync();
 }
