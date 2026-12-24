@@ -278,4 +278,31 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("value-not-stable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A literal zero converts to any enum, so `new Foo(0)` picks another constructor than `new Foo(zero)`.
+    [Fact]
+    [Spec("C# spec §10.2.4 Implicit enumeration conversions")]
+    public Task LiteralConvertsToEnum()
+        => InlineVariableCase.InDirectory("refuse/literal-converts-to-enum")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler would join the two literals, and the runtime keeps one object for each constant string.
+    [Fact]
+    [Spec("C# spec §12.25 Constant expressions")]
+    public Task StringBecomesConstant()
+        => InlineVariableCase.InDirectory("refuse/string-becomes-constant")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime converts the constant to `byte`, but not a variable of type `int`.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task ConstantArgumentOfDynamicCall()
+        => InlineVariableCase.InDirectory("refuse/constant-argument-of-dynamic-call")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

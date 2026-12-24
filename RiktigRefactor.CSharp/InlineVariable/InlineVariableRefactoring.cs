@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -67,6 +68,11 @@ public static class InlineVariableRefactoring
             return Refuse(RefusalCodes.NotAssignedOnce, useProblem);
         }
 
+        if (model.GetConstantValue(value, cancellationToken).HasValue && uses.Any(use => IsBoundAtRunTime(model, use, cancellationToken)))
+        {
+            return Refuse(RefusalCodes.BindingWouldChange, "The initializer is a constant and a use is in a dynamic operation, which converts a constant in more ways than a variable at run time.");
+        }
+
         var stable = new StableExpressions(model, scope.AncestorsAndSelf().Last());
         if (FindProblemWithTiming(model, stable, scope, declaration, value, uses, local, cancellationToken) is { } timingProblem)
         {
@@ -93,7 +99,48 @@ public static class InlineVariableRefactoring
             return RefactoringResult.Refuse(configurationProblem);
         }
 
-        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && (useSpans.Contains(name.Identifier.Span) || declarationSpan.Contains(name.Identifier.Span)), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+        var initializerOperation = model.GetOperation(value, cancellationToken)!;
+        var checks = RewriteAndVerify.NoFurtherChecks with
+        {
+            FindProblemAsync = (rewrite, token) => FindOtherChoiceAsync(rewrite, declaration, local, initializerOperation, token),
+        };
+        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && (useSpans.Contains(name.Identifier.Span) || declarationSpan.Contains(name.Identifier.Span)), allowCallerInfoChanges, checks, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The compiler converts a constant in more ways than a variable of its type, such as `0` to any enum, and can join constant strings.
+    /// So this compares everything it chose with what it chose before, where each use stands for the initializer.
+    /// </summary>
+    static Task<RefusalReason?> FindOtherChoiceAsync(RewrittenSolution rewrite, LocalDeclarationStatementSyntax declaration, ILocalSymbol local, IOperation initializer, CancellationToken cancellationToken)
+    {
+        IEnumerable<IOperation> WithoutDeclaration(IOperation operation)
+            => operation.ChildOperations
+                .Where(child => child.Syntax != declaration)
+                .Select(child => child is ILocalReferenceOperation use && SymbolEqualityComparer.Default.Equals(use.Local, local) ? initializer : child);
+
+        return OperationVerifier.FindChangeAsync(
+            rewrite.OldSolution,
+            rewrite.NewSolution,
+            rewrite.MapOld,
+            new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, compareOtherConstants: false),
+            new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), compareOtherConstants: false),
+            root => OperationDescriber.Flatten(root, WithoutDeclaration),
+            OperationDescriber.Flatten,
+            cancellationToken);
+    }
+
+    /// <summary>True in a call, operator or conversion that the runtime binds, which sees whether an operand is a constant.</summary>
+    static bool IsBoundAtRunTime(SemanticModel model, IdentifierNameSyntax use, CancellationToken cancellationToken)
+    {
+        for (var operation = model.GetOperation(use, cancellationToken)?.Parent; operation is not null and not IBlockOperation; operation = operation.Parent)
+        {
+            if (operation.Type is IDynamicTypeSymbol || operation.Kind is OperationKind.DynamicInvocation or OperationKind.DynamicObjectCreation or OperationKind.DynamicIndexerAccess or OperationKind.DynamicMemberReference)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     static string? FindProblemWithType(SemanticModel model, ExpressionSyntax value, ILocalSymbol local, CancellationToken cancellationToken)

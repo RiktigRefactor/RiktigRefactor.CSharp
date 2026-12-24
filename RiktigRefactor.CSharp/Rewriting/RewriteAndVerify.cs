@@ -10,7 +10,7 @@ namespace RiktigRefactor.CSharp.Rewriting;
 /// <summary>The last steps every rewriting refactoring shares: refuse if another configuration compiles other files, apply the edits, then refuse if they add a compile error or change what any name binds to.</summary>
 public static class RewriteAndVerify
 {
-    static readonly FurtherChecks NoFurtherChecks = new((_, _) => Task.FromResult<RefusalReason?>(null), (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
+    public static FurtherChecks NoFurtherChecks { get; } = new((_, _) => Task.FromResult<RefusalReason?>(null), (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
 
     /// <param name="mayDisappear">True for an original name that the refactoring deletes on purpose.</param>
     /// <param name="refusalCodesForErrors">Refusal codes for compiler errors that have a more specific meaning than <c>would-introduce-errors</c>, by error ID.</param>
