@@ -84,7 +84,7 @@ public static class RefactoringCommand
             editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await describe(document, text, cancellationToken).ConfigureAwait(false);
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
-            result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count) };
+            result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count, AllowOptionsReliedOn(result)) };
         }
 
         if (result.Status == RefactoringStatus.Success && arguments.Commit == CommitRequest.Commit)
@@ -120,6 +120,10 @@ public static class RefactoringCommand
 
         return commitFailed ? ExitCommitFailed : ExitSuccess;
     }
+
+    /// <summary>The <c>allow…</c> options without which <paramref name="result"/> would be a refusal: each is reported as a warning where it was needed.</summary>
+    static IReadOnlyList<string> AllowOptionsReliedOn(RefactoringResult result)
+        => result.Warnings.Any(warning => warning.Code == WarningCodes.CallerInfoChanged) ? ["allowCallerInfoChanges"] : [];
 
     /// <summary>Decides, before anything is applied, whether the edited files can be committed alone, and whether the commit would then compile what was checked.</summary>
     static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles, BuildInputs buildInputs)

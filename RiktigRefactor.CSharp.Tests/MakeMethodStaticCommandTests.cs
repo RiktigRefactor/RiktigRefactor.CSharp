@@ -96,6 +96,30 @@ public class MakeMethodStaticCommandTests : IDisposable
         Assert.Contains("Log.Expr(Order.Total(order, 3))", File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task CommitMessageSaysThatBehaviorMayChangeWhenTheOptionWasNeeded()
+    {
+        WriteProject(CallerArgumentExpressionSource);
+        await RestoreAsync();
+
+        var (exitCode, output, error) = await RunAsync(at: "5:16", receiverName: null, apply: false, json: false, allowCallerInfoChanges: true, commit: CommitRequest.MessageOnly);
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains("! r Make Static `Order.Total`\n\nMake Method Static in 1 file.\nBehavior may change: relied on allowCallerInfoChanges.\n", output);
+    }
+
+    [Fact]
+    public async Task CommitMessageKeepsTheProvenPrefixWhenTheOptionWasNotNeeded()
+    {
+        WriteProject();
+        await RestoreAsync();
+
+        var (exitCode, output, error) = await RunAsync(at: "5:16", receiverName: null, apply: false, json: false, allowCallerInfoChanges: true, commit: CommitRequest.MessageOnly);
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains(". r Make Static `Order.Total`\n\nBehavior-preserving Make Method Static in 1 file.\n", output);
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject(string source = ProgramSource)
@@ -118,11 +142,11 @@ public class MakeMethodStaticCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? receiverName, bool apply, bool json, bool allowCallerInfoChanges = false)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? receiverName, bool apply, bool json, bool allowCallerInfoChanges = false, CommitRequest commit = CommitRequest.None)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new MakeMethodStaticArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, receiverName, apply, json, allowCallerInfoChanges);
+        var arguments = new MakeMethodStaticArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, receiverName, apply, json, allowCallerInfoChanges, commit);
         var exitCode = await MakeMethodStaticCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
