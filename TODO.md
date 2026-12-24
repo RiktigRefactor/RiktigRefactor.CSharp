@@ -25,6 +25,8 @@
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Extract Method and Extract Non-capturing Lambda / IIFE do not go through `RewriteAndVerify`, so check whether they can lose a comment without the warning `comment-lost`.
 - Extract Method writes the call without a space when the selection touches a keyword (`return-x`, `else(…)`), and names a nested type of another construction of the enclosing generic class (`P<string>.Inner` in `P<T>`) as `Inner`; both are refused, as `internal-verification-failed` or `would-introduce-errors`.
+- Extract Method changes behavior when the selection passes a variable by reference without a visible `in` or `ref`, through a pattern or `foreach` that calls an extension member: a write through that reference is lost, because the new method gets a copy.
+  `ExtractMethodFuzzTests` finds it in the cases `foreach-with-in-receiver`, `positional-pattern-with-in-receiver`, `property-pattern-in-tuple` and `property-pattern-with-ref-receiver` of `ChainExclusiveIfs/refuse`; Chain Exclusive Ifs refuses them, so check the other refactorings too.
 - Extract Method throws instead of refusing when the selection uses a query's range variable in a generic method (`MethodTypeParameters.Find` asks for its type); `ExtractMethodFuzzTests` finds it in `refuse/lambda-shares-with-query-in-generic-method`.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
