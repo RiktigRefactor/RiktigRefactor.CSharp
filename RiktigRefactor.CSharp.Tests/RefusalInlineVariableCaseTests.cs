@@ -359,4 +359,40 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The condition changes what the initializer reads, and would run before it.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task BranchAfterConditionWithEffect()
+        => InlineVariableCase.InDirectory("refuse/branch-after-condition-with-effect")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The initializer would not run when the condition is false.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task BranchThatMayNotRun()
+        => InlineVariableCase.InDirectory("refuse/branch-that-may-not-run")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The initializer would run once for each round of the loop.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task LoopBody()
+        => InlineVariableCase.InDirectory("refuse/loop-body")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The resource is acquired before the body runs, so its effect would come before that of the initializer.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingBody()
+        => InlineVariableCase.InDirectory("refuse/using-body")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

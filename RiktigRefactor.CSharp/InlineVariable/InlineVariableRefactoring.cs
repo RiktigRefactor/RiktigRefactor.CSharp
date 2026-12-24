@@ -13,7 +13,7 @@ namespace RiktigRefactor.CSharp.InlineVariable;
 
 /// <summary>
 /// Inline Variable: replaces every use of a local that is declared with an initializer and never assigned again with the initializer, and deletes the declaration.
-/// With one use, in the statement right after the declaration, any initializer is accepted when moving its evaluation into that statement can't be observed.
+/// With one use, in the statement right after the declaration and not in one inside it, any initializer is accepted when moving its evaluation into that statement can't be observed.
 /// With more uses, the initializer must be stable: a literal, a constant, or a read of a local or parameter that nothing writes.
 /// </summary>
 public static class InlineVariableRefactoring
@@ -237,7 +237,15 @@ public static class InlineVariableRefactoring
 
         var location = Ranges.FromSpan(use.SyntaxTree, use.Span);
         var placement = PlacementChecks.Find(model, stable, use, value, location);
-        return placement is null ? null : (placement.Code, placement.Message);
+        if (placement is not null)
+        {
+            return (placement.Code, placement.Message);
+        }
+
+        // Inside a compound statement, the use can come after code in its header, or run never or several times.
+        return use.Ancestors().OfType<StatementSyntax>().First() == next
+            ? null
+            : (RefusalCodes.ValueNotStable, "The initializer has an effect or may change, and the use is in a statement inside the one right after the declaration, so it may run after other code, never, or several times.");
     }
 
     static bool IsValueStable(SemanticModel model, StableExpressions stable, ExpressionSyntax value, BlockSyntax scope, ILocalSymbol local, CancellationToken cancellationToken)

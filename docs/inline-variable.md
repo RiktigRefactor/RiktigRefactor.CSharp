@@ -22,7 +22,7 @@ Two kinds of initializer are accepted:
 
 - A stable one: a literal, a signed literal, a constant, `this`, `typeof`, `default`, or a read of a local or parameter that nothing writes after the declaration.
   Each use gets a copy, however many there are.
-- Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration, and moving the evaluation there can't be observed.
+- Any other initializer, such as a call or arithmetic, when there is exactly one use, in the statement right after the declaration and not in one inside it, and moving the evaluation there can't be observed.
   The rules are those of Extract Variable: it is evaluated exactly once, not after `&&`, `||`, `??` or `?:`, not in a lambda, a loop condition or an `else if`, and nothing unstable is evaluated before it in that statement.
 
 After inlining, it checks that the result compiles, that every name binds as before, and that the compiler makes the same choices for everything without a name.
@@ -34,7 +34,7 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | `no-symbol` | The cursor is not on a local variable or a use of one, or the variable is never used. |
 | `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. Also when it is the receiver of an extension that takes it as `ref`. |
 | `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct. |
-| `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement. Also when the initializer reads a field or another variable that may change, and the use passes the variable itself, such as to an `in` parameter. |
+| `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement, or is in a statement inside that one, such as the body of an `if` or a loop, where it could run after other code, never, or several times. Also when the initializer reads a field or another variable that may change, and the use passes the variable itself, such as to an `in` parameter. |
 | `evaluation-order` | Something unstable would be evaluated before the moved initializer, or the use is in a short-circuit or conditional position. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
 | `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the initializer would not run where it did. |
 | `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
