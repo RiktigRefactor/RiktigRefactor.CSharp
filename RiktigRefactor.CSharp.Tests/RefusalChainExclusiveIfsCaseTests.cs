@@ -500,4 +500,24 @@ public class RefusalChainExclusiveIfsCaseTests
             .ExpectRefusal("variable-may-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The body assigns through the reference that the lambda returns, which unsafe code allows.
+    [Fact]
+    [Spec("C# spec §13.10.5 The return statement")]
+    [Spec("C# spec §9.7 Reference variables and returns")]
+    public Task ReferenceReturnedByLambda()
+        => ChainExclusiveIfsCase.InDirectory("refuse/reference-returned-by-lambda")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The body assigns through the reference that the local function returns, which unsafe code allows.
+    [Fact]
+    [Spec("C# spec §13.10.5 The return statement")]
+    [Spec("C# spec §9.7 Reference variables and returns")]
+    public Task ReferenceReturnedByLocalFunction()
+        => ChainExclusiveIfsCase.InDirectory("refuse/reference-returned-by-local-function")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

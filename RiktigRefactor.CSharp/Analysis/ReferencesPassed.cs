@@ -52,6 +52,21 @@ public static class ReferencesPassed
         _ => null,
     };
 
+    /// <summary>True for the operand of <c>ref</c> or <c>&amp;</c>, also in parentheses.</summary>
+    public static bool IsReferenceTaken(ExpressionSyntax expression)
+        => WithParenthesesAround(expression).Parent is RefExpressionSyntax or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression };
+
+    /// <summary>The expression, with all the parentheses directly around it.</summary>
+    public static ExpressionSyntax WithParenthesesAround(ExpressionSyntax expression)
+    {
+        while (expression.Parent is ParenthesizedExpressionSyntax parenthesized)
+        {
+            expression = parenthesized;
+        }
+
+        return expression;
+    }
+
     static bool HasRefStruct(IArgumentOperation argument) => IsRefStruct(argument.Parameter?.Type) || IsRefStruct(argument.Value.Type);
 
     static bool IsRefStruct(ITypeSymbol? type) => type is { IsRefLikeType: true } or ITypeParameterSymbol { AllowsRefLikeType: true };

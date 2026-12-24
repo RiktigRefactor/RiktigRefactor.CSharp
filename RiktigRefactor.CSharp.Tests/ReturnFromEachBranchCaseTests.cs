@@ -273,4 +273,12 @@ public class ReturnFromEachBranchCaseTests
         => ReturnFromEachBranchCase.InDirectory("refuse/using-declaration")
             .ExpectRefusal("observable-after-return")
             .RunAsync();
+
+    // A pointer keeps the address of the variable.
+    [Fact]
+    [Spec("C# spec §24.6.5 The address-of operator")]
+    public Task AliasedInParentheses()
+        => ReturnFromEachBranchCase.InDirectory("refuse/aliased-in-parentheses")
+            .ExpectRefusal("captured-variable")
+            .RunAsync();
 }

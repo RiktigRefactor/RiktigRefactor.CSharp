@@ -146,9 +146,8 @@ public static class InlineVariableRefactoring
             return "The variable is assigned, or is in the target of an assignment.";
         }
 
-        if (use.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression or (int)SyntaxKind.AddressOfExpression }
+        if (ReferencesPassed.IsReferenceTaken(use) || ReferencesPassed.WithParenthesesAround(use).Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression }
             or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
-            or RefExpressionSyntax
             or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None })
         {
             return "The variable is changed or passed by reference.";

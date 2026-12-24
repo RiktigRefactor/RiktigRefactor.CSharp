@@ -250,12 +250,39 @@ public class RefusalInlineVariableCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // The initializer would take the place of the variable that the reference changes.
+    [Fact]
+    [Spec("C# spec §9.7 Reference variables and returns")]
+    public Task AliasedInParentheses()
+        => InlineVariableCase.InDirectory("refuse/aliased-in-parentheses")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The pattern makes a span over the variable that the initializer reads, and it changes before the use.
     [Fact]
     [Spec("C# spec §11.2.5 Positional pattern")]
     [Spec("C# spec §15.6.2.3.4 Output parameters")]
     public Task ReferenceKeptByPositionalPattern()
         => InlineVariableCase.InDirectory("refuse/reference-kept-by-positional-pattern")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Parentheses do not make the variable a value.
+    [Fact]
+    [Spec("C# spec §12.8.16 Postfix increment and decrement operators")]
+    public Task IncrementedInParentheses()
+        => InlineVariableCase.InDirectory("refuse/incremented-in-parentheses")
+            .ExpectRefusal("not-assigned-once")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The reference changes the variable that the initializer reads before the use.
+    [Fact]
+    [Spec("C# spec §9.7 Reference variables and returns")]
+    public Task InitializerAliasedInParentheses()
+        => InlineVariableCase.InDirectory("refuse/initializer-aliased-in-parentheses")
             .ExpectRefusal("value-not-stable")
             .NaiveShouldFail()
             .RunAsync();

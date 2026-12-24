@@ -234,9 +234,8 @@ public static class ReturnFromEachBranchRefactoring
 
     static bool IsCapturedOrAliased(IdentifierNameSyntax identifier, SyntaxNode function)
         => NestedFunctions.IsInsideOne(identifier, function)
-            || identifier.Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
-            || identifier.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression }
-            || identifier.Parent is RefExpressionSyntax;
+            || ReferencesPassed.WithParenthesesAround(identifier).Parent is ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
+            || ReferencesPassed.IsReferenceTaken(identifier);
 
     record Shape(IfStatementSyntax IfChain, ReturnStatementSyntax Return);
 
