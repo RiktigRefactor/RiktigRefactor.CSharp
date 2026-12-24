@@ -8,9 +8,9 @@ using RiktigRefactor.CSharp.Tests.Infrastructure;
 namespace RiktigRefactor.CSharp.Tests;
 
 /// <summary>
-/// Takes each reason to refuse out of the library in turn, and checks that a test case fails without it.
-/// The reasons that no case needs are compared with the approved ones: those for which another check refuses the same, or that guard against a bug of the tool.
-/// It takes hours, so it runs only with <c>RIKTIG_MUTATIONS=1</c>, or with a part of the path of the files to change, such as <c>RIKTIG_MUTATIONS=InlineVariable/</c>, which compares nothing.
+/// Takes each reason to refuse out of the library in turn, and checks that a test fails without it.
+/// The reasons that no test needs are compared with the approved ones in <c>Mutations</c>: those for which another check refuses the same, or that guard against a bug of the tool.
+/// It takes hours, so it runs only with <c>RIKTIG_MUTATIONS=1</c>, or for one directory of the library, such as <c>RIKTIG_MUTATIONS=InlineVariable</c>.
 /// </summary>
 public partial class MutationTests(ITestOutputHelper output)
 {
@@ -18,24 +18,32 @@ public partial class MutationTests(ITestOutputHelper output)
 
     static readonly string? Selected = Environment.GetEnvironmentVariable("RIKTIG_MUTATIONS");
 
-    /// <summary>The classes of cases for the files of a directory whose name is not a refactoring's; those of any other directory are tried on all cases.</summary>
+    /// <summary>Tests that take long, or that are not about what is refused.</summary>
+    static readonly string[] KindsOfTestsLeftOut = ["CommandTests", "CommitTests", "CoverageTests", "FuzzTests", "CorpusTests", "EveryPlaceTests", "MutationTests", "AdversarialPassTests", "NpmLauncherTests", "NpmNewerVersionTests", "HazardAnswersTests", "HelpOutputTests"];
+
+    /// <summary>What the names of the test classes have for a directory whose name they do not have, or not all; the files of any other directory are tried on all tests.</summary>
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
     {
         ["Extraction"] = ["ExtractIife", "ExtractMethod"],
         ["IfStatements"] = ["SplitAndCondition", "JoinNestedIfs", "ChainExclusiveIfs", "ConsolidateConditionalFragments", "MoveStatementIntoBranches"],
+        ["MoveStaticMember"] = ["MoveStaticMember", "NewFileBuildInclusion"],
     };
 
-    [Fact]
-    public async Task EveryReasonToRefuseIsNeededByACase()
+    public static TheoryData<string> Directories
+        => [.. Directory.EnumerateDirectories(LibraryDirectory()).Select(path => Path.GetFileName(path)).Where(name => name is not ("bin" or "obj" or "Protocol")).Order(StringComparer.Ordinal)];
+
+    [Theory]
+    [MemberData(nameof(Directories))]
+    public async Task EveryReasonToRefuseIsNeededByATest(string directoryOfLibrary)
     {
-        Assert.SkipUnless(Selected is not null, "Set RIKTIG_MUTATIONS=1, or to a part of a path, to run it.");
-        var library = Path.Combine(TestsDirectory(), "..", "RiktigRefactor.CSharp");
+        Assert.SkipUnless(Selected == "1" || Selected == directoryOfLibrary, "Set RIKTIG_MUTATIONS=1, or to the directory, to run it.");
+        var library = LibraryDirectory();
         var sources = Directory.EnumerateFiles(library, "*.cs", SearchOption.AllDirectories)
             .Select(path => Path.GetRelativePath(library, path).Replace('\\', '/'))
             .Where(file => !file.StartsWith("obj/", StringComparison.Ordinal) && !file.StartsWith("bin/", StringComparison.Ordinal))
             .Order(StringComparer.Ordinal)
             .ToDictionary(file => file, file => File.ReadAllText(Path.Combine(library, file)), StringComparer.Ordinal);
-        var mutants = sources.Where(source => Selected == "1" || source.Key.Contains(Selected!, StringComparison.Ordinal)).SelectMany(source => Mutant.Of(source.Key, source.Value)).ToList();
+        var mutants = sources.Where(source => source.Key.StartsWith(directoryOfLibrary + "/", StringComparison.Ordinal)).SelectMany(source => Mutant.Of(source.Key, source.Value)).ToList();
         var compilation = CSharpCompilation.Create(
             "RiktigRefactor.CSharp",
             sources.Select(source => Parse(source.Key, source.Value)).Append(Parse("GlobalUsings.cs", GlobalUsings)),
@@ -61,10 +69,7 @@ public partial class MutationTests(ITestOutputHelper output)
                 }
             }
 
-            if (Selected == "1")
-            {
-                await Verify(string.Join('\n', survivors));
-            }
+            await Verify(string.Join('\n', survivors)).UseDirectory("Mutations").UseFileName(directoryOfLibrary);
         }
         finally
         {
@@ -114,10 +119,13 @@ public partial class MutationTests(ITestOutputHelper output)
     static IReadOnlyList<string> ClassesFor(string changedFile)
     {
         var directory = changedFile.Split('/')[0];
-        var classes = typeof(MutationTests).Assembly.GetTypes().Select(type => type.FullName!).Where(name => name.EndsWith("CaseTests", StringComparison.Ordinal)).ToList();
-        var ofRefactoring = classes.Where(name => (CasesOfSharedCode.GetValueOrDefault(directory) ?? [directory]).Any(refactoring => name.EndsWith(refactoring + "CaseTests", StringComparison.Ordinal))).ToList();
+        var classes = typeof(MutationTests).Assembly.GetTypes()
+            .Where(type => type is { IsNested: false, IsAbstract: false } && type.Name.EndsWith("Tests", StringComparison.Ordinal) && !KindsOfTestsLeftOut.Any(kind => type.Name.EndsWith(kind, StringComparison.Ordinal)))
+            .Select(type => type.FullName!)
+            .ToList();
+        var ofRefactoring = classes.Where(name => (CasesOfSharedCode.GetValueOrDefault(directory) ?? [directory]).Any(part => name.Contains(part, StringComparison.Ordinal))).ToList();
         return ofRefactoring.Count > 0 ? ofRefactoring : classes;
     }
 
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+    static string LibraryDirectory([CallerFilePath] string thisFile = "") => Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "RiktigRefactor.CSharp");
 }

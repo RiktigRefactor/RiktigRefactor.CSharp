@@ -26,7 +26,8 @@ Every input and expected file set is a complete program that asserts something a
 `EveryPlaceTests` tries the proven refactorings at a sample of the places in larger programs under `Cases/EveryPlace/`; run it with `RIKTIG_EVERY_PLACE=1` to try all of them after changing one of these refactorings.
 `ExtractMethodFuzzTests` tries Extract Method at every place of every case input that is one runnable file, and is skipped unless `RIKTIG_FUZZ_EXTRACT_METHOD=1`; run it after changing Extract Method or the extraction it shares.
 `IfStatementFuzzTests` tries the refactorings in `RiktigRefactor.CSharp/IfStatements` and their neighbors at every `if` of the case inputs and the corpus, and is skipped unless `RIKTIG_FUZZ_IF_STATEMENTS=1`; run it after changing one of them.
-`MutationTests` takes each reason to refuse out of the library in turn and checks that a case fails without it; run it on a refactoring after changing its checks, with a part of the path of its files, such as `RIKTIG_MUTATIONS=InlineVariable/ ./build-and-test --filter-class "*MutationTests" --output Detailed --show-live-output on`, and add a case for each that survives, unless another check refuses the same.
+`MutationTests` takes each reason to refuse out of the library in turn and checks that a test fails without it; run it on a refactoring after changing its checks, such as `RIKTIG_MUTATIONS=InlineVariable ./build-and-test --filter-class "*MutationTests"`, or the *Mutations* workflow for all.
+It compares the reasons that no test needs with the approved ones in `Mutations/`; add a case for each new one, and approve it only when another check refuses the same or it guards against a bug of the tool.
 To create the `expected/` directory for a new case, run the tests once with `RIKTIG_WRITE_EXPECTED=1`, then read the output and confirm it is correct and behavior-preserving before keeping it.
 Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect the problem.
 

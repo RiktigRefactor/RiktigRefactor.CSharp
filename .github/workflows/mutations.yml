@@ -1,0 +1,63 @@
+name: Mutations
+
+# Takes each reason to refuse out of the library in turn, and checks that a test notices; see MutationTests.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutations:
+    strategy:
+      fail-fast: false
+      # Leaves runners for the other checks.
+      max-parallel: 10
+      matrix:
+        directory:
+          - Analysis
+          - ChainExclusiveIfs
+          - CompiledCode
+          - ConsolidateConditionalFragments
+          - ConvertToInstanceMethod
+          - ExtractConstant
+          - ExtractIife
+          - ExtractMethod
+          - ExtractObjectFromArguments
+          - ExtractVariable
+          - Extraction
+          - IfStatements
+          - InlineFunction
+          - InlineVariable
+          - IntroduceGuardClause
+          - JoinNestedIfs
+          - MakeMethodStatic
+          - MoveStatementIntoBranches
+          - MoveStaticMember
+          - RemoveDeadAssignment
+          - RemoveUnusedUsing
+          - Rename
+          - ReorderParameters
+          - ReplaceDuplicateMethod
+          - ReplaceParameterWithValue
+          - ReturnFromEachBranch
+          - Rewriting
+          - SplitAndCondition
+          - UnrollLoop
+          - Verification
+    # ubuntu-latest, not ubuntu-slim: a directory that all tests use takes hours.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - run: ./build-and-test --filter-class "*MutationTests"
+        shell: bash
+        env:
+          RIKTIG_MUTATIONS: ${{ matrix.directory }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: ${{ matrix.directory }}
+          path: RiktigRefactor.CSharp.Tests/Mutations/*.received.txt
+          if-no-files-found: ignore
