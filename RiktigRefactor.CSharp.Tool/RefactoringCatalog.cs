@@ -314,9 +314,6 @@ public static class RefactoringCatalog
             false,
             false,
             request.Flag("widenAccessibility"),
-            request.Flag(RefactoringDefinition.AllowCallerInfoChanges))
-        {
-            KeepFileAsRequested = keep.RequestedFile,
-        });
+            request.Flag(RefactoringDefinition.AllowCallerInfoChanges)));
     }
 }

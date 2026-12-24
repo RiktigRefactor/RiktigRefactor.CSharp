@@ -55,6 +55,8 @@ public static class RequestRunner
         }
 
         var further = new Dictionary<string, IReadOnlyList<ResolvedLocation>>(StringComparer.Ordinal);
+        var workspaceRoot = RefactoringCommand.WorkspaceRootOf(request.Workspace);
+        var trailerOptions = new Dictionary<string, object>(request.Options, StringComparer.Ordinal);
         foreach (var option in definition.Options.Where(option => request.Options.ContainsKey(option.Name)))
         {
             if (option.Kind is not (OptionKind.Location or OptionKind.LocationList))
@@ -65,6 +67,7 @@ public static class RequestRunner
             var value = request.Options[option.Name];
             var requested = value is RequestedLocation one ? [one] : (IReadOnlyList<RequestedLocation>)value;
             var resolved = new List<ResolvedLocation>();
+            var written = new List<RequestedLocation>();
             foreach (var other in requested)
             {
                 var otherDocument = other.File is null ? document : RefactoringCommand.FindDocument(solution, Path.GetFullPath(other.File, request.FileBaseDirectory));
@@ -80,12 +83,17 @@ public static class RequestRunner
                 }
 
                 resolved.Add(otherLocation!);
+                written.Add(other.File is null ? other : other with { File = RelativeTo(workspaceRoot, otherDocument) });
             }
 
             further[option.Name] = resolved;
+            trailerOptions[option.Name] = value is RequestedLocation ? written[0] : written;
         }
 
         var prepared = definition.Prepare(new ResolvedRequest(request.Workspace, location!, request.Options, further));
-        return new Prepared(document, prepared, null);
+        return new Prepared(document, prepared, null) { TrailerOptions = trailerOptions };
     }
+
+    static string RelativeTo(string workspaceRoot, Document document)
+        => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
 }

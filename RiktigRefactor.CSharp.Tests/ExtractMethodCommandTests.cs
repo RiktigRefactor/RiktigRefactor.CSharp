@@ -78,13 +78,13 @@ public class ExtractMethodCommandTests : IDisposable
         WriteProject();
         await RestoreAsync();
 
-        var (exitCode, output, _) = await RunAsync(from: "6:21", to: "6:26", apply: false, json: true, commit: CommitRequest.MessageOnly);
+        var (exitCode, output, _) = await CommandLineRun.RunAsync("extract-method", "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--range", "6:21-6:26", "--new-name", "Twice", "--json", "--commit-message");
 
         Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
         using var document = JsonDocument.Parse(output);
         var commit = document.RootElement.GetProperty("commit");
         Assert.Equal(". r Extract Method `Program.Twice` from `Program.Main`", commit.GetProperty("subject").GetString());
-        Assert.StartsWith("Refactor: extract-method csharp Program.cs:6:21-6:26 --new-name Twice\n", commit.GetProperty("trailer").GetString(), StringComparison.Ordinal);
+        Assert.StartsWith("Refactor: extract-method csharp Program.cs:6:21-6:26 {\"newName\":\"Twice\"}\n", commit.GetProperty("trailer").GetString(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -166,11 +166,11 @@ public class ExtractMethodCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, string newName = "Twice", CommitRequest commit = CommitRequest.None)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string from, string to, bool apply, bool json, string newName = "Twice")
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ExtractMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, newName, apply, json, Commit: commit);
+        var arguments = new ExtractMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), from, to, newName, apply, json);
         var exitCode = await ExtractMethodCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }
