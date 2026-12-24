@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 
 namespace RiktigRefactor.CSharp.Extraction;
 
@@ -36,6 +37,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
         ExpressionSyntax expression when IsOperandOfOperatorThatCanKeepReferences(expression) => [expression],
         ExpressionSyntax expression when IsConversionThatCanKeepReferences(model.GetConversion(expression, cancellationToken).MethodSymbol) => [expression],
         ExpressionSyntax expression when IsInlineArrayUsedAsSpan(expression) => [expression],
+        ExpressionSyntax expression when IsKeptByMemberThatIsNotNamed(expression) => [expression],
         _ => [],
     };
 
@@ -167,6 +169,32 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
             && method.Parameters.Any(parameter => parameter.RefKind != RefKind.None)
             && (CanKeepReference(method) || MayRunUnsafeCode(method));
     }
+
+    /// <summary>
+    /// A pattern or <c>foreach</c> can call an extension member that takes its receiver by reference, and a collection initializer passes its elements to a method, without an argument in the code.
+    /// The compiler passes a copy of the value that is deconstructed, and of the source of a query.
+    /// </summary>
+    bool IsKeptByMemberThatIsNotNamed(ExpressionSyntax expression)
+    {
+        if (model.GetOperation(expression, cancellationToken) is not { Parent: not IDeconstructionAssignmentOperation } operation || expression.Parent is FromClauseSyntax)
+        {
+            return false;
+        }
+
+        var passedTo = operation.Parent is IArgumentOperation { Syntax: not ArgumentSyntax, Parameter: { RefKind: not RefKind.None, ContainingSymbol: { } method } } ? [method] : UnwrittenReferences.MembersThatGetReference(operation);
+        return passedTo.Any(member => member switch
+        {
+            IMethodSymbol called => CanKeepReference(called) || MayRunUnsafeCode(called),
+            IPropertySymbol property => AccessorsCanKeepReferences(property),
+            _ => false,
+        }) || IsSpreadByExtension(operation);
+    }
+
+    /// <summary>The compiler does not say which <c>GetEnumerator</c> a spread element calls, so any extension of a value type may take it by reference.</summary>
+    bool IsSpreadByExtension(IOperation operation)
+        => operation is { Parent: ISpreadOperation, Type: { IsReferenceType: false } type }
+            && !type.GetMembers(WellKnownMemberNames.GetEnumeratorMethodName).Any()
+            && this._unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly);
 
     bool IsInlineArrayUsedAsSpan(ExpressionSyntax expression)
     {

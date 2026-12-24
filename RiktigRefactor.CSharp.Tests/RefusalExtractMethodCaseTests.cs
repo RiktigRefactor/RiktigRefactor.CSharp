@@ -827,4 +827,49 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The extension `GetEnumerator` gets a reference to the variable, which it changes; the copy would change instead.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task VariableChangedByForeachOverExtension()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-foreach-over-extension")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The extension `Deconstruct` gets a reference to the variable, which it changes; the copy would change instead.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task VariableChangedByExtensionDeconstruct()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-extension-deconstruct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The property that the pattern reads has a `ref` receiver, which it changes; the copy would change instead.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task VariableChangedByExtensionProperty()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-extension-property")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler does not make the tuple, and matches the variable itself.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task VariableChangedByExtensionPropertyInTuple()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-extension-property-in-tuple")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `Add` that the collection initializer calls gets a reference to the variable, which it changes; the copy would change instead.
+    [Fact]
+    [Spec("C# spec §12.8.17.2.3 Collection initializers")]
+    public Task VariableChangedByCollectionInitializer()
+        => ExtractMethodCase.InDirectory("refuse/variable-changed-by-collection-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

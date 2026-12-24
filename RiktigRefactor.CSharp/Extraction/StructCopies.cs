@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 
 namespace RiktigRefactor.CSharp.Extraction;
 
@@ -94,7 +95,7 @@ public static class StructCopies
 
     /// <summary>True if the use gets the variable, and not a copy of its value, also when its type can't be changed.</summary>
     static bool PassesVariableItself(IOperation variable)
-        => MakesReference(variable) || IsReferenceReceiver(variable) || IsNullableThatCallsItsValue(variable);
+        => MakesReference(variable) || IsReferenceReceiver(variable) || IsNullableThatCallsItsValue(variable) || UnwrittenReferences.MayPassWritableReference(variable);
 
     /// <summary>The members of an `extension(ref int number)` block get a reference to the variable they are called on, which data flow analysis doesn't count as a write.</summary>
     static bool IsReferenceReceiver(IOperation variable)
