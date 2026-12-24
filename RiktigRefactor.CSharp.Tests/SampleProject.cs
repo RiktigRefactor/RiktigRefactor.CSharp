@@ -38,6 +38,7 @@ public class SampleProject : IDisposable
     {
         File.WriteAllText(PathOf("Sample.csproj"), ProjectFile);
         File.WriteAllText(PathOf("Program.cs"), program);
+        Restore();
     }
 
     public string Workspace => PathOf("Sample.csproj");
@@ -48,19 +49,19 @@ public class SampleProject : IDisposable
 
     public string ReadProgram() => File.ReadAllText(ProgramFile);
 
-    /// <summary>Extraction needs the types of expressions, so without this every type is unknown and the tool refuses.</summary>
-    public async Task RestoreAsync()
-    {
-        var start = new ProcessStartInfo("dotnet", ["restore", Workspace]) { RedirectStandardOutput = true };
-        using var restore = Process.Start(start)!;
-        var output = await restore.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
-        await restore.WaitForExitAsync(TestContext.Current.CancellationToken);
-        Assert.True(restore.ExitCode == 0, output);
-    }
-
     public void Dispose()
     {
         Directory.Delete(this._directory, recursive: true);
         GC.SuppressFinalize(this);
+    }
+
+    /// <summary>The tool refuses to refactor a project whose packages are not restored.</summary>
+    void Restore()
+    {
+        var start = new ProcessStartInfo("dotnet", ["restore", Workspace]) { RedirectStandardOutput = true };
+        using var restore = Process.Start(start)!;
+        var output = restore.StandardOutput.ReadToEnd();
+        restore.WaitForExit();
+        Assert.True(restore.ExitCode == 0, output);
     }
 }

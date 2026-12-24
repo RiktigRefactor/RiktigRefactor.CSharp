@@ -47,8 +47,6 @@ public class SelectionPatternCommandTests : IDisposable
     [InlineData("--range", "11:36-11:45", "--selection-pattern", @"price \* 5")]
     public async Task ARangeIsGivenByPositionsOrByAPattern(params string[] location)
     {
-        await this._project.RestoreAsync();
-
         var (exitCode, output, error) = await RunAsync(["extract-method", .. location, "--new-name", "Scaled"]);
 
         Assert.Equal((RefactoringCommand.ExitSuccess, string.Empty), (exitCode, error));
