@@ -317,7 +317,7 @@ public partial class RenameCommitTests : IDisposable
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new RenameArguments(PathOf("Sample.csproj"), PathOf("Calculator.cs"), "3:23", "Twice", Apply: false, json, commit);
+        var arguments = new RenameArguments(PathOf("Sample.csproj"), PathOf("Calculator.cs"), "3:23", "Twice", Apply: false, json, Commit: commit);
         var exitCode = await RenameCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

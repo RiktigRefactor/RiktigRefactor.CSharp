@@ -152,7 +152,7 @@ public class ConditionalSourceFilesTests : IDisposable
 
         RefactoringResult[] results =
         [
-            await RenameRefactoring.RenameAsync(solution, document, method, "Second", TestContext.Current.CancellationToken),
+            await RenameRefactoring.RenameAsync(solution, document, method, "Second", cancellationToken: TestContext.Current.CancellationToken),
             await ExtractIifeRefactoring.ExtractAsync(solution, document, selection, cancellationToken: TestContext.Current.CancellationToken),
             await ExtractMethodRefactoring.ExtractAsync(solution, document, selection, "Parsed", cancellationToken: TestContext.Current.CancellationToken),
             await MoveStaticMemberRefactoring.MoveAsync(solution, document, method, "Target", cancellationToken: TestContext.Current.CancellationToken),

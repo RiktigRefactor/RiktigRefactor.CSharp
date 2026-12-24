@@ -17,29 +17,27 @@ public static class DynamicAccess
         Solution solution,
         IReadOnlyList<string> names,
         CancellationToken cancellationToken)
+        => (await FindAllAsync(solution, names, cancellationToken).ConfigureAwait(false)) is [var use, ..]
+            ? new RefusalReason(RefusalCodes.DynamicAccessPossible, use.Message, use.Location, null)
+            : null;
+
+    /// <summary>A warning for each such use, for a refactoring that the caller allows to change what the names mean when the program runs.</summary>
+    public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, IReadOnlyList<string> names, CancellationToken cancellationToken)
     {
+        var uses = new List<SyntaxNode>();
         foreach (var document in solution.Projects.SelectMany(project => project.Documents))
         {
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
             var candidates = root?.DescendantNodes().Where(node => IsBindingByName(node, names)).ToList() ?? [];
-            if (candidates.Count == 0)
+            if (candidates.Count > 0)
             {
-                continue;
-            }
-
-            var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-            var dynamicUse = candidates.FirstOrDefault(node => IsBoundDynamically(model!, node, cancellationToken));
-            if (dynamicUse is not null)
-            {
-                return new RefusalReason(
-                    RefusalCodes.DynamicAccessPossible,
-                    $"A dynamically bound expression uses {string.Join(" or ", names.Select(name => $"`{name}`"))}, which binds by name at run time and can't be verified.",
-                    Ranges.FromSpan(dynamicUse.SyntaxTree, dynamicUse.Span),
-                    null);
+                var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+                uses.AddRange(candidates.Where(node => IsBoundDynamically(model!, node, cancellationToken)));
             }
         }
 
-        return null;
+        var described = string.Join(" or ", names.Select(name => $"`{name}`"));
+        return [.. uses.Select(use => new Warning(WarningCodes.DynamicAccess, $"A dynamically bound expression uses {described}, which binds by name at run time and can't be verified.", Ranges.FromSpan(use.SyntaxTree, use.Span)))];
     }
 
     static bool IsBindingByName(SyntaxNode node, IReadOnlyList<string> names) => node switch

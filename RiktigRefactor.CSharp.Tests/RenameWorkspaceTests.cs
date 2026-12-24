@@ -203,7 +203,7 @@ public class RenameWorkspaceTests
         var document = solution.Projects.SelectMany(project => project.Documents).First(document => document.Name == documentName);
         var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
         var position = text.IndexOf(" " + name + "(", StringComparison.Ordinal) + 1;
-        return await RenameRefactoring.RenameAsync(solution, document.Id, position, newName, TestContext.Current.CancellationToken);
+        return await RenameRefactoring.RenameAsync(solution, document.Id, position, newName, cancellationToken: TestContext.Current.CancellationToken);
     }
 
     static Solution TwoProjects(string library, string app)

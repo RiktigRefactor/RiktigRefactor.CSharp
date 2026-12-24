@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -25,17 +26,15 @@ public static class ReflectionLookups
     /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a type or of a member of <paramref name="container"/>.</summary>
     /// <param name="container">The type that declares the member, or null for a type. A call on `typeof` of a type that has nothing to do with it finds something else.</param>
     public static async Task<RefusalReason?> FindAsync(Solution solution, string name, INamedTypeSymbol? container, CancellationToken cancellationToken)
-        => await FindCallAsync(solution, name, container, cancellationToken).ConfigureAwait(false) is { } call
-            ? new RefusalReason(
-                RefusalCodes.StringNamesSymbol,
-                $"`{call}` looks for something named `{name}` when it runs, and would find something else, or nothing, after the change.",
-                Ranges.FromSpan(call.SyntaxTree, call.Span),
-                null)
+        => (await FindAllAsync(solution, name, container, null, cancellationToken).ConfigureAwait(false)) is [var lookup, ..]
+            ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null)
             : null;
 
-    /// <summary>The first such call, or null.</summary>
-    public static async Task<InvocationExpressionSyntax?> FindCallAsync(Solution solution, string name, INamedTypeSymbol? container, CancellationToken cancellationToken)
+    /// <summary>A warning for each such call, for a refactoring that the caller allows to change what it finds.</summary>
+    /// <param name="renamed">A declaration that is renamed, whose `nameof` gives the new name, or null.</param>
+    public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
     {
+        var calls = new List<InvocationExpressionSyntax>();
         foreach (var project in solution.Projects)
         {
             var generated = await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false);
@@ -49,14 +48,14 @@ public static class ReflectionLookups
                 }
 
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
-                if (candidates.Find(call => IsReflection(model, call, cancellationToken) && IsGiven(model, call, name, cancellationToken) && MayFindMemberOf(model, call, container, cancellationToken)) is { } found)
-                {
-                    return found;
-                }
+                calls.AddRange(candidates.Where(call => IsReflection(model, call, cancellationToken) && IsGiven(model, call, name, renamed, cancellationToken) && MayFindMemberOf(model, call, container, cancellationToken)));
             }
         }
 
-        return null;
+        return [.. calls.Select(call => new Warning(
+            WarningCodes.DynamicAccess,
+            $"`{call}` looks for something named `{name}` when it runs, and would find something else, or nothing, after the change.",
+            Ranges.FromSpan(call.SyntaxTree, call.Span)))];
     }
 
     static bool MayFindByName(InvocationExpressionSyntax call) => call.Expression switch
@@ -74,11 +73,18 @@ public static class ReflectionLookups
             .Any(method => Namespaces.Contains(method.ContainingType.ContainingNamespace.ToDisplayString()));
     }
 
-    static bool IsGiven(SemanticModel model, InvocationExpressionSyntax call, string name, CancellationToken cancellationToken)
+    static bool IsGiven(SemanticModel model, InvocationExpressionSyntax call, string name, ISymbol? renamed, CancellationToken cancellationToken)
         => call.ArgumentList.Arguments
+            .Where(argument => renamed is null || !IsNameOf(model, argument.Expression, renamed, cancellationToken))
             .Select(argument => model.GetConstantValue(argument.Expression, cancellationToken).Value)
             .OfType<string>()
             .Any(text => AccessorPrefixes.Any(prefix => IdentifierText.Mentions(text, prefix + name)));
+
+    static bool IsNameOf(SemanticModel model, ExpressionSyntax expression, ISymbol symbol, CancellationToken cancellationToken)
+        => expression is InvocationExpressionSyntax { ArgumentList.Arguments: [{ Expression: var named }] }
+            && model.GetOperation(expression, cancellationToken) is INameOfOperation
+            && model.GetSymbolInfo(named, cancellationToken) is var info
+            && new[] { info.Symbol }.Concat(info.CandidateSymbols).OfType<ISymbol>().Any(candidate => SymbolEqualityComparer.Default.Equals(SymbolIdentity.Normalize(candidate), symbol));
 
     static bool MayFindMemberOf(SemanticModel model, InvocationExpressionSyntax call, INamedTypeSymbol? container, CancellationToken cancellationToken)
     {

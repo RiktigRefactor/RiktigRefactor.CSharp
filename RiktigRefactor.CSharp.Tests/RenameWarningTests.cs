@@ -38,11 +38,31 @@ public class RenameWarningTests
         Assert.Empty(result.Edits);
     }
 
+    [Theory]
+    [InlineData("dynamic program = new Program(); program.Twice();", 6)]
+    [InlineData("typeof(Program).GetMethod(\"Twice\");", 6)]
+    [InlineData("typeof(Program).GetMethod(\"Double\");", 6)]
+    public async Task WarnsAtEachLookupWhenDynamicAccessIsAllowed(string statement, int line)
+    {
+        var source = "class Program\n{\n    public void Twice() { }\n    static void Main()\n    {\n        " + statement + "\n    }\n}\n";
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = source });
+        var document = TestWorkspace.FindDocument(solution, "Program.cs");
+        var position = source.IndexOf("Twice", StringComparison.Ordinal);
+
+        var refused = await RenameRefactoring.RenameAsync(solution, document, position, "Double", cancellationToken: TestContext.Current.CancellationToken);
+        var allowed = await RenameRefactoring.RenameAsync(solution, document, position, "Double", allowDynamicAccess: true, TestContext.Current.CancellationToken);
+
+        Assert.Equal(RefusalCodes.DynamicAccessPossible, Assert.Single(refused.Reasons).Code);
+        Assert.Contains("--allow-dynamic-access", refused.Reasons[0].Suggestion, StringComparison.Ordinal);
+        Assert.Equal(RefactoringStatus.Success, allowed.Status);
+        Assert.Equal(line, allowed.Warnings.First(warning => warning.Code == WarningCodes.DynamicAccess).Location!.Start.Line);
+    }
+
     static async Task<RefactoringResult> RenameAsync(string newName)
     {
         var (files, selection) = SelectionMarkers.Strip(new Dictionary<string, string> { ["Program.cs"] = Source });
         var solution = TestWorkspace.CreateSolution(files);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        return await RenameRefactoring.RenameAsync(solution, documentId, selection.Start, newName, TestContext.Current.CancellationToken);
+        return await RenameRefactoring.RenameAsync(solution, documentId, selection.Start, newName, cancellationToken: TestContext.Current.CancellationToken);
     }
 }

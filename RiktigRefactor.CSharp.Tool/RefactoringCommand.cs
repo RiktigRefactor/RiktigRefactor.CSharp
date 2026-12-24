@@ -28,6 +28,7 @@ public static class RefactoringCommand
     [
         (WarningCodes.EvaluationOrderChanged, "allowEvaluationOrderChanges"),
         (WarningCodes.CallerInfoChanged, "allowCallerInfoChanges"),
+        (WarningCodes.DynamicAccess, "allowDynamicAccess"),
     ];
 
     /// <param name="refactor">Runs the refactoring on the document named by <paramref name="arguments"/>, given its text.</param>

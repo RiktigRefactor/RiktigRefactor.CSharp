@@ -58,8 +58,8 @@ public class EditedFilesTests
             var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = Code });
             var document = solution.Projects.Single().DocumentIds[0];
 
-            var rename = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Target", StringComparison.Ordinal), "Goal", TestContext.Current.CancellationToken);
-            var renameOfMember = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Two", StringComparison.Ordinal), "Second", TestContext.Current.CancellationToken);
+            var rename = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Target", StringComparison.Ordinal), "Goal", cancellationToken: TestContext.Current.CancellationToken);
+            var renameOfMember = await RenameRefactoring.RenameAsync(solution, document, Code.IndexOf("Two", StringComparison.Ordinal), "Second", cancellationToken: TestContext.Current.CancellationToken);
 
             Assert.Equal("string-names-symbol", Assert.Single(rename.Reasons).Code);
             Assert.Empty(renameOfMember.Reasons);
@@ -87,7 +87,7 @@ public class EditedFilesTests
             var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = code });
             solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
 
-            var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf(renamed, StringComparison.Ordinal), "Renamed", TestContext.Current.CancellationToken);
+            var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf(renamed, StringComparison.Ordinal), "Renamed", cancellationToken: TestContext.Current.CancellationToken);
 
             Assert.Equal(refused, result.Reasons.Any(reason => reason.Code == "string-names-symbol"));
         }
@@ -150,7 +150,7 @@ public class EditedFilesTests
         var selection = new TextSpan(Code.IndexOf("int.Parse", StringComparison.Ordinal), "int.Parse(\"1\")".Length);
         return
         [
-            await RenameRefactoring.RenameAsync(solution, document, method, "Second", TestContext.Current.CancellationToken),
+            await RenameRefactoring.RenameAsync(solution, document, method, "Second", cancellationToken: TestContext.Current.CancellationToken),
             await ExtractIifeRefactoring.ExtractAsync(solution, document, selection, cancellationToken: TestContext.Current.CancellationToken),
             await ExtractMethodRefactoring.ExtractAsync(solution, document, selection, "Parsed", cancellationToken: TestContext.Current.CancellationToken),
             await MoveStaticMemberRefactoring.MoveAsync(solution, document, method, "Target", widenAccessibility: true, cancellationToken: TestContext.Current.CancellationToken),

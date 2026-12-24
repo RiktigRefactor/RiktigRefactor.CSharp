@@ -46,7 +46,7 @@ public record RenameCase(
 
         var solution = TestWorkspace.CreateSolution(inputFiles, Projects);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        var result = await RenameRefactoring.RenameAsync(solution, documentId, selection.Start, newName, TestContext.Current.CancellationToken);
+        var result = await RenameRefactoring.RenameAsync(solution, documentId, selection.Start, newName, cancellationToken: TestContext.Current.CancellationToken);
 
         if (RefusalCode is { } expectedCode)
         {

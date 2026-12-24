@@ -20,6 +20,7 @@ public static class RenameRefactoring
         DocumentId documentId,
         int position,
         string newName,
+        bool allowDynamicAccess = false,
         CancellationToken cancellationToken = default)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
@@ -53,6 +54,12 @@ public static class RenameRefactoring
         if (unmetPrecondition is not null)
         {
             return RefactoringResult.Refuse(unmetPrecondition);
+        }
+
+        var dynamicAccesses = await FindDynamicAccessesAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
+        if (dynamicAccesses is [var access, ..] && !allowDynamicAccess)
+        {
+            return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, access.Message, access.Location, "Allow the program's behavior to change there (`--allow-dynamic-access`).");
         }
 
         var originalSolution = solution;
@@ -120,6 +127,7 @@ public static class RenameRefactoring
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
         return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution }
+            .WithWarnings(dynamicAccesses)
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
     }
 
@@ -137,10 +145,24 @@ public static class RenameRefactoring
             ?? RenamePreconditions.FindRecognizedName(target, newName)
             ?? ResourceNames.FindNamedAfter(solution, target)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
-            ?? await DynamicAccess.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
             ?? await FindPreprocessorConflictAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindPatternBasedUseAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindGeneratedCodeUseAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>The code that uses the old or the new name by its spelling when it runs: `dynamic` operations, and, for what reflection can find, calls that are given the name.</summary>
+    static async Task<IReadOnlyList<Warning>> FindDynamicAccessesAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
+    {
+        var bound = await DynamicAccess.FindAllAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false);
+        var canBeReflected = target is (INamespaceOrTypeSymbol and not ITypeParameterSymbol) or IFieldSymbol or IPropertySymbol or IEventSymbol or IMethodSymbol { MethodKind: not MethodKind.LocalFunction };
+        if (!canBeReflected)
+        {
+            return bound;
+        }
+
+        var ofOldName = await ReflectionLookups.FindAllAsync(solution, oldName, target.ContainingType, target, cancellationToken).ConfigureAwait(false);
+        var ofNewName = await ReflectionLookups.FindAllAsync(solution, newName, target.ContainingType, null, cancellationToken).ConfigureAwait(false);
+        return [.. bound, .. ofOldName, .. ofNewName];
+    }
 
     /// <summary>
     /// Roslyn changes the syntax tree, and the same text can be parsed as another tree: `field`, `not` or `_` is a name in one and a keyword in the other.

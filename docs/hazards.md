@@ -123,6 +123,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-5-binding-at-run-time): Binding at run time
 
 - Rename: **Refused** by `DynamicAccess`, which finds `dynamic` calls, accesses and named arguments that use the old or new name.
+  `ReflectionLookups` finds calls of the reflection API that are given one of the names as a constant string; a `nameof` of the renamed declaration follows it.
+  Cases: `dynamic/reflection-uses-old-name`, `dynamic/reflection-uses-new-name`.
   Cases: `dynamic/member-accessed-by-name`, `dynamic/named-argument-of-dynamic-receiver`, `dynamic/overload-chosen-by-dynamic-argument`, `dynamic/overload-added-to-unqualified-call`.
 - Extract Non-capturing Lambda / IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.

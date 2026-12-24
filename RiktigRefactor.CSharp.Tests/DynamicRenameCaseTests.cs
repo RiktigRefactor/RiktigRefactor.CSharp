@@ -53,4 +53,32 @@ public class DynamicRenameCaseTests
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // Reflection is given the old name, and would find nothing.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionUsesOldName()
+        => RenameCase.InDirectory("dynamic/reflection-uses-old-name")
+            .RenameTo("Double")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection is given the new name, and would find the method, where it found nothing.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionUsesNewName()
+        => RenameCase.InDirectory("dynamic/reflection-uses-new-name")
+            .RenameTo("Double")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection looks for the name in a type that has nothing to do with the one renamed in.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionOnUnrelatedType()
+        => RenameCase.InDirectory("dynamic/reflection-on-unrelated-type")
+            .RenameTo("Double")
+            .RunAsync();
 }

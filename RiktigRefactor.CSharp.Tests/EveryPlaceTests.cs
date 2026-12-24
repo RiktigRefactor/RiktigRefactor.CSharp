@@ -37,7 +37,7 @@ public class EveryPlaceTests
     [Theory]
     [MemberData(nameof(Programs))]
     public Task Rename(string program)
-        => CheckAsync(program, Declarations, (solution, document, span) => RenameRefactoring.RenameAsync(solution, document, span.Start, "renamed", TestContext.Current.CancellationToken));
+        => CheckAsync(program, Declarations, (solution, document, span) => RenameRefactoring.RenameAsync(solution, document, span.Start, "renamed", cancellationToken: TestContext.Current.CancellationToken));
 
     [Theory]
     [MemberData(nameof(Programs))]

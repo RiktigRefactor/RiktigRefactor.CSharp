@@ -27,12 +27,14 @@ var commitMessageOption = new Option<bool>("--commit-message") { Description = "
 var commitOption = new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file, or another source or build file, has uncommitted changes or is not tracked." };
 var allowCallerInfoChangesOption = new Option<bool>("--allow-caller-info-changes") { Description = "Make the change, with a warning at each affected call, even if a [CallerFilePath], [CallerMemberName] or [CallerArgumentExpression] value would change." };
 
+var allowDynamicAccessOption = new Option<bool>("--allow-dynamic-access") { Description = "Rename even if a dynamic operation or reflection uses the old or new name, with a warning at each such use. The program's behavior can change there." };
 var renameCommand = new Command("rename", "Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.")
 {
     workspaceOption,
     fileOption,
     atOption,
     newNameOption,
+    allowDynamicAccessOption,
     applyOption,
     jsonOption,
     commitMessageOption,
@@ -46,6 +48,7 @@ renameCommand.SetAction((parseResult, cancellationToken) => RenameCommand.RunAsy
         parseResult.GetRequiredValue(newNameOption),
         parseResult.GetValue(applyOption),
         parseResult.GetValue(jsonOption),
+        parseResult.GetValue(allowDynamicAccessOption),
         CommitRequestOf(parseResult)),
     Console.Out,
     Console.Error,
