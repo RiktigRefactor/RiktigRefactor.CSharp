@@ -223,4 +223,14 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The call of the static method runs the static constructor of its type; a call on the order would not.
+    [Fact]
+    [Spec("C# spec §15.12 Static constructors")]
+    public Task StaticConstructor()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/static-constructor")
+            .WithReceiver("order")
+            .ExpectRefusal("initialization-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }

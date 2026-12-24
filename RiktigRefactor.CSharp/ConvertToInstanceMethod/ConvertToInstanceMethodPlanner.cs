@@ -187,6 +187,12 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.NameCollision, $"`{existing.ContainingType.Name}` in the hierarchy of `{this._receiverType.Name}` already has a member named `{this._method.Name}`, which the new method would hide, override, or collide with.", location, "Rename the method first.");
         }
 
+        if (!SymbolEqualityComparer.Default.Equals(this._method.ContainingType, this._receiverType)
+            && new[] { this._method.ContainingType, this._receiverType }.FirstOrDefault(type => StaticInitialization.FindStaticConstructor(type) is not null) is { } initialized)
+        {
+            return Refuse(RefusalCodes.InitializationOrder, $"`{initialized.Name}` has a static constructor, which would run at a different time, because the calls would use `{this._receiverType.Name}` instead of `{this._method.ContainingType.Name}`.", location, null);
+        }
+
         return await MethodTargets.FindDisabledTextMentioningAsync(this._solution, this._method.Name, this._cancellationToken).ConfigureAwait(false) is { } disabled
             ? Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{this._method.Name}`, so its calls can't be updated in every configuration.", disabled, null)
             : null;
