@@ -701,4 +701,13 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("name-spelled-by-code")
             .NaiveShouldFail()
             .RunAsync();
+
+    // In `Box<T>`, the name `Item` means `Box<T>.Item`, not the `Box<string>.Item` that the selection returns.
+    [Fact]
+    [Spec("C# spec §8.4 Constructed types")]
+    public Task NestedTypeOfOtherConstruction()
+        => ExtractIifeCase.InDirectory("refuse/nested-type-of-other-construction")
+            .ExpectRefusal("type-not-nameable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

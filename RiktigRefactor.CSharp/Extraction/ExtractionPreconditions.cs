@@ -26,7 +26,8 @@ public static class ExtractionPreconditions
             ?? OverloadedLambdas.FindProblem(model, plan, cancellationToken)
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
             ?? DelegateCaches.FindProblem(model, plan, form, cancellationToken)
-            ?? FindUnmovableOperation(model, plan, form, cancellationToken);
+            ?? FindUnmovableOperation(model, plan, form, cancellationToken)
+            ?? FindTypeWrittenAsAnother(model, plan, form);
 
     /// <summary>
     /// The delegate of a lambda that uses only `this` is equal to another made by the same code, which unsubscribing an event relies on.
@@ -398,6 +399,28 @@ public static class ExtractionPreconditions
             ? null
             : Refuse(RefusalCodes.DeclarationEscapes, $"The local function `{used.Identifier.ValueText}` is declared in the selection and used outside it, where the {form.Noun}'s own would not be found.", used, null);
     }
+
+    /// <summary>A nested type is written without the type that holds it where that is in scope, which is another type when the two have different type arguments, such as `Outer&lt;string&gt;.Inner` in `Outer&lt;int&gt;`.</summary>
+    static RefusalReason? FindTypeWrittenAsAnother(SemanticModel model, ExtractionPlan plan, ExtractionForm form)
+    {
+        var position = plan.Selection.Span.Start;
+        var types = plan.VariablesFromOutside.Concat(plan.VariablesReturned).Select(ExtractionPlan.TypeOf)
+            .Append(plan.Selection.IsExpression ? plan.ExpressionType : null)
+            .Append(plan.TailReturn?.ValueType)
+            .OfType<ITypeSymbol>();
+        var misnamed = types.FirstOrDefault(type => IsInConstructedType(type)
+            && !SymbolEqualityComparer.Default.Equals(type, model.GetSpeculativeTypeInfo(position, SyntaxFactory.ParseTypeName(type.ToMinimalDisplayString(model, position, ExtractedCodeText.TypeFormat)), SpeculativeBindingOption.BindAsTypeOrNamespace).Type));
+        return misnamed is null
+            ? null
+            : Refuse(RefusalCodes.TypeNotNameable, $"The {form.Noun} would have to name `{misnamed.ToDisplayString()}`, which is written like another type here.", plan.Selection.TopLevelNodes.First(), null);
+    }
+
+    static bool IsInConstructedType(ITypeSymbol type) => type switch
+    {
+        IArrayTypeSymbol array => IsInConstructedType(array.ElementType),
+        INamedTypeSymbol named => named.ContainingType is { IsGenericType: true } || named.TypeArguments.Any(IsInConstructedType),
+        _ => false,
+    };
 
     static RefusalReason? FindVariableProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
