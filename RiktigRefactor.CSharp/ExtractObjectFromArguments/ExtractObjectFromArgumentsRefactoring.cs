@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -224,6 +225,11 @@ public static class ExtractObjectFromArgumentsRefactoring
             if (isWrite)
             {
                 return (RefusalCodes.ParameterAssigned, "The body assigns, passes by reference, or takes the address of a grouped parameter.");
+            }
+
+            if (model.GetOperation(name, cancellationToken) is { } use && StructCopies.MayWrite(use))
+            {
+                return (RefusalCodes.StructMutationPossible, $"`{name.Parent}` may change the struct in a grouped parameter, and would change a copy of the record's property instead.");
             }
 
             if (name.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" })

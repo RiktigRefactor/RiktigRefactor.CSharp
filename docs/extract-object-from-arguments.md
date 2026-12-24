@@ -44,6 +44,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `non-contiguous-parameters` | The grouped parameters are not next to each other, or a call writes other arguments between them. |
 | `call-does-not-bind` | A call does not pass every grouped parameter as an ordinary argument. |
 | `parameter-assigned` | The body assigns a grouped parameter, or passes it by reference. |
+| `struct-mutation-possible` | The body calls a member of a struct in a grouped parameter that may change it, and would change a copy of the record's property. |
 | `name-spelled-by-code` | The body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. |
 | `name-collision` | The type already exists, the new parameter clashes with a name in the body, or two members would have the same name. |
 | `binding-would-change` | A call, such as `Show(null)`, would bind to a different overload afterwards. |

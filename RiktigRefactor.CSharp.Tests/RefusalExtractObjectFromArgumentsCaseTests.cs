@@ -281,4 +281,13 @@ public class RefusalExtractObjectFromArgumentsCaseTests
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/caller-info", "Point", "x", "y")
             .ExpectRefusal("caller-info")
             .RunAsync();
+
+    // The method changes the struct in the parameter; a property of the record would give it a copy to change.
+    [Fact]
+    [Spec("C# spec §16.4.4 Struct constructors")]
+    public Task StructParameterChanged()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/struct-parameter-changed", "Arguments", "counter", "extra")
+            .ExpectRefusal("struct-mutation-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }
