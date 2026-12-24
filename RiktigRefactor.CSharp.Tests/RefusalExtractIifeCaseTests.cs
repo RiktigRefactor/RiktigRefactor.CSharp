@@ -327,7 +327,16 @@ public class RefusalExtractIifeCaseTests
     [Spec("C# spec §12.22.2 Anonymous function signatures")]
     public Task VariableNamedThis()
         => ExtractIifeCase.InDirectory("refuse/variable-named-this")
-            .ExpectRefusal("would-introduce-errors")
+            .ExpectRefusal("this-not-rewritable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §12.22.2 Anonymous function signatures")]
+    [Spec("C# spec §7.7.2.2 Hiding through nesting")]
+    public Task VariableInSelectionNamedThis()
+        => ExtractIifeCase.InDirectory("refuse/variable-in-selection-named-this")
+            .ExpectRefusal("this-not-rewritable")
             .NaiveShouldFail()
             .RunAsync();
 

@@ -16,7 +16,7 @@ public static class ExtractionPreconditions
             ?? FindContextProblem(model, plan.Selection, form, cancellationToken)
             ?? FindControlFlowProblem(model, plan, form)
             ?? FindReturnProblem(plan, form)
-            ?? FindThisProblem(plan, form)
+            ?? FindThisProblem(model, plan, form)
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
             ?? FindLocalFunctionUsedOutside(model, plan, form, cancellationToken)
@@ -227,7 +227,7 @@ public static class ExtractionPreconditions
         return Refuse(code, $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
     }
 
-    static RefusalReason? FindThisProblem(ExtractionPlan plan, ExtractionForm form)
+    static RefusalReason? FindThisProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form)
     {
         if (!form.PassesThisAsParameter)
         {
@@ -246,6 +246,18 @@ public static class ExtractionPreconditions
                 "The selection uses `this` in a struct; passing it to a lambda would copy it.",
                 plan.Selection.TopLevelNodes.First(),
                 null);
+        }
+
+        var hiding = plan.ThisRewrites
+            .SelectMany(rewrite => model.LookupSymbols(rewrite.Start, name: "this"))
+            .FirstOrDefault(symbol => symbol is ILocalSymbol or IParameterSymbol or IRangeVariableSymbol);
+        if (hiding is not null)
+        {
+            return Refuse(
+                RefusalCodes.ThisNotRewritable,
+                "`this` would become the lambda's parameter `@this`, but the selection uses it where another variable has that name.",
+                plan.Selection.TopLevelNodes.First(),
+                "Rename the variable `@this` first.");
         }
 
         return null;

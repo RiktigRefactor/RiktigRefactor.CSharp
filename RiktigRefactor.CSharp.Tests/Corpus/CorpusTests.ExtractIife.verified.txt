@@ -278,15 +278,15 @@ b13-iface_default c: accepted
 b13-iface_default d: accepted
 b13-iface_default e: accepted
 b13-iface_default f: accepted
-b13-nested_this a: refused, internal-verification-failed
-b13-nested_this b: refused, captured-variable
-b13-nested_this c: refused, captured-variable
-b13-nested_this d: refused, internal-verification-failed
-b13-nested_this e: refused, would-introduce-errors
-b13-nested_this f: refused, internal-verification-failed
+b13-nested_this a: refused, this-not-rewritable
+b13-nested_this b: refused, this-not-rewritable
+b13-nested_this c: refused, this-not-rewritable
+b13-nested_this d: refused, this-not-rewritable
+b13-nested_this e: refused, this-not-rewritable
+b13-nested_this f: refused, this-not-rewritable
 b13-nested_this g: accepted
-b13-nested_this h: refused, would-introduce-errors
-b13-nested_this i: refused, captured-variable
+b13-nested_this h: refused, this-not-rewritable
+b13-nested_this i: refused, this-not-rewritable
 b13-underscore_local a: accepted
 b13-underscore_local b: accepted
 b13-underscore_local c: accepted
@@ -649,7 +649,7 @@ b3-using_disp h: refused, disposal-would-move
 b3-using_disp i: accepted
 b3-using_disp j: refused, disposal-would-move
 b3x-keywords_names a: accepted
-b3x-keywords_names b: refused, would-introduce-errors
+b3x-keywords_names b: refused, this-not-rewritable
 b3x-keywords_names c: refused, would-introduce-errors
 b3x-keywords_names d: refused, would-introduce-errors
 b3x-keywords_names e: accepted
@@ -7190,12 +7190,12 @@ iife-2026-12-22b-text-indent a: accepted
 iife-2026-12-22b-text-indent b: accepted
 iife-2026-12-22b-text-indent c: accepted
 iife-2026-12-22b-text-indent d: accepted
-iife-2026-12-22b-this-names a: refused, captured-variable
-iife-2026-12-22b-this-names b: refused, would-introduce-errors
-iife-2026-12-22b-this-names c: refused, would-introduce-errors
+iife-2026-12-22b-this-names a: refused, this-not-rewritable
+iife-2026-12-22b-this-names b: refused, this-not-rewritable
+iife-2026-12-22b-this-names c: refused, this-not-rewritable
 iife-2026-12-22b-this-names d: accepted
 iife-2026-12-22b-this-names e: accepted
-iife-2026-12-22b-this-names f: refused, would-introduce-errors
+iife-2026-12-22b-this-names f: refused, this-not-rewritable
 iife-2026-12-22b-this-names g: accepted
 iife-2026-12-22b-this-names h: accepted
 iife-2026-12-22b-throwers arr: refused, writes-lost-on-exception
