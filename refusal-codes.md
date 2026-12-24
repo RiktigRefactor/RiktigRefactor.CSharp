@@ -81,7 +81,7 @@ The rows below name Extract Method only where it differs or adds a reason.
 | `name-spelled-by-code` | Extract Object from Arguments: the body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. |
 | `unsupported-body` | Inline Function: the body is not just `return expression;` or an expression body. |
 | `variable-is-read` | Remove Dead Assignment: the variable is read, passed by `ref` or `out`, incremented or compound-assigned in its scope, or the declaration was requested while other assignments exist. |
-| `value-has-effect` | Remove Dead Assignment: evaluating the value could do something or fail (method call, property read, division, new object). |
+| `value-has-effect` | Remove Dead Assignment: evaluating the value could do something or fail (method call, property read, division, new object). So could its conversion to the variable's type, when it is user-defined or `dynamic`. |
 | `not-assigned-once` | Inline Variable: the declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. |
 | `value-not-stable` | Inline Variable: the initializer is not stable and there are several uses, or the single use is not in the next statement. |
 | `name-is-used` | Remove Unused Using: the compiler does not report the directive as unnecessary because something uses it, or a documentation comment mentions its name. |

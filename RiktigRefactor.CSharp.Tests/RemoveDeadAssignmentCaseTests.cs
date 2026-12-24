@@ -181,4 +181,31 @@ public class RemoveDeadAssignmentCaseTests
     public Task Comment()
         => RemoveDeadAssignmentCase.InDirectory("success/comment")
             .RunAsync();
+
+    // The value is a literal, but converting it to the type of the variable runs code.
+    [Fact]
+    [Spec("C# spec §10.5.4 User-defined implicit conversions")]
+    public Task UserDefinedConversion()
+        => RemoveDeadAssignmentCase.InDirectory("refuse/user-defined-conversion")
+            .ExpectRefusal("value-has-effect")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Converting the tuple converts each of its elements.
+    [Fact]
+    [Spec("C# spec §10.2.13 Implicit tuple conversions")]
+    public Task UserDefinedConversionInTuple()
+        => RemoveDeadAssignmentCase.InDirectory("refuse/user-defined-conversion-in-tuple")
+            .ExpectRefusal("value-has-effect")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The conversion happens at run time, and fails.
+    [Fact]
+    [Spec("C# spec §10.2.10 Implicit dynamic conversions")]
+    public Task DynamicConversion()
+        => RemoveDeadAssignmentCase.InDirectory("refuse/dynamic-conversion")
+            .ExpectRefusal("value-has-effect")
+            .NaiveShouldFail()
+            .RunAsync();
 }

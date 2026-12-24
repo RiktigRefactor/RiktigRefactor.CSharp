@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -66,7 +67,7 @@ public static class RemoveDeadAssignmentRefactoring
 
         if (!IsEffectFree(model, assignedValue, cancellationToken))
         {
-            return Refuse(RefusalCodes.ValueHasEffect, "Evaluating the value might do something, or fail.");
+            return Refuse(RefusalCodes.ValueHasEffect, "Evaluating the value, or converting it to the variable's type, might do something, or fail.");
         }
 
         if (allStatement.Parent is not BlockSyntax || StatementDeletion.LinesOf(text, allStatement) is not { } deletion)
@@ -103,6 +104,16 @@ public static class RemoveDeadAssignmentRefactoring
         => use.Parent is AssignmentExpressionSyntax { RawKind: (int)SyntaxKind.SimpleAssignmentExpression, Parent: ExpressionStatementSyntax } assignment && assignment.Left == use;
 
     static bool IsEffectFree(SemanticModel model, ExpressionSyntax value, CancellationToken cancellationToken)
+        => IsReadWithoutEffect(model, value, cancellationToken) && IsConvertedWithoutEffect(model, value, cancellationToken);
+
+    /// <summary>The elements of a tuple literal are converted one by one, so each is checked by itself.</summary>
+    static bool IsConvertedWithoutEffect(SemanticModel model, ExpressionSyntax value, CancellationToken cancellationToken)
+    {
+        var conversion = model.GetConversion(value, cancellationToken);
+        return conversion.IsTupleLiteralConversion || ImplicitConversions.HasNoEffect(conversion, model.GetTypeInfo(value, cancellationToken).ConvertedType);
+    }
+
+    static bool IsReadWithoutEffect(SemanticModel model, ExpressionSyntax value, CancellationToken cancellationToken)
         => value switch
         {
             LiteralExpressionSyntax or ThisExpressionSyntax or TypeOfExpressionSyntax or DefaultExpressionSyntax => true,

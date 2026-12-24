@@ -27,7 +27,7 @@ It refuses, with a refusal code, when it can't prove that deleting the statement
 - `no-symbol`: the cursor is not on a local variable, or not on the target of an assignment statement or on a variable declared with an initializer.
 - `variable-is-read`: the variable is read, passed by `ref` or `out`, incremented or compound-assigned anywhere in its scope, including in a lambda.
   It also refuses to delete a declaration while other assignments to the variable exist.
-- `value-has-effect`: the value could do something or fail, such as a method call, a property read, a division or a new object.
+- `value-has-effect`: the value could do something or fail, such as a method call, a property read, a division or a new object, or its conversion to the variable's type could, because it is user-defined or `dynamic`.
 - `unsupported-layout`: the statement shares its line with other code or has a directive, or is not directly in a block.
 - `would-introduce-errors`: the result would not compile, or a name would bind differently.
 - `caller-info`: a changed call would receive different caller information, unless `--allow-caller-info-changes` is given.
