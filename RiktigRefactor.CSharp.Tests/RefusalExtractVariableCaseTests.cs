@@ -439,4 +439,29 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The new variable has no line to go on.
+    [Fact]
+    [Spec("C# spec §13.3 Blocks")]
+    public Task StatementSharesLine()
+        => ExtractVariableCase.InDirectory("refuse/statement-shares-line")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // A span may refer to memory that does not outlive the statement, so the tool makes no variable for one.
+    [Fact]
+    [Spec("C# spec §16.2.3 Ref modifier")]
+    public Task RefStruct()
+        => ExtractVariableCase.InDirectory("refuse/ref-struct")
+            .ExpectRefusal("target-typed-expression")
+            .RunAsync();
+
+    // The selection is a type, not a value.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    public Task TypeName()
+        => ExtractVariableCase.InDirectory("refuse/type-name")
+            .ExpectRefusal("invalid-selection")
+            .NaiveShouldFail()
+            .RunAsync();
 }

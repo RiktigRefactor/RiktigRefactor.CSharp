@@ -173,4 +173,12 @@ public class RefusalExtractConstantCaseTests
         => ExtractConstantCase.InDirectory("refuse/preprocessor-region", "Factor")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The selection is also given as an additional occurrence.
+    [Fact]
+    [Spec("C# spec §15.4 Constants")]
+    public Task SameOccurrenceTwice()
+        => ExtractConstantCase.InDirectory("refuse/same-occurrence-twice", "Step")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
 }

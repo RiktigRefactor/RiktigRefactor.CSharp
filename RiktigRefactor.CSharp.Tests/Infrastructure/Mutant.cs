@@ -26,7 +26,7 @@ public record Mutant(string File, string Rule, string Text)
         {
             var (removed, replacement) = node switch
             {
-                IfStatementSyntax { Else: null } statement when OnlyRefuses(statement) => (statement, ";"),
+                IfStatementSyntax { Else: null } statement when OnlyRefuses(statement) && !IsExperimentalGate(statement) => (statement, ";"),
                 ConditionalExpressionSyntax conditional when IsRefusal(conditional.WhenTrue) != IsRefusal(conditional.WhenFalse) => (conditional, $"({(IsRefusal(conditional.WhenTrue) ? conditional.WhenFalse : conditional.WhenTrue)})"),
                 ExpressionSyntax check when IsCheckInChain(check) => ((SyntaxNode?)check, "null"),
                 _ => (null, string.Empty),
@@ -37,6 +37,9 @@ public record Mutant(string File, string Rule, string Text)
             }
         }
     }
+
+    /// <summary>The cases all opt in; <see cref="ExperimentalRefactoringsTests"/> has the tests of this.</summary>
+    static bool IsExperimentalGate(IfStatementSyntax statement) => statement.Condition.ToString().StartsWith("ExperimentalRefactorings.", StringComparison.Ordinal);
 
     static bool OnlyRefuses(IfStatementSyntax statement)
         => (statement.Statement is BlockSyntax { Statements: [var only] } ? only : statement.Statement) is ReturnStatementSyntax { Expression: { } returned }
