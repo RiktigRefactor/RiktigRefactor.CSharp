@@ -134,6 +134,6 @@ Report an issue when the output changed behavior or didn't compile, when the too
 ## Commits
 
 Commit refactorings separately from behavior changes.
-`--commit-message` prints a ready commit message for the change.
+`--commit-message` prints a ready commit message for the change; an MCP result always has it, as `commit`.
 `--commit` applies the change and commits just the edited files with that message; it refuses when an edited file, or any other source or build file of the workspace, has uncommitted changes or is not tracked.
 Exit code 3 means the change is applied but the commit failed.

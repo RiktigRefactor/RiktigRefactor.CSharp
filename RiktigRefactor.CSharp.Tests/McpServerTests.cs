@@ -64,6 +64,7 @@ public class McpServerTests : IDisposable
         Assert.Equal(this._project.PathOf(string.Empty).TrimEnd(Path.DirectorySeparatorChar), result.GetProperty("workspaceRoot").GetString());
         Assert.Equal("Program.cs", result.GetProperty("edits")[0].GetProperty("file").GetString());
         Assert.StartsWith(". r Rename", result.GetProperty("commit").GetProperty("subject").GetString());
+        Assert.Contains("\"newName\":", result.GetProperty("commit").GetProperty("trailer").GetString(), StringComparison.Ordinal);
         using var text = JsonDocument.Parse(applied.GetProperty("content")[0].GetProperty("text").GetString()!);
         Assert.True(JsonElement.DeepEquals(result, text.RootElement));
     }

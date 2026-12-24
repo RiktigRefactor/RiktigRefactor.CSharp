@@ -43,7 +43,7 @@ public static class LocationResolver
         }
 
         var selected = span!.Value;
-        var resolved = new ResolvedLocation(document.FilePath!, location.File, Ranges.ToPosition(text, selected.Start), Ranges.ToPosition(text, selected.End));
+        var resolved = new ResolvedLocation(document.FilePath!, Ranges.ToPosition(text, selected.Start), Ranges.ToPosition(text, selected.End));
         return (resolved, null);
     }
 

@@ -122,11 +122,11 @@ public class ReorderParametersCommandTests : IDisposable
     {
         await CreateProjectAsync(ProgramSource);
 
-        var (exitCode, output, error) = await RunAsync(NewOrder, commit: CommitRequest.MessageOnly);
+        var (exitCode, output, error) = await RunForCommitMessageAsync();
 
         Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
         Assert.Contains(
-            ". r Reorder Parameters of `Order.Quote`\n\nBehavior-preserving Reorder Parameters in 1 file.\n\nRefactor: reorder-parameters csharp Program.cs:3:23 --parameters qty price extras\n",
+            ". r Reorder Parameters of `Order.Quote`\n\nBehavior-preserving Reorder Parameters in 1 file.\n\nRefactor: reorder-parameters csharp Program.cs:3:23 {\"parameters\":[\"qty\",\"price\",\"extras\"]}\n",
             output,
             StringComparison.Ordinal);
     }
@@ -136,7 +136,7 @@ public class ReorderParametersCommandTests : IDisposable
     {
         await CreateProjectAsync(ProgramSource);
 
-        var (_, output, _) = await RunAsync(NewOrder, allowEvaluationOrderChanges: true, commit: CommitRequest.MessageOnly);
+        var (_, output, _) = await RunForCommitMessageAsync("--allow-evaluation-order-changes");
 
         Assert.Contains(". r Reorder Parameters of `Order.Quote`\n\nBehavior-preserving Reorder Parameters in 1 file.\n", output, StringComparison.Ordinal);
     }
@@ -146,10 +146,10 @@ public class ReorderParametersCommandTests : IDisposable
     {
         await CreateProjectAsync(SourceThatNeedsTheOption);
 
-        var (_, output, _) = await RunAsync(NewOrder, allowEvaluationOrderChanges: true, commit: CommitRequest.MessageOnly);
+        var (_, output, _) = await RunForCommitMessageAsync("--allow-evaluation-order-changes");
 
         Assert.Contains(
-            "! r Reorder Parameters of `Order.Quote`\n\nReorder Parameters in 1 file.\nBehavior may change: relied on allowEvaluationOrderChanges.\n\nRefactor: reorder-parameters csharp Program.cs:3:23 --parameters qty price extras --allow-evaluation-order-changes\n",
+            "! r Reorder Parameters of `Order.Quote`\n\nReorder Parameters in 1 file.\nBehavior may change: relied on allowEvaluationOrderChanges.\n\nRefactor: reorder-parameters csharp Program.cs:3:23 {\"allowEvaluationOrderChanges\":true,\"parameters\":[\"qty\",\"price\",\"extras\"]}\n",
             output,
             StringComparison.Ordinal);
     }
@@ -178,6 +178,9 @@ public class ReorderParametersCommandTests : IDisposable
         Assert.Contains("+    public static int Quote(int qty, int price, params int[] extras)", output, StringComparison.Ordinal);
         Assert.Contains("Warning (evaluation-order-changed)", error, StringComparison.Ordinal);
     }
+
+    Task<(int ExitCode, string Output, string Error)> RunForCommitMessageAsync(params string[] flags)
+        => CommandLineRun.RunAsync("reorder-parameters", ["--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", "3:23", "--parameters", "qty", "price", "extras", "--commit-message", .. flags]);
 
     string ReadProgram() => File.ReadAllText(PathOf("Program.cs"));
 
@@ -209,11 +212,11 @@ public class ReorderParametersCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(IReadOnlyList<string> parameters, bool apply = false, bool json = false, bool allowEvaluationOrderChanges = false, CommitRequest commit = CommitRequest.None)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(IReadOnlyList<string> parameters, bool apply = false, bool json = false, bool allowEvaluationOrderChanges = false)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ReorderParametersArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), "3:23", parameters, apply, json, allowEvaluationOrderChanges, Commit: commit);
+        var arguments = new ReorderParametersArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), "3:23", parameters, apply, json, allowEvaluationOrderChanges);
         var exitCode = await ReorderParametersCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

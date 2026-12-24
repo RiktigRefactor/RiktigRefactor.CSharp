@@ -91,7 +91,8 @@ public static class RefactoringCommand
     {
         var solution = await WorkspaceLoader.LoadAsync(Path.GetFullPath(workspace), cancellationToken).ConfigureAwait(false);
         var workspaceRoot = WorkspaceRootOf(workspace);
-        var (document, runnable, refusal) = await prepare(solution, cancellationToken).ConfigureAwait(false);
+        var prepared = await prepare(solution, cancellationToken).ConfigureAwait(false);
+        var (document, runnable, refusal) = prepared;
         if (refusal is not null)
         {
             return new Outcome(solution, workspaceRoot, refusal, CommitFailed: false);
@@ -114,7 +115,7 @@ public static class RefactoringCommand
             editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await runnable.Describe(document, text, cancellationToken).ConfigureAwait(false);
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
-            result = result with { Commit = CommitMessages.Build(description, relativeFile, editedFiles.Count, AllowOptionsReliedOn(result)) };
+            result = result with { Commit = CommitMessages.Build(description, prepared.TrailerOptions, relativeFile, editedFiles.Count, AllowOptionsReliedOn(result)) };
         }
 
         if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)

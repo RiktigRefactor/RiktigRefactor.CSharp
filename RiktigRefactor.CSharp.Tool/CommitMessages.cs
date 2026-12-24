@@ -9,15 +9,18 @@ public static class CommitMessages
     const string ProvenPrefix = ". r ";
     const string PrefixWhenBehaviorMayChange = "! r ";
 
+    /// <param name="requestOptions">The options of the request, as <see cref="RefactoringRequest.Options"/> holds them.</param>
     /// <param name="relativeFile">The file that the command was given, relative to the workspace's directory, using <c>/</c>.</param>
     /// <param name="allowOptionsReliedOn">The <c>allow…</c> options, as the protocol spells them, without which the refactoring would have been refused.</param>
-    public static CommitMessage Build(CommitDescription description, string relativeFile, int editedFileCount, IReadOnlyList<string> allowOptionsReliedOn)
+    public static CommitMessage Build(CommitDescription description, IReadOnlyDictionary<string, object> requestOptions, string relativeFile, int editedFileCount, IReadOnlyList<string> allowOptionsReliedOn)
     {
         var isProven = allowOptionsReliedOn.Count == 0;
         var subject = (isProven ? ProvenPrefix : PrefixWhenBehaviorMayChange) + description.Subject;
         var summary = $"{TitleOf(description.Name)} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
         var body = isProven ? $"Behavior-preserving {summary}" : $"{summary}\nBehavior may change: relied on {string.Join(", ", allowOptionsReliedOn)}.";
-        var options = description.Options.Length == 0 ? string.Empty : $" {description.Options}";
+        // The experimental opt-in changes no edit, so whoever replays the refactoring gives it anew.
+        var replayed = requestOptions.Where(option => option.Key != RefactoringDefinition.Experimental).ToDictionary();
+        var options = replayed.Count == 0 ? string.Empty : $" {TrailerOptions.ToJson(replayed)}";
         var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{options}\nRefactor-Tool: riktig-cs {Version()}";
         return new CommitMessage(subject, body, trailer);
     }

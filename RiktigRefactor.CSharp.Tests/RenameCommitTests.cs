@@ -29,7 +29,7 @@ public partial class RenameCommitTests : IDisposable
 
         Behavior-preserving Rename in 2 files.
 
-        Refactor: rename csharp Calculator.cs:3:23 Double -> Twice
+        Refactor: rename csharp Calculator.cs:3:23 {"newName":"Twice"}
         Refactor-Tool: riktig-cs <version>
         """;
 
@@ -93,6 +93,28 @@ public partial class RenameCommitTests : IDisposable
         Assert.Equal("Calculator.cs\nProgram.cs\n", await GitAsync("show", "--name-only", "--format="));
         Assert.Equal(" M Notes.txt\n?? Scratch.txt\n", await GitAsync("status", "--porcelain"));
         Assert.Equal(CalculatorSource.Replace("Double", "Twice", StringComparison.Ordinal), File.ReadAllText(PathOf("Calculator.cs")));
+    }
+
+    [Fact]
+    public async Task CommitKeepsCharactersOutsideAsciiInTheTrailer()
+    {
+        await CreateRepositoryWithProjectAsync();
+
+        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false, newName: "Två");
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains("\nRefactor: rename csharp Calculator.cs:3:23 {\"newName\":\"Två\"}\n", await GitAsync("-c", "i18n.logOutputEncoding=utf-8", "log", "-1", "--format=%B"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task WithoutACommitFlagTheResultHasNoCommit()
+    {
+        await CreateRepositoryWithProjectAsync();
+
+        var (_, output, _) = await CommandLineRun.RunAsync("rename", "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Calculator.cs"), "--at", "3:23", "--new-name", "Twice", "--json");
+
+        using var document = JsonDocument.Parse(output);
+        Assert.False(document.RootElement.TryGetProperty("commit", out _));
     }
 
     [Fact]
@@ -299,7 +321,7 @@ public partial class RenameCommitTests : IDisposable
 
     async Task<string> GitAsync(params string[] arguments)
     {
-        var start = new ProcessStartInfo("git") { WorkingDirectory = this._directory, RedirectStandardOutput = true, RedirectStandardError = true };
+        var start = new ProcessStartInfo("git") { WorkingDirectory = this._directory, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = System.Text.Encoding.UTF8 };
         foreach (var argument in arguments)
         {
             start.ArgumentList.Add(argument);
@@ -313,12 +335,14 @@ public partial class RenameCommitTests : IDisposable
         return output.Replace("\r\n", "\n", StringComparison.Ordinal);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(CommitRequest commit, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(CommitRequest commit, bool json, string newName = "Twice")
     {
-        using var output = new StringWriter();
-        using var error = new StringWriter();
-        var arguments = new RenameArguments(PathOf("Sample.csproj"), PathOf("Calculator.cs"), "3:23", "Twice", Apply: false, json, Commit: commit);
-        var exitCode = await RenameCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
-        return (exitCode, output.ToString(), error.ToString());
+        List<string> arguments = ["--workspace", PathOf("Sample.csproj"), "--file", PathOf("Calculator.cs"), "--at", "3:23", "--new-name", newName, commit == CommitRequest.Commit ? "--commit" : "--commit-message"];
+        if (json)
+        {
+            arguments.Add("--json");
+        }
+
+        return await CommandLineRun.RunAsync("rename", [.. arguments]);
     }
 }
