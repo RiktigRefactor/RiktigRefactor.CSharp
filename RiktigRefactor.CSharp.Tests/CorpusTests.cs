@@ -21,13 +21,37 @@ public class CorpusTests
     public Task ConsolidateDuplicateConditionalFragments() => CheckAsync(AttackedRefactoring.ConsolidateDuplicateConditionalFragments);
 
     [Fact]
+    public Task ConvertToInstanceMethod() => CheckAsync(AttackedRefactoring.ConvertToInstanceMethod);
+
+    [Fact]
+    public Task ExtractConstant() => CheckAsync(AttackedRefactoring.ExtractConstant);
+
+    [Fact]
     public Task ExtractIife() => CheckAsync(AttackedRefactoring.ExtractIife);
 
     [Fact]
     public Task ExtractMethod() => CheckAsync(AttackedRefactoring.ExtractMethod);
 
     [Fact]
+    public Task ExtractObjectFromArguments() => CheckAsync(AttackedRefactoring.ExtractObjectFromArguments);
+
+    [Fact]
+    public Task ExtractVariable() => CheckAsync(AttackedRefactoring.ExtractVariable);
+
+    [Fact]
+    public Task InlineFunction() => CheckAsync(AttackedRefactoring.InlineFunction);
+
+    [Fact]
+    public Task InlineVariable() => CheckAsync(AttackedRefactoring.InlineVariable);
+
+    [Fact]
+    public Task IntroduceGuardClause() => CheckAsync(AttackedRefactoring.IntroduceGuardClause);
+
+    [Fact]
     public Task JoinNestedIfs() => CheckAsync(AttackedRefactoring.JoinNestedIfs);
+
+    [Fact]
+    public Task MakeMethodStatic() => CheckAsync(AttackedRefactoring.MakeMethodStatic);
 
     [Fact]
     public Task MoveStatementIntoBranches() => CheckAsync(AttackedRefactoring.MoveStatementIntoBranches);
@@ -36,10 +60,28 @@ public class CorpusTests
     public Task MoveStaticMember() => CheckAsync(AttackedRefactoring.MoveStaticMember);
 
     [Fact]
+    public Task RemoveDeadAssignment() => CheckAsync(AttackedRefactoring.RemoveDeadAssignment);
+
+    [Fact]
     public Task Rename() => CheckAsync(AttackedRefactoring.Rename);
 
     [Fact]
+    public Task ReorderParameters() => CheckAsync(AttackedRefactoring.ReorderParameters);
+
+    [Fact]
+    public Task ReplaceDuplicateMethod() => CheckAsync(AttackedRefactoring.ReplaceDuplicateMethod);
+
+    [Fact]
+    public Task ReplaceParameterWithValue() => CheckAsync(AttackedRefactoring.ReplaceParameterWithValue);
+
+    [Fact]
+    public Task ReturnFromEachBranch() => CheckAsync(AttackedRefactoring.ReturnFromEachBranch);
+
+    [Fact]
     public Task SplitAndCondition() => CheckAsync(AttackedRefactoring.SplitAndCondition);
+
+    [Fact]
+    public Task UnrollLoop() => CheckAsync(AttackedRefactoring.UnrollLoop);
 
     static async Task CheckAsync(AttackedRefactoring refactoring)
     {

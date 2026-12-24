@@ -1,0 +1,5 @@
+﻿experimental-2026-12-24-nested-decl a: accepted
+experimental-2026-12-24-property-const a: refused, value-has-effect
+review-2026-12-24-capture a: refused, method-identity-observable
+review-2026-12-24-capture-decl a: refused, method-identity-observable
+review-2026-12-24-capture-this a: refused, method-identity-observable

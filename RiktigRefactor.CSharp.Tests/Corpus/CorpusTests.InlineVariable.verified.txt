@@ -1,0 +1,38 @@
+﻿experimental-2026-12-24-await-order a: refused, evaluation-order
+experimental-2026-12-24-cast-prec a: accepted
+experimental-2026-12-24-closure-write-outer a: refused, value-not-stable
+experimental-2026-12-24-cond-assign a: accepted
+experimental-2026-12-24-decimalconst a: accepted
+experimental-2026-12-24-divzero a: refused, would-introduce-errors
+experimental-2026-12-24-for-cond a: refused, invalid-selection
+experimental-2026-12-24-foreach a: refused, invalid-selection
+experimental-2026-12-24-interp a: accepted
+experimental-2026-12-24-lock a: refused, invalid-selection
+experimental-2026-12-24-overflow a: refused, would-introduce-errors
+experimental-2026-12-24-precedence a: accepted
+experimental-2026-12-24-using-next a: refused, invalid-selection
+experimental-2026-12-24-verb-generic a: accepted
+review-2026-12-24-closure-loop-literal a: refused, method-identity-observable
+review-2026-12-24-closure-loop-localfn a: refused, method-identity-observable
+review-2026-12-24-closure-loop-param a: refused, method-identity-observable
+review-2026-12-24-closure-loop-typeof a: refused, method-identity-observable
+review-2026-12-24-closure-method a: refused, method-identity-observable
+review-2026-12-24-const-bytector a: refused, binding-would-change
+review-2026-12-24-const-byteoverload a: refused, binding-would-change
+review-2026-12-24-const-divzero a: refused, would-introduce-errors
+review-2026-12-24-const-dynamicarg a: refused, binding-would-change
+review-2026-12-24-const-enumzero a: refused, binding-would-change
+review-2026-12-24-cs3 a: refused, conditional-call
+review-2026-12-24-cs4-append a: refused, evaluation-order
+review-2026-12-24-cs4-custom a: refused, evaluation-order
+review-2026-12-24-cs4-customtype a: refused, evaluation-order
+review-2026-12-24-cs4-debugassert a: refused, conditional-call
+review-2026-12-24-cs4-nested a: refused, evaluation-order
+review-2026-12-24-cs4-plain a: accepted
+review-2026-12-24-in-alias a: refused, value-not-stable
+review-2026-12-24-in-alias-local a: refused, value-not-stable
+review-2026-12-24-in-operator a: refused, not-assigned-once
+review-2026-12-24-ref-ext-block a: refused, not-assigned-once
+review-2026-12-24-ref-ext-old a: refused, not-assigned-once
+review-2026-12-24-ref-ext-pattern a: refused, not-assigned-once
+review-2026-12-24-ref-ext-prop a: refused, not-assigned-once

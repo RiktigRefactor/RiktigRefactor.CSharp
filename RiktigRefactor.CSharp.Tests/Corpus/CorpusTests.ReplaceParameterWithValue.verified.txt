@@ -1,0 +1,30 @@
+﻿experimental-2026-12-24-async-lambda a: accepted
+experimental-2026-12-24-decimalscale a: refused, arguments-differ
+experimental-2026-12-24-dynlit a: accepted
+experimental-2026-12-24-enumzero a: accepted
+experimental-2026-12-24-field-hidden a: accepted
+experimental-2026-12-24-floatneg a: refused, arguments-differ
+experimental-2026-12-24-goto-top a: accepted
+experimental-2026-12-24-localfn a: accepted
+experimental-2026-12-24-longlit a: accepted
+experimental-2026-12-24-named a: accepted
+experimental-2026-12-24-negzero a: refused, arguments-differ
+experimental-2026-12-24-negzero2 a: refused, arguments-differ
+experimental-2026-12-24-nullable a: accepted
+experimental-2026-12-24-nulllit a: accepted
+experimental-2026-12-24-objlit a: accepted
+experimental-2026-12-24-optional-shadow a: refused, binding-would-change
+experimental-2026-12-24-params-after a: accepted
+experimental-2026-12-24-params-object a: accepted
+experimental-2026-12-24-xmldoc a: refused, binding-would-change
+review-2026-12-24-attribute a: refused, not-ordinary-parameter
+review-2026-12-24-callerarg a: refused, caller-info
+review-2026-12-24-closure-equality a: accepted
+review-2026-12-24-dynamic a: refused, dynamic-access-possible
+review-2026-12-24-dynamicarg a: refused, dynamic-access-possible
+review-2026-12-24-excluded a: refused, preprocessor-region
+review-2026-12-24-exprtree a: refused, expression-tree-or-query
+review-2026-12-24-finalize a: refused, implicit-reference
+review-2026-12-24-generic a: refused, binding-would-change
+review-2026-12-24-invoke a: refused, string-names-symbol
+review-2026-12-24-tostring a: refused, implicit-reference

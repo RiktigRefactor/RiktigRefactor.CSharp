@@ -6,7 +6,7 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 
 ## Running a pass
 
-1. Prepare it, for `Rename`, `ExtractIife`, `ExtractMethod`, `MoveStaticMember`, `SplitAndCondition`, `JoinNestedIfs`, `ChainExclusiveIfs`, `ConsolidateDuplicateConditionalFragments` or `MoveStatementIntoBranches`, in a new directory outside the repo:
+1. Prepare it, for any refactoring but Remove Unused Using, such as `Rename` or `ExtractMethod` (a wrong name lists them all), in a new directory outside the repo:
 
    ```shell
    mise run attack -- start ExtractMethod ../passes/method-2026-12-22

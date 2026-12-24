@@ -996,3 +996,7 @@ move-statement-into-branches-round2-2026-12-23-toplevel-statements c: refused, n
 move-statement-into-branches-round2-2026-12-23-unicode-line-separators a: accepted
 move-statement-into-branches-round2-2026-12-23-unicode-line-separators b: accepted
 move-statement-into-branches-round2-2026-12-23-unicode-line-separators c: accepted
+review-2026-12-24-ref-ext-block a: accepted
+review-2026-12-24-ref-ext-old a: accepted
+review-2026-12-24-ref-ext-pattern a: accepted
+review-2026-12-24-ref-ext-prop a: accepted

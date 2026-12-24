@@ -1054,3 +1054,7 @@ consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_static_init_orde
 consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_switch_prop_pattern a: accepted
 consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_using_lock_scope a: accepted
 consolidate-duplicate-conditional-fragments-round2-2026-12-23-x_utf8 a: accepted
+review-2026-12-24-ref-ext-block a: accepted
+review-2026-12-24-ref-ext-old a: accepted
+review-2026-12-24-ref-ext-pattern a: accepted
+review-2026-12-24-ref-ext-prop a: accepted

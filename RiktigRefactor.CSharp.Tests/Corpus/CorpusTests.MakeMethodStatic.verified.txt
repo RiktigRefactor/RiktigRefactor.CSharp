@@ -1,0 +1,27 @@
+﻿experimental-2026-12-24-assign-receiver a: refused, receiver-may-be-null
+experimental-2026-12-24-conditional-access a: refused, receiver-may-be-null
+experimental-2026-12-24-derived-hides a: refused, receiver-may-be-null
+experimental-2026-12-24-derived-static-type a: accepted
+experimental-2026-12-24-event-field a: accepted
+experimental-2026-12-24-generic-method a: accepted
+experimental-2026-12-24-generic-type a: accepted
+experimental-2026-12-24-iterator a: accepted
+experimental-2026-12-24-lambda-this-local a: accepted
+experimental-2026-12-24-localfn-this a: refused, method-identity-observable
+experimental-2026-12-24-method-group-inside a: accepted
+experimental-2026-12-24-named a: accepted
+experimental-2026-12-24-optional a: accepted
+experimental-2026-12-24-overload-after a: refused, binding-would-change
+experimental-2026-12-24-struct-arr-index a: accepted
+experimental-2026-12-24-struct-box a: refused, receiver-not-variable
+experimental-2026-12-24-struct-foreach a: refused, receiver-not-variable
+experimental-2026-12-24-struct-prop a: refused, receiver-not-variable
+experimental-2026-12-24-struct-readonlyfield a: refused, receiver-not-variable
+experimental-2026-12-24-struct-self a: accepted
+review-2026-12-24-callerarg a: refused, caller-info
+review-2026-12-24-closure a: accepted
+review-2026-12-24-closure-this a: refused, method-identity-observable
+review-2026-12-24-invoke a: refused, string-names-symbol
+review-2026-12-24-struct-array a: accepted
+review-2026-12-24-struct-in-alias a: accepted
+review-2026-12-24-struct-order a: accepted

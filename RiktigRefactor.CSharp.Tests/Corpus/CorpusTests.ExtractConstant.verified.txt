@@ -1,0 +1,9 @@
+﻿review-2026-12-24-bytector a: accepted
+review-2026-12-24-byteoverload a: accepted
+review-2026-12-24-cs11-dynamic a: refused, dynamic-access-possible
+review-2026-12-24-cs11-getfield a: refused, string-names-symbol
+review-2026-12-24-dynamicarg a: accepted
+review-2026-12-24-enumzero a: accepted
+review-2026-12-24-excluded a: refused, preprocessor-region
+review-2026-12-24-exprtree a: accepted
+review-2026-12-24-pattern a: accepted

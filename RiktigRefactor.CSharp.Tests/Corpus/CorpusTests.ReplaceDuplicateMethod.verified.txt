@@ -1,0 +1,24 @@
+﻿experimental-2026-12-24-boxing a: refused, not-equivalent
+experimental-2026-12-24-caught a: refused, not-equivalent
+experimental-2026-12-24-checked a: refused, not-equivalent
+experimental-2026-12-24-comment-only a: accepted
+experimental-2026-12-24-defaults a: refused, not-equivalent
+experimental-2026-12-24-delegateeq a: accepted
+experimental-2026-12-24-generic a: accepted
+experimental-2026-12-24-genericconstraint a: refused, not-equivalent
+experimental-2026-12-24-inparam a: refused, not-equivalent
+experimental-2026-12-24-iterator a: accepted
+experimental-2026-12-24-literal-text a: refused, not-equivalent
+experimental-2026-12-24-localconst a: refused, not-equivalent
+experimental-2026-12-24-mutual a: accepted
+experimental-2026-12-24-objdyn a: refused, not-equivalent
+experimental-2026-12-24-overload a: refused, binding-would-change
+experimental-2026-12-24-paramsdup a: refused, not-equivalent
+experimental-2026-12-24-paramskeep a: refused, not-equivalent
+experimental-2026-12-24-recursive a: accepted
+experimental-2026-12-24-tuplenames a: refused, not-equivalent
+review-2026-12-24-anonymous a: accepted
+review-2026-12-24-delegate-lambda a: refused, method-identity-observable
+review-2026-12-24-delegate-localfn a: refused, method-identity-observable
+review-2026-12-24-dynamic a: refused, dynamic-access-possible
+review-2026-12-24-getmethod a: refused, string-names-symbol

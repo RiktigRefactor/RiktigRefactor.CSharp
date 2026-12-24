@@ -1,0 +1,32 @@
+﻿experimental-2026-12-24-base-call a: refused, no-symbol
+experimental-2026-12-24-conditional-ref a: accepted
+experimental-2026-12-24-default-arg-conv a: accepted
+experimental-2026-12-24-overflow a: refused, would-introduce-errors
+experimental-2026-12-24-throwarg a: refused, unsupported-construct
+experimental-2026-12-24-type-hidden a: accepted
+experimental-2026-12-24-unreach a: accepted
+review-2026-12-24-callerarg a: accepted
+review-2026-12-24-callermember a: refused, caller-info
+review-2026-12-24-const-bytector a: refused, evaluation-order
+review-2026-12-24-const-byteoverload a: refused, binding-would-change
+review-2026-12-24-const-divzero a: refused, unsupported-construct
+review-2026-12-24-const-dynamicarg a: refused, binding-would-change
+review-2026-12-24-const-enumzero a: refused, evaluation-order
+review-2026-12-24-cs3 a: refused, conditional-call
+review-2026-12-24-cs4-append a: refused, evaluation-order
+review-2026-12-24-cs4-custom a: refused, evaluation-order
+review-2026-12-24-cs4-customtype a: refused, evaluation-order
+review-2026-12-24-cs4-debugassert a: refused, conditional-call
+review-2026-12-24-cs4-nested a: refused, evaluation-order
+review-2026-12-24-cs4-plain a: accepted
+review-2026-12-24-fieldinit a: refused, no-symbol
+review-2026-12-24-in-alias a: refused, struct-mutation-possible
+review-2026-12-24-order-throw a: accepted
+review-2026-12-24-ref-ext-pattern a: refused, struct-mutation-possible
+review-2026-12-24-statement a: accepted
+review-2026-12-24-struct-method a: refused, struct-mutation-possible
+review-2026-12-24-struct-pattern a: refused, struct-mutation-possible
+review-2026-12-24-struct-prop a: refused, struct-mutation-possible
+review-2026-12-24-structarr-method a: refused, struct-mutation-possible
+review-2026-12-24-structarr-pattern a: refused, struct-mutation-possible
+review-2026-12-24-structarr-prop a: refused, struct-mutation-possible

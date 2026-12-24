@@ -1,0 +1,20 @@
+﻿experimental-2026-12-24-char a: accepted
+experimental-2026-12-24-closure-after a: accepted
+experimental-2026-12-24-comment-end a: accepted
+experimental-2026-12-24-overflowstep a: refused, iteration-count
+experimental-2026-12-24-overload-const a: accepted
+experimental-2026-12-24-raw a: accepted
+experimental-2026-12-24-static-local a: accepted
+experimental-2026-12-24-verbatim a: accepted
+experimental-2026-12-24-verbatim2 a: accepted
+review-2026-12-24-delegate-lambda a: refused, method-identity-observable
+review-2026-12-24-delegate-methodgroup a: accepted
+review-2026-12-24-pointer a: refused, loop-variable-assigned
+review-2026-12-24-ref-ext-block a: refused, loop-variable-assigned
+review-2026-12-24-ref-ext-old a: refused, loop-variable-assigned
+review-2026-12-24-ref-ext-pattern a: refused, loop-variable-assigned
+review-2026-12-24-ref-ext-prop a: refused, loop-variable-assigned
+review-2026-12-24-reflocal a: refused, loop-variable-assigned
+review-2026-12-24-skipinit a: refused, unsupported-construct
+review-2026-12-24-tuple a: refused, loop-variable-assigned
+review-2026-12-24-uninit-pointer a: refused, unsupported-construct

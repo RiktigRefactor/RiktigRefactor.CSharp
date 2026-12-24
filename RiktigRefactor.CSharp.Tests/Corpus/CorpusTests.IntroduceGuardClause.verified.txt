@@ -1,0 +1,11 @@
+﻿experimental-2026-12-24-do-while a: accepted
+experimental-2026-12-24-interpolated-raw a: refused, would-introduce-errors
+experimental-2026-12-24-interpolated-raw-hole-first a: refused, would-introduce-errors
+experimental-2026-12-24-interpolated-verbatim a: accepted
+experimental-2026-12-24-localfn-early a: refused, binding-would-change
+experimental-2026-12-24-nan a: accepted
+experimental-2026-12-24-rawstring a: accepted
+review-2026-12-24-goto-closure a: refused, non-local-control-flow
+review-2026-12-24-goto-equal a: refused, non-local-control-flow
+review-2026-12-24-goto-using a: refused, would-introduce-errors
+review-2026-12-24-using a: accepted

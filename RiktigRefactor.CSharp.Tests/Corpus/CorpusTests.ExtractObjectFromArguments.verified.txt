@@ -1,0 +1,24 @@
+﻿experimental-2026-12-24-arrayparam a: accepted
+experimental-2026-12-24-convert a: accepted
+experimental-2026-12-24-dyn a: accepted
+experimental-2026-12-24-interp a: accepted
+experimental-2026-12-24-member-shadow a: accepted
+experimental-2026-12-24-named a: accepted
+experimental-2026-12-24-nullablestruct a: refused, struct-mutation-possible
+experimental-2026-12-24-recursive a: accepted
+experimental-2026-12-24-structenum a: refused, struct-mutation-possible
+experimental-2026-12-24-structevent a: refused, struct-mutation-possible
+experimental-2026-12-24-structindexer a: refused, struct-mutation-possible
+experimental-2026-12-24-structmember a: refused, struct-mutation-possible
+review-2026-12-24-callerarg a: refused, caller-info
+review-2026-12-24-dynamic a: refused, dynamic-access-possible
+review-2026-12-24-dynamicarg a: refused, dynamic-access-possible
+review-2026-12-24-excluded a: refused, preprocessor-region
+review-2026-12-24-exprtree a: refused, expression-tree-or-query
+review-2026-12-24-gettype a: refused, string-names-symbol
+review-2026-12-24-invoke a: refused, string-names-symbol
+review-2026-12-24-ref-ext-block a: refused, struct-mutation-possible
+review-2026-12-24-ref-ext-old a: refused, struct-mutation-possible
+review-2026-12-24-ref-ext-pattern a: refused, struct-mutation-possible
+review-2026-12-24-ref-ext-prop a: refused, struct-mutation-possible
+review-2026-12-24-unsafe-in a: refused, struct-mutation-possible

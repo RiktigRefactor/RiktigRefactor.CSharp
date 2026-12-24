@@ -1,0 +1,32 @@
+﻿experimental-2026-12-24-array-index a: refused, evaluation-order
+experimental-2026-12-24-compound a: refused, evaluation-order
+experimental-2026-12-24-culture a: refused, evaluation-order
+experimental-2026-12-24-delegate-call a: refused, evaluation-order
+experimental-2026-12-24-extarg a: refused, evaluation-order
+experimental-2026-12-24-field-write a: refused, evaluation-order
+experimental-2026-12-24-outvar a: accepted
+experimental-2026-12-24-property-left a: refused, evaluation-order
+experimental-2026-12-24-receiver-null a: refused, invalid-selection
+experimental-2026-12-24-static-left a: refused, evaluation-order
+experimental-2026-12-24-throwexpr a: accepted
+experimental-2026-12-24-yield a: refused, evaluation-order
+review-2026-12-24-const-bytector a: refused, target-typed-expression
+review-2026-12-24-const-byteoverload a: refused, target-typed-expression
+review-2026-12-24-const-dynamicarg a: refused, binding-would-change
+review-2026-12-24-const-enumzero a: refused, target-typed-expression
+review-2026-12-24-const-exprtree a: refused, expression-tree-or-query
+review-2026-12-24-const-pattern a: refused, invalid-selection
+review-2026-12-24-cs3 a: refused, conditional-call
+review-2026-12-24-cs4-append a: refused, evaluation-order
+review-2026-12-24-cs4-custom a: refused, evaluation-order
+review-2026-12-24-cs4-customtype a: refused, evaluation-order
+review-2026-12-24-cs4-debugassert a: refused, conditional-call
+review-2026-12-24-cs4-nested a: refused, evaluation-order
+review-2026-12-24-cs4-plain a: accepted
+review-2026-12-24-in-alias a: refused, selection-is-variable
+review-2026-12-24-in-operator a: refused, selection-is-variable
+review-2026-12-24-nameof a: refused, evaluation-order
+review-2026-12-24-ref-ext-block a: refused, selection-is-variable
+review-2026-12-24-ref-ext-old a: refused, selection-is-variable
+review-2026-12-24-ref-ext-pattern a: refused, selection-is-variable
+review-2026-12-24-ref-ext-prop a: refused, selection-is-variable
