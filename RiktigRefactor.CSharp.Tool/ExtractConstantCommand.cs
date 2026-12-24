@@ -15,6 +15,7 @@ public static class ExtractConstantCommand
                 Span(text, arguments.From, arguments.To),
                 arguments.Name,
                 [.. arguments.Additional.Select(additional => AdditionalSpan(text, additional))],
+                experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
             (document, text, token) => CommitDescriptions.ExtractConstantAsync(document, text, arguments, token),

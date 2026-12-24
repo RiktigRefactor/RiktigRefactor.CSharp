@@ -40,6 +40,7 @@ public record ReplaceDuplicateMethodCase(string CaseDirectory, string? RefusalCo
                 TestWorkspace.FindDocument(solution, cursors.Duplicate.File),
                 cursors.Duplicate.Start,
                 WidenAccessibility,
+                experimental: true,
                 AllowCallerInfoChanges,
                 TestContext.Current.CancellationToken),
             (solution, cursors) => NaiveReplaceDuplicateMethod.ReplaceAsync(solution, cursors, WidenAccessibility),

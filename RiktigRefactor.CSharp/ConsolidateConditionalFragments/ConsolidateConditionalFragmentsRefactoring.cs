@@ -13,13 +13,16 @@ public static class ConsolidateConditionalFragmentsRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => ConsolidateInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Consolidate Duplicate Conditional Fragments", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => ConsolidateInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> ConsolidateInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

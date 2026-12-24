@@ -16,13 +16,16 @@ public static class SplitAndConditionRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => SplitInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Split And-Condition", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => SplitInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> SplitInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

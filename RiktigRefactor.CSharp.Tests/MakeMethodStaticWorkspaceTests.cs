@@ -15,7 +15,7 @@ public class MakeMethodStaticWorkspaceTests
     {
         var (solution, document, position) = await CalledFromAsync("new Order().Tax(8)");
 
-        var result = await MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position, cancellationToken: TestContext.Current.CancellationToken);
+        var result = await MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position, experimental: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefusalCodes.ImplicitReference, Assert.Single(result.Reasons).Code);
     }
@@ -37,7 +37,7 @@ public class MakeMethodStaticWorkspaceTests
     {
         var (solution, document, position) = await CalledFromAsync("nameof(Order.Tax)");
 
-        var result = await MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position, cancellationToken: TestContext.Current.CancellationToken);
+        var result = await MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position, experimental: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefactoringStatus.Success, result.Status);
     }

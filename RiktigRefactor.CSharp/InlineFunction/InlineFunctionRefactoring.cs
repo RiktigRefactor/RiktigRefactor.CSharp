@@ -32,9 +32,15 @@ public static class InlineFunctionRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Inline Function", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;

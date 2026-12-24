@@ -28,7 +28,7 @@ public class IfStatementFuzzTests
     /// <summary>Programs of the corpus with a `bool` that is neither 0 nor 1, a pointer kept after its `fixed` statement, or a string whose characters are overwritten, which are documented limitations.</summary>
     static readonly string[] ProgramsWithValuesTheLanguageDoesNotAllow = ["bool-denormal", "alias-out-pointer2", "alias-pointer", "mut-string-content"];
 
-    static readonly Dictionary<string, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>>> RefactoringsOfIfs = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>>> RefactoringsOfIfs = new(StringComparer.Ordinal)
     {
         ["split-and-condition"] = SplitAndConditionRefactoring.SplitAsync,
         ["join-nested-ifs"] = JoinNestedIfsRefactoring.JoinAsync,
@@ -86,7 +86,7 @@ public class IfStatementFuzzTests
         foreach (var (refactoring, refactor, position) in attempts)
         {
             var where = $"{refactoring} at {name}:{root.SyntaxTree.GetLineSpan(new(position, 0)).StartLinePosition.Line + 1}";
-            var result = await refactor(solution, document, position, false, TestContext.Current.CancellationToken);
+            var result = await refactor(solution, document, position, true, false, TestContext.Current.CancellationToken);
             if (result.Status != RefactoringStatus.Success)
             {
                 problems.AddRange(result.Reasons.Where(reason => reason.Code == RefusalCodes.InternalVerificationFailed).Select(reason => $"{where}\n{reason.Message}"));
@@ -102,12 +102,12 @@ public class IfStatementFuzzTests
         }
     }
 
-    static IEnumerable<(string Name, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> Refactor, int Position)> Attempts(SyntaxNode root)
+    static IEnumerable<(string Name, Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>> Refactor, int Position)> Attempts(SyntaxNode root)
         => root.DescendantNodes().OfType<IfStatementSyntax>()
             .SelectMany(ifStatement => RefactoringsOfIfs.Select(refactoring => (refactoring.Key, refactoring.Value, ifStatement.SpanStart)))
             .Concat(root.DescendantNodes().OfType<StatementSyntax>()
                 .Where(IsAfterIf)
-                .Select(statement => ("move-statement-into-branches", new Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>>(MoveStatementIntoBranchesRefactoring.MoveAsync), statement.SpanStart)));
+                .Select(statement => ("move-statement-into-branches", new Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>>(MoveStatementIntoBranchesRefactoring.MoveAsync), statement.SpanStart)));
 
     static bool IsAfterIf(StatementSyntax statement)
         => statement.Parent?.ChildNodes().OfType<StatementSyntax>().TakeWhile(other => other != statement).LastOrDefault() is IfStatementSyntax;

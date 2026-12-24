@@ -18,13 +18,16 @@ public static class RemoveUnusedUsingRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => RemoveInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Remove Unused Using", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => RemoveInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> RemoveInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

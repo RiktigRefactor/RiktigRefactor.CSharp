@@ -20,13 +20,16 @@ public static class ReturnFromEachBranchRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => ReturnInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Return from Each Branch", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => ReturnInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> ReturnInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

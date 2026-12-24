@@ -35,6 +35,6 @@ public class IfStatementWorkspaceTests
         var files = otherFiles.Append((Name: programFile, Text: Program)).ToDictionary(file => file.Name, file => file.Text, StringComparer.Ordinal);
         var solution = TestWorkspace.CreateSolution(files);
         var position = Program.IndexOf("if (", StringComparison.Ordinal);
-        return SplitAndConditionRefactoring.SplitAsync(solution, TestWorkspace.FindDocument(solution, programFile), position, cancellationToken: TestContext.Current.CancellationToken);
+        return SplitAndConditionRefactoring.SplitAsync(solution, TestWorkspace.FindDocument(solution, programFile), position, experimental: true, cancellationToken: TestContext.Current.CancellationToken);
     }
 }

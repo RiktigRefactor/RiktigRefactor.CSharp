@@ -9,7 +9,7 @@ public static class ExtractVariableCommand
     public static Task<int> RunAsync(ExtractVariableArguments arguments, TextWriter standardOutput, TextWriter standardError, CancellationToken cancellationToken)
         => RefactoringCommand.RunAsync(
             new CommonArguments(arguments.Workspace, arguments.File, arguments.Apply, arguments.Json, arguments.Commit),
-            (document, text, token) => ExtractVariableRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, arguments.AllowCallerInfoChanges, token),
+            (document, text, token) => ExtractVariableRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, experimental: true, arguments.AllowCallerInfoChanges, token),
             (document, text, token) => CommitDescriptions.ExtractVariableAsync(document, text, arguments, token),
             standardOutput,
             standardError,

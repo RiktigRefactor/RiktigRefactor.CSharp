@@ -28,7 +28,7 @@ public record IntroduceGuardClauseCase(string CaseDirectory, string? RefusalCode
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => IntroduceGuardClauseRefactoring.IntroduceAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => IntroduceGuardClauseRefactoring.IntroduceAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveIntroduceGuardClause.IntroduceAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

@@ -15,7 +15,7 @@ public class ConvertToInstanceMethodWorkspaceTests
     {
         var (solution, document, position) = await CalledFromAsync("Pricing.Tax(new Order(), 8)");
 
-        var result = await ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", cancellationToken: TestContext.Current.CancellationToken);
+        var result = await ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", experimental: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefusalCodes.ImplicitReference, Assert.Single(result.Reasons).Code);
     }
@@ -37,7 +37,7 @@ public class ConvertToInstanceMethodWorkspaceTests
     {
         var (solution, document, position) = await CalledFromAsync("nameof(Pricing.Tax)");
 
-        var result = await ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", cancellationToken: TestContext.Current.CancellationToken);
+        var result = await ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", experimental: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefusalCodes.ImplicitReference, Assert.Single(result.Reasons).Code);
     }

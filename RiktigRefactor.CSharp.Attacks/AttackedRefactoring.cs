@@ -303,7 +303,7 @@ public record AttackedRefactoring(
         "the name of the new variable",
         "Added",
         "var count = 1; Console.WriteLine(/*[a*/count + 1/*]a*/);",
-        (solution, document, attack, cancellationToken) => ExtractVariableRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => ExtractVariableRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
 
     public static AttackedRefactoring InlineVariable { get; } = ForStatements(
         "InlineVariable",
@@ -323,7 +323,7 @@ public record AttackedRefactoring(
         "the name of the constant",
         "Added",
         "Console.WriteLine(/*[a*/1/*]a*/);",
-        (solution, document, attack, cancellationToken) => ExtractConstantRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => ExtractConstantRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, null, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
 
     public static AttackedRefactoring RemoveDeadAssignment { get; } = ForStatements(
         "RemoveDeadAssignment",
@@ -416,7 +416,7 @@ public record AttackedRefactoring(
             static int /*@a*/Sum(int x, int y) => x + y;
             static void Main() { Console.WriteLine(Sum(1, 2)); }
         """,
-        (solution, document, attack, cancellationToken) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, attack.Place.Start, attack.Argument.Split(':')[0].Split(','), attack.Argument.Split(':')[^1], null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, attack.Place.Start, attack.Argument.Split(':')[0].Split(','), attack.Argument.Split(':')[^1], null, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
 
     public static AttackedRefactoring MakeMethodStatic { get; } = ForMembers(
         "MakeMethodStatic",
@@ -430,7 +430,7 @@ public record AttackedRefactoring(
             int /*@a*/Twice() => 2 * this._x;
             static void Main() { Console.WriteLine(new P().Twice()); }
         """,
-        (solution, document, attack, cancellationToken) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, attack.Place.Start, null, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, attack.Place.Start, null, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
 
     public static AttackedRefactoring ConvertToInstanceMethod { get; } = ForMembers(
         "ConvertToInstanceMethod",
@@ -444,7 +444,7 @@ public record AttackedRefactoring(
             static int /*@a*/Twice(P p) => 2 * p._x;
             static void Main() { Console.WriteLine(Twice(new P())); }
         """,
-        (solution, document, attack, cancellationToken) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, attack.Place.Start, attack.Argument, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
 
     public static AttackedRefactoring ReorderParameters { get; } = ForMembers(
         "ReorderParameters",
@@ -457,7 +457,7 @@ public record AttackedRefactoring(
             static int /*@a*/Minus(int x, int y) => x - y;
             static void Main() { Console.WriteLine(Minus(1, 2)); }
         """,
-        (solution, document, attack, cancellationToken) => ReorderParametersRefactoring.ReorderAsync(solution, document, attack.Place.Start, attack.Argument.Split(','), attack.Has(AllowEvaluationOrderChanges), attack.Has(AllowCallerInfoChanges), cancellationToken),
+        (solution, document, attack, cancellationToken) => ReorderParametersRefactoring.ReorderAsync(solution, document, attack.Place.Start, attack.Argument.Split(','), attack.Has(AllowEvaluationOrderChanges), experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken),
         AllowEvaluationOrderChanges);
 
     public static AttackedRefactoring ReplaceDuplicateMethod { get; } = ForMembers(
@@ -479,6 +479,7 @@ public record AttackedRefactoring(
             document,
             attack.Place.Start,
             attack.Has(WidenAccessibility),
+            experimental: true,
             attack.Has(AllowCallerInfoChanges),
             cancellationToken),
         WidenAccessibility);
@@ -511,8 +512,8 @@ public record AttackedRefactoring(
     ];
 
     static Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> AtCursor(
-        Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactorAsync)
-        => (solution, document, attack, cancellationToken) => refactorAsync(solution, document, attack.Place.Start, attack.Has(AllowCallerInfoChanges), cancellationToken);
+        Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>> refactorAsync)
+        => (solution, document, attack, cancellationToken) => refactorAsync(solution, document, attack.Place.Start, true, attack.Has(AllowCallerInfoChanges), cancellationToken);
 
     static TextSpan SelectionOf(Attack attack) => TextSpan.FromBounds(attack.Place.Start, attack.Place.End);
 

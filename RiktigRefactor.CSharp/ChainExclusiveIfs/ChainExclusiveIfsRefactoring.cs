@@ -20,13 +20,16 @@ public static class ChainExclusiveIfsRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => ChainInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Chain Exclusive Ifs", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => ChainInOneProjectAsync(oneProject, copy, position, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> ChainInOneProjectAsync(Solution solution, DocumentId documentId, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

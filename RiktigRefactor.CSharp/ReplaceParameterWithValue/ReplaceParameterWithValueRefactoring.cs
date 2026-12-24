@@ -22,9 +22,15 @@ public static class ReplaceParameterWithValueRefactoring
         Solution solution,
         DocumentId documentId,
         int position,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Replace Parameter with Value", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));

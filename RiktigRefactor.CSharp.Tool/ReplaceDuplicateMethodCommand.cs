@@ -19,6 +19,7 @@ public static class ReplaceDuplicateMethodCommand
                     document.Id,
                     Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                     arguments.WidenAccessibility,
+                    experimental: true,
                     arguments.AllowCallerInfoChanges,
                     token).ConfigureAwait(false);
             },

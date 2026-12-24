@@ -14,6 +14,7 @@ public static class ReorderParametersCommand
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.Parameters,
                 arguments.AllowEvaluationOrderChanges,
+                experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
             (document, text, token) => CommitDescriptions.ReorderParametersAsync(document, text, arguments, token),

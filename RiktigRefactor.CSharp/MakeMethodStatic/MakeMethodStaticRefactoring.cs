@@ -22,9 +22,15 @@ public static class MakeMethodStaticRefactoring
         DocumentId documentId,
         int position,
         string? receiverName = null,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Make Method Static", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var (plan, refusal) = await MakeMethodStaticPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

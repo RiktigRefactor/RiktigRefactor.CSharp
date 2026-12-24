@@ -33,7 +33,7 @@ public record ConvertToInstanceMethodCase(string CaseDirectory, string? Receiver
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, documentId, selection.Start, receiver, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, documentId, selection.Start, receiver, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveConvertToInstanceMethod.MoveAsync(solution, documentId, selection.Start, receiver),
             CallerInfoWarnings ?? []);
     }

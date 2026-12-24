@@ -112,7 +112,7 @@ public class ReplaceDuplicateMethodWorkspaceTests
     {
         var (keepDocument, keepPosition) = await FindNameAsync(solution, keepDocumentName, keepName);
         var (duplicateDocument, duplicatePosition) = await FindNameAsync(solution, duplicateDocumentName, duplicateName);
-        return await ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, keepDocument, keepPosition, duplicateDocument, duplicatePosition, widenAccessibility, cancellationToken: TestContext.Current.CancellationToken);
+        return await ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, keepDocument, keepPosition, duplicateDocument, duplicatePosition, widenAccessibility, experimental: true, cancellationToken: TestContext.Current.CancellationToken);
     }
 
     static async Task<(DocumentId Document, int Position)> FindNameAsync(Solution solution, string documentName, string name)

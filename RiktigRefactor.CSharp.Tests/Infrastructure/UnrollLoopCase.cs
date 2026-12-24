@@ -28,7 +28,7 @@ public record UnrollLoopCase(string CaseDirectory, string? RefusalCode = null, b
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => UnrollLoopRefactoring.UnrollAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => UnrollLoopRefactoring.UnrollAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveUnrollLoop.UnrollAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

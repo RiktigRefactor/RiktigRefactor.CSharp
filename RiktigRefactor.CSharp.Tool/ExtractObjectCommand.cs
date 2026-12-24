@@ -15,6 +15,7 @@ public static class ExtractObjectCommand
                 arguments.Parameters,
                 arguments.TypeName,
                 arguments.ParameterName,
+                experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
             (document, text, token) => CommitDescriptions.ExtractObjectAsync(document, text, arguments, token),

@@ -13,6 +13,7 @@ public static class MakeMethodStaticCommand
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.ReceiverName,
+                experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
             (document, text, token) => CommitDescriptions.MakeMethodStaticAsync(document, text, arguments, token),

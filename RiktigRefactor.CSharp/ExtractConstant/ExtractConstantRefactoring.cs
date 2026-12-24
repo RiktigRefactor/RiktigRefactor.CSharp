@@ -23,13 +23,16 @@ public static class ExtractConstantRefactoring
         TextSpan selectedSpan,
         string name,
         IReadOnlyList<TextSpan>? additionalOccurrences = null,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
-        => EveryProject.RefactorAsync(
-            solution,
-            documentId,
-            (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, name, additionalOccurrences, allowCallerInfoChanges, cancellationToken),
-            cancellationToken);
+        => ExperimentalRefactorings.FindRefusal("Extract Constant", experimental) is { } refusal
+            ? Task.FromResult(refusal)
+            : EveryProject.RefactorAsync(
+                solution,
+                documentId,
+                (oneProject, copy) => ExtractInOneProjectAsync(oneProject, copy, selectedSpan, name, additionalOccurrences, allowCallerInfoChanges, cancellationToken),
+                cancellationToken);
 
     static async Task<RefactoringResult> ExtractInOneProjectAsync(Solution solution, DocumentId documentId, TextSpan selectedSpan, string name, IReadOnlyList<TextSpan>? additionalOccurrences, bool allowCallerInfoChanges, CancellationToken cancellationToken)
     {

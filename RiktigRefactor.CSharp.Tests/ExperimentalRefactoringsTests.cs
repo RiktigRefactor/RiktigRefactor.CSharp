@@ -1,5 +1,8 @@
 ﻿using System.Diagnostics;
+using System.Reflection;
 using System.Text.Json;
+using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -8,6 +11,8 @@ namespace RiktigRefactor.CSharp.Tests;
 public class ExperimentalRefactoringsTests
 {
     static readonly string[] CommandsThatRunWithoutTheOption = ["skill", "install", "report-issue", "doctor", "rename", "extract-iife", "extract-method", "move-static-member"];
+
+    static readonly string[] ProvenRefactorings = ["RenameRefactoring", "ExtractIifeRefactoring", "ExtractMethodRefactoring", "MoveStaticMemberRefactoring"];
 
     [Fact]
     public async Task EveryCommandButTheProvenOnesNeedsTheOption()
@@ -55,6 +60,36 @@ public class ExperimentalRefactoringsTests
 
         Assert.Equal(RefactoringCommand.ExitError, exitCode);
         Assert.Contains("Missing.csproj", error);
+    }
+
+    /// <summary>The check is in the library, so that an interface that forgets it can't run one of these.</summary>
+    [Fact]
+    public async Task EveryExperimentalRefactoringInTheLibraryRefusesWithoutTheOption()
+    {
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = "class Program { static void Main() { } }" });
+        var document = solution.Projects.Single().DocumentIds[0];
+        var refactorings = typeof(RefactoringResult).Assembly.GetTypes()
+            .Where(type => type.Name.EndsWith("Refactoring", StringComparison.Ordinal) && !ProvenRefactorings.Contains(type.Name))
+            .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
+            .Where(method => method.ReturnType == typeof(Task<RefactoringResult>))
+            .ToList();
+
+        Assert.Equal(20, refactorings.Count);
+        foreach (var refactoring in refactorings)
+        {
+            object?[] arguments = [.. refactoring.GetParameters().Select(parameter => parameter switch
+            {
+                { HasDefaultValue: true } => parameter.ParameterType.IsValueType && parameter.DefaultValue is null ? Activator.CreateInstance(parameter.ParameterType) : parameter.DefaultValue,
+                _ when parameter.ParameterType == typeof(Solution) => solution,
+                _ when parameter.ParameterType == typeof(DocumentId) => document,
+                _ when parameter.ParameterType == typeof(string) => "name",
+                _ when parameter.ParameterType == typeof(IReadOnlyList<string>) => Array.Empty<string>(),
+                _ => Activator.CreateInstance(parameter.ParameterType),
+            })];
+            var result = await (Task<RefactoringResult>)refactoring.Invoke(null, arguments)!;
+
+            Assert.True(result.Reasons is [{ Code: RefusalCodes.ExperimentalRefactoring }], $"{refactoring.DeclaringType!.Name} ran without the option.");
+        }
     }
 
     internal static async Task<(int ExitCode, string Output, string Error)> RunToolAsync(params string[] arguments)

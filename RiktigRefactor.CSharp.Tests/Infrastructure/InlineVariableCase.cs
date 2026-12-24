@@ -28,7 +28,7 @@ public record InlineVariableCase(string CaseDirectory, string? RefusalCode = nul
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => InlineVariableRefactoring.InlineAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => InlineVariableRefactoring.InlineAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveInlineVariable.InlineAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

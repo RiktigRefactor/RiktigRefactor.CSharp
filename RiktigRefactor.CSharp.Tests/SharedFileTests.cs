@@ -38,7 +38,7 @@ public class SharedFileTests
         ["extract-variable"] = (ExtractVariableAsync, "Log(/*|*/n + 1);", "var number = n + 1;\nLog(number);"),
     };
 
-    delegate Task<RefactoringResult> Refactor(Solution solution, DocumentId document, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken);
+    delegate Task<RefactoringResult> Refactor(Solution solution, DocumentId document, int position, bool experimental, bool allowCallerInfoChanges, CancellationToken cancellationToken);
 
     public static TheoryData<string> Refactorings { get; } = [.. Changes.Keys];
 
@@ -75,7 +75,7 @@ public class SharedFileTests
         var text = ProgramWith("Log(12);");
         var solution = TwoProjects(text, string.Empty, string.Empty);
 
-        var result = await ExtractConstantRefactoring.ExtractAsync(solution, SharedFileIn(solution, "First"), new TextSpan(text.IndexOf("12", StringComparison.Ordinal), 2), "Dozen", cancellationToken: TestContext.Current.CancellationToken);
+        var result = await ExtractConstantRefactoring.ExtractAsync(solution, SharedFileIn(solution, "First"), new TextSpan(text.IndexOf("12", StringComparison.Ordinal), 2), "Dozen", experimental: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefactoringStatus.Success, result.Status);
         Assert.All(await TextsOfSharedFileAsync(result), changed => Assert.Contains("Log(Dozen);", changed, StringComparison.Ordinal));
@@ -111,14 +111,14 @@ public class SharedFileTests
 
     static string ProgramWith(string statements) => $"static class Program\n{{\nstatic void Log(int number) {{ }}\nstatic void Run(bool a, bool b, int n)\n{{\n{statements}\n}}\n}}\n";
 
-    static Task<RefactoringResult> ExtractVariableAsync(Solution solution, DocumentId document, int position, bool allowCallerInfoChanges, CancellationToken cancellationToken)
-        => ExtractVariableRefactoring.ExtractAsync(solution, document, new TextSpan(position, "n + 1".Length), "number", allowCallerInfoChanges, cancellationToken);
+    static Task<RefactoringResult> ExtractVariableAsync(Solution solution, DocumentId document, int position, bool experimental, bool allowCallerInfoChanges, CancellationToken cancellationToken)
+        => ExtractVariableRefactoring.ExtractAsync(solution, document, new TextSpan(position, "n + 1".Length), "number", experimental, allowCallerInfoChanges, cancellationToken);
 
     static async Task<RefactoringResult> RefactorAsync(Refactor refactor, string program, string firstProject, string secondProject, string projectOfCursor = "First", bool allowCallerInfoChanges = false)
     {
         var position = program.IndexOf("/*|*/", StringComparison.Ordinal);
         var solution = TwoProjects(program.Remove(position, "/*|*/".Length), firstProject, secondProject);
-        return await refactor(solution, SharedFileIn(solution, projectOfCursor), position, allowCallerInfoChanges, TestContext.Current.CancellationToken);
+        return await refactor(solution, SharedFileIn(solution, projectOfCursor), position, true, allowCallerInfoChanges, TestContext.Current.CancellationToken);
     }
 
     static Solution TwoProjects(string sharedText, string firstProject, string secondProject)

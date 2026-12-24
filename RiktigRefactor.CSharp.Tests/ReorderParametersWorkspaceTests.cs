@@ -74,6 +74,6 @@ public class ReorderParametersWorkspaceTests
     {
         var document = solution.Projects.First().Documents.First(document => document.Name is "Program.cs" or "Shared.cs");
         var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
-        return await ReorderParametersRefactoring.ReorderAsync(solution, document.Id, text.IndexOf("Minus(", StringComparison.Ordinal), ["right", "left"], cancellationToken: TestContext.Current.CancellationToken);
+        return await ReorderParametersRefactoring.ReorderAsync(solution, document.Id, text.IndexOf("Minus(", StringComparison.Ordinal), ["right", "left"], experimental: true, cancellationToken: TestContext.Current.CancellationToken);
     }
 }

@@ -40,7 +40,7 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
 
         var solution = TestWorkspace.CreateSolution(inputFiles);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        var result = await ExtractVariableRefactoring.ExtractAsync(solution, documentId, span, NewName, AllowCallerInfoChanges, TestContext.Current.CancellationToken);
+        var result = await ExtractVariableRefactoring.ExtractAsync(solution, documentId, span, NewName, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken);
 
         if (RefusalCode is { } expectedCode)
         {

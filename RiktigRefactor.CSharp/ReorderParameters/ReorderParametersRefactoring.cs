@@ -25,9 +25,15 @@ public static class ReorderParametersRefactoring
         int position,
         IReadOnlyList<string> parameterNames,
         bool allowEvaluationOrderChanges = false,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Reorder Parameters", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var cursor = Ranges.FromSpan(document.FilePath ?? document.Name, text, new TextSpan(position, 0));

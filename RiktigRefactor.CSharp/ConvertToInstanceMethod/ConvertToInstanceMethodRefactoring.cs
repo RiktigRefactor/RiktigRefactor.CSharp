@@ -26,9 +26,15 @@ public static class ConvertToInstanceMethodRefactoring
         DocumentId documentId,
         int position,
         string receiverName,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Convert Static Method to Instance Method", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var (plan, refusal) = await ConvertToInstanceMethodPlanner.PlanAsync(solution, documentId, position, receiverName, checkPreconditions: true, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

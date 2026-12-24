@@ -28,7 +28,7 @@ public record RemoveDeadAssignmentCase(string CaseDirectory, string? RefusalCode
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => RemoveDeadAssignmentRefactoring.RemoveAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => RemoveDeadAssignmentRefactoring.RemoveAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveRemoveDeadAssignment.RemoveAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

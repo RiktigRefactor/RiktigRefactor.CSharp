@@ -290,7 +290,7 @@ extractConstantCommand.SetAction((parseResult, cancellationToken) => ExtractCons
 CommitRequest CommitRequestOf(ParseResult parseResult)
     => parseResult.GetValue(commitOption) ? CommitRequest.Commit : parseResult.GetValue(commitMessageOption) ? CommitRequest.MessageOnly : CommitRequest.None;
 
-Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor, Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> describe)
+Command CursorCommandOf(string name, string description, Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>> refactor, Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> describe)
 {
     var command = new Command(name, description + " Exits 0 on success, 1 when refused, 2 on error.")
     {
@@ -465,7 +465,7 @@ var rootCommand = new RootCommand("Behavior-preserving C# refactorings.") { rena
 List<Command> provenCommands = [renameCommand, extractIifeCommand, extractMethodCommand, moveStaticMemberCommand];
 foreach (var command in rootCommand.Subcommands.Except(provenCommands))
 {
-    ExperimentalRefactorings.RequireOption(command, jsonOption, Console.Out, Console.Error);
+    ExperimentalOption.Require(command, jsonOption, Console.Out, Console.Error);
 }
 
 var doctorWorkspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to check. Without it, the workspace and git checks are skipped." };

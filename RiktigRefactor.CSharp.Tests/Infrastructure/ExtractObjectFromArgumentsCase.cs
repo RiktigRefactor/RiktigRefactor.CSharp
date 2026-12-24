@@ -32,7 +32,7 @@ public record ExtractObjectFromArgumentsCase(string CaseDirectory, IReadOnlyList
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, documentId, selection.Start, ParameterNames, TypeName, NewParameterName, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, documentId, selection.Start, ParameterNames, TypeName, NewParameterName, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveExtractObjectFromArguments.ExtractAsync(solution, documentId, selection.Start, ParameterNames, TypeName, NewParameterName),
             CallerInfoWarnings ?? []);
 }

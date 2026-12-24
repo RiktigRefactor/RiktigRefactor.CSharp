@@ -169,7 +169,7 @@ public class OtherConfigurationsTests
         => RefactorAsync(SplitAndConditionRefactoring.SplitAsync, text, "if (a && b)", definedSymbols);
 
     static Task<RefactoringResult> RefactorAsync(
-        Func<Solution, DocumentId, int, bool, CancellationToken, Task<RefactoringResult>> refactor,
+        Func<Solution, DocumentId, int, bool, bool, CancellationToken, Task<RefactoringResult>> refactor,
         string text,
         string codeAtCursor,
         params string[] definedSymbols)
@@ -177,6 +177,6 @@ public class OtherConfigurationsTests
         var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = text });
         var project = solution.Projects.Single();
         solution = solution.WithProjectParseOptions(project.Id, ((CSharpParseOptions)project.ParseOptions!).WithPreprocessorSymbols(definedSymbols));
-        return refactor(solution, project.DocumentIds.Single(), text.IndexOf(codeAtCursor, StringComparison.Ordinal), false, TestContext.Current.CancellationToken);
+        return refactor(solution, project.DocumentIds.Single(), text.IndexOf(codeAtCursor, StringComparison.Ordinal), true, false, TestContext.Current.CancellationToken);
     }
 }

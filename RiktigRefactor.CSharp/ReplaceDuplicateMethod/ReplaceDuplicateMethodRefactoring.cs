@@ -26,9 +26,15 @@ public static class ReplaceDuplicateMethodRefactoring
         DocumentId duplicateDocumentId,
         int duplicatePosition,
         bool widenAccessibility = false,
+        bool experimental = false,
         bool allowCallerInfoChanges = false,
         CancellationToken cancellationToken = default)
     {
+        if (ExperimentalRefactorings.FindRefusal("Replace Duplicate Method with Call", experimental) is { } notAllowed)
+        {
+            return notAllowed;
+        }
+
         var (plan, refusal) = await ReplaceDuplicateMethodPlanner.PlanAsync(solution, keepDocumentId, keepPosition, duplicateDocumentId, duplicatePosition, checkPreconditions: true, widenAccessibility, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)
         {

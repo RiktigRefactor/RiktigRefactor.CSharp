@@ -58,7 +58,7 @@ public record ReorderParametersCase(string CaseDirectory, string? RefusalCode = 
             Projects,
             RefusalCode,
             NaiveMustFail,
-            async (solution, documentId, selection) => result = await ReorderParametersRefactoring.ReorderAsync(solution, documentId, selection.Start, ParameterNames, AllowEvaluationOrderChanges, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            async (solution, documentId, selection) => result = await ReorderParametersRefactoring.ReorderAsync(solution, documentId, selection.Start, ParameterNames, AllowEvaluationOrderChanges, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveReorderParameters.ReorderAsync(solution, documentId, selection.Start, ParameterNames),
             CallerInfoWarnings,
             RefusedPlaces);

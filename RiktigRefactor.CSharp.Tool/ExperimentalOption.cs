@@ -4,16 +4,16 @@ using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tool;
 
-/// <summary>Keeps refactorings that don't meet the specification's bar from running unless the caller accepts that they may change behavior.</summary>
-public static class ExperimentalRefactorings
+/// <summary>The option without which a command that runs an experimental refactoring refuses, before it looks at the workspace.</summary>
+public static class ExperimentalOption
 {
-    public const string OptionName = "--experimental";
+    public const string Name = "--experimental";
 
     /// <summary>Makes <paramref name="command"/> refuse unless it is given <c>--experimental</c>.</summary>
-    public static void RequireOption(Command command, Option<bool> jsonOption, TextWriter standardOutput, TextWriter standardError)
+    public static void Require(Command command, Option<bool> jsonOption, TextWriter standardOutput, TextWriter standardError)
     {
         var run = (AsynchronousCommandLineAction)command.Action!;
-        var experimentalOption = new Option<bool>(OptionName) { Description = "Run this experimental refactoring, which may change behavior." };
+        var experimentalOption = new Option<bool>(Name) { Description = "Run this experimental refactoring, which may change behavior." };
         command.Options.Add(experimentalOption);
         command.Description = "Experimental, needs --experimental. " + command.Description;
         command.SetAction((parseResult, cancellationToken) => parseResult.GetValue(experimentalOption)
@@ -23,10 +23,7 @@ public static class ExperimentalRefactorings
 
     static async Task<int> RefuseAsync(string name, bool json, TextWriter standardOutput, TextWriter standardError)
     {
-        var refusal = RefactoringResult.Refuse(
-            RefusalCodes.ExperimentalRefactoring,
-            $"`{name}` is experimental: it has not been shown to keep behavior in every case it accepts.",
-            suggestion: $"Pass `{OptionName}` to run it anyway, and review the change.");
+        var refusal = ExperimentalRefactorings.FindRefusal(name, isAllowed: false, Name)!;
         await RefactoringCommand.WriteRefusalAsync(refusal, json, standardOutput, standardError).ConfigureAwait(false);
         return RefactoringCommand.ExitRefused;
     }

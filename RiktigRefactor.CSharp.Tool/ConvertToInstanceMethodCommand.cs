@@ -13,6 +13,7 @@ public static class ConvertToInstanceMethodCommand
                 document.Id,
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.Receiver,
+                experimental: true,
                 arguments.AllowCallerInfoChanges,
                 token),
             (document, text, token) => CommitDescriptions.ConvertToInstanceMethodAsync(document, text, arguments, token),

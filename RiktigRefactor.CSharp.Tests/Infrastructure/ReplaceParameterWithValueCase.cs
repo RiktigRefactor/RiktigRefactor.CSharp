@@ -30,7 +30,7 @@ public record ReplaceParameterWithValueCase(string CaseDirectory, string? Refusa
             Projects,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveReplaceParameterWithValue.ReplaceAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

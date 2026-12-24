@@ -28,7 +28,7 @@ public record RemoveUnusedUsingCase(string CaseDirectory, string? RefusalCode = 
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => RemoveUnusedUsingRefactoring.RemoveAsync(solution, documentId, selection.Start, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => RemoveUnusedUsingRefactoring.RemoveAsync(solution, documentId, selection.Start, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveRemoveUnusedUsing.RemoveAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
 }

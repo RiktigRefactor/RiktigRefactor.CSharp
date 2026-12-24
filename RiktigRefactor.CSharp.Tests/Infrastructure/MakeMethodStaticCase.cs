@@ -31,7 +31,7 @@ public record MakeMethodStaticCase(string CaseDirectory, string? ReceiverName = 
             null,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, documentId, selection.Start, ReceiverName, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            (solution, documentId, selection) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, documentId, selection.Start, ReceiverName, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveMakeMethodStatic.MakeStaticAsync(solution, documentId, selection.Start, ReceiverName),
             CallerInfoWarnings ?? []);
 }

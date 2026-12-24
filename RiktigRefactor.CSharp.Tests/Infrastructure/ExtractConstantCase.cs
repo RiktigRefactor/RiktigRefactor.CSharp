@@ -42,6 +42,7 @@ public record ExtractConstantCase(string CaseDirectory, string ConstantName, str
                 TextSpan.FromBounds(markers.Selected.Start, markers.Selected.End),
                 ConstantName,
                 markers.Additional,
+                experimental: true,
                 AllowCallerInfoChanges,
                 TestContext.Current.CancellationToken),
             (solution, markers) => NaiveExtractConstant.ExtractAsync(
