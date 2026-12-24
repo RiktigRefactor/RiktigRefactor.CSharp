@@ -311,4 +311,13 @@ public class ReplaceParameterWithValueCaseTests
         => ReplaceParameterWithValueCase.InDirectory("refuse/not-ordinary-parameter-attribute")
             .ExpectRefusal("not-ordinary-parameter")
             .RunAsync();
+
+    // The attribute makes something else call the method, as those of a test framework do.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task AttributeThatMayCall()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/attribute-that-may-call")
+            .ExpectRefusal("unsupported-attribute-or-modifier")
+            .NaiveShouldFail()
+            .RunAsync();
 }

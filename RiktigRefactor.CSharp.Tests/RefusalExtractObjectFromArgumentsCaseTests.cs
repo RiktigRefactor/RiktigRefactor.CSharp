@@ -326,4 +326,13 @@ public class RefusalExtractObjectFromArgumentsCaseTests
             .ExpectRefusal("struct-mutation-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The attribute makes something else call the method, as those of a test framework do.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task AttributeThatMayCall()
+        => ExtractObjectFromArgumentsCase.InDirectory("refuse/attribute-that-may-call", "Input", "number")
+            .ExpectRefusal("unsupported-attribute-or-modifier")
+            .NaiveShouldFail()
+            .RunAsync();
 }

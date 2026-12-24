@@ -143,9 +143,9 @@ public static class ReplaceParameterWithValueRefactoring
             return new Problem(RefusalCodes.DynamicDispatch, "The method is virtual, abstract, an override, or implements an interface member, so not every call can be found.");
         }
 
-        if (MethodTargets.PatternNames.Contains(method.Name) || method.Name == "Main" || method.GetAttributes().Any(attribute => attribute.AttributeClass?.Name is "ModuleInitializerAttribute" or "UnmanagedCallersOnlyAttribute"))
+        if (MethodRoles.FindRole(method) is { } role)
         {
-            return new Problem(RefusalCodes.ImplicitReference, "The method has a name the compiler looks up by pattern, or the runtime calls it.");
+            return new Problem(role.Code, role.Message);
         }
 
         return null;

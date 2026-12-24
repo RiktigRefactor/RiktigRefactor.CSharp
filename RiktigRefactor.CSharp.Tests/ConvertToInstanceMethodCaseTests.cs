@@ -263,4 +263,14 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The attribute makes something else call the method, as those of a test framework do.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task AttributeThatMayCall()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/attribute-that-may-call")
+            .WithReceiver("program")
+            .ExpectRefusal("unsupported-attribute-or-modifier")
+            .NaiveShouldFail()
+            .RunAsync();
 }

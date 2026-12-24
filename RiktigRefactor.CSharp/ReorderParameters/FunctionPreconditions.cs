@@ -14,35 +14,6 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
     /// <summary>Methods that the compiler calls in a compiled <c>async</c> method, and that <see cref="MethodTargets.PatternNames"/> does not have.</summary>
     static readonly string[] AsyncBuilderMethods = ["AwaitOnCompleted", "AwaitUnsafeOnCompleted"];
 
-    /// <summary>
-    /// Attributes that say nothing about the position of a parameter.
-    /// Those that name a parameter do so by its name.
-    /// </summary>
-    static readonly HashSet<string> AllowedAttributes = new(StringComparer.Ordinal)
-    {
-        "System.ObsoleteAttribute",
-        "System.Diagnostics.DebuggerHiddenAttribute",
-        "System.Diagnostics.DebuggerNonUserCodeAttribute",
-        "System.Diagnostics.DebuggerStepThroughAttribute",
-        "System.Diagnostics.CodeAnalysis.AllowNullAttribute",
-        "System.Diagnostics.CodeAnalysis.DisallowNullAttribute",
-        "System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute",
-        "System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute",
-        "System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute",
-        "System.Diagnostics.CodeAnalysis.MaybeNullAttribute",
-        "System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute",
-        "System.Diagnostics.CodeAnalysis.NotNullAttribute",
-        "System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute",
-        "System.Diagnostics.CodeAnalysis.NotNullWhenAttribute",
-        "System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute",
-        "System.Diagnostics.Contracts.PureAttribute",
-        "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute",
-        "System.Runtime.CompilerServices.CallerFilePathAttribute",
-        "System.Runtime.CompilerServices.CallerLineNumberAttribute",
-        "System.Runtime.CompilerServices.CallerMemberNameAttribute",
-        "System.Runtime.CompilerServices.MethodImplAttribute",
-    };
-
     /// <summary>Attributes whose strings are text for people, so a function's name in one is a word, and nothing looks the function up by it.</summary>
     static readonly HashSet<string> AttributesWithText = new(StringComparer.Ordinal)
     {
@@ -71,7 +42,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
         => FindUnsupportedFunction()
             ?? await FindDispatchAsync().ConfigureAwait(false)
             ?? FindImplicitUse()
-            ?? FindUnknownAttribute()
+            ?? MethodRoles.FindUnknownAttribute(function, [])
             ?? await FindInputErrorsAsync().ConfigureAwait(false)
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [function.Name], cancellationToken).ConfigureAwait(false)
@@ -112,19 +83,6 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
             || (!isCalledOnlyByName && MethodTargets.PatternNames.Contains(function.Name))
             ? Refuse(RefusalCodes.ImplicitReference, "The compiler or the runtime may call the function without a call in the code, because of its name or its type.")
             : null;
-    }
-
-    RefusalReason? FindUnknownAttribute()
-    {
-        var attributes = function.GetAttributes().Concat(function.GetReturnTypeAttributes()).Concat(function.Parameters.SelectMany(parameter => parameter.GetAttributes()));
-        var unknown = attributes.FirstOrDefault(attribute => attribute.AttributeClass is not { } type || !type.DeclaringSyntaxReferences.IsEmpty || !AllowedAttributes.Contains(type.ToDisplayString()));
-        return unknown is null
-            ? null
-            : new RefusalReason(
-                RefusalCodes.UnsupportedAttributeOrModifier,
-                $"`[{unknown.AttributeClass?.Name}]` on the function or a parameter is not known to be independent of the order of the parameters.",
-                unknown.ApplicationSyntaxReference is { } syntax ? Ranges.FromSpan(syntax.SyntaxTree, syntax.Span) : null,
-                null);
     }
 
     /// <summary>A call in code that does not compile may bind to nothing, so it would be missed.</summary>

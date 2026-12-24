@@ -135,7 +135,7 @@ public class ReplaceDuplicateMethodPlanner
             ?? FindMismatchedKinds()
             ?? await FindDynamicDispatchAsync(Duplicate).ConfigureAwait(false)
             ?? await FindDynamicDispatchAsync(Keep).ConfigureAwait(false)
-            ?? FindImplicitCalls()
+            ?? MethodRoles.FindRole(Duplicate)
             ?? FindPreprocessorDirective(this._duplicate)
             ?? FindPreprocessorDirective(this._keep)
             ?? await MemberLookups.FindAsync(this._solution, Duplicate, this._cancellationToken).ConfigureAwait(false)
@@ -186,20 +186,6 @@ public class ReplaceDuplicateMethodPlanner
             || await MethodTargets.ImplementsInterfaceMemberAsync(this._solution, method, this._cancellationToken).ConfigureAwait(false);
         return takesPartInDispatch
             ? Refuse(RefusalCodes.DynamicDispatch, $"`{method.Name}` is virtual, abstract, an override, or implements an interface member.", method.Locations[0], null)
-            : null;
-    }
-
-    RefusalReason? FindImplicitCalls()
-    {
-        if (MethodTargets.PatternNames.Contains(Duplicate.Name))
-        {
-            return Refuse(RefusalCodes.ImplicitReference, $"`{Duplicate.Name}` is a name the compiler looks up by pattern, so code can call it without naming it.", Duplicate.Locations[0], null);
-        }
-
-        var isCalledByRuntime = Duplicate.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString()
-            is "System.Runtime.CompilerServices.ModuleInitializerAttribute" or "System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute");
-        return isCalledByRuntime
-            ? Refuse(RefusalCodes.ImplicitReference, $"`{Duplicate.Name}` is called by the runtime.", Duplicate.Locations[0], null)
             : null;
     }
 

@@ -145,9 +145,9 @@ public static class ExtractObjectFromArgumentsRefactoring
             return new Problem(RefusalCodes.DynamicDispatch, "The method is virtual, abstract, an override, or implements an interface member, so the hierarchy would have to change together.");
         }
 
-        if (MethodTargets.PatternNames.Contains(method.Name) || method.Name == "Main")
+        if (MethodRoles.FindRole(method) is { } role)
         {
-            return new Problem(RefusalCodes.ImplicitReference, "The method has a name the compiler looks up by pattern, or the runtime calls.");
+            return new Problem(role.Code, role.Message);
         }
 
         if (method.DeclaringSyntaxReferences[0].GetSyntax(cancellationToken) is not MethodDeclarationSyntax { Parent: TypeDeclarationSyntax and not InterfaceDeclarationSyntax })

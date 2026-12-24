@@ -125,9 +125,9 @@ public class MakeMethodStaticPlanner
             return Refuse(RefusalCodes.DynamicDispatch, $"`{method.Name}` takes part in dynamic dispatch (virtual, abstract, override, or an interface implementation), and a static method can't.", method.Locations[0], null);
         }
 
-        if (MethodTargets.PatternNames.Contains(method.Name))
+        if (MethodRoles.FindRole(method) is { } role)
         {
-            return Refuse(RefusalCodes.ImplicitReference, $"`{method.Name}` is a name the compiler or runtime can look up implicitly, so making it static could change code that does not name it.", method.Locations[0], null);
+            return role;
         }
 
         var model = (await this._solution.GetDocument(this._declarationDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;

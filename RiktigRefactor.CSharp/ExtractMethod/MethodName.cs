@@ -13,17 +13,7 @@ namespace RiktigRefactor.CSharp.ExtractMethod;
 /// </summary>
 public static class MethodName
 {
-    /// <summary>Names that the compiler, the runtime or a common framework looks up without the code naming them, beyond <see cref="MethodTargets.PatternNames"/>.</summary>
-    static readonly HashSet<string> ConventionNames = new(StringComparer.Ordinal)
-    {
-        "Main", "Configure", "ConfigureServices", "ConfigureContainer", "InvokeAsync", "Clone", "CompareTo", "InitializeComponent",
-        "SetResult", "SetException", "SetStateMachine", "Start", "AwaitOnCompleted", "AwaitUnsafeOnCompleted", "Task",
-    };
-
     static readonly string[] ConventionPrefixes = ["get_", "set_", "add_", "remove_", "op_", "ShouldSerialize", "Reset"];
-
-    /// <summary>Game engines call methods of the types that derive from theirs by name, private ones too: `Awake`, `Update`, `OnEnable`, `_Ready` and many more.</summary>
-    static readonly string[] NamespacesOfEnginesThatCallByName = ["UnityEngine", "UnityEditor", "Godot"];
 
     /// <summary>Checks the name alone, before anything is known about where the method goes.</summary>
     public static RefusalReason? FindProblem(string name)
@@ -34,7 +24,7 @@ public static class MethodName
         }
 
         var hasConventionPrefix = ConventionPrefixes.Any(prefix => name.StartsWith(prefix, StringComparison.Ordinal) && name.Length > prefix.Length && !char.IsLower(name[prefix.Length]));
-        return MethodTargets.PatternNames.Contains(name) || ConventionNames.Contains(name) || hasConventionPrefix
+        return MethodTargets.PatternNames.Contains(name) || MethodRoles.ConventionNames.Contains(name) || hasConventionPrefix
             ? new RefusalReason(
                 RefusalCodes.ImplicitReference,
                 $"The compiler, the runtime or a framework may look for a method named `{name}` without the code naming it.",
@@ -45,7 +35,7 @@ public static class MethodName
 
     public static async Task<RefusalReason?> FindCollisionAsync(Solution solution, SemanticModel model, ExtractionPlan plan, MethodHome home, string name, CancellationToken cancellationToken)
     {
-        var engineType = BaseTypesAndInterfaces(home.Type).FirstOrDefault(type => NamespacesOfEnginesThatCallByName.Contains(RootNamespace(type), StringComparer.Ordinal));
+        var engineType = MethodRoles.FindEngineType(home.Type);
         if (engineType is not null)
         {
             return new RefusalReason(
@@ -75,17 +65,6 @@ public static class MethodName
         }
 
         return await NewNameLookups.FindAsync(solution, name, cancellationToken).ConfigureAwait(false);
-    }
-
-    static string RootNamespace(INamedTypeSymbol type)
-    {
-        var current = type.ContainingNamespace;
-        while (current is { IsGlobalNamespace: false, ContainingNamespace.IsGlobalNamespace: false })
-        {
-            current = current.ContainingNamespace;
-        }
-
-        return current?.Name ?? string.Empty;
     }
 
     static RefusalReason Collision(string name, string message, Location? location)

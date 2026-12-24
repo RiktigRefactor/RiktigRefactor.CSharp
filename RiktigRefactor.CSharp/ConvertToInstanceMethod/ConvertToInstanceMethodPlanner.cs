@@ -178,9 +178,14 @@ public class ConvertToInstanceMethodPlanner
     async Task<RefusalReason?> FindProblemAsync()
     {
         var location = this._method.Locations[0];
-        if (MethodTargets.PatternNames.Contains(this._method.Name))
+        if (MethodRoles.FindRole(this._method) is { } role)
         {
-            return Refuse(RefusalCodes.ImplicitReference, $"`{this._method.Name}` is a name the compiler or runtime can look up implicitly on `{this._receiverType.Name}`.", location, null);
+            return role;
+        }
+
+        if (MethodRoles.FindEngineType(this._receiverType) is { } engineType)
+        {
+            return Refuse(RefusalCodes.ImplicitReference, $"`{this._receiverType.Name}` derives from `{engineType.Name}`, whose engine calls methods it finds by name, and the tool does not know which names.", location, null);
         }
 
         if (await FindMemberWithSameNameInHierarchyAsync().ConfigureAwait(false) is { } existing)
