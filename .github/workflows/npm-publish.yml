@@ -1,6 +1,9 @@
 name: npm publish
 
-# Publishes riktig-cs to npm: a prerelease X.Y.Z-ci.N from MinVer as X.Y.Z-main.N under the "next" tag,
+# Every push to main builds the npm package, as a workflow artifact, and publishes nothing.
+# Publishing to npm takes a v*.*.* tag, or a run by hand: Actions > npm publish > Run workflow
+# (or: gh workflow run npm-publish.yml).
+# It publishes riktig-cs: a prerelease X.Y.Z-ci.N from MinVer as X.Y.Z-main.N under the "next" tag,
 # and a release (from a v*.*.* tag) under "latest".
 # This is a top-level workflow, not part of _publish.yml, because npm trusted publishing names one workflow file.
 # Publishing is skipped until the repository variable NPM_PUBLISH_ENABLED is true.
@@ -9,14 +12,16 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   npm:
-    if: vars.NPM_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
+    env:
+      PUBLISH: ${{ vars.NPM_PUBLISH_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag') }}
     permissions:
       contents: read
       id-token: write
@@ -36,8 +41,15 @@ jobs:
           esac
           npm version "$version" --no-git-tag-version
           echo "DIST_TAG=$dist_tag" >> "$GITHUB_ENV"
-      # Trusted publishing needs npm 11.5.1 or later.
-      - run: npm install --global npm@12
       # prepack publishes the tool into the package.
+      - run: mkdir -p artifacts/npm && npm pack --pack-destination artifacts/npm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm
+          path: artifacts/npm/*.tgz
+      # Trusted publishing needs npm 11.5.1 or later.
+      - if: env.PUBLISH == 'true'
+        run: npm install --global npm@12
       # Verbose, so a failed trusted-publishing token exchange says why.
-      - run: npm publish --tag "$DIST_TAG" --loglevel verbose
+      - if: env.PUBLISH == 'true'
+        run: npm publish --tag "$DIST_TAG" --loglevel verbose

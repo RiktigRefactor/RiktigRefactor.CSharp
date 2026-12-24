@@ -26,8 +26,16 @@ On Windows it needs the Visual C++ runtime; without it, the `jscpd` sensor fails
 
 ## Publishing
 
-Every push to `main` publishes a prerelease such as `0.1.1-ci.9`.
-To release, push a tag:
+Every push to `main` builds the NuGet and npm packages and uploads them as workflow artifacts, but publishes nothing.
+To publish a prerelease such as `0.1.1-ci.9`, run the workflows by hand:
+
+```shell
+gh workflow run prerelease.yml
+gh workflow run npm-publish.yml
+```
+
+The first publishes to nuget.org, and the second to npm, as `0.1.1-main.9`.
+To release to both, push a tag:
 
 ```shell
 git tag v0.2.0
@@ -35,7 +43,7 @@ git push origin v0.2.0
 ```
 
 [MinVer](https://github.com/adamralph/minver) computes the version from the tags.
-Both cases use `.github/workflows/_publish.yml`, which publishes to nuget.org.
+For nuget.org, both cases use `.github/workflows/_publish.yml`.
 
 Publishing uses [NuGet trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing), so there is no stored API key.
 It needs a trusted publishing policy on nuget.org, and a `NUGET_USER` repository variable naming the nuget.org profile that owns the policy.

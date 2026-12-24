@@ -1,12 +1,18 @@
 name: Prerelease
 
+# Every push to main builds the NuGet package, as a workflow artifact, and publishes nothing.
+# A prerelease is published by hand: Actions > Prerelease > Run workflow (or: gh workflow run prerelease.yml).
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  publish:
+  package:
     permissions:
       contents: read
       id-token: write
     uses: ./.github/workflows/_publish.yml
+    with:
+      publish: ${{ github.event_name == 'workflow_dispatch' }}

@@ -1,10 +1,17 @@
 name: Publish
 
+# Builds and tests the NuGet package and uploads it as a workflow artifact; pushes it to nuget.org only if asked.
+
 on:
   workflow_call:
+    inputs:
+      publish:
+        description: Whether to push the package to nuget.org
+        required: true
+        type: boolean
 
 jobs:
-  publish:
+  package:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,11 +24,17 @@ jobs:
       - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - run: ./build-and-test
       - run: dotnet pack RiktigRefactor.CSharp.Tool --output artifacts/packages
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nuget
+          path: artifacts/packages/*.nupkg
       - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        if: inputs.publish
         id: nuget-login
         with:
           user: ${{ vars.NUGET_USER }}
-      - run: >-
+      - if: inputs.publish
+        run: >-
           dotnet nuget push artifacts/packages/*.nupkg
           --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
