@@ -39,7 +39,10 @@ public class OperationDescriber(
     public static bool IsRoot(IOperation operation) => operation.Parent is null || operation.Syntax.IsKind(SyntaxKind.PrimaryConstructorBaseType);
 
     /// <summary>The operation and everything in it, in order, except the arguments the compiler fills in, whose caller information is compared elsewhere.</summary>
-    public static IEnumerable<IOperation> Flatten(IOperation operation)
+    public static IEnumerable<IOperation> Flatten(IOperation operation) => Flatten(operation, parent => parent.ChildOperations);
+
+    /// <param name="childrenOf">The operations directly in an operation, in the order to compare them.</param>
+    public static IEnumerable<IOperation> Flatten(IOperation operation, Func<IOperation, IEnumerable<IOperation>> childrenOf)
     {
         yield return operation;
         if (operation is IArgumentOperation { ArgumentKind: ArgumentKind.DefaultValue })
@@ -47,7 +50,7 @@ public class OperationDescriber(
             yield break;
         }
 
-        foreach (var descendant in operation.ChildOperations.SelectMany(Flatten))
+        foreach (var descendant in childrenOf(operation).SelectMany(child => Flatten(child, childrenOf)))
         {
             yield return descendant;
         }

@@ -46,7 +46,18 @@ public static class RewriteAndVerify
         bool allowCallerInfoChanges,
         FurtherChecks furtherChecks,
         CancellationToken cancellationToken)
-        => RunAsync(solution, edits, [], mayDisappear, [], new Dictionary<string, string>(), allowCallerInfoChanges, [], furtherChecks, cancellationToken);
+        => RunAsync(solution, edits, mayDisappear, new Dictionary<string, string>(), allowCallerInfoChanges, furtherChecks, cancellationToken);
+
+    /// <summary>For a change with checks of its own, which run after the shared ones, and with more specific codes for some compiler errors.</summary>
+    public static Task<RefactoringResult> RunAsync(
+        Solution solution,
+        IReadOnlyList<SourceEdit> edits,
+        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
+        IReadOnlyDictionary<string, string> refusalCodesForErrors,
+        bool allowCallerInfoChanges,
+        FurtherChecks furtherChecks,
+        CancellationToken cancellationToken)
+        => RunAsync(solution, edits, [], mayDisappear, [], refusalCodesForErrors, allowCallerInfoChanges, [], furtherChecks, cancellationToken);
 
     static async Task<RefusalReason?> FindUnnamedChangeAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
         => await DispatchVerifier.FindChangeAsync(rewrite.OldSolution, rewrite.NewSolution, rewrite.MapOld, cancellationToken).ConfigureAwait(false)

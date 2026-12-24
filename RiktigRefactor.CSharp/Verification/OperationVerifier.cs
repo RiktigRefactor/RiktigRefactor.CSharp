@@ -11,15 +11,34 @@ public static class OperationVerifier
 {
     /// <param name="map">Where an original token is now, by its start; null if it is gone.</param>
     /// <param name="compareStrings">False when constant strings may change by design.</param>
-    public static async Task<RefusalReason?> FindChangeAsync(
+    public static Task<RefusalReason?> FindChangeAsync(
         Solution oldSolution,
         Solution newSolution,
         Func<DocumentId, int, (DocumentId Document, int Start)?> map,
         bool compareStrings,
         CancellationToken cancellationToken)
+        => FindChangeAsync(
+            oldSolution,
+            newSolution,
+            map,
+            new OperationDescriber(oldSolution, map, compareStrings: compareStrings),
+            new OperationDescriber(newSolution, (document, start) => (document, start), compareStrings: compareStrings),
+            OperationDescriber.Flatten,
+            OperationDescriber.Flatten,
+            cancellationToken);
+
+    /// <summary>For a change that gives some operations other parts, or another order, which the describers and the ways to list the operations take away.</summary>
+    /// <param name="map">Where an original token is now, by its start; null if it is gone.</param>
+    public static async Task<RefusalReason?> FindChangeAsync(
+        Solution oldSolution,
+        Solution newSolution,
+        Func<DocumentId, int, (DocumentId Document, int Start)?> map,
+        OperationDescriber before,
+        OperationDescriber after,
+        Func<IOperation, IEnumerable<IOperation>> flattenOld,
+        Func<IOperation, IEnumerable<IOperation>> flattenNew,
+        CancellationToken cancellationToken)
     {
-        var before = new OperationDescriber(oldSolution, map, compareStrings: compareStrings);
-        var after = new OperationDescriber(newSolution, (document, start) => (document, start), compareStrings: compareStrings);
         foreach (var oldDocument in oldSolution.Projects.SelectMany(project => project.Documents))
         {
             var oldModel = (await oldDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
@@ -31,7 +50,7 @@ public static class OperationVerifier
                     return Changed(oldRoot);
                 }
 
-                if (FindFirstDifference(OperationDescriber.Flatten(oldRoot), OperationDescriber.Flatten(newRoot), before, after) is { } different)
+                if (FindFirstDifference(flattenOld(oldRoot), flattenNew(newRoot), before, after) is { } different)
                 {
                     return Changed(different);
                 }
