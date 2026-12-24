@@ -6,13 +6,17 @@ namespace RiktigRefactor.CSharp.Tool;
 /// <summary>Builds the commit message that the specification describes in commit-message-generation.md.</summary>
 public static class CommitMessages
 {
-    const string NotationPrefix = ". r ";
+    const string ProvenPrefix = ". r ";
+    const string PrefixWhenBehaviorMayChange = "! r ";
 
     /// <param name="relativeFile">The file that the command was given, relative to the workspace's directory, using <c>/</c>.</param>
-    public static CommitMessage Build(CommitDescription description, string relativeFile, int editedFileCount)
+    /// <param name="allowOptionsReliedOn">The <c>allow…</c> options, as the protocol spells them, without which the refactoring would have been refused.</param>
+    public static CommitMessage Build(CommitDescription description, string relativeFile, int editedFileCount, IReadOnlyList<string> allowOptionsReliedOn)
     {
-        var subject = NotationPrefix + description.Subject;
-        var body = $"Behavior-preserving {TitleOf(description.Name)} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
+        var isProven = allowOptionsReliedOn.Count == 0;
+        var subject = (isProven ? ProvenPrefix : PrefixWhenBehaviorMayChange) + description.Subject;
+        var summary = $"{TitleOf(description.Name)} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
+        var body = isProven ? $"Behavior-preserving {summary}" : $"{summary}\nBehavior may change: relied on {string.Join(", ", allowOptionsReliedOn)}.";
         var options = description.Options.Length == 0 ? string.Empty : $" {description.Options}";
         var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{options}\nRefactor-Tool: riktig-cs {Version()}";
         return new CommitMessage(subject, body, trailer);

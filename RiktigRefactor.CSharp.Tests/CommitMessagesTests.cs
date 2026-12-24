@@ -14,8 +14,17 @@ public class CommitMessagesTests
     [InlineData("extract-object-from-arguments", "Extract Object from Arguments")]
     public void TheBodyNamesTheRefactoringInTitleCase(string commandName, string title)
     {
-        var message = CommitMessages.Build(new CommitDescription(commandName, "Subject", "1:1", string.Empty), "Order.cs", 1);
+        var message = CommitMessages.Build(new CommitDescription(commandName, "Subject", "1:1", string.Empty), "Order.cs", 1, []);
 
         Assert.Equal($"Behavior-preserving {title} in 1 file.", message.Body);
+    }
+
+    [Fact]
+    public void AResultThatReliesOnAnAllowOptionSaysThatBehaviorMayChange()
+    {
+        var message = CommitMessages.Build(new CommitDescription("make-method-static", "Make Static `Order.Total`", "1:1", string.Empty), "Order.cs", 2, ["allowCallerInfoChanges"]);
+
+        Assert.Equal("! r Make Static `Order.Total`", message.Subject);
+        Assert.Equal("Make Method Static in 2 files.\nBehavior may change: relied on allowCallerInfoChanges.", message.Body);
     }
 }
