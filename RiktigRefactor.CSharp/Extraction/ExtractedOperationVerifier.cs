@@ -111,8 +111,19 @@ public class ExtractedOperationVerifier
         var isConvertedOnReturn = this._body.Expression is not null && newOperations[0]!.Parent is not IReturnOperation;
         return isConvertedOnReturn
             ? $"The {this._form.Noun} would convert the value it returns."
-            : FindDifference(oldOperations!, newOperations!, this._insideBefore, this._insideAfter, OperationDescriber.Flatten);
+            : FindDifference(
+                [.. oldOperations!, .. RootsIn(this._oldModel, [.. this._plan.Selection.TopLevelNodes], cancellationToken)],
+                [.. newOperations!, .. RootsIn(this._newModel, [.. SelectedCodeInFunction()], cancellationToken)],
+                this._insideBefore,
+                this._insideAfter,
+                OperationDescriber.Flatten);
     }
+
+    /// <summary>The attributes and default values of the lambdas and local functions in the selection, which are not part of the operations around them.</summary>
+    static IEnumerable<IOperation> RootsIn(SemanticModel model, IReadOnlyList<SyntaxNode> code, CancellationToken cancellationToken)
+        => OperationDescriber.Roots(model, cancellationToken).Where(root => IsIn(code, root));
+
+    static bool IsIn(IReadOnlyList<SyntaxNode> code, IOperation root) => code.Any(node => node.Span.Contains(root.Syntax.Span));
 
     /// <summary>The function's body without the locals declared before the selected code, and the `return` after it.</summary>
     IEnumerable<SyntaxNode> SelectedCodeInFunction()
@@ -172,11 +183,12 @@ public class ExtractedOperationVerifier
 
     string? FindProblemOutside(CancellationToken cancellationToken)
     {
+        var selectedInFunction = SelectedCodeInFunction().ToList();
         var selected = this._plan.Selection.TopLevelNodes.Select(node => this._oldModel.GetOperation(node, cancellationToken)).ToList();
         SyntaxNode replacement = this._plan.Selection.IsExpression ? this._call : this._call.FirstAncestorOrSelf<StatementSyntax>()!;
         var replacementOperation = this._newModel.GetOperation(replacement, cancellationToken);
         var oldRoots = OperationDescriber.Roots(this._oldModel, cancellationToken).Where(root => !this._plan.Selection.Span.Contains(root.Syntax.Span));
-        var newRoots = OperationDescriber.Roots(this._newModel, cancellationToken).Where(root => this._text.InsertedFunctionSpan?.Contains(root.Syntax.Span) != true);
+        var newRoots = OperationDescriber.Roots(this._newModel, cancellationToken).Where(root => this._text.InsertedFunctionSpan?.Contains(root.Syntax.Span) != true && !IsIn(selectedInFunction, root));
         return FindDifference(
             oldRoots,
             newRoots,

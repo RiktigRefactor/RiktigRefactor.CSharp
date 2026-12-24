@@ -127,4 +127,12 @@ public class StatementsExtractIifeCaseTests
     [Spec("C# spec §12.8.6 Tuple expressions")]
     public Task NamedTupleLiteralDeclared()
         => ExtractIifeCase.InDirectory("statements/named-tuple-literal-declared").RunAsync();
+
+    // The attribute and the default value are not part of the operations of the statements, and are compared by themselves.
+    [Fact]
+    [Spec("C# spec §13.6.4 Local function declarations")]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task LocalFunctionWithAttribute()
+        => ExtractIifeCase.InDirectory("statements/local-function-with-attribute")
+            .RunAsync();
 }
