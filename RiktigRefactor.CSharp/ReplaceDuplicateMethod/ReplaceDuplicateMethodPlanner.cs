@@ -571,31 +571,10 @@ public class ReplaceDuplicateMethodPlanner
 
     void WarnIfVisibleOutsideWorkspace()
     {
-        if (IsVisibleOutsideAssembly(Duplicate))
+        if (OutsideVisibility.IsVisibleOutsideAssembly(Duplicate))
         {
             this._warnings.Add(new Warning(WarningCodes.VisibleOutsideWorkspace, $"`{Duplicate.Name}` can be used from outside the workspace, where its references are not updated.", Ranges.FromLocation(Duplicate.Locations[0])));
         }
-    }
-
-    static bool IsVisibleOutsideAssembly(ISymbol symbol)
-    {
-        var hasFriends = symbol.ContainingAssembly.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.InternalsVisibleToAttribute");
-        for (var current = symbol; current is not null and not INamespaceSymbol; current = current.ContainingType)
-        {
-            var isVisible = current.DeclaredAccessibility switch
-            {
-                Accessibility.Public => true,
-                Accessibility.Protected or Accessibility.ProtectedOrInternal => current.ContainingType is not { IsSealed: true },
-                Accessibility.Internal or Accessibility.ProtectedAndInternal => hasFriends,
-                _ => false,
-            };
-            if (!isVisible)
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
