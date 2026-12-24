@@ -260,6 +260,7 @@ public static class CallerInfoChanges
     /// <param name="Anchor">The start of the call's last token, by which it is found again.</param>
     record CallWithCallerInfo(SyntaxNode Syntax, int Anchor, OperationKind Kind, IReadOnlyList<CallerInfoValue> Values)
     {
-        public string Key { get; } = $"{Kind}|{string.Join("|", Values.Select(value => $"{value.Parameter}={value.Value}"))}";
+        /// <summary>Gets what is compared. The order of the parameters is no part of it, since a refactoring can change it.</summary>
+        public string Key { get; } = $"{Kind}|{string.Join("|", Values.OrderBy(value => value.Parameter, StringComparer.Ordinal).Select(value => $"{value.Parameter}={value.Value}"))}";
     }
 }

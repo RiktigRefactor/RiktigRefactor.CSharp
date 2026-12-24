@@ -24,6 +24,12 @@ public static class RefactoringCommand
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
     };
 
+    static readonly (string WarningCode, string Name)[] AllowOptionsByWarning =
+    [
+        (WarningCodes.EvaluationOrderChanged, "allowEvaluationOrderChanges"),
+        (WarningCodes.CallerInfoChanged, "allowCallerInfoChanges"),
+    ];
+
     /// <param name="refactor">Runs the refactoring on the document named by <paramref name="arguments"/>, given its text.</param>
     /// <param name="describe">Names what the refactoring did, for the commit message.</param>
     public static async Task<int> RunAsync(
@@ -123,7 +129,7 @@ public static class RefactoringCommand
 
     /// <summary>The <c>allow…</c> options without which <paramref name="result"/> would be a refusal: each is reported as a warning where it was needed.</summary>
     static IReadOnlyList<string> AllowOptionsReliedOn(RefactoringResult result)
-        => result.Warnings.Any(warning => warning.Code == WarningCodes.CallerInfoChanged) ? ["allowCallerInfoChanges"] : [];
+        => [.. AllowOptionsByWarning.Where(option => result.Warnings.Any(warning => warning.Code == option.WarningCode)).Select(option => option.Name)];
 
     /// <summary>Decides, before anything is applied, whether the edited files can be committed alone, and whether the commit would then compile what was checked.</summary>
     static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles, BuildInputs buildInputs)
