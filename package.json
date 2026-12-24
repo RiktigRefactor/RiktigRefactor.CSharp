@@ -24,6 +24,6 @@
     "prepack": "dotnet publish RiktigRefactor.CSharp.Tool --configuration Release --output npm/tool -p:UseAppHost=false"
   },
   "devDependencies": {
-    "markdownlint-cli2": "0.24.2"
+    "markdownlint-cli2": "0.25.0"
   }
 }
