@@ -823,4 +823,12 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The `value` of a setter has no declaration to compare the place of the lambda with, so this is refused conservatively.
+    [Fact]
+    [Spec("C# spec §15.7.3 Accessors")]
+    public Task ValueOfSetterCapturedByLambda()
+        => ExtractIifeCase.InDirectory("refuse/value-of-setter-captured-by-lambda")
+            .ExpectRefusal("captured-variable")
+            .RunAsync();
 }

@@ -610,7 +610,9 @@ public static class ExtractionPreconditions
     /// </summary>
     static bool IsOnlyCaptureOfItsScope(ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
     {
-        if (plan.DataFlow.CapturedOutside.Any(captured => captured is not IParameterSymbol { IsThis: true }))
+        // An accessor has parameters that it does not declare, such as `value`.
+        var isDeclaredHere = variable.DeclaringSyntaxReferences.Length == 1;
+        if (!isDeclaredHere || plan.DataFlow.CapturedOutside.Any(captured => captured is not IParameterSymbol { IsThis: true }))
         {
             return false;
         }
