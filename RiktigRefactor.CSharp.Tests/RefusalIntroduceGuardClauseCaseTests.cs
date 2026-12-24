@@ -198,4 +198,13 @@ public class RefusalIntroduceGuardClauseCaseTests
             .ExpectRefusal("unsupported-condition")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A `goto` that stays in the block would go on with the same captured variable.
+    [Fact]
+    [Spec("C# spec §13.10.4 The goto statement")]
+    public Task GotoBackWithCapturedVariable()
+        => IntroduceGuardClauseCase.InDirectory("refuse/goto-back-with-captured-variable")
+            .ExpectRefusal("non-local-control-flow")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -62,6 +62,7 @@ It refuses when it can't prove that the rewrite keeps behavior.
 | `would-introduce-errors` | The rewritten code does not compile, for example because a local declared in the body would clash with a variable that is nested in the same block. |
 | `binding-would-change` | After un-nesting, a name binds to something else, for example a call that now finds a local function declared in the old body. |
 | `caller-info` | A `[CallerArgumentExpression]` value would change, because dedenting changes the text of an argument that spans lines. |
+| `non-local-control-flow` | A `goto` in the body jumps to a label in the block around the `if`, and a lambda or local function in the body captures variables: each run of the body makes them anew, but the block would not. |
 
 `caller-info` is allowed with `--allow-caller-info-changes`, which makes the change and warns at each affected call.
 

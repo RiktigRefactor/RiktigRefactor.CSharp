@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
@@ -53,6 +54,11 @@ public static class IntroduceGuardClauseRefactoring
             return Refuse(RefusalCodes.UnsupportedCondition, "The condition, or what its `!` negates, is not a `bool` itself, so an operator or a conversion decides whether it is true, and inverting it could call another one.");
         }
 
+        if (KeepsVariablesInRepeatedBody(model, block, ifStatement.Statement, cancellationToken))
+        {
+            return Refuse(RefusalCodes.NonLocalControlFlow, "A `goto` in the body jumps to a label in the block around the `if`, and a lambda or local function captures variables, which each run of the body makes anew, but the block would not.");
+        }
+
         var region = BodyLines(text, ifStatement);
         if (region is null)
         {
@@ -81,6 +87,14 @@ public static class IntroduceGuardClauseRefactoring
         var negation = (ifStatement.Condition as PrefixUnaryExpressionSyntax)?.OperatorToken.Span;
         return await RewriteAndVerify.RunAsync(solution, [edit], (name, _) => name.SyntaxTree == tree && negation is not null && negation.Value.Contains(name.Identifier.Span), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
+
+    /// <summary>Variables that a function captures are made when their block is entered, so a `goto` that stays in the block goes on with the same ones.</summary>
+    static bool KeepsVariablesInRepeatedBody(SemanticModel model, BlockSyntax block, StatementSyntax body, CancellationToken cancellationToken)
+        => body.DescendantNodes().Any(NestedFunctions.IsNestedFunction)
+            && body.DescendantNodes().OfType<GotoStatementSyntax>().Any(jump => jump.Expression is IdentifierNameSyntax label
+                && model.GetSymbolInfo(label, cancellationToken).Symbol?.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax(cancellationToken) is { } target
+                && block.Contains(target)
+                && !body.Contains(target));
 
     /// <summary>Whether the `if` is the last statement of its block, and where else the block has the names that its body declares, which would be in scope there.</summary>
     static string DescribeRestOfBlock(StatementSyntax ifStatement)
