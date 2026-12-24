@@ -66,6 +66,10 @@ var explainRefusalCommand = new Command(ExplainRefusalCommand.Name, "Say what a 
 explainRefusalCommand.SetAction(parseResult => ExplainRefusalCommand.RunAsync(parseResult.GetRequiredValue(codeArgument), parseResult.GetValue(jsonOption), Console.Out, Console.Error));
 rootCommand.Subcommands.Insert(5, explainRefusalCommand);
 
+var mcpCommand = new Command(McpCommand.Name, "Run an MCP server on standard input and output, until the input ends.");
+mcpCommand.SetAction((_, cancellationToken) => McpCommand.RunAsync(cancellationToken));
+rootCommand.Subcommands.Insert(6, mcpCommand);
+
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

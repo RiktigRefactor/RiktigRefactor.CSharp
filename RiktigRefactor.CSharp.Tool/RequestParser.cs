@@ -43,6 +43,18 @@ public static class RequestParser
         return new RefactoringRequest(definition.Name, workspace, RefactoringCommand.WorkspaceRootOf(workspace), location, options);
     }
 
+    /// <summary>MCP tools require every location to have a <c>selectionPattern</c>.</summary>
+    /// <exception cref="ArgumentException">A location has none.</exception>
+    public static void RequireSelectionPatterns(RefactoringRequest request)
+    {
+        var further = request.Options.Values.OfType<IReadOnlyList<RequestedLocation>>().SelectMany(locations => locations);
+        var all = further.Concat(request.Options.Values.OfType<RequestedLocation>()).Append(request.Location);
+        if (all.Any(location => location.SelectionPattern is null))
+        {
+            throw new ArgumentException("Every location needs a `selectionPattern`.");
+        }
+    }
+
     /// <summary>The members of an object, none of which may be other than <paramref name="allowed"/>.</summary>
     /// <exception cref="ArgumentException">It is not an object, or has another member.</exception>
     public static IReadOnlyDictionary<string, JsonElement> Members(JsonElement element, string what, params string[] allowed)
