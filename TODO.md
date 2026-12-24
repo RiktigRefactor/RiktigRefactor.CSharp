@@ -2,6 +2,19 @@
 
 ## Remaining work
 
+- Fix behavior changes in experimental refactorings; the finding IDs are in the [review of 2026-12-03](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/reviews/2026-12-03.md).
+  - CS-1: Inline Variable picks another overload.
+  - CS-2: Inline Variable changes string identity.
+  - CS-5: Extract Variable copies a struct reached through a pointer, so a mutation is lost.
+  - CS-6: Extract Object from Arguments loses a mutation of a struct parameter, with public types.
+  - CS-7: Introduce Guard Clause on a `dynamic` condition throws at run time.
+  - FZ-C1: Introduce Guard Clause deletes a custom `!`, so another branch runs.
+  - CS-8: Remove Dead Assignment drops a user-defined or `dynamic` conversion.
+  - CS-9: Replace Parameter with Value reorders a user-defined conversion after later arguments.
+  - CS-10: Unroll Loop changes lambda identity.
+  - CS-11: Extract Constant breaks a `dynamic` lookup of an inherited member.
+  - CS2-2: Make Method Static fills a `static virtual` interface slot.
+  - CS2-3: Make Method Static breaks calls through a `dynamic` receiver.
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus), and Rename refuses nearly everything in a multi-target project (Polly, Humanizer, NodaTime, Serilog).
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Check the 🟡 refactorings for what the pass of 2026-12-22 found in the core ones: `extension(ref …)` receivers, nullable structs that call their value in place, unions that a pattern changes, delegates shared by the code of one type (Convert Static Method to Instance Method, Replace Duplicate Method), and code that another configuration compiles.
