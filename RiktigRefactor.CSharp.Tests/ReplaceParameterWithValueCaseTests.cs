@@ -338,4 +338,28 @@ public class ReplaceParameterWithValueCaseTests
             .ExpectRefusal("arguments-differ")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The directive between the arguments would go with the argument.
+    [Fact]
+    [Spec("C# spec §6.5.9 Pragma directives")]
+    public Task PreprocessorRegionNextToArgument()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/preprocessor-region-next-to-argument")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The directive in the parameter list would go with the parameter.
+    [Fact]
+    [Spec("C# spec §6.5.9 Pragma directives")]
+    public Task PreprocessorRegionInParameters()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/preprocessor-region-in-parameters")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The method has two declarations with the parameter.
+    [Fact]
+    [Spec("C# spec §15.6.9 Partial methods")]
+    public Task NotInstanceMethodPartial()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/not-instance-method-partial")
+            .ExpectRefusal("not-instance-method")
+            .RunAsync();
 }

@@ -1,4 +1,7 @@
-﻿experimental-2026-12-24-arrayparam a: accepted
+﻿copies-2026-12-24-callerarg-body a: refused, caller-info
+copies-2026-12-24-callerarg-call a: refused, caller-info
+copies-2026-12-24-callermember a: accepted
+experimental-2026-12-24-arrayparam a: accepted
 experimental-2026-12-24-convert a: accepted
 experimental-2026-12-24-dyn a: accepted
 experimental-2026-12-24-interp a: accepted

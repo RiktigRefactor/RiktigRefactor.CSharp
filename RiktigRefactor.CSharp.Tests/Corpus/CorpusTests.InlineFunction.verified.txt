@@ -1,4 +1,22 @@
-﻿experimental-2026-12-24-base-call a: refused, no-symbol
+﻿copies-2026-12-24-array-elem a: refused, struct-mutation-possible
+copies-2026-12-24-callerarg-inner a: accepted
+copies-2026-12-24-callerarg-outer a: refused, caller-info
+copies-2026-12-24-callermember-prop a: refused, caller-info
+copies-2026-12-24-capture-equality a: accepted
+copies-2026-12-24-checked-callee a: refused, expression-tree-or-query
+copies-2026-12-24-compareto a: refused, struct-mutation-possible
+copies-2026-12-24-conditional-struct a: accepted
+copies-2026-12-24-default-literal a: accepted
+copies-2026-12-24-dynamic-return a: refused, target-typed-expression
+copies-2026-12-24-field-of-field a: refused, struct-mutation-possible
+copies-2026-12-24-lambda-arg a: accepted
+copies-2026-12-24-new-target a: accepted
+copies-2026-12-24-paren-struct a: refused, struct-mutation-possible
+copies-2026-12-24-refreturn-callee a: refused, struct-mutation-possible
+copies-2026-12-24-struct-dispose a: refused, struct-mutation-possible
+copies-2026-12-24-switch-struct a: accepted
+copies-2026-12-24-tuple-return a: refused, target-typed-expression
+experimental-2026-12-24-base-call a: refused, no-symbol
 experimental-2026-12-24-conditional-ref a: accepted
 experimental-2026-12-24-default-arg-conv a: accepted
 experimental-2026-12-24-overflow a: refused, would-introduce-errors

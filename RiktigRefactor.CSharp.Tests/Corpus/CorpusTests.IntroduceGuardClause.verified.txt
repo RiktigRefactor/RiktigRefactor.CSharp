@@ -1,4 +1,6 @@
-﻿experimental-2026-12-24-do-while a: accepted
+﻿copies-2026-12-24-callerarg-dedent a: refused, caller-info
+copies-2026-12-24-loop-unbraced a: accepted
+experimental-2026-12-24-do-while a: accepted
 experimental-2026-12-24-interpolated-raw a: refused, would-introduce-errors
 experimental-2026-12-24-interpolated-raw-hole-first a: refused, would-introduce-errors
 experimental-2026-12-24-interpolated-verbatim a: accepted

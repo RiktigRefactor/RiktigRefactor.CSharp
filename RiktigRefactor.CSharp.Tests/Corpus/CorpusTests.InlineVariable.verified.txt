@@ -1,4 +1,9 @@
-﻿experimental-2026-12-24-await-order a: refused, evaluation-order
+﻿copies-2026-12-24-callerarg-const a: refused, caller-info
+copies-2026-12-24-callerarg-in-value a: accepted
+copies-2026-12-24-compareto a: refused, value-not-stable
+copies-2026-12-24-property-struct a: refused, value-not-stable
+copies-2026-12-24-volatile-order a: refused, value-not-stable
+experimental-2026-12-24-await-order a: refused, evaluation-order
 experimental-2026-12-24-cast-prec a: accepted
 experimental-2026-12-24-closure-write-outer a: refused, value-not-stable
 experimental-2026-12-24-cond-assign a: accepted

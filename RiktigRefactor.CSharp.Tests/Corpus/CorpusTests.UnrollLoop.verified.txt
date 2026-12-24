@@ -1,4 +1,11 @@
-﻿experimental-2026-12-24-char a: accepted
+﻿copies-2026-12-24-callerarg-foreach a: accepted
+copies-2026-12-24-callerarg-lines a: refused, caller-info
+copies-2026-12-24-callerarg-single a: accepted
+copies-2026-12-24-for-in-if a: accepted
+copies-2026-12-24-foreach-in-if a: refused, unsupported-loop
+copies-2026-12-24-foreach-in-switch a: accepted
+copies-2026-12-24-foreach-shared-line a: accepted
+experimental-2026-12-24-char a: accepted
 experimental-2026-12-24-closure-after a: accepted
 experimental-2026-12-24-comment-end a: accepted
 experimental-2026-12-24-overflowstep a: refused, iteration-count

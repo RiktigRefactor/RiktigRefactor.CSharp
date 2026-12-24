@@ -1,4 +1,5 @@
-﻿experimental-2026-12-24-assign-receiver a: refused, receiver-may-be-null
+﻿copies-2026-12-24-callerarg-call a: refused, caller-info
+experimental-2026-12-24-assign-receiver a: refused, receiver-may-be-null
 experimental-2026-12-24-conditional-access a: refused, receiver-may-be-null
 experimental-2026-12-24-derived-hides a: refused, receiver-may-be-null
 experimental-2026-12-24-derived-static-type a: accepted

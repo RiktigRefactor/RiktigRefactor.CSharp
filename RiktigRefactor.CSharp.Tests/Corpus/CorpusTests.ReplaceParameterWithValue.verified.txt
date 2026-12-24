@@ -1,4 +1,6 @@
-﻿experimental-2026-12-24-async-lambda a: accepted
+﻿copies-2026-12-24-callerarg-body a: accepted
+copies-2026-12-24-callerarg-call a: refused, caller-info
+experimental-2026-12-24-async-lambda a: accepted
 experimental-2026-12-24-decimalscale a: refused, arguments-differ
 experimental-2026-12-24-dynlit a: accepted
 experimental-2026-12-24-enumzero a: accepted

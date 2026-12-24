@@ -1,4 +1,5 @@
-﻿experimental-2026-12-24-default-interface a: refused, binding-would-change
+﻿copies-2026-12-24-callerarg-call a: refused, caller-info
+experimental-2026-12-24-default-interface a: refused, binding-would-change
 experimental-2026-12-24-derivedarg a: refused, inaccessible
 experimental-2026-12-24-extension-hidden a: refused, binding-would-change
 experimental-2026-12-24-lambda a: refused, inaccessible

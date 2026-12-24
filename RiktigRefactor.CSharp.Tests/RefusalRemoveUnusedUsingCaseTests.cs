@@ -81,4 +81,12 @@ public class RefusalRemoveUnusedUsingCaseTests
         => RemoveUnusedUsingCase.InDirectory("refusal/shares-line")
             .ExpectRefusal(RefusalCodes.UnsupportedLayout)
             .RunAsync();
+
+    // A documentation comment has the name, and the compiler counts its uses only where it reads such comments.
+    [Fact]
+    [Spec("C# spec §D.1 General (documentation comments)")]
+    public Task NameInDocumentationComment()
+        => RemoveUnusedUsingCase.InDirectory("refusal/name-in-documentation-comment")
+            .ExpectRefusal("name-is-used")
+            .RunAsync();
 }
