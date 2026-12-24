@@ -289,4 +289,54 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("unsupported-attribute-or-modifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A local variable is not a method.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task NoSymbolCursorOnLocal()
+        => MakeMethodStaticCase.InDirectory("refuse/no-symbol-cursor-on-local")
+            .ExpectRefusal("no-symbol")
+            .RunAsync();
+
+    // A keyword is not a name for the new parameter.
+    [Fact]
+    [Spec("C# spec §6.4.4 Identifiers")]
+    public Task InvalidReceiverName()
+        => MakeMethodStaticCase.InDirectory("refuse/invalid-receiver-name")
+            .WithReceiverName("class")
+            .ExpectRefusal("invalid-identifier")
+            .RunAsync();
+
+    // The method has no receiver.
+    [Fact]
+    [Spec("C# spec §15.6.3 Static and instance methods")]
+    public Task NotInstanceMethodAlreadyStatic()
+        => MakeMethodStaticCase.InDirectory("refuse/not-instance-method-already-static")
+            .ExpectRefusal("not-instance-method")
+            .RunAsync();
+
+    // The compiler finds the method by its name for a deconstruction.
+    [Fact]
+    [Spec("C# spec §12.7 Deconstruction")]
+    public Task ImplicitReferenceDeconstruct()
+        => MakeMethodStaticCase.InDirectory("refuse/implicit-reference-deconstruct")
+            .ExpectRefusal("implicit-reference")
+            .RunAsync();
+
+    // In a `readonly` member, a call of another member runs on a copy of the struct.
+    [Fact]
+    [Spec("C# spec §12.8.14 This access")]
+    public Task ReceiverNotVariableInReadonlyMember()
+        => MakeMethodStaticCase.InDirectory("refuse/receiver-not-variable-in-readonly-member")
+            .ExpectRefusal("receiver-not-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The receiver has the type of a type parameter, which would be converted to the class.
+    [Fact]
+    [Spec("C# spec §15.2.5 Type parameter constraints")]
+    public Task UnsupportedReceiverTypeParameter()
+        => MakeMethodStaticCase.InDirectory("refuse/unsupported-receiver-type-parameter")
+            .ExpectRefusal("unsupported-receiver")
+            .RunAsync();
 }

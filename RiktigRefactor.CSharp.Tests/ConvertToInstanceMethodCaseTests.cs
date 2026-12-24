@@ -273,4 +273,58 @@ public class ConvertToInstanceMethodCaseTests
             .ExpectRefusal("unsupported-attribute-or-modifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // A local variable is not a method.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task NoSymbolCursorOnLocal()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/no-symbol-cursor-on-local")
+            .WithReceiver("order")
+            .ExpectRefusal("no-symbol")
+            .RunAsync();
+
+    // A generic method is not supported.
+    [Fact]
+    [Spec("C# spec §15.6.3 Static and instance methods")]
+    public Task NotStaticMethodGeneric()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/not-static-method-generic")
+            .WithReceiver("order")
+            .ExpectRefusal("not-static-method")
+            .RunAsync();
+
+    // Each constructed type has a method of its own.
+    [Fact]
+    [Spec("C# spec §15.5.2 Static and instance fields")]
+    public Task GenericTypeOfMethod()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/generic-type-of-method")
+            .WithReceiver("order")
+            .ExpectRefusal("generic-type")
+            .RunAsync();
+
+    // The method works for one constructed type, and would be in all of them.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task GenericTypeOfReceiver()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/generic-type-of-receiver")
+            .WithReceiver("order")
+            .ExpectRefusal("generic-type")
+            .RunAsync();
+
+    // `this` is not the variable of the caller.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task InvalidReceiverByReference()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/invalid-receiver-by-reference")
+            .WithReceiver("order")
+            .ExpectRefusal("invalid-receiver")
+            .RunAsync();
+
+    // The compiler would find an instance method named `Add` for a collection initializer.
+    [Fact]
+    [Spec("C# spec §12.8.17.4 Collection initializers")]
+    public Task ImplicitReferenceAdd()
+        => ConvertToInstanceMethodCase.InDirectory("refuse/implicit-reference-add")
+            .WithReceiver("order")
+            .ExpectRefusal("implicit-reference")
+            .RunAsync();
 }
