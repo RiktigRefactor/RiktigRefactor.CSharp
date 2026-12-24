@@ -490,4 +490,14 @@ public class RefusalChainExclusiveIfsCaseTests
             .ExpectRefusal("not-local-variable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The pattern passes the variable itself as an `out` argument, and `Deconstruct` returns a span over it.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    [Spec("C# spec §15.6.2.3.4 Output parameters")]
+    public Task ReferenceKeptByPositionalPattern()
+        => ChainExclusiveIfsCase.InDirectory("refuse/reference-kept-by-positional-pattern")
+            .ExpectRefusal("variable-may-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

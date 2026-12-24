@@ -182,4 +182,11 @@ public class SuccessChainExclusiveIfsCaseTests
     public Task TwoStatements()
         => ChainExclusiveIfsCase.InDirectory("basic/two-statements")
             .RunAsync();
+
+    // The `Deconstruct` of a record gets the variable as an `out` argument, and has nothing to keep a reference in.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task PositionalPattern()
+        => ChainExclusiveIfsCase.InDirectory("basic/positional-pattern")
+            .RunAsync();
 }

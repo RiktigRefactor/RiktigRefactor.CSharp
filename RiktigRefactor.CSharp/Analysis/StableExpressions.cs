@@ -77,6 +77,9 @@ public class StableExpressions
                 case RefExpressionSyntax refExpression:
                     AddReferencedVariable(refExpression.Expression);
                     break;
+                case SingleVariableDesignationSyntax variable when ReferencesPassed.MayOutliveDeconstruct(this._model, variable, CancellationToken.None):
+                    this._symbolsThatMayBeWrittenElsewhere.Add(this._model.GetDeclaredSymbol(variable)!);
+                    break;
             }
         }
     }

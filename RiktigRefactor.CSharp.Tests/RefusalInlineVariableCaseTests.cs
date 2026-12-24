@@ -249,4 +249,14 @@ public class RefusalInlineVariableCaseTests
         => InlineVariableCase.InDirectory("refuse/conditional-type-elsewhere")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The pattern makes a span over the variable that the initializer reads, and it changes before the use.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    [Spec("C# spec §15.6.2.3.4 Output parameters")]
+    public Task ReferenceKeptByPositionalPattern()
+        => InlineVariableCase.InDirectory("refuse/reference-kept-by-positional-pattern")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

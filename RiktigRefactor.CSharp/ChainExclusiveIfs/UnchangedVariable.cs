@@ -36,12 +36,17 @@ public static class UnchangedVariable
                 .FirstOrDefault();
     }
 
-    /// <summary>An <c>out var</c> argument declares the variable and passes a reference to it at once.</summary>
+    /// <summary>An <c>out var</c> argument, and a positional pattern, declare the variable and pass a reference to it at once.</summary>
     static RefusalReason? FindDeclarationProblem(SemanticModel model, ISymbol variable, CancellationToken cancellationToken)
         => variable.DeclaringSyntaxReferences.Select(reference => reference.GetSyntax(cancellationToken))
-            .Where(declaration => declaration.Parent is DeclarationExpressionSyntax { Parent: ArgumentSyntax argument } && !IsCallThatForgetsReference(model.GetOperation(argument, cancellationToken)))
+            .Where(declaration => MayKeepReference(model, declaration, cancellationToken))
             .Select(declaration => CursorContext.RefuseAt(declaration, RefusalCodes.VariableMayChange, $"The call that declares `{variable.Name}` could keep a reference to it."))
             .FirstOrDefault();
+
+    static bool MayKeepReference(SemanticModel model, SyntaxNode declaration, CancellationToken cancellationToken)
+        => declaration.Parent is DeclarationExpressionSyntax { Parent: ArgumentSyntax argument }
+            ? !IsCallThatForgetsReference(model.GetOperation(argument, cancellationToken))
+            : declaration is SingleVariableDesignationSyntax variable && ReferencesPassed.MayOutliveDeconstruct(model, variable, cancellationToken);
 
     static bool IsAllowed(SemanticModel model, IdentifierNameSyntax name, SyntaxNode function, StatementSyntax statement, CancellationToken cancellationToken)
     {
