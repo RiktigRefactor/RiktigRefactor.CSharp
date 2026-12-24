@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: nuget
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: "^ r "
     groups:
@@ -14,20 +14,20 @@ updates:
   - package-ecosystem: dotnet-sdk
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: "^ r "
 
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: ". e "
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: ". e "
