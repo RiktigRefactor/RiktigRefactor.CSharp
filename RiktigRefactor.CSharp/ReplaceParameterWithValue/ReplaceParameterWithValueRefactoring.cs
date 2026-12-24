@@ -207,7 +207,7 @@ public static class ReplaceParameterWithValueRefactoring
             {
                 (firstValue, firstType, literalText) = (constant.Value, type, expression.ToString());
             }
-            else if (!Equals(firstValue, constant.Value) || firstValue?.GetType() != constant.Value?.GetType() || !SymbolEqualityComparer.Default.Equals(firstType, type))
+            else if (!IsSameValue(firstValue, constant.Value) || !SymbolEqualityComparer.Default.Equals(firstType, type))
             {
                 return Refused(RefusalCodes.ArgumentsDiffer, "The calls do not all pass the same literal of the same type.");
             }
@@ -219,6 +219,15 @@ public static class ReplaceParameterWithValueRefactoring
             ? Refused(RefusalCodes.ArgumentsDiffer, "The method has no calls, so there is no value to move.")
             : new Calls(null, arguments, literalText);
     }
+
+    /// <summary>`0.0` equals `-0.0`, and `1.0m` equals `1.00m`, but a program can tell them apart, such as by their text.</summary>
+    static bool IsSameValue(object? first, object? second) => (first, second) switch
+    {
+        (double one, double other) => BitConverter.DoubleToInt64Bits(one) == BitConverter.DoubleToInt64Bits(other),
+        (float one, float other) => BitConverter.SingleToInt32Bits(one) == BitConverter.SingleToInt32Bits(other),
+        (decimal one, decimal other) => decimal.GetBits(one).SequenceEqual(decimal.GetBits(other)),
+        _ => Equals(first, second) && first?.GetType() == second?.GetType(),
+    };
 
     /// <summary>The argument and its separator, or null if a comment or directive next to it would be deleted.</summary>
     static TextSpan? ArgumentRemovalSpan(ArgumentSyntax argument)

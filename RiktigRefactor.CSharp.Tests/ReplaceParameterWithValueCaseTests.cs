@@ -320,4 +320,22 @@ public class ReplaceParameterWithValueCaseTests
             .ExpectRefusal("unsupported-attribute-or-modifier")
             .NaiveShouldFail()
             .RunAsync();
+
+    // 1.0 and 1.00 are equal, but have other text.
+    [Fact]
+    [Spec("C# spec §8.3.8 The Decimal type")]
+    public Task ArgumentsDifferDecimalScale()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/arguments-differ-decimal-scale")
+            .ExpectRefusal("arguments-differ")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // 0.0 and -0.0 are equal, but have other text.
+    [Fact]
+    [Spec("C# spec §8.3.7 Floating-point types")]
+    public Task ArgumentsDifferNegativeZero()
+        => ReplaceParameterWithValueCase.InDirectory("refuse/arguments-differ-negative-zero")
+            .ExpectRefusal("arguments-differ")
+            .NaiveShouldFail()
+            .RunAsync();
 }
