@@ -120,17 +120,33 @@ public static class RenamePreconditions
     }
 
     /// <summary>
-    /// Refuses when a member is renamed from or to a name that the language looks up implicitly
-    /// (collection initializers, foreach, await, deconstruction, query expressions, and the like) and the workspace uses that construct.
-    /// Records count too: a user-declared Equals, GetHashCode, ToString, PrintMembers, or Deconstruct replaces the one the compiler would synthesize.
-    /// Those lookups have no name in the source, so the binding verifier can't see them change.
+    /// Refuses when a member of a record is renamed from or to a name that the compiler looks for in a record:
+    /// a user-declared Equals, GetHashCode, ToString, PrintMembers, or Deconstruct replaces the one the compiler would synthesize.
+    /// A synthesized member is new code, which comparing the code of the methods that were there does not find.
+    /// Also refuses when the construct that looks the name up has a <c>dynamic</c> value, and may look it up when it runs.
+    /// </summary>
+    public static Task<RefusalReason?> FindUseThatComparingCodeMissesAsync(Solution solution, ISymbol symbol, string oldName, string newName, CancellationToken cancellationToken)
+        => FindImplicitUseAsync(solution, symbol, oldName, newName, (node, model) => RecordKinds.Contains(node.Kind()) || HasDynamicValue(node, model, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Finds a construct that may look up the old or the new name implicitly, such as a collection initializer, foreach, await, deconstruction or a query expression.
+    /// Those lookups have no name in the source, so a rename does not update them. That is no reason to refuse by itself:
+    /// the result does not compile if the construct needed the member, and otherwise <see cref="CompiledCode.CompiledCodeVerifier"/> finds each method in which the construct uses another one.
+    /// It explains such a refusal better than what these find.
     /// A construct whose lookup can't reach the renamed member (by the type it looks the name up on) is ignored; see <see cref="PatternLookupScope"/>.
     /// </summary>
-    public static async Task<RefusalReason?> FindPatternBasedUseAsync(
+    public static Task<RefusalReason?> FindPatternBasedUseAsync(Solution solution, ISymbol symbol, string oldName, string newName, CancellationToken cancellationToken)
+        => FindImplicitUseAsync(solution, symbol, oldName, newName, (_, _) => true, cancellationToken);
+
+    static bool HasDynamicValue(SyntaxNode node, SemanticModel model, CancellationToken cancellationToken)
+        => node.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Any(expression => model.GetTypeInfo(expression, cancellationToken) is { Type.TypeKind: TypeKind.Dynamic } or { ConvertedType.TypeKind: TypeKind.Dynamic });
+
+    static async Task<RefusalReason?> FindImplicitUseAsync(
         Solution solution,
         ISymbol symbol,
         string oldName,
         string newName,
+        Func<SyntaxNode, SemanticModel, bool> isRelevant,
         CancellationToken cancellationToken)
     {
         if (symbol.Kind is not (SymbolKind.Method or SymbolKind.Property or SymbolKind.Field or SymbolKind.Event))
@@ -152,12 +168,12 @@ public static class RenamePreconditions
             bool MayFindRenamedMember(SyntaxNode node, string name)
                 => UsesPatternName(node, name) && PatternLookupScope.MayFind(model!, node, name, renamedMemberTypes, cancellationToken);
 
-            var use = root?.DescendantNodes().FirstOrDefault(node => MayFindRenamedMember(node, oldName) || MayFindRenamedMember(node, newName));
+            var use = root?.DescendantNodes().FirstOrDefault(node => (MayFindRenamedMember(node, oldName) || MayFindRenamedMember(node, newName)) && isRelevant(node, model!));
             if (use is not null)
             {
                 return new RefusalReason(
                     RefusalCodes.BindingWouldChange,
-                    $"`{oldName}` or `{newName}` is looked up implicitly by a language construct, which can't be verified.",
+                    $"`{oldName}` or `{newName}` is looked up implicitly by a language construct, which would find another member, or none.",
                     Ranges.FromSpan(use.SyntaxTree, use.Span),
                     null);
             }

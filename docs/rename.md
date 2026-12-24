@@ -15,7 +15,7 @@ It refuses (exit code 1) when:
 - a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, unless `--allow-dynamic-access` is given;
 - an `[UnsafeAccessor]` method finds a member with the old or new name;
 - the symbol is a tuple element;
-- a conditionally compiled (`#if`) region mentions the old or new name.
+- a conditionally compiled (`#if`) region mentions the old or new name; for a local, a label, a query variable, or a parameter of a lambda or local function, only a region in the member that declares it counts.
 
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
 

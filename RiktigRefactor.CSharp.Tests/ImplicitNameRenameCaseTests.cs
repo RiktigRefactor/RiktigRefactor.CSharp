@@ -252,4 +252,31 @@ public class ImplicitNameRenameCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The spread, the indexes and the list pattern read the length of arrays, so none of them finds the renamed property.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    [Spec("C# feature: collection expressions")]
+    public Task UnrelatedIndexing()
+        => RenameCase.InDirectory("implicit-name/unrelated-indexing")
+            .RenameTo("Size")
+            .RunAsync();
+
+    // The `await using` disposes a resource, and never looks at the door that gets a method of the name it looks for.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task AwaitUsingOfAnotherType()
+        => RenameCase.InDirectory("implicit-name/await-using-of-another-type")
+            .RenameTo("DisposeAsync")
+            .RunAsync();
+
+    // What `await` finds on a `dynamic` value is looked up by name when it runs, which the compiled code shows only as a string.
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task AwaitDynamic()
+        => RenameCase.InDirectory("implicit-name/await-dynamic")
+            .RenameTo("Waiter")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -376,17 +376,17 @@ c8-h2_fixed a: refused, binding-would-change
 c8-h2_fixed b: refused, binding-would-change
 c8-h2_handler a: refused, binding-would-change
 c8-h2_handler b: refused, binding-would-change
-c8-h2_handler c: refused, binding-would-change
+c8-h2_handler c: accepted
 c8-h2_index a: refused, binding-would-change
 c8-h2_index b: refused, binding-would-change
 c8-h2_index c: refused, binding-would-change
-c8-h2_index d: refused, binding-would-change
+c8-h2_index d: accepted
 c8-h2_query a: refused, binding-would-change
 c8-h2_query b: refused, binding-would-change
 c8-h2_query c: refused, binding-would-change
 c8-h2_spread_count a: refused, binding-would-change
-c8-h2_spread_count b: refused, binding-would-change
-c8-h2_spread_count c: refused, binding-would-change
+c8-h2_spread_count b: accepted
+c8-h2_spread_count c: accepted
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
@@ -497,7 +497,7 @@ rename-2026-12-22b-cf-oldname e: accepted
 rename-2026-12-22b-cf-oldname f: refused, binding-would-change
 rename-2026-12-22b-cf-oldname g: refused, binding-would-change
 rename-2026-12-22b-cf-oldname h: refused, dynamic-access-possible
-rename-2026-12-22b-cf-oldname i: refused, binding-would-change
+rename-2026-12-22b-cf-oldname i: refused, dynamic-access-possible
 rename-2026-12-22b-collinit a: refused, binding-would-change
 rename-2026-12-22b-collinit b: refused, binding-would-change
 rename-2026-12-22b-collinit c: refused, binding-would-change
@@ -568,7 +568,7 @@ rename-2026-12-22b-custmarshal d: refused, string-names-symbol
 rename-2026-12-22b-deconstruct a: refused, binding-would-change
 rename-2026-12-22b-deconstruct b: refused, binding-would-change
 rename-2026-12-22b-deconstruct c: refused, binding-would-change
-rename-2026-12-22b-deconstruct d: refused, binding-would-change
+rename-2026-12-22b-deconstruct d: accepted
 rename-2026-12-22b-dyn-await a: refused, binding-would-change
 rename-2026-12-22b-dyn-await b: refused, binding-would-change
 rename-2026-12-22b-dyn-await c: refused, binding-would-change
@@ -641,7 +641,7 @@ rename-2026-12-22b-handler b: refused, binding-would-change
 rename-2026-12-22b-handler c: refused, binding-would-change
 rename-2026-12-22b-handler d: refused, binding-would-change
 rename-2026-12-22b-handler e: accepted
-rename-2026-12-22b-handler f: refused, binding-would-change
+rename-2026-12-22b-handler f: accepted
 rename-2026-12-22b-implicit-anon a: accepted
 rename-2026-12-22b-implicit-anon b: accepted
 rename-2026-12-22b-implicit-anon c: accepted
@@ -773,13 +773,13 @@ rename-2026-12-22b-pinvoke-local c: refused, string-names-symbol
 rename-2026-12-22b-pinvoke-local d: accepted
 rename-2026-12-22b-pinvoke-local e: accepted
 rename-2026-12-22b-query a: refused, binding-would-change
-rename-2026-12-22b-query b: refused, binding-would-change
+rename-2026-12-22b-query b: accepted
 rename-2026-12-22b-query c: refused, binding-would-change
-rename-2026-12-22b-query d: refused, binding-would-change
-rename-2026-12-22b-query e: refused, binding-would-change
-rename-2026-12-22b-query f: refused, binding-would-change
+rename-2026-12-22b-query d: accepted
+rename-2026-12-22b-query e: accepted
+rename-2026-12-22b-query f: accepted
 rename-2026-12-22b-query g: refused, binding-would-change
-rename-2026-12-22b-query h: refused, binding-would-change
+rename-2026-12-22b-query h: accepted
 rename-2026-12-22b-query2 a: refused, binding-would-change
 rename-2026-12-22b-query2 b: refused, binding-would-change
 rename-2026-12-22b-query2 c: refused, binding-would-change
@@ -805,11 +805,11 @@ rename-2026-12-22b-record-synth g: refused, binding-would-change
 rename-2026-12-22b-record-synth h: refused, binding-would-change
 rename-2026-12-22b-reflect-str e: refused, dynamic-access-possible
 rename-2026-12-22b-slice a: refused, binding-would-change
-rename-2026-12-22b-slice b: refused, binding-would-change
-rename-2026-12-22b-slice c: refused, binding-would-change
+rename-2026-12-22b-slice b: accepted
+rename-2026-12-22b-slice c: accepted
 rename-2026-12-22b-slice d: refused, binding-would-change
 rename-2026-12-22b-slice e: refused, binding-would-change
-rename-2026-12-22b-slice f: refused, binding-would-change
+rename-2026-12-22b-slice f: accepted
 rename-2026-12-22b-slice g: refused, binding-would-change
 rename-2026-12-22b-slot-accessor1 a: accepted
 rename-2026-12-22b-slot-accessor1 b: accepted

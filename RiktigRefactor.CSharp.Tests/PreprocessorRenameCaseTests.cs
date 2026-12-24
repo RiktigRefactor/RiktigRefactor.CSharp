@@ -31,4 +31,31 @@ public class PreprocessorRenameCaseTests
             .RenameTo("LabelAttribute")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // A local can only be used in the member that declares it, so the region means another `result` in every configuration.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §7.7.1 General")]
+    public Task LocalNameInDisabledRegionOfAnotherMember()
+        => RenameCase.InDirectory("preprocessor/local-name-in-disabled-region-of-another-member")
+            .RenameTo("doubled")
+            .RunAsync();
+
+    // The region uses the local, and it would not be renamed.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task LocalNameInDisabledRegionOfItsMember()
+        => RenameCase.InDirectory("preprocessor/local-name-in-disabled-region-of-its-member")
+            .RenameTo("sum")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // In another configuration the member ends later, after a region that uses the local.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task LocalNameInDisabledRegionAfterConditionalEnd()
+        => RenameCase.InDirectory("preprocessor/local-name-in-disabled-region-after-conditional-end")
+            .RenameTo("sum")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }

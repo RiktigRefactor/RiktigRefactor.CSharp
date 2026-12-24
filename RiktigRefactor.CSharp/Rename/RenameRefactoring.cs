@@ -37,14 +37,9 @@ public static class RenameRefactoring
         var target = symbol.Symbol!;
         var oldName = DeclaredName(target);
         var unescapedNewName = newName.StartsWith('@') ? newName[1..] : newName;
-        var isReservedKeyword = SyntaxFacts.GetKeywordKind(unescapedNewName) != SyntaxKind.None;
-        var hasIgnoredCharacter = unescapedNewName.Any(character => char.GetUnicodeCategory(character) == System.Globalization.UnicodeCategory.Format);
-        if (!SyntaxFacts.IsValidIdentifier(unescapedNewName) || hasIgnoredCharacter || (isReservedKeyword && !newName.StartsWith('@')))
+        if (FindProblemWithName(newName, unescapedNewName) is { } nameProblem)
         {
-            return RefactoringResult.Refuse(
-                RefusalCodes.InvalidIdentifier,
-                $"`{newName}` is not a valid C# identifier.",
-                suggestion: isReservedKeyword ? $"Write `@{newName}` to use a keyword as an identifier." : null);
+            return RefactoringResult.Refuse(nameProblem);
         }
 
         if (unescapedNewName == oldName)
@@ -91,6 +86,12 @@ public static class RenameRefactoring
 
         var errorsAfter = await ErrorCountsAsync(newSolution, cancellationToken).ConfigureAwait(false);
         var newErrors = errorsAfter.Where(pair => pair.Value > errorsBefore.GetValueOrDefault(pair.Key)).Select(pair => pair.Key).ToList();
+        var implicitUse = await RenamePreconditions.FindPatternBasedUseAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
+        if (newErrors.Count > 0 && implicitUse is not null)
+        {
+            return RefactoringResult.Refuse(implicitUse);
+        }
+
         if (newErrors.Count > 0)
         {
             var isDeclarationConflict = newErrors.Any(error => DeclarationConflictErrors.Contains(error.Id));
@@ -117,7 +118,7 @@ public static class RenameRefactoring
             ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
-            return RefactoringResult.Refuse(bindingChange with { Suggestion = "Choose a different name." });
+            return RefactoringResult.Refuse((implicitUse ?? bindingChange) with { Suggestion = "Choose a different name." });
         }
 
         var otherRefusal = await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
@@ -135,6 +136,19 @@ public static class RenameRefactoring
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
     }
 
+    static RefusalReason? FindProblemWithName(string newName, string unescapedNewName)
+    {
+        var isReservedKeyword = SyntaxFacts.GetKeywordKind(unescapedNewName) != SyntaxKind.None;
+        var hasIgnoredCharacter = unescapedNewName.Any(character => char.GetUnicodeCategory(character) == System.Globalization.UnicodeCategory.Format);
+        return !SyntaxFacts.IsValidIdentifier(unescapedNewName) || hasIgnoredCharacter || (isReservedKeyword && !newName.StartsWith('@'))
+            ? new RefusalReason(
+                RefusalCodes.InvalidIdentifier,
+                $"`{newName}` is not a valid C# identifier.",
+                null,
+                isReservedKeyword ? $"Write `@{newName}` to use a keyword as an identifier." : null)
+            : null;
+    }
+
     /// <summary>Finds a name that the program or the runtime uses as a value, and that would change.</summary>
     static async Task<RefusalReason?> FindNameChangeAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
         => await AttributeStrings.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
@@ -149,8 +163,8 @@ public static class RenameRefactoring
             ?? RenamePreconditions.FindRecognizedName(target, newName)
             ?? ResourceNames.FindNamedAfter(solution, target)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
-            ?? await FindPreprocessorConflictAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
-            ?? await RenamePreconditions.FindPatternBasedUseAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await FindPreprocessorConflictAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await RenamePreconditions.FindUseThatComparingCodeMissesAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindGeneratedCodeUseAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false);
 
     /// <summary>The code that uses the old or the new name by its spelling when it runs: `dynamic` operations, and, for what reflection can find, calls that are given the name.</summary>
@@ -274,18 +288,18 @@ public static class RenameRefactoring
 
     static async Task<RefusalReason?> FindPreprocessorConflictAsync(
         Solution solution,
+        ISymbol target,
         string oldName,
         string newName,
         CancellationToken cancellationToken)
     {
         // An attribute can be used without the suffix of its name.
         var names = new[] { oldName, newName }.SelectMany(name => new[] { name, name.EndsWith("Attribute", StringComparison.Ordinal) ? name[..^"Attribute".Length] : name }).Where(name => name.Length > 0).Distinct(StringComparer.Ordinal).ToList();
-        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        foreach (var place in await PlacesOfUses.FindAsync(solution, target, cancellationToken).ConfigureAwait(false))
         {
-            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
-            var disabled = root?.DescendantTrivia(descendIntoTrivia: true)
+            var disabled = place.DescendantTrivia(descendIntoTrivia: true)
                 .FirstOrDefault(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia) && names.Any(name => IdentifierText.Mentions(trivia.ToString(), name)));
-            if (disabled is { } trivia && trivia != default)
+            if (disabled is var trivia && trivia != default)
             {
                 return new RefusalReason(
                     RefusalCodes.PreprocessorRegion,
