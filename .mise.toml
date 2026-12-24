@@ -1,3 +1,7 @@
+[settings]
+# The .NET SDK and runtime share one dotnet-install.sh, so installing them at once can fail with "Permission denied".
+jobs = 1
+
 [tools]
 # The SDK, and the runtime of the version the projects target, so the tests don't roll forward to the SDK's runtime.
 dotnet = ["11.0.101", { version = "10.0.16", runtime = "dotnet" }]
