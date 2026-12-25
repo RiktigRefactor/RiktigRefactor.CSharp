@@ -75,24 +75,55 @@ public static class EvaluationSteps
             .Where(argument => !(argument.Parameter?.RefKind is RefKind.Ref or RefKind.Out && IsVariableOfFunction(argument.Value)))
             .Select(argument => new Step(argument.Value))];
 
-    /// <summary>A call on an object reads it first. One on a variable of a struct uses the variable itself, whatever is in it by then, unless the compiler copies it so that the call can't change it.</summary>
+    /// <summary>
+    /// A call reads its receiver before the arguments, except where the compiler passes a reference to the variable itself, which the member then finds as the arguments left it.
+    /// Reading a variable that the arguments can't change is the same in both cases, so only what the member finds changed there needs the exception.
+    /// </summary>
     static IReadOnlyList<Step> Receiver(IOperation? instance, ISymbol member)
+        => instance is null || IsPassedByReference(instance, member) ? [] : [new Step(instance)];
+
+    /// <summary>
+    /// Follows how the compiler emits a call on a struct (<c>EmitInstanceCallExpression</c> and <c>HasHome</c> in Roslyn's code generator).
+    /// A member of the struct itself gets a reference to the variable, and so does an override of a virtual member of its base types; any other inherited member gets the struct in a box.
+    /// The reference is to a copy where the member may write and the variable is readonly.
+    /// </summary>
+    static bool IsPassedByReference(IOperation instance, ISymbol member)
     {
-        if (instance is null)
+        if (instance.Type is not { IsValueType: true, TypeKind: not TypeKind.TypeParameter })
         {
-            return [];
+            return false;
         }
 
-        var takesVariable = member.ContainingType?.ExtensionParameter is { } extended
-            ? extended.RefKind == RefKind.Ref
-            : instance.Type is { IsValueType: true, TypeKind: not TypeKind.TypeParameter };
-        return takesVariable && IsVariableOfFunction(instance) && !(instance is IInstanceReferenceOperation && MayBeCopied(instance, member)) ? [] : [new Step(instance)];
+        if (member.ContainingType?.ExtensionParameter is { } extended)
+        {
+            return extended.RefKind == RefKind.Ref && IsWritableVariable(instance);
+        }
+
+        // `base.Equals` is not here, since `base` has the type `ValueType`.
+        var isBoxed = member.ContainingType is not { IsValueType: true } && member is not { IsVirtual: true } and not { IsOverride: true };
+        return !isBoxed && (IsWritableVariable(instance) || (IsReadOnlyMember(member) && IsVariableOfFunction(instance)));
     }
 
-    static bool MayBeCopied(IOperation self, ISymbol member)
-        => self.Type is not { IsReadOnly: true }
-            && !(member is IMethodSymbol { IsReadOnly: true })
-            && self.SemanticModel?.GetEnclosingSymbol(self.Syntax.SpanStart) is not IMethodSymbol { IsReadOnly: false };
+    static bool IsReadOnlyMember(ISymbol member) => member.ContainingType is { IsReadOnly: true, IsValueType: true } || member switch
+    {
+        IMethodSymbol method => method.IsReadOnly,
+        IPropertySymbol property => property.GetMethod is not { IsReadOnly: false } && property.SetMethod is not { IsReadOnly: false },
+        _ => false,
+    };
+
+    /// <summary>
+    /// True for a variable, or a part of a struct in one, that the compiler lets a member write.
+    /// The variables of `foreach` and `using` can't be assigned, but are not copied. A readonly field is writable in a constructor only, which is not worth telling apart.
+    /// </summary>
+    static bool IsWritableVariable(IOperation operation) => operation switch
+    {
+        ILocalReferenceOperation { Local.IsRef: false } or IParameterReferenceOperation { Parameter.RefKind: RefKind.None } => true,
+        IInstanceReferenceOperation => IsThis(operation) && operation.SemanticModel?.GetEnclosingSymbol(operation.Syntax.SpanStart) is IMethodSymbol { IsReadOnly: false, ContainingType.IsReadOnly: false },
+        IFieldReferenceOperation { Field: { RefKind: RefKind.None, IsReadOnly: false }, Instance: { Type.IsValueType: true } instance } => IsWritableVariable(instance),
+        _ => false,
+    };
+
+    static bool IsThis(IOperation operation) => operation is IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance, Type.IsValueType: true };
 
     /// <summary>What finding the target of an assignment evaluates, which comes before the value. The check for null or the bounds, and the write, come after it.</summary>
     static IReadOnlyList<Step>? Location(IOperation target, IOperation moved) => target switch
@@ -131,7 +162,7 @@ public static class EvaluationSteps
     {
         IDiscardOperation or ILocalReferenceOperation { Local.IsRef: false } or IParameterReferenceOperation { Parameter.RefKind: RefKind.None } => true,
         IDeclarationExpressionOperation declaration => IsVariableOfFunction(declaration.Expression),
-        IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance, Type.IsValueType: true } => true,
+        IInstanceReferenceOperation => IsThis(operation),
         IFieldReferenceOperation { Field.RefKind: RefKind.None, Instance: { Type.IsValueType: true } instance } => IsVariableOfFunction(instance),
         _ => false,
     };
