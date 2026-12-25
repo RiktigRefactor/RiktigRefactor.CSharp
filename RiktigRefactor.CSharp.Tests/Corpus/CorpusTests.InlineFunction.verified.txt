@@ -62,6 +62,93 @@ independent-2026-12-24-forms a9: accepted
 independent-2026-12-24-inparam a: accepted
 independent-2026-12-24-inparam b: accepted
 independent-2026-12-24-inparam c: accepted
+order-3-2026-12-24-fixed dx: accepted
+order-3-2026-12-24-fixed dy: accepted
+order-3-2026-12-24-fixed lafter: accepted
+order-3-2026-12-24-fixed lassign: accepted
+order-3-2026-12-24-fixed lcafter: refused, evaluation-order
+order-3-2026-12-24-fixed lcell: refused, evaluation-order
+order-3-2026-12-24-fixed lget: accepted
+order-3-2026-12-24-fixed lout: refused, evaluation-order
+order-3-2026-12-24-fixed lref: refused, evaluation-order
+order-3-2026-12-24-fixed rby: refused, evaluation-order
+order-3-2026-12-24-fixed rid: refused, evaluation-order
+order-3-2026-12-24-fixed rname: refused, evaluation-order
+order-3-2026-12-24-fixed rplain: accepted
+order-3-2026-12-24-receivers aai: accepted
+order-3-2026-12-24-receivers carr: refused, evaluation-order
+order-3-2026-12-24-receivers cfe: accepted
+order-3-2026-12-24-receivers crr: refused, evaluation-order
+order-3-2026-12-24-receivers crw: refused, evaluation-order
+order-3-2026-12-24-receivers crwp: refused, evaluation-order
+order-3-2026-12-24-receivers cus: accepted
+order-3-2026-12-24-receivers fmpa: refused, evaluation-order
+order-3-2026-12-24-receivers fmpb: refused, evaluation-order
+order-3-2026-12-24-receivers fmpc: refused, evaluation-order
+order-3-2026-12-24-receivers fmut: refused, evaluation-order
+order-3-2026-12-24-receivers fro: accepted
+order-3-2026-12-24-receivers frpa: accepted
+order-3-2026-12-24-receivers fsr: refused, evaluation-order
+order-3-2026-12-24-receivers fst: refused, evaluation-order
+order-3-2026-12-24-receivers gen: refused, evaluation-order
+order-3-2026-12-24-receivers geneq: refused, evaluation-order
+order-3-2026-12-24-receivers icmp: refused, evaluation-order
+order-3-2026-12-24-receivers idate: accepted
+order-3-2026-12-24-receivers ieq: accepted
+order-3-2026-12-24-receivers ifmt: refused, evaluation-order
+order-3-2026-12-24-receivers iint: accepted
+order-3-2026-12-24-receivers iintf: accepted
+order-3-2026-12-24-receivers ikv: accepted
+order-3-2026-12-24-receivers ipeq: accepted
+order-3-2026-12-24-receivers iseq: accepted
+order-3-2026-12-24-receivers la: accepted
+order-3-2026-12-24-receivers lai: accepted
+order-3-2026-12-24-receivers lais: accepted
+order-3-2026-12-24-receivers lap: accepted
+order-3-2026-12-24-receivers lapc: refused, evaluation-order
+order-3-2026-12-24-receivers lav: accepted
+order-3-2026-12-24-receivers lb: refused, evaluation-order
+order-3-2026-12-24-receivers lbi: refused, evaluation-order
+order-3-2026-12-24-receivers lbp: accepted
+order-3-2026-12-24-receivers lbs: accepted
+order-3-2026-12-24-receivers lc: accepted
+order-3-2026-12-24-receivers lqa: refused, evaluation-order
+order-3-2026-12-24-receivers lqb: accepted
+order-3-2026-12-24-receivers mla: accepted
+order-3-2026-12-24-receivers mlb: refused, evaluation-order
+order-3-2026-12-24-receivers mlbp: accepted
+order-3-2026-12-24-receivers ncond: refused, evaluation-order
+order-3-2026-12-24-receivers neq: accepted
+order-3-2026-12-24-receivers ngv: accepted
+order-3-2026-12-24-receivers nval: refused, evaluation-order
+order-3-2026-12-24-receivers pin: refused, evaluation-order
+order-3-2026-12-24-receivers ppb: refused, evaluation-order
+order-3-2026-12-24-receivers pval: accepted
+order-3-2026-12-24-receivers sadd: accepted
+order-3-2026-12-24-receivers sbase: refused, evaluation-order
+order-3-2026-12-24-receivers shash: refused, evaluation-order
+order-3-2026-12-24-receivers sin: accepted
+order-3-2026-12-24-receivers speek: accepted
+order-3-2026-12-24-receivers sri: refused, evaluation-order
+order-3-2026-12-24-receivers srip: accepted
+order-3-2026-12-24-receivers sthis: accepted
+order-3-2026-12-24-receivers ta: accepted
+order-3-2026-12-24-receivers tb: refused, evaluation-order
+order-3-2026-12-24-receivers xbox: refused, evaluation-order
+order-3-2026-12-24-receivers xin: refused, evaluation-order
+order-3-2026-12-24-receivers xins: refused, evaluation-order
+order-3-2026-12-24-receivers xinv: refused, evaluation-order
+order-3-2026-12-24-receivers xparen: accepted
+order-3-2026-12-24-receivers xref: accepted
+order-3-2026-12-24-receivers xrefs: accepted
+order-3-2026-12-24-receivers xval: refused, evaluation-order
+order-3-2026-12-24-receivers ya: accepted
+order-3-2026-12-24-receivers yb: refused, evaluation-order
+order-3-2026-12-24-receivers zadd: refused, evaluation-order
+order-3-2026-12-24-receivers zin: refused, evaluation-order
+order-3-2026-12-24-receivers zinp: accepted
+order-3-2026-12-24-receivers zpeek: accepted
+order-3-2026-12-24-receivers zrip: accepted
 review-2026-12-24-callerarg a: accepted
 review-2026-12-24-callermember a: refused, caller-info
 review-2026-12-24-const-bytector a: refused, binding-would-change
@@ -94,3 +181,53 @@ round2-2026-12-24-checkedctx paren: refused, unsupported-construct
 round2-2026-12-24-order concat: refused, evaluation-order
 round2-2026-12-24-order paramsc: refused, evaluation-order
 round2-2026-12-24-order rank: refused, evaluation-order
+round3-hand-2026-12-24-chk chk: refused, expression-tree-or-query
+round3-hand-2026-12-24-chk chkarg2: refused, unsupported-construct
+round3-hand-2026-12-24-chk chkarg: refused, unsupported-construct
+round3-hand-2026-12-24-chk unchk: refused, expression-tree-or-query
+round3-hand-2026-12-24-ident arr: accepted
+round3-hand-2026-12-24-ident arrinit: accepted
+round3-hand-2026-12-24-ident box: accepted
+round3-hand-2026-12-24-ident concat: accepted
+round3-hand-2026-12-24-ident condarg: accepted
+round3-hand-2026-12-24-ident interp: accepted
+round3-hand-2026-12-24-ident lam: accepted
+round3-hand-2026-12-24-ident mg: accepted
+round3-hand-2026-12-24-ident mut: accepted
+round3-hand-2026-12-24-ident tup: accepted
+round3-hand-2026-12-24-ident twicefail: accepted
+round3-hand-2026-12-24-ident unused: accepted
+round3-hand-2026-12-24-ident unusedfail: accepted
+round3-hand-2026-12-24-misc andalso: accepted
+round3-hand-2026-12-24-misc big: accepted
+round3-hand-2026-12-24-misc bump: accepted
+round3-hand-2026-12-24-misc cap: refused, unsupported-construct
+round3-hand-2026-12-24-misc clear: accepted
+round3-hand-2026-12-24-misc coal: accepted
+round3-hand-2026-12-24-misc deflt: refused, not-ordinary-parameter
+round3-hand-2026-12-24-misc eq: accepted
+round3-hand-2026-12-24-misc ext: refused, not-static-method
+round3-hand-2026-12-24-misc generic: refused, not-static-method
+round3-hand-2026-12-24-misc half: accepted
+round3-hand-2026-12-24-misc iface: refused, target-typed-expression
+round3-hand-2026-12-24-misc incp: accepted
+round3-hand-2026-12-24-misc later: refused, unsupported-construct
+round3-hand-2026-12-24-misc loopp: refused, unsupported-construct
+round3-hand-2026-12-24-misc named: accepted
+round3-hand-2026-12-24-misc nameofp: refused, unsupported-construct
+round3-hand-2026-12-24-misc neg: accepted
+round3-hand-2026-12-24-misc otherclass: refused, no-symbol
+round3-hand-2026-12-24-misc paramsz: refused, not-ordinary-parameter
+round3-hand-2026-12-24-misc prec: accepted
+round3-hand-2026-12-24-misc precarg: accepted
+round3-hand-2026-12-24-misc refp: accepted
+round3-hand-2026-12-24-misc retconv: refused, target-typed-expression
+round3-hand-2026-12-24-misc shadow: refused, unsupported-construct
+round3-hand-2026-12-24-misc shadowstatic: refused, binding-would-change
+round3-hand-2026-12-24-recv flag: refused, not-static-method
+round3-hand-2026-12-24-recv rofield: refused, not-static-method
+round3-hand-2026-12-24-recv rofieldb: refused, not-static-method
+round3-hand-2026-12-24-recv2 flag: accepted
+round3-hand-2026-12-24-recv2 ro: accepted
+round3-hand-2026-12-24-recv2 rw: accepted
+round3-hand-2026-12-24-recv2 swapped: accepted

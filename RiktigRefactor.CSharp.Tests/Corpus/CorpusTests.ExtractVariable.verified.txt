@@ -177,6 +177,101 @@ order-2026-12-24-targets stusing: accepted
 order-2026-12-24-targets swap2: accepted
 order-2026-12-24-targets swap: refused, evaluation-order
 order-2026-12-24-targets thisstruct: accepted
+order-3-2026-12-24-fixed dx: accepted
+order-3-2026-12-24-fixed dy: accepted
+order-3-2026-12-24-fixed lafter: accepted
+order-3-2026-12-24-fixed lassign: accepted
+order-3-2026-12-24-fixed lcafter: refused, evaluation-order
+order-3-2026-12-24-fixed lcell: refused, evaluation-order
+order-3-2026-12-24-fixed lget: accepted
+order-3-2026-12-24-fixed lout: refused, evaluation-order
+order-3-2026-12-24-fixed lref: refused, evaluation-order
+order-3-2026-12-24-fixed rby: refused, evaluation-order
+order-3-2026-12-24-fixed rid: refused, evaluation-order
+order-3-2026-12-24-fixed rname: refused, evaluation-order
+order-3-2026-12-24-fixed rplain: accepted
+order-3-2026-12-24-receivers aa: accepted
+order-3-2026-12-24-receivers aai: accepted
+order-3-2026-12-24-receivers ab: refused, evaluation-order
+order-3-2026-12-24-receivers abp: accepted
+order-3-2026-12-24-receivers aqa: accepted
+order-3-2026-12-24-receivers aqb: accepted
+order-3-2026-12-24-receivers carr: refused, evaluation-order
+order-3-2026-12-24-receivers ccon: accepted
+order-3-2026-12-24-receivers cfe: accepted
+order-3-2026-12-24-receivers crr: refused, evaluation-order
+order-3-2026-12-24-receivers crw: refused, evaluation-order
+order-3-2026-12-24-receivers crwp: refused, evaluation-order
+order-3-2026-12-24-receivers cus: accepted
+order-3-2026-12-24-receivers fmpa: refused, evaluation-order
+order-3-2026-12-24-receivers fmpb: refused, evaluation-order
+order-3-2026-12-24-receivers fmpc: refused, evaluation-order
+order-3-2026-12-24-receivers fmut: refused, evaluation-order
+order-3-2026-12-24-receivers fro: accepted
+order-3-2026-12-24-receivers frpa: accepted
+order-3-2026-12-24-receivers fsr: refused, evaluation-order
+order-3-2026-12-24-receivers fst: refused, evaluation-order
+order-3-2026-12-24-receivers gen: refused, evaluation-order
+order-3-2026-12-24-receivers geneq: refused, evaluation-order
+order-3-2026-12-24-receivers icmp: refused, evaluation-order
+order-3-2026-12-24-receivers idate: accepted
+order-3-2026-12-24-receivers ieq: accepted
+order-3-2026-12-24-receivers ifmt: refused, evaluation-order
+order-3-2026-12-24-receivers ihas: refused, evaluation-order
+order-3-2026-12-24-receivers iint: accepted
+order-3-2026-12-24-receivers iintf: accepted
+order-3-2026-12-24-receivers ikv: accepted
+order-3-2026-12-24-receivers ipeq: accepted
+order-3-2026-12-24-receivers iseq: accepted
+order-3-2026-12-24-receivers la: accepted
+order-3-2026-12-24-receivers lai: accepted
+order-3-2026-12-24-receivers lais: accepted
+order-3-2026-12-24-receivers lap: accepted
+order-3-2026-12-24-receivers lapc: refused, evaluation-order
+order-3-2026-12-24-receivers lav: accepted
+order-3-2026-12-24-receivers lb: refused, evaluation-order
+order-3-2026-12-24-receivers lbi: refused, evaluation-order
+order-3-2026-12-24-receivers lbp: accepted
+order-3-2026-12-24-receivers lbs: accepted
+order-3-2026-12-24-receivers lc: accepted
+order-3-2026-12-24-receivers lev: accepted
+order-3-2026-12-24-receivers lqa: refused, evaluation-order
+order-3-2026-12-24-receivers lqb: accepted
+order-3-2026-12-24-receivers mla: accepted
+order-3-2026-12-24-receivers mlb: refused, evaluation-order
+order-3-2026-12-24-receivers mlbp: accepted
+order-3-2026-12-24-receivers ncond: refused, evaluation-order
+order-3-2026-12-24-receivers neq: accepted
+order-3-2026-12-24-receivers ngv: accepted
+order-3-2026-12-24-receivers nval: refused, evaluation-order
+order-3-2026-12-24-receivers pin: refused, evaluation-order
+order-3-2026-12-24-receivers ppb: refused, evaluation-order
+order-3-2026-12-24-receivers pval: accepted
+order-3-2026-12-24-receivers sadd: accepted
+order-3-2026-12-24-receivers sbase: refused, evaluation-order
+order-3-2026-12-24-receivers shash: refused, evaluation-order
+order-3-2026-12-24-receivers sin: accepted
+order-3-2026-12-24-receivers speek: accepted
+order-3-2026-12-24-receivers sri: refused, evaluation-order
+order-3-2026-12-24-receivers srip: accepted
+order-3-2026-12-24-receivers sthis: accepted
+order-3-2026-12-24-receivers ta: accepted
+order-3-2026-12-24-receivers tb: refused, evaluation-order
+order-3-2026-12-24-receivers xbox: refused, evaluation-order
+order-3-2026-12-24-receivers xin: refused, evaluation-order
+order-3-2026-12-24-receivers xins: refused, evaluation-order
+order-3-2026-12-24-receivers xinv: refused, evaluation-order
+order-3-2026-12-24-receivers xparen: accepted
+order-3-2026-12-24-receivers xref: accepted
+order-3-2026-12-24-receivers xrefs: accepted
+order-3-2026-12-24-receivers xval: refused, evaluation-order
+order-3-2026-12-24-receivers ya: accepted
+order-3-2026-12-24-receivers yb: refused, evaluation-order
+order-3-2026-12-24-receivers zadd: refused, evaluation-order
+order-3-2026-12-24-receivers zin: refused, evaluation-order
+order-3-2026-12-24-receivers zinp: accepted
+order-3-2026-12-24-receivers zpeek: accepted
+order-3-2026-12-24-receivers zrip: accepted
 review-2026-12-24-const-bytector a: refused, target-typed-expression
 review-2026-12-24-const-byteoverload a: refused, target-typed-expression
 review-2026-12-24-const-dynamicarg a: refused, binding-would-change
@@ -267,3 +362,749 @@ round2-2026-12-24-structhidden2 patprop: refused, evaluation-order
 round2-2026-12-24-structhidden2 prop: refused, evaluation-order
 round2-2026-12-24-structhidden2 spread: refused, evaluation-order
 round2-2026-12-24-structhidden2 tostr: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 and_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coal_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 coalasg_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 cond_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx000 or_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 condacc_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 locfn_cF: accepted
+round3-contexts-2026-12-24-ctx001 locfn_div0: accepted
+round3-contexts-2026-12-24-ctx001 locfn_k1: accepted
+round3-contexts-2026-12-24-ctx001 locfn_loc5: accepted
+round3-contexts-2026-12-24-ctx001 locfn_ro: accepted
+round3-contexts-2026-12-24-ctx001 locfn_tick: accepted
+round3-contexts-2026-12-24-ctx001 query_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 query_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 query_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx001 query_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 query_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx001 query_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx001 queryx_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx001 queryx_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 swarm_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swarm_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swarm_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swarm_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swarm_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swarm_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swval_cF: accepted
+round3-contexts-2026-12-24-ctx002 swval_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swval_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swval_loc5: accepted
+round3-contexts-2026-12-24-ctx002 swval_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx002 swval_tick: accepted
+round3-contexts-2026-12-24-ctx003 elifcond_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 elifcond_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 elifcond_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 elifcond_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 elifcond_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 elifcond_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx003 finally_cF: accepted
+round3-contexts-2026-12-24-ctx003 finally_div0: accepted
+round3-contexts-2026-12-24-ctx003 finally_k1: accepted
+round3-contexts-2026-12-24-ctx003 finally_loc5: accepted
+round3-contexts-2026-12-24-ctx003 finally_ro: accepted
+round3-contexts-2026-12-24-ctx003 finally_tick: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_cF: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_div0: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_k1: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_loc5: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_ro: accepted
+round3-contexts-2026-12-24-ctx003 ifbody_tick: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_cF: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_div0: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_k1: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_loc5: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_ro: accepted
+round3-contexts-2026-12-24-ctx003 ifcond_tick: accepted
+round3-contexts-2026-12-24-ctx003 try_cF: accepted
+round3-contexts-2026-12-24-ctx003 try_div0: accepted
+round3-contexts-2026-12-24-ctx003 try_k1: accepted
+round3-contexts-2026-12-24-ctx003 try_loc5: accepted
+round3-contexts-2026-12-24-ctx003 try_ro: accepted
+round3-contexts-2026-12-24-ctx003 try_tick: accepted
+round3-contexts-2026-12-24-ctx004 forcond_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forcond_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forcond_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forcond_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forcond_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forcond_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 foreach_cF: accepted
+round3-contexts-2026-12-24-ctx004 foreach_div0: accepted
+round3-contexts-2026-12-24-ctx004 foreach_k1: accepted
+round3-contexts-2026-12-24-ctx004 foreach_loc5: accepted
+round3-contexts-2026-12-24-ctx004 foreach_ro: accepted
+round3-contexts-2026-12-24-ctx004 foreach_tick: accepted
+round3-contexts-2026-12-24-ctx004 forinc_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinc_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinc_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinc_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinc_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinc_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 forinit_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx004 whilecond_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 dowhile_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx005 loopbody_cF: accepted
+round3-contexts-2026-12-24-ctx005 loopbody_div0: accepted
+round3-contexts-2026-12-24-ctx005 loopbody_k1: accepted
+round3-contexts-2026-12-24-ctx005 loopbody_loc5: accepted
+round3-contexts-2026-12-24-ctx005 loopbody_ro: accepted
+round3-contexts-2026-12-24-ctx005 loopbody_tick: accepted
+round3-contexts-2026-12-24-ctx005 using_cF: accepted
+round3-contexts-2026-12-24-ctx005 using_div0: accepted
+round3-contexts-2026-12-24-ctx005 using_k1: accepted
+round3-contexts-2026-12-24-ctx005 using_loc5: accepted
+round3-contexts-2026-12-24-ctx005 using_ro: accepted
+round3-contexts-2026-12-24-ctx005 using_tick: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_cF: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_div0: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_k1: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_loc5: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_ro: accepted
+round3-contexts-2026-12-24-ctx005 usingdecl_tick: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_cF: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_div0: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_k1: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_loc5: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_ro: accepted
+round3-contexts-2026-12-24-ctx005 usingexpr_tick: accepted
+round3-contexts-2026-12-24-ctx006 collinit1_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit1_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit1_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit1_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit1_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit1_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 collinit_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 lock_cF: accepted
+round3-contexts-2026-12-24-ctx006 lock_div0: accepted
+round3-contexts-2026-12-24-ctx006 lock_k1: accepted
+round3-contexts-2026-12-24-ctx006 lock_loc5: accepted
+round3-contexts-2026-12-24-ctx006 lock_ro: accepted
+round3-contexts-2026-12-24-ctx006 lock_tick: accepted
+round3-contexts-2026-12-24-ctx006 objinit2_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit2_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit2_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit2_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit2_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit2_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx006 objinit_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 anon1_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon1_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon1_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon1_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon1_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon1_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 anon_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 cmpasg_cF: accepted
+round3-contexts-2026-12-24-ctx007 cmpasg_div0: accepted
+round3-contexts-2026-12-24-ctx007 cmpasg_k1: accepted
+round3-contexts-2026-12-24-ctx007 cmpasg_loc5: accepted
+round3-contexts-2026-12-24-ctx007 cmpasg_ro: accepted
+round3-contexts-2026-12-24-ctx007 cmpasg_tick: accepted
+round3-contexts-2026-12-24-ctx007 dictinit_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 dictinit_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 dictinit_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 dictinit_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 dictinit_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 dictinit_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx007 with_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 with_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 with_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 with_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 with_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx007 with_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmparr_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmparr_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmparr_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmparr_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmparr_ro: accepted
+round3-contexts-2026-12-24-ctx008 cmparr_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmpprop_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmpprop_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmpprop_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmpprop_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 cmpprop_ro: accepted
+round3-contexts-2026-12-24-ctx008 cmpprop_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 concat_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 concat_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 concat_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 concat_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 concat_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 concat_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 interp_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 interp_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 interp_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 interp_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 interp_ro: accepted
+round3-contexts-2026-12-24-ctx008 interp_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx008 throwx_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 throwx_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 throwx_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 throwx_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 throwx_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx008 throwx_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 decon2_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon2_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon2_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon2_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon2_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon2_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx009 decon_cF: accepted
+round3-contexts-2026-12-24-ctx009 decon_div0: accepted
+round3-contexts-2026-12-24-ctx009 decon_k1: accepted
+round3-contexts-2026-12-24-ctx009 decon_loc5: accepted
+round3-contexts-2026-12-24-ctx009 decon_ro: accepted
+round3-contexts-2026-12-24-ctx009 decon_tick: accepted
+round3-contexts-2026-12-24-ctx009 hat_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 hat_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 hat_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 hat_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 hat_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 hat_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx009 idxasg_cF: accepted
+round3-contexts-2026-12-24-ctx009 idxasg_div0: accepted
+round3-contexts-2026-12-24-ctx009 idxasg_k1: accepted
+round3-contexts-2026-12-24-ctx009 idxasg_loc5: accepted
+round3-contexts-2026-12-24-ctx009 idxasg_ro: accepted
+round3-contexts-2026-12-24-ctx009 idxasg_tick: accepted
+round3-contexts-2026-12-24-ctx009 range_cF: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx009 range_div0: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx009 range_k1: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx009 range_loc5: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx009 range_ro: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx009 range_tick: refused, target-typed-expression
+round3-contexts-2026-12-24-ctx010 caseguard_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 caseguard_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 caseguard_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 caseguard_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 caseguard_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 caseguard_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 catchfilter_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 defer_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 named_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 named_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 named_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 named_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 named_ro: accepted
+round3-contexts-2026-12-24-ctx010 named_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 stackalloc_cF: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 stackalloc_div0: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 stackalloc_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 stackalloc_loc5: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 stackalloc_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx010 stackalloc_tick: refused, invalid-selection
+round3-contexts-2026-12-24-ctx011 evt_cF: accepted
+round3-contexts-2026-12-24-ctx011 evt_div0: accepted
+round3-contexts-2026-12-24-ctx011 evt_k1: accepted
+round3-contexts-2026-12-24-ctx011 evt_loc5: accepted
+round3-contexts-2026-12-24-ctx011 evt_ro: accepted
+round3-contexts-2026-12-24-ctx011 evt_tick: accepted
+round3-contexts-2026-12-24-ctx011 ispat_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 ispat_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 ispat_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 ispat_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 ispat_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 ispat_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 nested_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx011 propset_cF: accepted
+round3-contexts-2026-12-24-ctx011 propset_div0: accepted
+round3-contexts-2026-12-24-ctx011 propset_k1: accepted
+round3-contexts-2026-12-24-ctx011 propset_loc5: accepted
+round3-contexts-2026-12-24-ctx011 propset_ro: accepted
+round3-contexts-2026-12-24-ctx011 propset_tick: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_cF: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_div0: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_k1: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_loc5: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_ro: accepted
+round3-contexts-2026-12-24-ctx011 swstmt_tick: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_cF: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_div0: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_k1: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_loc5: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_ro: accepted
+round3-contexts-2026-12-24-ctx012 ctorstat_tick: accepted
+round3-contexts-2026-12-24-ctx012 idxset_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 idxset_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 idxset_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 idxset_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 idxset_ro: accepted
+round3-contexts-2026-12-24-ctx012 idxset_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 statcall_cF: accepted
+round3-contexts-2026-12-24-ctx012 statcall_div0: accepted
+round3-contexts-2026-12-24-ctx012 statcall_k1: accepted
+round3-contexts-2026-12-24-ctx012 statcall_loc5: accepted
+round3-contexts-2026-12-24-ctx012 statcall_ro: accepted
+round3-contexts-2026-12-24-ctx012 statcall_tick: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_cF: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_div0: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_k1: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_loc5: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_ro: accepted
+round3-contexts-2026-12-24-ctx012 statfld2_tick: accepted
+round3-contexts-2026-12-24-ctx012 statfld_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 statfld_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 statfld_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx012 statfld_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx012 statfld_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx012 statfld_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 argsplat_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 argsplat_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 argsplat_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 argsplat_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 argsplat_ro: accepted
+round3-contexts-2026-12-24-ctx013 argsplat_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 arrcov_cF: accepted
+round3-contexts-2026-12-24-ctx013 arrcov_div0: accepted
+round3-contexts-2026-12-24-ctx013 arrcov_k1: accepted
+round3-contexts-2026-12-24-ctx013 arrcov_loc5: accepted
+round3-contexts-2026-12-24-ctx013 arrcov_ro: accepted
+round3-contexts-2026-12-24-ctx013 arrcov_tick: accepted
+round3-contexts-2026-12-24-ctx013 cast_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 cast_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 cast_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx013 cast_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 cast_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx013 cast_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 ret_cF: accepted
+round3-contexts-2026-12-24-ctx013 ret_div0: accepted
+round3-contexts-2026-12-24-ctx013 ret_k1: accepted
+round3-contexts-2026-12-24-ctx013 ret_loc5: accepted
+round3-contexts-2026-12-24-ctx013 ret_ro: accepted
+round3-contexts-2026-12-24-ctx013 ret_tick: accepted
+round3-contexts-2026-12-24-ctx013 unbox_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 unbox_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 unbox_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx013 unbox_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx013 unbox_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx013 unbox_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 awaitx_cF: accepted
+round3-contexts-2026-12-24-ctx014 awaitx_div0: accepted
+round3-contexts-2026-12-24-ctx014 awaitx_k1: accepted
+round3-contexts-2026-12-24-ctx014 awaitx_loc5: accepted
+round3-contexts-2026-12-24-ctx014 awaitx_ro: accepted
+round3-contexts-2026-12-24-ctx014 awaitx_tick: accepted
+round3-contexts-2026-12-24-ctx014 lazy_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 nullchk_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 nullchk_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 nullchk_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx014 nullchk_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 nullchk_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx014 nullchk_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 refarg_cF: accepted
+round3-contexts-2026-12-24-ctx014 refarg_div0: accepted
+round3-contexts-2026-12-24-ctx014 refarg_k1: accepted
+round3-contexts-2026-12-24-ctx014 refarg_loc5: accepted
+round3-contexts-2026-12-24-ctx014 refarg_ro: accepted
+round3-contexts-2026-12-24-ctx014 refarg_tick: accepted
+round3-contexts-2026-12-24-ctx014 tern2_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 tern2_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 tern2_k1: refused, invalid-selection
+round3-contexts-2026-12-24-ctx014 tern2_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 tern2_ro: refused, invalid-selection
+round3-contexts-2026-12-24-ctx014 tern2_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx015 inarg_cF: accepted
+round3-contexts-2026-12-24-ctx015 inarg_div0: accepted
+round3-contexts-2026-12-24-ctx015 inarg_k1: accepted
+round3-contexts-2026-12-24-ctx015 inarg_loc5: accepted
+round3-contexts-2026-12-24-ctx015 inarg_ro: accepted
+round3-contexts-2026-12-24-ctx015 inarg_tick: accepted
+round3-contexts-2026-12-24-ctx015 outarg_cF: accepted
+round3-contexts-2026-12-24-ctx015 outarg_div0: accepted
+round3-contexts-2026-12-24-ctx015 outarg_k1: accepted
+round3-contexts-2026-12-24-ctx015 outarg_loc5: accepted
+round3-contexts-2026-12-24-ctx015 outarg_ro: accepted
+round3-contexts-2026-12-24-ctx015 outarg_tick: accepted
+round3-hand-2026-12-24-alias collinit: refused, evaluation-order
+round3-hand-2026-12-24-alias dictinit: refused, evaluation-order
+round3-hand-2026-12-24-alias idxnamed: refused, evaluation-order
+round3-hand-2026-12-24-alias inarg: refused, selection-is-variable
+round3-hand-2026-12-24-alias inloc: refused, selection-is-variable
+round3-hand-2026-12-24-alias mut: refused, selection-is-variable
+round3-hand-2026-12-24-alias mutarr: refused, selection-is-variable
+round3-hand-2026-12-24-alias mutf: refused, selection-is-variable
+round3-hand-2026-12-24-alias named: refused, evaluation-order
+round3-hand-2026-12-24-alias namedm: refused, evaluation-order
+round3-hand-2026-12-24-alias nullfld: refused, evaluation-order
+round3-hand-2026-12-24-alias objinit: refused, evaluation-order
+round3-hand-2026-12-24-alias recv: refused, selection-is-variable
+round3-hand-2026-12-24-alias recvarr: refused, selection-is-variable
+round3-hand-2026-12-24-alias recvloc: refused, selection-is-variable
+round3-hand-2026-12-24-alias refasg: refused, evaluation-order
+round3-hand-2026-12-24-alias refret: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-alias structelem: refused, evaluation-order
+round3-hand-2026-12-24-chk chk: refused, would-introduce-errors
+round3-hand-2026-12-24-chk chkcall: refused, would-introduce-errors
+round3-hand-2026-12-24-chk chkconv: refused, would-introduce-errors
+round3-hand-2026-12-24-chk chkdeep: refused, would-introduce-errors
+round3-hand-2026-12-24-chk chkneg: refused, would-introduce-errors
+round3-hand-2026-12-24-chk chkstmt: accepted
+round3-hand-2026-12-24-chk chkwhole: accepted
+round3-hand-2026-12-24-chk unchk: refused, would-introduce-errors
+round3-hand-2026-12-24-inplace arrcall: accepted
+round3-hand-2026-12-24-inplace arrnew: refused, evaluation-order
+round3-hand-2026-12-24-inplace arroob: refused, evaluation-order
+round3-hand-2026-12-24-inplace arrtuple: refused, evaluation-order
+round3-hand-2026-12-24-inplace cov: accepted
+round3-hand-2026-12-24-inplace fldcall: accepted
+round3-hand-2026-12-24-inplace fldnew: refused, evaluation-order
+round3-hand-2026-12-24-inplace idxnull: refused, evaluation-order
+round3-hand-2026-12-24-inplace propnull: refused, evaluation-order
+round3-hand-2026-12-24-inplace reffld: accepted
+round3-hand-2026-12-24-late lateF: refused, evaluation-order
+round3-hand-2026-12-24-late lateP: refused, evaluation-order
+round3-hand-2026-12-24-late lateR: refused, evaluation-order
+round3-hand-2026-12-24-misc baseeq: refused, evaluation-order
+round3-hand-2026-12-24-misc basehash: refused, evaluation-order
+round3-hand-2026-12-24-misc callerexpr: refused, would-introduce-errors
+round3-hand-2026-12-24-misc handler: refused, evaluation-order
+round3-hand-2026-12-24-misc ienum: refused, invalid-selection
+round3-hand-2026-12-24-misc listcoll: refused, invalid-selection
+round3-hand-2026-12-24-misc nameofx: refused, evaluation-order
+round3-hand-2026-12-24-misc nestcoll: refused, invalid-selection
+round3-hand-2026-12-24-misc sbappend: refused, evaluation-order
+round3-hand-2026-12-24-misc spread: refused, invalid-selection
+round3-hand-2026-12-24-misc spreadarr: refused, invalid-selection
+round3-hand-2026-12-24-nullasg nca: refused, evaluation-order
+round3-hand-2026-12-24-nullasg ncc: refused, evaluation-order
+round3-hand-2026-12-24-nullasg nci: refused, evaluation-order
+round3-hand-2026-12-24-nullasg ncidx: refused, evaluation-order
+round3-hand-2026-12-24-recv cmpto: refused, evaluation-order
+round3-hand-2026-12-24-recv flag: refused, evaluation-order
+round3-hand-2026-12-24-recv gettype: refused, evaluation-order
+round3-hand-2026-12-24-recv nullable: accepted
+round3-hand-2026-12-24-recv rofield: refused, evaluation-order
+round3-hand-2026-12-24-recv rolocal: accepted
+round3-hand-2026-12-24-recv roprop: refused, evaluation-order
+round3-hand-2026-12-24-recv rothis: refused, invalid-selection
+round3-hand-2026-12-24-recv rothisp: refused, invalid-selection
+round3-hand-2026-12-24-recv tostr: accepted
+round3-hand-2026-12-24-recv2 argrecv: refused, evaluation-order
+round3-hand-2026-12-24-recv2 compound: refused, evaluation-order
+round3-hand-2026-12-24-recv2 condrecv: refused, evaluation-order
+round3-hand-2026-12-24-recv2 nested: refused, evaluation-order
+round3-hand-2026-12-24-recv2 roclass: accepted
+round3-hand-2026-12-24-recv2 rothis: refused, evaluation-order
+round3-hand-2026-12-24-recv2 rothisp: refused, evaluation-order
+round3-hand-2026-12-24-recv2 tostrfmt: refused, evaluation-order
+round3-hand-2026-12-24-recv3 bangrecv: accepted
+round3-hand-2026-12-24-recv3 castrecv: refused, evaluation-order
+round3-hand-2026-12-24-recv3 chkrecv: accepted
+round3-hand-2026-12-24-recv3 enumeq: accepted
+round3-hand-2026-12-24-recv3 genrecv: accepted
+round3-hand-2026-12-24-recv3 ifacerecv: refused, evaluation-order
+round3-hand-2026-12-24-recv3 nullrecv: refused, evaluation-order
+round3-hand-2026-12-24-recv3 parenrecv: accepted
+round3-hand-2026-12-24-recv3 recrecv: accepted
+round3-hand-2026-12-24-recv3 tuprecv: accepted
+round3-hand-2026-12-24-roref roout: refused, evaluation-order
+round3-hand-2026-12-24-roref roref: refused, evaluation-order
+round3-hand-2026-12-24-stmt caseLbl: refused, invalid-selection
+round3-hand-2026-12-24-stmt decl2: refused, invalid-selection
+round3-hand-2026-12-24-stmt elif: refused, invalid-selection
+round3-hand-2026-12-24-stmt emb: refused, invalid-selection
+round3-hand-2026-12-24-stmt embelse: refused, invalid-selection
+round3-hand-2026-12-24-stmt exprbody: refused, invalid-selection
+round3-hand-2026-12-24-stmt foreachc: refused, evaluation-order
+round3-hand-2026-12-24-stmt forinit: refused, invalid-selection
+round3-hand-2026-12-24-stmt label: refused, invalid-selection
+round3-hand-2026-12-24-stmt labelloop: refused, invalid-selection
+round3-hand-2026-12-24-stmt lamexpr: accepted
+round3-hand-2026-12-24-stmt localfn: refused, evaluation-order
+round3-hand-2026-12-24-stmt lockv: refused, evaluation-order
+round3-hand-2026-12-24-stmt outv: refused, evaluation-order
+round3-hand-2026-12-24-stmt sw: refused, evaluation-order
+round3-hand-2026-12-24-stmt whilec: refused, invalid-selection
+round3-hand-2026-12-24-stmt yieldr: refused, evaluation-order
+round3-hand-2026-12-24-typing chr: accepted
+round3-hand-2026-12-24-typing coll: refused, target-typed-expression
+round3-hand-2026-12-24-typing cond: refused, target-typed-expression
+round3-hand-2026-12-24-typing constexpr: refused, target-typed-expression
+round3-hand-2026-12-24-typing deflt: refused, target-typed-expression
+round3-hand-2026-12-24-typing dl: refused, target-typed-expression
+round3-hand-2026-12-24-typing dyn: refused, evaluation-order
+round3-hand-2026-12-24-typing enlit: refused, target-typed-expression
+round3-hand-2026-12-24-typing fs: refused, target-typed-expression
+round3-hand-2026-12-24-typing mg: refused, target-typed-expression
+round3-hand-2026-12-24-typing newt: refused, would-introduce-errors
+round3-hand-2026-12-24-typing nul: refused, target-typed-expression
+round3-hand-2026-12-24-typing nullab: accepted
+round3-hand-2026-12-24-typing ovlit: refused, target-typed-expression
+round3-hand-2026-12-24-typing sw: refused, target-typed-expression
+round3-hand-2026-12-24-typing tup: refused, target-typed-expression
+round3-hand-2026-12-24-varish bang: refused, selection-is-variable
+round3-hand-2026-12-24-varish condval: accepted
+round3-hand-2026-12-24-varish hat: refused, selection-is-variable
+round3-hand-2026-12-24-varish inl: refused, selection-is-variable
+round3-hand-2026-12-24-varish lst: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish multi: refused, selection-is-variable
+round3-hand-2026-12-24-varish paren: refused, selection-is-variable
+round3-hand-2026-12-24-varish refcond: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish refidx: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish refprop: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish span: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish spanshow: refused, ref-or-pointer-across-boundary
+round3-hand-2026-12-24-varish tupitem: refused, selection-is-variable
+round3-receivers-2026-12-24-recv00 loc_cmp: accepted
+round3-receivers-2026-12-24-recv00 loc_eq: accepted
+round3-receivers-2026-12-24-recv00 loc_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 loc_fmt: accepted
+round3-receivers-2026-12-24-recv00 loc_get: accepted
+round3-receivers-2026-12-24-recv00 loc_idx: accepted
+round3-receivers-2026-12-24-recv00 loc_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 loc_refext: accepted
+round3-receivers-2026-12-24-recv00 loc_roget: accepted
+round3-receivers-2026-12-24-recv00 loc_setidx: accepted
+round3-receivers-2026-12-24-recv00 rof_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rof_roget: accepted
+round3-receivers-2026-12-24-recv00 rwf_cmp: accepted
+round3-receivers-2026-12-24-recv00 rwf_eq: accepted
+round3-receivers-2026-12-24-recv00 rwf_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rwf_fmt: accepted
+round3-receivers-2026-12-24-recv00 rwf_get: accepted
+round3-receivers-2026-12-24-recv00 rwf_idx: accepted
+round3-receivers-2026-12-24-recv00 rwf_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv00 rwf_refext: accepted
+round3-receivers-2026-12-24-recv00 rwf_roget: accepted
+round3-receivers-2026-12-24-recv00 rwf_setidx: accepted
+round3-receivers-2026-12-24-recv00 tup_get: accepted
+round3-receivers-2026-12-24-recv00 tup_roget: accepted
+round3-receivers-2026-12-24-recv01 arr_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_refext: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 arr_setidx: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_refext: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 cls_setidx: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 rocls_get: accepted
+round3-receivers-2026-12-24-recv01 rocls_roget: accepted
+round3-receivers-2026-12-24-recv01 tup_cmp: accepted
+round3-receivers-2026-12-24-recv01 tup_eq: accepted
+round3-receivers-2026-12-24-recv01 tup_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 tup_fmt: accepted
+round3-receivers-2026-12-24-recv01 tup_idx: accepted
+round3-receivers-2026-12-24-recv01 tup_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv01 tup_refext: accepted
+round3-receivers-2026-12-24-recv01 tup_setidx: accepted
+round3-receivers-2026-12-24-recv02 inp_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 inp_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 par_cmp: accepted
+round3-receivers-2026-12-24-recv02 par_eq: accepted
+round3-receivers-2026-12-24-recv02 par_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 par_fmt: accepted
+round3-receivers-2026-12-24-recv02 par_get: accepted
+round3-receivers-2026-12-24-recv02 par_idx: accepted
+round3-receivers-2026-12-24-recv02 par_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 par_refext: accepted
+round3-receivers-2026-12-24-recv02 par_roget: accepted
+round3-receivers-2026-12-24-recv02 par_setidx: accepted
+round3-receivers-2026-12-24-recv02 refp_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 refp_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 refp_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 refp_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 refp_refext: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 refp_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv02 rocls_cmp: accepted
+round3-receivers-2026-12-24-recv02 rocls_eq: accepted
+round3-receivers-2026-12-24-recv02 rocls_ext: accepted
+round3-receivers-2026-12-24-recv02 rocls_fmt: accepted
+round3-receivers-2026-12-24-recv02 rocls_idx: accepted
+round3-receivers-2026-12-24-recv02 rocls_iface: accepted
+round3-receivers-2026-12-24-recv03 nest_eq: accepted
+round3-receivers-2026-12-24-recv03 nest_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nest_fmt: accepted
+round3-receivers-2026-12-24-recv03 nest_get: accepted
+round3-receivers-2026-12-24-recv03 nest_idx: accepted
+round3-receivers-2026-12-24-recv03 nest_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nest_refext: accepted
+round3-receivers-2026-12-24-recv03 nest_roget: accepted
+round3-receivers-2026-12-24-recv03 nul_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 nul_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_refext: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refl_setidx: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refp_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refp_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refp_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv03 refp_setidx: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_refext: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 clsf_setidx: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 nest_cmp: accepted
+round3-receivers-2026-12-24-recv04 nest_setidx: accepted
+round3-receivers-2026-12-24-recv04 prop_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 prop_roget: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_cmp: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_eq: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_fmt: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_get: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_idx: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_iface: refused, evaluation-order
+round3-receivers-2026-12-24-recv04 ronest_roget: accepted
+round3-receivers-2026-12-24-recv04 rr_get: accepted
+round3-receivers-2026-12-24-recv04 rr_roget: accepted
+round3-receivers-2026-12-24-recv05 rr_cmp: accepted
+round3-receivers-2026-12-24-recv05 rr_ext: refused, evaluation-order
+round3-receivers-2026-12-24-recv05 rr_fmt: accepted
+round3-receivers-2026-12-24-recv05 rr_idx: accepted

@@ -7163,6 +7163,9 @@ round2-2026-12-24-query lf: refused, method-identity-observable
 round2-2026-12-24-query pc: refused, captured-variable
 round2-2026-12-24-query q2: refused, unsupported-construct
 round2-2026-12-24-query q: refused, unsupported-construct
+round3-hand-2026-12-24-generic gen2: refused, method-identity-observable
+round3-hand-2026-12-24-generic gen: refused, method-identity-observable
+round3-hand-2026-12-24-generic gencls: refused, method-identity-observable
 tail1-generic a: accepted
 tail1-generic b: refused, type-not-nameable
 tail1-generic c: accepted
