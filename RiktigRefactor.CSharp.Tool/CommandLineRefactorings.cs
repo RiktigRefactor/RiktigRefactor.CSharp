@@ -88,9 +88,11 @@ public static class CommandLineRefactorings
 
     static Func<ParseResult, object?> AddTextList(Command command, RefactoringOption option)
     {
-        var flag = new Option<string[]>(FlagOf(option.Name)) { Description = option.Description, Required = option.IsRequired, AllowMultipleArgumentsPerToken = true };
+        var flag = new Option<string[]>(FlagOf(option.Name)) { Description = option.Description + " Separate them with spaces or commas.", Required = option.IsRequired, AllowMultipleArgumentsPerToken = true };
         command.Options.Add(flag);
-        return parseResult => parseResult.GetValue(flag) is { Length: > 0 } values ? values : null;
+        return parseResult => parseResult.GetValue(flag) is { Length: > 0 } values
+            ? values.SelectMany(value => value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)).ToArray()
+            : null;
     }
 
     /// <summary>The flags of <c>keep</c>.</summary>

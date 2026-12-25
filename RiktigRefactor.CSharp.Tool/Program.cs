@@ -71,5 +71,6 @@ mcpCommand.SetAction((_, cancellationToken) => McpCommand.RunAsync(cancellationT
 rootCommand.Subcommands.Insert(6, mcpCommand);
 
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
+MisspelledFlags.SuggestLongerNames(parseResult, Console.Error);
 var exitCode = await parseResult.InvokeAsync();
 return parseResult.Errors.Count > 0 ? RefactoringCommand.ExitError : exitCode;

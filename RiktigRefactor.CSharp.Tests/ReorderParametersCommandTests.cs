@@ -172,7 +172,7 @@ public class ReorderParametersCommandTests : IDisposable
         await CreateProjectAsync(SourceThatNeedsTheOption);
 
         var (exitCode, output, error) = await ExperimentalRefactoringsTests.RunToolAsync(
-            "reorder-parameters", "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", "3:23", "--parameters", "qty", "price", "extras", "--allow-evaluation-order-changes", "--experimental");
+            "reorder-parameters", "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", "3:23", "--parameters", "qty,price", "extras", "--allow-evaluation-order-changes", "--experimental");
 
         Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
         Assert.Contains("+    public static int Quote(int qty, int price, params int[] extras)", output, StringComparison.Ordinal);
