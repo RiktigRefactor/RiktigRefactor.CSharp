@@ -19,13 +19,15 @@ public static class WorkspaceLoader
             }
         });
 
-        var extension = Path.GetExtension(path).ToLowerInvariant();
-        var solution = extension switch
+        Solution solution;
+        try
         {
-            ".sln" or ".slnx" or ".slnf" => await workspace.OpenSolutionAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false),
-            ".csproj" => (await workspace.OpenProjectAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false)).Solution,
-            _ => throw new WorkspaceLoadException($"Unsupported workspace `{path}`. Use a .sln, .slnx or .csproj."),
-        };
+            solution = await OpenAsync(workspace, path, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception exception) when (MissingSdk.FindExplanation(exception.Message) is { } explanation)
+        {
+            throw new WorkspaceLoadException($"The .NET SDK to load `{path}` is not installed. {explanation}");
+        }
 
         try
         {
@@ -38,6 +40,14 @@ public static class WorkspaceLoader
 
         return SharedFiles.WithOnePathEach(solution, Path.GetDirectoryName(path)!);
     }
+
+    static async Task<Solution> OpenAsync(MSBuildWorkspace workspace, string path, CancellationToken cancellationToken)
+        => Path.GetExtension(path).ToLowerInvariant() switch
+        {
+            ".sln" or ".slnx" or ".slnf" => await workspace.OpenSolutionAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false),
+            ".csproj" => (await workspace.OpenProjectAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false)).Solution,
+            _ => throw new WorkspaceLoadException($"Unsupported workspace `{path}`. Use a .sln, .slnx or .csproj."),
+        };
 
     static async Task CheckAsync(string path, Solution solution, List<string> failures, CancellationToken cancellationToken)
     {

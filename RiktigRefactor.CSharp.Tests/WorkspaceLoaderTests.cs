@@ -65,6 +65,19 @@ public class WorkspaceLoaderTests : IDisposable
         Assert.Contains("Generated.cs", exception.Message, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task AnSdkThatIsNotInstalledIsAReason()
+    {
+        await File.WriteAllTextAsync(PathOf("global.json"), """{ "sdk": { "version": "1.0.42", "rollForward": "disable" } }""", TestContext.Current.CancellationToken);
+
+        var exception = await Assert.ThrowsAsync<WorkspaceLoadException>(() => LoadAsync(string.Empty));
+
+        Assert.StartsWith("The .NET SDK to load `", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("Requested SDK version: 1.0.42", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("global.json", exception.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("   at ", exception.Message, StringComparison.Ordinal);
+    }
+
     string PathOf(string name) => this._directory.Replace('\\', '/') + "/" + name;
 
     async Task<Solution> LoadAsync(string projectContent)
