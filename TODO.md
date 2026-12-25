@@ -21,7 +21,7 @@
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over the other experimental refactorings, until a pass finds nothing: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
   The independent testers of 2026-12-24 attacked Extract Variable, Inline Variable and Inline Function, and each found ways to change behavior; Introduce Guard Clause, Replace Parameter with Value, Extract Object from Arguments and Replace Duplicate Method with Call had only the pass whose author saw the source.
   They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`.
-- Run the fuzz tests (`ExtractMethodFuzzTests` and `IfStatementFuzzTests`, and the shared harness in RiktigRefactor.FuzzTesting) again after the fixes of 2026-12-24.
+- Run the shared harness in RiktigRefactor.FuzzTesting again after the fixes of 2026-12-24.
 - `riktig-cs mcp` has no `batch` tool, as there is no batch mode.
   The command line does not read selection markers from files, so a request needs a `location`.
 - Extract Variable: accept `additionalOccurrences` (`--also`), as the specification says.
