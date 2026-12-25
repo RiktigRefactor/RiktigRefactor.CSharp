@@ -470,7 +470,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
-- Rename: **Refused** when a disabled region mentions the old or new name, also written with escapes (`IdentifierTextTests.MentionsTheIdentifier`) or as an attribute without its suffix, when generated code would change or uses the name, and when copies of a shared file would differ.
+- Rename: **Refused** when a disabled region mentions the old or new name, also written with escapes (`IdentifierTextTests.MentionsTheIdentifier`) or as an attribute without its suffix, or has a construct that may look either up without naming it, such as a `foreach` for `GetEnumerator`, when generated code would change or uses the name, and when copies of a shared file would differ.
   Every loaded project and target framework is checked.
   A file in the `obj` directory (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileInTheObjDirectory`), or that the build files name as something the build may write (`EditedFilesTests.EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite`), is not edited.
   Nor is a file outside the directory of the workspace, such as one that a project links from elsewhere, which projects that are not loaded may compile too (`file-outside-workspace`, `ExtractMethodCommandTests.EditOfALinkedFileOutsideTheWorkspaceIsRefused`).

@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
 
@@ -137,6 +138,34 @@ public static class RenamePreconditions
     /// </summary>
     public static Task<RefusalReason?> FindPatternBasedUseAsync(Solution solution, ISymbol symbol, string oldName, string newName, CancellationToken cancellationToken)
         => FindImplicitUseAsync(solution, symbol, oldName, newName, (_, _) => true, cancellationToken);
+
+    /// <summary>
+    /// Refuses when another configuration compiles a construct, in a region that is disabled here, that may look up the old or the new name implicitly.
+    /// Which type it would look the name up on can't be known, because nothing binds the region.
+    /// </summary>
+    public static async Task<RefusalReason?> FindImplicitUseInDisabledCodeAsync(Solution solution, ISymbol symbol, string oldName, string newName, CancellationToken cancellationToken)
+    {
+        if (symbol.Kind is not (SymbolKind.Method or SymbolKind.Property or SymbolKind.Field or SymbolKind.Event) || !(IsPatternName(oldName) || IsPatternName(newName)))
+        {
+            return null;
+        }
+
+        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        {
+            var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+            var disabled = root?.DescendantTrivia().Where(trivia => trivia.IsKind(SyntaxKind.DisabledTextTrivia)).Select(trivia => trivia.Span).ToList() ?? [];
+            if (disabled.Count > 0 && OtherConfigurations.MayHave(root!, node => disabled.Exists(region => region.Contains(node.SpanStart)) && (UsesPatternName(node, oldName) || UsesPatternName(node, newName)), cancellationToken))
+            {
+                return new RefusalReason(
+                    RefusalCodes.PreprocessorRegion,
+                    $"A conditionally compiled region has a construct, such as a `foreach` or an `await`, that may look up `{(IsPatternName(newName) ? newName : oldName)}` without naming it, so the rename can't be verified in every configuration.",
+                    Ranges.FromSpan(root!.SyntaxTree, disabled[0]),
+                    null);
+            }
+        }
+
+        return null;
+    }
 
     static bool HasDynamicValue(SyntaxNode node, SemanticModel model, CancellationToken cancellationToken)
         => node.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Any(expression => model.GetTypeInfo(expression, cancellationToken) is { Type.TypeKind: TypeKind.Dynamic } or { ConvertedType.TypeKind: TypeKind.Dynamic });

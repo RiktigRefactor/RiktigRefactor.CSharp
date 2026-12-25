@@ -23,6 +23,16 @@ public class PreprocessorRenameCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // Where the region is compiled, its `foreach` would call the renamed method instead of the one of the interface.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task ConstructInDisabledRegionLooksUpNewName()
+        => RenameCase.InDirectory("preprocessor/construct-in-disabled-region-looks-up-new-name")
+            .RenameTo("GetEnumerator")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // The region uses the attribute without the suffix of its name.
     [Fact]
     [Spec("§22.3 Attribute specification")]

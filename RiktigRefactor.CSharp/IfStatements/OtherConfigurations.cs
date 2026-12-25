@@ -69,6 +69,13 @@ public static class OtherConfigurations
                 .Any(other => !HasSame(other, member));
     }
 
+    /// <summary>True if the file has such a node in another configuration, or there are too many configurations to look.</summary>
+    public static bool MayHave(SyntaxNode root, Func<SyntaxNode, bool> isSought, CancellationToken cancellationToken)
+    {
+        var symbols = ConditionalSymbols.Read(root).All;
+        return symbols.Count > MostSymbols || OtherRoots(root, symbols, cancellationToken).Any(other => other.DescendantNodes().Any(isSought));
+    }
+
     static bool HasSame(SyntaxNode otherRoot, MemberDeclarationSyntax member)
     {
         var isLeftOut = otherRoot.FindTrivia(member.SpanStart) is var start && start.IsKind(SyntaxKind.DisabledTextTrivia) && start.Span.Contains(member.Span);
