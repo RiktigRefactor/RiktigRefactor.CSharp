@@ -10,12 +10,17 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// Finds code that another build configuration may compile differently: an `#if` or `#elif` whose condition depends on a symbol that can differ between configurations, such as `DEBUG`.
 /// Only one configuration is loaded, and code it does not compile can change the types and members that any code binds to, so what was checked in this one may not hold in another.
 /// It can't where the file has the same declarations in every configuration (<see cref="DeclarationsByConfiguration"/>): then it matters only in the member that has the directive.
-/// The symbols of the target framework and platform are the same in every configuration, and every target framework is loaded, and so are symbols a file defines or undefines itself.
+/// The symbols that the SDK defines for the target framework and its platform are the same in every configuration, and every target framework is loaded, and so are symbols a file defines or undefines itself.
 /// </summary>
 public static class ConfigurationDependentCode
 {
+    /// <summary>
+    /// What the SDK's targets named <c>Generate...DefineConstants</c> define, in <c>Microsoft.NET.Sdk.BeforeCommon.targets</c>.
+    /// The platforms are those that a target framework can name, as <c>net10.0-ios</c>: each <c>SdkSupportedTargetPlatformIdentifier</c>, of which all but Windows come with a workload, and `browser` and `wasi`, which the WebAssembly workloads support.
+    /// Others, such as `LINUX`, are not among them, so a project that uses one defines it itself.
+    /// </summary>
     static readonly Regex FrameworkSymbol = new(
-        @"^(NET|NETCOREAPP|NETSTANDARD|NETFRAMEWORK|WINDOWS|ANDROID|IOS|MACCATALYST|MACOS|OSX|TVOS|BROWSER|WASI|LINUX|FREEBSD)(\d+(_\d+)*)?(_OR_GREATER)?$",
+        @"^(NETFRAMEWORK|NET(\d+(_\d+)*(_OR_GREATER)?)?|(NETCOREAPP|NETSTANDARD|WINDOWS|ANDROID|IOS|MACCATALYST|MACOS|TVOS|BROWSER|WASI)(\d+(_\d+)*(_OR_GREATER)?)?)$",
         RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(1));
 
