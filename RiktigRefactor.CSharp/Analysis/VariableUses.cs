@@ -36,6 +36,9 @@ public class VariableUses
         /// <summary>It can change the variable while it runs, but not later.</summary>
         Writes,
 
+        /// <summary>It gives a call a reference to the variable, which the call can't keep, but can write through at any time while it runs, also in what it calls.</summary>
+        Lends,
+
         /// <summary>It can make a reference that other code changes the variable through, or is not known.</summary>
         MayMakeReference,
     }
@@ -94,7 +97,7 @@ public class VariableUses
             {
                 case Use.MayMakeReference:
                     return false;
-                case Use.Writes:
+                case Use.Writes or Use.Lends:
                     this._writes.Add(name);
                     break;
             }
@@ -178,7 +181,7 @@ public class VariableUses
             return Use.Reads;
         }
 
-        return References.MayKeep(compilation, call, parameter) ? Use.MayMakeReference : Use.Writes;
+        return References.MayKeep(compilation, call, parameter) ? Use.MayMakeReference : Use.Lends;
     }
 
     /// <summary>A member of a struct gets a reference to it, and so does a member that an <c>extension(ref T)</c> block adds to any value.</summary>
@@ -196,7 +199,7 @@ public class VariableUses
         }
 
         var isUnchanged = extended is null && (isReadOnlyMember || variable.Type is { IsReadOnly: true });
-        return isUnchanged ? Use.Reads : Use.Writes;
+        return isUnchanged ? Use.Reads : Use.Lends;
     }
 
     /// <summary>Older versions of .NET do not declare these as <c>readonly</c>, though none of their members changes them. A nullable value is not one: it calls the members of the value in it.</summary>

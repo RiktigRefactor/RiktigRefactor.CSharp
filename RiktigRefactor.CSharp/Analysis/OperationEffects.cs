@@ -120,7 +120,8 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
 
     static Effects OfInstance(IInstanceReferenceOperation instance) => instance.ReferenceKind switch
     {
-        InstanceReferenceKind.ContainingTypeInstance => instance.Type is { IsReferenceType: true } ? Effects.None : Effects.ReadsMemory,
+        // `base` in a struct has the type `ValueType`, though it is the struct.
+        InstanceReferenceKind.ContainingTypeInstance => instance.Type is { IsReferenceType: true, SpecialType: not SpecialType.System_ValueType } ? Effects.None : Effects.ReadsMemory,
 
         // The value that a property pattern tests, which has been read.
         InstanceReferenceKind.PatternInput => Effects.None,
@@ -166,7 +167,7 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
             return Effects.RunsCode;
         }
 
-        return OfMemberOfObject(reference.Instance, property.SetMethod is null or { IsInitOnly: true } && IsFixed(reference, property, meanwhile));
+        return OfMemberOfObject(reference.Instance, property.SetMethod is null && IsFixed(reference, property, meanwhile));
     }
 
     static Effects OfMemberOfObject(IOperation instance, bool isFixed) => instance switch
@@ -207,31 +208,34 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
 
     /// <summary>
     /// True if a readonly field or property of <c>this</c> has the value that it keeps.
-    /// Only a constructor, or whoever makes the object, writes one, and that code is over or waits while a method that it calls runs.
-    /// It does not wait for the rest of an asynchronous method after an `await`.
+    /// Only a constructor writes one, by assigning it, and a constructor is over, or has called the method that reads it, directly or not, and can't go on while that method runs.
+    /// It does go on while the rest of an asynchronous method waits after an `await`.
+    /// What an `init` accessor can write is not fixed: an object initializer can itself wait, `new Order { Id = await next }`, and go on at any time, when the constructor may have made the object known to others.
     /// </summary>
     bool IsFixed(IOperation reference, ISymbol member, SyntaxNode meanwhile)
         => reference.Syntax.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault() is MethodDeclarationSyntax or PropertyDeclarationSyntax { Initializer: null } or IndexerDeclarationSyntax
-            && !reference.Syntax.Ancestors().Any(ancestor => ancestor.IsKind(SyntaxKind.InitAccessorDeclaration))
             && !meanwhile.DescendantNodesAndSelf().Any(node => node is AwaitExpressionSyntax)
-            && IsOnlyWrittenByName(member.OriginalDefinition);
+            && IsOnlyAssignedByConstructors(member.OriginalDefinition);
 
-    /// <summary>A reference that a constructor makes to a readonly field could write it later. Other types can't make one to a private field.</summary>
-    bool IsOnlyWrittenByName(ISymbol member)
+    /// <summary>
+    /// True if only assignments in constructors write the member. A constructor can also lend a reference to a readonly field to a call, which can write it while it runs a method of the object.
+    /// Other types can't use a private field.
+    /// </summary>
+    bool IsOnlyAssignedByConstructors(ISymbol member)
     {
         if (!this._fixedMembers.TryGetValue(member, out var isFixed))
         {
             isFixed = member is IPropertySymbol
                 || (member.ContainingType.TypeKind == TypeKind.Class
                     && !member.ContainingType.GetAttributes().Any(attribute => attribute.AttributeClass?.Name == "StructLayoutAttribute")
-                    && member.ContainingType.DeclaringSyntaxReferences.All(part => HasNoReferenceTo(member, part.GetSyntax(cancellationToken))));
+                    && member.ContainingType.DeclaringSyntaxReferences.All(part => HasNoOtherWriteOf(member, part.GetSyntax(cancellationToken))));
             this._fixedMembers[member] = isFixed;
         }
 
         return isFixed;
     }
 
-    bool HasNoReferenceTo(ISymbol field, SyntaxNode type)
+    bool HasNoOtherWriteOf(ISymbol field, SyntaxNode type)
     {
         if (!model.Compilation.ContainsSyntaxTree(type.SyntaxTree) || ConfigurationDependentCode.IsIn(type.SyntaxTree.GetRoot(cancellationToken)))
         {
@@ -242,8 +246,18 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
         return type.DescendantNodes().OfType<IdentifierNameSyntax>()
             .Where(name => name.Identifier.ValueText == field.Name && SymbolEqualityComparer.Default.Equals(typeModel.GetSymbolInfo(name, cancellationToken).Symbol?.OriginalDefinition, field))
             .Select(name => name.Parent is MemberAccessExpressionSyntax access && access.Name == name ? access : (ExpressionSyntax)name)
-            .All(use => VariableUses.Classify(typeModel, use, cancellationToken) != VariableUses.Use.MayMakeReference);
+            .All(use => VariableUses.Classify(typeModel, use, cancellationToken) switch
+            {
+                VariableUses.Use.Reads => true,
+                VariableUses.Use.Writes => !IsInInitAccessor(use),
+
+                // Elsewhere, a call on a readonly field of a struct gets a copy.
+                VariableUses.Use.Lends => !IsInInitAccessor(use) && !use.Ancestors().Any(ancestor => ancestor is ConstructorDeclarationSyntax),
+                _ => false,
+            });
     }
+
+    static bool IsInInitAccessor(SyntaxNode node) => node.Ancestors().Any(ancestor => ancestor.IsKind(SyntaxKind.InitAccessorDeclaration));
 
     static Effects OfConversion(IConversionOperation operation)
     {
