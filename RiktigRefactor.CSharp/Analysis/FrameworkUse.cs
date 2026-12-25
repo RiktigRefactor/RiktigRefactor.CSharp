@@ -62,10 +62,6 @@ public static class FrameworkUse
     public static Warning WarnAboutNameInAttribute(string name, FileRange? location)
         => Warn($"An attribute of a framework is given the name of `{name}`, and may look for it in the type it was in, as test data attributes do.", location);
 
-    /// <summary>The warning for an attribute around code that moves out of the body it is on.</summary>
-    public static Warning WarnAboutCodeUnderAttribute(string attribute, Location location)
-        => Warn($"A library or tool may treat the code in the body under `[{attribute}]` by rules of its own, which would not reach the new method.", Ranges.FromLocation(location));
-
     static Warning Warn(string message, FileRange? location) => new(WarningCodes.FrameworkMayUse, message, location);
 
     static INamedTypeSymbol? FindEngineType(INamedTypeSymbol type)

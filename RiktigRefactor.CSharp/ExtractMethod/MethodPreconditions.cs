@@ -162,12 +162,6 @@ public static class MethodPreconditions
                 null);
     }
 
-    /// <summary>The warnings for the attributes around the selection that a library or the workspace declares, whose rules the tool does not know.</summary>
-    public static IEnumerable<Warning> FindAttributeWarnings(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
-        => AttributesAround(model, plan, home, cancellationToken)
-            .Where(attribute => attribute.AttributeClass is { } type && !IsOfDotNet(type))
-            .Select(attribute => FrameworkUse.WarnAboutCodeUnderAttribute(attribute.AttributeClass!.Name, attribute.ApplicationSyntaxReference?.GetSyntax(cancellationToken).GetLocation() ?? Location.None));
-
     /// <summary>Refuses a modifier or an attribute of .NET of a function around the selection that is not known to leave the code in its body alone.</summary>
     static RefusalReason? FindMarkerProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
     {

@@ -70,8 +70,6 @@ public static class ExtractMethodRefactoring
             (newDocument, token) => MethodVerifier.FindProblemAsync(document, newDocument, plan, home, extracted, token),
             cancellationToken).ConfigureAwait(false);
         var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
-        return result
-            .WithWarnings(MethodPreconditions.FindAttributeWarnings(model, plan, home, cancellationToken))
-            .WithWarnings(FrameworkUse.FindWarnings(newName, home.Type, location));
+        return result.WithWarnings(FrameworkUse.FindWarnings(newName, home.Type, location));
     }
 }

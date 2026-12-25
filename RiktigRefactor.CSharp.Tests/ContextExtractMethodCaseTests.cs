@@ -211,7 +211,7 @@ public class ContextExtractMethodCaseTests
             .ExpectRefusal("arithmetic-context")
             .RunAsync();
 
-    // A tool that rewrites the body of methods with this attribute would not rewrite the new method, which is a rule of the tool: the extraction warns.
+    // A tool that rewrites the body of methods with this attribute would not rewrite the new method, which is a rule of that tool and no reason to refuse.
     [Fact]
     [Spec("C# spec §23.3 Attribute specification")]
     public Task UnknownAttribute()

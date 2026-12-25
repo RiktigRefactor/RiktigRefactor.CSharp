@@ -457,7 +457,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Extract Non-capturing Lambda / IIFE: **Cannot arise** because the attributes that change how a method's code runs, `[SkipLocalsInit]` and `[MethodImpl(Synchronized)]`, also cover the lambdas in it and the calls it makes.
   What analyzers conclude from an attribute is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#static-analyzers).
 - Extract Method: **Refused** for `[SkipLocalsInit]` on the member, a type around it or the module, and for every attribute of .NET on a function around the selection, or one derived from it, that is not on the list of those known to act only around the body, on callers, or on tools.
-  Any other attribute has rules of its library or of a tool, which are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access); the change warns with `framework-may-use` (`FrameworkWarningTests`).
+  Any other attribute has rules of its library or of a tool, which are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access); there is no warning, as it stays on the function, whose name and signature do not change (`FrameworkWarningTests`).
   The new method has no attributes.
   What analyzers conclude from an attribute is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#static-analyzers).
   Cases: `context/skip-locals-init-member`, `context/skip-locals-init-type`, `context/skip-locals-init-module`, `context/attribute-that-allows-api`, `context/synchronized-member`.

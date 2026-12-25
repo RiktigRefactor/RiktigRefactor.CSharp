@@ -87,21 +87,21 @@ public class FrameworkWarningTests
         => AssertWarnsAsync((solution, document) => RenameRefactoring.RenameAsync(solution, document, At(name), newName), expected);
 
     [Theory]
-    [InlineData("[Framework.Test] static int M(int a) => /*[*/a * 2/*]*/;", "TestAttribute")]
-    [InlineData("[Own] static int M(int a) => /*[*/a * 2/*]*/;", "OwnAttribute")]
-    [InlineData("[OwnValidation] static int M(int a) => /*[*/a * 2/*]*/;", "OwnValidationAttribute")]
-    [InlineData("[Framework.Test] static int P { get { return /*[*/3 + Zero/*]*/; } }", "TestAttribute")]
-    [InlineData("static int P { [Framework.Test] get { return /*[*/3 + Zero/*]*/; } }", "TestAttribute")]
-    [InlineData("static int M(int a) { [Own] int L(int b) => /*[*/b * 2/*]*/; return L(a); }", "OwnAttribute")]
-    [InlineData("static Func<int, int> M() => [Own] (int b) => /*[*/b * 2/*]*/;", "OwnAttribute")]
-    [InlineData("[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static int M(int a) => /*[*/a * 2/*]*/;", null)]
-    [InlineData("static int M(int a) { /*[*/[Own] int L(int b) => b * 2; return L(a);/*]*/ }", null)]
-    public async Task ExtractMethodWarnsAboutAnAttributeThatIsNotOfDotNet(string member, string? attribute)
+    [InlineData("[Framework.Test] static int M(int a) => /*[*/a * 2/*]*/;")]
+    [InlineData("[Own] static int M(int a) => /*[*/a * 2/*]*/;")]
+    [InlineData("[OwnValidation] static int M(int a) => /*[*/a * 2/*]*/;")]
+    [InlineData("[Framework.Test] static int P { get { return /*[*/3 + Zero/*]*/; } }")]
+    [InlineData("static int P { [Framework.Test] get { return /*[*/3 + Zero/*]*/; } }")]
+    [InlineData("static int M(int a) { [Own] int L(int b) => /*[*/b * 2/*]*/; return L(a); }")]
+    [InlineData("static Func<int, int> M() => [Own] (int b) => /*[*/b * 2/*]*/;")]
+    [InlineData("[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static int M(int a) => /*[*/a * 2/*]*/;")]
+    [InlineData("static int M(int a) { /*[*/[Own] int L(int b) => b * 2; return L(a);/*]*/ }")]
+    public async Task ExtractMethodGivesNoWarningForAnAttributeAroundTheSelection(string member)
     {
         var result = await ExtractAsync(member);
 
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
-        Assert.Equal(attribute is null ? [] : [$"`[{attribute}]`"], result.Warnings.Where(warning => warning.Code == WarningCodes.FrameworkMayUse).Select(warning => AttributeIn(warning.Message)));
+        Assert.Empty(result.Warnings);
     }
 
     [Theory]
@@ -111,8 +111,6 @@ public class FrameworkWarningTests
     [InlineData("[DerivedFromUnknown] static int M(int a) => /*[*/a * 2/*]*/;")]
     public async Task ExtractMethodRefusesAnUnknownAttributeOfDotNet(string member)
         => Assert.Equal(RefusalCodes.UnsupportedAttributeOrModifier, Assert.Single((await ExtractAsync(member)).Reasons).Code);
-
-    static string AttributeIn(string message) => message[message.IndexOf("`[", StringComparison.Ordinal)..(message.IndexOf("]`", StringComparison.Ordinal) + 2)];
 
     static async Task<RefactoringResult> ExtractAsync(string member)
     {
