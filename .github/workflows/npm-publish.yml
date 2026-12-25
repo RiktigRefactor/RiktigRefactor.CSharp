@@ -13,6 +13,13 @@ on:
     tags: ['v*.*.*']
   workflow_dispatch:
 
+# Publishing runs of a kind go one after the other, so that an older one can't move the npm tag back after a newer one.
+# Releases and prereleases don't share a group, because a run that waits is canceled when another one comes to wait.
+# A run that publishes nothing waits for none.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag') && github.ref_type || github.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
