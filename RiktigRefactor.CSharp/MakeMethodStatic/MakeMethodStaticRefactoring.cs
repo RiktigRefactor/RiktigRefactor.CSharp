@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -52,7 +53,9 @@ public static class MakeMethodStaticRefactoring
         }
 
         var result = await RewriteAndVerify.RunAsync(solution, plan!.Edits, (name, model) => IsCallTo(plan.Method, name, model), RefusalCodesForErrors, allowCallerInfoChanges, RewriteAndVerify.DispatchChecks, cancellationToken).ConfigureAwait(false);
-        return result.WithWarnings(OutsideVisibility.FindWarnings([plan.Method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
+        return result
+            .WithWarnings(FrameworkUse.FindWarnings(plan.Method))
+            .WithWarnings(OutsideVisibility.FindWarnings([plan.Method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
 
     static bool IsCallTo(IMethodSymbol method, SimpleNameSyntax name, SemanticModel model)

@@ -348,12 +348,11 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("not-instance-method")
             .RunAsync();
 
-    // A game engine calls methods such as `Update` on types that derive from its own, by name, and the tool does not know all the names.
+    // A game engine calls methods such as `Update` on types that derive from its own, by name, which the tool does not account for.
     [Fact]
     [Spec("C# spec §15.6.1 General (methods)")]
     public Task EngineCallsByName()
-        => MakeMethodStaticCase.InDirectory("refuse/engine-calls-by-name")
-            .ExpectRefusal("implicit-reference")
+        => MakeMethodStaticCase.InDirectory("framework/engine-calls-by-name")
             .RunAsync();
 
     // The accessor finds the instance method by its name when it runs.

@@ -27,7 +27,7 @@ public static class MethodName
         return MethodTargets.PatternNames.Contains(name) || MethodRoles.ConventionNames.Contains(name) || hasConventionPrefix
             ? new RefusalReason(
                 RefusalCodes.ImplicitReference,
-                $"The compiler, the runtime or a framework may look for a method named `{name}` without the code naming it.",
+                $"The compiler, the runtime or the standard library may look for a method named `{name}` without the code naming it.",
                 null,
                 "Choose another name.")
             : null;
@@ -35,16 +35,6 @@ public static class MethodName
 
     public static async Task<RefusalReason?> FindCollisionAsync(Solution solution, SemanticModel model, ExtractionPlan plan, MethodHome home, string name, CancellationToken cancellationToken)
     {
-        var engineType = MethodRoles.FindEngineType(home.Type);
-        if (engineType is not null)
-        {
-            return new RefusalReason(
-                RefusalCodes.ImplicitReference,
-                $"`{home.Type.Name}` derives from `{engineType.Name}`, whose engine calls methods it finds by name, and the tool does not know which names.",
-                null,
-                null);
-        }
-
         foreach (var part in home.Type.DeclaringSyntaxReferences)
         {
             var declaration = await part.GetSyntaxAsync(cancellationToken).ConfigureAwait(false);

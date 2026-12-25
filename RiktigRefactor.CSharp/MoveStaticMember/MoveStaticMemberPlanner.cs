@@ -549,7 +549,12 @@ public class MoveStaticMemberPlanner
 
     RefusalReason? PlanReference(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
-        if (this._checkPreconditions && IsNameInAttribute(name))
+        var attribute = FindAttributeGivenName(name);
+        if (attribute is not null && IsFrameworkAttribute(attribute, model))
+        {
+            this._warnings.Add(FrameworkUse.WarnAboutNameInAttribute(this._member.Name, Ranges.FromSpan(attribute.SyntaxTree, attribute.Span)));
+        }
+        else if (this._checkPreconditions && attribute is not null)
         {
             return Refuse(RefusalCodes.StringNamesSymbol, $"An attribute is given the name of `{this._member.Name}`, and may look for it in the type it is in, as test data attributes do.", name.GetLocation(), null);
         }
@@ -582,9 +587,14 @@ public class MoveStaticMemberPlanner
         return null;
     }
 
-    static bool IsNameInAttribute(SimpleNameSyntax name)
-        => name.Ancestors().OfType<AttributeSyntax>().Any()
-            && name.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" });
+    /// <summary>The attribute that is given the name in a <c>nameof</c>, or null.</summary>
+    static AttributeSyntax? FindAttributeGivenName(SimpleNameSyntax name)
+        => name.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" })
+            ? name.Ancestors().OfType<AttributeSyntax>().FirstOrDefault()
+            : null;
+
+    bool IsFrameworkAttribute(AttributeSyntax attribute, SemanticModel model)
+        => FrameworkUse.IsFrameworkAttribute(model.GetSymbolInfo(attribute, this._cancellationToken).Symbol?.ContainingType);
 
     async Task PlanQualifiedNamesInDeclarationAsync()
     {

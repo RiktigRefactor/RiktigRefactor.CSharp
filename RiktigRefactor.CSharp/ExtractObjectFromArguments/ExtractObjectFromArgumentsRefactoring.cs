@@ -94,7 +94,9 @@ public static class ExtractObjectFromArgumentsRefactoring
 
         var removedNames = edits.RemovedNames;
         var result = await RewriteAndVerify.RunAsync(solution, edits.Edits!, [], (name, _) => removedNames.Any(removed => removed.Tree == name.SyntaxTree && removed.Span.Contains(name.Identifier.Span)), RefusalCodesForErrors, allowCallerInfoChanges, [], cancellationToken).ConfigureAwait(false);
-        return result.WithWarnings(OutsideVisibility.FindWarnings([definition], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
+        return result
+            .WithWarnings(FrameworkUse.FindWarnings(definition))
+            .WithWarnings(OutsideVisibility.FindWarnings([definition], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
 
     static string MemberNameFor(string parameterName)

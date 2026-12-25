@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -86,7 +87,7 @@ public static class ReorderParametersRefactoring
             (_, _) => Task.FromResult<IReadOnlyList<CallerInfoChange>>([]));
         var result = await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, RefusalCodesForErrors, allowCallerInfoChanges, checks, cancellationToken).ConfigureAwait(false);
         return result.Status == RefactoringStatus.Success
-            ? result with { Warnings = [.. result.Warnings, .. plans.Where(planned => planned.Plan!.ChangesEvaluationOrder).Select(planned => WarnAboutOrder(planned.Call)), .. OutsideVisibility.FindWarnings([function], "where its calls are not updated. Where parameters have the same type, such a call still compiles, and passes the wrong values")] }
+            ? result with { Warnings = [.. result.Warnings, .. plans.Where(planned => planned.Plan!.ChangesEvaluationOrder).Select(planned => WarnAboutOrder(planned.Call)), .. FrameworkUse.FindWarnings(function), .. OutsideVisibility.FindWarnings([function], "where its calls are not updated. Where parameters have the same type, such a call still compiles, and passes the wrong values")] }
             : result;
     }
 

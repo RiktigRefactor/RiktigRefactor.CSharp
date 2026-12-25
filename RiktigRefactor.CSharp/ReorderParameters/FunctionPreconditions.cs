@@ -85,7 +85,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
     }
 
     /// <summary>
-    /// An attribute that names a function can make something else call it, with arguments by position: <c>[UnsafeAccessor]</c>, <c>[CollectionBuilder]</c>, or one of a test framework.
+    /// An attribute that names a function can make something else call it, with arguments by position: <c>[UnsafeAccessor]</c>, <c>[CollectionBuilder]</c>, or one that the workspace declares.
     /// An accessor for a constructor has no name to compare.
     /// </summary>
     async Task<RefusalReason?> FindAttributeNamingFunctionAsync()
@@ -119,6 +119,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
         => function.MethodKind == MethodKind.Constructor
             ? model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.Name == "UnsafeAccessorAttribute"
             : !AttributesWithText.Contains(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString() ?? string.Empty)
+                && !FrameworkUse.IsFrameworkAttribute(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType)
                 && attribute.ArgumentList?.DescendantNodes().OfType<ExpressionSyntax>().Any(expression => model.GetConstantValue(expression, cancellationToken).Value is string text && IdentifierText.Mentions(text, function.Name)) == true;
 
     /// <summary>

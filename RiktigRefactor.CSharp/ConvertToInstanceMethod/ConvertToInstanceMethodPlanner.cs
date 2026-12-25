@@ -84,7 +84,7 @@ public class ConvertToInstanceMethodPlanner
         var declaration = (MethodDeclarationSyntax)method.DeclaringSyntaxReferences[0].GetSyntax(cancellationToken);
         var planner = new ConvertToInstanceMethodPlanner(solution, method, receiver, declaration, targetDeclaration, checkPreconditions, cancellationToken);
         var refusal = await planner.PlanAsync().ConfigureAwait(false);
-        return refusal is null ? (new ConvertToInstanceMethodPlan(method, planner._edits, planner._deletedSpans), null) : (null, refusal);
+        return refusal is null ? (new ConvertToInstanceMethodPlan(method, planner._edits, planner._deletedSpans, receiver.Type as INamedTypeSymbol), null) : (null, refusal);
     }
 
     static RefusalReason? FindUnsupportedMethod(IMethodSymbol method, CancellationToken cancellationToken)
@@ -181,11 +181,6 @@ public class ConvertToInstanceMethodPlanner
         if (MethodRoles.FindRole(this._method) is { } role)
         {
             return role;
-        }
-
-        if (MethodRoles.FindEngineType(this._receiverType) is { } engineType)
-        {
-            return Refuse(RefusalCodes.ImplicitReference, $"`{this._receiverType.Name}` derives from `{engineType.Name}`, whose engine calls methods it finds by name, and the tool does not know which names.", location, null);
         }
 
         if (await FindMemberWithSameNameInHierarchyAsync().ConfigureAwait(false) is { } existing)

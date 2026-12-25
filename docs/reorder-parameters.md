@@ -63,7 +63,7 @@ It also compares every other choice the compiler makes in the whole solution.
 | `unsupported-function` | The function is partial, extern, an operator, a primary constructor, in an `extension` block, or not in the source. |
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member. |
 | `implicit-reference` | The compiler or the runtime may call the function without a written call, or a collection expression passes it arguments in `with(...)`. |
-| `unsupported-attribute-or-modifier` | The function or a parameter has an attribute that is not known to be independent of the order. |
+| `unsupported-attribute-or-modifier` | The function or a parameter has an attribute, declared in the workspace or acted on by the compiler, the runtime or the standard library, that is not known to be independent of the order. |
 | `string-names-symbol` | An attribute names the method, so a library or the runtime may call it. Text for people, such as `[Description]`, does not count. |
 | `method-group-reference` | The function is used as a value, such as a delegate. |
 | `dynamic-access-possible` | A dynamically bound call may reach the function. |

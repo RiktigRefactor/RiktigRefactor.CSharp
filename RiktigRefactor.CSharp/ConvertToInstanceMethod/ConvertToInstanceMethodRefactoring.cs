@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -64,6 +65,8 @@ public static class ConvertToInstanceMethodRefactoring
             allowCallerInfoChanges,
             RewriteAndVerify.DispatchChecks,
             cancellationToken).ConfigureAwait(false);
-        return result.WithWarnings(OutsideVisibility.FindWarnings([plan.Method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
+        return result
+            .WithWarnings(FrameworkUse.FindWarnings(plan.Method, plan.ReceiverType))
+            .WithWarnings(OutsideVisibility.FindWarnings([plan.Method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
 }

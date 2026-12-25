@@ -338,13 +338,12 @@ public class ConvertToInstanceMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A game engine calls methods such as `Update` on types that derive from its own, by name, and the tool does not know all the names.
+    // A game engine calls methods such as `Update` on types that derive from its own, by name, which the tool does not account for.
     [Fact]
     [Spec("C# spec §15.6.1 General (methods)")]
     public Task EngineCallsByName()
-        => ConvertToInstanceMethodCase.InDirectory("refuse/engine-calls-by-name")
+        => ConvertToInstanceMethodCase.InDirectory("framework/engine-calls-by-name")
             .WithReceiver("player")
-            .ExpectRefusal("implicit-reference")
             .RunAsync();
 
     // The argument is converted to the class, and a receiver would not be.

@@ -37,7 +37,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `invalid-identifier` | The type name or the parameter name is not a plain identifier, or is a keyword. |
 | `not-instance-method` | The method is partial, extern, an extension method, declared twice, or not in a class, struct or record. |
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member. |
-| `implicit-reference` | The method is `Main`, or has a name the compiler looks up by pattern, such as `Add` or `GetEnumerator`. Also a name that a common framework looks up, such as `Configure` or `ShouldSerializeTotal` beside a property `Total`, and any method of a type that derives from one of a game engine. |
+| `implicit-reference` | The method is `Main`, or has a name the compiler looks up by pattern, such as `Add` or `GetEnumerator`. Also a name that the standard library looks up, such as `ShouldSerializeTotal` beside a property `Total`. |
 | `method-group-reference` | The method is used as a delegate or in `nameof`, so it is not an ordinary call. |
 | `invalid-receiver` | A named parameter does not exist, is named twice, or no parameter is named. |
 | `not-ordinary-parameter` | A grouped parameter is `ref`, `out`, `in`, `params`, `scoped`, optional, a `ref struct`, has attributes, or has a name that can't become a member name. |
@@ -54,7 +54,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `string-names-symbol` | Reflection is given the name of the method as a string, such as `GetMethod("Total")`, or an `[UnsafeAccessor]` names it. Also when a string constant equals the name of the new type, which reflection would then find. |
 | `preprocessor-region` | Code that is conditionally compiled out mentions the method or the name of the new type. |
 | `expression-tree-or-query` | A call is inside an expression tree or a query, whose shape would change. |
-| `unsupported-attribute-or-modifier` | The method or a parameter has an attribute that may make something else call the method, such as one of a test framework, or depend on its parameters. |
+| `unsupported-attribute-or-modifier` | The method or a parameter has an attribute, declared in the workspace or acted on by the compiler, the runtime or the standard library, that may make something else call the method, or depend on its parameters. |
 
 ## Limitations
 

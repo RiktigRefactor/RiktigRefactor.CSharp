@@ -104,6 +104,7 @@ public class ReplaceDuplicateMethodPlanner
             return (null, refusal);
         }
 
+        planner._warnings.AddRange(FrameworkUse.FindWarnings(planner.Duplicate));
         planner._warnings.AddRange(OutsideVisibility.FindWarnings([planner.Duplicate], "where its references are not updated, and would no longer find it"));
         var callerInfoChanges = checkPreconditions ? planner.FindCallerInfoChangesInDuplicate() : [];
         return (new ReplaceDuplicateMethodPlan(planner._edits, planner._removedNames, planner._warnings, callerInfoChanges), null);

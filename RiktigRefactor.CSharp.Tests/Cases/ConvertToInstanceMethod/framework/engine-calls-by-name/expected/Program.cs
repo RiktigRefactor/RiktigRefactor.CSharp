@@ -6,15 +6,16 @@ namespace UnityEngine
 class Player : UnityEngine.MonoBehaviour
 {
     public int Steps = 3;
+
+    public int Glide() => this.Steps;
 }
 
 class Program
 {
-    static int /*|*/Glide(Player player) => player.Steps;
 
     static void Main()
     {
-        Check(Glide(new Player()), 3);
+        Check(new Player().Glide(), 3);
     }
 
     static void Check(object actual, object expected)

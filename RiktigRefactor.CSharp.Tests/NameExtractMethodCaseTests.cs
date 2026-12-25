@@ -86,13 +86,12 @@ public class NameExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A game engine calls methods such as `Update` on types that derive from its own, by name, and the tool does not know all the names.
+    // A game engine calls methods such as `Update` on types that derive from its own, by name, which the tool does not account for.
     [Fact]
     [Spec("C# spec §15.6.1 Methods")]
     public Task EngineCallsByName()
         => ExtractMethodCase.InDirectory("name/engine-calls-by-name")
             .Named("Helper")
-            .ExpectRefusal("implicit-reference")
             .RunAsync();
 
     // The tool takes the name as it is, without `@`.

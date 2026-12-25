@@ -42,7 +42,7 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `not-ordinary-parameter` | The parameter is `ref`, `out`, `in`, `params`, `this`, `scoped`, optional, or has a caller-information attribute. |
 | `not-instance-method` | The method is `partial`, `extern`, has an expression body or no body, or is not an ordinary method or local function. |
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member, so not every call can be found. |
-| `implicit-reference` | The method has a name the compiler looks up by pattern, such as `GetEnumerator`, or the runtime calls it, such as `Main`. Also a name that a common framework looks up, such as `Configure` or `ShouldSerializeTotal` beside a property `Total`, and any method of a type that derives from one of a game engine. |
+| `implicit-reference` | The method has a name the compiler looks up by pattern, such as `GetEnumerator`, or the runtime calls it, such as `Main`. Also a name that the standard library looks up, such as `ShouldSerializeTotal` beside a property `Total`. |
 | `method-group-reference` | The method is used other than by calling it: as a delegate, a method group, or in `nameof`. |
 | `call-does-not-bind` | A call does not pass the parameter, or can't be bound exactly, such as a call the runtime binds. |
 | `argument-not-literal` | An argument is not a number, string, character, boolean or null literal, such as a constant or an expression. |
@@ -55,7 +55,7 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `dynamic-access-possible` | A dynamically bound call uses the name of the method. |
 | `string-names-symbol` | Reflection is given the name of the method as a string, such as `GetMethod("Total")`, or an `[UnsafeAccessor]` names it. |
 | `expression-tree-or-query` | A call is inside an expression tree or a query, whose shape would change. |
-| `unsupported-attribute-or-modifier` | The method or a parameter has an attribute that may make something else call the method, such as one of a test framework, or depend on its parameters. |
+| `unsupported-attribute-or-modifier` | The method or a parameter has an attribute, declared in the workspace or acted on by the compiler, the runtime or the standard library, that may make something else call the method, or depend on its parameters. |
 
 ## Command
 

@@ -1,7 +1,9 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Extraction;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.ExtractMethod;
 
@@ -59,7 +61,7 @@ public static class ExtractMethodRefactoring
             extracted = MethodWriter.Write(model, text, plan, home, newName);
         }
 
-        return await ExtractionSteps.ApplyAndVerifyAsync(
+        var result = await ExtractionSteps.ApplyAndVerifyAsync(
             document,
             plan,
             ExtractionForm.Method,
@@ -67,5 +69,7 @@ public static class ExtractMethodRefactoring
             allowCallerInfoChanges,
             (newDocument, token) => MethodVerifier.FindProblemAsync(document, newDocument, plan, home, extracted, token),
             cancellationToken).ConfigureAwait(false);
+        var location = Ranges.FromSpan(document.FilePath ?? document.Name, text, selectedSpan);
+        return result.WithWarnings(FrameworkUse.FindWarnings(newName, home.Type, location));
     }
 }

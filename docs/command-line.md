@@ -42,6 +42,7 @@ Positions are 1-based, and columns count Unicode scalar values.
   Without it, such a change is refused with `evaluation-order`.
 
 A change that renames, moves or removes a declaration that code outside the workspace could be using, or gives it another signature, reports a `visible-outside-workspace` warning at the declaration, because that code is not updated.
+Names and attributes that only a framework or library looks up are not accounted for; where a change of a method can tell cheaply, such as an attribute of a test framework or a type of a game engine, it reports a `framework-may-use` warning.
 It is never a reason to refuse.
 Code outside can use what is `public`, or `protected` in a type that is not sealed, and what is `internal` in an assembly with `[InternalsVisibleTo]`.
 
