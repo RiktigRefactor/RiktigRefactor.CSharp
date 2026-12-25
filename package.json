@@ -21,7 +21,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "prepack": "dotnet publish RiktigRefactor.CSharp.Tool --configuration Release --output npm/tool -p:UseAppHost=false"
+    "prepack": "dotnet publish RiktigRefactor.CSharp.Tool --configuration Release --output npm/tool -p:UseAppHost=false && node npm/pack-readme.js swap",
+    "postpack": "node npm/pack-readme.js restore"
   },
   "devDependencies": {
     "markdownlint-cli2": "0.25.0"
