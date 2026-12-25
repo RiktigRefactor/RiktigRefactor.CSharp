@@ -308,7 +308,7 @@ b5-struct_static_localfn sel: refused, struct-this
 b5-struct_this_assign sel: accepted
 b6-attr_cmn_lambda sel: accepted
 b6-attr_cmn_lambda_param sel: accepted
-b6-attr_cmn_localfn sel: refused, unsupported-attribute-or-modifier
+b6-attr_cmn_localfn sel: accepted
 b6-cae_collinit sel: refused, caller-info
 b6-cae_comment_inside sel: refused, caller-info
 b6-cae_handler_hole sel: accepted
@@ -417,6 +417,31 @@ b9-type_shadow_member sel: accepted
 b9-type_shadow_nested sel: accepted
 b9-type_shadow_typeparam sel: accepted
 b9-type_tuple_big sel: accepted
+framework-2026-12-24-async sel: accepted
+framework-2026-12-24-builder sel: accepted
+framework-2026-12-24-ctor sel: accepted
+framework-2026-12-24-current-method sel: refused, selection-is-variable
+framework-2026-12-24-event-prop sel: accepted
+framework-2026-12-24-generic-attr sel: accepted
+framework-2026-12-24-getter-attr sel: accepted
+framework-2026-12-24-iterator sel: accepted
+framework-2026-12-24-method sel: accepted
+framework-2026-12-24-named-localfn-inside sel: accepted
+framework-2026-12-24-named-method sel: accepted
+framework-2026-12-24-operator sel: accepted
+framework-2026-12-24-override-inherited sel: accepted
+framework-2026-12-24-own-and-stack sel: accepted
+framework-2026-12-24-own-lambda sel: accepted
+framework-2026-12-24-own-localfn-around sel: accepted
+framework-2026-12-24-own-platform sel: refused, unsupported-attribute-or-modifier
+framework-2026-12-24-own-skip sel: refused, unsupported-attribute-or-modifier
+framework-2026-12-24-own-tryfinally sel: refused, writes-lost-on-exception
+framework-2026-12-24-partial sel: accepted
+framework-2026-12-24-polyfill sel: refused, unsupported-attribute-or-modifier
+framework-2026-12-24-reflect sel: accepted
+framework-2026-12-24-scan-attribute sel: accepted
+framework-2026-12-24-selected-lambda sel: refused, target-typed-expression
+framework-2026-12-24-validation sel: accepted
 fuzz-p1 p1_e0: accepted
 fuzz-p1 p1_e1: accepted
 fuzz-p1 p1_e2: accepted
@@ -4189,15 +4214,15 @@ method-2026-12-22b-gen-places g138: refused, captured-variable
 method-2026-12-22b-gen-places g139: refused, declaration-escapes
 method-2026-12-22b-gen-places g13: refused, unsupported-place
 method-2026-12-22b-gen-places g140: refused, captured-variable
-method-2026-12-22b-gen-places g141: refused, unsupported-attribute-or-modifier
+method-2026-12-22b-gen-places g141: refused, uses-local-declaration
 method-2026-12-22b-gen-places g142: refused, target-typed-expression
 method-2026-12-22b-gen-places g143: refused, unsupported-place
 method-2026-12-22b-gen-places g144: refused, unsupported-place
 method-2026-12-22b-gen-places g145: refused, initialization-order
 method-2026-12-22b-gen-places g146: refused, selection-is-variable
 method-2026-12-22b-gen-places g147: refused, selection-is-variable
-method-2026-12-22b-gen-places g148: refused, unsupported-attribute-or-modifier
-method-2026-12-22b-gen-places g149: refused, unsupported-attribute-or-modifier
+method-2026-12-22b-gen-places g148: refused, uses-local-declaration
+method-2026-12-22b-gen-places g149: refused, uses-local-declaration
 method-2026-12-22b-gen-places g14: accepted
 method-2026-12-22b-gen-places g150: refused, invalid-selection
 method-2026-12-22b-gen-places g151: refused, selection-is-variable

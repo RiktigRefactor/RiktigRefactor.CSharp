@@ -28,7 +28,7 @@ public static class MethodPreconditions
     ];
 
     /// <summary>
-    /// Attributes that act around a function's body, on its callers, or only on tools that read them, so code that moves out of the body into a method called from it runs as before.
+    /// Attributes of .NET that act around a function's body, on its callers, or only on tools that read them, so code that moves out of the body into a method called from it runs as before.
     /// An attribute that suppresses an error in the body, such as <c>[Obsolete]</c>, is here too: without it the result does not compile, and is refused.
     /// </summary>
     static readonly string[] KnownAttributes =
@@ -45,7 +45,6 @@ public static class MethodPreconditions
     [
         "System.Diagnostics", "System.Diagnostics.CodeAnalysis", "System.ComponentModel", "System.ComponentModel.DataAnnotations",
         "System.Runtime.Serialization", "System.Text.Json.Serialization", "System.Xml.Serialization",
-        "Xunit", "NUnit.Framework", "Microsoft.VisualStudio.TestTools.UnitTesting", "Microsoft.AspNetCore.Mvc", "Microsoft.AspNetCore.Authorization",
     ];
 
     const string SkipLocalsInit = "System.Runtime.CompilerServices.SkipLocalsInitAttribute";
@@ -163,7 +162,13 @@ public static class MethodPreconditions
                 null);
     }
 
-    /// <summary>Refuses an attribute or modifier of a function around the selection that is not known to leave the code in its body alone.</summary>
+    /// <summary>The warnings for the attributes around the selection that a library or the workspace declares, whose rules the tool does not know.</summary>
+    public static IEnumerable<Warning> FindAttributeWarnings(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+        => AttributesAround(model, plan, home, cancellationToken)
+            .Where(attribute => attribute.AttributeClass is { } type && !IsOfDotNet(type))
+            .Select(attribute => FrameworkUse.WarnAboutCodeUnderAttribute(attribute.AttributeClass!.Name, attribute.ApplicationSyntaxReference?.GetSyntax(cancellationToken).GetLocation() ?? Location.None));
+
+    /// <summary>Refuses a modifier or an attribute of .NET of a function around the selection that is not known to leave the code in its body alone.</summary>
     static RefusalReason? FindMarkerProblem(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
     {
         var first = First(plan);
@@ -179,12 +184,7 @@ public static class MethodPreconditions
                 null);
         }
 
-        var functions = home.NestedFunctions
-            .Select(function => function is LocalFunctionStatementSyntax ? model.GetDeclaredSymbol(function, cancellationToken) : model.GetSymbolInfo(function, cancellationToken).Symbol)
-            .Append(home.EnclosingMethod)
-            .Append(home.EnclosingMethod.AssociatedSymbol)
-            .OfType<ISymbol>();
-        var unknownAttribute = functions.SelectMany(function => function.GetAttributes()).FirstOrDefault(attribute => !IsKnown(attribute.AttributeClass));
+        var unknownAttribute = AttributesAround(model, plan, home, cancellationToken).FirstOrDefault(attribute => MayChangeBody(attribute.AttributeClass));
         if (unknownAttribute is not null)
         {
             return Refuse(
@@ -200,6 +200,16 @@ public static class MethodPreconditions
             : null;
     }
 
+    /// <summary>A function that is itself selected takes its attributes along.</summary>
+    static IEnumerable<AttributeData> AttributesAround(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+        => home.NestedFunctions
+            .Where(function => !plan.Selection.TopLevelNodes.Contains(function))
+            .Select(function => function is LocalFunctionStatementSyntax ? model.GetDeclaredSymbol(function, cancellationToken) : model.GetSymbolInfo(function, cancellationToken).Symbol)
+            .Append(home.EnclosingMethod)
+            .Append(home.EnclosingMethod.AssociatedSymbol)
+            .OfType<ISymbol>()
+            .SelectMany(function => function.GetAttributes());
+
     static SyntaxTokenList ModifiersOf(SyntaxNode function) => function switch
     {
         LocalFunctionStatementSyntax localFunction => localFunction.Modifiers,
@@ -207,10 +217,34 @@ public static class MethodPreconditions
         _ => default,
     };
 
+    /// <summary>
+    /// Whether the compiler or the runtime may act on the body because of the attribute, or of one of .NET that it derives from.
+    /// What a library makes of its own attributes is its own rule, which is no reason to refuse.
+    /// </summary>
+    static bool MayChangeBody(INamedTypeSymbol? attribute)
+    {
+        for (var type = attribute; type is not null; type = type.BaseType)
+        {
+            if (type.ToDisplayString() == "System.Attribute")
+            {
+                return false;
+            }
+
+            if (IsOfDotNet(type) && !IsKnown(type))
+            {
+                return true;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>The compiler and the runtime know their attributes by their full names, also when the workspace declares them.</summary>
+    static bool IsOfDotNet(INamedTypeSymbol attribute) => RecognizedNames.MayBeRecognized(attribute.ToDisplayString());
+
     /// <summary>An attribute such as `[RequiresUnreferencedCode]` or `[Experimental]` lets the body use what other code may not, so it is not known to leave the body alone.</summary>
-    static bool IsKnown(INamedTypeSymbol? attribute)
-        => attribute is not null
-            && !attribute.Name.StartsWith("Requires", StringComparison.Ordinal)
+    static bool IsKnown(INamedTypeSymbol attribute)
+        => !attribute.Name.StartsWith("Requires", StringComparison.Ordinal)
             && !attribute.Name.StartsWith("Experimental", StringComparison.Ordinal)
             && (KnownAttributes.Contains(attribute.ToDisplayString(), StringComparer.Ordinal)
                 || NamespacesOfKnownAttributes.Contains(attribute.ContainingNamespace?.ToDisplayString(), StringComparer.Ordinal));

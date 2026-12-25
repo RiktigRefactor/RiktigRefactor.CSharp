@@ -211,12 +211,11 @@ public class ContextExtractMethodCaseTests
             .ExpectRefusal("arithmetic-context")
             .RunAsync();
 
-    // A tool that rewrites the body of methods with this attribute would not rewrite the new method.
+    // A tool that rewrites the body of methods with this attribute would not rewrite the new method, which is a rule of the tool: the extraction warns.
     [Fact]
     [Spec("C# spec §23.3 Attribute specification")]
     public Task UnknownAttribute()
         => ExtractMethodCase.InDirectory("context/unknown-attribute")
-            .ExpectRefusal("unsupported-attribute-or-modifier")
             .RunAsync();
 
     [Fact]
@@ -224,7 +223,6 @@ public class ContextExtractMethodCaseTests
     [Spec("C# spec §12.22 Anonymous function expressions")]
     public Task UnknownAttributeOnLambda()
         => ExtractMethodCase.InDirectory("context/unknown-attribute-on-lambda")
-            .ExpectRefusal("unsupported-attribute-or-modifier")
             .RunAsync();
 
     [Fact]
@@ -232,7 +230,6 @@ public class ContextExtractMethodCaseTests
     [Spec("C# spec §15.7 Properties")]
     public Task UnknownAttributeOnProperty()
         => ExtractMethodCase.InDirectory("context/unknown-attribute-on-property")
-            .ExpectRefusal("unsupported-attribute-or-modifier")
             .RunAsync();
 
     // The member makes its body an unsafe context, so the method is `unsafe` too.
