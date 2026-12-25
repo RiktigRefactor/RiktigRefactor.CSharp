@@ -30,6 +30,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
+| [Simplify Constant Condition](docs/simplify-constant-condition.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
 | [Extract Method](docs/extract-method.md) | ✅ |
@@ -68,6 +69,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
+  * [Simplify Constant Condition](#simplify-constant-condition)
   * [Extract Constant](#extract-constant)
   * [Extract Variable](#extract-variable)
   * [Extract Method](#extract-method)
@@ -365,6 +367,31 @@ foreach (var player in new[] { 1, 2 }) { Score(player); }
 ```
 
 See more details in [docs/unroll-loop.md](docs/unroll-loop.md).
+
+### Simplify Constant Condition
+
+Simplify Constant Condition replaces an `if` whose condition literals alone decide, such as after Unroll Loop, with the branch that runs.
+
+#### Before
+
+```csharp
+if (1 == 1)
+{
+    points = Player1Points;
+}
+else
+{
+    points = Player2Points;
+}
+```
+
+#### After
+
+```csharp
+points = Player1Points;
+```
+
+See more details in [docs/simplify-constant-condition.md](docs/simplify-constant-condition.md).
 
 ### Extract Constant
 

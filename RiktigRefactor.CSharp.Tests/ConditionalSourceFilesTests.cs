@@ -23,6 +23,7 @@ using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
 using RiktigRefactor.CSharp.UnrollLoop;
 
@@ -50,6 +51,7 @@ public class ConditionalSourceFilesTests : IDisposable
         ["Replace Duplicate Method with Call"] = (solution, document, position) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, position, document, position + "First() => 5; static int ".Length, experimental: true),
         ["Replace Parameter with Value"] = (solution, document, position) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, position, experimental: true),
         ["Return from Each Branch"] = (solution, document, position) => ReturnFromEachBranchRefactoring.ReturnAsync(solution, document, position, experimental: true),
+        ["Simplify Constant Condition"] = (solution, document, position) => SimplifyConstantConditionRefactoring.SimplifyAsync(solution, document, position, experimental: true),
         ["Split And-Condition"] = (solution, document, position) => SplitAndConditionRefactoring.SplitAsync(solution, document, position, experimental: true),
         ["Unroll Loop"] = (solution, document, position) => UnrollLoopRefactoring.UnrollAsync(solution, document, position, experimental: true),
     };
@@ -75,6 +77,7 @@ public class ConditionalSourceFilesTests : IDisposable
         { "Replace Duplicate Method with Call", "static void Run(Order order, bool isOpen, int count)\n{\nLog(First() + Second());\n} static int |First() => 5; static int Second() => 5;" },
         { "Replace Parameter with Value", "static void Run(Order order, bool isOpen, int count)\n{\nPrint(5);\n} static void Print(int |value) { Log(value); }" },
         { "Return from Each Branch", "static void Run(Order order, bool isOpen, int count)\n{\nPick(isOpen);\n} static int Pick(bool isOpen)\n{\nint result;\nif (isOpen)\n{\nresult = 1;\n}\nelse\n{\nresult = 2;\n}\nreturn |result;\n}" },
+        { "Simplify Constant Condition", "static void Run(Order order, bool isOpen, int count)\n{\n|if (1 == 1) { Log(1); }\n}" },
         { "Split And-Condition", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen && count == 1) { Log(1); }\n}" },
         { "Unroll Loop", "static void Run(Order order, bool isOpen, int count)\n{\n|for (int i = 0; i < 2; i++)\n{\nLog(i);\n}\n}" },
     };

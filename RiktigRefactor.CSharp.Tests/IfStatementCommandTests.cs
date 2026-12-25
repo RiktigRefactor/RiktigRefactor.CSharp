@@ -54,6 +54,13 @@ public class IfStatementCommandTests : IDisposable
             "if (a)\n{\n    n = 1;\n    Log();\n}\nelse\n{\n    Log();\n}",
             ". r Move Statement into Branches in `Program.Run`"
         },
+        {
+            "simplify-constant-condition",
+            "8:9",
+            "if (1 == 2)\n{\n    n = 1;\n}\nelse\n{\n    Log();\n}",
+            "Log();",
+            ". r Simplify Constant Condition in `Program.Run`"
+        },
     };
 
     public void Dispose()

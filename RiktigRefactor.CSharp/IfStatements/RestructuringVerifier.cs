@@ -43,7 +43,7 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
 
     RefusalReason? FindChangeInMember(SemanticModel newModel, SyntaxNode newRoot, CancellationToken cancellationToken)
     {
-        var skippedBefore = restructuring.DeletedCopies.Concat(restructuring.CopiedStatement is { } copied ? [copied] : []);
+        var skippedBefore = restructuring.DeletedCopies.Concat(restructuring.DeletedCode).Concat(restructuring.CopiedStatement is { } copied ? [copied] : []);
         var skippedAfter = restructuring.CopiedStatement is null ? [] : FindNewCopies(newRoot);
         var member = MemberAt(context.Model, restructuring.MemberPosition, cancellationToken);
         var newMember = MemberAt(newModel, rewrite.MapOld(context.Document.Id, restructuring.MemberPosition)!.Value.Start, cancellationToken);
@@ -98,9 +98,9 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
     static IOperation MemberAt(SemanticModel model, int position, CancellationToken cancellationToken)
         => OperationDescriber.Roots(model, cancellationToken).Where(root => root.Syntax.Span.Contains(position)).MinBy(root => root.Syntax.Span.Length)!;
 
-    static IEnumerable<IOperation> WithoutNesting(IOperation member, IEnumerable<StatementSyntax> skipped)
+    static IEnumerable<IOperation> WithoutNesting(IOperation member, IEnumerable<SyntaxNode> skipped)
     {
-        var skippedSpans = skipped.Select(statement => statement.Span).ToList();
+        var skippedSpans = skipped.Select(node => node.Span).ToList();
         return OperationDescriber.Flatten(member).Where(operation => !IsNesting(operation) && !skippedSpans.Any(span => span.Contains(operation.Syntax.Span)));
     }
 

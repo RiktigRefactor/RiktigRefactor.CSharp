@@ -1,0 +1,186 @@
+﻿author-simplify-async a: accepted
+author-simplify-async b: accepted
+author-simplify-badcond00 a: refused, unsupported-condition
+author-simplify-badcond01 a: refused, unsupported-condition
+author-simplify-badcond02 a: refused, unsupported-condition
+author-simplify-badcond03 a: refused, unsupported-condition
+author-simplify-badcond04 a: refused, unsupported-condition
+author-simplify-badcond05 a: refused, unsupported-condition
+author-simplify-badcond06 a: refused, unsupported-condition
+author-simplify-badcond07 a: refused, unsupported-condition
+author-simplify-badcond08 a: refused, unsupported-condition
+author-simplify-badcond09 a: refused, unsupported-condition
+author-simplify-badcond10 a: refused, unsupported-condition
+author-simplify-badcond11 a: refused, unsupported-condition
+author-simplify-badcond12 a: refused, unsupported-condition
+author-simplify-caller-argument a: refused, caller-info
+author-simplify-caller-argument b: refused, caller-info
+author-simplify-caller-argument c: accepted
+author-simplify-captures a: refused, method-identity-observable
+author-simplify-captures b: refused, method-identity-observable
+author-simplify-captures c: refused, method-identity-observable
+author-simplify-captures d: accepted
+author-simplify-comment-line a: accepted
+author-simplify-comment-line b: accepted
+author-simplify-comment-line c: accepted
+author-simplify-comment-line d: accepted
+author-simplify-cond00 a: accepted
+author-simplify-cond00 b: accepted
+author-simplify-cond00 c: accepted
+author-simplify-cond01 a: accepted
+author-simplify-cond01 b: accepted
+author-simplify-cond01 c: accepted
+author-simplify-cond02 a: accepted
+author-simplify-cond02 b: accepted
+author-simplify-cond02 c: accepted
+author-simplify-cond03 a: accepted
+author-simplify-cond03 b: accepted
+author-simplify-cond03 c: accepted
+author-simplify-cond04 a: accepted
+author-simplify-cond04 b: accepted
+author-simplify-cond04 c: accepted
+author-simplify-cond05 a: accepted
+author-simplify-cond05 b: accepted
+author-simplify-cond05 c: accepted
+author-simplify-cond06 a: accepted
+author-simplify-cond06 b: accepted
+author-simplify-cond06 c: accepted
+author-simplify-cond07 a: accepted
+author-simplify-cond07 b: accepted
+author-simplify-cond07 c: accepted
+author-simplify-cond08 a: accepted
+author-simplify-cond08 b: accepted
+author-simplify-cond08 c: accepted
+author-simplify-cond09 a: accepted
+author-simplify-cond09 b: accepted
+author-simplify-cond09 c: accepted
+author-simplify-cond10 a: accepted
+author-simplify-cond10 b: accepted
+author-simplify-cond10 c: accepted
+author-simplify-cond11 a: accepted
+author-simplify-cond11 b: accepted
+author-simplify-cond11 c: accepted
+author-simplify-cond12 a: accepted
+author-simplify-cond12 b: accepted
+author-simplify-cond12 c: accepted
+author-simplify-cond13 a: accepted
+author-simplify-cond13 b: accepted
+author-simplify-cond13 c: accepted
+author-simplify-cond14 a: accepted
+author-simplify-cond14 b: accepted
+author-simplify-cond14 c: accepted
+author-simplify-cond15 a: accepted
+author-simplify-cond15 b: accepted
+author-simplify-cond15 c: accepted
+author-simplify-cond16 a: accepted
+author-simplify-cond16 b: accepted
+author-simplify-cond16 c: accepted
+author-simplify-cond17 a: accepted
+author-simplify-cond17 b: accepted
+author-simplify-cond17 c: accepted
+author-simplify-cond18 a: accepted
+author-simplify-cond18 b: accepted
+author-simplify-cond18 c: accepted
+author-simplify-cond19 a: accepted
+author-simplify-cond19 b: accepted
+author-simplify-cond19 c: accepted
+author-simplify-cond20 a: accepted
+author-simplify-cond20 b: accepted
+author-simplify-cond20 c: accepted
+author-simplify-cond21 a: accepted
+author-simplify-cond21 b: accepted
+author-simplify-cond21 c: accepted
+author-simplify-cond23 a: accepted
+author-simplify-cond23 b: accepted
+author-simplify-cond23 c: accepted
+author-simplify-cond24 a: accepted
+author-simplify-cond24 b: accepted
+author-simplify-cond24 c: accepted
+author-simplify-cond25 a: accepted
+author-simplify-cond25 b: accepted
+author-simplify-cond25 c: accepted
+author-simplify-ctor a: accepted
+author-simplify-ctor b: accepted
+author-simplify-ctor c: accepted
+author-simplify-dangling a: accepted
+author-simplify-dangling b: accepted
+author-simplify-dangling c: accepted
+author-simplify-dangling d: accepted
+author-simplify-definite a: accepted
+author-simplify-definite b: accepted
+author-simplify-definite c: accepted
+author-simplify-definite d: accepted
+author-simplify-definite e: accepted
+author-simplify-definite f: accepted
+author-simplify-definite g: accepted
+author-simplify-directive-around a: accepted
+author-simplify-directive-dropped a: refused, preprocessor-region
+author-simplify-directive-else a: refused, preprocessor-region
+author-simplify-directive-inside a: refused, preprocessor-region
+author-simplify-empty a: accepted
+author-simplify-empty b: accepted
+author-simplify-empty c: accepted
+author-simplify-empty d: accepted
+author-simplify-empty e: accepted
+author-simplify-empty f: accepted
+author-simplify-empty g: accepted
+author-simplify-fields a: refused, captured-variable
+author-simplify-fields b: accepted
+author-simplify-fields c: refused, captured-variable
+author-simplify-fields d: refused, unsupported-construct
+author-simplify-fields e: accepted
+author-simplify-fields f: accepted
+author-simplify-label a: accepted
+author-simplify-label b: accepted
+author-simplify-labeled-if a: accepted
+author-simplify-labeled-if b: accepted
+author-simplify-lambda-type a: refused, unsupported-construct
+author-simplify-lambda-type b: refused, unsupported-construct
+author-simplify-lambda-type c: refused, unsupported-construct
+author-simplify-lambda-type d: refused, binding-would-change
+author-simplify-lambda-type e: refused, binding-would-change
+author-simplify-lambda-type f: accepted
+author-simplify-lambda-type g: refused, unsupported-construct
+author-simplify-nested-kept a: accepted
+author-simplify-nested-kept b: accepted
+author-simplify-nested-kept c: accepted
+author-simplify-one-line a: accepted
+author-simplify-one-line b: accepted
+author-simplify-one-line c: accepted
+author-simplify-region a: accepted
+author-simplify-scope-field-hidden a: accepted
+author-simplify-scope-field-hidden2 a: accepted
+author-simplify-scope-goto-capture a: accepted
+author-simplify-scope-goto-outvar a: accepted
+author-simplify-scope-local a: accepted
+author-simplify-scope-local-function a: accepted
+author-simplify-scope-outvar-unbraced a: accepted
+author-simplify-scope-outvar-unbraced b: accepted
+author-simplify-scope-using a: accepted
+author-simplify-strings a: accepted
+author-simplify-strings b: accepted
+author-simplify-switch-section a: accepted
+author-simplify-switch-section b: accepted
+author-simplify-switch-section c: accepted
+author-simplify-switch-section d: accepted
+author-simplify-tabs-crlf a: accepted
+author-simplify-toplevel a: accepted
+author-simplify-toplevel b: accepted
+author-simplify-toplevel c: accepted
+author-simplify-toplevel-first a: accepted
+author-simplify-toplevel-first b: accepted
+author-simplify-toplevel-only a: refused, unsupported-if
+author-simplify-toplevel-only2 a: refused, unsupported-if
+author-simplify-toplevel-return a: refused, unsupported-construct
+author-simplify-unsafe-checked a: accepted
+author-simplify-unsafe-checked b: accepted
+author-simplify-unsafe-checked c: accepted
+author-simplify-unsafe-checked d: accepted
+author-simplify-unsafe-checked e: accepted
+author-simplify-unsafe-checked f: accepted
+author-simplify-unsafe-checked g: accepted
+author-simplify-yield a: refused, unsupported-construct
+author-simplify-yield b: refused, unsupported-construct
+author-simplify-yield c: accepted
+author-simplify-yield d: refused, unsupported-construct
+author-simplify-yield e: accepted

@@ -12,6 +12,7 @@ using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedUsing;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
 using RiktigRefactor.CSharp.Tests.Infrastructure;
 using RiktigRefactor.CSharp.UnrollLoop;
@@ -35,6 +36,7 @@ public class SharedFileTests
         ["inline-variable"] = (InlineVariableRefactoring.InlineAsync, "var /*|*/number = 1;\nLog(number);", "Log(1);"),
         ["remove-dead-assignment"] = (RemoveDeadAssignmentRefactoring.RemoveAsync, "var /*|*/unused = 1;\nLog(1);", "Log(1);"),
         ["unroll-loop"] = (UnrollLoopRefactoring.UnrollAsync, "/*|*/foreach (var each in new[] { 1, 2 })\n{\nLog(each);\n}\n", "{\n    var each = 1;\nLog(each);\n}\n{\n    var each = 2;\nLog(each);\n}\n"),
+        ["simplify-constant-condition"] = (SimplifyConstantConditionRefactoring.SimplifyAsync, "/*|*/if (1 == 1)\n{\n    Log(1);\n}\nelse\n{\n    Log(2);\n}\n", "Log(1);\n"),
         ["extract-variable"] = (ExtractVariableAsync, "Log(/*|*/n + 1);", "var number = n + 1;\nLog(number);"),
     };
 

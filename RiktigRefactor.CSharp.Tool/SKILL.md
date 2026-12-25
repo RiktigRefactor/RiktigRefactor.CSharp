@@ -27,7 +27,7 @@ A refactoring changes how code is written, not what it does.
 | Remove duplication | `replace-duplicate-method`, `consolidate-duplicate-conditional-fragments`, `extract-constant` |
 | Simplify a signature | `extract-object-from-arguments`, `replace-parameter-with-value`, `reorder-parameters` |
 | Untangle conditions | `split-and-condition`, `join-nested-ifs`, `chain-exclusive-ifs`, `return-from-each-branch` |
-| Specialize code for one case, then simplify it | `inline-function`, `unroll-loop` |
+| Specialize code for one case, then simplify it | `inline-function`, `unroll-loop`, then `simplify-constant-condition` |
 | Remove a needless layer | `inline-function` |
 
 ## Refactorings
@@ -58,6 +58,7 @@ Review the diff and run the tests after using one.
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
 | `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
 | `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early. |
+| `simplify-constant-condition` | cursor on `if` | Replaces an `if` or `else if` that literals decide, such as `if (1 == 2)`, with the branch that runs. |
 | `split-and-condition` | cursor on `if` | Splits `if (a && b)` into `if (a)` with `if (b)` in it. |
 | `join-nested-ifs` | cursor on the outer `if` | Joins an `if` whose body is only another `if` into one with `&&`. |
 | `chain-exclusive-ifs` | cursor on the first `if` | Makes the next `if` an `else if`, when both compare one variable with different constants. |

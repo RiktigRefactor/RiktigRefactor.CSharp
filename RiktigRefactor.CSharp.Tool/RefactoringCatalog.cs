@@ -10,6 +10,7 @@ using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedUsing;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
 using RiktigRefactor.CSharp.UnrollLoop;
 using Refactor = System.Func<Microsoft.CodeAnalysis.Solution, Microsoft.CodeAnalysis.DocumentId, int, bool, bool, System.Threading.CancellationToken, System.Threading.Tasks.Task<RiktigRefactor.CSharp.Protocol.RefactoringResult>>;
@@ -244,6 +245,15 @@ public static class RefactoringCatalog
             [RefusalCodes.UnsupportedIf, RefusalCodes.UnsupportedLayout, RefusalCodes.DeclarationEscapes],
             MoveStatementIntoBranchesRefactoring.MoveAsync,
             CommitDescriptions.InMember("move-statement-into-branches", "Move Statement into Branches")),
+        Cursor(
+            "simplify-constant-condition",
+            "Replace the if at the cursor, or the else if, whose condition literals alone decide, with the branch that runs.",
+            "unrolling a loop or inlining a variable left a condition such as 1 == 2.",
+            "A cursor on the if keyword, also that of an else if.",
+            "The condition has only literals, comparisons, !, && and ||, and the branch that never runs does nothing by being there.",
+            [RefusalCodes.UnsupportedCondition, RefusalCodes.UnsupportedConstruct, RefusalCodes.PreprocessorRegion],
+            SimplifyConstantConditionRefactoring.SimplifyAsync,
+            CommitDescriptions.InMember("simplify-constant-condition", "Simplify Constant Condition")),
         Cursor(
             "inline-function",
             "Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first.",

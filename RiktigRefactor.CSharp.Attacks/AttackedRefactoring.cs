@@ -22,6 +22,7 @@ using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
+using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
 using RiktigRefactor.CSharp.UnrollLoop;
 
@@ -357,6 +358,16 @@ public record AttackedRefactoring(
         "/*@a*/for (var i = 0; i < 2; i++)\n        {\n            Console.WriteLine(i);\n        }",
         AtCursor(UnrollLoopRefactoring.UnrollAsync));
 
+    public static AttackedRefactoring SimplifyConstantCondition { get; } = ForStatements(
+        "SimplifyConstantCondition",
+        "Simplify Constant Condition",
+        "simplify-constant-condition.md",
+        "simplify-constant-condition --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        "/*@a*/if (1 == 2)\n        {\n            Console.WriteLine(1);\n        }\n        else\n        {\n            Console.WriteLine(2);\n        }",
+        AtCursor(SimplifyConstantConditionRefactoring.SimplifyAsync));
+
     public static AttackedRefactoring ReturnFromEachBranch { get; } = ForMembers(
         "ReturnFromEachBranch",
         "Return from Each Branch",
@@ -503,6 +514,7 @@ public record AttackedRefactoring(
         RemoveDeadAssignment,
         IntroduceGuardClause,
         UnrollLoop,
+        SimplifyConstantCondition,
         ReturnFromEachBranch,
         InlineFunction,
         ReplaceParameterWithValue,
