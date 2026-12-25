@@ -318,7 +318,7 @@ public class MoveStaticMemberPlanner
     async Task<RefusalReason?> FindConfigurationDependentCodeAsync()
     {
         var typeParts = this._member.ContainingType.DeclaringSyntaxReferences.Concat(this._target.DeclaringSyntaxReferences);
-        if (typeParts.Select(part => ConfigurationDependentCode.FindInMember(part.GetSyntax(this._cancellationToken))).FirstOrDefault(problem => problem is not null) is { } inEitherType)
+        if (typeParts.Select(part => ConfigurationDependentCode.FindInMember(part.GetSyntax(this._cancellationToken), this._solution)).FirstOrDefault(problem => problem is not null) is { } inEitherType)
         {
             return inEitherType;
         }

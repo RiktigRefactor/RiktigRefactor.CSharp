@@ -27,7 +27,10 @@ public enum Effects
 /// Finds what evaluating an operation does, from the lists in <see cref="ReviewedOperations"/>: an operation that is in none is unknown.
 /// Another thread is not considered, as the specification says.
 /// </summary>
-public class OperationEffects(SemanticModel model, CancellationToken cancellationToken)
+/// <param name="model">The code around the operations.</param>
+/// <param name="solution">What the code is in.</param>
+/// <param name="cancellationToken">Stops the search.</param>
+public class OperationEffects(SemanticModel model, Solution solution, CancellationToken cancellationToken)
 {
     readonly Dictionary<ISymbol, VariableUses> _uses = new(SymbolEqualityComparer.Default);
     readonly Dictionary<ISymbol, bool> _fixedMembers = new(SymbolEqualityComparer.Default);
@@ -204,7 +207,7 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
                     => accessors.FirstOrDefault(accessor => accessor.IsKind(SyntaxKind.GetAccessorDeclaration)) is { Body: null, ExpressionBody: null, AttributeLists.Count: 0 },
                 _ => false,
             }
-            && !ConfigurationDependentCode.IsIn(reference.SyntaxTree.GetRoot(cancellationToken));
+            && !ConfigurationDependentCode.IsIn(reference.SyntaxTree, solution, cancellationToken);
 
     /// <summary>
     /// True if a readonly field or property of <c>this</c> has the value that it keeps.
@@ -237,7 +240,7 @@ public class OperationEffects(SemanticModel model, CancellationToken cancellatio
 
     bool HasNoOtherWriteOf(ISymbol field, SyntaxNode type)
     {
-        if (!model.Compilation.ContainsSyntaxTree(type.SyntaxTree) || ConfigurationDependentCode.IsIn(type.SyntaxTree.GetRoot(cancellationToken)))
+        if (!model.Compilation.ContainsSyntaxTree(type.SyntaxTree) || ConfigurationDependentCode.IsIn(type.SyntaxTree, solution, cancellationToken))
         {
             return false;
         }

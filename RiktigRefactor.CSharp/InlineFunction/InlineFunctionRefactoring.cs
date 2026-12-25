@@ -86,7 +86,7 @@ public static class InlineFunctionRefactoring
             return Refuse(RefusalCodes.CallDoesNotBind, "The call does not pass every parameter as an ordinary argument, or can't be bound exactly.");
         }
 
-        if (PlacementChecks.Find(model, new OperationEffects(model, cancellationToken), call, call, location) is { } placementProblem)
+        if (PlacementChecks.Find(model, new OperationEffects(model, document.Project.Solution, cancellationToken), call, call, location) is { } placementProblem)
         {
             return RefactoringResult.Refuse(placementProblem);
         }
@@ -102,8 +102,8 @@ public static class InlineFunctionRefactoring
 
         // The names of the arguments go with the call: the new variables have the names of the parameters.
         TextSpan[] removed = [call.Expression.Span, .. call.ArgumentList.Arguments.Select(argument => argument.NameColon).OfType<NameColonSyntax>().Select(name => name.Span)];
-        var configurationProblem = ConfigurationDependentCode.FindInMember(call)
-            ?? ConfigurationDependentCode.FindInMember(declaration)
+        var configurationProblem = ConfigurationDependentCode.FindInMember(call, document.Project.Solution)
+            ?? ConfigurationDependentCode.FindInMember(declaration, document.Project.Solution)
             ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined body might convert differently there", cancellationToken).ConfigureAwait(false);
         if (configurationProblem is not null)
         {

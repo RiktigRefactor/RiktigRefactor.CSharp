@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
@@ -10,20 +9,10 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// Finds code that another build configuration may compile differently: an `#if` or `#elif` whose condition depends on a symbol that can differ between configurations, such as `DEBUG`.
 /// Only one configuration is loaded, and code it does not compile can change the types and members that any code binds to, so what was checked in this one may not hold in another.
 /// It can't where the file has the same declarations in every configuration (<see cref="DeclarationsByConfiguration"/>): then it matters only in the member that has the directive.
-/// The symbols that the SDK defines for the target framework and its platform are the same in every configuration, and every target framework is loaded, and so are symbols a file defines or undefines itself.
+/// The symbols that the SDK alone defines are the same in every configuration (<see cref="SdkSymbols"/>), and every target framework is loaded, and so are symbols a file defines or undefines itself.
 /// </summary>
 public static class ConfigurationDependentCode
 {
-    /// <summary>
-    /// What the SDK's targets named <c>Generate...DefineConstants</c> define, in <c>Microsoft.NET.Sdk.BeforeCommon.targets</c>.
-    /// The platforms are those that a target framework can name, as <c>net10.0-ios</c>: each <c>SdkSupportedTargetPlatformIdentifier</c>, of which all but Windows come with a workload, and `browser` and `wasi`, which the WebAssembly workloads support.
-    /// Others, such as `LINUX`, are not among them, so a project that uses one defines it itself.
-    /// </summary>
-    static readonly Regex FrameworkSymbol = new(
-        @"^(NETFRAMEWORK|NET(\d+(_\d+)*(_OR_GREATER)?)?|(NETCOREAPP|NETSTANDARD|WINDOWS|ANDROID|IOS|MACCATALYST|MACOS|TVOS|BROWSER|WASI)(\d+(_\d+)*(_OR_GREATER)?)?)$",
-        RegexOptions.CultureInvariant,
-        TimeSpan.FromSeconds(1));
-
     /// <param name="consequence">What could go wrong in another configuration, as the end of a sentence.</param>
     public static async Task<RefusalReason?> FindRefusalAsync(Project project, string consequence, CancellationToken cancellationToken)
     {
@@ -49,10 +38,11 @@ public static class ConfigurationDependentCode
                 continue;
             }
 
+            var sdkSymbols = SdkSymbols.Of(current);
             var compilation = await current.GetCompilationAsync(cancellationToken).ConfigureAwait(false);
             foreach (var tree in compilation?.SyntaxTrees ?? [])
             {
-                if (Find(await tree.GetRootAsync(cancellationToken).ConfigureAwait(false)) is { } directive && !DeclarationsByConfiguration.AreTheSame(tree, MayDiffer, cancellationToken))
+                if (Find(await tree.GetRootAsync(cancellationToken).ConfigureAwait(false), sdkSymbols) is { } directive && !DeclarationsByConfiguration.AreTheSame(tree, sdkSymbols.MayDiffer, cancellationToken))
                 {
                     return directive;
                 }
@@ -72,10 +62,11 @@ public static class ConfigurationDependentCode
 
     /// <summary>Refuses if a member of which the refactoring changes the body has other code in another configuration.</summary>
     /// <param name="node">Code in the member.</param>
-    public static RefusalReason? FindInMember(SyntaxNode node)
+    /// <param name="solution">What the code is in.</param>
+    public static RefusalReason? FindInMember(SyntaxNode node, Solution solution)
     {
         var member = node.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().FirstOrDefault(ancestor => ancestor is not GlobalStatementSyntax) ?? node.SyntaxTree.GetRoot();
-        return Find(member) is { } directive
+        return Find(member, SdkSymbolsFor(node.SyntaxTree, solution)) is { } directive
             ? new RefusalReason(
                 RefusalCodes.PreprocessorRegion,
                 $"`{directive.ToString().Trim()}` gives the member other code in another configuration, which can't be checked.",
@@ -84,10 +75,13 @@ public static class ConfigurationDependentCode
             : null;
     }
 
-    /// <summary>True if another configuration may compile other code in <paramref name="root"/>.</summary>
-    public static bool IsIn(SyntaxNode root) => Find(root) is not null;
+    /// <summary>True if another configuration may compile other code in <paramref name="tree"/>.</summary>
+    public static bool IsIn(SyntaxTree tree, Solution solution, CancellationToken cancellationToken) => Find(tree.GetRoot(cancellationToken), SdkSymbolsFor(tree, solution)) is not null;
 
-    static DirectiveTriviaSyntax? Find(SyntaxNode root)
+    /// <summary>None for a file that no project has as a document, such as one that a source generator makes.</summary>
+    static SdkSymbols SdkSymbolsFor(SyntaxTree tree, Solution solution) => SdkSymbols.Of(solution.GetDocument(tree)?.Project);
+
+    static DirectiveTriviaSyntax? Find(SyntaxNode root, SdkSymbols sdkSymbols)
     {
         if (!root.ContainsDirectives)
         {
@@ -99,14 +93,12 @@ public static class ConfigurationDependentCode
             .Concat(directives.OfType<UndefDirectiveTriviaSyntax>().Select(undefine => undefine.Name.ValueText))
             .ToHashSet(StringComparer.Ordinal);
         return directives.OfType<BranchingDirectiveTriviaSyntax>()
-            .FirstOrDefault(directive => directive.GetRelatedDirectives().OfType<ConditionalDirectiveTriviaSyntax>().Any(related => DependsOnConfiguration(related.Condition, definedInFile)));
+            .FirstOrDefault(directive => directive.GetRelatedDirectives().OfType<ConditionalDirectiveTriviaSyntax>().Any(related => DependsOnConfiguration(related.Condition, definedInFile, sdkSymbols)));
     }
 
-    static bool DependsOnConfiguration(ExpressionSyntax condition, HashSet<string> definedInFile)
+    static bool DependsOnConfiguration(ExpressionSyntax condition, HashSet<string> definedInFile, SdkSymbols sdkSymbols)
         => condition.DescendantNodesAndSelf()
             .OfType<IdentifierNameSyntax>()
             .Select(name => name.Identifier.ValueText)
-            .Any(symbol => MayDiffer(symbol) && !definedInFile.Contains(symbol));
-
-    static bool MayDiffer(string symbol) => !FrameworkSymbol.IsMatch(symbol);
+            .Any(symbol => sdkSymbols.MayDiffer(symbol) && !definedInFile.Contains(symbol));
 }

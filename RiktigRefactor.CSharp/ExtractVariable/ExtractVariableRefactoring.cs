@@ -70,12 +70,12 @@ public static class ExtractVariableRefactoring
         }
 
         var statement = placement.Statement!;
-        if (PlacementChecks.FindOrderProblem(model, new OperationEffects(model, cancellationToken), expression, expression, statement, location) is { } orderProblem)
+        if (PlacementChecks.FindOrderProblem(model, new OperationEffects(model, document.Project.Solution, cancellationToken), expression, expression, statement, location) is { } orderProblem)
         {
             return RefactoringResult.Refuse(orderProblem);
         }
 
-        if (ConfigurationDependentCode.FindInMember(expression) is { } configurationProblem)
+        if (ConfigurationDependentCode.FindInMember(expression, document.Project.Solution) is { } configurationProblem)
         {
             return RefactoringResult.Refuse(configurationProblem);
         }

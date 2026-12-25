@@ -76,7 +76,7 @@ public static class InlineVariableRefactoring
             return Refuse(RefusalCodes.BindingWouldChange, "The initializer is a constant and a use is in a dynamic operation, which converts a constant in more ways than a variable at run time.");
         }
 
-        var effects = new OperationEffects(model, cancellationToken);
+        var effects = new OperationEffects(model, document.Project.Solution, cancellationToken);
         if (FindProblemWithTiming(model, effects, scope, declaration, value, uses, cancellationToken) is { } timingProblem)
         {
             return Refuse(timingProblem.Code, timingProblem.Message);
@@ -102,7 +102,7 @@ public static class InlineVariableRefactoring
 
         var tree = root.SyntaxTree;
         var useSpans = uses.Select(use => use.Identifier.Span).ToHashSet();
-        if ((ConfigurationDependentCode.FindInMember(declaration) ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined value might convert differently there", cancellationToken).ConfigureAwait(false)) is { } configurationProblem)
+        if ((ConfigurationDependentCode.FindInMember(declaration, document.Project.Solution) ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined value might convert differently there", cancellationToken).ConfigureAwait(false)) is { } configurationProblem)
         {
             return RefactoringResult.Refuse(configurationProblem);
         }

@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -19,15 +20,19 @@ public static class DeclarationsByConfiguration
     const string InitMarkerNamespace = "System.Runtime.CompilerServices";
     const string InitMarkerType = "IsExternalInit";
 
-    static readonly ConditionalWeakTable<SyntaxTree, StrongBox<bool>> Answers = [];
+    /// <summary>Which symbols may differ is part of the question, because projects can share a tree.</summary>
+    static readonly ConditionalWeakTable<SyntaxTree, ConcurrentDictionary<string, bool>> Answers = [];
 
     /// <param name="mayDiffer">Whether another configuration can define a symbol that this one does not, or the reverse.</param>
     public static bool AreTheSame(SyntaxTree tree, Func<string, bool> mayDiffer, CancellationToken cancellationToken)
-        => Answers.GetValue(tree, _ => new StrongBox<bool>(Compare(tree.GetRoot(cancellationToken), mayDiffer, cancellationToken))).Value;
-
-    static bool Compare(SyntaxNode root, Func<string, bool> mayDiffer, CancellationToken cancellationToken)
     {
+        var root = tree.GetRoot(cancellationToken);
         var symbols = ConditionalSymbols.Read(root).All.Where(mayDiffer).ToList();
+        return Answers.GetOrCreateValue(tree).GetOrAdd(string.Join(' ', symbols), _ => Compare(root, symbols, cancellationToken));
+    }
+
+    static bool Compare(SyntaxNode root, List<string> symbols, CancellationToken cancellationToken)
+    {
         if (symbols.Count > MostSymbols)
         {
             return false;
