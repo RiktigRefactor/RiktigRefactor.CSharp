@@ -2,6 +2,8 @@
 
 ## Remaining work
 
+- Refuse when an analyzer or source generator fails to load (`AnalyzerFileReference.AnalyzerLoadFailed`): a rename applied without a `net11.0` generator and broke the program.
+  Today's build does the same where .NET 10 and 11 are both installed.
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   It also refuses in most test projects, because the build files of xunit 2 import `$(_Xunit_ImportPropsFile)`, which nothing defines.
@@ -28,7 +30,6 @@
 - When the SDK that `global.json` asks for is not installed, say so, instead of "Internal error" and "This is a bug in riktig-cs".
 - `riktig-cs mcp` has no `batch` tool, as there is no batch mode.
   The command line does not read selection markers from files, so a request needs a `location`.
-- Extract Variable: accept `additionalOccurrences` (`--also`), as the specification says.
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
   The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
@@ -39,7 +40,6 @@
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
   - Extract Variable: an expression in an initializer, or after `&&`, `||`, `??` or `?.`, which is what it refuses most in real projects.
   - Make Method Static: a call through a receiver that may be null or has a constructed generic type.
-  - Every refactoring: a file with several names on disk (hard links), when every name is loaded.
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, and primary constructor parameters.
   - Both extractions: a variable that the selection declares and a lambda captures, when a label before the selection in its block has a `goto` that can't run after the selection, or when the variable is declared in a block inside the selection, which each run enters again; and in Extract Method, any `goto case` or `goto default` in a `switch` around the selection.
   - Move Static Member: a member whose body uses `typeof` or `nameof` of its own type, a member called in a `let` clause, and `--create-target` when the body needs a `using` alias or `using static`.
