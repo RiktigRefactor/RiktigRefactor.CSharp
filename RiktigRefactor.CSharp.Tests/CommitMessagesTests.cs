@@ -64,9 +64,9 @@ public class CommitMessagesTests
     [Fact]
     public void AResultThatReliesOnAnOptionAndWarnsNamesBoth()
     {
-        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(WarningCodes.EvaluationOrderChanged, WarningCodes.DynamicAccess));
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(WarningCodes.NameTextChanged, WarningCodes.DynamicAccess));
 
-        Assert.Equal("Rename in 1 file.\nBehavior may change: relied on allowDynamicAccess, allowEvaluationOrderChanges; warned dynamic-access.", message.Body);
+        Assert.Equal("Rename in 1 file.\nBehavior may change: relied on allowDynamicAccess, allowNameTextChanges; warned dynamic-access.", message.Body);
     }
 
     [Theory]

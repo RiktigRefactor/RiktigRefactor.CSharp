@@ -41,6 +41,10 @@ public record RefactoringResult(
     public static RefactoringResult Refuse(RefusalReason reason)
         => new(RefactoringStatus.Refused, [], [], [reason]);
 
+    /// <summary>Refuses with every reason once. A place that every target framework compiles gives a reason for each.</summary>
+    public static RefactoringResult Refuse(IEnumerable<RefusalReason> reasons)
+        => new(RefactoringStatus.Refused, [], [], [.. reasons.Distinct()]);
+
     public static RefactoringResult Refuse(string code, string message, FileRange? location = null, string? suggestion = null)
         => Refuse(new RefusalReason(code, message, location, suggestion));
 }

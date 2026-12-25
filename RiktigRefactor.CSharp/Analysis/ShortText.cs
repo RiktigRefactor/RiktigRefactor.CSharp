@@ -10,9 +10,11 @@ public static class ShortText
 
     static readonly Regex WhiteSpace = new(@"\s+", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    public static string Of(SyntaxNode node)
+    public static string Of(SyntaxNode node) => Of(node.ToString());
+
+    public static string Of(string code)
     {
-        var text = WhiteSpace.Replace(node.ToString().Trim(), " ");
+        var text = WhiteSpace.Replace(code.Trim(), " ");
         return text.Length <= Longest ? text : text[..Longest] + "...";
     }
 }

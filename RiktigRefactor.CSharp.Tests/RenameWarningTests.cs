@@ -50,7 +50,7 @@ public class RenameWarningTests
         var position = source.IndexOf("Twice", StringComparison.Ordinal);
 
         var refused = await RenameRefactoring.RenameAsync(solution, document, position, "Double", cancellationToken: TestContext.Current.CancellationToken);
-        var allowed = await RenameRefactoring.RenameAsync(solution, document, position, "Double", allowDynamicAccess: true, TestContext.Current.CancellationToken);
+        var allowed = await RenameRefactoring.RenameAsync(solution, document, position, "Double", allowDynamicAccess: true, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RefusalCodes.DynamicAccessPossible, Assert.Single(refused.Reasons).Code);
         Assert.Contains("--allow-dynamic-access", refused.Reasons[0].Suggestion, StringComparison.Ordinal);

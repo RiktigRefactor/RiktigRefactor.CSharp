@@ -69,7 +69,7 @@ public static class CommandLineRefactorings
         };
 
     /// <summary><c>newName</c> is <c>--new-name</c>.</summary>
-    static string FlagOf(string optionName)
+    public static string FlagOf(string optionName)
         => "--" + string.Concat(optionName.Select(character => char.IsUpper(character) ? $"-{char.ToLowerInvariant(character)}" : character.ToString()));
 
     static Func<ParseResult, object?> AddSwitch(Command command, RefactoringOption option)

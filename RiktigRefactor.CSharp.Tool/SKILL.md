@@ -34,7 +34,7 @@ A refactoring changes how code is written, not what it does.
 
 | Command | Location | What it does |
 | --- | --- | --- |
-| `rename --new-name NAME` | cursor | Renames a symbol and every reference to it across the solution. |
+| `rename --new-name NAME [--allow-name-text-changes]` | cursor | Renames a symbol and every reference to it across the solution. Refuses with `name-may-be-data` where a `nameof` or caller information makes a string of the name that may be data; pass `--allow-name-text-changes` only when the user agrees that these strings may change. |
 | `extract-iife` | range | Wraps an expression or whole statements of one block in an immediately-invoked `static` lambda. |
 | `move-static-member --target NAMESPACE.TYPE [--create-target] [--widen-accessibility]` | cursor on the member | Moves a static member to another type in the same project and updates every reference; `--create-target` creates the target as a static class. |
 | `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |

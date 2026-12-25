@@ -14,6 +14,7 @@ public static class WarningKinds
         new(WarningCodes.DynamicAccess, true, "allowDynamicAccess"),
         new(WarningCodes.EvaluationOrderChanged, false, "allowEvaluationOrderChanges"),
         new(WarningCodes.FrameworkMayUse, true),
+        new(WarningCodes.NameTextChanged, false, "allowNameTextChanges"),
         new(WarningCodes.StringMatchesOldName, true),
         new(WarningCodes.TargetCreated, false),
         new(WarningCodes.VisibleOutsideWorkspace, true),

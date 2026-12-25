@@ -321,10 +321,13 @@ public static class RefactoringCommand
 
     static async Task WriteReasonsAsync(RefactoringResult result, TextWriter standardError)
     {
-        foreach (var reason in result.Reasons)
+        for (var index = 0; index < result.Reasons.Count; index++)
         {
+            var reason = result.Reasons[index];
             await standardError.WriteLineAsync($"Refused ({reason.Code}): {reason.Message}{Describe(reason.Location)}").ConfigureAwait(false);
-            if (reason.Suggestion is not null)
+
+            // Several places can be refused for the same reason, and need the suggestion once.
+            if (reason.Suggestion is not null && reason.Suggestion != result.Reasons.ElementAtOrDefault(index + 1)?.Suggestion)
             {
                 await standardError.WriteLineAsync($"  {reason.Suggestion}").ConfigureAwait(false);
             }

@@ -113,6 +113,7 @@ The tool has these refactorings:
 ### Rename
 
 Rename renames a symbol and every reference to it across a whole solution or project.
+It refuses when a `nameof` or caller information makes a string of the name that may be data, such as a JSON key, unless `--allow-name-text-changes` is given.
 
 #### Before
 

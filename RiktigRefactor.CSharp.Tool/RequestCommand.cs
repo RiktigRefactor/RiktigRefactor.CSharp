@@ -20,8 +20,10 @@ public static class RequestCommand
                 var text = source == "-"
                     ? await Console.In.ReadToEndAsync(cancellationToken).ConfigureAwait(false)
                     : await File.ReadAllTextAsync(source, cancellationToken).ConfigureAwait(false);
-                var outcome = await RequestRunner.RunAsync(RequestParser.Parse(text), apply, commit, cancellationToken).ConfigureAwait(false);
-                return await RefactoringCommand.WriteAsync(outcome, json, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
+                var request = RequestParser.Parse(text);
+                var outcome = await RequestRunner.RunAsync(request, apply, commit, cancellationToken).ConfigureAwait(false);
+                var spelledAsInRequest = outcome with { Result = OptionSpelling.AsInRequests(outcome.Result, RefactoringCatalog.Find(request.Refactoring)!) };
+                return await RefactoringCommand.WriteAsync(spelledAsInRequest, json, standardOutput, standardError, cancellationToken).ConfigureAwait(false);
             },
             standardError);
 }

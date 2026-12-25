@@ -46,6 +46,7 @@ public record AttackedRefactoring(
     Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> RefactorAsync)
 {
     const string AllowDynamicAccess = "--allow-dynamic-access";
+    const string AllowNameTextChanges = "--allow-name-text-changes";
     const string AllowCallerInfoChanges = "--allow-caller-info-changes";
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
@@ -86,8 +87,8 @@ public record AttackedRefactoring(
         "rename --at LINE:COLUMN --new-name NAME",
         "the new name",
         AttacksSelections: false,
-        [AllowDynamicAccess],
-        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowDynamicAccess), cancellationToken))
+        [AllowDynamicAccess, AllowNameTextChanges],
+        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowDynamicAccess), attack.Has(AllowNameTextChanges), cancellationToken))
     {
         ExampleArgument = "Renamed",
         ExampleMembers = CallTwice,

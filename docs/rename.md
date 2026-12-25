@@ -13,6 +13,7 @@ It refuses (exit code 1) when:
 - the compiler would choose a different constructor, operator, conversion or member for code that names none;
 - another member would implement an interface member or override a base member, which changes what calls through it run;
 - a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, unless `--allow-dynamic-access` is given;
+- a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name would change and [may be data](#names-that-may-become-data), unless `--allow-name-text-changes` is given;
 - an `[UnsafeAccessor]` method finds a member with the old or new name;
 - the symbol is a tuple element;
 - a conditionally compiled (`#if`) region mentions the old or new name; for a local, a label, a query variable, or a parameter of a lambda or local function, only a region in the member that declares it counts;
@@ -24,6 +25,26 @@ See [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/mai
 Rename warns when any other string literal equals the old name.
 
 See [hazards](hazards.md) for why each known way to change behavior is ruled out.
+
+## Names that may become data
+
+`nameof(Total)` is a string, and renaming `Total` changes it.
+If the string is a JSON key, a column name or a key in a stored file, the program then behaves differently.
+So Rename refuses with `name-may-be-data`, with a reason for each such use, unless the string goes directly to something that is known not to use it as data:
+
+- the constructor of an exception that a library declares, also as `[CallerMemberName]`, or in a message that is written right there, such as `new ArgumentException($"{nameof(count)} is negative.")`;
+- the `paramName` or the `[CallerArgumentExpression]` parameter of a library method whose name says that it checks an argument: `ThrowIf…`, `Assert…`, or a method of a type named `Guard…` or `…Assert`, such as `ArgumentNullException.ThrowIfNull(customer)`; also a message of `Debug.Assert`;
+- `[DebuggerDisplay]`, and the attributes for the compiler's own analysis, such as `[MemberNotNull(nameof(_name))]`;
+- an attribute of a library with a parameter named `…memberName`, `…sourceName` or `…methodName`, such as `[MemberData(nameof(Cases))]`, or `[DefaultProperty]` or `[DefaultEvent]`, when the name finds the renamed member in the type around the attribute or in the type that another argument gives;
+- a lookup in a type that is written out, such as `typeof(Order).GetProperty(nameof(Order.Total))`, that finds the renamed member before and after.
+
+These rules hold for every library; no framework is known by rules of its own.
+A lookup counts only when every member that it could find by the old name is renamed, and no other member has the new name: overloads, members that hide others, and flags that are not constant or ignore case are refused.
+Everything else is refused, also a string that is assigned, returned, compared, joined to another, logged, or passed to a method of the workspace, such as a wrapper around `ThrowIfNull` or one that raises `PropertyChanged`.
+So is a renamed member with a conditionally compiled region that calls a method with a `[CallerMemberName]` parameter.
+
+`--allow-name-text-changes` renames anyway, and reports each use as a `name-text-changed` warning.
+It does not lift the refusal of a name that the compiler or the runtime itself acts on, such as the entry point of a `[DllImport]` (`string-names-symbol`).
 
 ## Command
 

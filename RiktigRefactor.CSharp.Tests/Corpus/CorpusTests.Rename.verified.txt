@@ -426,6 +426,195 @@ independent-2026-12-24-varname g: accepted
 independent-2026-12-24-varname h: refused, would-introduce-errors
 independent-2026-12-24-varname i: refused, would-introduce-errors
 independent-2026-12-24-varname j: refused, would-introduce-errors
+names-2026-12-24-ac-const a: accepted
+names-2026-12-24-ac-ctor-param a: accepted
+names-2026-12-24-ac-delegate a: accepted
+names-2026-12-24-ac-enum-member a: accepted
+names-2026-12-24-ac-event-field a: refused, name-may-be-data
+names-2026-12-24-ac-event-like-field a: refused, name-may-be-data
+names-2026-12-24-ac-event-like-field-m a: refused, name-may-be-data
+names-2026-12-24-ac-explicit-prop a: refused, name-may-be-data
+names-2026-12-24-ac-expr-param a: refused, name-may-be-data
+names-2026-12-24-ac-indexer a: accepted
+names-2026-12-24-ac-lambda a: accepted
+names-2026-12-24-ac-lambda-param a: accepted
+names-2026-12-24-ac-localfn a: accepted
+names-2026-12-24-ac-method a: refused, name-may-be-data
+names-2026-12-24-ac-method-typeparam a: refused, name-may-be-data
+names-2026-12-24-ac-named-too a: refused, name-may-be-data
+names-2026-12-24-ac-partial-prop a: refused, name-may-be-data
+names-2026-12-24-ac-prop a: refused, name-may-be-data
+names-2026-12-24-ac-prop-arrow a: refused, name-may-be-data
+names-2026-12-24-ac-prop-field a: refused, name-may-be-data
+names-2026-12-24-ac-record-param a: accepted
+names-2026-12-24-ac-record-prop a: refused, name-may-be-data
+names-2026-12-24-ac-setter-value a: refused, name-may-be-data
+names-2026-12-24-ac-type a: accepted
+names-2026-12-24-alias-nameof a: refused, name-may-be-data
+names-2026-12-24-anon-explicit a: refused, name-may-be-data
+names-2026-12-24-anon-value a: refused, name-may-be-data
+names-2026-12-24-aoor-actual a: refused, name-may-be-data
+names-2026-12-24-array-arg a: refused, name-may-be-data
+names-2026-12-24-assert-custom a: refused, name-may-be-data
+names-2026-12-24-attr-array a: refused, name-may-be-data
+names-2026-12-24-attr-assembly a: refused, name-may-be-data
+names-2026-12-24-attr-caller a: refused, name-may-be-data
+names-2026-12-24-attr-caller-accessor a: refused, name-may-be-data
+names-2026-12-24-attr-caller-field a: accepted
+names-2026-12-24-attr-caller-param a: refused, name-may-be-data
+names-2026-12-24-attr-caller-return a: refused, name-may-be-data
+names-2026-12-24-attr-local-func a: refused, name-may-be-data
+names-2026-12-24-attr-named a: refused, name-may-be-data
+names-2026-12-24-attr-typeparam a: refused, binding-would-change
+names-2026-12-24-base-init a: refused, name-may-be-data
+names-2026-12-24-binder-flags a: accepted
+names-2026-12-24-coalesce a: refused, name-may-be-data
+names-2026-12-24-collection-add a: refused, name-may-be-data
+names-2026-12-24-collection-expr a: refused, name-may-be-data
+names-2026-12-24-collection-expr2 a: refused, name-may-be-data
+names-2026-12-24-const-concat-attr a: refused, name-may-be-data
+names-2026-12-24-const-field a: refused, name-may-be-data
+names-2026-12-24-constant-if a: refused, binding-would-change
+names-2026-12-24-createdelegate a: refused, name-may-be-data
+names-2026-12-24-ctor-caller a: refused, name-may-be-data
+names-2026-12-24-ctor-this a: refused, name-may-be-data
+names-2026-12-24-debug-assert-fields a: accepted
+names-2026-12-24-debugger-display a: accepted
+names-2026-12-24-deconstruct-caller a: refused, name-may-be-data
+names-2026-12-24-default-iface-attr a: accepted
+names-2026-12-24-default-param a: refused, name-may-be-data
+names-2026-12-24-default-prop-derived a: refused, name-may-be-data
+names-2026-12-24-default-prop-elsewhere a: refused, name-may-be-data
+names-2026-12-24-delegate-invoke a: refused, name-may-be-data
+names-2026-12-24-depprop a: refused, name-may-be-data
+names-2026-12-24-dictionary-lookup a: refused, name-may-be-data
+names-2026-12-24-ef-column a: refused, name-may-be-data
+names-2026-12-24-enum-nameof a: refused, name-may-be-data
+names-2026-12-24-event-accessor a: refused, name-may-be-data
+names-2026-12-24-exception-data a: refused, name-may-be-data
+names-2026-12-24-explicit-impl a: refused, name-may-be-data
+names-2026-12-24-expr-tree a: refused, name-may-be-data
+names-2026-12-24-expression-property a: refused, name-may-be-data
+names-2026-12-24-ext-block a: refused, name-may-be-data
+names-2026-12-24-ext-block-prop a: refused, name-may-be-data
+names-2026-12-24-ext-caller-expr a: refused, name-may-be-data
+names-2026-12-24-ext-method a: refused, name-may-be-data
+names-2026-12-24-fluent-chain a: refused, name-may-be-data
+names-2026-12-24-foreach-get a: refused, name-may-be-data
+names-2026-12-24-generic-consumer a: refused, name-may-be-data
+names-2026-12-24-generic-ctor a: refused, name-may-be-data
+names-2026-12-24-getfield-const a: accepted
+names-2026-12-24-getfield-event a: refused, name-may-be-data
+names-2026-12-24-getmember-prefix a: accepted
+names-2026-12-24-getmethod-event-accessor a: refused, name-may-be-data
+names-2026-12-24-getmethod-generic-type a: accepted
+names-2026-12-24-getmethod-static-base a: refused, name-may-be-data
+names-2026-12-24-getprop-hidden a: refused, name-may-be-data
+names-2026-12-24-getprop-ignorecase a: refused, name-may-be-data
+names-2026-12-24-getprop-interface-base a: refused, name-may-be-data
+names-2026-12-24-getprop-name-out a: accepted
+names-2026-12-24-getprop-newname-in-base a: refused, name-may-be-data
+names-2026-12-24-getprop-ok a: accepted
+names-2026-12-24-getprop-overload a: refused, binding-would-change
+names-2026-12-24-getprop-shared-constant a: refused, dynamic-access-possible
+names-2026-12-24-getprop-wrong-type a: refused, name-may-be-data
+names-2026-12-24-getter-prefix-coll a: refused, name-may-be-data
+names-2026-12-24-getter-type-param a: refused, name-may-be-data
+names-2026-12-24-gettype-derived a: refused, name-may-be-data
+names-2026-12-24-goto-case a: refused, name-may-be-data
+names-2026-12-24-handler a: refused, name-may-be-data
+names-2026-12-24-handler-expr a: refused, name-may-be-data
+names-2026-12-24-iface-default a: refused, name-may-be-data
+names-2026-12-24-ilogger a: refused, name-may-be-data
+names-2026-12-24-indexer-caller a: refused, name-may-be-data
+names-2026-12-24-inpc-caller a: refused, name-may-be-data
+names-2026-12-24-inpc-nameof a: refused, name-may-be-data
+names-2026-12-24-inpc-setfield a: refused, name-may-be-data
+names-2026-12-24-interpolation a: refused, name-may-be-data
+names-2026-12-24-invoke-member a: refused, name-may-be-data
+names-2026-12-24-is-pattern-list a: refused, name-may-be-data
+names-2026-12-24-json-attr a: refused, name-may-be-data
+names-2026-12-24-json-node a: refused, name-may-be-data
+names-2026-12-24-lambda-default a: refused, name-may-be-data
+names-2026-12-24-length a: refused, name-may-be-data
+names-2026-12-24-lib-exc-paramname a: accepted
+names-2026-12-24-local-const a: refused, name-may-be-data
+names-2026-12-24-nameof-param-attr a: refused, name-may-be-data
+names-2026-12-24-nameof-typeparam-m a: refused, name-may-be-data
+names-2026-12-24-nameof-unbound a: refused, name-may-be-data
+names-2026-12-24-namespace-nameof a: refused, name-may-be-data
+names-2026-12-24-nested-generic a: refused, name-may-be-data
+names-2026-12-24-nested-type a: accepted
+names-2026-12-24-operator-untouched a: accepted
+names-2026-12-24-override-cascade a: refused, name-may-be-data
+names-2026-12-24-own-exc2 a: refused, name-may-be-data
+names-2026-12-24-own-exc3 a: refused, name-may-be-data
+names-2026-12-24-own-exception a: refused, name-may-be-data
+names-2026-12-24-own-exception-caller a: refused, name-may-be-data
+names-2026-12-24-partial-method a: refused, name-may-be-data
+names-2026-12-24-partial-prop a: refused, name-may-be-data
+names-2026-12-24-partial-type a: refused, name-may-be-data
+names-2026-12-24-primary-base a: refused, name-may-be-data
+names-2026-12-24-qualified-by-rename a: refused, name-may-be-data
+names-2026-12-24-query a: refused, name-may-be-data
+names-2026-12-24-record-default a: refused, name-may-be-data
+names-2026-12-24-record-pos a: refused, name-may-be-data
+names-2026-12-24-rename-callee a: refused, name-may-be-data
+names-2026-12-24-rename-expr-param a: accepted
+names-2026-12-24-rename-type-in-expr a: refused, name-may-be-data
+names-2026-12-24-span-conv a: refused, name-may-be-data
+names-2026-12-24-static-lambda-caller a: refused, name-may-be-data
+names-2026-12-24-switch-case a: refused, name-may-be-data
+names-2026-12-24-ternary-exception a: refused, name-may-be-data
+names-2026-12-24-throw-lib a: accepted
+names-2026-12-24-top-level a: refused, name-may-be-data
+names-2026-12-24-top-level-caller a: accepted
+names-2026-12-24-tuple-elem a: refused, name-may-be-data
+names-2026-12-24-type-nameof-key a: refused, name-may-be-data
+names-2026-12-24-type-param-name a: refused, name-may-be-data
+names-2026-12-24-user-nameof a: accepted
+names-2026-12-24-using-dispose a: refused, name-may-be-data
+names-2026-12-24-utf8 a: refused, name-may-be-data
+names-2026-12-24-validation-result a: refused, name-may-be-data
+names-2026-12-24-verbatim a: refused, name-may-be-data
+names-2026-12-24-wrap-nameof a: refused, name-may-be-data
+names-2026-12-24-wrap-throwifnull a: refused, name-may-be-data
+names-2026-12-24-x-aggregate a: accepted
+names-2026-12-24-x-assign-exc a: refused, name-may-be-data
+names-2026-12-24-x-attr-derived-display a: accepted
+names-2026-12-24-x-collection-builder a: accepted
+names-2026-12-24-x-concat-char a: refused, name-may-be-data
+names-2026-12-24-x-cond-exc a: refused, name-may-be-data
+names-2026-12-24-x-custom-plus a: refused, name-may-be-data
+names-2026-12-24-x-defaultvalue a: refused, name-may-be-data
+names-2026-12-24-x-description a: refused, name-may-be-data
+names-2026-12-24-x-disabled a: refused, name-may-be-data
+names-2026-12-24-x-dynamicdep a: refused, name-may-be-data
+names-2026-12-24-x-eq-in-interp a: refused, binding-would-change
+names-2026-12-24-x-exc-concat3 a: accepted
+names-2026-12-24-x-exc-derived-own a: refused, name-may-be-data
+names-2026-12-24-x-exc-interp a: accepted
+names-2026-12-24-x-exc-nested-interp a: accepted
+names-2026-12-24-x-exc-own-interp a: refused, name-may-be-data
+names-2026-12-24-x-format a: refused, name-may-be-data
+names-2026-12-24-x-formattable a: refused, name-may-be-data
+names-2026-12-24-x-goto-lambda a: refused, name-may-be-data
+names-2026-12-24-x-handler-arg a: accepted
+names-2026-12-24-x-hashcode a: refused, name-may-be-data
+names-2026-12-24-x-interp-align a: refused, name-may-be-data
+names-2026-12-24-x-interp-call a: refused, name-may-be-data
+names-2026-12-24-x-interp-index a: refused, name-may-be-data
+names-2026-12-24-x-lookup-result-static a: accepted
+names-2026-12-24-x-multi-file a: refused, name-may-be-data
+names-2026-12-24-x-objdisposed a: accepted
+names-2026-12-24-x-obsolete a: refused, name-may-be-data
+names-2026-12-24-x-switch-expr a: refused, name-may-be-data
+names-2026-12-24-x-throwif-param a: accepted
+names-2026-12-24-x-throwif-value a: refused, binding-would-change
+names-2026-12-24-x-tostring a: refused, name-may-be-data
+names-2026-12-24-x-two-overrides a: refused, name-may-be-data
+names-2026-12-24-x-upper a: refused, name-may-be-data
+names-2026-12-24-x-yield a: refused, name-may-be-data
 rename-2026-12-22b-asyncbuilder a: accepted
 rename-2026-12-22b-asyncbuilder b: accepted
 rename-2026-12-22b-asyncbuilder c: accepted

@@ -79,7 +79,7 @@ public static class McpTools
         var request = RequestParser.Parse(definition, members);
         RequestParser.RequireSelectionPatterns(request);
         var outcome = await RequestRunner.RunAsync(request, apply, CommitRequest.MessageOnly, cancellationToken).ConfigureAwait(false);
-        var result = outcome.Result.WithWorkspaceRelativePaths(outcome.WorkspaceRoot);
+        var result = OptionSpelling.AsInRequests(outcome.Result, definition).WithWorkspaceRelativePaths(outcome.WorkspaceRoot);
         return Structured(RefactoringCommand.ToJson(result), isError: result.Status == RefactoringStatus.Refused);
     }
 

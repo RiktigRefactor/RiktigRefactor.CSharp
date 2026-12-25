@@ -16,17 +16,20 @@ public static class RenameRefactoring
     /// <summary>Compiler errors that mean the new name collides with an existing declaration.</summary>
     static readonly HashSet<string> DeclarationConflictErrors = ["CS0100", "CS0101", "CS0102", "CS0111", "CS0128", "CS0136"];
 
+    const string SuggestionForNameTexts = "Only if none of these strings is data that must stay the same, let them change (`--allow-name-text-changes`).";
+
     public static async Task<RefactoringResult> RenameAsync(
         Solution solution,
         DocumentId documentId,
         int position,
         string newName,
         bool allowDynamicAccess = false,
+        bool allowNameTextChanges = false,
         CancellationToken cancellationToken = default)
         => await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false)
-            ?? await RenameInCompilingCodeAsync(solution, documentId, position, newName, allowDynamicAccess, cancellationToken).ConfigureAwait(false);
+            ?? await RenameInCompilingCodeAsync(solution, documentId, position, newName, allowDynamicAccess, allowNameTextChanges, cancellationToken).ConfigureAwait(false);
 
-    static async Task<RefactoringResult> RenameInCompilingCodeAsync(Solution solution, DocumentId documentId, int position, string newName, bool allowDynamicAccess, CancellationToken cancellationToken)
+    static async Task<RefactoringResult> RenameInCompilingCodeAsync(Solution solution, DocumentId documentId, int position, string newName, bool allowDynamicAccess, bool allowNameTextChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var symbol = await FindRenameableSymbolAsync(document, position, cancellationToken).ConfigureAwait(false);
@@ -62,7 +65,7 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, access.Message, access.Location, "Allow the program's behavior to change there (`--allow-dynamic-access`).");
         }
 
-        var originalSolution = solution;
+        var (originalSolution, originalTarget) = (solution, target);
         if (await InferredAnonymousMemberNames.MakeExplicitAsync(solution, target, cancellationToken).ConfigureAwait(false) is not { } withExplicitNames)
         {
             return RefactoringResult.Refuse(
@@ -130,13 +133,21 @@ public static class RenameRefactoring
             return RefactoringResult.Refuse(otherRefusal);
         }
 
+        var nameTexts = await FindNameTextsThatMayBeDataAsync(originalSolution, newSolution, originalTarget, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var edits = await Edits.ComputeAsync(originalSolution, newSolution, cancellationToken).ConfigureAwait(false);
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
-        return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution }
+        var result = new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution }
             .WithWarnings(dynamicAccesses)
             .WithWarnings(renamedSymbols.Keys.SelectMany(symbol => FrameworkUse.FindWarnings(symbol, newName: unescapedNewName)))
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
+        return Apply(result, nameTexts, allowNameTextChanges);
     }
+
+    /// <summary>Refuses or warns at each of <paramref name="nameTexts"/>.</summary>
+    static RefactoringResult Apply(RefactoringResult result, IReadOnlyList<NameTextChange> nameTexts, bool allowNameTextChanges)
+        => nameTexts.Count == 0 || allowNameTextChanges
+            ? result.WithWarnings(nameTexts.Select(change => new Warning(WarningCodes.NameTextChanged, change.Message, change.Location)))
+            : RefactoringResult.Refuse(nameTexts.Select(change => new RefusalReason(RefusalCodes.NameMayBeData, change.Message, change.Location, SuggestionForNameTexts)));
 
     static RefusalReason? FindProblemWithName(string newName, string unescapedNewName)
     {
@@ -157,6 +168,23 @@ public static class RenameRefactoring
             ?? await AnonymousMemberNames.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
             ?? await ResourceNames.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
             ?? await NativeEntryPoints.FindChangeAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>The strings that the compiler makes of names, that the rename changes, and that are not known to be something else than data.</summary>
+    static async Task<IReadOnlyList<NameTextChange>> FindNameTextsThatMayBeDataAsync(Solution oldSolution, Solution newSolution, ISymbol target, string newName, CancellationToken cancellationToken)
+    {
+        var renamed = (await FindRenamedSymbolsAsync(oldSolution, target, newName, cancellationToken).ConfigureAwait(false)).Keys;
+        var consumers = new NameTextConsumers(new RenamedMemberLookups(oldSolution, renamed, newName));
+        var mayBeData = new List<NameTextChange>();
+        foreach (var change in await NameTextChanges.FindAsync(oldSolution, newSolution, renamed, cancellationToken).ConfigureAwait(false))
+        {
+            if (!await consumers.IsKnownNotToBeDataAsync(change, cancellationToken).ConfigureAwait(false))
+            {
+                mayBeData.Add(change);
+            }
+        }
+
+        return mayBeData;
+    }
 
     static async Task<RefusalReason?> FindUnmetPreconditionAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
         => ConditionalSourceFiles.FindProblem(solution)

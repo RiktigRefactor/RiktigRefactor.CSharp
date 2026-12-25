@@ -25,6 +25,7 @@ public static class RenameCommand
                 Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)),
                 arguments.NewName,
                 arguments.AllowDynamicAccess,
+                arguments.AllowNameTextChanges,
                 token),
             (document, text, token) => CommitDescriptions.RenameAsync(document, text, arguments, token));
 }

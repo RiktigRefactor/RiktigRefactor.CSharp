@@ -46,8 +46,11 @@ public static class AttributeStrings
         // The methods that `[CollectionBuilder]` leads to are compared where collections are created.
         var type = model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType;
         return type?.ToDisplayString() == "System.Diagnostics.ConditionalAttribute"
-            || (type is not null && type.Name != "CollectionBuilderAttribute" && NamespacesWithActingAttributes.Contains(type.ContainingNamespace.ToDisplayString()));
+            || (type is not null && type.Name != "CollectionBuilderAttribute" && IsInActingNamespace(type));
     }
+
+    /// <summary>Whether only the compiler and the runtime read the attribute, so that a rename is refused if a string in it would mean something else.</summary>
+    public static bool IsInActingNamespace(INamedTypeSymbol attribute) => NamespacesWithActingAttributes.Contains(attribute.ContainingNamespace.ToDisplayString());
 
     /// <summary>The strings in the attribute; one that names a parameter next to the attribute's own is given by that parameter's position.</summary>
     static IEnumerable<string> Meanings(SemanticModel model, AttributeSyntax attribute, CancellationToken cancellationToken)

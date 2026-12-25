@@ -130,6 +130,20 @@ public static class CallerInfoChanges
         return changes;
     }
 
+    /// <summary>
+    /// Finds every value of caller information that a rename changed, in a document that has the same calls in the same order before and after it.
+    /// The parameter that receives a value can be what was renamed, so values are paired by their place and not by its name.
+    /// </summary>
+    public static IReadOnlyList<ChangedCallerInfo> FindInRenamedCode(SemanticModel oldModel, SemanticModel newModel, CancellationToken cancellationToken)
+    {
+        var oldCalls = FindCalls(oldModel, oldModel.SyntaxTree.GetRoot(cancellationToken), cancellationToken);
+        var newCalls = FindCalls(newModel, newModel.SyntaxTree.GetRoot(cancellationToken), cancellationToken);
+        var sameCalls = oldCalls.Select(call => call.Values.Count).SequenceEqual(newCalls.Select(call => call.Values.Count));
+        return [.. oldCalls.SelectMany((call, callIndex) => call.Values.Select((value, valueIndex) =>
+                new ChangedCallerInfo(call.Operation, value.Declaration, value.Attribute, value.Value, sameCalls ? newCalls[callIndex].Values[valueIndex].Value : null)))
+            .Where(change => change.OldValue != change.NewValue)];
+    }
+
     static async Task<List<CallWithCallerInfo>> FindCallsAsync(Document document, CancellationToken cancellationToken)
     {
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
@@ -174,11 +188,12 @@ public static class CallerInfoChanges
         var values = operation switch
         {
             IInvocationOperation invocation => ValuesOfOmittedArguments(invocation.Arguments),
+            IObjectCreationOperation { Parent: IAttributeOperation } attribute when NameOfPropertyOrEventWith(model, attribute.Syntax, cancellationToken) is { } name => ValuesOfAttributeOf(name, attribute),
             IObjectCreationOperation creation => ValuesOfOmittedArguments(creation.Arguments),
             IPropertyReferenceOperation property => ValuesOfOmittedArguments(property.Arguments),
             _ => ValuesForMethodsCalledWithoutACall(model, operation, cancellationToken),
         };
-        return values.Count == 0 ? null : new CallWithCallerInfo(operation.Syntax, operation.Syntax.GetLastToken().SpanStart, operation.Kind, values);
+        return values.Count == 0 ? null : new CallWithCallerInfo(operation, operation.Syntax.GetLastToken().SpanStart, values);
     }
 
     static List<CallerInfoValue> ValuesOfOmittedArguments(ImmutableArray<IArgumentOperation> arguments)
@@ -186,7 +201,19 @@ public static class CallerInfoChanges
             .Where(argument => argument.ArgumentKind == ArgumentKind.DefaultValue)
             .Select(argument => (argument, attribute: argument.Parameter is { } parameter ? ComparedAttributeOf(parameter) : null))
             .Where(pair => pair.attribute is not null)
-            .Select(pair => new CallerInfoValue(pair.argument.Parameter!.Name, pair.attribute!, pair.argument.Value.ConstantValue is { HasValue: true } constant ? constant.Value?.ToString() : null))];
+            .Select(pair => new CallerInfoValue(pair.argument.Parameter!, pair.argument.Parameter!.Name, pair.attribute!, pair.argument.Value.ConstantValue is { HasValue: true } constant ? constant.Value?.ToString() : null))];
+
+    /// <summary>The name of the property, indexer or event that has the attribute, for which the compiler passes the name to a <c>[CallerMemberName]</c> parameter but the operation tree does not say so.</summary>
+    static string? NameOfPropertyOrEventWith(SemanticModel model, SyntaxNode attribute, CancellationToken cancellationToken) => attribute.Parent switch
+    {
+        { Parent: BasePropertyDeclarationSyntax property } => model.GetDeclaredSymbol(property, cancellationToken)?.Name,
+        { Parent: EventFieldDeclarationSyntax events } => string.Join(", ", events.Declaration.Variables.Select(variable => variable.Identifier.ValueText)),
+        AttributeListSyntax { Target.Identifier.ValueText: "property", Parent: ParameterSyntax parameter } => parameter.Identifier.ValueText,
+        _ => null,
+    };
+
+    static List<CallerInfoValue> ValuesOfAttributeOf(string property, IObjectCreationOperation attribute)
+        => [.. ValuesOfOmittedArguments(attribute.Arguments).Select(value => value.Attribute == "[CallerMemberName]" ? value with { Value = property } : value)];
 
     static string? ComparedAttributeOf(IParameterSymbol parameter)
         => parameter.GetAttributes()
@@ -203,7 +230,7 @@ public static class CallerInfoChanges
             .SelectMany(method => method.Parameters)
             .Select(parameter => (parameter, attribute: ComparedAttributeOf(parameter)))
             .Where(pair => pair.attribute is not null)
-            .Select(pair => new CallerInfoValue($"{pair.parameter.ContainingSymbol.Name}.{pair.parameter.Name}", pair.attribute!, ValuePassedWithoutACall(model, operation, pair.attribute!, cancellationToken)))];
+            .Select(pair => new CallerInfoValue(pair.parameter, $"{pair.parameter.ContainingSymbol.Name}.{pair.parameter.Name}", pair.attribute!, ValuePassedWithoutACall(model, operation, pair.attribute!, cancellationToken)))];
 
     static IEnumerable<IMethodSymbol> MethodsCalledWithoutACall(SemanticModel model, IOperation operation) => operation switch
     {
@@ -255,12 +282,16 @@ public static class CallerInfoChanges
         return symbol is IMethodSymbol { AssociatedSymbol: { } property } ? property.Name : symbol?.Name;
     }
 
-    record CallerInfoValue(string Parameter, string Attribute, string? Value);
+    record CallerInfoValue(IParameterSymbol Declaration, string Parameter, string Attribute, string? Value);
 
     /// <param name="Anchor">The start of the call's last token, by which it is found again.</param>
-    record CallWithCallerInfo(SyntaxNode Syntax, int Anchor, OperationKind Kind, IReadOnlyList<CallerInfoValue> Values)
+    record CallWithCallerInfo(IOperation Operation, int Anchor, IReadOnlyList<CallerInfoValue> Values)
     {
+        public SyntaxNode Syntax => Operation.Syntax;
+
+        public OperationKind Kind => Operation.Kind;
+
         /// <summary>Gets what is compared. The order of the parameters is no part of it, since a refactoring can change it.</summary>
-        public string Key { get; } = $"{Kind}|{string.Join("|", Values.OrderBy(value => value.Parameter, StringComparer.Ordinal).Select(value => $"{value.Parameter}={value.Value}"))}";
+        public string Key { get; } = $"{Operation.Kind}|{string.Join("|", Values.OrderBy(value => value.Parameter, StringComparer.Ordinal).Select(value => $"{value.Parameter}={value.Value}"))}";
     }
 }

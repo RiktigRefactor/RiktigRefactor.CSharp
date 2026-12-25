@@ -29,10 +29,14 @@ public static class RefactoringCatalog
             "Rename a symbol and every reference to it.",
             "a name is wrong, vague or abbreviated, or no longer fits. A search and replace would also change other things.",
             "A cursor on the identifier in a declaration or a use of the symbol.",
-            "Every declaration and use is in the workspace, the new name collides with nothing, and no code finds the symbol by the spelling of its name.",
-            [RefusalCodes.ConflictingDeclaration, RefusalCodes.NotRenameable, RefusalCodes.DynamicAccessPossible, RefusalCodes.BindingWouldChange],
-            [NewName, new("allowDynamicAccess", OptionKind.Boolean, "Rename even if a dynamic operation or reflection uses the old or new name, with a warning at each such use. The program's behavior can change there.")],
-            request => RenameCommand.Runnable(new RenameArguments(request.Workspace, request.File, request.At, request.Text("newName"), false, false, request.Flag("allowDynamicAccess"))))
+            "Every declaration and use is in the workspace, the new name collides with nothing, and no code finds the symbol by the spelling of its name or may use that spelling as data.",
+            [RefusalCodes.ConflictingDeclaration, RefusalCodes.NotRenameable, RefusalCodes.DynamicAccessPossible, RefusalCodes.NameMayBeData, RefusalCodes.BindingWouldChange],
+            [
+                NewName,
+                new("allowDynamicAccess", OptionKind.Boolean, "Rename even if a dynamic operation or reflection uses the old or new name, with a warning at each such use. The program's behavior can change there."),
+                new("allowNameTextChanges", OptionKind.Boolean, "Rename even if a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name changes and may be data, such as a JSON key or a column name, with a warning at each such use. The program's behavior can change there."),
+            ],
+            request => RenameCommand.Runnable(new RenameArguments(request.Workspace, request.File, request.At, request.Text("newName"), false, false, request.Flag("allowDynamicAccess"), request.Flag("allowNameTextChanges"))))
         {
             IsProven = true,
         },

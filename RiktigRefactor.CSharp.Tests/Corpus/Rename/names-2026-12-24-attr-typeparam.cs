@@ -1,0 +1,13 @@
+// ATTACK a TItem
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+[AttributeUsage(AttributeTargets.All)] class A(string n) : Attribute { public string N => n; }
+class O<[A(nameof(T))] /*@a*/T> { }
+static class Program { static void Main() { Console.WriteLine(typeof(O<>).GetGenericArguments()[0].GetCustomAttribute<A>()!.N); } }

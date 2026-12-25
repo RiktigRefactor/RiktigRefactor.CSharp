@@ -37,6 +37,8 @@ Positions are 1-based, and columns count Unicode scalar values.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 - `--allow-dynamic-access` (`rename` only) renames even where a `dynamic` operation or a call of the reflection API uses the old or the new name, and reports each such use as a `dynamic-access` warning.
   Without it, such a rename is refused with `dynamic-access-possible`.
+- `--allow-name-text-changes` (`rename` only) renames even where a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name changes and [may be data](rename.md#names-that-may-become-data), and reports each such use as a `name-text-changed` warning.
+  Without it, such a rename is refused with `name-may-be-data`.
 - `--allow-evaluation-order-changes` (`reorder-parameters` only) lets a call evaluate its arguments in another order, where the order may matter and naming the arguments can't keep it, and reports each such call as an `evaluation-order-changed` warning.
   Without it, such a change is refused with `evaluation-order`.
 

@@ -8,6 +8,7 @@ public static class RefusalCodes
     public const string ConflictingDeclaration = "conflicting-declaration";
     public const string DynamicAccessPossible = "dynamic-access-possible";
     public const string StringNamesSymbol = "string-names-symbol";
+    public const string NameMayBeData = "name-may-be-data";
     public const string BindingWouldChange = "binding-would-change";
     public const string WouldIntroduceErrors = "would-introduce-errors";
     public const string InputHasErrors = "input-has-errors";
