@@ -379,4 +379,20 @@ public class InlineFunctionCaseTests
         => InlineFunctionCase.InDirectory("refuse/unsupported-construct-shares-line")
             .ExpectRefusal("unsupported-construct")
             .RunAsync();
+
+    // Named arguments are evaluated in the order in which they are written, and so are the new variables.
+    [Fact]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task NamedArgumentsInAnotherOrder()
+        => InlineFunctionCase.InDirectory("success/named-arguments-in-another-order")
+            .RunAsync();
+
+    // The object initializer waits for the task that the call completes, and only then writes the property.
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task EvaluationOrderInitializerThatWaits()
+        => InlineFunctionCase.InDirectory("refuse/evaluation-order-initializer-that-waits")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }

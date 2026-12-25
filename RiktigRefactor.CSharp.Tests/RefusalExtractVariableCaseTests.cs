@@ -752,4 +752,63 @@ public class RefusalExtractVariableCaseTests
             .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The method could change the readonly field, so it gets a copy, which is made before the argument is evaluated.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task EvaluationOrderCopiedStructReceiver()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-copied-struct-receiver")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The object initializer waits for the task that the call completes, and only then writes the property.
+    [Fact]
+    [Spec("C# spec §12.9.9 Await expressions")]
+    public Task EvaluationOrderInitializerThatWaits()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-initializer-that-waits")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `HasFlag` is inherited and not virtual, so the value is boxed before the argument is evaluated.
+    [Fact]
+    [Spec("C# spec §12.8.10.2.2 Invocations on boxed instances")]
+    public Task EvaluationOrderBoxedReceiver()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-boxed-receiver")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A call of a base member of a struct boxes the struct before the argument is evaluated.
+    [Fact]
+    [Spec("C# spec §12.8.10.2.2 Invocations on boxed instances")]
+    public Task EvaluationOrderBaseCallInStruct()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-base-call-in-struct")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The constructor passes the readonly field by reference, and the call writes it while the constructor waits.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task EvaluationOrderReadonlyFieldLentByConstructor()
+        => ExtractVariableCase.InDirectory("refuse/evaluation-order-readonly-field-lent-by-constructor")
+            .Named("value")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The SDK does not define `LINUX`, so the project does, and may do it in one configuration only.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ArgumentOnAnotherPlatform()
+        => ExtractVariableCase.InDirectory("refuse/argument-on-another-platform")
+            .Named("value")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }
