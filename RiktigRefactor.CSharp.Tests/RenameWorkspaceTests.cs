@@ -151,7 +151,7 @@ public class RenameWorkspaceTests
 
         var result = await RenameAtAsync(solution, "Program.cs", "Generated", "Renamed");
 
-        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.GeneratedCode, Assert.Single(result.Reasons).Code);
     }
 
     [Fact]
@@ -195,7 +195,7 @@ public class RenameWorkspaceTests
         var result = await RenameAtAsync(solution, "Program2.cs", "Helper", "Renamed");
 
         Assert.Equal(RefactoringStatus.Refused, result.Status);
-        Assert.Equal(RefusalCodes.NotRenameable, Assert.Single(result.Reasons).Code);
+        Assert.Equal(RefusalCodes.GeneratedCode, Assert.Single(result.Reasons).Code);
     }
 
     static async Task<RefactoringResult> RenameAtAsync(Solution solution, string documentName, string name, string newName)

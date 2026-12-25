@@ -95,7 +95,7 @@ public class ArgumentCheck
                 operation => Flatten(operation, this._before, index => index),
                 operation => Flatten(operation, this._after, OldIndexOf),
                 cancellationToken).ConfigureAwait(false)
-            ?? await GeneratedFiles.FindEditedAsync(this._rewrite.OldSolution, this._rewrite.NewSolution, RefusalCodes.GeneratedCode, cancellationToken).ConfigureAwait(false)
+            ?? await GeneratedFiles.FindEditedAsync(this._rewrite.OldSolution, this._rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(this._rewrite.OldSolution, this._rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
 
     int OldIndexOf(int newIndex) => this._order.OldIndexes[newIndex];

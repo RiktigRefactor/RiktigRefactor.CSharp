@@ -232,7 +232,7 @@ public static class RenamePreconditions
                 if (mentionsName || usesPatternName)
                 {
                     return new RefusalReason(
-                        RefusalCodes.BindingWouldChange,
+                        RefusalCodes.GeneratedCode,
                         $"Source-generated code ({generated.HintName}) uses `{oldName}` or `{newName}`, and generated code can't be renamed or verified.",
                         null,
                         null);

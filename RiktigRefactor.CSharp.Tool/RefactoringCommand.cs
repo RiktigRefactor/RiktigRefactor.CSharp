@@ -246,7 +246,7 @@ public static class RefactoringCommand
         return linked is null
             ? null
             : RefactoringResult.Refuse(
-                RefusalCodes.FileOutsideWorkspace,
+                RefusalCodes.SeveralFileNames,
                 $"The refactoring would edit `{linked}`, which has more than one name on disk (hard links), so another project may compile it under a name that the tool does not know.",
                 suggestion: "Give the file one name, and add it to the other projects with `<Compile Include=\"...\" Link=\"...\" />`.");
     }

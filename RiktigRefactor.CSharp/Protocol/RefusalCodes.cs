@@ -92,6 +92,7 @@ public static class RefusalCodes
     public const string LiteralInConstantExpression = "literal-in-constant-expression";
     public const string NotAGitRepository = "not-a-git-repository";
     public const string FileOutsideWorkspace = "file-outside-workspace";
+    public const string SeveralFileNames = "several-file-names";
     public const string UncommittedChanges = "uncommitted-changes";
     public const string UnsupportedPlace = "unsupported-place";
     public const string ArithmeticContext = "arithmetic-context";

@@ -123,7 +123,7 @@ public static class RenameRefactoring
         }
 
         var otherRefusal = await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false)
-            ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, RefusalCodes.NotRenameable, cancellationToken).ConfigureAwait(false)
+            ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (otherRefusal is not null)
         {
@@ -259,7 +259,12 @@ public static class RenameRefactoring
             return (null, new RefusalReason(RefusalCodes.NotRenameable, $"`{symbol.ToDisplayString()}` can't be renamed.", null, null));
         }
 
-        if (symbol.Locations.Any(location => !location.IsInSource || document.Project.Solution.GetDocumentId(location.SourceTree) is null))
+        if (symbol.Locations.Any(location => location.IsInSource && document.Project.Solution.GetDocumentId(location.SourceTree) is null))
+        {
+            return (null, new RefusalReason(RefusalCodes.GeneratedCode, $"`{symbol.ToDisplayString()}` is declared in source-generated code, which can't be edited.", null, null));
+        }
+
+        if (symbol.Locations.Any(location => !location.IsInSource))
         {
             return (null, new RefusalReason(
                 RefusalCodes.NotRenameable,

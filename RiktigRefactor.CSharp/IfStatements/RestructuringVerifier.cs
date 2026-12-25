@@ -25,7 +25,7 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
         var newModel = (await newDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         return FindChangeInMember(newModel, newRoot, cancellationToken)
             ?? FindChangeInCopies(newModel, newRoot, cancellationToken)
-            ?? await GeneratedFiles.FindEditedAsync(rewrite.OldSolution, rewrite.NewSolution, RefusalCodes.GeneratedCode, cancellationToken).ConfigureAwait(false);
+            ?? await GeneratedFiles.FindEditedAsync(rewrite.OldSolution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<IReadOnlyList<CallerInfoChange>> FindCallerInfoChangesInCopiesAsync(CancellationToken cancellationToken)

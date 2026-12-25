@@ -22,7 +22,7 @@ public class EditedFilesTests
 
         var results = await RefactorAsync(solution);
 
-        Assert.All(results, result => Assert.Contains("generated code", Assert.Single(result.Reasons).Message, StringComparison.Ordinal));
+        Assert.All(results, result => Assert.Equal("generated-code", Assert.Single(result.Reasons).Code));
     }
 
     [Theory]
@@ -34,7 +34,7 @@ public class EditedFilesTests
     {
         var results = await RefactorInProjectAsync(projectContent);
 
-        Assert.All(results, result => Assert.Contains("generated code", Assert.Single(result.Reasons).Message, StringComparison.Ordinal));
+        Assert.All(results, result => Assert.Equal("generated-code", Assert.Single(result.Reasons).Code));
     }
 
     [Theory]

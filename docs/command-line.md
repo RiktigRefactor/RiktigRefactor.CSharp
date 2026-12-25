@@ -13,7 +13,7 @@ Positions are 1-based, and columns count Unicode scalar values.
   `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
 - `--apply` writes the changes to disk.
   A file that projects share through a symbolic link is checked for each project that compiles it, and written once, where the link leads.
-  Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `file-outside-workspace`.
+  Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `several-file-names`.
 - `--json` prints the result using the shared protocol, without the diff.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
   The subject starts with `. r`, or with `! r` when the change relies on `--allow-caller-info-changes`, `--allow-evaluation-order-changes` or `--allow-dynamic-access`, which the body then names, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.

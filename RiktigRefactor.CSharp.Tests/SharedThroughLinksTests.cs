@@ -60,7 +60,7 @@ public class SharedThroughLinksTests : IDisposable
         var (exitCode, error) = await RenameAsync("App/Shared.cs");
 
         Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
-        Assert.Contains("file-outside-workspace", error, StringComparison.Ordinal);
+        Assert.Contains("several-file-names", error, StringComparison.Ordinal);
         Assert.Contains("hard links", error, StringComparison.Ordinal);
         Assert.Equal(Shared, Read("Common/Shared.cs"));
     }

@@ -142,7 +142,7 @@ public static class ExtractionSteps
 
         var furtherProblem = findFurtherProblem is null ? null : await findFurtherProblem(newDocument, cancellationToken).ConfigureAwait(false);
         var fileProblem = furtherProblem
-            ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, RefusalCodes.InvalidSelection, cancellationToken).ConfigureAwait(false)
+            ?? await GeneratedFiles.FindEditedAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
             ?? await CompileErrors.FindNewOnEmitAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
         if (fileProblem is not null)
         {
