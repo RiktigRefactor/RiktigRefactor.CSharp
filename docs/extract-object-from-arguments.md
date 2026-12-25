@@ -39,7 +39,7 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member. |
 | `implicit-reference` | The method is `Main`, or has a name the compiler looks up by pattern, such as `Add` or `GetEnumerator`. Also a name that the standard library looks up, such as `ShouldSerializeTotal` beside a property `Total`. |
 | `method-group-reference` | The method is used as a delegate or in `nameof`, so it is not an ordinary call. |
-| `invalid-receiver` | A named parameter does not exist, is named twice, or no parameter is named. |
+| `no-such-parameter` | A named parameter does not exist, is named twice, or no parameter is named. |
 | `not-ordinary-parameter` | A grouped parameter is `ref`, `out`, `in`, `params`, `scoped`, optional, a `ref struct`, has attributes, or has a name that can't become a member name. |
 | `non-contiguous-parameters` | The grouped parameters are not next to each other, or a call writes other arguments between them. |
 | `call-does-not-bind` | A call does not pass every grouped parameter as an ordinary argument. |

@@ -120,7 +120,7 @@ public static class ExtractObjectFromArgumentsRefactoring
         {
             if (method.Parameters.FirstOrDefault(parameter => parameter.Name == name) is not { } parameter)
             {
-                return Refused(RefusalCodes.InvalidReceiver, $"The method has no parameter named `{name}`.");
+                return Refused(RefusalCodes.NoSuchParameter, $"The method has no parameter named `{name}`.");
             }
 
             grouped.Add(parameter);
@@ -128,7 +128,7 @@ public static class ExtractObjectFromArgumentsRefactoring
 
         if (grouped.Count == 0 || grouped.Distinct(SymbolEqualityComparer.Default).Count() != grouped.Count)
         {
-            return Refused(RefusalCodes.InvalidReceiver, "Name at least one parameter, each once.");
+            return Refused(RefusalCodes.NoSuchParameter, "Name at least one parameter, each once.");
         }
 
         if (grouped.Any(parameter => parameter.RefKind != RefKind.None || parameter.IsParams || parameter.HasExplicitDefaultValue || parameter.ScopedKind != ScopedKind.None || parameter.Type.IsRefLikeType || parameter.GetAttributes().Length > 0 || !NewNameLookups.IsPlainIdentifier(parameter.Name) || MemberNameFor(parameter.Name).Length == 0))

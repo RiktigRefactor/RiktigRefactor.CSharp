@@ -1,0 +1,18 @@
+﻿using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
+
+namespace RiktigRefactor.CSharp.Analysis;
+
+/// <summary>Code as a message quotes it: on one line, and not longer than a reader needs to find it.</summary>
+public static class ShortText
+{
+    const int Longest = 60;
+
+    static readonly Regex WhiteSpace = new(@"\s+", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+
+    public static string Of(SyntaxNode node)
+    {
+        var text = WhiteSpace.Replace(node.ToString().Trim(), " ");
+        return text.Length <= Longest ? text : text[..Longest] + "...";
+    }
+}

@@ -92,7 +92,7 @@ public class ExtractObjectFromArgumentsCommandTests : IDisposable
         var (exitCode, _, error) = await RunAsync(at: "3:16", parameters: ["x", "z"], apply: true, json: false);
 
         Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
-        Assert.Contains("invalid-receiver", error);
+        Assert.Contains("no-such-parameter", error);
         Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
     }
 

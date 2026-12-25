@@ -3,7 +3,7 @@ copies-2026-12-24-callerarg-inner a: accepted
 copies-2026-12-24-callerarg-outer a: refused, caller-info
 copies-2026-12-24-callermember-prop a: refused, caller-info
 copies-2026-12-24-capture-equality a: accepted
-copies-2026-12-24-checked-callee a: refused, expression-tree-or-query
+copies-2026-12-24-checked-callee a: refused, arithmetic-context
 copies-2026-12-24-compareto a: refused, struct-mutation-possible
 copies-2026-12-24-conditional-struct a: accepted
 copies-2026-12-24-default-literal a: accepted
@@ -31,7 +31,7 @@ independent-2026-12-24-forms a13: refused, evaluation-order
 independent-2026-12-24-forms a14: refused, not-ordinary-parameter
 independent-2026-12-24-forms a15: refused, not-ordinary-parameter
 independent-2026-12-24-forms a16: refused, unsupported-construct
-independent-2026-12-24-forms a17: refused, expression-tree-or-query
+independent-2026-12-24-forms a17: refused, arithmetic-context
 independent-2026-12-24-forms a18: refused, not-ordinary-parameter
 independent-2026-12-24-forms a19: refused, not-ordinary-parameter
 independent-2026-12-24-forms a1: accepted
@@ -175,16 +175,16 @@ review-2026-12-24-structarr-method a: refused, struct-mutation-possible
 review-2026-12-24-structarr-pattern a: refused, struct-mutation-possible
 review-2026-12-24-structarr-prop a: refused, struct-mutation-possible
 round2-2026-12-24-checkedctx bang: accepted
-round2-2026-12-24-checkedctx chk2: refused, expression-tree-or-query
-round2-2026-12-24-checkedctx chk: refused, expression-tree-or-query
+round2-2026-12-24-checkedctx chk2: refused, arithmetic-context
+round2-2026-12-24-checkedctx chk: refused, arithmetic-context
 round2-2026-12-24-checkedctx paren: refused, unsupported-construct
 round2-2026-12-24-order concat: refused, evaluation-order
 round2-2026-12-24-order paramsc: refused, evaluation-order
 round2-2026-12-24-order rank: refused, evaluation-order
-round3-hand-2026-12-24-chk chk: refused, expression-tree-or-query
+round3-hand-2026-12-24-chk chk: refused, arithmetic-context
 round3-hand-2026-12-24-chk chkarg2: refused, unsupported-construct
 round3-hand-2026-12-24-chk chkarg: refused, unsupported-construct
-round3-hand-2026-12-24-chk unchk: refused, expression-tree-or-query
+round3-hand-2026-12-24-chk unchk: refused, arithmetic-context
 round3-hand-2026-12-24-ident arr: accepted
 round3-hand-2026-12-24-ident arrinit: accepted
 round3-hand-2026-12-24-ident box: accepted

@@ -94,7 +94,7 @@ public class RefusalExtractObjectFromArgumentsCaseTests
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task UnknownParameter()
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/unknown-parameter", "Point", "x", "z")
-            .ExpectRefusal("invalid-receiver")
+            .ExpectRefusal("no-such-parameter")
             .RunAsync();
 
     // A parameter is named twice.
@@ -102,7 +102,7 @@ public class RefusalExtractObjectFromArgumentsCaseTests
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task DuplicateParameter()
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/duplicate-parameter", "Point", "x", "x")
-            .ExpectRefusal("invalid-receiver")
+            .ExpectRefusal("no-such-parameter")
             .RunAsync();
 
     // At least one parameter must be named.
@@ -110,7 +110,7 @@ public class RefusalExtractObjectFromArgumentsCaseTests
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task NoParameters()
         => ExtractObjectFromArgumentsCase.InDirectory("refuse/no-parameters", "Point")
-            .ExpectRefusal("invalid-receiver")
+            .ExpectRefusal("no-such-parameter")
             .RunAsync();
 
     // A record member can't be a reference to the caller's variable.

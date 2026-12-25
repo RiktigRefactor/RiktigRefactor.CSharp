@@ -457,13 +457,17 @@ public static class ExtractionPreconditions
             }
 
             var isCopyOfCapturedVariableTheSame = NeverChangesAndIsCapturedUnnoticedInside(model, plan, variable, cancellationToken) || IsDeclaredForCodeAfterTheSelection(plan, variable);
-            if ((captured.Contains(variable) && !isCopyOfCapturedVariableTheSame) || IsPrimaryConstructorParameter(variable))
+            if (IsPrimaryConstructorParameter(variable))
             {
-                return Refuse(
-                    RefusalCodes.CapturedVariable,
-                    $"`{variable.Name}` is captured by a lambda or local function, which would not see the changes the extracted code makes to its own copy.",
-                    at,
-                    null);
+                return Refuse(RefusalCodes.CapturedVariable, $"`{variable.Name}` is a parameter of a primary constructor, which the whole type can use and change, and the {form.Noun} would get a copy of it.", at, null);
+            }
+
+            if (captured.Contains(variable) && !isCopyOfCapturedVariableTheSame)
+            {
+                var consequence = plan.DataFlow.WrittenInside.Contains(variable, SymbolEqualityComparer.Default)
+                    ? "which would not see the changes that the extracted code makes to its own copy"
+                    : $"which can change it, and the {form.Noun} would get a copy of it";
+                return Refuse(RefusalCodes.CapturedVariable, $"`{variable.Name}` is captured by a lambda or local function, {consequence}.", at, null);
             }
 
             if (addressTaken.Contains(variable))

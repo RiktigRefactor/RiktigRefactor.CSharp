@@ -88,7 +88,7 @@ public class RefusalInlineVariableCaseTests
     [Spec("C# spec §12.8.23 Nameof expressions")]
     public Task InNameof()
         => InlineVariableCase.InDirectory("refuse/in-nameof")
-            .ExpectRefusal("not-assigned-once")
+            .ExpectRefusal("unsupported-construct")
             .NaiveShouldFail()
             .RunAsync();
 
@@ -173,12 +173,12 @@ public class RefusalInlineVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The lambda would run the call at each invocation, and is treated like an expression tree position.
+    // The lambda would run the call at each invocation.
     [Fact]
     [Spec("C# spec §12.19 Anonymous function expressions")]
     public Task LambdaBody()
         => InlineVariableCase.InDirectory("refuse/lambda-body")
-            .ExpectRefusal("expression-tree-or-query")
+            .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
             .RunAsync();
 
@@ -205,7 +205,7 @@ public class RefusalInlineVariableCaseTests
     [Spec("C# spec §12.20 Query expressions")]
     public Task QueryExpression()
         => InlineVariableCase.InDirectory("refuse/query-expression")
-            .ExpectRefusal("not-assigned-once")
+            .ExpectRefusal("expression-tree-or-query")
             .RunAsync();
 
     // Deleting the line would delete the other statement.
@@ -582,7 +582,7 @@ public class RefusalInlineVariableCaseTests
     [Spec("C# spec §12.22.6.2 Captured outer variables")]
     public Task VariableWrittenAfterTheBlock()
         => InlineVariableCase.InDirectory("refuse/variable-written-after-the-block")
-            .ExpectRefusal("expression-tree-or-query")
+            .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
             .RunAsync();
 

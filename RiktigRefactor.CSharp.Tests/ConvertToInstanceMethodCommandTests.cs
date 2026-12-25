@@ -63,7 +63,7 @@ public class ConvertToInstanceMethodCommandTests : IDisposable
         var (exitCode, _, error) = await RunAsync(at: "14:23", receiver: "customer", apply: true, json: false);
 
         Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
-        Assert.Contains("invalid-receiver", error);
+        Assert.Contains("no-such-parameter", error);
         Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
     }
 

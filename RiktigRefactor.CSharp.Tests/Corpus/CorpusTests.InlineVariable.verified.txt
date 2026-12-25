@@ -42,7 +42,7 @@ independent-2026-12-24-forms a19: refused, evaluation-order
 independent-2026-12-24-forms a1: refused, evaluation-order
 independent-2026-12-24-forms a20: refused, evaluation-order
 independent-2026-12-24-forms a21: refused, evaluation-order
-independent-2026-12-24-forms a22: refused, expression-tree-or-query
+independent-2026-12-24-forms a22: refused, evaluation-order
 independent-2026-12-24-forms a23: refused, value-not-stable
 independent-2026-12-24-forms a24: refused, evaluation-order
 independent-2026-12-24-forms a25: refused, evaluation-order
@@ -60,7 +60,7 @@ independent-2026-12-24-forms a35: refused, would-introduce-errors
 independent-2026-12-24-forms a36: refused, invalid-selection
 independent-2026-12-24-forms a37: refused, value-not-stable
 independent-2026-12-24-forms a38: refused, value-not-stable
-independent-2026-12-24-forms a39: refused, not-assigned-once
+independent-2026-12-24-forms a39: refused, unsupported-construct
 independent-2026-12-24-forms a3: refused, evaluation-order
 independent-2026-12-24-forms a40: refused, value-not-stable
 independent-2026-12-24-forms a41: refused, evaluation-order
@@ -185,7 +185,7 @@ independent-2026-12-24-heads a8_1: refused, value-not-stable
 independent-2026-12-24-heads a9_0: refused, invalid-selection
 independent-2026-12-24-heads a9_1: refused, invalid-selection
 independent-2026-12-24-label a: refused, invalid-selection
-independent-2026-12-24-label b: refused, expression-tree-or-query
+independent-2026-12-24-label b: refused, evaluation-order
 independent-2026-12-24-label c: accepted
 independent-2026-12-24-skip a: refused, value-not-stable
 independent-2026-12-24-skip b: refused, value-not-stable
@@ -275,7 +275,7 @@ order-2026-12-24-effects known: accepted
 order-2026-12-24-effects lambda: accepted
 order-2026-12-24-effects lambdaset: accepted
 order-2026-12-24-effects len: refused, evaluation-order
-order-2026-12-24-effects limit: refused, expression-tree-or-query
+order-2026-12-24-effects limit: refused, evaluation-order
 order-2026-12-24-effects named2: accepted
 order-2026-12-24-effects named3: accepted
 order-2026-12-24-effects named: refused, evaluation-order
@@ -480,13 +480,13 @@ review-2026-12-24-ref-ext-prop a: refused, not-assigned-once
 round2-2026-12-24-alias dtconcat: refused, evaluation-order
 round2-2026-12-24-alias inlarr2: refused, evaluation-order
 round2-2026-12-24-alias inlarr: refused, evaluation-order
-round2-2026-12-24-defer constlam: refused, expression-tree-or-query
-round2-2026-12-24-defer forcap: refused, expression-tree-or-query
+round2-2026-12-24-defer constlam: refused, evaluation-order
+round2-2026-12-24-defer forcap: refused, evaluation-order
 round2-2026-12-24-defer iter: accepted
-round2-2026-12-24-defer lam: refused, expression-tree-or-query
+round2-2026-12-24-defer lam: refused, evaluation-order
 round2-2026-12-24-defer later: accepted
 round2-2026-12-24-defer localfn: refused, invalid-selection
-round2-2026-12-24-defer paramlam: refused, expression-tree-or-query
+round2-2026-12-24-defer paramlam: refused, evaluation-order
 round2-2026-12-24-omitted cond: refused, conditional-call
 round2-2026-12-24-omitted partial: refused, conditional-call
 round2-2026-12-24-omitted partialnested: refused, conditional-call
@@ -548,48 +548,48 @@ round3-contexts-2026-12-24-ctx001 condacc_k1: refused, evaluation-order
 round3-contexts-2026-12-24-ctx001 condacc_loc5: refused, evaluation-order
 round3-contexts-2026-12-24-ctx001 condacc_ro: refused, evaluation-order
 round3-contexts-2026-12-24-ctx001 condacc_tick: refused, evaluation-order
-round3-contexts-2026-12-24-ctx001 lam_cF: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 lam_div0: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 lam_k1: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 lam_loc5: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 lam_ro: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 lam_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 lam_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 lam_tick: refused, evaluation-order
 round3-contexts-2026-12-24-ctx001 locfn_cF: refused, value-not-stable
 round3-contexts-2026-12-24-ctx001 locfn_div0: refused, value-not-stable
 round3-contexts-2026-12-24-ctx001 locfn_k1: refused, value-not-stable
 round3-contexts-2026-12-24-ctx001 locfn_loc5: refused, value-not-stable
 round3-contexts-2026-12-24-ctx001 locfn_ro: refused, value-not-stable
 round3-contexts-2026-12-24-ctx001 locfn_tick: refused, value-not-stable
-round3-contexts-2026-12-24-ctx001 query_cF: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 query_div0: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 query_k1: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 query_loc5: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 query_ro: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 query_tick: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx001 queryx_cF: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx001 queryx_div0: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx001 queryx_k1: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx001 queryx_loc5: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx001 queryx_ro: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx001 queryx_tick: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_cF: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_div0: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_k1: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_loc5: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_ro: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom2_tick: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_cF: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_div0: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_k1: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_loc5: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_ro: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 queryfrom_tick: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_cF: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_div0: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_k1: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_loc5: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_ro: refused, not-assigned-once
-round3-contexts-2026-12-24-ctx002 querywhere_tick: refused, not-assigned-once
+round3-contexts-2026-12-24-ctx001 query_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 query_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 query_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 query_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 query_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 query_tick: refused, evaluation-order
+round3-contexts-2026-12-24-ctx001 queryx_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx001 queryx_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom2_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 queryfrom_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_cF: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_div0: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_k1: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_loc5: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_ro: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx002 querywhere_tick: refused, expression-tree-or-query
 round3-contexts-2026-12-24-ctx002 swarm_cF: refused, invalid-selection
 round3-contexts-2026-12-24-ctx002 swarm_div0: refused, invalid-selection
 round3-contexts-2026-12-24-ctx002 swarm_k1: refused, invalid-selection
@@ -824,12 +824,12 @@ round3-contexts-2026-12-24-ctx010 catchfilter_k1: refused, invalid-selection
 round3-contexts-2026-12-24-ctx010 catchfilter_loc5: refused, invalid-selection
 round3-contexts-2026-12-24-ctx010 catchfilter_ro: refused, invalid-selection
 round3-contexts-2026-12-24-ctx010 catchfilter_tick: refused, invalid-selection
-round3-contexts-2026-12-24-ctx010 defer_cF: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx010 defer_div0: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx010 defer_k1: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx010 defer_loc5: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx010 defer_ro: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx010 defer_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx010 defer_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 defer_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 defer_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 defer_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 defer_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx010 defer_tick: refused, evaluation-order
 round3-contexts-2026-12-24-ctx010 named_cF: refused, evaluation-order
 round3-contexts-2026-12-24-ctx010 named_div0: refused, evaluation-order
 round3-contexts-2026-12-24-ctx010 named_k1: refused, evaluation-order
@@ -938,12 +938,12 @@ round3-contexts-2026-12-24-ctx014 awaitx_k1: accepted
 round3-contexts-2026-12-24-ctx014 awaitx_loc5: accepted
 round3-contexts-2026-12-24-ctx014 awaitx_ro: accepted
 round3-contexts-2026-12-24-ctx014 awaitx_tick: accepted
-round3-contexts-2026-12-24-ctx014 lazy_cF: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx014 lazy_div0: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx014 lazy_k1: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx014 lazy_loc5: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx014 lazy_ro: refused, expression-tree-or-query
-round3-contexts-2026-12-24-ctx014 lazy_tick: refused, expression-tree-or-query
+round3-contexts-2026-12-24-ctx014 lazy_cF: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 lazy_div0: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 lazy_k1: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 lazy_loc5: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 lazy_ro: refused, evaluation-order
+round3-contexts-2026-12-24-ctx014 lazy_tick: refused, evaluation-order
 round3-contexts-2026-12-24-ctx014 nullchk_cF: refused, evaluation-order
 round3-contexts-2026-12-24-ctx014 nullchk_div0: refused, evaluation-order
 round3-contexts-2026-12-24-ctx014 nullchk_k1: accepted
@@ -1074,11 +1074,11 @@ round3-hand-2026-12-24-chk unchk: refused, would-introduce-errors
 round3-hand-2026-12-24-closure del: refused, target-typed-expression
 round3-hand-2026-12-24-closure delcmp: refused, target-typed-expression
 round3-hand-2026-12-24-closure fld: refused, value-not-stable
-round3-hand-2026-12-24-closure lam: refused, expression-tree-or-query
-round3-hand-2026-12-24-closure lazyq: refused, not-assigned-once
+round3-hand-2026-12-24-closure lam: refused, evaluation-order
+round3-hand-2026-12-24-closure lazyq: refused, expression-tree-or-query
 round3-hand-2026-12-24-closure locfn: refused, invalid-selection
-round3-hand-2026-12-24-closure loopcap: refused, expression-tree-or-query
-round3-hand-2026-12-24-closure sel: refused, expression-tree-or-query
+round3-hand-2026-12-24-closure loopcap: refused, evaluation-order
+round3-hand-2026-12-24-closure sel: refused, evaluation-order
 round3-hand-2026-12-24-closure strb: refused, value-not-stable
 round3-hand-2026-12-24-ident arr1: refused, value-not-stable
 round3-hand-2026-12-24-ident arr: refused, value-not-stable
@@ -1124,7 +1124,7 @@ round3-hand-2026-12-24-typing2 fs: refused, binding-would-change
 round3-hand-2026-12-24-typing2 lam: refused, target-typed-expression
 round3-hand-2026-12-24-typing2 lit: refused, binding-would-change
 round3-hand-2026-12-24-typing2 mg: refused, target-typed-expression
-round3-hand-2026-12-24-typing2 nameofv: refused, not-assigned-once
+round3-hand-2026-12-24-typing2 nameofv: refused, unsupported-construct
 round3-hand-2026-12-24-typing2 neg: accepted
 round3-hand-2026-12-24-typing2 tup: refused, target-typed-expression
 round3-hand-2026-12-24-typing2 zero: refused, binding-would-change

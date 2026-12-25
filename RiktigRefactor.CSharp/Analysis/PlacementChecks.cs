@@ -31,6 +31,11 @@ public static class PlacementChecks
                 return CheckStatement(model, statement, child, expression, location);
             }
 
+            if (parent is AnonymousFunctionExpressionSyntax && ExpressionTrees.IsInsideExpressionTreeOrQuery(model, expression, default))
+            {
+                return new Placement(null, Refuse(RefusalCodes.ExpressionTreeOrQuery, "The expression is inside an expression tree or a query expression."));
+            }
+
             if (FindPlaceNotEvaluatedOnce(parent, child) is { } problem)
             {
                 return new Placement(null, new RefusalReason(problem.Code, problem.Message, location, null));
@@ -50,7 +55,7 @@ public static class PlacementChecks
         AssignmentExpressionSyntax assignment when assignment.Left == child && !assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) => NotSupported(parent),
         ConditionalAccessExpressionSyntax conditionalAccess when conditionalAccess.Expression != child => (RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is after a null-conditional operator."),
         SwitchExpressionSyntax choice when choice.GoverningExpression != child => (RefusalCodes.EvaluationOrder, "The expression is not always evaluated: it is in an arm of a `switch` expression."),
-        AnonymousFunctionExpressionSyntax => (RefusalCodes.ExpressionTreeOrQuery, "The expression is inside a lambda, which may run zero or several times."),
+        AnonymousFunctionExpressionSyntax => (RefusalCodes.EvaluationOrder, "The expression is inside a lambda, which may run later, and zero or several times."),
         QueryExpressionSyntax or QueryBodySyntax or QueryClauseSyntax or SelectOrGroupClauseSyntax => (RefusalCodes.ExpressionTreeOrQuery, "The expression is inside a query expression."),
         CheckedExpressionSyntax => (RefusalCodes.WouldIntroduceErrors, "The expression is in a `checked` or `unchecked` expression, which a local would leave."),
         InitializerExpressionSyntax initializer when !initializer.IsKind(SyntaxKind.ArrayInitializerExpression) => (RefusalCodes.EvaluationOrder, "The expression is in an initializer, which runs after the constructor call."),
@@ -59,7 +64,10 @@ public static class PlacementChecks
         _ => NotSupported(parent),
     };
 
-    static (string Code, string Message) NotSupported(SyntaxNode parent) => (RefusalCodes.InvalidSelection, $"The expression is inside a {parent.Kind()}, which this refactoring does not support.");
+    static (string Code, string Message) NotSupported(SyntaxNode parent)
+        => (RefusalCodes.InvalidSelection, parent is ArrowExpressionClauseSyntax
+            ? "The expression is in a member whose body is an expression (`=>`), so no statement can go before it."
+            : $"The expression is in `{ShortText.Of(parent)}`, where this refactoring does not support it.");
 
     static bool IsShortCircuit(BinaryExpressionSyntax binary)
         => binary.IsKind(SyntaxKind.LogicalAndExpression) || binary.IsKind(SyntaxKind.LogicalOrExpression) || binary.IsKind(SyntaxKind.CoalesceExpression);
@@ -102,7 +110,7 @@ public static class PlacementChecks
             LocalDeclarationStatementSyntax => null,
             IfStatementSyntax { Parent: BlockSyntax } ifStatement when ifStatement.Condition == child => null,
             _ when IsObjectThatStatementStartsWith(model, statement, child, expression) => null,
-            _ => Refuse($"The expression is in a {statement.Kind()}, which this refactoring does not support."),
+            _ => Refuse($"The expression is in a `{statement.GetFirstToken().Text}` statement, in a place that this refactoring does not support."),
         };
         return problem is null ? new Placement(statement, null) : new Placement(null, problem);
     }

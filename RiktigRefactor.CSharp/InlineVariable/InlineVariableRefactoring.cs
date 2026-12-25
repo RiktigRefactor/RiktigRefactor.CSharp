@@ -68,7 +68,7 @@ public static class InlineVariableRefactoring
 
         if (uses.Select(use => FindProblemWithUse(model, use)).FirstOrDefault(problem => problem is not null) is { } useProblem)
         {
-            return Refuse(RefusalCodes.NotAssignedOnce, useProblem);
+            return Refuse(useProblem.Code, useProblem.Message);
         }
 
         if (model.GetConstantValue(value, cancellationToken).HasValue && uses.Any(use => RunTimeBinding.SeesWhetherConstant(model, use, cancellationToken)))
@@ -186,25 +186,25 @@ public static class InlineVariableRefactoring
 
     static string DeclaredInValue(ISymbol symbol) => throw new InvalidOperationException("A pure initializer declares nothing, but declares " + symbol.Name);
 
-    static string? FindProblemWithUse(SemanticModel model, IdentifierNameSyntax use)
+    static (string Code, string Message)? FindProblemWithUse(SemanticModel model, IdentifierNameSyntax use)
     {
         if (use.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(use.Span)))
         {
-            return "The variable is assigned, or is in the target of an assignment.";
+            return (RefusalCodes.NotAssignedOnce, "The variable is assigned, or is in the target of an assignment.");
         }
 
         if (ReferencesPassed.IsWrittenOrReferenced(use)
             || (model.GetOperation(use) is { } read && (UnwrittenReferences.MayPassReference(read) || UnwrittenReferences.PassesVariableToWrite(read))))
         {
-            return "The variable is changed or passed by reference.";
+            return (RefusalCodes.NotAssignedOnce, "The variable is changed or passed by reference.");
         }
 
         if (use.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation => invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" } && invocation.ArgumentList.Span.Contains(use.Span)))
         {
-            return "The variable is named in `nameof`.";
+            return (RefusalCodes.UnsupportedConstruct, "The variable is named in `nameof`, which would have no name to give.");
         }
 
-        return use.Ancestors().Any(ancestor => ancestor is QueryExpressionSyntax) ? "The variable is used in a query expression." : null;
+        return use.Ancestors().Any(ancestor => ancestor is QueryExpressionSyntax) ? (RefusalCodes.ExpressionTreeOrQuery, "The variable is used in a query expression.") : null;
     }
 
     static (string Code, string Message)? FindProblemWithTiming(SemanticModel model, OperationEffects effects, BlockSyntax scope, LocalDeclarationStatementSyntax declaration, ExpressionSyntax value, List<IdentifierNameSyntax> uses, CancellationToken cancellationToken)

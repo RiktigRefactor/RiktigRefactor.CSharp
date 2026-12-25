@@ -201,7 +201,7 @@ public class InlineFunctionCaseTests
     [Spec("C# spec §13.12 The checked and unchecked statements")]
     public Task InCheckedStatement()
         => InlineFunctionCase.InDirectory("refuse/expression-tree-or-query-checked")
-            .ExpectRefusal("expression-tree-or-query")
+            .ExpectRefusal("arithmetic-context")
             .RunAsync();
 
     // The call is in an expression tree, which can't hold locals.

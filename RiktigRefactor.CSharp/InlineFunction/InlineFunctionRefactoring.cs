@@ -177,9 +177,14 @@ public static class InlineFunctionRefactoring
             return new Problem(RefusalCodes.TargetTypedExpression, "The expression is converted to the method's return type, so it would mean something else where the call is.");
         }
 
-        if (call.SyntaxTree.Options is not CSharpParseOptions || call.Ancestors().Any(ancestor => ancestor is CheckedExpressionSyntax or CheckedStatementSyntax) || ExpressionTrees.IsInsideExpressionTreeOrQuery(model, call, cancellationToken))
+        if (ExpressionTrees.IsInsideExpressionTreeOrQuery(model, call, cancellationToken))
         {
-            return new Problem(RefusalCodes.ExpressionTreeOrQuery, "The call is inside a `checked` or `unchecked` region, an expression tree or a query expression.");
+            return new Problem(RefusalCodes.ExpressionTreeOrQuery, "The call is inside an expression tree or a query expression.");
+        }
+
+        if (call.Ancestors().Any(ancestor => ancestor is CheckedExpressionSyntax or CheckedStatementSyntax))
+        {
+            return new Problem(RefusalCodes.ArithmeticContext, "The call is inside `checked` or `unchecked`, which does not cover the method's body now, and would cover it after the change.");
         }
 
         if (UnwrittenReferences.IsVariable(calleeModel.GetOperation(returned, cancellationToken)) && FindUseOfVariable(model, call, cancellationToken) is { } use)

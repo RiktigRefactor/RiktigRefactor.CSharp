@@ -33,14 +33,14 @@ After inlining, it checks that the result compiles, that every name binds as bef
 | Code | Refused when |
 | --- | --- |
 | `no-symbol` | The cursor is not on a local variable or a use of one, or the variable is never used. |
-| `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented, passed by reference, named in `nameof` or used in a query. Also when it is the receiver of an extension that takes it as `ref`. |
+| `not-assigned-once` | The declaration is not plain or has no initializer, or the variable is assigned, incremented or passed by reference. Also when it is the receiver of an extension that takes it as `ref`. |
 | `target-typed-expression` | The initializer is converted to the variable's type, has no type of its own, or the variable is a struct, or of a type parameter that may be one. |
 | `value-not-stable` | The initializer is not stable and there are several uses, or the single use is not in the next statement, or is in a statement inside that one, such as the body of an `if` or a loop, where it could run after other code, never, or several times. Also when the initializer reads a field or another variable that may change, and the use passes the variable itself, such as to an `in` parameter. |
-| `evaluation-order` | Something that is not independent of the initializer would be evaluated, converted or made into text before it, or the use is in a short-circuit or conditional position, such as after `??=`. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
+| `evaluation-order` | Something that is not independent of the initializer would be evaluated, converted or made into text before it, or the use is in a lambda, or in a short-circuit or conditional position, such as after `??=`. Also when the initializer is not stable and the use is in an interpolated string that becomes a handler of its own type, or after a hole that is made into text first. |
 | `conditional-call` | The initializer is not stable, and its use is an argument of a call of a `[Conditional]` method, or of a partial method without a body, which can be left out with its arguments, so the initializer would not run where it did. |
-| `expression-tree-or-query` | A use is inside an expression tree, a query or a lambda. |
+| `expression-tree-or-query` | A use is inside an expression tree or a query. |
 | `unsupported-layout` | The declaration shares its line with other code, or has a directive. |
-| `unsupported-construct` | The initializer has a construct that can't be copied and checked. |
+| `unsupported-construct` | The initializer has a construct that can't be copied and checked, or the variable is named in `nameof`. |
 | `binding-would-change` | A name in the copied initializer would bind to something else at a use. Also when the initializer is a constant and the compiler would convert it differently than the variable, such as `0` to an enum, or join it with another constant string into one object, or when a use is in a `dynamic` operation. |
 | `preprocessor-region` | The project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, and that changes a declaration, or is in the member that changes, so the initializer could have another type there, and convert differently where it is inlined. |
 | `would-introduce-errors` | The result would not compile. |

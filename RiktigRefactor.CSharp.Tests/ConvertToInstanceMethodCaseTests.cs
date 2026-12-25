@@ -170,7 +170,7 @@ public class ConvertToInstanceMethodCaseTests
     public Task UnknownParameter()
         => ConvertToInstanceMethodCase.InDirectory("refuse/unknown-parameter")
             .WithReceiver("customer")
-            .ExpectRefusal("invalid-receiver")
+            .ExpectRefusal("no-such-parameter")
             .RunAsync();
 
     // The method moves to `Order.cs`, so `[CallerFilePath]` would pass another file.

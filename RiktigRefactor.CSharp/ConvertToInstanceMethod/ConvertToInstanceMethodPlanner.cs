@@ -67,7 +67,7 @@ public class ConvertToInstanceMethodPlanner
         var receiver = method.Parameters.FirstOrDefault(parameter => parameter.Name == (receiverName.StartsWith('@') ? receiverName[1..] : receiverName));
         if (receiver is null)
         {
-            return (null, Refuse(RefusalCodes.InvalidReceiver, $"`{method.Name}` has no parameter named `{receiverName}`.", method.Locations[0], null));
+            return (null, Refuse(RefusalCodes.NoSuchParameter, $"`{method.Name}` has no parameter named `{receiverName}`.", method.Locations[0], null));
         }
 
         var targetDeclaration = await FindTargetDeclarationAsync(solution, document.Project, receiver, cancellationToken).ConfigureAwait(false);
