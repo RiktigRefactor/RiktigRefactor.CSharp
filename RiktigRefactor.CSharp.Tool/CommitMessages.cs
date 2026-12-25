@@ -11,18 +11,42 @@ public static class CommitMessages
 
     /// <param name="requestOptions">The options of the request, as <see cref="RefactoringRequest.Options"/> holds them.</param>
     /// <param name="relativeFile">The file that the command was given, relative to the workspace's directory, using <c>/</c>.</param>
-    /// <param name="allowOptionsReliedOn">The <c>allow…</c> options, as the protocol spells them, without which the refactoring would have been refused.</param>
-    public static CommitMessage Build(CommitDescription description, IReadOnlyDictionary<string, object> requestOptions, string relativeFile, int editedFileCount, IReadOnlyList<string> allowOptionsReliedOn)
+    /// <param name="warnings">The warnings of the result, which tell what the change relied on and what it may break.</param>
+    public static CommitMessage Build(CommitDescription description, IReadOnlyDictionary<string, object> requestOptions, string relativeFile, int editedFileCount, IReadOnlyList<Warning> warnings)
     {
-        var isProven = allowOptionsReliedOn.Count == 0;
+        var kinds = warnings.Select(warning => warning.Code).Distinct().Order(StringComparer.Ordinal).Select(WarningKinds.Of).ToList();
+        var options = kinds.Select(kind => kind.AllowedBy).OfType<string>().ToList();
+        var codes = kinds.Where(kind => kind.MeansThatSomethingMayBreak).Select(kind => kind.Code).ToList();
+
+        // Almost every change to a public declaration has this warning, and it says nothing about the code of the workspace.
+        var onlyOutsideMayBreak = options.Count == 0 && codes is [WarningCodes.VisibleOutsideWorkspace];
+        var isProven = onlyOutsideMayBreak || options.Count + codes.Count == 0;
         var subject = (isProven ? ProvenPrefix : PrefixWhenBehaviorMayChange) + description.Subject;
         var summary = $"{TitleOf(description.Name)} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
-        var body = isProven ? $"Behavior-preserving {summary}" : $"{summary}\nBehavior may change: relied on {string.Join(", ", allowOptionsReliedOn)}.";
+        var body = isProven ? $"Behavior-preserving {summary}" : $"{summary}\nBehavior may change: {WhyBehaviorMayChange(options, codes)}.";
+        body += onlyOutsideMayBreak ? $"\nCode outside the workspace may be affected: warned {WarningCodes.VisibleOutsideWorkspace}." : string.Empty;
+
         // The experimental opt-in changes no edit, so whoever replays the refactoring gives it anew.
         var replayed = requestOptions.Where(option => option.Key != RefactoringDefinition.Experimental).ToDictionary();
-        var options = replayed.Count == 0 ? string.Empty : $" {TrailerOptions.ToJson(replayed)}";
-        var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{options}\nRefactor-Tool: riktig-cs {Version()}";
+        var replayedOptions = replayed.Count == 0 ? string.Empty : $" {TrailerOptions.ToJson(replayed)}";
+        var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{replayedOptions}\nRefactor-Tool: riktig-cs {Version()}";
         return new CommitMessage(subject, body, trailer);
+    }
+
+    static string WhyBehaviorMayChange(List<string> options, List<string> codes)
+    {
+        List<string> reasons = [];
+        if (options.Count > 0)
+        {
+            reasons.Add($"relied on {string.Join(", ", options)}");
+        }
+
+        if (codes.Count > 0)
+        {
+            reasons.Add($"warned {string.Join(", ", codes)}");
+        }
+
+        return string.Join("; ", reasons);
     }
 
     /// <summary>The refactoring's name as the documentation writes it, such as <c>Replace Parameter with Value</c> for <c>replace-parameter-with-value</c>.</summary>

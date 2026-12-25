@@ -1,4 +1,6 @@
-﻿using RiktigRefactor.CSharp.Tool;
+﻿using System.Reflection;
+using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
 
@@ -25,9 +27,67 @@ public class CommitMessagesTests
     [Fact]
     public void AResultThatReliesOnAnAllowOptionSaysThatBehaviorMayChange()
     {
-        var message = CommitMessages.Build(new CommitDescription("make-method-static", "Make Static `Order.Total`", "1:1"), NoOptions, "Order.cs", 2, ["allowCallerInfoChanges"]);
+        var message = CommitMessages.Build(new CommitDescription("make-method-static", "Make Static `Order.Total`", "1:1"), NoOptions, "Order.cs", 2, Warnings(WarningCodes.CallerInfoChanged));
 
         Assert.Equal("! r Make Static `Order.Total`", message.Subject);
         Assert.Equal("Make Method Static in 2 files.\nBehavior may change: relied on allowCallerInfoChanges.", message.Body);
     }
+
+    [Fact]
+    public void AResultThatWarnsThatSomethingMayBreakNamesEachWarningOnceInAlphabeticalOrder()
+    {
+        var warnings = Warnings(WarningCodes.VisibleOutsideWorkspace, WarningCodes.CommentLost, WarningCodes.FrameworkMayUse, WarningCodes.VisibleOutsideWorkspace);
+
+        var message = CommitMessages.Build(new CommitDescription("rename", "Rename `Order.Totl` -> `Order.Total`", "1:1"), NoOptions, "Order.cs", 7, warnings);
+
+        Assert.Equal("! r Rename `Order.Totl` -> `Order.Total`", message.Subject);
+        Assert.Equal("Rename in 7 files.\nBehavior may change: warned framework-may-use, visible-outside-workspace.", message.Body);
+    }
+
+    [Fact]
+    public void AWarningAboutCodeOutsideTheWorkspaceAloneKeepsTheProvenPrefix()
+    {
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(WarningCodes.VisibleOutsideWorkspace));
+
+        Assert.Equal(". r Subject", message.Subject);
+        Assert.Equal("Behavior-preserving Rename in 1 file.\nCode outside the workspace may be affected: warned visible-outside-workspace.", message.Body);
+    }
+
+    [Fact]
+    public void AWarningAboutCodeOutsideTheWorkspaceIsNamedWithTheOptionThatTheResultReliesOn()
+    {
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(WarningCodes.VisibleOutsideWorkspace, WarningCodes.CallerInfoChanged));
+
+        Assert.Equal("Rename in 1 file.\nBehavior may change: relied on allowCallerInfoChanges; warned visible-outside-workspace.", message.Body);
+    }
+
+    [Fact]
+    public void AResultThatReliesOnAnOptionAndWarnsNamesBoth()
+    {
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(WarningCodes.EvaluationOrderChanged, WarningCodes.DynamicAccess));
+
+        Assert.Equal("Rename in 1 file.\nBehavior may change: relied on allowDynamicAccess, allowEvaluationOrderChanges; warned dynamic-access.", message.Body);
+    }
+
+    [Theory]
+    [InlineData(WarningCodes.CommentLost)]
+    [InlineData(WarningCodes.CommitFailed)]
+    [InlineData(WarningCodes.AccessibilityWidened)]
+    [InlineData(WarningCodes.TargetCreated)]
+    public void AWarningAboutSomethingElseKeepsTheProvenPrefix(string code)
+    {
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), NoOptions, "Order.cs", 1, Warnings(code));
+
+        Assert.Equal((". r Subject", "Behavior-preserving Rename in 1 file."), (message.Subject, message.Body));
+    }
+
+    [Fact]
+    public void EveryWarningCodeHasAKind()
+    {
+        var codes = typeof(WarningCodes).GetFields(BindingFlags.Public | BindingFlags.Static).Select(field => (string)field.GetRawConstantValue()!);
+
+        Assert.Equal(codes.Order(StringComparer.Ordinal), WarningKinds.All.Select(kind => kind.Code).Order(StringComparer.Ordinal));
+    }
+
+    static Warning[] Warnings(params string[] codes) => [.. codes.Select(code => new Warning(code, "Message", null))];
 }

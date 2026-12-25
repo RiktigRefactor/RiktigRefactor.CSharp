@@ -24,13 +24,6 @@ public static class RefactoringCommand
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
-    static readonly (string WarningCode, string Name)[] AllowOptionsByWarning =
-    [
-        (WarningCodes.EvaluationOrderChanged, "allowEvaluationOrderChanges"),
-        (WarningCodes.CallerInfoChanged, "allowCallerInfoChanges"),
-        (WarningCodes.DynamicAccess, "allowDynamicAccess"),
-    ];
-
     public static Task<int> RunAsync(
         CommonArguments arguments,
         RunnableRefactoring runnable,
@@ -115,7 +108,7 @@ public static class RefactoringCommand
             editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await runnable.Describe(document, text, cancellationToken).ConfigureAwait(false);
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
-            result = result with { Commit = CommitMessages.Build(description, prepared.TrailerOptions, relativeFile, editedFiles.Count, AllowOptionsReliedOn(result)) };
+            result = result with { Commit = CommitMessages.Build(description, prepared.TrailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
         }
 
         if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)
@@ -161,10 +154,6 @@ public static class RefactoringCommand
 
         return commitFailed ? ExitCommitFailed : ExitSuccess;
     }
-
-    /// <summary>The <c>allow…</c> options without which <paramref name="result"/> would be a refusal: each is reported as a warning where it was needed.</summary>
-    static IReadOnlyList<string> AllowOptionsReliedOn(RefactoringResult result)
-        => [.. AllowOptionsByWarning.Where(option => result.Warnings.Any(warning => warning.Code == option.WarningCode)).Select(option => option.Name)];
 
     /// <summary>Decides, before anything is applied, whether the edited files can be committed alone, and whether the commit would then compile what was checked.</summary>
     static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles, BuildInputs buildInputs)

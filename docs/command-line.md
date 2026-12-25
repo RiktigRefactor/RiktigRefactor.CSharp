@@ -16,7 +16,9 @@ Positions are 1-based, and columns count Unicode scalar values.
   Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `several-file-names`.
 - `--json` prints the result using the shared protocol, without the diff.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
-  The subject starts with `. r`, or with `! r` when the change relies on `--allow-caller-info-changes`, `--allow-evaluation-order-changes` or `--allow-dynamic-access`, which the body then names, and the `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
+  The subject starts with `. r`, or with `! r` when the change relies on an `--allow-…` option or a warning says that something may break, and the body then names the option or the warning.
+  Those warnings are `framework-may-use`, `dynamic-access` and `string-matches-old-name`; `visible-outside-workspace` alone keeps `. r`, and the body names it after saying that the change preserves behavior.
+  The `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
   The `Refactor:` trailer ends with the request's `options` as JSON, such as `Refactor: rename csharp src/Order.cs:12:17 {"newName":"Total"}`, as the specification's [Body and trailers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/commit-message-generation.md#body-and-trailers) says.
   The specification has subjects for the refactorings it lists; for Inline Variable, Remove Dead Assignment, Remove Unused Using and Introduce Guard Clause the subject is `{refactoring} in`Member``.
 - `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
