@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
@@ -15,8 +16,21 @@ public class InputErrorsTests
 
     [Fact]
     public async Task EveryRefactoringRefusesAProjectThatDoesNotCompile()
+        => await AssertEveryRefactoringRefusesAsync(TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = Program, ["Broken.cs"] = Broken }));
+
+    [Fact]
+    public async Task EveryRefactoringRefusesAProjectWhoseGeneratorIsMissing()
     {
-        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = Program, ["Broken.cs"] = Broken });
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = Program });
+        await AssertEveryRefactoringRefusesAsync(solution.AddAnalyzerReference(solution.ProjectIds[0], new UnresolvedAnalyzerReference("NotBuilt.dll")));
+    }
+
+    [Fact]
+    public async Task EveryRefactoringRefusesAProjectWhoseGeneratorThrows()
+        => await AssertEveryRefactoringRefusesAsync(GeneratorWorkspace.AddDocument(GeneratorWorkspace.ProjectWithGenerator("Throws.marker", string.Empty), "Program.cs", Program));
+
+    static async Task AssertEveryRefactoringRefusesAsync(Solution solution)
+    {
         var document = TestWorkspace.FindDocument(solution, "Program.cs");
         var refactorings = typeof(RefactoringResult).Assembly.GetTypes()
             .Where(type => type.Name.EndsWith("Refactoring", StringComparison.Ordinal))

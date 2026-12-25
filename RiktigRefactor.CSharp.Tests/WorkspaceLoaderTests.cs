@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -63,6 +64,32 @@ public class WorkspaceLoaderTests : IDisposable
         var exception = await Assert.ThrowsAsync<WorkspaceLoadException>(() => LoadAsync("""<ItemGroup><Compile Include="Generated.cs" /></ItemGroup>"""));
 
         Assert.Contains("Generated.cs", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AnSdkThatIsNotInstalledIsAReason()
+    {
+        await File.WriteAllTextAsync(PathOf("global.json"), """{ "sdk": { "version": "1.0.42", "rollForward": "disable" } }""", TestContext.Current.CancellationToken);
+
+        var exception = await Assert.ThrowsAsync<WorkspaceLoadException>(() => LoadAsync(string.Empty));
+
+        Assert.StartsWith("The .NET SDK to load `", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("Requested SDK version: 1.0.42", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("global.json", exception.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("   at ", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("""<ItemGroup><Analyzer Include="NotBuilt.dll" /></ItemGroup>""", true)]
+    public async Task AGeneratorThatIsNotBuiltIsFoundAmongThoseOfTheSdk(string projectContent, bool isMissing)
+    {
+        var solution = await LoadAsync(projectContent);
+
+        Assert.NotEmpty(solution.Projects.Single().AnalyzerReferences);
+        var problem = await MissingGeneratedCode.FindProblemAsync(solution.Projects, TestContext.Current.CancellationToken);
+        Assert.Equal(isMissing, problem?.Message.Contains("NotBuilt.dll", StringComparison.Ordinal) ?? false);
+        Assert.Equal(isMissing, problem is not null);
     }
 
     string PathOf(string name) => this._directory.Replace('\\', '/') + "/" + name;

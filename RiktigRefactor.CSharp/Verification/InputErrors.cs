@@ -6,7 +6,7 @@ using RiktigRefactor.CSharp.Protocol;
 namespace RiktigRefactor.CSharp.Verification;
 
 /// <summary>
-/// Refuses to refactor code whose meaning the tool can't know: code that does not compile, or whose packages are missing.
+/// Refuses to refactor code whose meaning the tool can't know: code that does not compile, or whose packages or generated code are missing.
 /// Every refactoring asks this before it does anything else, because what it reads from such code can be wrong in any way:
 /// a reference binds to nothing, or to another declaration than in the build, and the checks after the change can't tell the errors it adds.
 /// </summary>
@@ -22,6 +22,11 @@ public static class InputErrors
         if (MissingPackages.FindProblem(projects) is { } missing)
         {
             return RefactoringResult.Refuse(missing);
+        }
+
+        if (await MissingGeneratedCode.FindProblemAsync(projects, cancellationToken).ConfigureAwait(false) is { } notGenerated)
+        {
+            return RefactoringResult.Refuse(notGenerated);
         }
 
         foreach (var project in projects)

@@ -13,6 +13,14 @@ on:
     tags: ['v*.*.*']
   workflow_dispatch:
 
+# Publishing runs go one after the other, so that an older one can't move an npm tag back after a newer one.
+# All of them wait (`queue: max`); by default, a run that waits is canceled when another one comes to wait.
+# A run that publishes nothing waits for none.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag') && 'publish' || github.run_id }}
+  cancel-in-progress: false
+  queue: max
+
 permissions:
   contents: read
 
