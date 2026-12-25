@@ -2,6 +2,8 @@
 
 ## Remaining work
 
+- A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
+  Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
   1. **Simplify Constant Condition (M).** `if (true)` and `if (false)` count for reachability and definite assignment, so the result needs the compile check; keep braces around declarations; refuse a dropped only `yield`, a label with a `goto` from outside, and directives. Low risk.
   1. **Split Variable (M).** Writes `T newName = value;` with the old declared type; refuse captured variables, `ref`, `out` and `in` uses, address-of, and backward `goto`. Low risk. With the first, it completes the recipes that start with Unroll Loop.
