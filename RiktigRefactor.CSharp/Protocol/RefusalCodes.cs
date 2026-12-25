@@ -69,6 +69,7 @@ public static class RefusalCodes
     public const string BranchesEndDifferently = "branches-end-differently";
     public const string NotExclusive = "not-exclusive";
     public const string VariableMayChange = "variable-may-change";
+    public const string ValueMayReachOtherUses = "value-may-reach-other-uses";
     public const string VariableScope = "variable-scope";
     public const string GeneratedCode = "generated-code";
     public const string UnsupportedLayout = "unsupported-layout";

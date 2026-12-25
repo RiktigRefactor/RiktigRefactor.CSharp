@@ -45,6 +45,7 @@ jobs:
           - Rewriting
           - SimplifyConstantCondition
           - SplitAndCondition
+          - SplitVariable
           - UnrollLoop
           - Verification
     # ubuntu-latest, not ubuntu-slim: a directory that all tests use takes hours.

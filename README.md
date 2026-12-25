@@ -30,6 +30,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
+| [Split Variable](docs/split-variable.md) | 🟡 |
 | [Simplify Constant Condition](docs/simplify-constant-condition.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
@@ -69,6 +70,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
+  * [Split Variable](#split-variable)
   * [Simplify Constant Condition](#simplify-constant-condition)
   * [Extract Constant](#extract-constant)
   * [Extract Variable](#extract-variable)
@@ -367,6 +369,30 @@ foreach (var player in new[] { 1, 2 }) { Score(player); }
 ```
 
 See more details in [docs/unroll-loop.md](docs/unroll-loop.md).
+
+### Split Variable
+
+Split Variable gives one assignment of a local variable, and the reads that only it reaches, a new variable.
+
+#### Before
+
+```csharp
+var player = 1;
+Print(player);
+player = 2;
+Print(player);
+```
+
+#### After
+
+```csharp
+var player = 1;
+Print(player);
+var second = 2;
+Print(second);
+```
+
+See more details in [docs/split-variable.md](docs/split-variable.md).
 
 ### Simplify Constant Condition
 

@@ -81,6 +81,9 @@ public class CorpusTests
     public Task SimplifyConstantCondition() => CheckAsync(AttackedRefactoring.SimplifyConstantCondition);
 
     [Fact]
+    public Task SplitVariable() => CheckAsync(AttackedRefactoring.SplitVariable);
+
+    [Fact]
     public Task SplitAndCondition() => CheckAsync(AttackedRefactoring.SplitAndCondition);
 
     [Fact]

@@ -102,6 +102,12 @@ public static class CommitDescriptions
     public static async Task<CommitDescription> InlineFunctionAsync(Document document, SourceText text, CursorArguments arguments, CancellationToken cancellationToken)
         => new("inline-function", $"Inline Function `{Qualified(await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false))}`", arguments.At);
 
+    public static async Task<CommitDescription> SplitVariableAsync(Document document, SourceText text, SplitVariableArguments arguments, CancellationToken cancellationToken)
+    {
+        var variable = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);
+        return new("split-variable", $"Split Variable `{arguments.NewName}` from `{Qualified(NamedMemberAround(variable.ContainingSymbol, arguments.At))}.{variable.Name}`", arguments.At);
+    }
+
     /// <summary>For a command that the specification gives no subject: <c>{words} in `Member`</c>, or in the file when no member holds the cursor.</summary>
     public static Func<Document, SourceText, CursorArguments, CancellationToken, Task<CommitDescription>> InMember(string name, string words)
         => async (document, text, arguments, cancellationToken) =>

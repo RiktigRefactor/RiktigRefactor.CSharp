@@ -25,6 +25,7 @@ using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
 using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
+using RiktigRefactor.CSharp.SplitVariable;
 using RiktigRefactor.CSharp.UnrollLoop;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -53,6 +54,7 @@ public class ConditionalSourceFilesTests : IDisposable
         ["Return from Each Branch"] = (solution, document, position) => ReturnFromEachBranchRefactoring.ReturnAsync(solution, document, position, experimental: true),
         ["Simplify Constant Condition"] = (solution, document, position) => SimplifyConstantConditionRefactoring.SimplifyAsync(solution, document, position, experimental: true),
         ["Split And-Condition"] = (solution, document, position) => SplitAndConditionRefactoring.SplitAsync(solution, document, position, experimental: true),
+        ["Split Variable"] = (solution, document, position) => SplitVariableRefactoring.SplitAsync(solution, document, position, "second", experimental: true),
         ["Unroll Loop"] = (solution, document, position) => UnrollLoopRefactoring.UnrollAsync(solution, document, position, experimental: true),
     };
 
@@ -79,6 +81,7 @@ public class ConditionalSourceFilesTests : IDisposable
         { "Return from Each Branch", "static void Run(Order order, bool isOpen, int count)\n{\nPick(isOpen);\n} static int Pick(bool isOpen)\n{\nint result;\nif (isOpen)\n{\nresult = 1;\n}\nelse\n{\nresult = 2;\n}\nreturn |result;\n}" },
         { "Simplify Constant Condition", "static void Run(Order order, bool isOpen, int count)\n{\n|if (1 == 1) { Log(1); }\n}" },
         { "Split And-Condition", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen && count == 1) { Log(1); }\n}" },
+        { "Split Variable", "static void Run(Order order, bool isOpen, int count)\n{\n|count = 2;\nLog(count);\n}" },
         { "Unroll Loop", "static void Run(Order order, bool isOpen, int count)\n{\n|for (int i = 0; i < 2; i++)\n{\nLog(i);\n}\n}" },
     };
 
