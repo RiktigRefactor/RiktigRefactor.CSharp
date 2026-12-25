@@ -311,7 +311,7 @@ b6-attr_cmn_lambda_param sel: accepted
 b6-attr_cmn_localfn sel: refused, unsupported-attribute-or-modifier
 b6-cae_collinit sel: refused, caller-info
 b6-cae_comment_inside sel: refused, caller-info
-b6-cae_handler_hole sel: refused, caller-info
+b6-cae_handler_hole sel: accepted
 b6-cae_indexer_ctor sel: refused, caller-info
 b6-cae_lambda_arg sel: refused, caller-info
 b6-cae_receiver sel: refused, caller-info

@@ -87,17 +87,17 @@ public static class MethodWriter
         return $"private {(home.IsStatic ? "static " : string.Empty)}{(isReadOnly ? "readonly " : string.Empty)}{(home.IsUnsafe ? "unsafe " : string.Empty)}";
     }
 
-    /// <summary>Gives each line after the first the method body's indentation in place of the selection's, unless that would change a string that spans lines.</summary>
+    /// <summary>Gives each line after the first the method body's indentation in place of the selection's, except the lines that begin inside a string.</summary>
     static List<SelectionEdit> Reindent(SourceText text, ExtractionPlan plan, string selectedText, string bodyIndent)
     {
         var selectionIndent = ExtractedCodeText.IndentationAt(text, plan.Selection.Span.Start);
-        if (ExtractedCodeText.HasMultiLineLiteral(plan) || selectionIndent == bodyIndent)
+        if (selectionIndent == bodyIndent)
         {
             return [];
         }
 
         return [.. ExtractedCodeText.LineStartsAfterTheFirst(selectedText)
-            .Where(start => selectedText.AsSpan(start).StartsWith(selectionIndent, StringComparison.Ordinal))
+            .Where(start => selectedText.AsSpan(start).StartsWith(selectionIndent, StringComparison.Ordinal) && !ExtractedCodeText.IsInLiteral(plan, start))
             .Select(start => new SelectionEdit(start, selectionIndent.Length, bodyIndent))];
     }
 }

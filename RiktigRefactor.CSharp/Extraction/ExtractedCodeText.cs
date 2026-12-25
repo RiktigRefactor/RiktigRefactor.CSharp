@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
 namespace RiktigRefactor.CSharp.Extraction;
@@ -80,6 +81,15 @@ public static class ExtractedCodeText
         => plan.Selection.TopLevelNodes
             .SelectMany(node => node.DescendantTokens())
             .Any(token => token.Text.Contains('\n', StringComparison.Ordinal) && !token.IsKind(SyntaxKind.XmlTextLiteralNewLineToken));
+
+    /// <summary>Whether <paramref name="offset"/>, relative to the start of the selection, is inside a string, whose text is not the tool's to change.</summary>
+    public static bool IsInLiteral(ExtractionPlan plan, int offset)
+    {
+        var position = plan.Selection.Span.Start + offset;
+        var strings = plan.Selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf()).OfType<InterpolatedStringExpressionSyntax>().Select(text => text.Span);
+        return plan.Selection.TopLevelNodes.SelectMany(node => node.DescendantTokens()).Select(token => token.Span).Concat(strings)
+            .Any(span => span.Start < position && position < span.End);
+    }
 
     public static string NewLineAt(SourceText text, int position)
     {

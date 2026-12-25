@@ -36,6 +36,13 @@ public class StatementsExtractMethodCaseTests
     public Task KeywordNamedVariable()
         => ExtractMethodCase.InDirectory("statements/keyword-named-variable").RunAsync();
 
+    // The code gets the indentation of its new place, and the text of the strings stays as it is.
+    [Fact]
+    [Spec("C# spec §6.4.5.6 String literals")]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task MultiLineStringsInDeeperBlock()
+        => ExtractMethodCase.InDirectory("statements/multi-line-strings-in-deeper-block").RunAsync();
+
     // The value written in one iteration is read by the next, so it must be returned.
     [Fact]
     [Spec("C# spec §9.4 Definite assignment")]
