@@ -2,8 +2,26 @@
 
 ## Remaining work
 
-- Refuse when an analyzer or source generator fails to load (`AnalyzerFileReference.AnalyzerLoadFailed`): a rename applied without a `net11.0` generator and broke the program.
-  Today's build does the same where .NET 10 and 11 are both installed.
+- C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
+  1. **Simplify Constant Condition (M).** `if (true)` and `if (false)` count for reachability and definite assignment, so the result needs the compile check; keep braces around declarations; refuse a dropped only `yield`, a label with a `goto` from outside, and directives. Low risk.
+  1. **Split Variable (M).** Writes `T newName = value;` with the old declared type; refuse captured variables, `ref`, `out` and `in` uses, address-of, and backward `goto`. Low risk. With the first, it completes the recipes that start with Unroll Loop.
+  1. **Introduce Guard Clause, the other forms (M).** An `if` followed by `return`, `throw`, `break` or `continue`, and removing an `else` after a jump. Watch the scopes of pattern and `out` variables, and `break` in a `switch`. Low risk.
+  1. **Inline Function: statements before the `return` (L).** Keep each argument's declared type; scopes, clashes and definite assignment of the body's locals; refuse `using` declarations, lambdas and labels. High risk.
+  1. **Inline Function: `newLocalNames` (S) and `inlineAll` (M).** Need the one before. `inlineAll` must find every call, as Replace Parameter with Value does, and refuse method groups, attributes, and use from other projects that it can't edit. Medium risk.
+  1. **Extract Variable: `additionalOccurrences` and `allowFewerEvaluations` (M).** Later occurrences in the block, with the same type and conversions; without the option only for values that can't change. Medium risk.
+  1. **Extract Constant: arrays and dictionaries that are only read (M).** A `static readonly` field, not a `const`, so the order of static initializers and the time that the type is initialized matter, and the shared object must not escape. High risk.
+  1. **`--apply` puts back what it wrote when a write fails (S)**, and refuses a file that changed since it was read. Low risk; do it before batch.
+  1. **Batch, and the MCP `batch` tool (L).** Loads the solution once, applies each action to the result of the ones before, and maps locations through the edits; renames are checked together. Compiling after each action is slow. Includes `--best-effort`, one commit message with a trailer for each action, and `commit-unsupported-for-batch`. Medium risk.
+  1. **`--workspace` left out (S)**: the only solution or project of the current directory; a mistake in the request when there are several. Low risk.
+  1. **Selection markers in files (S)** for the command line, with labels for further locations. Low risk.
+  1. **Rename: an option for each kind of dynamic access (S)**, such as `dynamic` and reflection, under `--allow-dynamic-access`. Low risk.
+  1. **Chain Exclusive Ifs: `allowCustomEquality` (S)**, for a type with its own `==`. Low risk, as it warns.
+  1. **Extract Generator (L)**: `foreach (var x in F()) yield return x;`. An iterator starts late and can't have `ref` parameters, `Dispose` must reach the new one, and changed locals can't be returned, so few selections qualify. High risk; the readme says N/A, so decide first.
+
+  Waiting until Python has merged them, as they are still being attacked:
+  - `--all` in Extract Variable and Extract Constant (M, Python #68; after `additionalOccurrences`), and in Extract IIFE (M, Python #69; after #68).
+  - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71; after Simplify Constant Condition).
+  - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   It also refuses in most test projects, because the build files of xunit 2 import `$(_Xunit_ImportPropsFile)`, which nothing defines.
@@ -27,9 +45,6 @@
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
 - Convert Static Method to Instance Method: after Make Method Static, five of six round trips gave other text (`this.`, class names, a method moved to the end of the class), without a change of behavior.
 - `riktig-cs` cannot load Serilog from `test/Serilog.Tests/Serilog.Tests.csproj` ("Project does not contain 'Compile' target"), though `dotnet test` works there.
-- When the SDK that `global.json` asks for is not installed, say so, instead of "Internal error" and "This is a bug in riktig-cs".
-- `riktig-cs mcp` has no `batch` tool, as there is no batch mode.
-  The command line does not read selection markers from files, so a request needs a `location`.
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
   The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
@@ -61,4 +76,4 @@
   Load a solution with the MSBuild of the repo's SDK, which `MSBuildLocator` finds; test first that this works in a single file, and fall back to `dotnet msbuild` for sources, references and defines if not.
 - Decide whether the other refactorings should accept an attribute that the workspace declares, as Extract Method does.
   Make Method Static, Convert Static Method to Instance Method, Reorder Parameters, Extract Object from Arguments, Replace Parameter with Value and Replace Duplicate Method with Call refuse one on the method or a parameter, though they accept one of a library with `framework-may-use`; Move Static Member refuses one that is given the member's `nameof`.
-- Refuse cleanly when the repo uses a language version the bundled analyzer cannot parse, and when the repo's build tool is missing but needed.
+- Refuse cleanly when the repo uses a language version the bundled analyzer cannot parse.
