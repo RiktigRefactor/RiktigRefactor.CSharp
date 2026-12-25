@@ -40,6 +40,7 @@ public class McpServerTests : IDisposable
         string[] expected = [.. RefactoringCatalog.All.Select(definition => definition.ToolName), "explain_refusal", "list_refactorings"];
         Assert.Equal(expected, tools.Keys);
         var unroll = tools["unroll_loop"];
+        Assert.Contains("may run part of the workspace's MSBuild build", unroll.GetProperty("description").GetString(), StringComparison.Ordinal);
         Assert.StartsWith("Experimental, needs options.experimental: true.", unroll.GetProperty("description").GetString());
         var location = unroll.GetProperty("inputSchema").GetProperty("properties").GetProperty("location");
         Assert.False(location.GetProperty("additionalProperties").GetBoolean());

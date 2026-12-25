@@ -752,6 +752,7 @@ Or, for clients that take JSON:
 
 It has a tool for each refactoring, such as `extract_method`, and `explain_refusal` and `list_refactorings`.
 A call writes nothing unless it has `apply: true`.
+But every call that loads the workspace, also a preview, may run part of its MSBuild build, which runs code that the repository and its packages choose, so use it only where you would build.
 There is no `batch` tool, as the tool has no batch mode yet.
 
 ## Reporting issues

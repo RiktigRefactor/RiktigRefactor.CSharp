@@ -68,6 +68,7 @@ public static class McpTools
             Location: {definition.LocationMustCover}
             Preconditions: {definition.Preconditions}
             Common refusals: {string.Join(", ", definition.CommonRefusals)}.
+            Every call, also a preview, may run part of the workspace's MSBuild build, which runs code that the workspace and its packages choose: call it only for a workspace you would build.
             """;
     }
 
