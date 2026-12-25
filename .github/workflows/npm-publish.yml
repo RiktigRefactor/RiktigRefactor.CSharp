@@ -27,6 +27,7 @@ permissions:
 jobs:
   npm:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       PUBLISH: ${{ github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' }}
     permissions:
