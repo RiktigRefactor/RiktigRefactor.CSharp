@@ -70,6 +70,10 @@ Often the project does build, and the tool sees less than the build does:
   This is refused even when the code compiles without them, because a call could then bind to something else.
 - A source generator, or another program that writes source files, is not built, or has not run: run `dotnet build`.
   A source file that is not there yet is reported as an error, with exit code 2.
+- A source generator does not load, or fails, in the tool: it is refused even when the code compiles without what it generates, because that could use what the change renames or moves.
+  An analyzer that does not load makes no difference.
+  The compiler of the build runs on the .NET of its SDK, and `riktig-cs` on the oldest .NET that it supports and finds, 10 or later.
+  For a generator that needs a newer one, install that and set the environment variable `DOTNET_ROLL_FORWARD=LatestMajor`.
 
 When the .NET SDK is missing, or the one that `global.json` asks for, the tool says which, with exit code 2.
 

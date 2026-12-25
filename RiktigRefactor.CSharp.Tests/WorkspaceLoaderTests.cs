@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -76,6 +77,19 @@ public class WorkspaceLoaderTests : IDisposable
         Assert.Contains("Requested SDK version: 1.0.42", exception.Message, StringComparison.Ordinal);
         Assert.Contains("global.json", exception.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("   at ", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("""<ItemGroup><Analyzer Include="NotBuilt.dll" /></ItemGroup>""", true)]
+    public async Task AGeneratorThatIsNotBuiltIsFoundAmongThoseOfTheSdk(string projectContent, bool isMissing)
+    {
+        var solution = await LoadAsync(projectContent);
+
+        Assert.NotEmpty(solution.Projects.Single().AnalyzerReferences);
+        var problem = await MissingGeneratedCode.FindProblemAsync(solution.Projects, TestContext.Current.CancellationToken);
+        Assert.Equal(isMissing, problem?.Message.Contains("NotBuilt.dll", StringComparison.Ordinal) ?? false);
+        Assert.Equal(isMissing, problem is not null);
     }
 
     string PathOf(string name) => this._directory.Replace('\\', '/') + "/" + name;
