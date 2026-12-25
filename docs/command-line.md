@@ -74,6 +74,7 @@ Often the project does build, and the tool sees less than the build does:
   An analyzer that does not load makes no difference.
   The compiler of the build runs on the .NET of its SDK, and `riktig-cs` on the oldest .NET that it supports and finds, 10 or later.
   For a generator that needs a newer one, install that and set the environment variable `DOTNET_ROLL_FORWARD=LatestMajor`.
+  The MCP server goes on with the generator that it loaded first, so restart it after building a generator again; until then it refuses.
 
 When the .NET SDK is missing, or the one that `global.json` asks for, the tool says which, with exit code 2.
 

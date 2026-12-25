@@ -59,6 +59,41 @@ public class MissingGeneratedCodeTests : IDisposable
     public async Task AGeneratorThatLoadsIsNoReason()
         => Assert.Empty(await ReasonsWithAsync(new AnalyzerFileReference(Compile(Generator), new Loader())));
 
+    [Fact]
+    public async Task AGeneratorForANewerCompilerIsAReasonToUpdateTheTool()
+    {
+        var newerCompiler = CSharpCompilation.Create(
+            "Microsoft.CodeAnalysis",
+            [CSharpSyntaxTree.ParseText("""
+                [assembly: System.Reflection.AssemblyVersion("99.0.0.0")]
+                namespace Microsoft.CodeAnalysis;
+                public class GeneratorAttribute : System.Attribute { }
+                public class IncrementalGeneratorInitializationContext { }
+                public interface IIncrementalGenerator { void Initialize(IncrementalGeneratorInitializationContext context); }
+                """, cancellationToken: TestContext.Current.CancellationToken)],
+            ProgramRunner.References,
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+
+        var reason = Assert.Single(await ReasonsWithAsync(new AnalyzerFileReference(Compile(Generator, newerCompiler.ToMetadataReference()), new Loader())));
+
+        Assert.Contains("needs version 99.0.0.0 of the compiler", reason.Message, StringComparison.Ordinal);
+        Assert.StartsWith("Update the tool", reason.Suggestion, StringComparison.Ordinal);
+        Assert.DoesNotContain("DOTNET_ROLL_FORWARD", reason.Suggestion, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AGeneratorThatWasBuiltAgainAfterItWasLoadedIsAReasonToRestart()
+    {
+        var path = Compile(Generator);
+        var loaded = Assembly.Load(await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken));
+        Compile(Generator.Replace("{ }", "{ context.ToString(); }", StringComparison.Ordinal));
+
+        var reason = Assert.Single(await ReasonsWithAsync(new AnalyzerFileReference(path, new KeepingLoader(loaded))));
+
+        Assert.Contains("`Extension.dll`", reason.Message, StringComparison.Ordinal);
+        Assert.Contains("Restart", reason.Suggestion, StringComparison.Ordinal);
+    }
+
     // Only the build uses what an analyzer reports.
     [Fact]
     public async Task AnAnalyzerThatDoesNotLoadIsNoReason()
@@ -99,6 +134,7 @@ public class MissingGeneratedCodeTests : IDisposable
         Assert.Equal(RefusalCodes.InputHasErrors, reason.Code);
         Assert.Contains(nameof(FailingSourceGenerator), reason.Message, StringComparison.Ordinal);
         Assert.Contains(why, reason.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("DOTNET_ROLL_FORWARD", reason.Suggestion, StringComparison.Ordinal);
     }
 
     // The same projects matter as for a compile error.
@@ -132,13 +168,13 @@ public class MissingGeneratedCodeTests : IDisposable
         return result.Reasons;
     }
 
-    string Compile(string extension)
+    string Compile(string extension, MetadataReference? compiler = null)
     {
         var path = Path.Combine(this._directory, "Extension.dll");
         var compilation = CSharpCompilation.Create(
             "Extension",
             [CSharpSyntaxTree.ParseText(extension, cancellationToken: TestContext.Current.CancellationToken)],
-            [.. ProgramRunner.References, MetadataReference.CreateFromFile(typeof(IIncrementalGenerator).Assembly.Location)],
+            [.. ProgramRunner.References, compiler ?? MetadataReference.CreateFromFile(typeof(IIncrementalGenerator).Assembly.Location)],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var emitted = compilation.Emit(path, cancellationToken: TestContext.Current.CancellationToken);
         Assert.True(emitted.Success, string.Join("\n", emitted.Diagnostics));
@@ -152,6 +188,11 @@ public class MissingGeneratedCodeTests : IDisposable
         }
 
         public virtual Assembly LoadFromPath(string fullPath) => Assembly.Load(File.ReadAllBytes(fullPath));
+    }
+
+    class KeepingLoader(Assembly loaded) : Loader
+    {
+        public override Assembly LoadFromPath(string fullPath) => loaded;
     }
 
     class FailingLoader : Loader
