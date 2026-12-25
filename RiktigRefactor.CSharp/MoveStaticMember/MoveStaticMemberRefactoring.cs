@@ -78,6 +78,7 @@ public static class MoveStaticMemberRefactoring
         if (result.Status == RefactoringStatus.Success)
         {
             return (result with { Warnings = [.. plan.Warnings, .. result.Warnings] })
+                .WithWarnings(FrameworkUse.FindWarnings(plan.Member))
                 .WithWarnings(OutsideVisibility.FindWarnings([plan.Member], "where its uses are not updated, and would no longer find it in the type it was in"));
         }
 

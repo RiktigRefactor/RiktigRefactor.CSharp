@@ -134,6 +134,7 @@ public static class RenameRefactoring
         var warnings = await StringsMatchingName.FindAsync(solution, oldName, $"A string equals the old name `{oldName}`. If it's used for reflection or serialization, it wasn't updated.", cancellationToken).ConfigureAwait(false);
         return new RefactoringResult(RefactoringStatus.Success, edits, warnings, []) { NewSolution = newSolution }
             .WithWarnings(dynamicAccesses)
+            .WithWarnings(renamedSymbols.Keys.SelectMany(symbol => FrameworkUse.FindWarnings(symbol, newName: unescapedNewName)))
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
     }
 

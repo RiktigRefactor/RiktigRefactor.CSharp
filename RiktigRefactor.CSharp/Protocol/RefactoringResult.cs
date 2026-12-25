@@ -34,9 +34,9 @@ public record RefactoringResult(
         };
     }
 
-    /// <summary>Returns a copy with more warnings, or the same result if it is a refusal.</summary>
+    /// <summary>Returns a copy with more warnings, or the same result if it is a refusal. A declaration that every target framework compiles gives each warning once.</summary>
     public RefactoringResult WithWarnings(IEnumerable<Warning> warnings)
-        => Status == RefactoringStatus.Success ? this with { Warnings = [.. Warnings, .. warnings] } : this;
+        => Status == RefactoringStatus.Success ? this with { Warnings = [.. Warnings.Concat(warnings).Distinct()] } : this;
 
     public static RefactoringResult Refuse(RefusalReason reason)
         => new(RefactoringStatus.Refused, [], [], [reason]);

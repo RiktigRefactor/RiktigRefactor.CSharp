@@ -79,6 +79,7 @@ public class EveryTargetFrameworkTests
         var result = await RefactorAsync(refactoring, TwoTargetFrameworks(Library, App));
 
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
+        Assert.Single(result.Warnings, warning => warning.Code == WarningCodes.VisibleOutsideWorkspace);
         var libraries = await TextsAsync(result.NewSolution!, "Order.cs");
         var apps = await TextsAsync(result.NewSolution!, "Program.cs");
         Assert.Contains(inLibrary, libraries[0], StringComparison.Ordinal);

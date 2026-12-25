@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Rename;
 using RiktigRefactor.CSharp.ReorderParameters;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -17,6 +18,11 @@ public class FrameworkWarningTests
             {
                 public TestAttribute(params string[] data) { }
             }
+        }
+
+        namespace Godot
+        {
+            public class Node { }
         }
         """;
 
@@ -37,6 +43,16 @@ public class FrameworkWarningTests
         class Target
         {
         }
+
+        class Player : Godot.Node
+        {
+            [Framework.Test]
+            public static int Lives => 3;
+
+            public int Speed;
+
+            void Update() { }
+        }
         """;
 
     [Fact]
@@ -54,6 +70,19 @@ public class FrameworkWarningTests
     [Fact]
     public Task MakeStaticWarnsAboutANameThatAFrameworkLooksUp()
         => AssertWarnsAsync((solution, document) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, At("Configure("), experimental: true), "a method named `Configure`");
+
+    [Fact]
+    public Task MoveWarnsAboutAnAttributeOfAFramework()
+        => AssertWarnsAsync((solution, document) => MoveStaticMemberRefactoring.MoveAsync(solution, document, At("Lives =>"), "Target"), "`[TestAttribute]`");
+
+    [Theory]
+    [InlineData("Total(", "Sum", "`[TestAttribute]`")]
+    [InlineData("Total(", "Configure", "a method named `Configure`")]
+    [InlineData("Configure(", "SetUp", "a method named `Configure`")]
+    [InlineData("Update(", "Refresh", "`Player` derives from `Node`")]
+    [InlineData("Speed;", "Pace", "`Player` derives from `Node`")]
+    public Task RenameWarns(string name, string newName, string expected)
+        => AssertWarnsAsync((solution, document) => RenameRefactoring.RenameAsync(solution, document, At(name), newName), expected);
 
     static int At(string code) => Source.IndexOf(code, StringComparison.Ordinal);
 
