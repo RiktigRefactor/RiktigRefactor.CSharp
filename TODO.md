@@ -15,10 +15,13 @@
   - Rename's check of names in generated code, and those of Replace Duplicate Method with Call;
   - in Move Static Member, the checks of preprocessor directives and disabled text, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, or gets a file outside its directory.
 
+  Record the lists again with the *Mutations* workflow: the files of `Analysis` changed after they were recorded, and `SdkSymbols` is new.
+
   `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over the other experimental refactorings, until a pass finds nothing: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
   The independent testers of 2026-12-24 attacked Extract Variable, Inline Variable and Inline Function, and each found ways to change behavior; Introduce Guard Clause, Replace Parameter with Value, Extract Object from Arguments and Replace Duplicate Method with Call had only the pass whose author saw the source.
   They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`.
+- Run the fuzz tests (`ExtractMethodFuzzTests` and `IfStatementFuzzTests`, and the shared harness in RiktigRefactor.FuzzTesting) again after the fixes of 2026-12-24.
 - `riktig-cs mcp` has no `batch` tool, as there is no batch mode.
   The command line does not read selection markers from files, so a request needs a `location`.
 - Extract Variable: accept `additionalOccurrences` (`--also`), as the specification says.
