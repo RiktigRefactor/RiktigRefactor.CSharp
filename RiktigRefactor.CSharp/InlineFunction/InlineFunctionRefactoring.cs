@@ -99,7 +99,9 @@ public static class InlineFunctionRefactoring
         }
 
         var tree = root.SyntaxTree;
-        var calleeName = call.Expression.Span;
+
+        // The names of the arguments go with the call: the new variables have the names of the parameters.
+        TextSpan[] removed = [call.Expression.Span, .. call.ArgumentList.Arguments.Select(argument => argument.NameColon).OfType<NameColonSyntax>().Select(name => name.Span)];
         var configurationProblem = ConfigurationDependentCode.FindInMember(call)
             ?? ConfigurationDependentCode.FindInMember(declaration)
             ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, "the inlined body might convert differently there", cancellationToken).ConfigureAwait(false);
@@ -108,7 +110,7 @@ public static class InlineFunctionRefactoring
             return RefactoringResult.Refuse(configurationProblem);
         }
 
-        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && calleeName.Contains(name.Identifier.Span), RefusalCodesForErrors, allowCallerInfoChanges, new InlinedCallVerifier(model, call, method, calleeModel, returned).Checks, cancellationToken).ConfigureAwait(false);
+        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && removed.Any(span => span.Contains(name.Identifier.Span)), RefusalCodesForErrors, allowCallerInfoChanges, new InlinedCallVerifier(model, call, method, calleeModel, returned).Checks, cancellationToken).ConfigureAwait(false);
     }
 
     static InvocationExpressionSyntax? FindCall(SyntaxNode root, int position)
