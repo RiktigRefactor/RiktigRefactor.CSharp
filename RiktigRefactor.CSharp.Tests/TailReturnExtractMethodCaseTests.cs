@@ -280,12 +280,10 @@ public class TailReturnExtractMethodCaseTests
             .ExpectRefusal("unsupported-construct")
             .RunAsync();
 
-    // A `using` declaration in the selection is refused wherever the selection ends.
+    // The new function disposes the resource where it returns, which is where the function around it did.
     [Fact]
     [Spec("C# spec §13.10.5 The return statement")]
     [Spec("C# spec §13.14 The using statement")]
-    public Task TailReturnWithUsingDeclaration()
-        => ExtractMethodCase.InDirectory("refuse/tail-return-with-using-declaration")
-            .ExpectRefusal("disposal-would-move")
-            .RunAsync();
+    public Task UsingDeclaration()
+        => ExtractMethodCase.InDirectory("tail-return/using-declaration").RunAsync();
 }

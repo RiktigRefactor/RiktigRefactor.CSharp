@@ -16,7 +16,7 @@ public static class ExtractedCodeText
     /// <summary>The type the function returns for statements: what the function around them returns when their own <c>return</c> returns from it, or else nothing, the one returned variable's type, or a tuple of them.</summary>
     public static ITypeSymbol? ReturnedType(Compilation compilation, ExtractionPlan plan) => plan.VariablesReturned switch
     {
-        [] when plan.TailReturn is { } tailReturn => tailReturn.ValueType,
+        [] when plan.ReturnOfFunction is { } returnOfFunction => returnOfFunction.ValueType,
         [] => null,
         [var single] => plan.ReturnedTypeOf(single),
         var several => compilation.CreateTupleTypeSymbol(
@@ -36,11 +36,25 @@ public static class ExtractedCodeText
 
         return plan.VariablesReturned switch
         {
-            [] when plan.TailReturn is { ValueType: not null } => "return ",
+            [] when plan.ReturnOfFunction is { ValueType: not null } => "return ",
             [] => string.Empty,
             [var single] => $"{Target(single)} = ",
             var several => $"({string.Join(", ", several.Select(Target))}) = ",
         };
+    }
+
+    /// <summary>What is written after the call and its semicolon: a <c>return;</c> where the function around the selection would go on otherwise.</summary>
+    public static string AfterCall(SourceText text, ExtractionPlan plan)
+    {
+        if (plan.ReturnOfFunction is not { NeedsReturnAfterCall: true })
+        {
+            return string.Empty;
+        }
+
+        var position = plan.Selection.Span.Start;
+        var line = text.Lines.GetLineFromPosition(position);
+        var startsItsLine = string.IsNullOrWhiteSpace(text.ToString(TextSpan.FromBounds(line.Start, position)));
+        return startsItsLine ? $"{NewLineAt(text, position)}{IndentationAt(text, position)}return;" : " return;";
     }
 
     public static string? ReturnStatement(ExtractionPlan plan) => plan.VariablesReturned switch

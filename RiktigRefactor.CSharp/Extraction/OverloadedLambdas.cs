@@ -61,7 +61,7 @@ public static class OverloadedLambdas
 
         var selection = plan.Selection;
         var becomesStatementExpression = selection.Expression is { } expression && lambda.ExpressionBody == expression && !IsStatementExpression(expression);
-        var endBecomesReachable = !selection.IsExpression && plan.TailReturn is null && model.AnalyzeControlFlow(selection.Statements[0], selection.Statements[^1]) is { Succeeded: true, EndPointIsReachable: false };
+        var endBecomesReachable = !selection.IsExpression && plan.ReturnOfFunction is null && model.AnalyzeControlFlow(selection.Statements[0], selection.Statements[^1]) is { Succeeded: true, EndPointIsReachable: false };
         return becomesStatementExpression || endBecomesReachable ? lambda : null;
     }
 

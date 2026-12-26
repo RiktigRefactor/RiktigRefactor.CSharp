@@ -26,7 +26,33 @@ It is [Extract Non-capturing Lambda / IIFE](extract-iife.md) with a name and a n
 Variables from outside become parameters, in the order the selection first uses them.
 Variables the statements assign and the code after them reads, or declare and the code after them uses, are returned in a tuple and assigned at the call.
 It never uses `ref` or `out` parameters.
-Statements that end the function around them may contain its `return`, as in Extract Non-capturing Lambda / IIFE: the method returns what that function returns, and the call is written `return Subtotal(price, qty);`, or without `return` where the function returns no value.
+Statements may contain the `return` of the function around them when no path goes on after them, wherever they are, as in [Extract Non-capturing Lambda / IIFE](extract-iife.md): the method returns what that function returns, and the call is written `return Subtotal(price, qty);`, or `Send(order); return;` where the function returns no value.
+So a branch of a long method can become a method of its own:
+
+```csharp
+// Before
+if (first >= 4 || second >= 4)
+{
+    var lead = first - second;
+    if (lead >= 2)
+    {
+        return "Win";
+    }
+
+    return "Advantage";
+}
+
+return $"{first}-{second}";
+
+// After
+if (first >= 4 || second >= 4)
+{
+    return Endgame(first, second);
+}
+
+return $"{first}-{second}";
+```
+
 A nullable reference that is not null where the method returns it, such as a `var` local or an expression of `var` locals, is returned as not nullable, so the code after the call still knows it is not null and gets no warning.
 A compiler warning that the change still adds, such as for a nullable value type that is not null, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.
 
