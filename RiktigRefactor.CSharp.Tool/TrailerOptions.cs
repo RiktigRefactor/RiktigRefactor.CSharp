@@ -18,6 +18,7 @@ public static class TrailerOptions
             int number => number.ToString(CultureInfo.InvariantCulture),
             string text => Text(text),
             Position position => Object([("line", position.Line), ("column", position.Column)]),
+            IReadOnlyDictionary<string, string> names => Object(names.Select(name => (name.Key, (object?)name.Value))),
             RequestedLocation location => Object([("file", location.File), ("start", location.Start), ("end", location.End), ("selectionPattern", location.SelectionPattern)]),
             IEnumerable<object> items => $"[{string.Join(',', items.Select(Value))}]",
             _ => throw new ArgumentException($"An option can't be a {value.GetType().Name}."),

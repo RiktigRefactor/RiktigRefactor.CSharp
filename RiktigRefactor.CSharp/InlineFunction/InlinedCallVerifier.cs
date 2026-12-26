@@ -10,10 +10,11 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.InlineFunction;
 
 /// <summary>
-/// Compares a program with one where a call is replaced by what the method returns:
-/// the compiler must choose what it chose before for all code, where the call stands for the returned expression, and the calls in that expression must receive the same caller information.
+/// Compares a program with one where a call is replaced by the body of the method:
+/// the compiler must choose what it chose before for all code, where the call stands for the statements and the returned expression, and the calls in them must receive the same caller information.
 /// </summary>
-public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax call, IMethodSymbol method, SemanticModel calleeModel, ExpressionSyntax returned)
+/// <param name="statement">The statement that holds the call, which the statements of the method come before.</param>
+public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax call, StatementSyntax statement, InlinedMethod method, InlinedNames names)
 {
     public FurtherChecks Checks => RewriteAndVerify.NoFurtherChecks with
     {
@@ -21,59 +22,112 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
         FindCallerInfoChangesInCopiesAsync = FindCallerInfoChangesAsync,
     };
 
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
+    static ISymbol? ReferencedVariable(IOperation operation) => operation switch
+    {
+        ILocalReferenceOperation local => local.Local,
+        IParameterReferenceOperation parameter => parameter.Parameter,
+        _ => null,
+    };
 
-    /// <summary>The arguments become the values of new variables, which are checked by their types: a declaration converts its value as the call converted the argument.</summary>
+    static (DocumentId? Document, int Start) PlaceOf(Solution solution, ISymbol variable)
+        => variable.Locations is [{ SourceTree: { } tree } location, ..] ? (solution.GetDocumentId(tree), location.SourceSpan.Start) : (null, 0);
+
+    /// <summary>
+    /// The arguments become the values of new variables, which are checked by their types: a declaration converts its value as the call converted the argument.
+    /// The method stays, so its own body has the same variables before and after; a variable is described alike there and in the copy.
+    /// </summary>
     Task<RefusalReason?> FindOtherChoiceAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
     {
-        var inlined = WrittenOperations.Of(calleeModel, returned, cancellationToken);
-        var callOperation = model.GetOperation(call, cancellationToken);
-        var newVariables = method.Parameters.Select(parameter => rewrite.FindDeclaration(InlineFunctionRefactoring.AnchorFor(parameter))!.Value.Start).ToList();
-
-        // The method stays, so its own body has the same parameters before and after.
-        var newMethod = rewrite.MapOld(rewrite.OldSolution.GetDocumentId(returned.SyntaxTree)!, method.Locations[0].SourceSpan.Start);
-
-        string? DescribeOld(IOperation operation)
-            => operation is IParameterReferenceOperation parameter && SymbolEqualityComparer.Default.Equals(parameter.Parameter.ContainingSymbol.OriginalDefinition, method.OriginalDefinition)
-                ? $"inlined parameter {parameter.Parameter.Ordinal}"
-                : null;
-
-        string? DescribeNew(IOperation operation) => operation switch
+        var methodDocument = rewrite.OldSolution.GetDocumentId(method.Declaration.SyntaxTree)!;
+        var callerDocument = rewrite.OldSolution.GetDocumentId(call.SyntaxTree)!;
+        var oldNames = new Dictionary<(DocumentId?, int), string>();
+        var newNames = new Dictionary<(DocumentId?, int), string>();
+        var newParameters = new HashSet<(DocumentId?, int)>();
+        foreach (var variable in names.Variables)
         {
-            IParameterReferenceOperation { Parameter: { } parameter } when parameter.ContainingSymbol.Locations[0] is { SourceTree: { } tree } location && newMethod == (rewrite.NewSolution.GetDocumentId(tree)!, location.SourceSpan.Start) => $"inlined parameter {parameter.Ordinal}",
-            ILocalReferenceOperation { Local: { } local } when newVariables.IndexOf(local.Locations[0].SourceSpan.Start) is >= 0 and var index && IsInCallersTree(rewrite, local) => $"inlined parameter {index}",
-            _ => null,
-        };
+            var start = variable.Locations[0].SourceSpan.Start;
+            var description = $"inlined variable {start}";
+            oldNames[(methodDocument, start)] = description;
+            AddNew(rewrite.MapOld(methodDocument, start), description);
+            var copy = rewrite.FindDeclaration(InlinedNames.AnchorFor(variable));
+            AddNew(copy, description);
+            if (copy is var (document, newStart) && SymbolEqualityComparer.Default.Equals(variable.ContainingSymbol, method.Symbol) && variable is IParameterSymbol)
+            {
+                newParameters.Add((document, newStart));
+            }
 
-        IEnumerable<IOperation> WithReturnedExpression(IOperation operation)
-            => operation.ChildOperations.Select(child => child == callOperation ? inlined! : child);
+            if (names.UsedAsTheyAre.TryGetValue(variable, out var original))
+            {
+                oldNames[(callerDocument, original.Locations[0].SourceSpan.Start)] = description;
+                AddNew(rewrite.MapOld(callerDocument, original.Locations[0].SourceSpan.Start), description);
+            }
+        }
+
+        void AddNew((DocumentId Document, int Start)? place, string description)
+        {
+            if (place is var (document, start))
+            {
+                newNames[(document, start)] = description;
+            }
+        }
+
+        var returned = WrittenOperations.Of(method.Model, method.Returned, cancellationToken)!;
+        var statements = method.Statements.Select(inlined => method.Model.GetOperation(inlined, cancellationToken)!).ToList();
+        var callOperation = model.GetOperation(call, cancellationToken);
+        var statementOperation = model.GetOperation(statement, cancellationToken);
+
+        IEnumerable<IOperation> WithMethod(IOperation operation)
+            => operation.ChildOperations.SelectMany(child =>
+                child == callOperation ? [returned]
+                : child == statementOperation && operation is IBlockOperation ? [.. statements, child]
+                : (IEnumerable<IOperation>)[child]);
 
         IEnumerable<IOperation> WithoutNewVariables(IOperation operation)
-            => operation.ChildOperations.Where(child => child is not IVariableDeclarationGroupOperation { Declarations: [{ Declarators: [{ Symbol: { } variable }] }] } || !newVariables.Contains(variable.Locations[0].SourceSpan.Start) || !IsInCallersTree(rewrite, variable));
+            => operation.ChildOperations.Where(child => !IsNewParameter(child)).Select(child => IsAddedDiscard(rewrite, child) ? ((ISimpleAssignmentOperation)child).Value : child);
+
+        bool IsNewParameter(IOperation operation)
+            => operation is IVariableDeclarationGroupOperation { Declarations: [{ Declarators: [{ Symbol: { } variable }] }] } && newParameters.Contains(PlaceOf(rewrite.NewSolution, variable));
 
         return OperationVerifier.FindChangeAsync(
             rewrite.OldSolution,
             rewrite.NewSolution,
             rewrite.MapOld,
-            new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, DescribeOld, compareStrings: false, compareOtherConstants: false),
-            new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), DescribeNew, compareStrings: false, compareOtherConstants: false),
-            root => OperationDescriber.Flatten(root, WithReturnedExpression),
+            new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, operation => ReferencedVariable(operation) is { } variable ? oldNames.GetValueOrDefault(PlaceOf(rewrite.OldSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
+            new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), operation => ReferencedVariable(operation) is { } variable ? newNames.GetValueOrDefault(PlaceOf(rewrite.NewSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
+            root => OperationDescriber.Flatten(root, WithMethod),
             root => OperationDescriber.Flatten(root, WithoutNewVariables),
             cancellationToken);
     }
 
-    bool IsInCallersTree(RewrittenSolution rewrite, ILocalSymbol variable)
-        => rewrite.NewSolution.GetDocumentId(variable.Locations[0].SourceTree) == rewrite.OldSolution.GetDocumentId(call.SyntaxTree);
+    /// <summary>A call whose value nothing uses can become an expression that needs a `_ =` to be a statement.</summary>
+    bool IsAddedDiscard(RewrittenSolution rewrite, IOperation operation)
+        => operation is ISimpleAssignmentOperation { Target: IDiscardOperation, Syntax.Parent: ExpressionStatementSyntax added }
+            && call.Parent is ExpressionStatementSyntax
+            && rewrite.MapOld(rewrite.OldSolution.GetDocumentId(call.SyntaxTree)!, statement.GetLastToken().SpanStart) == (rewrite.NewSolution.GetDocumentId(added.SyntaxTree)!, added.GetLastToken().SpanStart);
 
-    /// <summary>The copy of the returned expression is found by the code after it, which has its original text.</summary>
+    /// <summary>The copies are found by the code after the call, which has its original text.</summary>
     async Task<IReadOnlyList<CallerInfoChange>> FindCallerInfoChangesAsync(RewrittenSolution rewrite, CancellationToken cancellationToken)
     {
         var next = call.GetLastToken().GetNextToken();
         var (document, start) = rewrite.MapOld(rewrite.OldSolution.GetDocumentId(call.SyntaxTree)!, next.SpanStart)!.Value;
         var newModel = (await rewrite.NewSolution.GetDocument(document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var last = (await newModel.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false)).FindToken(start).GetPreviousToken();
-        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(WithoutParentheses).First(candidate => SyntaxFactory.AreEquivalent(candidate, WithoutParentheses(returned)));
-        return CallerInfoChanges.FindInReplacedCode(calleeModel, returned, newModel, copy, cancellationToken);
+        var returned = WithoutParentheses(method.Returned);
+        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(WithoutParentheses).First(candidate => HasSameTokens(candidate, returned));
+        var newStatement = copy.Ancestors().OfType<StatementSyntax>().First();
+        var list = ((BlockSyntax)newStatement.Parent!).Statements;
+        var copies = list.Skip(list.IndexOf(newStatement) - method.Statements.Count).Take(method.Statements.Count);
+        return
+        [
+            .. method.Statements.Zip(copies).SelectMany(pair => CallerInfoChanges.FindInReplacedCode(method.Model, pair.First, newModel, pair.Second, cancellationToken)),
+            .. CallerInfoChanges.FindInReplacedCode(method.Model, returned, newModel, copy, cancellationToken),
+        ];
     }
+
+    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
+        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
+
+    /// <summary>The names of variables can differ.</summary>
+    static bool HasSameTokens(SyntaxNode left, SyntaxNode right)
+        => left.IsKind(right.Kind()) && left.DescendantTokens().Select(token => token.Kind()).SequenceEqual(right.DescendantTokens().Select(token => token.Kind()));
 }

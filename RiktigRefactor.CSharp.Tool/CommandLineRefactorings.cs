@@ -77,12 +77,13 @@ public static class CommandLineRefactorings
             OptionKind.Text => AddText(command, option),
             OptionKind.TextList => AddTextList(command, option),
             OptionKind.Location => AddFurtherLocation(command),
+            OptionKind.Names => AddNames(command, option),
             _ => AddOccurrences(command),
         };
 
-    /// <summary><c>newName</c> is <c>--new-name</c>.</summary>
+    /// <summary><c>newName</c> is <c>--new-name</c>. An option that holds several names has a flag for each of them.</summary>
     public static string FlagOf(string optionName)
-        => "--" + string.Concat(optionName.Select(character => char.IsUpper(character) ? $"-{char.ToLowerInvariant(character)}" : character.ToString()));
+        => optionName == RefactoringCatalog.NewLocalNames ? "--new-local-name" : "--" + string.Concat(optionName.Select(character => char.IsUpper(character) ? $"-{char.ToLowerInvariant(character)}" : character.ToString()));
 
     static Func<ParseResult, object?> AddSwitch(Command command, RefactoringOption option)
     {
@@ -105,6 +106,25 @@ public static class CommandLineRefactorings
         return parseResult => parseResult.GetValue(flag) is { Length: > 0 } values
             ? values.SelectMany(value => value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)).ToArray()
             : null;
+    }
+
+    static Func<ParseResult, object?> AddNames(Command command, RefactoringOption option)
+    {
+        var flag = new Option<string[]>(FlagOf(option.Name)) { Description = option.Description + " Written as OLD=NEW; repeat for several.", HelpName = "OLD=NEW" };
+        command.Options.Add(flag);
+        return parseResult =>
+        {
+            var names = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var pair in parseResult.GetValue(flag) ?? [])
+            {
+                if (pair.Split('=') is not [{ Length: > 0 } old, { Length: > 0 } renamed] || !names.TryAdd(old, renamed))
+                {
+                    throw new ArgumentException($"`{pair}` is not OLD=NEW, or gives a name twice.");
+                }
+            }
+
+            return names.Count > 0 ? names : null;
+        };
     }
 
     /// <summary>The flags of <c>keep</c>.</summary>

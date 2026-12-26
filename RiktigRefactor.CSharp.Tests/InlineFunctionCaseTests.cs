@@ -129,14 +129,6 @@ public class InlineFunctionCaseTests
             .ExpectRefusal("not-static-method")
             .RunAsync();
 
-    // The body has a statement before its return.
-    [Fact]
-    [Spec("C# spec §13.10.5 The return statement")]
-    public Task UnsupportedBody()
-        => InlineFunctionCase.InDirectory("refuse/unsupported-body")
-            .ExpectRefusal("unsupported-body")
-            .RunAsync();
-
     // A ref parameter is an alias of the argument, not a copy.
     [Fact]
     [Spec("C# spec §15.6.2.3.3 Reference parameters")]

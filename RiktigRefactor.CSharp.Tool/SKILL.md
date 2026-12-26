@@ -54,7 +54,7 @@ Review the diff and run the tests after using one.
 | `extract-variable --new-name NAME` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place. |
 | `extract-constant --new-name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
 | `inline-variable` | cursor on the variable | Replaces the uses of a local that is assigned once with its value. |
-| `inline-function` | cursor on the call | Replaces a call of a static method that returns one expression with that expression. |
+| `inline-function [--new-local-name OLD=NEW] [--inline-all]` | cursor on the call | Replaces a call of a static method with its body, when its only `return` is at the end; `--inline-all` does so for every call and deletes the method. |
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
 | `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
 | `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early, also before a `return` or another jump, and removes an `else` after a branch that leaves. |

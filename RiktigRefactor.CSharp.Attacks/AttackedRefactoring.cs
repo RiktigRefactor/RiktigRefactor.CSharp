@@ -47,6 +47,7 @@ public record AttackedRefactoring(
     IReadOnlyList<string> Options,
     Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> RefactorAsync)
 {
+    const string InlineAll = "--inline-all";
     const string AllowDynamicAccess = "--allow-dynamic-access";
     const string AllowNameTextChanges = "--allow-name-text-changes";
     const string AllowCallerInfoChanges = "--allow-caller-info-changes";
@@ -406,15 +407,27 @@ public record AttackedRefactoring(
         """,
         AtCursor(ReturnFromEachBranchRefactoring.ReturnAsync));
 
-    public static AttackedRefactoring InlineFunction { get; } = ForMembers(
+    public static AttackedRefactoring InlineFunction { get; } = new(
         "InlineFunction",
         "Inline Function",
         "inline-function.md",
-        "inline-function --at LINE:COLUMN",
-        NoArgument,
-        "-",
-        CallTwice,
-        AtCursor(InlineFunctionRefactoring.InlineAsync));
+        "inline-function --at LINE:COLUMN [--new-local-name OLD=NEW]",
+        "`-`, or new names for variables of the method as `OLD=NEW,OLD=NEW`",
+        AttacksSelections: false,
+        [InlineAll, AllowCallerInfoChanges],
+        (solution, document, attack, cancellationToken) => InlineFunctionRefactoring.InlineAsync(
+            solution,
+            document,
+            attack.Place.Start,
+            attack.Has(InlineAll),
+            attack.Argument == "-" ? new Dictionary<string, string>() : attack.Argument.Split(',').Select(pair => pair.Split('=')).ToDictionary(pair => pair[0], pair => pair[1]),
+            experimental: true,
+            attack.Has(AllowCallerInfoChanges),
+            cancellationToken))
+    {
+        ExampleArgument = "-",
+        ExampleMembers = CallTwice,
+    };
 
     public static AttackedRefactoring ReplaceParameterWithValue { get; } = ForMembers(
         "ReplaceParameterWithValue",
