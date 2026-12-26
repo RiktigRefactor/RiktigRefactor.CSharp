@@ -44,7 +44,7 @@
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code:
-    1. Every refactoring that looks for `#if`: a symbol that the project file itself defines is the same in every configuration, unless a condition around it is not (`preprocessor-region`: 12 of 42 extractions in Stateless).
+    1. Every refactoring that looks for `#if`: a symbol that no build file defines, and that only `#if` and a `#define` in a comment name (`preprocessor-region`: `WRITE_DOTS_TO_FOLDER` in Stateless). A build could still be given it on its command line, so this needs a decision.
     1. Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.

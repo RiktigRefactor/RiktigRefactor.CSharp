@@ -8,10 +8,10 @@ public static class TestWorkspace
 {
     public const string SingleProjectName = "TestProgram";
 
-    public static Solution CreateSolution(IReadOnlyDictionary<string, string> files, IReadOnlyDictionary<string, IReadOnlyList<string>>? projects = null)
+    public static Solution CreateSolution(IReadOnlyDictionary<string, string> files, IReadOnlyDictionary<string, IReadOnlyList<string>>? projects = null, string? solutionPath = null)
     {
         var workspace = new AdhocWorkspace();
-        var solution = workspace.CurrentSolution;
+        var solution = workspace.AddSolution(SolutionInfo.Create(SolutionId.CreateNewId(), VersionStamp.Create(), solutionPath));
         var projectIds = (projects?.Keys ?? [SingleProjectName]).ToDictionary(name => name, _ => ProjectId.CreateNewId(), StringComparer.Ordinal);
         var projectOrder = projects?.Keys.ToList() ?? [SingleProjectName];
         foreach (var name in projectOrder)
