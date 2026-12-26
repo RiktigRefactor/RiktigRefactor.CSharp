@@ -420,7 +420,7 @@ public record AttackedRefactoring(
             document,
             attack.Place.Start,
             attack.Has(InlineAll),
-            attack.Argument == "-" ? new Dictionary<string, string>() : attack.Argument.Split(',').Select(pair => pair.Split('=')).ToDictionary(pair => pair[0], pair => pair[1]),
+            attack.Argument == "-" ? [] : attack.Argument.Split(',').Select(pair => pair.Split('=')).ToDictionary(pair => pair[0], pair => pair[1]),
             experimental: true,
             attack.Has(AllowCallerInfoChanges),
             cancellationToken))
