@@ -13,7 +13,7 @@ When there are several, or the current directory has a solution filter (`.slnf`)
 - `--at LINE:COLUMN` gives a cursor, and `--range LINE:COLUMN-LINE:COLUMN` (or `--from` and `--to`) a range, whose end is just after the selection.
 - `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
   It is a .NET regular expression with the `Singleline` and `Multiline` options.
-  `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
+  `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` and `extract-variable` `--also-selection-pattern`, in the same way.
 - Instead of a position, the file can have [selection markers](#selection-markers).
 - `--apply` writes the changes to disk: all the files, or none.
   It writes nothing when a file cannot be written or has changed since it was read, or when something is where a file would be created.
@@ -70,7 +70,7 @@ Comments in the code can mark the location, as in the specification's [test case
 
 - `/*|*/` is a cursor, such as `var /*|*/totl = 0;`;
 - `/*[*/` and `/*]*/` are around a range, such as `return /*[*/price * qty/*]*/;`;
-- a label gives a further location: `/*keep:|*/` for `replace-duplicate-method`, and `/*additionalOccurrences:[*/0.2/*additionalOccurrences:]*/` for `extract-constant`.
+- a label gives a further location: `/*keep:|*/` for `replace-duplicate-method`, and `/*additionalOccurrences:[*/0.2/*additionalOccurrences:]*/` for `extract-constant` and `extract-variable`.
 
 Then `--file` can be left out, if only one file marks a selection; the method to keep can be marked in another file.
 With `--file`, only the markers of that file count.

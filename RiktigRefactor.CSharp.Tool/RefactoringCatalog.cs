@@ -19,6 +19,8 @@ namespace RiktigRefactor.CSharp.Tool;
 /// <summary>Every refactoring of the tool, in the order in which they are listed.</summary>
 public static class RefactoringCatalog
 {
+    public const string AllOccurrences = "allOccurrences";
+
     static readonly RefactoringOption NewName = new("newName", OptionKind.Text, "The new identifier.", IsRequired: true);
 
     public const string NewLocalNames = "newLocalNames";
@@ -125,11 +127,27 @@ public static class RefactoringCatalog
             LocationKind.Range,
             "Assign the selected expression to a new local declared before its statement, and use the local in its place.",
             "an expression takes thought to read, or deserves a name.",
-            "A range: one value expression.",
-            "The expression is evaluated exactly once, can be evaluated first, and keeps its type in a var local.",
-            [RefusalCodes.InvalidSelection, RefusalCodes.EvaluationOrder, RefusalCodes.TargetTypedExpression],
-            [NewName],
-            request => ExtractVariableCommand.Runnable(new ExtractVariableArguments(request.Workspace, request.File, request.At, request.To, request.Text("newName"), false, false, request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
+            "A range: one value expression; options.additionalOccurrences are further occurrences of it, in its statement or later ones of the block.",
+            "The expression is evaluated exactly once, can be evaluated first, and keeps its type in a var local. With other occurrences: nothing between them may change its value.",
+            [RefusalCodes.InvalidSelection, RefusalCodes.EvaluationOrder, RefusalCodes.TargetTypedExpression, RefusalCodes.VariableMayChange, RefusalCodes.OccurrenceNotSupported],
+            [
+                NewName,
+                new(AllOccurrences, OptionKind.Boolean, "Replace every occurrence of the expression in the function, or refuse with each place that prevents it."),
+                new("additionalOccurrences", OptionKind.LocationList, "Further occurrences of the same expression in the same file, each a range."),
+                new("allowFewerEvaluations", OptionKind.Boolean, "Evaluate the expression once, with a warning, even if it can run code, or if something may change an object that it reads before an additional occurrence. The program's behavior can change there."),
+            ],
+            request => ExtractVariableCommand.Runnable(new ExtractVariableArguments(
+                request.Workspace,
+                request.File,
+                request.At,
+                request.To,
+                request.Text("newName"),
+                false,
+                false,
+                request.Flag(RefactoringDefinition.AllowCallerInfoChanges),
+                Additional: [.. request.Further("additionalOccurrences").Select(occurrence => $"{occurrence.At}-{occurrence.To}")],
+                All: request.Flag(AllOccurrences),
+                AllowFewerEvaluations: request.Flag("allowFewerEvaluations")))),
         new(
             "extract-constant",
             LocationKind.Range,

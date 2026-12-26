@@ -27,7 +27,7 @@ public static class ExtractConstantCommand
                 token),
             (document, text, token) => CommitDescriptions.ExtractConstantAsync(document, text, arguments, token));
 
-    static TextSpan AdditionalSpan(SourceText text, string additional)
+    public static TextSpan AdditionalSpan(SourceText text, string additional)
     {
         var parts = additional.Split('-');
         return parts.Length == 2

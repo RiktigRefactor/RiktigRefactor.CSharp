@@ -8,6 +8,7 @@ public static class WarningCodes
     public const string CallerInfoChanged = "caller-info-changed";
     public const string CommentLost = "comment-lost";
     public const string EvaluationOrderChanged = "evaluation-order-changed";
+    public const string FewerEvaluations = "fewer-evaluations";
     public const string VisibleOutsideWorkspace = "visible-outside-workspace";
     public const string DynamicAccess = "dynamic-access";
     public const string NameTextChanged = "name-text-changed";

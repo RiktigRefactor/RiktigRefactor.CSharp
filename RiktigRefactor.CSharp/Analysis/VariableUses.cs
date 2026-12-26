@@ -72,6 +72,26 @@ public class VariableUses
                 ? IsNeverWritten
                 : !this._writes.Any(write => IsInOtherFunction(write) || scope.Span.Contains(write.Span)));
 
+    /// <summary>What may change the variable after its value was taken and before the last use of that value.</summary>
+    /// <param name="use">Where the value is taken.</param>
+    /// <param name="isInMiddle">Whether code next to it can run in between.</param>
+    /// <param name="isUsedInOtherFunction">Whether a use of the value is in a function that can run at another time.</param>
+    /// <returns>The changes, or null if a reference to the variable can change it anywhere.</returns>
+    public IReadOnlyList<SyntaxNode>? ChangesAfter(SyntaxNode use, Func<SyntaxNode, bool> isInMiddle, bool isUsedInOtherFunction)
+    {
+        if (!this._isPlain)
+        {
+            return null;
+        }
+
+        if (!isUsedInOtherFunction && !IsInOtherFunction(use))
+        {
+            return [.. this._writes.Where(write => IsInOtherFunction(write) || isInMiddle(write))];
+        }
+
+        return IsNeverWritten || this._writes.Count > 0 ? this._writes : null;
+    }
+
     bool IsInOtherFunction(SyntaxNode node) => FunctionAround(node) != FunctionAround(this._declaration);
 
     bool FindUses()

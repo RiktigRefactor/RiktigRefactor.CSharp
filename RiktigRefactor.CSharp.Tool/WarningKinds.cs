@@ -13,6 +13,7 @@ public static class WarningKinds
         new(WarningCodes.CommitFailed, false),
         new(WarningCodes.DynamicAccess, true, "allowDynamicAccess"),
         new(WarningCodes.EvaluationOrderChanged, false, "allowEvaluationOrderChanges"),
+        new(WarningCodes.FewerEvaluations, false, "allowFewerEvaluations"),
         new(WarningCodes.FrameworkMayUse, true),
         new(WarningCodes.NameTextChanged, false, "allowNameTextChanges"),
         new(WarningCodes.StringMatchesOldName, true),

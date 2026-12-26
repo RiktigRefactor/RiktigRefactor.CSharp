@@ -1,4 +1,491 @@
-﻿copies-2026-12-24-callerarg-value a: refused, caller-info
+﻿author-occurrences-all-5-0001 m0_1: accepted
+author-occurrences-all-5-0001 m0_2: accepted
+author-occurrences-all-5-0001 m0_3: accepted
+author-occurrences-all-5-0001 m0_4: accepted
+author-occurrences-all-5-0001 m0_5: accepted
+author-occurrences-all-5-0001 m0_6: accepted
+author-occurrences-all-5-0001 m0_7: accepted
+author-occurrences-all-5-0001 m0_8: accepted
+author-occurrences-all-5-0001 m1_1: accepted
+author-occurrences-all-5-0001 m1_2: refused, target-typed-expression
+author-occurrences-all-5-0001 m1_3: accepted
+author-occurrences-all-5-0001 m1_4: refused, target-typed-expression
+author-occurrences-all-5-0001 m2_1: refused, variable-may-change, value-not-stable
+author-occurrences-all-5-0001 m2_2: refused, variable-may-change, value-not-stable
+author-occurrences-all-5-0001 m2_3: refused, variable-may-change, value-not-stable
+author-occurrences-all-5-0001 m2_4: refused, variable-may-change
+author-occurrences-all-5-0001 m2_5: refused, variable-may-change
+author-occurrences-all-5-0001 m3_1: accepted
+author-occurrences-all-5-0001 m3_2: accepted
+author-occurrences-all-5-0001 m3_3: accepted
+author-occurrences-all-5-0001 m4_1: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_2: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_3: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_4: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_5: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_6: refused, target-typed-expression
+author-occurrences-all-5-0001 m4_7: refused, target-typed-expression
+author-occurrences-all-5-0001 m5_1: accepted
+author-occurrences-all-5-0002 m0_10: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_11: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_12: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_13: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_14: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_1: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_2: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_3: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_4: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_5: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_6: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_7: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_8: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m0_9: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m1_10: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_11: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_1: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_2: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_3: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_4: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_5: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_6: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_7: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_8: refused, target-typed-expression
+author-occurrences-all-5-0002 m1_9: refused, target-typed-expression
+author-occurrences-all-5-0002 m2_1: accepted
+author-occurrences-all-5-0002 m2_2: accepted
+author-occurrences-all-5-0002 m2_3: accepted
+author-occurrences-all-5-0002 m2_4: accepted
+author-occurrences-all-5-0002 m3_1: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_2: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_3: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_4: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_5: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_6: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_7: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m3_8: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m4_1: refused, variable-may-change
+author-occurrences-all-5-0002 m4_2: refused, variable-may-change
+author-occurrences-all-5-0002 m5_10: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_11: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_12: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_13: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_14: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_15: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_16: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_17: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_18: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_19: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_1: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_20: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_21: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_2: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_3: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_4: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_5: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_6: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_7: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_8: refused, occurrence-not-supported
+author-occurrences-all-5-0002 m5_9: refused, occurrence-not-supported
+author-occurrences-all-5-0003 m0_1: refused, occurrence-not-supported
+author-occurrences-all-5-0003 m0_2: refused, occurrence-not-supported
+author-occurrences-all-5-0003 m0_3: refused, evaluation-order
+author-occurrences-all-5-0003 m1_1: accepted
+author-occurrences-all-5-0003 m1_2: accepted
+author-occurrences-all-5-0003 m1_3: accepted
+author-occurrences-all-5-0003 m1_4: accepted
+author-occurrences-all-5-0003 m1_5: accepted
+author-occurrences-all-5-0003 m1_6: accepted
+author-occurrences-all-5-0003 m2_1: accepted
+author-occurrences-all-5-0003 m2_2: accepted
+author-occurrences-all-5-0003 m3_1: refused, occurrence-not-supported
+author-occurrences-all-5-0003 m3_2: refused, occurrence-not-supported
+author-occurrences-all-5-0003 m4_1: refused, variable-may-change
+author-occurrences-all-5-0003 m4_2: refused, variable-may-change
+author-occurrences-all-5-0003 m4_3: refused, variable-may-change
+author-occurrences-all-5-0003 m4_4: refused, variable-may-change
+author-occurrences-all-5-0003 m4_5: refused, variable-may-change
+author-occurrences-all-5-0003 m4_6: refused, variable-may-change
+author-occurrences-all-5-0003 m4_7: refused, variable-may-change
+author-occurrences-all-5-0003 m4_8: refused, variable-may-change
+author-occurrences-all-5-0003 m4_9: refused, variable-may-change
+author-occurrences-all-5-0003 m5_1: accepted
+author-occurrences-all-5-0003 m5_2: accepted
+author-occurrences-all-5-0003 m5_3: accepted
+author-occurrences-all-5-0004 m0_1: accepted
+author-occurrences-all-5-0004 m0_2: accepted
+author-occurrences-all-5-0004 m1_10: refused, variable-may-change
+author-occurrences-all-5-0004 m1_1: refused, variable-may-change
+author-occurrences-all-5-0004 m1_2: refused, variable-may-change
+author-occurrences-all-5-0004 m1_3: refused, variable-may-change
+author-occurrences-all-5-0004 m1_4: refused, variable-may-change
+author-occurrences-all-5-0004 m1_5: refused, variable-may-change
+author-occurrences-all-5-0004 m1_6: refused, variable-may-change
+author-occurrences-all-5-0004 m1_7: refused, variable-may-change
+author-occurrences-all-5-0004 m1_8: refused, variable-may-change
+author-occurrences-all-5-0004 m1_9: refused, variable-may-change
+author-occurrences-all-5-0004 m2_1: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_2: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_3: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_4: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_5: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_6: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m2_7: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m3_1: accepted
+author-occurrences-all-5-0004 m3_2: accepted
+author-occurrences-all-5-0004 m3_3: accepted
+author-occurrences-all-5-0004 m3_4: accepted
+author-occurrences-all-5-0004 m3_5: accepted
+author-occurrences-all-5-0004 m3_6: accepted
+author-occurrences-all-5-0004 m4_1: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m4_2: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m4_3: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m4_4: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m5_1: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m5_2: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m5_3: refused, occurrence-not-supported
+author-occurrences-all-5-0004 m5_4: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_10: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_11: accepted
+author-occurrences-all-5-0005 m0_12: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_13: accepted
+author-occurrences-all-5-0005 m0_14: accepted
+author-occurrences-all-5-0005 m0_15: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_16: accepted
+author-occurrences-all-5-0005 m0_1: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_2: accepted
+author-occurrences-all-5-0005 m0_3: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_4: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_5: accepted
+author-occurrences-all-5-0005 m0_6: accepted
+author-occurrences-all-5-0005 m0_7: accepted
+author-occurrences-all-5-0005 m0_8: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m0_9: accepted
+author-occurrences-all-5-0005 m1_10: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_11: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_12: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_13: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_14: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_15: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_16: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_17: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_18: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_19: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_1: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_20: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_21: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_22: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_23: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_24: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_25: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_26: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_27: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_28: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_29: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_2: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_30: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_31: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_32: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_3: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_4: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_5: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_6: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_7: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_8: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m1_9: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m2_1: accepted
+author-occurrences-all-5-0005 m2_2: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m2_3: refused, occurrence-not-supported
+author-occurrences-all-5-0005 m3_1: accepted
+author-occurrences-all-5-0005 m3_2: accepted
+author-occurrences-all-5-0005 m3_3: accepted
+author-occurrences-all-5-0005 m3_4: refused, variable-may-change, value-not-stable
+author-occurrences-all-5-0005 m3_5: refused, variable-may-change, value-not-stable
+author-occurrences-all-5-0005 m3_6: accepted
+author-occurrences-all-5-0005 m4_1: refused, variable-may-change
+author-occurrences-all-5-0005 m4_2: refused, variable-may-change
+author-occurrences-all-5-0005 m4_3: accepted
+author-occurrences-all-5-0005 m4_4: refused, variable-may-change
+author-occurrences-all-5-0005 m5_1: refused, variable-may-change
+author-occurrences-all-5-0005 m5_2: refused, variable-may-change
+author-occurrences-all-5-0006 m0_1: accepted
+author-occurrences-all-5-0006 m0_2: accepted
+author-occurrences-all-5-0006 m0_3: accepted
+author-occurrences-all-5-0006 m0_4: accepted
+author-occurrences-all-5-0006 m0_5: accepted
+author-occurrences-all-5-0006 m1_10: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_11: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_12: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_13: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_1: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_2: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_3: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_4: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_5: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_6: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_7: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_8: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m1_9: refused, occurrence-not-supported
+author-occurrences-all-5-0006 m2_1: accepted
+author-occurrences-all-5-0006 m2_2: accepted
+author-occurrences-all-5-0006 m2_3: accepted
+author-occurrences-all-5-0006 m3_1: accepted
+author-occurrences-all-5-0006 m3_2: refused, variable-may-change
+author-occurrences-all-5-0006 m3_3: accepted
+author-occurrences-all-5-0006 m3_4: refused, variable-may-change
+author-occurrences-all-5-0006 m3_5: accepted
+author-occurrences-all-5-0006 m4_1: accepted
+author-occurrences-all-5-0006 m4_2: accepted
+author-occurrences-all-5-0006 m4_3: accepted
+author-occurrences-all-5-0006 m4_4: accepted
+author-occurrences-all-5-0006 m4_5: accepted
+author-occurrences-all-5-0006 m4_6: accepted
+author-occurrences-all-5-0006 m5_1: accepted
+author-occurrences-all-5-0006 m5_2: accepted
+author-occurrences-all-5-0006 m5_3: accepted
+author-occurrences-all-5-0006 m5_4: accepted
+author-occurrences-all-5-0006 m5_5: accepted
+author-occurrences-all-5-0006 m5_6: accepted
+author-occurrences-all-5-0007 m0_1: accepted
+author-occurrences-all-5-0007 m0_2: accepted
+author-occurrences-all-5-0007 m0_3: refused, variable-may-change
+author-occurrences-all-5-0007 m0_4: accepted
+author-occurrences-all-5-0007 m0_5: refused, variable-may-change
+author-occurrences-all-5-0007 m0_6: accepted
+author-occurrences-all-5-0007 m1_10: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_11: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_12: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_13: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_14: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_15: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_16: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_17: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_18: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_19: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_1: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_20: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_21: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_22: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_23: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_24: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_25: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_26: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_27: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_28: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_29: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_2: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_30: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_31: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_32: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_33: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_34: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_35: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_3: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_4: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_5: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_6: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_7: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_8: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m1_9: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_10: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_11: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_1: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_2: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_3: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_4: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_5: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_6: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_7: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_8: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m2_9: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m3_1: refused, variable-may-change
+author-occurrences-all-5-0007 m3_2: refused, variable-may-change
+author-occurrences-all-5-0007 m3_3: refused, variable-may-change
+author-occurrences-all-5-0007 m3_4: refused, variable-may-change
+author-occurrences-all-5-0007 m3_5: refused, variable-may-change
+author-occurrences-all-5-0007 m4_10: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_11: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_12: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_13: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_14: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_15: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_16: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_17: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_18: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_19: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_1: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_20: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_21: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_22: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_23: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_24: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_25: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_26: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_27: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_28: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_29: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_2: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_30: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_31: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_32: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_33: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_34: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_35: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_36: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_37: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_38: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_39: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_3: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_40: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_41: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_42: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_43: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_44: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_45: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_46: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_47: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_48: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_49: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_4: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_50: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_51: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_52: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_53: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_54: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_55: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_56: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_5: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_6: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_7: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_8: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m4_9: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_10: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_11: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_12: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_13: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_14: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_15: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_16: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_17: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_18: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_1: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_2: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_3: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_4: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_5: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_6: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_7: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_8: refused, occurrence-not-supported
+author-occurrences-all-5-0007 m5_9: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m0_1: refused, target-typed-expression
+author-occurrences-all-5-0008 m0_2: refused, target-typed-expression
+author-occurrences-all-5-0008 m1_1: refused, variable-may-change
+author-occurrences-all-5-0008 m1_2: refused, variable-may-change
+author-occurrences-all-5-0008 m1_3: refused, variable-may-change
+author-occurrences-all-5-0008 m1_4: refused, variable-may-change
+author-occurrences-all-5-0008 m1_5: refused, variable-may-change
+author-occurrences-all-5-0008 m1_6: refused, variable-may-change
+author-occurrences-all-5-0008 m2_1: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m2_2: refused, evaluation-order
+author-occurrences-all-5-0008 m2_3: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m2_4: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m2_5: refused, evaluation-order
+author-occurrences-all-5-0008 m2_6: refused, evaluation-order
+author-occurrences-all-5-0008 m2_7: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_10: accepted
+author-occurrences-all-5-0008 m3_11: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_12: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_13: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_14: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_1: accepted
+author-occurrences-all-5-0008 m3_2: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_3: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_4: accepted
+author-occurrences-all-5-0008 m3_5: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_6: accepted
+author-occurrences-all-5-0008 m3_7: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m3_8: accepted
+author-occurrences-all-5-0008 m3_9: accepted
+author-occurrences-all-5-0008 m4_10: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_11: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_12: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_13: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_14: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_1: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_2: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_3: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_4: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_5: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_6: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_7: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_8: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m4_9: refused, occurrence-not-supported
+author-occurrences-all-5-0008 m5_1: refused, variable-may-change
+author-occurrences-all-5-0008 m5_2: refused, variable-may-change
+author-occurrences-all-5-0008 m5_3: refused, variable-may-change
+author-occurrences-all-5-0008 m5_4: refused, variable-may-change
+author-occurrences-all-5-0008 m5_5: refused, variable-may-change
+author-occurrences-argw a: refused, variable-may-change
+author-occurrences-arrcov a: refused, invalid-selection
+author-occurrences-awaitro a: refused, variable-may-change
+author-occurrences-box a: refused, value-not-stable
+author-occurrences-callr a: refused, value-not-stable
+author-occurrences-capt a: refused, variable-may-change
+author-occurrences-checkd a: refused, would-introduce-errors
+author-occurrences-checkd2 a: refused, occurrence-not-supported
+author-occurrences-coal a: refused, variable-may-change
+author-occurrences-cond a: refused, variable-may-change
+author-occurrences-ctor a: refused, variable-may-change
+author-occurrences-ctor2 a: refused, variable-may-change
+author-occurrences-cul a: refused, value-not-stable, variable-may-change
+author-occurrences-dowh a: refused, variable-may-change
+author-occurrences-dyn a: refused, value-not-stable, variable-may-change
+author-occurrences-expr a: refused, occurrence-not-supported
+author-occurrences-filter a: refused, occurrence-not-supported
+author-occurrences-fin a: refused, variable-may-change
+author-occurrences-fin2 a: refused, variable-may-change
+author-occurrences-fore a: refused, variable-may-change
+author-occurrences-gotoc a: refused, variable-may-change
+author-occurrences-gotoc2 a: refused, variable-may-change
+author-occurrences-idx a: refused, invalid-selection
+author-occurrences-init a: refused, evaluation-order
+author-occurrences-init2 a: refused, variable-may-change
+author-occurrences-inp a: refused, variable-may-change
+author-occurrences-iter a: refused, variable-may-change
+author-occurrences-iter2 a: accepted
+author-occurrences-lamloop a: accepted
+author-occurrences-lamloop2 a: refused, variable-may-change
+author-occurrences-leave a: refused, variable-may-change
+author-occurrences-leave2 a: refused, variable-may-change
+author-occurrences-leave3 a: refused, variable-may-change
+author-occurrences-leave4 a: refused, variable-may-change
+author-occurrences-lockk a: refused, variable-may-change
+author-occurrences-longe a: accepted
+author-occurrences-nested a: refused, occurrence-not-supported
+author-occurrences-nul a: refused, variable-may-change
+author-occurrences-outv a: refused, variable-may-change
+author-occurrences-outv2 a: refused, variable-may-change
+author-occurrences-ovl a: refused, occurrence-not-supported
+author-occurrences-patv a: refused, variable-may-change
+author-occurrences-prim a: refused, variable-may-change
+author-occurrences-prim2 a: refused, variable-may-change
+author-occurrences-propev a: refused, variable-may-change
+author-occurrences-ptr a: refused, variable-may-change
+author-occurrences-recmut a: refused, occurrence-not-supported
+author-occurrences-refeq a: refused, value-not-stable
+author-occurrences-refp a: refused, variable-may-change
+author-occurrences-span a: refused, variable-may-change
+author-occurrences-statc a: refused, variable-may-change
+author-occurrences-sthis a: refused, variable-may-change
+author-occurrences-sthis2 a: refused, variable-may-change
+author-occurrences-swe a: accepted
+author-occurrences-tupmut a: accepted
+author-occurrences-tupobj a: refused, value-not-stable
+author-occurrences-usin a: refused, variable-may-change
+author-occurrences-usin2 a: refused, variable-may-change
+author-occurrences-virt a: refused, value-not-stable, variable-may-change
+author-occurrences-volat a: refused, value-not-stable, variable-may-change
+author-occurrences-withr a: refused, variable-may-change
+copies-2026-12-24-callerarg-value a: refused, caller-info
 copies-2026-12-24-conditional-access a: refused, evaluation-order
 copies-2026-12-24-ctor-arg-object a: accepted
 copies-2026-12-24-named-order a: refused, evaluation-order

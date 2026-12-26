@@ -19,6 +19,9 @@ public record RefactoringResult(
     /// <summary>Gets the suggested commit message, or null when none was asked for.</summary>
     public CommitMessage? Commit { get; init; }
 
+    /// <summary>Gets how many occurrences were replaced, counting the selection, or null when `allOccurrences` was not asked for.</summary>
+    public int? ReplacedOccurrences { get; init; }
+
     /// <summary>Returns a copy whose file paths are relative to <paramref name="workspaceRoot"/> and use <c>/</c> on every OS.</summary>
     public RefactoringResult WithWorkspaceRelativePaths(string workspaceRoot)
     {

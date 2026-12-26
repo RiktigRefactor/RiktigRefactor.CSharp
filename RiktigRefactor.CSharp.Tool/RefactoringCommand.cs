@@ -310,6 +310,11 @@ public static class RefactoringCommand
             return;
         }
 
+        if (result.ReplacedOccurrences is { } replaced)
+        {
+            await standardError.WriteLineAsync(replaced == 1 ? "Replaced the selection, which is the only occurrence." : $"Replaced {replaced} occurrences.").ConfigureAwait(false);
+        }
+
         foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, result.NewSolution).DistinctBy(changed => DisplayPath(changed.Old), StringComparer.Ordinal))
         {
             var oldText = (await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();

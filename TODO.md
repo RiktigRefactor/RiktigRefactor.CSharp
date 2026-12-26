@@ -6,14 +6,13 @@
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
   1. **Inline Function: what the caller has already (M).** Let the inlined code assign a variable of the caller, as in Python, when the call's statement assigns it or nothing reads it again; also two calls in one block, and a method that returns nothing.
-  1. **Extract Variable: `additionalOccurrences` and `allowFewerEvaluations` (M).** Later occurrences in the block, with the same type and conversions; without the option only for values that can't change. Medium risk.
   1. **Extract Constant: arrays and dictionaries that are only read (M).** A `static readonly` field, not a `const`, so the order of static initializers and the time that the type is initialized matter, and the shared object must not escape. High risk.
   1. **Batch, and the MCP `batch` tool (L).** Loads the solution once, applies each action to the result of the ones before, and maps locations through the edits; renames are checked together. Compiling after each action is slow. Includes `--best-effort`, one commit message with a trailer for each action, and `commit-unsupported-for-batch`. Medium risk.
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
 
   Waiting until Python has merged them, as they are still being attacked:
-  - `--all` in Extract Variable and Extract Constant (M, Python #68; after `additionalOccurrences`), and in Extract IIFE (M, Python #69; after #68).
+  - `--all` in Extract Constant (S, Python #68), and in Extract IIFE (M, Python #69), which Extract Variable's refusal can then suggest.
   - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71).
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
@@ -48,6 +47,7 @@
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
+  - Extract Variable with several occurrences, one kind at a time and each with a proof: between reads of a property, an assignment of another member (`order.Name = ""` for `order.Total`), a call of a function of the program whose whole body is harmless, and library calls that only read; as the expression, a concatenation of strings, whose copies only `ReferenceEquals` tells apart, a static field, and calls such as `Math.Max` or `name.Trim()`.
   - Extract Variable: an expression in an initializer, or after `&&`, `||`, `??` or `?.`, which is what it refuses most in real projects.
   - Make Method Static: a call through a receiver that may be null or has a constructed generic type.
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, and primary constructor parameters.

@@ -53,7 +53,7 @@ public record ExtractConstantCase(string CaseDirectory, string ConstantName, str
                 markers.Additional),
             CallerInfoWarnings ?? []);
 
-    static (IReadOnlyDictionary<string, string> Files, Markers Markers) StripMarkers(IReadOnlyDictionary<string, string> files)
+    public static (IReadOnlyDictionary<string, string> Files, Markers Markers) StripMarkers(IReadOnlyDictionary<string, string> files)
     {
         var cleanFiles = new Dictionary<string, string>(StringComparer.Ordinal);
         Selection? selected = null;
