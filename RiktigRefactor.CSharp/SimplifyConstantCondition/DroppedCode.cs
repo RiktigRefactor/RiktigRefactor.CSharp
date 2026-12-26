@@ -55,8 +55,8 @@ public static class DroppedCode
             return null;
         }
 
-        var staying = type.DescendantNodes().Where(node => !dropped.Contains(node)).ToList();
-        foreach (var node in dropped.DescendantNodes())
+        var staying = type.DescendantNodes().Where(node => !dropped.Contains(node) && !IsOnlyNamed(node)).ToList();
+        foreach (var node in dropped.DescendantNodes().Where(node => !IsOnlyNamed(node)))
         {
             if (node is FieldExpressionSyntax && !staying.Any(other => other is FieldExpressionSyntax && member.Contains(other)))
             {
@@ -74,6 +74,10 @@ public static class DroppedCode
 
         return null;
     }
+
+    /// <summary>`nameof` makes a string of the name, and uses nothing that has it.</summary>
+    static bool IsOnlyNamed(SyntaxNode node)
+        => node.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax).Any(ancestor => ancestor is InvocationExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.ValueText: "nameof" } });
 
     /// <summary>An initializer uses a parameter of the primary constructor without keeping it in a field.</summary>
     static bool IsInBody(SyntaxNode node) => node.Ancestors().Any(ancestor => ancestor is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or PropertyDeclarationSyntax { ExpressionBody: not null });

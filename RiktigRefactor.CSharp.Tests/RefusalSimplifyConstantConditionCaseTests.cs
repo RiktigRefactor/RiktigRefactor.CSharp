@@ -137,6 +137,16 @@ public class RefusalSimplifyConstantConditionCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `nameof` does not make a field for the parameter.
+    [Fact]
+    [Spec("C# feature: primary constructors")]
+    [Spec("C# spec §12.8.23 Nameof expressions")]
+    public Task PrimaryConstructorParameterOnlyNamed()
+        => SimplifyConstantConditionCase.InDirectory("refuse/primary-constructor-parameter-only-named")
+            .ExpectRefusal("captured-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The property has a field only because of the code that never runs.
     [Fact]
     [Spec("C# feature: field keyword")]

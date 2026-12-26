@@ -184,3 +184,54 @@ author-simplify-yield b: refused, unsupported-construct
 author-simplify-yield c: accepted
 author-simplify-yield d: refused, unsupported-construct
 author-simplify-yield e: accepted
+independent-1-chains a: accepted
+independent-1-chains b: accepted
+independent-1-chains c: accepted
+independent-1-chains d: accepted
+independent-1-chains e: accepted
+independent-1-chains f: accepted
+independent-1-identity a: refused, unsupported-construct
+independent-1-identity b: refused, method-identity-observable
+independent-1-identity c: refused, method-identity-observable
+independent-1-identity d: refused, method-identity-observable
+independent-1-identity e: refused, method-identity-observable
+independent-1-identity f: accepted
+independent-1-lambda-void a: refused, binding-would-change
+independent-1-lambda-void b: accepted
+independent-1-lambda-void c: refused, binding-would-change
+independent-1-lambda-void d: refused, binding-would-change
+independent-1-layout a: accepted
+independent-1-layout b: accepted
+independent-1-layout c: accepted
+independent-1-layout d: refused, caller-info
+independent-1-layout e: accepted
+independent-1-layout f: accepted
+independent-1-layout g: accepted
+independent-1-misc a: accepted
+independent-1-misc b: accepted
+independent-1-misc c: accepted
+independent-1-misc d: accepted
+independent-1-misc e: accepted
+independent-1-misc f: accepted
+independent-1-misc g: accepted
+independent-1-misc h: accepted
+independent-1-misc i: accepted
+independent-1-pc-nameof a: refused, captured-variable
+independent-1-pc-nameof b: refused, captured-variable
+independent-1-scopes a: accepted
+independent-1-scopes b: accepted
+independent-1-scopes c: accepted
+independent-1-scopes d: accepted
+independent-1-scopes e: accepted
+independent-1-scopes f: accepted
+independent-1-scopes g: accepted
+independent-1-scopes h: accepted
+independent-1-strings a: accepted
+independent-1-strings b: accepted
+independent-1-strings c: accepted
+independent-1-strings d: accepted
+independent-1-strings e: accepted
+independent-1-strings f: accepted
+independent-1-toplevel a: accepted
+independent-1-toplevel c: accepted
+independent-1-toplevel d: accepted
