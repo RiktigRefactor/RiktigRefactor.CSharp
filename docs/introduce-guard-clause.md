@@ -5,8 +5,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Introduce Guard Clause makes an `if` leave early, and un-nests the code that this frees from it.
 The first form below inverts an `if` without `else` that is the last statement of a body; [the other forms](#next-to-code-that-leaves) are for an `if` next to code that already leaves.
 
+## Before
+
 ```csharp
-// Before
 void Ship(Order order, bool paid)
 {
     Check(order);
@@ -16,8 +17,11 @@ void Ship(Order order, bool paid)
         Notify(order);
     }
 }
+```
 
-// After
+## After
+
+```csharp
 void Ship(Order order, bool paid)
 {
     Check(order);
@@ -46,16 +50,20 @@ Variables declared by the condition (`out var`, patterns) stay in scope after th
 
 An `if` without `else` that is followed by `return`, `throw`, `break`, `continue` or `yield break` gets a copy of that statement as its guard, and the statement stays where it is:
 
+**Before**:
+
 ```csharp
-// Before
 if (order.IsPaid)
 {
     Send(order);
 }
 
 return order.Total;
+```
 
-// After
+**After**:
+
+```csharp
 if (!order.IsPaid)
     return order.Total;
 Send(order);
@@ -68,8 +76,9 @@ The condition stays as it is.
 
 When only the `else` leaves, the condition is negated and the branches change places, so that the `else` is the guard:
 
+**Before**:
+
 ```csharp
-// Before
 if (order.IsPaid)
 {
     Send(order);
@@ -78,8 +87,11 @@ else
 {
     return 0;
 }
+```
 
-// After
+**After**:
+
+```csharp
 if (!order.IsPaid)
 {
     return 0;

@@ -5,12 +5,16 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Remove Unused Using deletes a `using` directive that the compiler reports as unnecessary.
 It works on namespace directives, alias directives and `using static` directives.
 
+## Before
+
 ```csharp
-// Before
 using System.Text;
 using System.Globalization;
+```
 
-// After
+## After
+
+```csharp
 using System.Globalization;
 ```
 

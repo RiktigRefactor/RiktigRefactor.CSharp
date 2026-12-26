@@ -4,8 +4,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Return from Each Branch turns the assignments at the ends of an `if` / `else if` / `else` chain into `return` statements, when the statement right after the chain returns the assigned variable.
 
+## Before
+
 ```csharp
-// Before
 var result = 0;
 if (tie)
 {
@@ -20,8 +21,11 @@ else
     result = result + points;
 }
 return result;
+```
 
-// After
+## After
+
+```csharp
 var result = 0;
 if (tie)
 {

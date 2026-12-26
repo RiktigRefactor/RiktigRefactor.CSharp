@@ -4,13 +4,17 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Replace Duplicate Method with Call takes two methods that are identical after binding, retargets every reference to the duplicate to the method to keep, and deletes the duplicate.
 
+## Before
+
 ```csharp
-// Before
 static int Total(int price, int quantity) => price * quantity;
 static int Subtotal(int unitPrice, int count) => unitPrice * count;
 var t = Subtotal(5, 2);
+```
 
-// After
+## After
+
+```csharp
 static int Total(int price, int quantity) => price * quantity;
 var t = Total(5, 2);
 ```

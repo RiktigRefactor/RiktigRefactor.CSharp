@@ -6,8 +6,9 @@ Simplify Constant Condition replaces an `if` whose condition literals alone deci
 It is the step after [Unroll Loop](unroll-loop.md), which leaves an `if (i == 1)` in each copy, and [Inline Variable](inline-variable.md), which makes it `if (1 == 1)`.
 It follows the specification's [Simplify Constant Condition](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/refactorings/simplify-constant-condition.md).
 
+## Before
+
 ```csharp
-// Before
 if (1 == 1)
 {
     points = Player1Points;
@@ -17,8 +18,11 @@ else
     result += "-";
     points = Player2Points;
 }
+```
 
-// After
+## After
+
+```csharp
 points = Player1Points;
 ```
 

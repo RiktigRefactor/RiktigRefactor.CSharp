@@ -4,8 +4,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Inline Function replaces a call of a static method with the method's body.
 
+**Before**:
+
 ```csharp
-// Before
 static int Area(int width, int height)
 {
     return width * height;
@@ -15,8 +16,11 @@ static int Room(int w, int h)
 {
     return Area(w + 1, h) * 2;
 }
+```
 
-// After
+**After**:
+
+```csharp
 static int Room(int w, int h)
 {
     int width = w + 1;
@@ -27,8 +31,9 @@ static int Room(int w, int h)
 
 The body can have statements before its `return`, with loops, branches and jumps inside it; they go before the call's statement, with their comments:
 
+**Before**:
+
 ```csharp
-// Before
 static decimal Total(decimal price, int count)
 {
     var discount = count > 10 ? 0.1m : 0m;
@@ -40,8 +45,11 @@ static decimal Pay(decimal price, int items)
 {
     return Total(price, items);
 }
+```
 
-// After, in `Pay`
+**After**, in `Pay`:
+
+```csharp
 int count = items;
 var discount = count > 10 ? 0.1m : 0m;
 var sum = price * count;
