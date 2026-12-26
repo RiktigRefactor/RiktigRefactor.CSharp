@@ -151,11 +151,11 @@ public static class RefactoringCatalog
         new(
             "extract-constant",
             LocationKind.Range,
-            "Move the selected literal to a new private const field of the innermost type that holds every occurrence, and use the constant in its place.",
+            "Move the selected literal to a new private const field, or static readonly for a collection, of the innermost type that holds every occurrence, and use the constant in its place.",
             "a literal has a meaning that its value does not tell.",
-            "A range: one number, string, character or boolean literal; options.additionalOccurrences are further equal literals in the same file.",
+            "A range: one number, string, character or boolean literal, or an array, Dictionary or HashSet of constants that is only read there; options.additionalOccurrences are further equal literals in the same file.",
             "The literal is not part of a larger constant expression, and the new name is free.",
-            [RefusalCodes.InvalidSelection, RefusalCodes.LiteralInConstantExpression, RefusalCodes.OccurrenceDiffers],
+            [RefusalCodes.InvalidSelection, RefusalCodes.LiteralInConstantExpression, RefusalCodes.MutableLiteralMayEscape, RefusalCodes.OccurrenceDiffers],
             [NewName, new("additionalOccurrences", OptionKind.LocationList, "Further occurrences of the same literal in the same file, each a range.")],
             request => ExtractConstantCommand.Runnable(new ExtractConstantArguments(request.Workspace, request.File, request.At, request.To, request.Text("newName"), [.. request.Further("additionalOccurrences").Select(occurrence => $"{occurrence.At}-{occurrence.To}")], false, false, request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         Cursor(

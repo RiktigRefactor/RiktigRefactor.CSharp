@@ -1,4 +1,74 @@
-﻿independent-2026-12-24-forms a0: refused, literal-in-constant-expression
+﻿author-collections-c0008 a: refused, mutable-literal-may-escape
+author-collections-c0026 a: refused, mutable-literal-may-escape
+author-collections-c0035 a: accepted
+author-collections-c0044 a: refused, mutable-literal-may-escape
+author-collections-c0053 a: refused, mutable-literal-may-escape
+author-collections-c0071 a: accepted
+author-collections-c0080 a: refused, mutable-literal-may-escape
+author-collections-c0089 a: refused, mutable-literal-may-escape
+author-collections-c0098 a: accepted
+author-collections-c0107 a: accepted
+author-collections-c0116 a: refused, mutable-literal-may-escape
+author-collections-c0125 a: accepted
+author-collections-c0134 a: refused, mutable-literal-may-escape
+author-collections-c0143 a: accepted
+author-collections-c0152 a: refused, mutable-literal-may-escape
+author-collections-c0161 a: refused, mutable-literal-may-escape
+author-collections-c0179 a: refused, invalid-selection
+author-collections-c0188 a: refused, invalid-selection
+author-collections-c0197 a: refused, invalid-selection
+author-collections-c0206 a: refused, invalid-selection
+author-collections-c0215 a: accepted
+author-collections-c0224 a: refused, mutable-literal-may-escape
+author-collections-c0233 a: refused, mutable-literal-may-escape
+author-collections-c0242 a: refused, mutable-literal-may-escape
+author-collections-c0260 a: refused, invalid-selection
+author-collections-c0269 a: refused, invalid-selection
+author-collections-c0278 a: refused, invalid-selection
+author-collections-c0296 a: refused, mutable-literal-may-escape
+author-collections-c0305 a: refused, mutable-literal-may-escape
+author-collections-c0314 a: refused, mutable-literal-may-escape
+author-collections-c0323 a: refused, mutable-literal-may-escape
+author-collections-c0332 a: refused, mutable-literal-may-escape
+author-collections-c0341 a: refused, mutable-literal-may-escape
+author-collections-c0350 a: refused, invalid-selection
+author-collections-c0359 a: refused, invalid-selection
+author-collections-c0368 a: refused, invalid-selection
+author-collections-c0386 a: accepted
+author-collections-c0395 a: refused, mutable-literal-may-escape
+author-collections-c0404 a: refused, mutable-literal-may-escape
+author-collections-c0413 a: accepted
+author-collections-c0422 a: accepted
+author-collections-c0431 a: refused, mutable-literal-may-escape
+author-collections-c0440 a: refused, initialization-order
+author-collections-c0449 a: refused, mutable-literal-may-escape
+author-collections-c0458 a: refused, invalid-selection
+author-collections-c0467 a: refused, invalid-selection
+author-collections-c0476 a: refused, invalid-selection
+author-collections-c0494 a: accepted
+author-collections-c0503 a: refused, mutable-literal-may-escape
+author-collections-c0512 a: accepted
+author-collections-c0521 a: refused, mutable-literal-may-escape
+author-collections-c0530 a: accepted
+author-collections-c0539 a: refused, mutable-literal-may-escape
+author-collections-c0548 a: refused, mutable-literal-may-escape
+author-collections-c0557 a: refused, mutable-literal-may-escape
+author-collections-c0566 a: refused, invalid-selection
+author-collections-c0575 a: refused, invalid-selection
+author-collections-c0584 a: refused, invalid-selection
+author-collections-c0593 a: refused, invalid-selection
+author-collections-c0602 a: refused, invalid-selection
+author-collections-c0611 a: refused, invalid-selection
+author-collections-c0620 a: refused, invalid-selection
+author-collections-c0629 a: refused, invalid-selection
+author-collections-c0638 a: refused, invalid-selection
+author-collections-c0647 a: refused, invalid-selection
+author-collections-c0656 a: refused, invalid-selection
+author-collections-c0674 a: refused, invalid-selection
+author-collections-c0683 a: refused, invalid-selection
+author-collections-c0701 a: refused, invalid-selection
+author-collections-c0710 a: refused, invalid-selection
+independent-2026-12-24-forms a0: refused, literal-in-constant-expression
 independent-2026-12-24-forms a10: refused, literal-in-constant-expression
 independent-2026-12-24-forms a11: refused, invalid-selection
 independent-2026-12-24-forms a12: refused, literal-in-constant-expression

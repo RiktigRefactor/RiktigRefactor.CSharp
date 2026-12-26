@@ -3,6 +3,7 @@
 This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
 
 Extract Constant moves a selected number, string, character or boolean literal to a new `private const` field, and writes the constant's name in its place.
+An [array, dictionary or set of constants](#arrays-dictionaries-and-sets) that is only read becomes a `private static readonly` field.
 
 ```csharp
 // Before
@@ -26,6 +27,24 @@ The tool does not look for occurrences itself, because two equal literals can me
 A signed number such as `-1` is one literal.
 After extracting, it checks that the result compiles and that every name binds as before.
 
+## Arrays, dictionaries and sets
+
+```csharp
+// Before
+static string Score(int points) => new[] { "Love", "Fifteen", "Thirty", "Forty" }[points];
+
+// After
+private static readonly string[] PointNames = new[] { "Love", "Fifteen", "Thirty", "Forty" };
+static string Score(int points) => PointNames[points];
+```
+
+Each evaluation makes an object of its own, and the field holds one for all, so nothing may change the object or keep it:
+
+- It is an array with one dimension, a `Dictionary` or a `HashSet`, without a comparer or capacity, whose elements are constants: numbers, strings, characters, booleans or members of an `enum`, and not `null`.
+  A dictionary has each key once, since making it would fail otherwise.
+- It is read where it is made: an element or a range of an array (a range is a copy), `Length`, `Contains` or `Array.IndexOf` without a comparer; an element of a dictionary, `Count`, `ContainsKey`, `TryGetValue` or `GetValueOrDefault`; `Contains` or `Count` of a set.
+- The type has no static constructor and no static initializer that is not a constant, because reading the field would run it, perhaps earlier than now.
+
 ## What is refused
 
 Refusing is always acceptable, and wrong output never is.
@@ -33,7 +52,9 @@ Refusing is always acceptable, and wrong output never is.
 | Refusal code | Reason |
 | --- | --- |
 | `invalid-identifier` | The name is not a valid identifier, or is a keyword. |
-| `invalid-selection` | The selection is not exactly one number, string, character or boolean literal. `null`, `default`, UTF-8 string literals, interpolated strings, array creation and part of a token are not accepted. |
+| `invalid-selection` | The selection is not exactly one number, string, character or boolean literal. `null`, `default`, UTF-8 string literals, interpolated strings, a collection with something other than constants in it, and part of a token are not accepted. |
+| `mutable-literal-may-escape` | An array, dictionary or set is used in a way that could change it or keep it, such as returning it or passing it to a method. |
+| `initialization-order` | The field for an array, dictionary or set would be in a type with a static constructor or a computed static initializer. |
 | `literal-in-constant-expression` | The literal is part of a larger constant expression, such as the second `60` in `60 * 60`, which the compiler computes once. |
 | `occurrence-differs` | An additional occurrence is not written the same as the selection, or has another type. |
 | `invalid-target` | No class, struct or record with a body holds every occurrence, such as top-level statements or an interface. |
@@ -42,9 +63,7 @@ Refusing is always acceptable, and wrong output never is.
 | `would-introduce-errors` | The result would not compile, for example because the type already declares a member with that name. |
 | `caller-info` | A `[CallerArgumentExpression]` parameter would receive the constant's name instead of the literal's text. Pass `--allow-caller-info-changes` to extract anyway. |
 | `string-names-symbol` | A string constant equals the name, or an `[UnsafeAccessor]` has it, so reflection or the runtime could find the constant. |
-| `preprocessor-region` | Code that is conditionally compiled out mentions the name. |
-
-Mutable literals such as arrays are not supported.
+| `preprocessor-region` | Code that is conditionally compiled out mentions the name. For an array, dictionary or set: a file of the type has conditional code that could give it a static initializer. |
 
 ## Command
 

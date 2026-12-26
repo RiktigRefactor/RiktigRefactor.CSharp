@@ -8,7 +8,7 @@ public class RefusalExtractConstantCaseTests
     [Spec("C# spec §12.8.17.5 Array creation expressions")]
     public Task ArrayLiteral()
         => ExtractConstantCase.InDirectory("refuse/array-literal", "Primes")
-            .ExpectRefusal("invalid-selection")
+            .ExpectRefusal("mutable-literal-may-escape")
             .RunAsync();
 
     // The compiler passes the argument's text, which would become the constant's name.

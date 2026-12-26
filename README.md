@@ -422,6 +422,7 @@ See more details in [docs/simplify-constant-condition.md](docs/simplify-constant
 ### Extract Constant
 
 Extract Constant moves a selected number, string, character or boolean literal to a new `private const` field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+An array, dictionary or set of constants that is only read becomes a `static readonly` field.
 
 #### Before
 
