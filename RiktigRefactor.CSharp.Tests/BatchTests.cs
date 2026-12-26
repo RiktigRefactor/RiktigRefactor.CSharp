@@ -150,6 +150,86 @@ public class BatchTests
         Assert.Equal(RefactoringStatus.Success, results[1].Result.Status);
     }
 
+    /// <summary>With the names swapped, the reordering would mean the other parameter.</summary>
+    [Fact]
+    public async Task ARenameConflictsWithAnOptionThatNamesTheParameter()
+    {
+        var results = await RunAsync(
+            Source,
+            Rename("int (price),", "count"),
+            Rename("int (count)\\)", "price"),
+            Action("reorder-parameters", @"int (Total)\(", "\"parameters\": [\"count\", \"price\"], \"experimental\": true"));
+
+        AssertConflict(results, refused: 2, RefusalCodes.BatchSemanticConflict, 1, 2);
+        Assert.Contains("its options name `price`", results[2].Result.Reasons[0].Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ARefusedRenameSaysThatTheOtherActionFailsAfterIt()
+    {
+        var results = await RunAsync(
+            Source,
+            Action("reorder-parameters", @"int (Total)\(", "\"parameters\": [\"count\", \"price\"], \"experimental\": true"),
+            Rename("int (price),", "unitPrice"));
+
+        AssertConflict(results, refused: 1, RefusalCodes.BatchSemanticConflict, 1);
+        Assert.StartsWith("After the action, line 1 is refused:", results[1].Result.Reasons[0].Message, StringComparison.Ordinal);
+    }
+
+    /// <summary>Otherwise a new class would get the old name.</summary>
+    [Theory]
+    [InlineData("static class (Rates)", "Tools", "Shop.Rates")]
+    [InlineData("static class (Rates)", "Fees", "Shop.Fees")]
+    public async Task ARenameConflictsWithAnOptionThatNamesTheClass(string pattern, string newName, string target)
+    {
+        const string Classes = """
+            namespace Shop;
+
+            static class Rates
+            {
+                public static int Tax => 5;
+            }
+
+            class Program
+            {
+                static int Twice(int number) => number * 2;
+
+                static void Main() => System.Console.Write(Twice(Rates.Tax));
+            }
+
+            """;
+
+        var results = await RunAsync(
+            Classes,
+            Rename(pattern, newName),
+            Action("move-static-member", @"int (Twice)\(", $"\"target\": \"{target}\", \"createTarget\": true, \"widenAccessibility\": true, \"experimental\": true"));
+
+        AssertConflict(results, refused: 1, RefusalCodes.BatchSemanticConflict, 1);
+    }
+
+    [Fact]
+    public async Task ARenameConflictsWithAnOptionThatNamesALocal()
+    {
+        var results = await RunAsync(
+            Source,
+            Rename("int (number)\\)", "value"),
+            Action("inline-function", @"int (Twice)\(", "\"inlineAll\": true, \"newLocalNames\": { \"number\": \"three\" }, \"experimental\": true"));
+
+        Assert.Equal(RefactoringStatus.Refused, results[1].Result.Status);
+    }
+
+    [Fact]
+    public async Task ARenameOfSomethingElseDoesNotConflictWithNamesInOptions()
+    {
+        var after = await ApplyAsync(
+            Source,
+            Rename("var (sum) =", "net"),
+            Action("reorder-parameters", @"int (Total)\(", "\"parameters\": [\"count\", \"price\"], \"experimental\": true"));
+
+        Assert.Contains("static int Total(int count, int price)", after);
+        Assert.Contains("var net = price * count;", after);
+    }
+
     [Fact]
     public async Task TheEditsOfTheActionsMakeTheResultFromTheOriginalFile()
     {

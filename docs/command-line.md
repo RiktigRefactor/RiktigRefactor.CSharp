@@ -68,6 +68,7 @@ The file, or standard input for `-`, has one [request](https://github.com/Riktig
 ```
 
 - Every location refers to the files as they are before the batch, whatever the other actions change.
+  So does every name in an option, such as `parameters` or `target`: an action conflicts with one that renames something with that name, or gives that name to something.
 - If an action is refused, or conflicts with another, nothing is applied; `--best-effort` applies the others.
 - When two actions conflict, the later one is refused, with `batch-edits-overlap` or `batch-semantic-conflict`, and `conflictsWith` has the lines of the others.
 - Each action runs alone first, and then on the result of the ones before it with all its checks, so a batch of many actions compiles the workspace twice for each.

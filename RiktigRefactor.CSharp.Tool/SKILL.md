@@ -114,7 +114,7 @@ A file in a request is relative to the workspace's directory.
 An experimental refactoring needs `"experimental": true` in `options`.
 
 `riktig-cs batch --workspace App.sln FILE` runs several requests together, one on each line, and loads the workspace once.
-Every location refers to the files as they are before the batch, and `workspace` can be left out.
+Every location and every name in an option refers to the files as they are before the batch, and `workspace` can be left out.
 If one is refused, nothing is applied, unless you give `--best-effort`.
 
 ## Results

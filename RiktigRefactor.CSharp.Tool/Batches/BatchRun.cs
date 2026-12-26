@@ -125,7 +125,9 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
             var last = partners.Append(index).Max();
             var others = partners.Append(index).Where(other => other != last).Order().ToList();
             var lines = string.Join(", ", others.Select(other => actions[other].Line));
-            var message = failure.IsOverlap ? $"The action edits text that line {lines} also edits." : $"Together with line {lines}, the action is refused: {failure.Message}";
+            var message = failure.IsOverlap ? $"The action edits text that line {lines} also edits."
+                : last == index ? $"Together with line {lines}, the action is refused: {failure.Message}"
+                : $"After the action, line {actions[index].Line} is refused: {failure.Message}";
             var place = this._alone[last].Prepared.Resolved!.Location;
             var location = new FileRange(place.File, place.Start, place.End);
             this._refused[last] = (RefactoringResult.Refuse(failure.IsOverlap ? RefusalCodes.BatchEditsOverlap : RefusalCodes.BatchSemanticConflict, message, location), [.. others.Select(other => actions[other].Line)]);
@@ -243,6 +245,11 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
         var result = alone.Result;
         if (!isFirst)
         {
+            if (FindChangedName(applied, index) is { } changed)
+            {
+                return changed;
+            }
+
             var resolved = alone.Prepared.Resolved!;
             if (await applied.FindAsync(resolved, cancellationToken).ConfigureAwait(false) is not { } mapped)
             {
@@ -268,6 +275,45 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
         }
 
         return await applied.ApplyAsync(index, result, cancellationToken).ConfigureAwait(false) is { Count: > 0 } owners ? new Failure(string.Empty, owners, true) : null;
+    }
+
+    /// <summary>
+    /// Finds an applied action that changes what a name in the options means, which is the thing with that name in the original files.
+    /// It goes by the spelling alone, so the name of something else counts too.
+    /// </summary>
+    Failure? FindChangedName(Applied applied, int index)
+    {
+        var action = actions[index];
+        var names = action.Definition.Options.Where(option => option.NamesWhatExists)
+            .SelectMany(option => action.Request.Options.GetValueOrDefault(option.Name) switch
+            {
+                string text => text.Split('.'),
+                IReadOnlyDictionary<string, string> named => named.Keys,
+                IEnumerable<string> list => list,
+                _ => [],
+            })
+            .Select(name => name.Trim().TrimStart('@'))
+            .ToHashSet(StringComparer.Ordinal);
+        if (names.Count == 0)
+        {
+            return null;
+        }
+
+        var changes = applied.Results.Keys.Order()
+            .Select(other => (Index: other, Name: NamesChangedBy(other).FirstOrDefault(names.Contains)))
+            .Where(change => change.Name is not null)
+            .ToList();
+        return changes.Count == 0 ? null
+            : new Failure($"its options name `{changes[0].Name}`, which another action changes or adds.", [.. changes.Select(change => change.Index)], false);
+    }
+
+    /// <summary>The names that have another meaning after an action. An attribute's name counts with and without its suffix.</summary>
+    IEnumerable<string> NamesChangedBy(int index)
+    {
+        string?[] names = actions[index].IsRename
+            ? [this._alone[index].OldName, NewNameOf(index)]
+            : [actions[index].Request.Options.GetValueOrDefault("typeName") as string];
+        return names.OfType<string>().Select(name => name.TrimStart('@')).SelectMany(name => new[] { name, name + "Attribute" });
     }
 
     /// <param name="Prepared">The action on the original solution.</param>
