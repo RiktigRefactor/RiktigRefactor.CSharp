@@ -11,7 +11,7 @@ public partial class CodeExplanationsTests
     [Fact]
     public void EveryCodeThatAResultCanHaveHasAnExplanation()
     {
-        var codes = Constants(typeof(RefusalCodes)).Concat(Constants(typeof(WarningCodes))).Order(StringComparer.Ordinal);
+        var codes = Constants(typeof(RefusalCodes)).Concat(Constants(typeof(WarningCodes))).Except(BatchSwitch.CodesOfBatch).Order(StringComparer.Ordinal);
 
         Assert.Equal(codes, CodeExplanations.Codes);
         Assert.All(CodeExplanations.Codes, code => Assert.NotEmpty(CodeExplanations.Find(code)!.NextSteps));
@@ -24,7 +24,7 @@ public partial class CodeExplanationsTests
             .Select(row => row.Groups[1].Value)
             .Order(StringComparer.Ordinal);
 
-        Assert.Equal(Constants(typeof(RefusalCodes)).Order(StringComparer.Ordinal), documented);
+        Assert.Equal(Constants(typeof(RefusalCodes)).Except(BatchSwitch.CodesOfBatch).Order(StringComparer.Ordinal), documented);
     }
 
     [Fact]

@@ -35,10 +35,14 @@ public static class McpTools
                 Description = DescriptionOf(definition),
                 InputSchema = McpSchemas.ForRefactoring(definition),
             }),
-            new McpTool { Name = Batch, Description = BatchDescription, InputSchema = McpSchemas.ForBatch() },
             new McpTool { Name = ExplainRefusal, Description = "Says what a refusal or warning code of this tool means, and what to do about it.", InputSchema = McpSchemas.ForExplainRefusal() },
             new McpTool { Name = ListRefactorings, Description = "Lists the refactorings of this tool, with what each does and what its location is.", InputSchema = McpSchemas.ForNothing() },
         ];
+        if (BatchSwitch.IsOn)
+        {
+            tools.Add(new McpTool { Name = Batch, Description = BatchDescription, InputSchema = McpSchemas.ForBatch() });
+        }
+
         return tools;
     }
 
@@ -56,6 +60,11 @@ public static class McpTools
             if (definition is not null)
             {
                 return await RefactorAsync(definition, arguments, cancellationToken).ConfigureAwait(false);
+            }
+
+            if (name == Batch && !BatchSwitch.IsOn)
+            {
+                return Failure(BatchSwitch.OffMessage);
             }
 
             if (name == Batch)
@@ -100,7 +109,7 @@ public static class McpTools
         return Structured(RefactoringCommand.ToJson(result), isError: result.Status == RefactoringStatus.Refused);
     }
 
-    static async Task<CallToolResult> RunBatchAsync(IDictionary<string, JsonElement> arguments, CancellationToken cancellationToken)
+    public static async Task<CallToolResult> RunBatchAsync(IDictionary<string, JsonElement> arguments, CancellationToken cancellationToken)
     {
         var members = Members(arguments, "workspace", "actions", "bestEffort", "apply");
         bool Flag(string name) => members.TryGetValue(name, out var given) && RequestParser.Boolean(given, name);

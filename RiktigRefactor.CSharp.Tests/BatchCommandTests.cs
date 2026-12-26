@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tool;
 using RiktigRefactor.CSharp.Tool.Batches;
 
@@ -18,6 +19,22 @@ public class BatchCommandTests : IDisposable
     {
         this._project.Dispose();
         GC.SuppressFinalize(this);
+    }
+
+    [Theory]
+    [InlineData("--apply")]
+    [InlineData("--json")]
+    [InlineData("--help")]
+    public async Task TheCommandIsSwitchedOff(string flag)
+    {
+        var file = this._project.PathOf("actions.jsonl");
+        await File.WriteAllTextAsync(file, RenameTotal, TestContext.Current.CancellationToken);
+
+        var (exitCode, output, error) = await ExperimentalRefactoringsTests.RunToolAsync("batch", "--workspace", this._project.Workspace, file, flag);
+
+        Assert.Equal((RefactoringCommand.ExitError, string.Empty), (exitCode, output));
+        Assert.Equal(BatchSwitch.OffMessage, error.TrimEnd());
+        Assert.Equal(SampleProject.Program, this._project.ReadProgram());
     }
 
     [Fact]
