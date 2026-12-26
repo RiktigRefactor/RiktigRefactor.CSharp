@@ -59,6 +59,16 @@ public static class NaiveIfStatements
         return solution.WithDocumentText(documentId, text.WithChanges(changes));
     }
 
+    /// <summary>Writes the text of the first branch, or of the second if the condition has `2`, `false` or `!`, without its braces, un-indented on every line.</summary>
+    public static async Task<Solution> SimplifyAsync(Solution solution, DocumentId documentId, int position)
+    {
+        var (ifStatement, text) = await FindAsync<IfStatementSyntax>(solution, documentId, position);
+        var isFalse = ifStatement.Condition.ToString().IndexOfAny(['2', 'f', '!']) >= 0;
+        var branch = isFalse ? ifStatement.Else?.Statement : ifStatement.Statement;
+        var code = branch is BlockSyntax block ? string.Concat(block.Statements.Select(statement => statement.ToFullString())) : branch?.ToString() ?? string.Empty;
+        return Replace(solution, documentId, text, ifStatement.Span, code.Replace("\n    ", "\n", StringComparison.Ordinal));
+    }
+
     static async Task<(T Node, SourceText Text)> FindAsync<T>(Solution solution, DocumentId documentId, int position)
         where T : SyntaxNode
     {

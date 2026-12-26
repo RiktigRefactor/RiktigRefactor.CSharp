@@ -5,8 +5,7 @@
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
-  1. **Simplify Constant Condition (M).** `if (true)` and `if (false)` count for reachability and definite assignment, so the result needs the compile check; keep braces around declarations; refuse a dropped only `yield`, a label with a `goto` from outside, and directives. Low risk.
-  1. **Split Variable (M).** Writes `T newName = value;` with the old declared type; refuse captured variables, `ref`, `out` and `in` uses, address-of, and backward `goto`. Low risk. With the first, it completes the recipes that start with Unroll Loop.
+  1. **Split Variable (M).** Writes `T newName = value;` with the old declared type; refuse captured variables, `ref`, `out` and `in` uses, address-of, and backward `goto`. Low risk. With Simplify Constant Condition, it completes the recipes that start with Unroll Loop.
   1. **Introduce Guard Clause, the other forms (M).** An `if` followed by `return`, `throw`, `break` or `continue`, and removing an `else` after a jump. Watch the scopes of pattern and `out` variables, and `break` in a `switch`. Low risk.
   1. **Inline Function: statements before the `return` (L).** Keep each argument's declared type; scopes, clashes and definite assignment of the body's locals; refuse `using` declarations, lambdas and labels. High risk.
   1. **Inline Function: `newLocalNames` (S) and `inlineAll` (M).** Need the one before. `inlineAll` must find every call, as Replace Parameter with Value does, and refuse method groups, attributes, and use from other projects that it can't edit. Medium risk.
@@ -22,7 +21,7 @@
 
   Waiting until Python has merged them, as they are still being attacked:
   - `--all` in Extract Variable and Extract Constant (M, Python #68; after `additionalOccurrences`), and in Extract IIFE (M, Python #69; after #68).
-  - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71; after Simplify Constant Condition).
+  - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71).
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
@@ -49,6 +48,7 @@
 - `riktig-cs` cannot load Serilog from `test/Serilog.Tests/Serilog.Tests.csproj` ("Project does not contain 'Compile' target"), though `dotnet test` works there.
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
   The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
+- Have another model make an [adversarial pass](docs/adversarial-pass.md) over Simplify Constant Condition, which had only the one of its author.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
@@ -64,6 +64,7 @@
   - Move Static Member, from the later pass of 2026-12-22: a member with a `static` local function (the call is written `P.L()`), a member of a nested type that uses a sibling without its type (`P.Rate` instead of `OuterP.P.Rate`), `x is P.K ? a : b` when the target is shadowed, and a reference in an interpolation that needs `global::`, which parentheses would allow.
   - Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches: top-level statements, whose list is that of the file and not of a block.
   - Consolidate Duplicate Conditional Fragments and Move Statement into Branches: a branch or statement that shares its line with a brace, and, in Move Statement into Branches with several copies, a named tuple element that the statement declares or a member of an anonymous type.
+  - Simplify Constant Condition: a `return;` that is dropped from a lambda, such as one given to `Task.Run`, and a `return` with a value in a lambda whose type is written.
   - Split And-Condition and Join Nested Ifs: a variable of the condition that a lambda captures, when no `goto` can jump back to before the `if`.
   - Rename: tuple elements, and any name when the program calls a record's synthesized `Equals`, `Deconstruct`, `GetHashCode` or `ToString`.
   - Both extractions, from the fifth pass: one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with `ref-or-pointer-across-boundary`, such as a `DateTime` local declared in the selection, `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection.

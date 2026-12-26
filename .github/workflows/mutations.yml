@@ -43,6 +43,7 @@ jobs:
           - ReplaceParameterWithValue
           - ReturnFromEachBranch
           - Rewriting
+          - SimplifyConstantCondition
           - SplitAndCondition
           - UnrollLoop
           - Verification

@@ -14,6 +14,9 @@ public record Restructuring(IReadOnlyList<SourceEdit> Edits, SyntaxNode Expected
     /// <summary>Gets the statements that the change deletes because an identical one stays.</summary>
     public IReadOnlyList<StatementSyntax> DeletedCopies { get; init; } = [];
 
+    /// <summary>Gets the code that the change deletes because it never runs, or because its value is known.</summary>
+    public IReadOnlyList<SyntaxNode> DeletedCode { get; init; } = [];
+
     /// <summary>Gets the statement that the change writes in other places, or null.</summary>
     public StatementSyntax? CopiedStatement { get; init; }
 
@@ -25,7 +28,7 @@ public record Restructuring(IReadOnlyList<SourceEdit> Edits, SyntaxNode Expected
         => await RewriteAndVerify.RunAsync(
             context.Document.Project.Solution,
             [.. Edits.Where(edit => !edit.Span.IsEmpty || edit.Pieces.Count > 0)],
-            (name, _) => name.SyntaxTree == context.Root.SyntaxTree && DeletedCopies.Any(copy => copy.FullSpan.Contains(name.Span)),
+            (name, _) => name.SyntaxTree == context.Root.SyntaxTree && DeletedCopies.Concat(DeletedCode).Any(deleted => deleted.FullSpan.Contains(name.Span)),
             allowCallerInfoChanges,
             new FurtherChecks(
                 (rewrite, token) => new RestructuringVerifier(context, this, rewrite).FindProblemAsync(token),

@@ -78,6 +78,9 @@ public class CorpusTests
     public Task ReturnFromEachBranch() => CheckAsync(AttackedRefactoring.ReturnFromEachBranch);
 
     [Fact]
+    public Task SimplifyConstantCondition() => CheckAsync(AttackedRefactoring.SimplifyConstantCondition);
+
+    [Fact]
     public Task SplitAndCondition() => CheckAsync(AttackedRefactoring.SplitAndCondition);
 
     [Fact]
