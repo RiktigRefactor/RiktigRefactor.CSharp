@@ -35,9 +35,11 @@ public static class RefactoringCatalog
             [
                 NewName,
                 new("allowDynamicAccess", OptionKind.Boolean, "Rename even if a dynamic operation or reflection uses the old or new name, with a warning at each such use. The program's behavior can change there."),
+                new("allowDynamicBindingAccess", OptionKind.Boolean, "The part of `allowDynamicAccess` for operations on a `dynamic` value, or with one as an argument."),
+                new("allowReflectionAccess", OptionKind.Boolean, "The part of `allowDynamicAccess` for calls of the reflection API that are given the name, such as `GetMethod(\"Total\")`."),
                 new("allowNameTextChanges", OptionKind.Boolean, "Rename even if a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name changes and may be data, such as a JSON key or a column name, with a warning at each such use. The program's behavior can change there."),
             ],
-            request => RenameCommand.Runnable(new RenameArguments(request.Workspace, request.File, request.At, request.Text("newName"), false, false, request.Flag("allowDynamicAccess"), request.Flag("allowNameTextChanges"))))
+            request => RenameCommand.Runnable(new RenameArguments(request.Workspace, request.File, request.At, request.Text("newName"), false, false, request.Flag("allowDynamicAccess"), request.Flag("allowNameTextChanges"), AllowDynamicBindingAccess: request.Flag("allowDynamicBindingAccess"), AllowReflectionAccess: request.Flag("allowReflectionAccess"))))
         {
             IsProven = true,
         },

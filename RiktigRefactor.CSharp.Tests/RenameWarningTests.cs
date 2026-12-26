@@ -58,6 +58,28 @@ public class RenameWarningTests
         Assert.Equal(line, allowed.Warnings.First(warning => warning.Code == WarningCodes.DynamicAccess).Location!.Start.Line);
     }
 
+    [Theory]
+    [InlineData("dynamic program = new Program(); program.Twice();", true, false)]
+    [InlineData("typeof(Program).GetMethod(\"Twice\");", false, true)]
+    [InlineData("dynamic program = typeof(Program).GetMethod(\"Twice\")!; program.Double();", true, true)]
+    public async Task EachKindOfDynamicAccessHasAnOption(string statement, bool needsDynamicBinding, bool needsReflection)
+    {
+        var source = "class Program\n{\n    public void Twice() { }\n    static void Main()\n    {\n        " + statement + "\n    }\n}\n";
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = source });
+        var document = TestWorkspace.FindDocument(solution, "Program.cs");
+        var position = source.IndexOf("Twice", StringComparison.Ordinal);
+
+        foreach (var (allowsDynamicBinding, allowsReflection) in new[] { (false, false), (true, false), (false, true), (true, true) })
+        {
+            var result = await RenameRefactoring.RenameAsync(solution, document, position, "Double", allowDynamicBindingAccess: allowsDynamicBinding, allowReflectionAccess: allowsReflection, cancellationToken: TestContext.Current.CancellationToken);
+
+            var isAllowed = (allowsDynamicBinding || !needsDynamicBinding) && (allowsReflection || !needsReflection);
+            Assert.Equal(isAllowed ? RefactoringStatus.Success : RefactoringStatus.Refused, result.Status);
+            var missing = allowsReflection || !needsReflection ? "--allow-dynamic-binding-access" : "--allow-reflection-access";
+            Assert.All(result.Reasons, reason => Assert.Contains(needsDynamicBinding && !allowsDynamicBinding ? "--allow-dynamic-binding-access" : missing, reason.Suggestion, StringComparison.Ordinal));
+        }
+    }
+
     static async Task<RefactoringResult> RenameAsync(string newName)
     {
         var (files, selection) = SelectionMarkers.Strip(new Dictionary<string, string> { ["Program.cs"] = Source });

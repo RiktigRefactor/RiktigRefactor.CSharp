@@ -90,7 +90,7 @@ public record AttackedRefactoring(
         "the new name",
         AttacksSelections: false,
         [AllowDynamicAccess, AllowNameTextChanges],
-        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowDynamicAccess), attack.Has(AllowNameTextChanges), cancellationToken))
+        (solution, document, attack, cancellationToken) => RenameRefactoring.RenameAsync(solution, document, attack.Place.Start, attack.Argument, attack.Has(AllowDynamicAccess), attack.Has(AllowNameTextChanges), cancellationToken: cancellationToken))
     {
         ExampleArgument = "Renamed",
         ExampleMembers = CallTwice,

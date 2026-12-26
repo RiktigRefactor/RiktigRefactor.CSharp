@@ -16,8 +16,14 @@ public static class RenameRefactoring
     /// <summary>Compiler errors that mean the new name collides with an existing declaration.</summary>
     static readonly HashSet<string> DeclarationConflictErrors = ["CS0100", "CS0101", "CS0102", "CS0111", "CS0128", "CS0136"];
 
+    const string AllowDynamicBinding = "allowDynamicBindingAccess";
+    const string AllowReflection = "allowReflectionAccess";
+
     const string SuggestionForNameTexts = "Only if none of these strings is data that must stay the same, let them change (`--allow-name-text-changes`).";
 
+    /// <param name="allowDynamicAccess">Allows what <paramref name="allowDynamicBindingAccess"/> and <paramref name="allowReflectionAccess"/> allow.</param>
+    /// <param name="allowDynamicBindingAccess">Allows a <c>dynamic</c> operation that uses the old or the new name.</param>
+    /// <param name="allowReflectionAccess">Allows a call of the reflection API that is given the old or the new name.</param>
     public static async Task<RefactoringResult> RenameAsync(
         Solution solution,
         DocumentId documentId,
@@ -25,11 +31,13 @@ public static class RenameRefactoring
         string newName,
         bool allowDynamicAccess = false,
         bool allowNameTextChanges = false,
+        bool allowDynamicBindingAccess = false,
+        bool allowReflectionAccess = false,
         CancellationToken cancellationToken = default)
         => await InputErrors.FindRefusalAsync(solution, [documentId], cancellationToken).ConfigureAwait(false)
-            ?? await RenameInCompilingCodeAsync(solution, documentId, position, newName, allowDynamicAccess, allowNameTextChanges, cancellationToken).ConfigureAwait(false);
+            ?? await RenameInCompilingCodeAsync(solution, documentId, position, newName, new AllowedLookups(allowDynamicAccess || allowDynamicBindingAccess, allowDynamicAccess || allowReflectionAccess), allowNameTextChanges, cancellationToken).ConfigureAwait(false);
 
-    static async Task<RefactoringResult> RenameInCompilingCodeAsync(Solution solution, DocumentId documentId, int position, string newName, bool allowDynamicAccess, bool allowNameTextChanges, CancellationToken cancellationToken)
+    static async Task<RefactoringResult> RenameInCompilingCodeAsync(Solution solution, DocumentId documentId, int position, string newName, AllowedLookups allowed, bool allowNameTextChanges, CancellationToken cancellationToken)
     {
         var document = solution.GetDocument(documentId) ?? throw new ArgumentException("Document not in solution.", nameof(documentId));
         var symbol = await FindRenameableSymbolAsync(document, position, cancellationToken).ConfigureAwait(false);
@@ -60,9 +68,10 @@ public static class RenameRefactoring
         }
 
         var dynamicAccesses = await FindDynamicAccessesAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
-        if (dynamicAccesses is [var access, ..] && !allowDynamicAccess)
+        if (dynamicAccesses.FirstOrDefault(access => !allowed.Includes(access)) is { } notAllowed)
         {
-            return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, access.Message, access.Location, "Allow the program's behavior to change there (`--allow-dynamic-access`).");
+            var option = notAllowed.AllowedBy == AllowReflection ? "--allow-reflection-access" : "--allow-dynamic-binding-access";
+            return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, notAllowed.Message, notAllowed.Location, $"Allow the program's behavior to change there (`{option}`, or `--allow-dynamic-access` for every kind of use by name).");
         }
 
         var (originalSolution, originalTarget) = (solution, target);
@@ -201,7 +210,7 @@ public static class RenameRefactoring
     /// <summary>The code that uses the old or the new name by its spelling when it runs: `dynamic` operations, and, for what reflection can find, calls that are given the name.</summary>
     static async Task<IReadOnlyList<Warning>> FindDynamicAccessesAsync(Solution solution, ISymbol target, string oldName, string newName, CancellationToken cancellationToken)
     {
-        var bound = await DynamicAccess.FindAllAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false);
+        var bound = (await DynamicAccess.FindAllAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)).Select(use => use with { AllowedBy = AllowDynamicBinding }).ToList();
         var canBeReflected = target is (INamespaceOrTypeSymbol and not ITypeParameterSymbol) or IFieldSymbol or IPropertySymbol or IEventSymbol or IMethodSymbol { MethodKind: not MethodKind.LocalFunction };
         if (!canBeReflected)
         {
@@ -210,7 +219,7 @@ public static class RenameRefactoring
 
         var ofOldName = await ReflectionLookups.FindAllAsync(solution, oldName, target.ContainingType, target, cancellationToken).ConfigureAwait(false);
         var ofNewName = await ReflectionLookups.FindAllAsync(solution, newName, target.ContainingType, null, cancellationToken).ConfigureAwait(false);
-        return [.. bound, .. ofOldName, .. ofNewName];
+        return [.. bound, .. ofOldName.Concat(ofNewName).Select(lookup => lookup with { AllowedBy = AllowReflection })];
     }
 
     /// <summary>
@@ -376,5 +385,11 @@ public static class RenameRefactoring
         }
 
         return counts;
+    }
+
+    /// <summary>The kinds of use by name that the caller allows.</summary>
+    record AllowedLookups(bool DynamicBinding, bool Reflection)
+    {
+        public bool Includes(Warning access) => access.AllowedBy == AllowReflection ? Reflection : DynamicBinding;
     }
 }
