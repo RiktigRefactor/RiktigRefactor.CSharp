@@ -82,6 +82,7 @@ Extract Method also refuses:
 | `implicit-reference` | The compiler, the runtime or the standard library may look for a method with the name, such as `Main`, `Dispose`, `GetEnumerator` or `ShouldSerialize…`. |
 | `name-collision` | The name is written anywhere in the type, in any of its parts and nested types, or it already means something where the method would be: a member of a base type, an interface or an enclosing type, a type, a namespace, an alias or an imported member. So the method never overloads or hides anything. |
 | `preprocessor-region` | Code that is conditionally compiled out mentions the name, or a `#pragma`, `#nullable` or `#line` directive is between the selection and the end of its member. Also when the project, or a project it uses, has an `#if` or `#elif` that depends on a symbol another configuration may define differently, such as `DEBUG`, and not only on the target framework and platform or on a symbol its file defines, and that changes a declaration, not only the body of a member: the code it compiles there can give the selection's code other types or members, and only the loaded configuration can be checked. |
+| `contains-await` | The selection awaits in a way that an async method would change; see [Selections that await](#selections-that-await). |
 | `binding-would-change` | The selection uses a variable whose type comes from the parameters of a lambda that does not write their types, and the lambda is in an argument of a call, object creation, indexer or collection initializer that has another candidate with as many parameters, in an operand of a user-defined operator, or in a collection expression or a call or indexer after `?.`; only the one that receives the lambda counts, and those around another lambda that holds it. The new method's parameter could make the lambda fit another overload, which the compiler could then choose. Also when the lambda around the selection is in such a place and the call would let it fit a delegate that returns nothing: the selection is its whole expression body and not a call, assignment, increment, `await` or object creation, or is statements whose end can't be reached. Extract Non-capturing Lambda / IIFE refuses these too. |
 | `struct-this` | The method would be an instance method of a struct, and the selection is in a constructor, where `this` is not yet assigned, in a lambda or local function, which can't use `this`, or in an `init` accessor of a readonly struct. |
 | `initialization-order` | The method would be static, the type has a static constructor, and the selection is in a lambda, a local function, or a static async method or iterator, which can run while the static constructor does; a call of a static method would wait for it. |
@@ -105,6 +106,26 @@ See [hazards](hazards.md) for why each known way to change behavior is ruled out
 
 - It does not find other copies of the selected code.
 - A name that reflection computes at run time, or from constants with no literal that is part of the name, is not checked: if it equals the new name, reflection that found no method with that name will find the new one.
+
+## Selections that await
+
+A selection with `await` becomes an async method, whose call is awaited: `var order = await LoadOrder(id);`.
+Where the code after an `await` runs, such as in the context of a user interface, stays the same: when every `await` of the selection has `ConfigureAwait(false)`, the call gets it too.
+An async function also catches the exceptions of its code, and puts back the values that flow with the execution when it returns, so these are refused with `contains-await`:
+
+- `ConfigureAwait(false)` on some of the `await`s only, or an `await` of something other than `Task`, `ValueTask`, `Task.Yield()`, or an `IAsyncEnumerable` or `IAsyncDisposable`, because where the code goes on is not known;
+- a `try` around the selection with an exception filter (`when`), which would run after the `finally` clauses inside the selection instead of before them;
+- a change of an `AsyncLocal`, the current culture, `Activity.Current`, a logging scope or a `TransactionScope`, unless no code of the function runs after the selection.
+  Any use of such a value that is not plainly a read counts, in the selection and in all code of the workspace that it can run, also where the compiler makes the call, such as `Dispose` of a `using`, the enumerator of a `foreach`, or `ToString` of a hole in a string.
+  When the workspace has such a change anywhere, a selection that runs code which can't be followed, such as a delegate or a `dynamic` operation, is refused too.
+
+Two things are not found:
+
+- A library can change such a value: `ActivitySource.StartActivity`, `ILogger.BeginScope`, `LogContext.PushProperty` and `new TransactionScope(…)` are known, but others are not, so check libraries for tracing, logging, transactions, tenants and users.
+- A synchronization context that is not `SynchronizationContext.Current` while it runs its callbacks: the code after the call goes on in the context, though the selection had left it.
+  The contexts of Windows Forms, WPF and the test frameworks are current there.
+
+In an instance member of a struct, a selection with `await` is refused with `struct-this`, because an async method works on a copy of `this`.
 
 ## Command
 

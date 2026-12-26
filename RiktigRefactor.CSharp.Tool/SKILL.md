@@ -40,6 +40,7 @@ A refactoring changes how code is written, not what it does.
 | `extract-method --new-name NAME` | range | Moves an expression or whole statements of one block into a new private method after the member they are in, and calls it. |
 
 Statements extracted with `extract-iife` or `extract-method` may contain a `return` when no path goes on after them, such as a whole branch that returns; the call is then returned.
+Statements with `await` become an async function, whose call is awaited.
 
 ## Experimental refactorings
 

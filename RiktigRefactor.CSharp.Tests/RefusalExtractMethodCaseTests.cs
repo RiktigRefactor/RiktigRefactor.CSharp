@@ -12,14 +12,6 @@ public class RefusalExtractMethodCaseTests
             .RunAsync();
 
     [Fact]
-    [Spec("C# spec §12.9.9 Await expressions")]
-    public Task AwaitInSelection()
-        => ExtractMethodCase.InDirectory("refuse/await-in-selection")
-            .ExpectRefusal("contains-await")
-            .NaiveShouldFail()
-            .RunAsync();
-
-    [Fact]
     [Spec("C# spec §13.10.2 The break statement")]
     public Task BreakInSelection()
         => ExtractMethodCase.InDirectory("refuse/break-in-selection")

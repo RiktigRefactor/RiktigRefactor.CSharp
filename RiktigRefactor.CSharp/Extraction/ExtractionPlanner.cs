@@ -54,6 +54,7 @@ public static class ExtractionPlanner
             UnrewritableThisUses = unrewritable,
             ParameterTypes = parameterTypes,
             ReturnOfFunction = returnOfFunction,
+            Awaits = AwaitsInSelection.Find(model, selection, cancellationToken),
         };
     }
 

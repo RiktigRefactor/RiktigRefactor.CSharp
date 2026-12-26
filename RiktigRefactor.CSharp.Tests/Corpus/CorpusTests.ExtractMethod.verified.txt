@@ -1,4 +1,259 @@
-﻿b1-closure_before sel: refused, captured-variable
+﻿attack-csharp-57-pass-ambient a: refused, contains-await
+attack-csharp-57-pass-ambient b: refused, contains-await
+attack-csharp-57-pass-ambient c: refused, contains-await
+attack-csharp-57-pass-ambient d: refused, contains-await
+attack-csharp-57-pass-ambient e: refused, contains-await
+attack-csharp-57-pass-ambient f: refused, contains-await
+attack-csharp-57-pass-ambient g: refused, contains-await
+attack-csharp-57-pass-ambient h: refused, contains-await
+attack-csharp-57-pass-ambient i: refused, contains-await
+attack-csharp-57-pass-ambient j: refused, contains-await
+attack-csharp-57-pass-ambient k: accepted
+attack-csharp-57-pass-ambient l: refused, contains-await
+attack-csharp-57-pass-ambient m: refused, contains-await
+attack-csharp-57-pass-ambient2 a: refused, contains-await
+attack-csharp-57-pass-ambient2 b: refused, contains-await
+attack-csharp-57-pass-ambient2 c: refused, contains-await
+attack-csharp-57-pass-ambient2 d: refused, contains-await
+attack-csharp-57-pass-ambient2 e: refused, contains-await
+attack-csharp-57-pass-ambient2 f: refused, contains-await
+attack-csharp-57-pass-ambient2 g: refused, contains-await
+attack-csharp-57-pass-ambient2 h: refused, contains-await
+attack-csharp-57-pass-ambient2 i: refused, contains-await
+attack-csharp-57-pass-ambient2 j: accepted
+attack-csharp-57-pass-ambient2 k: refused, contains-await
+attack-csharp-57-pass-ambient2 l: refused, contains-await
+attack-csharp-57-pass-awaitables a: refused, struct-this
+attack-csharp-57-pass-awaitables b: refused, contains-await
+attack-csharp-57-pass-awaitables c: refused, contains-await
+attack-csharp-57-pass-awaitables d: refused, contains-await
+attack-csharp-57-pass-awaitables e: refused, contains-await
+attack-csharp-57-pass-awaitables f: refused, contains-await
+attack-csharp-57-pass-awaitables g: refused, contains-await
+attack-csharp-57-pass-awaitables h: refused, contains-await
+attack-csharp-57-pass-awaitables i: refused, contains-await
+attack-csharp-57-pass-awaitables j: accepted
+attack-csharp-57-pass-awaitables k: accepted
+attack-csharp-57-pass-context a: refused, contains-await
+attack-csharp-57-pass-context b: refused, contains-await
+attack-csharp-57-pass-context c: refused, contains-await
+attack-csharp-57-pass-context d: refused, contains-await
+attack-csharp-57-pass-context e: refused, contains-await
+attack-csharp-57-pass-context f: refused, contains-await
+attack-csharp-57-pass-context g: accepted
+attack-csharp-57-pass-context h: accepted
+attack-csharp-57-pass-context2 a: refused, contains-await
+attack-csharp-57-pass-context2 b: accepted
+attack-csharp-57-pass-context2 c: refused, contains-await
+attack-csharp-57-pass-context2 d: refused, captured-variable
+attack-csharp-57-pass-context2 e: refused, contains-await
+attack-csharp-57-pass-context2 f: refused, contains-await
+attack-csharp-57-pass-context2 g: accepted
+attack-csharp-57-pass-misc a: accepted
+attack-csharp-57-pass-misc b: accepted
+attack-csharp-57-pass-misc c: accepted
+attack-csharp-57-pass-misc d: accepted
+attack-csharp-57-pass-misc e: accepted
+attack-csharp-57-pass-misc f: accepted
+attack-csharp-57-pass-misc g: accepted
+attack-csharp-57-pass-misc h: accepted
+attack-csharp-57-pass-misc i: accepted
+attack-csharp-57-pass-notask a: accepted
+attack-csharp-57-pass-notask b: accepted
+attack-csharp-57-pass-notask c: accepted
+attack-csharp-57-pass-owntask a: accepted
+attack-csharp-57-pass-owntask b: accepted
+attack-csharp-57-pass-shapes a: accepted
+attack-csharp-57-pass-shapes b: accepted
+attack-csharp-57-pass-shapes c: refused, invalid-selection
+attack-csharp-57-pass-shapes d: accepted
+attack-csharp-57-pass-shapes e: refused, non-local-control-flow
+attack-csharp-57-pass-shapes f: accepted
+attack-csharp-57-pass-shapes g: accepted
+attack-csharp-57-pass-shapes h: accepted
+attack-csharp-57-pass-shapes i: accepted
+attack-csharp-57-pass-shapes j: accepted
+attack-csharp-57-pass-shapes k: refused, contains-await
+attack-csharp-57-pass-shapes l: accepted
+attack-csharp-57-pass-shapes m: accepted
+attack-csharp-57-pass-shapes n: accepted
+attack-csharp-57-pass-toplevel a: refused, invalid-selection
+attack-csharp-57-pass-toplevel b: refused, unsupported-place
+author-await-aw2-fuzz-2-0000 a10: accepted
+author-await-aw2-fuzz-2-0000 a11: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0000 a13: accepted
+author-await-aw2-fuzz-2-0000 a15: accepted
+author-await-aw2-fuzz-2-0000 a20: accepted
+author-await-aw2-fuzz-2-0000 a22: refused, would-introduce-errors
+author-await-aw2-fuzz-2-0000 a24: accepted
+author-await-aw2-fuzz-2-0000 a27: refused, arithmetic-context
+author-await-aw2-fuzz-2-0000 a29: refused, contains-await
+author-await-aw2-fuzz-2-0000 a3: accepted
+author-await-aw2-fuzz-2-0000 a7: accepted
+author-await-aw2-fuzz-2-0001 a12: accepted
+author-await-aw2-fuzz-2-0001 a19: accepted
+author-await-aw2-fuzz-2-0001 a20: refused, unsupported-construct
+author-await-aw2-fuzz-2-0001 a3: accepted
+author-await-aw2-fuzz-2-0001 a5: accepted
+author-await-aw2-fuzz-2-0002 a4: accepted
+author-await-aw2-fuzz-2-0002 a6: refused, disposal-would-move
+author-await-aw2-fuzz-2-0003 a10: accepted
+author-await-aw2-fuzz-2-0003 a11: accepted
+author-await-aw2-fuzz-2-0003 a12: accepted
+author-await-aw2-fuzz-2-0003 a16: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0003 a17: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0003 a21: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0003 a26: refused, contains-await
+author-await-aw2-fuzz-2-0003 a29: accepted
+author-await-aw2-fuzz-2-0003 a30: accepted
+author-await-aw2-fuzz-2-0003 a5: accepted
+author-await-aw2-fuzz-2-0003 a9: accepted
+author-await-aw2-fuzz-2-0004 a10: accepted
+author-await-aw2-fuzz-2-0004 a11: accepted
+author-await-aw2-fuzz-2-0004 a5: accepted
+author-await-aw2-fuzz-2-0004 a6: accepted
+author-await-aw2-fuzz-2-0004 a9: accepted
+author-await-aw2-fuzz-2-0005 a11: accepted
+author-await-aw2-fuzz-2-0005 a12: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0005 a13: refused, contains-await
+author-await-aw2-fuzz-2-0005 a15: accepted
+author-await-aw2-fuzz-2-0005 a1: accepted
+author-await-aw2-fuzz-2-0005 a4: accepted
+author-await-aw2-fuzz-2-0005 a7: refused, captured-variable
+author-await-aw2-fuzz-2-0005 a8: accepted
+author-await-aw2-fuzz-2-0005 a9: accepted
+author-await-aw2-fuzz-2-0006 a12: accepted
+author-await-aw2-fuzz-2-0006 a13: refused, contains-await
+author-await-aw2-fuzz-2-0006 a14: accepted
+author-await-aw2-fuzz-2-0006 a3: accepted
+author-await-aw2-fuzz-2-0006 a5: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0006 a7: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0008 a2: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0008 a6: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0008 a7: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0009 a3: refused, unsupported-place
+author-await-aw2-fuzz-2-0009 a8: refused, unsupported-place
+author-await-aw2-fuzz-2-0010 a10: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0010 a12: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0010 a13: refused, writes-lost-on-exception
+author-await-aw2-fuzz-2-0010 a4: accepted
+author-await-aw2-fuzz-2-0010 a8: accepted
+author-await-aw2-fuzz-2-0011 a10: accepted
+author-await-aw2-fuzz-2-0011 a12: refused, non-local-control-flow
+author-await-aw2-fuzz-2-0011 a17: accepted
+author-await-aw2-fuzz-2-0011 a18: accepted
+author-await-aw2-fuzz-2-0011 a3: accepted
+author-await-aw2-fuzz-2-0011 a5: accepted
+author-await-aw2-fuzz-2-0011 a6: accepted
+author-await-aw2-fuzz-2-0011 a9: accepted
+author-await-ctx1-fuzz-1-0000 a13: refused, contains-await
+author-await-ctx1-fuzz-1-0000 a15: accepted
+author-await-ctx1-fuzz-1-0000 a18: refused, non-local-control-flow
+author-await-ctx1-fuzz-1-0000 a21: refused, captured-variable
+author-await-ctx1-fuzz-1-0000 a22: accepted
+author-await-ctx1-fuzz-1-0000 a24: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0000 a26: accepted
+author-await-ctx1-fuzz-1-0000 a28: accepted
+author-await-ctx1-fuzz-1-0000 a31: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0000 a33: accepted
+author-await-ctx1-fuzz-1-0000 a34: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0000 a36: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0000 a37: accepted
+author-await-ctx1-fuzz-1-0000 a39: accepted
+author-await-ctx1-fuzz-1-0000 a45: accepted
+author-await-ctx1-fuzz-1-0000 a48: accepted
+author-await-ctx1-fuzz-1-0000 a49: accepted
+author-await-ctx1-fuzz-1-0000 a4: accepted
+author-await-ctx1-fuzz-1-0000 a51: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0000 a53: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0000 a9: accepted
+author-await-ctx1-fuzz-1-0001 a2: accepted
+author-await-ctx1-fuzz-1-0001 a4: accepted
+author-await-ctx1-fuzz-1-0002 a2: refused, contains-await
+author-await-ctx1-fuzz-1-0002 a4: accepted
+author-await-ctx1-fuzz-1-0003 a2: accepted
+author-await-ctx1-fuzz-1-0004 a11: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0004 a15: accepted
+author-await-ctx1-fuzz-1-0004 a18: refused, contains-await
+author-await-ctx1-fuzz-1-0004 a19: accepted
+author-await-ctx1-fuzz-1-0004 a22: refused, arithmetic-context
+author-await-ctx1-fuzz-1-0004 a25: refused, arithmetic-context
+author-await-ctx1-fuzz-1-0004 a26: refused, arithmetic-context
+author-await-ctx1-fuzz-1-0004 a29: accepted
+author-await-ctx1-fuzz-1-0004 a30: refused, non-local-control-flow
+author-await-ctx1-fuzz-1-0004 a31: accepted
+author-await-ctx1-fuzz-1-0004 a3: accepted
+author-await-ctx1-fuzz-1-0004 a6: refused, arithmetic-context
+author-await-ctx1-fuzz-1-0004 a8: accepted
+author-await-ctx1-fuzz-1-0004 a9: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0005 a10: accepted
+author-await-ctx1-fuzz-1-0005 a12: accepted
+author-await-ctx1-fuzz-1-0005 a14: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0005 a2: accepted
+author-await-ctx1-fuzz-1-0005 a4: refused, contains-await
+author-await-ctx1-fuzz-1-0005 a8: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0006 a15: accepted
+author-await-ctx1-fuzz-1-0006 a17: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0006 a21: accepted
+author-await-ctx1-fuzz-1-0006 a22: accepted
+author-await-ctx1-fuzz-1-0006 a25: accepted
+author-await-ctx1-fuzz-1-0006 a26: refused, contains-await
+author-await-ctx1-fuzz-1-0006 a2: accepted
+author-await-ctx1-fuzz-1-0006 a4: accepted
+author-await-ctx1-fuzz-1-0006 a6: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0006 a9: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0007 a12: refused, contains-await
+author-await-ctx1-fuzz-1-0007 a16: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0007 a19: accepted
+author-await-ctx1-fuzz-1-0007 a20: refused, contains-await
+author-await-ctx1-fuzz-1-0007 a7: accepted
+author-await-ctx1-fuzz-1-0007 a8: refused, writes-lost-on-exception
+author-await-ctx1-fuzz-1-0008 a10: accepted
+author-await-ctx1-fuzz-1-0008 a12: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0008 a17: accepted
+author-await-ctx1-fuzz-1-0008 a19: refused, contains-await
+author-await-ctx1-fuzz-1-0008 a21: accepted
+author-await-ctx1-fuzz-1-0008 a5: accepted
+author-await-ctx1-fuzz-1-0008 a7: accepted
+author-await-ctx1-fuzz-1-0009 a3: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0009 a6: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a11: accepted
+author-await-ctx1-fuzz-1-0010 a12: accepted
+author-await-ctx1-fuzz-1-0010 a16: accepted
+author-await-ctx1-fuzz-1-0010 a18: accepted
+author-await-ctx1-fuzz-1-0010 a19: accepted
+author-await-ctx1-fuzz-1-0010 a20: accepted
+author-await-ctx1-fuzz-1-0010 a21: accepted
+author-await-ctx1-fuzz-1-0010 a22: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a24: accepted
+author-await-ctx1-fuzz-1-0010 a26: accepted
+author-await-ctx1-fuzz-1-0010 a27: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a28: refused, non-local-control-flow
+author-await-ctx1-fuzz-1-0010 a2: accepted
+author-await-ctx1-fuzz-1-0010 a33: accepted
+author-await-ctx1-fuzz-1-0010 a34: accepted
+author-await-ctx1-fuzz-1-0010 a36: accepted
+author-await-ctx1-fuzz-1-0010 a37: accepted
+author-await-ctx1-fuzz-1-0010 a39: accepted
+author-await-ctx1-fuzz-1-0010 a3: accepted
+author-await-ctx1-fuzz-1-0010 a40: refused, non-local-control-flow
+author-await-ctx1-fuzz-1-0010 a42: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0010 a46: accepted
+author-await-ctx1-fuzz-1-0010 a48: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a50: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a52: accepted
+author-await-ctx1-fuzz-1-0010 a55: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0010 a56: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a57: refused, method-identity-observable
+author-await-ctx1-fuzz-1-0010 a58: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a5: accepted
+author-await-ctx1-fuzz-1-0010 a8: accepted
+author-await-ctx1-fuzz-1-0010 a9: accepted
+author-await-ctx1-fuzz-1-0011 a3: accepted
+author-await-ctx1-fuzz-1-0011 a5: accepted
+author-await-ctx1-fuzz-1-0011 a7: accepted
+author-await-ctx1-fuzz-1-0011 a8: accepted
+b1-closure_before sel: refused, captured-variable
 b1-closure_later_in_loop sel: refused, captured-variable
 b1-closure_loopvar sel: refused, captured-variable
 b1-closure_static_field sel: refused, captured-variable
@@ -618,7 +873,7 @@ fuzz-p2 p2_e5: accepted
 fuzz-p2 p2_sA_0_0: accepted
 fuzz-p2 p2_sA_0_1: accepted
 fuzz-p2 p2_sA_0_2: accepted
-fuzz-p2 p2_sA_0_3: refused, contains-await
+fuzz-p2 p2_sA_0_3: accepted
 fuzz-p2 p2_sA_10_10: accepted
 fuzz-p2 p2_sA_10_11: accepted
 fuzz-p2 p2_sA_10_12: accepted
@@ -631,24 +886,24 @@ fuzz-p2 p2_sA_12_13: accepted
 fuzz-p2 p2_sA_13_13: accepted
 fuzz-p2 p2_sA_1_1: accepted
 fuzz-p2 p2_sA_1_2: accepted
-fuzz-p2 p2_sA_1_3: refused, contains-await
-fuzz-p2 p2_sA_1_4: refused, contains-await
+fuzz-p2 p2_sA_1_3: accepted
+fuzz-p2 p2_sA_1_4: accepted
 fuzz-p2 p2_sA_2_2: accepted
-fuzz-p2 p2_sA_2_3: refused, contains-await
-fuzz-p2 p2_sA_2_4: refused, contains-await
-fuzz-p2 p2_sA_2_5: refused, contains-await
-fuzz-p2 p2_sA_3_3: refused, contains-await
-fuzz-p2 p2_sA_3_4: refused, contains-await
-fuzz-p2 p2_sA_3_5: refused, contains-await
-fuzz-p2 p2_sA_3_6: refused, contains-await
+fuzz-p2 p2_sA_2_3: accepted
+fuzz-p2 p2_sA_2_4: accepted
+fuzz-p2 p2_sA_2_5: accepted
+fuzz-p2 p2_sA_3_3: accepted
+fuzz-p2 p2_sA_3_4: accepted
+fuzz-p2 p2_sA_3_5: accepted
+fuzz-p2 p2_sA_3_6: accepted
 fuzz-p2 p2_sA_4_4: accepted
-fuzz-p2 p2_sA_4_5: refused, contains-await
-fuzz-p2 p2_sA_4_6: refused, contains-await
-fuzz-p2 p2_sA_4_7: refused, contains-await
-fuzz-p2 p2_sA_5_5: refused, contains-await
-fuzz-p2 p2_sA_5_6: refused, contains-await
-fuzz-p2 p2_sA_5_7: refused, contains-await
-fuzz-p2 p2_sA_5_8: refused, contains-await
+fuzz-p2 p2_sA_4_5: accepted
+fuzz-p2 p2_sA_4_6: accepted
+fuzz-p2 p2_sA_4_7: accepted
+fuzz-p2 p2_sA_5_5: accepted
+fuzz-p2 p2_sA_5_6: accepted
+fuzz-p2 p2_sA_5_7: accepted
+fuzz-p2 p2_sA_5_8: accepted
 fuzz-p2 p2_sA_6_6: accepted
 fuzz-p2 p2_sA_6_7: accepted
 fuzz-p2 p2_sA_6_8: accepted
@@ -1058,8 +1313,8 @@ method-2026-12-22b-forward-ref b: refused, declaration-escapes
 method-2026-12-22b-forward-ref c: refused, declaration-escapes
 method-2026-12-22b-gen-asynclinq g0: refused, unsupported-place
 method-2026-12-22b-gen-asynclinq g100: refused, unsupported-place
-method-2026-12-22b-gen-asynclinq g101: refused, contains-await
-method-2026-12-22b-gen-asynclinq g102: refused, contains-await
+method-2026-12-22b-gen-asynclinq g101: accepted
+method-2026-12-22b-gen-asynclinq g102: accepted
 method-2026-12-22b-gen-asynclinq g103: refused, contains-await
 method-2026-12-22b-gen-asynclinq g104: accepted
 method-2026-12-22b-gen-asynclinq g105: accepted
@@ -1078,7 +1333,7 @@ method-2026-12-22b-gen-asynclinq g116: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g117: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g118: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g119: refused, uses-local-declaration
-method-2026-12-22b-gen-asynclinq g11: refused, contains-await
+method-2026-12-22b-gen-asynclinq g11: accepted
 method-2026-12-22b-gen-asynclinq g120: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g121: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g122: accepted
@@ -1089,7 +1344,7 @@ method-2026-12-22b-gen-asynclinq g126: accepted
 method-2026-12-22b-gen-asynclinq g127: accepted
 method-2026-12-22b-gen-asynclinq g128: accepted
 method-2026-12-22b-gen-asynclinq g129: accepted
-method-2026-12-22b-gen-asynclinq g12: refused, contains-await
+method-2026-12-22b-gen-asynclinq g12: accepted
 method-2026-12-22b-gen-asynclinq g130: accepted
 method-2026-12-22b-gen-asynclinq g131: accepted
 method-2026-12-22b-gen-asynclinq g132: accepted
@@ -1099,45 +1354,45 @@ method-2026-12-22b-gen-asynclinq g135: accepted
 method-2026-12-22b-gen-asynclinq g136: accepted
 method-2026-12-22b-gen-asynclinq g137: accepted
 method-2026-12-22b-gen-asynclinq g138: accepted
-method-2026-12-22b-gen-asynclinq g139: refused, contains-await
-method-2026-12-22b-gen-asynclinq g13: refused, contains-await
+method-2026-12-22b-gen-asynclinq g139: accepted
+method-2026-12-22b-gen-asynclinq g13: accepted
 method-2026-12-22b-gen-asynclinq g140: accepted
-method-2026-12-22b-gen-asynclinq g141: refused, contains-await
-method-2026-12-22b-gen-asynclinq g142: refused, contains-await
-method-2026-12-22b-gen-asynclinq g143: refused, contains-await
-method-2026-12-22b-gen-asynclinq g144: refused, contains-await
-method-2026-12-22b-gen-asynclinq g145: refused, contains-await
+method-2026-12-22b-gen-asynclinq g141: accepted
+method-2026-12-22b-gen-asynclinq g142: accepted
+method-2026-12-22b-gen-asynclinq g143: accepted
+method-2026-12-22b-gen-asynclinq g144: accepted
+method-2026-12-22b-gen-asynclinq g145: accepted
 method-2026-12-22b-gen-asynclinq g146: accepted
 method-2026-12-22b-gen-asynclinq g147: accepted
 method-2026-12-22b-gen-asynclinq g148: accepted
 method-2026-12-22b-gen-asynclinq g149: accepted
-method-2026-12-22b-gen-asynclinq g14: refused, contains-await
+method-2026-12-22b-gen-asynclinq g14: accepted
 method-2026-12-22b-gen-asynclinq g150: accepted
 method-2026-12-22b-gen-asynclinq g151: accepted
 method-2026-12-22b-gen-asynclinq g152: accepted
 method-2026-12-22b-gen-asynclinq g153: accepted
-method-2026-12-22b-gen-asynclinq g154: refused, contains-await
+method-2026-12-22b-gen-asynclinq g154: accepted
 method-2026-12-22b-gen-asynclinq g155: accepted
-method-2026-12-22b-gen-asynclinq g156: refused, contains-await
-method-2026-12-22b-gen-asynclinq g157: refused, contains-await
-method-2026-12-22b-gen-asynclinq g158: refused, contains-await
-method-2026-12-22b-gen-asynclinq g159: refused, contains-await
-method-2026-12-22b-gen-asynclinq g15: refused, contains-await
-method-2026-12-22b-gen-asynclinq g160: refused, contains-await
+method-2026-12-22b-gen-asynclinq g156: accepted
+method-2026-12-22b-gen-asynclinq g157: accepted
+method-2026-12-22b-gen-asynclinq g158: accepted
+method-2026-12-22b-gen-asynclinq g159: accepted
+method-2026-12-22b-gen-asynclinq g15: accepted
+method-2026-12-22b-gen-asynclinq g160: accepted
 method-2026-12-22b-gen-asynclinq g161: accepted
 method-2026-12-22b-gen-asynclinq g162: accepted
 method-2026-12-22b-gen-asynclinq g163: accepted
 method-2026-12-22b-gen-asynclinq g164: accepted
 method-2026-12-22b-gen-asynclinq g165: accepted
-method-2026-12-22b-gen-asynclinq g166: refused, contains-await
+method-2026-12-22b-gen-asynclinq g166: accepted
 method-2026-12-22b-gen-asynclinq g167: accepted
-method-2026-12-22b-gen-asynclinq g168: refused, contains-await
-method-2026-12-22b-gen-asynclinq g169: refused, contains-await
+method-2026-12-22b-gen-asynclinq g168: accepted
+method-2026-12-22b-gen-asynclinq g169: accepted
 method-2026-12-22b-gen-asynclinq g16: accepted
-method-2026-12-22b-gen-asynclinq g170: refused, contains-await
-method-2026-12-22b-gen-asynclinq g171: refused, contains-await
+method-2026-12-22b-gen-asynclinq g170: accepted
+method-2026-12-22b-gen-asynclinq g171: accepted
 method-2026-12-22b-gen-asynclinq g172: accepted
-method-2026-12-22b-gen-asynclinq g173: refused, contains-await
+method-2026-12-22b-gen-asynclinq g173: accepted
 method-2026-12-22b-gen-asynclinq g174: accepted
 method-2026-12-22b-gen-asynclinq g175: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g176: accepted
@@ -1155,7 +1410,7 @@ method-2026-12-22b-gen-asynclinq g186: refused, uses-local-declaration
 method-2026-12-22b-gen-asynclinq g187: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g188: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g189: refused, unsupported-construct
-method-2026-12-22b-gen-asynclinq g18: refused, contains-await
+method-2026-12-22b-gen-asynclinq g18: accepted
 method-2026-12-22b-gen-asynclinq g190: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g191: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g192: refused, unsupported-construct
@@ -1178,7 +1433,7 @@ method-2026-12-22b-gen-asynclinq g206: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g207: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g208: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g209: refused, invalid-selection
-method-2026-12-22b-gen-asynclinq g20: refused, contains-await
+method-2026-12-22b-gen-asynclinq g20: accepted
 method-2026-12-22b-gen-asynclinq g210: refused, unsupported-construct
 method-2026-12-22b-gen-asynclinq g211: accepted
 method-2026-12-22b-gen-asynclinq g212: refused, invalid-selection
@@ -1189,7 +1444,7 @@ method-2026-12-22b-gen-asynclinq g216: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g217: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g218: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g219: refused, target-typed-expression
-method-2026-12-22b-gen-asynclinq g21: refused, contains-await
+method-2026-12-22b-gen-asynclinq g21: accepted
 method-2026-12-22b-gen-asynclinq g220: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g221: refused, target-typed-expression
 method-2026-12-22b-gen-asynclinq g222: refused, selection-is-variable
@@ -1200,7 +1455,7 @@ method-2026-12-22b-gen-asynclinq g226: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g227: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g228: accepted
 method-2026-12-22b-gen-asynclinq g229: refused, invalid-selection
-method-2026-12-22b-gen-asynclinq g22: refused, contains-await
+method-2026-12-22b-gen-asynclinq g22: accepted
 method-2026-12-22b-gen-asynclinq g230: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g231: refused, target-typed-expression
 method-2026-12-22b-gen-asynclinq g232: accepted
@@ -1211,7 +1466,7 @@ method-2026-12-22b-gen-asynclinq g236: accepted
 method-2026-12-22b-gen-asynclinq g237: accepted
 method-2026-12-22b-gen-asynclinq g238: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g239: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g23: refused, contains-await
+method-2026-12-22b-gen-asynclinq g23: accepted
 method-2026-12-22b-gen-asynclinq g240: refused, target-typed-expression
 method-2026-12-22b-gen-asynclinq g241: accepted
 method-2026-12-22b-gen-asynclinq g242: refused, selection-is-variable
@@ -1233,7 +1488,7 @@ method-2026-12-22b-gen-asynclinq g256: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g257: refused, target-typed-expression
 method-2026-12-22b-gen-asynclinq g258: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g259: accepted
-method-2026-12-22b-gen-asynclinq g25: refused, contains-await
+method-2026-12-22b-gen-asynclinq g25: accepted
 method-2026-12-22b-gen-asynclinq g260: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g261: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g262: refused, target-typed-expression
@@ -1255,7 +1510,7 @@ method-2026-12-22b-gen-asynclinq g276: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g277: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g278: refused, target-typed-expression
 method-2026-12-22b-gen-asynclinq g279: accepted
-method-2026-12-22b-gen-asynclinq g27: refused, contains-await
+method-2026-12-22b-gen-asynclinq g27: accepted
 method-2026-12-22b-gen-asynclinq g280: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g281: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g282: refused, target-typed-expression
@@ -1264,11 +1519,11 @@ method-2026-12-22b-gen-asynclinq g284: refused, binding-would-change
 method-2026-12-22b-gen-asynclinq g285: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g286: accepted
 method-2026-12-22b-gen-asynclinq g287: refused, invalid-selection
-method-2026-12-22b-gen-asynclinq g288: refused, contains-await
+method-2026-12-22b-gen-asynclinq g288: accepted
 method-2026-12-22b-gen-asynclinq g289: refused, invalid-selection
-method-2026-12-22b-gen-asynclinq g28: refused, contains-await
-method-2026-12-22b-gen-asynclinq g290: refused, contains-await
-method-2026-12-22b-gen-asynclinq g291: refused, contains-await
+method-2026-12-22b-gen-asynclinq g28: accepted
+method-2026-12-22b-gen-asynclinq g290: refused, unsupported-construct
+method-2026-12-22b-gen-asynclinq g291: accepted
 method-2026-12-22b-gen-asynclinq g292: accepted
 method-2026-12-22b-gen-asynclinq g293: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g294: refused, invalid-selection
@@ -1277,7 +1532,7 @@ method-2026-12-22b-gen-asynclinq g296: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g297: accepted
 method-2026-12-22b-gen-asynclinq g298: accepted
 method-2026-12-22b-gen-asynclinq g299: accepted
-method-2026-12-22b-gen-asynclinq g29: refused, contains-await
+method-2026-12-22b-gen-asynclinq g29: accepted
 method-2026-12-22b-gen-asynclinq g2: accepted
 method-2026-12-22b-gen-asynclinq g300: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g301: refused, selection-is-variable
@@ -1285,9 +1540,9 @@ method-2026-12-22b-gen-asynclinq g302: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g303: accepted
 method-2026-12-22b-gen-asynclinq g304: accepted
 method-2026-12-22b-gen-asynclinq g305: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g306: refused, contains-await
-method-2026-12-22b-gen-asynclinq g307: refused, contains-await
-method-2026-12-22b-gen-asynclinq g308: refused, contains-await
+method-2026-12-22b-gen-asynclinq g306: accepted
+method-2026-12-22b-gen-asynclinq g307: accepted
+method-2026-12-22b-gen-asynclinq g308: accepted
 method-2026-12-22b-gen-asynclinq g309: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g30: accepted
 method-2026-12-22b-gen-asynclinq g310: accepted
@@ -1344,8 +1599,8 @@ method-2026-12-22b-gen-asynclinq g356: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g357: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g358: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g359: accepted
-method-2026-12-22b-gen-asynclinq g35: refused, contains-await
-method-2026-12-22b-gen-asynclinq g360: refused, contains-await
+method-2026-12-22b-gen-asynclinq g35: accepted
+method-2026-12-22b-gen-asynclinq g360: accepted
 method-2026-12-22b-gen-asynclinq g361: accepted
 method-2026-12-22b-gen-asynclinq g362: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g363: refused, selection-is-variable
@@ -1370,18 +1625,18 @@ method-2026-12-22b-gen-asynclinq g42: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g43: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g44: accepted
 method-2026-12-22b-gen-asynclinq g45: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g46: refused, contains-await
-method-2026-12-22b-gen-asynclinq g47: refused, contains-await
+method-2026-12-22b-gen-asynclinq g46: accepted
+method-2026-12-22b-gen-asynclinq g47: accepted
 method-2026-12-22b-gen-asynclinq g48: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g49: refused, contains-await
+method-2026-12-22b-gen-asynclinq g49: accepted
 method-2026-12-22b-gen-asynclinq g4: accepted
 method-2026-12-22b-gen-asynclinq g50: accepted
 method-2026-12-22b-gen-asynclinq g51: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g52: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g53: accepted
 method-2026-12-22b-gen-asynclinq g54: refused, invalid-selection
-method-2026-12-22b-gen-asynclinq g55: refused, contains-await
-method-2026-12-22b-gen-asynclinq g56: refused, contains-await
+method-2026-12-22b-gen-asynclinq g55: accepted
+method-2026-12-22b-gen-asynclinq g56: accepted
 method-2026-12-22b-gen-asynclinq g57: accepted
 method-2026-12-22b-gen-asynclinq g58: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g59: refused, invalid-selection
@@ -1410,17 +1665,17 @@ method-2026-12-22b-gen-asynclinq g79: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g7: accepted
 method-2026-12-22b-gen-asynclinq g80: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g81: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g82: refused, contains-await
+method-2026-12-22b-gen-asynclinq g82: refused, non-local-control-flow
 method-2026-12-22b-gen-asynclinq g83: accepted
 method-2026-12-22b-gen-asynclinq g84: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g85: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g86: refused, expression-writes-variable
 method-2026-12-22b-gen-asynclinq g87: refused, selection-is-variable
-method-2026-12-22b-gen-asynclinq g88: refused, contains-await
-method-2026-12-22b-gen-asynclinq g89: refused, contains-await
+method-2026-12-22b-gen-asynclinq g88: accepted
+method-2026-12-22b-gen-asynclinq g89: refused, non-local-control-flow
 method-2026-12-22b-gen-asynclinq g8: refused, selection-is-variable
 method-2026-12-22b-gen-asynclinq g90: refused, non-local-control-flow
-method-2026-12-22b-gen-asynclinq g91: refused, contains-await
+method-2026-12-22b-gen-asynclinq g91: accepted
 method-2026-12-22b-gen-asynclinq g92: accepted
 method-2026-12-22b-gen-asynclinq g93: refused, invalid-selection
 method-2026-12-22b-gen-asynclinq g94: refused, invalid-selection

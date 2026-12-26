@@ -36,17 +36,20 @@ public static class IifeWriter
 
         string Display(ITypeSymbol type) => type.ToMinimalDisplayString(model, position, ExtractedCodeText.TypeFormat);
 
-        var resultType = selection.IsExpression
+        var returnedType = selection.IsExpression
             ? plan.ExpressionType ?? expressionTypeFallback
             : ExtractedCodeText.ReturnedType(compilation, plan);
+        var resultType = ExtractedCodeText.DeclaredReturnType(compilation, plan, returnedType);
         var delegateType = DelegateType(compilation, parameterTypes, resultType);
         if (delegateType is null)
         {
             return null;
         }
 
-        var header = $"(({Display(delegateType)})(static ({string.Join(", ", parameterNames)}) =>";
-        var callSuffix = $"))({string.Join(", ", arguments)})";
+        var (awaitCall, afterCall) = ExtractedCodeText.AroundCall(plan);
+        var modifiers = plan.Awaits is null ? "static" : "static async";
+        var header = $"{awaitCall}(({Display(delegateType)})({modifiers} ({string.Join(", ", parameterNames)}) =>";
+        var callSuffix = $"))({string.Join(", ", arguments)}){afterCall}";
         var selectedText = text.ToString(selection.Span);
 
         if (selection.IsExpression)

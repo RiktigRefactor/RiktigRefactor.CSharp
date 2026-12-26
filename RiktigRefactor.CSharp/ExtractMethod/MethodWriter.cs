@@ -18,16 +18,18 @@ public static class MethodWriter
         var variableNames = plan.VariablesPassedIn.Select(variable => ExtractedCodeText.Escape(variable.Name)).ToList();
         var typeArguments = home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
         var beforeCall = selection.IsExpression ? string.Empty : ExtractedCodeText.BeforeCall(plan, Display);
-        var call = $"{beforeCall}{name}{typeArguments}({string.Join(", ", variableNames)}){(selection.IsExpression ? string.Empty : ";" + ExtractedCodeText.AfterCall(text, plan))}";
+        var (awaitCall, afterCall) = ExtractedCodeText.AroundCall(plan);
+        var call = $"{beforeCall}{awaitCall}{name}{typeArguments}({string.Join(", ", variableNames)}){afterCall}{(selection.IsExpression ? string.Empty : ";" + ExtractedCodeText.AfterCall(text, plan))}";
 
-        var returnType = selection.IsExpression ? plan.ExpressionType ?? expressionTypeFallback : ExtractedCodeText.ReturnedType(model.Compilation, plan);
+        var returnedType = selection.IsExpression ? plan.ExpressionType ?? expressionTypeFallback : ExtractedCodeText.ReturnedType(model.Compilation, plan);
+        var returnType = ExtractedCodeText.DeclaredReturnType(model.Compilation, plan, returnedType);
         var newLine = ExtractedCodeText.NewLineAt(text, position);
         var indent = ExtractedCodeText.IndentationAt(text, home.Member.GetFirstToken().SpanStart);
         var bodyIndent = indent + (indent.Contains('\t', StringComparison.Ordinal) ? "\t" : "    ");
         var functionStart = home.InsertionPosition + call.Length - selection.Span.Length;
 
         var function = new StringBuilder();
-        function.Append(newLine).Append(newLine).Append(indent).Append(Modifiers(home));
+        function.Append(newLine).Append(newLine).Append(indent).Append(Modifiers(home)).Append(plan.Awaits is null ? string.Empty : "async ");
         function.Append(returnType is null ? "void" : Display(returnType)).Append(' ').Append(name);
         var declarationsStart = functionStart + function.Length;
         var repeated = new Dictionary<int, int>();
