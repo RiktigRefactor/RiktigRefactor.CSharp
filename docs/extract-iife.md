@@ -53,8 +53,15 @@ An async function also catches the exceptions of its code, and puts back the val
 
 - `ConfigureAwait(false)` on some of the `await`s only, or an `await` of something other than `Task`, `ValueTask`, `Task.Yield()`, or an `IAsyncEnumerable` or `IAsyncDisposable`, because where the code goes on is not known;
 - a `try` around the selection with an exception filter (`when`), which would run after the `finally` clauses inside the selection instead of before them;
-- a change of an `AsyncLocal`, the current culture, `Activity.Current` or a logging scope, also in a method of the workspace that the selection calls, unless a `using` in the selection ends it, or no code of the function runs after the selection.
-  A library method that changes such a value without its name saying so is not found.
+- a change of an `AsyncLocal`, the current culture, `Activity.Current`, a logging scope or a `TransactionScope`, unless no code of the function runs after the selection.
+  Any use of such a value that is not plainly a read counts, in the selection and in all code of the workspace that it can run, also where the compiler makes the call, such as `Dispose` of a `using`, the enumerator of a `foreach`, or `ToString` of a hole in a string.
+  When the workspace has such a change anywhere, a selection that runs code which can't be followed, such as a delegate or a `dynamic` operation, is refused too.
+
+Two things are not found:
+
+- A library can change such a value: `ActivitySource.StartActivity`, `ILogger.BeginScope`, `LogContext.PushProperty` and `new TransactionScope(…)` are known, but others are not, so check libraries for tracing, logging, transactions, tenants and users.
+- A synchronization context that is not `SynchronizationContext.Current` while it runs its callbacks: the code after the call goes on in the context, though the selection had left it.
+  The contexts of Windows Forms, WPF and the test frameworks are current there.
 
 ## Command
 

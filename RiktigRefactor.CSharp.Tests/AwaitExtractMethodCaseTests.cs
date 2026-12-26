@@ -74,12 +74,13 @@ public class AwaitExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("await/ambient-value-changed-at-the-end")
             .RunAsync();
 
-    // The `using` in the selection puts the value back itself.
+    // A `using` in the selection begins and ends a scope; what it puts back is up to its `Dispose`.
     [Fact]
     [Spec("C# spec §15.14 Async functions")]
     [Spec("C# spec §13.14 The using statement")]
-    public Task ScopeThatTheSelectionEnds()
-        => ExtractMethodCase.InDirectory("await/scope-that-the-selection-ends")
+    public Task ScopeOfTheSelection()
+        => ExtractMethodCase.InDirectory("refuse/await-in-scope-of-the-selection")
+            .ExpectRefusal("contains-await")
             .RunAsync();
 
     // After the last `await` the code runs outside the context only if the first one had to wait.
@@ -135,5 +136,84 @@ public class AwaitExtractMethodCaseTests
     public Task AwaitInStruct()
         => ExtractMethodCase.InDirectory("refuse/await-in-struct")
             .ExpectRefusal("struct-this")
+            .RunAsync();
+
+    // `++` is no assignment, but writes the property.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §12.8.16 Postfix increment and decrement operators")]
+    public Task IncrementOfAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-increment-of-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // The property is an element of the target.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §12.21.2 Simple assignment")]
+    public Task DeconstructionIntoAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-deconstruction-into-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // The compiler calls `Dispose`.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task DisposeThatChangesAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-dispose-that-changes-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // The compiler calls `GetEnumerator`.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task EnumeratorThatChangesAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-enumerator-that-changes-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // Making the hole into text calls `ToString`.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §12.8.3 Interpolated string expressions")]
+    public Task HoleThatChangesAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-hole-that-changes-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // The compiler calls `Deconstruct`.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §12.7 Deconstruction")]
+    public Task DeconstructThatChangesAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-deconstruct-that-changes-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // Reading the field initializes its type.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task StaticInitializerThatChangesAmbientValue()
+        => ExtractMethodCase.InDirectory("refuse/await-with-static-initializer-that-changes-ambient-value")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // What the delegate runs is not known, and the program has a write.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    [Spec("C# spec §21.6 Delegate invocation")]
+    public Task Delegate()
+        => ExtractMethodCase.InDirectory("refuse/await-with-delegate")
+            .ExpectRefusal("contains-await")
+            .RunAsync();
+
+    // A change that the selection can't run is no reason to refuse.
+    [Fact]
+    [Spec("C# spec §15.14 Async functions")]
+    public Task BesideUnreachableAmbientValue()
+        => ExtractMethodCase.InDirectory("await/beside-unreachable-ambient-value")
             .RunAsync();
 }

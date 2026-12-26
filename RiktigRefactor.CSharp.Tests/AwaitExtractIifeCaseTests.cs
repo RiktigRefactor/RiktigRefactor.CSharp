@@ -74,12 +74,13 @@ public class AwaitExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("await/ambient-value-changed-at-the-end")
             .RunAsync();
 
-    // The `using` in the selection puts the value back itself.
+    // A `using` in the selection begins and ends a scope; what it puts back is up to its `Dispose`.
     [Fact]
     [Spec("C# spec §15.14 Async functions")]
     [Spec("C# spec §13.14 The using statement")]
-    public Task ScopeThatTheSelectionEnds()
-        => ExtractIifeCase.InDirectory("await/scope-that-the-selection-ends")
+    public Task ScopeOfTheSelection()
+        => ExtractIifeCase.InDirectory("refuse/await-in-scope-of-the-selection")
+            .ExpectRefusal("contains-await")
             .RunAsync();
 
     // After the last `await` the code runs outside the context only if the first one had to wait.

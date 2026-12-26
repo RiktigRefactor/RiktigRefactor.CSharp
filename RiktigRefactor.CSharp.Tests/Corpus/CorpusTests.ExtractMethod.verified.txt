@@ -1,4 +1,85 @@
-﻿author-await-aw2-fuzz-2-0000 a10: accepted
+﻿attack-csharp-57-pass-ambient a: refused, contains-await
+attack-csharp-57-pass-ambient b: refused, contains-await
+attack-csharp-57-pass-ambient c: refused, contains-await
+attack-csharp-57-pass-ambient d: refused, contains-await
+attack-csharp-57-pass-ambient e: refused, contains-await
+attack-csharp-57-pass-ambient f: refused, contains-await
+attack-csharp-57-pass-ambient g: refused, contains-await
+attack-csharp-57-pass-ambient h: refused, contains-await
+attack-csharp-57-pass-ambient i: refused, contains-await
+attack-csharp-57-pass-ambient j: refused, contains-await
+attack-csharp-57-pass-ambient k: accepted
+attack-csharp-57-pass-ambient l: refused, contains-await
+attack-csharp-57-pass-ambient m: refused, contains-await
+attack-csharp-57-pass-ambient2 a: refused, contains-await
+attack-csharp-57-pass-ambient2 b: refused, contains-await
+attack-csharp-57-pass-ambient2 c: refused, contains-await
+attack-csharp-57-pass-ambient2 d: refused, contains-await
+attack-csharp-57-pass-ambient2 e: refused, contains-await
+attack-csharp-57-pass-ambient2 f: refused, contains-await
+attack-csharp-57-pass-ambient2 g: refused, contains-await
+attack-csharp-57-pass-ambient2 h: refused, contains-await
+attack-csharp-57-pass-ambient2 i: refused, contains-await
+attack-csharp-57-pass-ambient2 j: accepted
+attack-csharp-57-pass-ambient2 k: refused, contains-await
+attack-csharp-57-pass-ambient2 l: refused, contains-await
+attack-csharp-57-pass-awaitables a: refused, struct-this
+attack-csharp-57-pass-awaitables b: refused, contains-await
+attack-csharp-57-pass-awaitables c: refused, contains-await
+attack-csharp-57-pass-awaitables d: refused, contains-await
+attack-csharp-57-pass-awaitables e: refused, contains-await
+attack-csharp-57-pass-awaitables f: refused, contains-await
+attack-csharp-57-pass-awaitables g: refused, contains-await
+attack-csharp-57-pass-awaitables h: refused, contains-await
+attack-csharp-57-pass-awaitables i: refused, contains-await
+attack-csharp-57-pass-awaitables j: accepted
+attack-csharp-57-pass-awaitables k: accepted
+attack-csharp-57-pass-context a: refused, contains-await
+attack-csharp-57-pass-context b: refused, contains-await
+attack-csharp-57-pass-context c: refused, contains-await
+attack-csharp-57-pass-context d: refused, contains-await
+attack-csharp-57-pass-context e: refused, contains-await
+attack-csharp-57-pass-context f: refused, contains-await
+attack-csharp-57-pass-context g: accepted
+attack-csharp-57-pass-context h: accepted
+attack-csharp-57-pass-context2 a: refused, contains-await
+attack-csharp-57-pass-context2 b: accepted
+attack-csharp-57-pass-context2 c: refused, contains-await
+attack-csharp-57-pass-context2 d: refused, captured-variable
+attack-csharp-57-pass-context2 e: refused, contains-await
+attack-csharp-57-pass-context2 f: refused, contains-await
+attack-csharp-57-pass-context2 g: accepted
+attack-csharp-57-pass-misc a: accepted
+attack-csharp-57-pass-misc b: accepted
+attack-csharp-57-pass-misc c: accepted
+attack-csharp-57-pass-misc d: accepted
+attack-csharp-57-pass-misc e: accepted
+attack-csharp-57-pass-misc f: accepted
+attack-csharp-57-pass-misc g: accepted
+attack-csharp-57-pass-misc h: accepted
+attack-csharp-57-pass-misc i: accepted
+attack-csharp-57-pass-notask a: accepted
+attack-csharp-57-pass-notask b: accepted
+attack-csharp-57-pass-notask c: accepted
+attack-csharp-57-pass-owntask a: accepted
+attack-csharp-57-pass-owntask b: accepted
+attack-csharp-57-pass-shapes a: accepted
+attack-csharp-57-pass-shapes b: accepted
+attack-csharp-57-pass-shapes c: refused, invalid-selection
+attack-csharp-57-pass-shapes d: accepted
+attack-csharp-57-pass-shapes e: refused, non-local-control-flow
+attack-csharp-57-pass-shapes f: accepted
+attack-csharp-57-pass-shapes g: accepted
+attack-csharp-57-pass-shapes h: accepted
+attack-csharp-57-pass-shapes i: accepted
+attack-csharp-57-pass-shapes j: accepted
+attack-csharp-57-pass-shapes k: refused, contains-await
+attack-csharp-57-pass-shapes l: accepted
+attack-csharp-57-pass-shapes m: accepted
+attack-csharp-57-pass-shapes n: accepted
+attack-csharp-57-pass-toplevel a: refused, invalid-selection
+attack-csharp-57-pass-toplevel b: refused, unsupported-place
+author-await-aw2-fuzz-2-0000 a10: accepted
 author-await-aw2-fuzz-2-0000 a11: refused, non-local-control-flow
 author-await-aw2-fuzz-2-0000 a13: accepted
 author-await-aw2-fuzz-2-0000 a15: accepted
@@ -22,7 +103,7 @@ author-await-aw2-fuzz-2-0003 a12: accepted
 author-await-aw2-fuzz-2-0003 a16: refused, writes-lost-on-exception
 author-await-aw2-fuzz-2-0003 a17: refused, writes-lost-on-exception
 author-await-aw2-fuzz-2-0003 a21: refused, writes-lost-on-exception
-author-await-aw2-fuzz-2-0003 a26: accepted
+author-await-aw2-fuzz-2-0003 a26: refused, contains-await
 author-await-aw2-fuzz-2-0003 a29: accepted
 author-await-aw2-fuzz-2-0003 a30: accepted
 author-await-aw2-fuzz-2-0003 a5: accepted
@@ -65,7 +146,7 @@ author-await-aw2-fuzz-2-0011 a3: accepted
 author-await-aw2-fuzz-2-0011 a5: accepted
 author-await-aw2-fuzz-2-0011 a6: accepted
 author-await-aw2-fuzz-2-0011 a9: accepted
-author-await-ctx1-fuzz-1-0000 a13: accepted
+author-await-ctx1-fuzz-1-0000 a13: refused, contains-await
 author-await-ctx1-fuzz-1-0000 a15: accepted
 author-await-ctx1-fuzz-1-0000 a18: refused, non-local-control-flow
 author-await-ctx1-fuzz-1-0000 a21: refused, captured-variable
@@ -88,12 +169,12 @@ author-await-ctx1-fuzz-1-0000 a53: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0000 a9: accepted
 author-await-ctx1-fuzz-1-0001 a2: accepted
 author-await-ctx1-fuzz-1-0001 a4: accepted
-author-await-ctx1-fuzz-1-0002 a2: refused, arithmetic-context
+author-await-ctx1-fuzz-1-0002 a2: refused, contains-await
 author-await-ctx1-fuzz-1-0002 a4: accepted
 author-await-ctx1-fuzz-1-0003 a2: accepted
 author-await-ctx1-fuzz-1-0004 a11: refused, writes-lost-on-exception
 author-await-ctx1-fuzz-1-0004 a15: accepted
-author-await-ctx1-fuzz-1-0004 a18: accepted
+author-await-ctx1-fuzz-1-0004 a18: refused, contains-await
 author-await-ctx1-fuzz-1-0004 a19: accepted
 author-await-ctx1-fuzz-1-0004 a22: refused, arithmetic-context
 author-await-ctx1-fuzz-1-0004 a25: refused, arithmetic-context
@@ -109,7 +190,7 @@ author-await-ctx1-fuzz-1-0005 a10: accepted
 author-await-ctx1-fuzz-1-0005 a12: accepted
 author-await-ctx1-fuzz-1-0005 a14: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0005 a2: accepted
-author-await-ctx1-fuzz-1-0005 a4: accepted
+author-await-ctx1-fuzz-1-0005 a4: refused, contains-await
 author-await-ctx1-fuzz-1-0005 a8: refused, disposal-would-move
 author-await-ctx1-fuzz-1-0006 a15: accepted
 author-await-ctx1-fuzz-1-0006 a17: refused, writes-lost-on-exception
@@ -135,7 +216,7 @@ author-await-ctx1-fuzz-1-0008 a21: accepted
 author-await-ctx1-fuzz-1-0008 a5: accepted
 author-await-ctx1-fuzz-1-0008 a7: accepted
 author-await-ctx1-fuzz-1-0009 a3: refused, disposal-would-move
-author-await-ctx1-fuzz-1-0009 a6: accepted
+author-await-ctx1-fuzz-1-0009 a6: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a11: accepted
 author-await-ctx1-fuzz-1-0010 a12: accepted
 author-await-ctx1-fuzz-1-0010 a16: accepted
@@ -146,7 +227,7 @@ author-await-ctx1-fuzz-1-0010 a21: accepted
 author-await-ctx1-fuzz-1-0010 a22: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a24: accepted
 author-await-ctx1-fuzz-1-0010 a26: accepted
-author-await-ctx1-fuzz-1-0010 a27: accepted
+author-await-ctx1-fuzz-1-0010 a27: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a28: refused, non-local-control-flow
 author-await-ctx1-fuzz-1-0010 a2: accepted
 author-await-ctx1-fuzz-1-0010 a33: accepted
@@ -158,11 +239,11 @@ author-await-ctx1-fuzz-1-0010 a3: accepted
 author-await-ctx1-fuzz-1-0010 a40: refused, non-local-control-flow
 author-await-ctx1-fuzz-1-0010 a42: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0010 a46: accepted
-author-await-ctx1-fuzz-1-0010 a48: accepted
-author-await-ctx1-fuzz-1-0010 a50: accepted
+author-await-ctx1-fuzz-1-0010 a48: refused, contains-await
+author-await-ctx1-fuzz-1-0010 a50: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a52: accepted
 author-await-ctx1-fuzz-1-0010 a55: refused, method-identity-observable
-author-await-ctx1-fuzz-1-0010 a56: accepted
+author-await-ctx1-fuzz-1-0010 a56: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a57: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0010 a58: refused, contains-await
 author-await-ctx1-fuzz-1-0010 a5: accepted
