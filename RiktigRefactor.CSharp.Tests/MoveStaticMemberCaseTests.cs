@@ -1006,6 +1006,16 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The standard library looks for the member that the attribute names in the type it is on.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameInAttributeOfLibrary()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-attribute-of-library")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A local variable is not a member.
     [Fact]
     [Spec("C# spec §13.6.2 Local variable declarations")]

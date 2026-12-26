@@ -126,7 +126,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Rename: **Refused** by `DynamicAccess`, which finds `dynamic` calls, accesses and named arguments that use the old or new name.
   `ReflectionLookups` finds calls of the reflection API that are given one of the names as a constant string; a `nameof` of the renamed declaration follows it.
   It ignores case where the call does: with `BindingFlags.IgnoreCase` or `ignoreCase`, and in the methods of `Expression`.
-  Cases: `dynamic/reflection-uses-old-name`, `dynamic/reflection-uses-new-name`, `dynamic/reflection-ignores-case`, `dynamic/expression-tree-lookup-ignores-case`, `dynamic/offset-of-field`.
+  It also finds the attributes that make the standard library look for a type or member by a string, such as `[TypeConverter("Shop.PriceConverter")]` and `[DefaultProperty("Total")]`, and the indexers of property and event descriptors.
+  Cases: `dynamic/reflection-uses-old-name`, `dynamic/reflection-uses-new-name`, `dynamic/reflection-ignores-case`, `dynamic/expression-tree-lookup-ignores-case`, `dynamic/offset-of-field`, `dynamic/type-named-in-attribute`, `dynamic/member-named-in-attribute`, `dynamic/property-descriptor`.
   Cases: `dynamic/member-accessed-by-name`, `dynamic/named-argument-of-dynamic-receiver`, `dynamic/overload-chosen-by-dynamic-argument`, `dynamic/overload-added-to-unqualified-call`.
 - Extract Non-capturing Lambda / IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.
@@ -164,7 +165,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `name/unsafe-accessor-names-the-name`, `name/unsafe-accessor-named-like-the-name`, `name/name-in-string`, `name/name-in-string-in-other-case`.
 - Move Static Member: **Refused** when an attribute that the workspace declares, or that the compiler or the runtime acts on, is given the member's `nameof` (a framework's attribute is a limitation, with a warning), when an `[UnsafeAccessor]` names the member, and when a call of the reflection API is given its name as a constant string, as `ReflectionLookups` finds.
   Any other string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`, `refuse/name-in-reflection`, `refuse/name-in-reflection-in-other-case`.
+  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`, `refuse/name-in-reflection`, `refuse/name-in-reflection-in-other-case`, `refuse/name-in-attribute-of-library`.
 - Split And-Condition: **Cannot arise** because no declaration changes its name or its container.
 - Join Nested Ifs: **Cannot arise** because no declaration changes its name or its container.
 - Chain Exclusive Ifs: **Cannot arise** because no declaration changes its name or its container.

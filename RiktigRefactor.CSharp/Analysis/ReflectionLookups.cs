@@ -7,7 +7,7 @@ using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-/// <summary>Finds calls of the reflection API that are given the name of a declaration as a constant string.</summary>
+/// <summary>Finds uses of the reflection API, and of attributes that make the standard library use it, that are given the name of a declaration as a constant string.</summary>
 public static class ReflectionLookups
 {
     /// <summary>Its methods ignore case when they look for a name.</summary>
@@ -22,8 +22,26 @@ public static class ReflectionLookups
         "GetRuntimeMethod", "GetRuntimeField", "GetRuntimeProperty", "GetRuntimeEvent",
         "GetDeclaredMethod", "GetDeclaredMethods", "GetDeclaredField", "GetDeclaredProperty", "GetDeclaredEvent", "GetDeclaredNestedType",
         "CreateInstance", "CreateInstanceFrom", "CreateInstanceAndUnwrap", "CreateDelegate",
-        "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf",
+        "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf", "Find",
     };
+
+    /// <summary>Attributes with the name of a type, which the standard library loads.</summary>
+    static readonly HashSet<string> AttributesThatFindTypes = new(StringComparer.Ordinal)
+    {
+        "System.ComponentModel.TypeConverterAttribute", "System.ComponentModel.TypeDescriptionProviderAttribute", "System.ComponentModel.EditorAttribute", "System.ComponentModel.DesignerAttribute",
+        "System.ComponentModel.ToolboxItemAttribute", "System.ComponentModel.AttributeProviderAttribute", "System.ComponentModel.Design.Serialization.DesignerSerializerAttribute",
+        "System.Runtime.InteropServices.ComSourceInterfacesAttribute",
+    };
+
+    /// <summary>Attributes with the name of a member of the type that they are on, which the standard library looks for.</summary>
+    static readonly HashSet<string> AttributesThatFindMembers = new(StringComparer.Ordinal)
+    {
+        "System.ComponentModel.DefaultPropertyAttribute", "System.ComponentModel.DefaultEventAttribute", "System.ComponentModel.DefaultBindingPropertyAttribute",
+        "System.ComponentModel.LookupBindingPropertiesAttribute", "System.ComponentModel.ComplexBindingPropertiesAttribute",
+        "System.Reflection.DefaultMemberAttribute", "System.Xml.Serialization.XmlSchemaProviderAttribute",
+    };
+
+    static readonly HashSet<string> CollectionsOfMembers = new(StringComparer.Ordinal) { "System.ComponentModel.PropertyDescriptorCollection", "System.ComponentModel.EventDescriptorCollection" };
 
     static readonly HashSet<string> Namespaces = new(StringComparer.Ordinal) { "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices" };
 
@@ -34,66 +52,84 @@ public static class ReflectionLookups
             ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null)
             : null;
 
-    /// <summary>A warning for each such call, for a refactoring that the caller allows to change what it finds.</summary>
+    /// <summary>A warning for each such use, for a refactoring that the caller allows to change what it finds.</summary>
     /// <param name="renamed">A declaration that is renamed, whose `nameof` gives the new name, or null.</param>
     public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
     {
-        var calls = new List<InvocationExpressionSyntax>();
+        var uses = new List<SyntaxNode>();
         foreach (var project in solution.Projects)
         {
             var generated = await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false);
             foreach (var document in project.Documents.Concat(generated))
             {
                 var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
-                var candidates = root.DescendantNodes().OfType<InvocationExpressionSyntax>().Where(MayFindByName).ToList();
+                var candidates = root.DescendantNodes().Where(MayFindByName).ToList();
                 if (candidates.Count == 0)
                 {
                     continue;
                 }
 
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
-                calls.AddRange(candidates.Where(call => IsReflection(model, call, cancellationToken) && IsGiven(model, call, name, renamed, cancellationToken) && MayFindMemberOf(model, call, container, cancellationToken)));
+                uses.AddRange(candidates.Where(use => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken)));
             }
         }
 
-        return [.. calls.Select(call => new Warning(
+        return [.. uses.Select(use => new Warning(
             WarningCodes.DynamicAccess,
-            $"`{call}` looks for something named `{name}` when it runs, and would find something else, or nothing, after the change.",
-            Ranges.FromSpan(call.SyntaxTree, call.Span)))];
+            $"`{(use is AttributeSyntax ? $"[{use}]" : use)}` looks for something named `{name}` when it runs, and would find something else, or nothing, after the change.",
+            Ranges.FromSpan(use.SyntaxTree, use.Span)))];
     }
 
-    static bool MayFindByName(InvocationExpressionSyntax call) => call.Expression switch
+    static bool MayFindByName(SyntaxNode node) => node switch
     {
-        MemberAccessExpressionSyntax access => MethodsThatFindByName.Contains(access.Name.Identifier.ValueText),
-        MemberBindingExpressionSyntax binding => MethodsThatFindByName.Contains(binding.Name.Identifier.ValueText),
-        SimpleNameSyntax name => MethodsThatFindByName.Contains(name.Identifier.ValueText),
+        InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax access } => MethodsThatFindByName.Contains(access.Name.Identifier.ValueText),
+        InvocationExpressionSyntax { Expression: MemberBindingExpressionSyntax binding } => MethodsThatFindByName.Contains(binding.Name.Identifier.ValueText),
+        InvocationExpressionSyntax { Expression: SimpleNameSyntax name } => MethodsThatFindByName.Contains(name.Identifier.ValueText),
+        ElementAccessExpressionSyntax or ElementBindingExpressionSyntax => true,
+        AttributeSyntax { ArgumentList: not null } => true,
         _ => false,
     };
 
-    static bool IsReflection(SemanticModel model, InvocationExpressionSyntax call, CancellationToken cancellationToken)
-        => PossibleMethods(model, call, cancellationToken).Any(method => Namespaces.Contains(NamespaceOf(method)));
-
-    static IEnumerable<IMethodSymbol> PossibleMethods(SemanticModel model, InvocationExpressionSyntax call, CancellationToken cancellationToken)
+    static bool IsReflection(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
     {
-        var symbol = model.GetSymbolInfo(call, cancellationToken);
-        return new[] { symbol.Symbol }.Concat(symbol.CandidateSymbols).OfType<IMethodSymbol>();
+        AttributeSyntax => PossibleMembers(model, use, cancellationToken).Any(member => IsIn(AttributesThatFindTypes, member) || IsIn(AttributesThatFindMembers, member)),
+        InvocationExpressionSyntax => PossibleMembers(model, use, cancellationToken).Any(member => Namespaces.Contains(NamespaceOf(member))),
+        _ => PossibleMembers(model, use, cancellationToken).Any(member => IsIn(CollectionsOfMembers, member)),
+    };
+
+    static IEnumerable<ISymbol> PossibleMembers(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
+    {
+        var symbol = model.GetSymbolInfo(use, cancellationToken);
+        return new[] { symbol.Symbol }.Concat(symbol.CandidateSymbols).OfType<ISymbol>().Where(member => member.ContainingType is not null);
     }
 
-    static string NamespaceOf(IMethodSymbol method) => method.ContainingType.ContainingNamespace.ToDisplayString();
+    static bool IsIn(HashSet<string> types, ISymbol member) => types.Contains(member.ContainingType.ToDisplayString());
 
-    static bool IsGiven(SemanticModel model, InvocationExpressionSyntax call, string name, ISymbol? renamed, CancellationToken cancellationToken)
+    static string NamespaceOf(ISymbol member) => member.ContainingType.ContainingNamespace.ToDisplayString();
+
+    static IEnumerable<ExpressionSyntax> Arguments(SyntaxNode use) => use switch
     {
-        var comparison = MayIgnoreCase(model, call, cancellationToken) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        return call.ArgumentList.Arguments
-            .Where(argument => renamed is null || !IsNameOf(model, argument.Expression, renamed, cancellationToken))
-            .Select(argument => model.GetConstantValue(argument.Expression, cancellationToken).Value)
+        AttributeSyntax attribute => attribute.ArgumentList!.Arguments.Select(argument => argument.Expression),
+        InvocationExpressionSyntax call => call.ArgumentList.Arguments.Select(argument => argument.Expression),
+        ElementAccessExpressionSyntax access => access.ArgumentList.Arguments.Select(argument => argument.Expression),
+        ElementBindingExpressionSyntax binding => binding.ArgumentList.Arguments.Select(argument => argument.Expression),
+        _ => [],
+    };
+
+    static bool IsGiven(SemanticModel model, SyntaxNode use, string name, ISymbol? renamed, CancellationToken cancellationToken)
+    {
+        var comparison = MayIgnoreCase(model, use, cancellationToken) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return Arguments(use)
+            .Where(argument => renamed is null || !IsNameOf(model, argument, renamed, cancellationToken))
+            .Select(argument => model.GetConstantValue(argument, cancellationToken).Value)
             .OfType<string>()
             .Any(text => AccessorPrefixes.Any(prefix => IdentifierText.Mentions(text, prefix + name, comparison)));
     }
 
-    static bool MayIgnoreCase(SemanticModel model, InvocationExpressionSyntax call, CancellationToken cancellationToken)
-        => PossibleMethods(model, call, cancellationToken).Any(method => NamespaceOf(method) == ExpressionTreeNamespace)
-            || call.ArgumentList.Arguments.Any(argument => MayAskToIgnoreCase(model.GetOperation(argument, cancellationToken) as IArgumentOperation));
+    static bool MayIgnoreCase(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
+        => use is InvocationExpressionSyntax call
+            && (PossibleMembers(model, call, cancellationToken).Any(member => NamespaceOf(member) == ExpressionTreeNamespace)
+                || call.ArgumentList.Arguments.Any(argument => MayAskToIgnoreCase(model.GetOperation(argument, cancellationToken) as IArgumentOperation)));
 
     static bool MayAskToIgnoreCase(IArgumentOperation? argument) => argument switch
     {
@@ -108,17 +144,19 @@ public static class ReflectionLookups
             && model.GetSymbolInfo(named, cancellationToken) is var info
             && new[] { info.Symbol }.Concat(info.CandidateSymbols).OfType<ISymbol>().Any(candidate => SymbolEqualityComparer.Default.Equals(SymbolIdentity.Normalize(candidate), symbol));
 
-    static bool MayFindMemberOf(SemanticModel model, InvocationExpressionSyntax call, INamedTypeSymbol? container, CancellationToken cancellationToken)
-    {
-        if (container is null
-            || call.Expression is not MemberAccessExpressionSyntax { Expression: TypeOfExpressionSyntax typeOf }
-            || model.GetTypeInfo(typeOf.Type, cancellationToken).Type is not INamedTypeSymbol searched)
-        {
-            return true;
-        }
+    static bool MayFindMemberOf(SemanticModel model, SyntaxNode use, INamedTypeSymbol? container, CancellationToken cancellationToken)
+        => container is null
+            || SearchedType(model, use, cancellationToken) is not { } searched
+            || Related(searched).Contains(Describe(container))
+            || Related(container).Contains(Describe(searched));
 
-        return Related(searched).Contains(Describe(container)) || Related(container).Contains(Describe(searched));
-    }
+    /// <summary>The type in which the use looks for a member, or null when that is not known.</summary>
+    static INamedTypeSymbol? SearchedType(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
+    {
+        InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Expression: TypeOfExpressionSyntax typeOf } } => model.GetTypeInfo(typeOf.Type, cancellationToken).Type as INamedTypeSymbol,
+        AttributeSyntax { Parent.Parent: BaseTypeDeclarationSyntax type } when PossibleMembers(model, use, cancellationToken).Any(member => IsIn(AttributesThatFindMembers, member)) => model.GetDeclaredSymbol(type, cancellationToken) as INamedTypeSymbol,
+        _ => null,
+    };
 
     /// <summary>The type, and everything it inherits from or implements.</summary>
     static HashSet<string> Related(INamedTypeSymbol type)

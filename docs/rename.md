@@ -34,7 +34,7 @@ So Rename refuses with `dynamic-access-possible`, unless an option allows that k
 | Option | Allows |
 | --- | --- |
 | `--allow-dynamic-binding-access` | a member access, call or named argument on a `dynamic` value, or in a call with a `dynamic` argument, that uses the old or new name |
-| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")` |
+| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")`, also in an attribute of the standard library that looks it up, such as `[TypeConverter("Shop.PriceConverter")]` |
 | `--allow-dynamic-access` | both |
 
 Each such use gets a `dynamic-access` warning, because the program can behave differently there.
