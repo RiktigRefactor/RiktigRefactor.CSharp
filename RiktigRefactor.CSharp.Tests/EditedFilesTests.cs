@@ -97,6 +97,35 @@ public class EditedFilesTests
         }
     }
 
+    // The build names the resource `App.Texts.Data.json`, and code can find it by a type in the namespace `App.Texts`.
+    [Theory]
+    [InlineData("""Texts/*.json""", true)]
+    [InlineData("""**/*.json""", true)]
+    [InlineData("""$(TextsDirectory)/Data.json""", true)]
+    [InlineData("""Texts/*.png""", false)]
+    public async Task RenameRefusesWhenAPatternEmbedsAResourceNamedLikeTheNamespace(string pattern, bool refused)
+    {
+        const string code = "namespace App.Texts { class Target { static void Main() { } } }";
+        var directory = Directory.CreateTempSubdirectory("riktig-cs-");
+        try
+        {
+            var projectPath = Path.Combine(directory.FullName, "App.csproj");
+            await File.WriteAllTextAsync(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><EmbeddedResource Include="{pattern}" /></ItemGroup></Project>""", TestContext.Current.CancellationToken);
+            directory.CreateSubdirectory("Texts");
+            await File.WriteAllTextAsync(Path.Combine(directory.FullName, "Texts", "Data.json"), "{}", TestContext.Current.CancellationToken);
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = code });
+            solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
+
+            var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf("Texts", StringComparison.Ordinal), "Renamed", cancellationToken: TestContext.Current.CancellationToken);
+
+            Assert.Equal(refused, result.Reasons.Any(reason => reason.Code == "string-names-symbol"));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     // The interceptor names a call by line and column, which every one of these edits can shift.
     [Fact]
     public async Task EveryProvenRefactoringRefusesWhenTheWorkspaceHasAnInterceptor()
