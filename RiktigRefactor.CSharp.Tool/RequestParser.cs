@@ -99,8 +99,14 @@ public static class RequestParser
             OptionKind.Text => Text(value, option.Name),
             OptionKind.TextList => (IReadOnlyList<string>)[.. Items(value, option.Name).Select(item => Text(item, option.Name))],
             OptionKind.Location => Location(value, option.Name),
+            OptionKind.Names => Names(value, option.Name),
             _ => (IReadOnlyList<RequestedLocation>)[.. Items(value, option.Name).Select(item => Location(item, option.Name))],
         };
+
+    static Dictionary<string, string> Names(JsonElement element, string name)
+        => element.ValueKind == JsonValueKind.Object && element.EnumerateObject().Any()
+            ? element.EnumerateObject().ToDictionary(member => member.Name, member => Text(member.Value, member.Name), StringComparer.Ordinal)
+            : throw new ArgumentException($"`{name}` must be an object that is not empty.");
 
     static List<JsonElement> Items(JsonElement element, string name)
         => element.ValueKind == JsonValueKind.Array && element.GetArrayLength() > 0

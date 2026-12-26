@@ -99,7 +99,7 @@ public static class CommitDescriptions
         return new("replace-parameter-with-value", $"Replace Parameter `{parameter.Name}` of `{Qualified(parameter.ContainingSymbol)}` with Value", arguments.At);
     }
 
-    public static async Task<CommitDescription> InlineFunctionAsync(Document document, SourceText text, CursorArguments arguments, CancellationToken cancellationToken)
+    public static async Task<CommitDescription> InlineFunctionAsync(Document document, SourceText text, InlineFunctionArguments arguments, CancellationToken cancellationToken)
         => new("inline-function", $"Inline Function `{Qualified(await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false))}`", arguments.At);
 
     public static async Task<CommitDescription> SplitVariableAsync(Document document, SourceText text, SplitVariableArguments arguments, CancellationToken cancellationToken)

@@ -5,7 +5,7 @@ class Program
     static void Main()
     {
         var width = 3;
-        var result = /*|*/Area(width, 2);
+        var result = /*|*/Area(width + 0, 2);
         Check(result, 6);
     }
 

@@ -21,5 +21,7 @@ public record ResolvedRequest(
 
     public IReadOnlyList<string> List(string name) => (IReadOnlyList<string>)Options[name];
 
+    public IReadOnlyDictionary<string, string> Names(string name) => Options.GetValueOrDefault(name) as IReadOnlyDictionary<string, string> ?? new Dictionary<string, string>();
+
     public IReadOnlyList<ResolvedLocation> Further(string name) => FurtherLocations.GetValueOrDefault(name) ?? [];
 }

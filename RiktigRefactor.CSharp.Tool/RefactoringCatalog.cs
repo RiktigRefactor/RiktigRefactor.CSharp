@@ -1,6 +1,5 @@
 ﻿using RiktigRefactor.CSharp.ChainExclusiveIfs;
 using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
-using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
 using RiktigRefactor.CSharp.JoinNestedIfs;
@@ -21,6 +20,8 @@ namespace RiktigRefactor.CSharp.Tool;
 public static class RefactoringCatalog
 {
     static readonly RefactoringOption NewName = new("newName", OptionKind.Text, "The new identifier.", IsRequired: true);
+
+    public const string NewLocalNames = "newLocalNames";
 
     public static IReadOnlyList<RefactoringDefinition> All { get; } =
     [
@@ -266,15 +267,19 @@ public static class RefactoringCatalog
             [RefusalCodes.UnsupportedCondition, RefusalCodes.UnsupportedConstruct, RefusalCodes.PreprocessorRegion],
             SimplifyConstantConditionRefactoring.SimplifyAsync,
             CommitDescriptions.InMember("simplify-constant-condition", "Simplify Constant Condition")),
-        Cursor(
+        new(
             "inline-function",
-            "Replace the call of a static method at the cursor with the method's returned expression, assigning the arguments to new locals first.",
+            LocationKind.Cursor,
+            "Replace the call of a static method at the cursor with the method's body, assigning the arguments to new locals first.",
             "a method says no more than its body, or one call needs its own version of the code.",
-            "A cursor on the method's name in the call.",
-            "The method is a static method that only returns an expression, which means the same at the call.",
-            [RefusalCodes.UnsupportedBody, RefusalCodes.NotStaticMethod, RefusalCodes.Inaccessible],
-            InlineFunctionRefactoring.InlineAsync,
-            CommitDescriptions.InlineFunctionAsync),
+            "A cursor on the method's name in the call, or with `inlineAll` also in its declaration.",
+            "The method is a static method whose only `return` is its last statement, its body means the same at the call, and the names of its variables are free there.",
+            [RefusalCodes.UnsupportedBody, RefusalCodes.NotStaticMethod, RefusalCodes.NameCollision, RefusalCodes.Inaccessible],
+            [
+                new("inlineAll", OptionKind.Boolean, "Inline every call of the method, and delete the method."),
+                new(NewLocalNames, OptionKind.Names, "The name in the caller of a parameter or local of the method, for when the caller already uses its own."),
+            ],
+            request => InlineFunctionCommand.Runnable(new InlineFunctionArguments(request.At, request.Flag("inlineAll"), request.Names(NewLocalNames), request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         new(
             "extract-object-from-arguments",
             LocationKind.Cursor,

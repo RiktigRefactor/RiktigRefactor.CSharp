@@ -1,6 +1,5 @@
 ﻿using System.Diagnostics;
 using System.Text.Json;
-using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -95,6 +94,52 @@ public class InlineFunctionCommandTests : IDisposable
         Assert.Equal(source, File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task ANewNameAvoidsTheCollisionAndIsInTheTrailer()
+    {
+        WriteProject(ProgramSource.Replace("var w = 3;", "var w = 3;\n        var width = 1;", StringComparison.Ordinal));
+        await RestoreAsync();
+
+        var (exitCode, output, error) = await RunAsync(at: "12:34", apply: true, json: false, "--new-local-name", "width=areaWidth", "--commit-message");
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains("int areaWidth = w + 1;", File.ReadAllText(PathOf("Program.cs")));
+        Assert.Contains("{\"newLocalNames\":{\"width\":\"areaWidth\"}}", output);
+    }
+
+    [Fact]
+    public async Task InlineAllStartsFromTheDeclarationAndDeletesIt()
+    {
+        WriteProject(ProgramSource);
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(at: "3:16", apply: true, json: false, "--inline-all");
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.DoesNotContain("Area", File.ReadAllText(PathOf("Program.cs")));
+    }
+
+    [Fact]
+    public async Task InlineAllWarnsAboutAStringThatEqualsTheName()
+    {
+        WriteProject(ProgramSource + "\nclass Names { public const string Reflected = \"Area\"; }\n");
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(at: "3:16", apply: false, json: false, "--inline-all");
+
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+        Assert.Contains("Warning (string-matches-old-name): A string equals the name `Area` of the deleted method.", error);
+    }
+
+    [Fact]
+    public async Task AMalformedNewNameIsAMistake()
+    {
+        var (exitCode, _, error) = await RunAsync(at: "3:16", apply: true, json: false, "--new-local-name", "width");
+
+        Assert.Equal(RefactoringCommand.ExitError, exitCode);
+        Assert.Contains("is not OLD=NEW", error);
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject(string source)
@@ -117,12 +162,11 @@ public class InlineFunctionCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, bool apply, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, bool apply, bool json, params string[] options)
     {
-        using var output = new StringWriter();
-        using var error = new StringWriter();
-        var arguments = new CursorArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, apply, json);
-        var exitCode = await CursorCommand.RunAsync(arguments, InlineFunctionRefactoring.InlineAsync, CommitDescriptions.InlineFunctionAsync, output, error, TestContext.Current.CancellationToken);
-        return (exitCode, output.ToString(), error.ToString());
+        List<string> arguments = ["--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", at, .. options];
+        arguments.AddRange(apply ? ["--apply"] : []);
+        arguments.AddRange(json ? ["--json"] : []);
+        return await CommandLineRun.RunAsync("inline-function", [.. arguments]);
     }
 }

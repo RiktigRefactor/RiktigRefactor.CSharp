@@ -8,4 +8,7 @@ public enum OptionKind
     TextList,
     Location,
     LocationList,
+
+    /// <summary>New names by old names.</summary>
+    Names,
 }

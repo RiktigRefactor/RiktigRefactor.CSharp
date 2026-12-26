@@ -1,0 +1,27 @@
+using System;
+
+class Program
+{
+    static int Twice(int number)
+    {
+        return number * 2;
+    }
+
+    static int Run()
+    {
+        return /*|*/Twice(4);
+    }
+
+    static void Main()
+    {
+        Check(Run(), 8);
+    }
+
+    static void Check(object actual, object expected)
+    {
+        if (!Equals(actual, expected))
+        {
+            throw new Exception($"Expected {expected} but got {actual}.");
+        }
+    }
+}

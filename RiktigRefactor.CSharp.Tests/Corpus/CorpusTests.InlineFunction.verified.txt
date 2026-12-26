@@ -1,4 +1,393 @@
-﻿copies-2026-12-24-array-elem a: refused, struct-mutation-possible
+﻿attack-csharp-56-pass-all-args-order a: refused, name-collision
+attack-csharp-56-pass-all-attr-string a: accepted
+attack-csharp-56-pass-all-cref a: refused, method-group-reference
+attack-csharp-56-pass-all-derived a: accepted
+attack-csharp-56-pass-all-disabled a: refused, preprocessor-region
+attack-csharp-56-pass-all-dynamic a: refused, dynamic-access-possible
+attack-csharp-56-pass-all-exprtree a: refused, expression-tree-or-query
+attack-csharp-56-pass-all-fieldinit a: refused, invalid-selection
+attack-csharp-56-pass-all-group a: refused, method-group-reference
+attack-csharp-56-pass-all-interp a: refused, name-collision
+attack-csharp-56-pass-all-lambda a: refused, evaluation-order
+attack-csharp-56-pass-all-main-like a: accepted
+attack-csharp-56-pass-all-mutual a: refused, evaluation-order
+attack-csharp-56-pass-all-nameof a: refused, method-group-reference
+attack-csharp-56-pass-all-nested a: refused, name-collision
+attack-csharp-56-pass-all-overload a: accepted
+attack-csharp-56-pass-all-plain a: accepted
+attack-csharp-56-pass-all-reflect a: refused, string-names-symbol
+attack-csharp-56-pass-all-region a: accepted
+attack-csharp-56-pass-all-same-block a: refused, name-collision
+attack-csharp-56-pass-all-two-blocks a: accepted
+attack-csharp-56-pass-args a: accepted
+attack-csharp-56-pass-args b: accepted
+attack-csharp-56-pass-args c: accepted
+attack-csharp-56-pass-args d: refused, name-collision
+attack-csharp-56-pass-args e: refused, name-collision
+attack-csharp-56-pass-args f: refused, name-collision
+attack-csharp-56-pass-args g: accepted
+attack-csharp-56-pass-args h: accepted
+attack-csharp-56-pass-args i: refused, name-collision
+attack-csharp-56-pass-asis a: refused, name-collision
+attack-csharp-56-pass-asis b: refused, name-collision
+attack-csharp-56-pass-asis c: refused, name-collision
+attack-csharp-56-pass-asis d: refused, name-collision
+attack-csharp-56-pass-asis e: refused, name-collision
+attack-csharp-56-pass-asis f: accepted
+attack-csharp-56-pass-asis g: accepted
+attack-csharp-56-pass-asis h: refused, name-collision
+attack-csharp-56-pass-asis i: refused, name-collision
+attack-csharp-56-pass-asis j: refused, evaluation-order
+attack-csharp-56-pass-asis2 a: refused, name-collision
+attack-csharp-56-pass-asis2 b: refused, name-collision
+attack-csharp-56-pass-asis2 c: refused, name-collision
+attack-csharp-56-pass-asis2 d: refused, name-collision
+attack-csharp-56-pass-asis2 e: refused, name-collision
+attack-csharp-56-pass-asis2 f: refused, name-collision
+attack-csharp-56-pass-asis2 g: refused, name-collision
+attack-csharp-56-pass-asis2 h: refused, name-collision
+attack-csharp-56-pass-asis2 i: refused, name-collision
+attack-csharp-56-pass-asis2 j: accepted
+attack-csharp-56-pass-asis2 k: refused, name-collision
+attack-csharp-56-pass-asis2 l: refused, name-collision
+attack-csharp-56-pass-consts b: refused, binding-would-change
+attack-csharp-56-pass-consts c: refused, binding-would-change
+attack-csharp-56-pass-consts d: refused, binding-would-change
+attack-csharp-56-pass-consts e: accepted
+attack-csharp-56-pass-consts f: refused, evaluation-order
+attack-csharp-56-pass-consts g: refused, would-introduce-errors
+attack-csharp-56-pass-consts h: accepted
+attack-csharp-56-pass-consts i: accepted
+attack-csharp-56-pass-decls a: accepted
+attack-csharp-56-pass-decls b: accepted
+attack-csharp-56-pass-decls c: refused, unsupported-construct
+attack-csharp-56-pass-decls d: accepted
+attack-csharp-56-pass-decls e: refused, unsupported-construct
+attack-csharp-56-pass-decls f: accepted
+attack-csharp-56-pass-decls g: accepted
+attack-csharp-56-pass-decls h: accepted
+attack-csharp-56-pass-decls i: accepted
+attack-csharp-56-pass-decls j: accepted
+attack-csharp-56-pass-decls k: accepted
+attack-csharp-56-pass-decls l: accepted
+attack-csharp-56-pass-decls m: accepted
+attack-csharp-56-pass-decls n: accepted
+attack-csharp-56-pass-discard a: refused, binding-would-change
+attack-csharp-56-pass-discard b: refused, binding-would-change
+attack-csharp-56-pass-discard c: refused, binding-would-change
+attack-csharp-56-pass-discard d: accepted
+attack-csharp-56-pass-discard e: refused, would-introduce-errors
+attack-csharp-56-pass-fieldkw a: refused, would-introduce-errors
+attack-csharp-56-pass-fieldkw b: refused, name-collision
+attack-csharp-56-pass-fieldkw c: refused, would-introduce-errors
+attack-csharp-56-pass-files a: refused, binding-would-change
+attack-csharp-56-pass-files b: refused, binding-would-change
+attack-csharp-56-pass-files c: refused, binding-would-change
+attack-csharp-56-pass-files d: refused, would-introduce-errors
+attack-csharp-56-pass-files e: refused, conditional-call
+attack-csharp-56-pass-files f: refused, conditional-call
+attack-csharp-56-pass-files g: refused, caller-info
+attack-csharp-56-pass-files h: refused, caller-info
+attack-csharp-56-pass-lambdas a: refused, captured-variable
+attack-csharp-56-pass-lambdas b: refused, captured-variable
+attack-csharp-56-pass-lambdas c: refused, captured-variable
+attack-csharp-56-pass-lambdas d: refused, captured-variable
+attack-csharp-56-pass-lambdas e: refused, unsupported-construct
+attack-csharp-56-pass-lambdas f: refused, captured-variable
+attack-csharp-56-pass-lambdas2 a: accepted
+attack-csharp-56-pass-lambdas2 b: accepted
+attack-csharp-56-pass-lambdas2 c: accepted
+attack-csharp-56-pass-lambdas2 d: accepted
+attack-csharp-56-pass-names a: accepted
+attack-csharp-56-pass-names b: refused, name-collision
+attack-csharp-56-pass-names c: accepted
+attack-csharp-56-pass-names d: refused, binding-would-change
+attack-csharp-56-pass-names e: refused, name-collision
+attack-csharp-56-pass-names f: refused, binding-would-change
+attack-csharp-56-pass-names g: refused, name-collision
+attack-csharp-56-pass-names h: refused, invalid-identifier
+attack-csharp-56-pass-names i: refused, invalid-identifier
+attack-csharp-56-pass-names j: refused, would-introduce-errors
+attack-csharp-56-pass-names k: refused, name-collision
+attack-csharp-56-pass-names l: accepted
+attack-csharp-56-pass-order a: refused, evaluation-order
+attack-csharp-56-pass-order b: refused, evaluation-order
+attack-csharp-56-pass-order c: refused, evaluation-order
+attack-csharp-56-pass-order d: refused, evaluation-order
+attack-csharp-56-pass-order e: refused, evaluation-order
+attack-csharp-56-pass-order f: refused, evaluation-order
+attack-csharp-56-pass-order g: refused, evaluation-order
+attack-csharp-56-pass-order h: refused, evaluation-order
+attack-csharp-56-pass-order i: refused, evaluation-order
+attack-csharp-56-pass-order j: refused, evaluation-order
+attack-csharp-56-pass-order k: refused, evaluation-order
+attack-csharp-56-pass-order l: refused, evaluation-order
+attack-csharp-56-pass-places a: accepted
+attack-csharp-56-pass-places b: accepted
+attack-csharp-56-pass-places c: refused, invalid-selection
+attack-csharp-56-pass-places d: refused, invalid-selection
+attack-csharp-56-pass-places e: refused, invalid-selection
+attack-csharp-56-pass-places f: refused, target-typed-expression
+attack-csharp-56-pass-places g: refused, invalid-selection
+attack-csharp-56-pass-places h: accepted
+attack-csharp-56-pass-places i: refused, name-collision
+attack-csharp-56-pass-places j: accepted
+attack-csharp-56-pass-places k: accepted
+attack-csharp-56-pass-places l: refused, evaluation-order
+attack-csharp-56-pass-places m: accepted
+attack-csharp-56-pass-prec a: accepted
+attack-csharp-56-pass-prec b: accepted
+attack-csharp-56-pass-prec c: accepted
+attack-csharp-56-pass-prec d: accepted
+attack-csharp-56-pass-prec e: accepted
+attack-csharp-56-pass-prec f: accepted
+attack-csharp-56-pass-prec g: refused, name-collision
+attack-csharp-56-pass-prec h: refused, name-collision
+attack-csharp-56-pass-prec i: accepted
+attack-csharp-56-pass-prec j: accepted
+attack-csharp-56-pass-prec k: accepted
+attack-csharp-56-pass-prec l: accepted
+attack-csharp-56-pass-prec m: refused, name-collision
+attack-csharp-56-pass-prec n: accepted
+attack-csharp-56-pass-prec o: refused, evaluation-order
+attack-csharp-56-pass-prec p: refused, evaluation-order
+attack-csharp-56-pass-prec2 a: accepted
+attack-csharp-56-pass-prec2 b: refused, name-collision
+attack-csharp-56-pass-prec2 c: refused, evaluation-order
+attack-csharp-56-pass-prec2 d: accepted
+attack-csharp-56-pass-prec2 e: accepted
+attack-csharp-56-pass-prec2 f: refused, name-collision
+attack-csharp-56-pass-prec2 g: accepted
+attack-csharp-56-pass-prec2 h: accepted
+attack-csharp-56-pass-prec2 i: refused, name-collision
+attack-csharp-56-pass-prec2 j: refused, evaluation-order
+attack-csharp-56-pass-prec2 k: refused, name-collision
+attack-csharp-56-pass-prec2 l: refused, name-collision
+attack-csharp-56-pass-prec2 m: accepted
+attack-csharp-56-pass-prec2 n: accepted
+attack-csharp-56-pass-shadow a: refused, no-such-parameter
+attack-csharp-56-pass-shadow b: refused, binding-would-change
+attack-csharp-56-pass-shadow c: refused, no-such-parameter
+attack-csharp-56-pass-shadow d: refused, binding-would-change
+attack-csharp-56-pass-shadow e: refused, binding-would-change
+attack-csharp-56-pass-shadow f: accepted
+attack-csharp-56-pass-stmts a: refused, struct-mutation-possible
+attack-csharp-56-pass-stmts b: accepted
+attack-csharp-56-pass-stmts c: accepted
+attack-csharp-56-pass-stmts d: accepted
+attack-csharp-56-pass-stmts e: accepted
+attack-csharp-56-pass-stmts f: accepted
+attack-csharp-56-pass-stmts g: accepted
+attack-csharp-56-pass-stmts h: refused, struct-mutation-possible
+author-inline2-body-odds a: refused, name-collision
+author-inline2-body-odds b: accepted
+author-inline2-body-odds c: refused, unsupported-construct
+author-inline2-body-odds d: refused, name-collision
+author-inline2-body-odds e: refused, unsupported-construct
+author-inline2-body-odds f: refused, name-collision
+author-inline2-body-odds g: refused, name-collision
+author-inline2-body-odds h: refused, name-collision
+author-inline2-body-odds i: accepted
+author-inline2-body-odds j: refused, name-collision
+author-inline2-body-odds k: refused, unsupported-construct
+author-inline2-body-odds l: accepted
+author-inline2-fi-2-0000 c1: accepted
+author-inline2-fi-2-0000 c2: accepted
+author-inline2-fi-2-0000 c3: accepted
+author-inline2-fi-2-0000 c7: accepted
+author-inline2-fi-2-0000 c9: accepted
+author-inline2-fi-2-0002 c1: refused, name-collision
+author-inline2-fi-2-0002 c5: accepted
+author-inline2-fi-2-0003 c10: accepted
+author-inline2-fi-2-0003 c11: refused, name-collision
+author-inline2-fi-2-0003 c13: accepted
+author-inline2-fi-2-0003 c15: refused, name-collision
+author-inline2-fi-2-0003 c16: refused, evaluation-order
+author-inline2-fi-2-0003 c4: refused, name-collision
+author-inline2-fi-2-0003 c5: accepted
+author-inline2-fi-2-0003 c7: refused, evaluation-order
+author-inline2-fi-2-0004 c11: refused, evaluation-order
+author-inline2-fi-2-0004 c13: accepted
+author-inline2-fi-2-0004 c15: accepted
+author-inline2-fi-2-0004 c17: accepted
+author-inline2-fi-2-0004 c21: accepted
+author-inline2-fi-2-0004 c3: accepted
+author-inline2-fi-2-0004 c8: refused, evaluation-order
+author-inline2-fi-2-0005 c10: refused, name-collision
+author-inline2-fi-2-0005 c12: accepted
+author-inline2-fi-2-0005 c1: refused, name-collision
+author-inline2-fi-2-0005 c21: refused, evaluation-order
+author-inline2-fi-2-0005 c24: accepted
+author-inline2-fi-2-0005 c27: refused, evaluation-order
+author-inline2-fi-2-0005 c31: accepted
+author-inline2-fi-2-0005 c34: refused, evaluation-order
+author-inline2-fi-2-0005 c5: accepted
+author-inline2-fi-2-0005 c7: accepted
+author-inline2-fi-2-0006 c12: accepted
+author-inline2-fi-2-0006 c13: refused, name-collision
+author-inline2-fi-2-0006 c16: refused, name-collision
+author-inline2-fi-2-0006 c21: refused, name-collision
+author-inline2-fi-2-0006 c22: accepted
+author-inline2-fi-2-0006 c23: accepted
+author-inline2-fi-2-0006 c24: accepted
+author-inline2-fi-2-0006 c29: accepted
+author-inline2-fi-2-0006 c33: accepted
+author-inline2-fi-2-0006 c37: refused, name-collision
+author-inline2-fi-2-0006 c38: refused, name-collision
+author-inline2-fi-2-0006 c3: accepted
+author-inline2-fi-2-0006 c8: accepted
+author-inline2-fi-2-0007 c12: accepted
+author-inline2-fi-2-0007 c17: refused, name-collision
+author-inline2-fi-2-0007 c19: accepted
+author-inline2-fi-2-0007 c24: accepted
+author-inline2-fi-2-0007 c35: accepted
+author-inline2-fi-2-0007 c40: refused, name-collision
+author-inline2-fi-2-0007 c41: accepted
+author-inline2-fi-2-0007 c5: accepted
+author-inline2-fi-2-0008 c11: refused, name-collision
+author-inline2-fi-2-0008 c16: refused, name-collision
+author-inline2-fi-2-0008 c19: refused, evaluation-order
+author-inline2-fi-2-0008 c20: accepted
+author-inline2-fi-2-0008 c21: refused, name-collision
+author-inline2-fi-2-0008 c4: accepted
+author-inline2-fi-2-0008 c5: refused, name-collision
+author-inline2-fi-2-0008 c9: refused, evaluation-order
+author-inline2-fi-2-0009 c10: accepted
+author-inline2-fi-2-0009 c1: accepted
+author-inline2-fi-2-0009 c4: refused, name-collision
+author-inline2-fi-2-0009 c7: accepted
+author-inline2-fi-3-0000 c10: refused, name-collision
+author-inline2-fi-3-0000 c17: refused, evaluation-order
+author-inline2-fi-3-0000 c19: refused, evaluation-order
+author-inline2-fi-3-0000 c21: accepted
+author-inline2-fi-3-0000 c2: refused, name-collision
+author-inline2-fi-3-0000 c31: accepted
+author-inline2-fi-3-0000 c34: accepted
+author-inline2-fi-3-0000 c36: refused, name-collision
+author-inline2-fi-3-0000 c37: accepted
+author-inline2-fi-3-0000 c5: accepted
+author-inline2-fi-3-0000 c7: refused, name-collision
+author-inline2-fi-3-0000 c8: refused, evaluation-order
+author-inline2-fi-3-0001 c14: refused, name-collision
+author-inline2-fi-3-0001 c15: accepted
+author-inline2-fi-3-0001 c23: accepted
+author-inline2-fi-3-0001 c2: accepted
+author-inline2-fi-3-0001 c33: refused, name-collision
+author-inline2-fi-3-0001 c41: accepted
+author-inline2-fi-3-0001 c47: accepted
+author-inline2-fi-3-0001 c4: refused, name-collision
+author-inline2-fi-3-0001 c58: refused, name-collision
+author-inline2-fi-3-0001 c59: accepted
+author-inline2-fi-3-0001 c62: refused, name-collision
+author-inline2-fi-3-0001 c9: refused, name-collision
+author-inline2-fi-3-0002 c1: accepted
+author-inline2-fi-3-0002 c2: accepted
+author-inline2-fi-3-0003 c11: refused, evaluation-order
+author-inline2-fi-3-0003 c15: accepted
+author-inline2-fi-3-0003 c19: accepted
+author-inline2-fi-3-0003 c3: accepted
+author-inline2-fi-3-0004 c1: accepted
+author-inline2-fi-3-0005 c10: accepted
+author-inline2-fi-3-0005 c14: accepted
+author-inline2-fi-3-0005 c16: refused, name-collision
+author-inline2-fi-3-0005 c21: accepted
+author-inline2-fi-3-0005 c25: refused, name-collision
+author-inline2-fi-3-0005 c27: accepted
+author-inline2-fi-3-0005 c29: refused, evaluation-order
+author-inline2-fi-3-0005 c33: accepted
+author-inline2-fi-3-0005 c37: accepted
+author-inline2-fi-3-0005 c39: refused, name-collision
+author-inline2-fi-3-0005 c3: accepted
+author-inline2-fi-3-0005 c42: accepted
+author-inline2-fi-3-0005 c43: accepted
+author-inline2-fi-3-0005 c46: refused, evaluation-order
+author-inline2-fi-3-0005 c53: accepted
+author-inline2-fi-3-0005 c56: refused, name-collision
+author-inline2-fi-3-0005 c57: refused, name-collision
+author-inline2-fi-3-0005 c8: accepted
+author-inline2-fi-3-0008 c12: accepted
+author-inline2-fi-3-0008 c8: accepted
+author-inline2-fi-3-0009 c10: accepted
+author-inline2-fi-3-0009 c13: accepted
+author-inline2-fi-3-0009 c15: accepted
+author-inline2-fi-3-0009 c18: accepted
+author-inline2-fi-3-0009 c20: refused, name-collision
+author-inline2-fi-3-0009 c21: accepted
+author-inline2-fi-3-0009 c23: accepted
+author-inline2-fi-3-0009 c25: refused, name-collision
+author-inline2-fi-3-0009 c3: accepted
+author-inline2-fi-3-0009 c6: accepted
+author-inline2-fi-3-0009 c8: refused, name-collision
+author-inline2-fi-3-0009 c9: accepted
+author-inline2-fi-3-0010 c2: accepted
+author-inline2-fi-3-0012 c10: refused, name-collision
+author-inline2-fi-3-0012 c13: accepted
+author-inline2-fi-3-0012 c14: refused, evaluation-order
+author-inline2-fi-3-0012 c19: refused, name-collision
+author-inline2-fi-3-0012 c4: accepted
+author-inline2-fi-3-0012 c6: accepted
+author-inline2-fi-3-0012 c7: accepted
+author-inline2-fi-3-0013 c17: refused, evaluation-order
+author-inline2-fi-3-0013 c21: refused, name-collision
+author-inline2-fi-3-0013 c25: accepted
+author-inline2-fi-3-0013 c31: refused, name-collision
+author-inline2-fi-3-0013 c35: accepted
+author-inline2-fi-3-0013 c5: accepted
+author-inline2-fi-3-0013 c9: accepted
+author-inline2-fi-4-0000 c10: refused, evaluation-order
+author-inline2-fi-4-0000 c11: accepted
+author-inline2-fi-4-0000 c14: accepted
+author-inline2-fi-4-0000 c18: accepted
+author-inline2-fi-4-0000 c1: refused, name-collision
+author-inline2-fi-4-0000 c4: accepted
+author-inline2-fi-4-0000 c7: accepted
+author-inline2-fi-4-0001 c2: accepted
+author-inline2-fi-4-0002 c4: refused, evaluation-order
+author-inline2-fi-4-0003 c13: refused, name-collision
+author-inline2-fi-4-0003 c18: refused, name-collision
+author-inline2-fi-4-0003 c19: accepted
+author-inline2-fi-4-0003 c2: accepted
+author-inline2-fi-4-0003 c4: refused, name-collision
+author-inline2-fi-4-0005 c2: accepted
+author-inline2-fi-4-0005 c6: refused, name-collision
+author-inline2-fi-4-0006 c13: accepted
+author-inline2-fi-4-0006 c1: refused, name-collision
+author-inline2-fi-4-0006 c23: accepted
+author-inline2-fi-4-0006 c24: accepted
+author-inline2-fi-4-0006 c30: accepted
+author-inline2-fi-4-0006 c8: accepted
+author-inline2-fi-4-0008 c10: refused, name-collision
+author-inline2-fi-4-0008 c11: accepted
+author-inline2-fi-4-0008 c18: accepted
+author-inline2-fi-4-0008 c22: refused, name-collision
+author-inline2-fi-4-0008 c28: refused, name-collision
+author-inline2-fi-4-0008 c29: refused, name-collision
+author-inline2-fi-4-0008 c32: refused, name-collision
+author-inline2-fi-4-0008 c35: refused, name-collision
+author-inline2-fi-4-0008 c36: accepted
+author-inline2-fi-4-0008 c3: accepted
+author-inline2-fi-4-0008 c8: refused, name-collision
+author-inline2-fi-4-0009 c12: accepted
+author-inline2-fi-4-0009 c3: refused, name-collision
+author-inline2-fi-4-0009 c6: refused, evaluation-order
+author-inline2-fi-4-0009 c9: refused, name-collision
+author-inline2-fi-4-0010 c10: accepted
+author-inline2-fi-4-0010 c13: accepted
+author-inline2-fi-4-0010 c17: accepted
+author-inline2-fi-4-0010 c18: refused, name-collision
+author-inline2-fi-4-0010 c22: refused, evaluation-order
+author-inline2-fi-4-0010 c23: accepted
+author-inline2-fi-4-0010 c3: accepted
+author-inline2-fi-4-0010 c7: accepted
+author-inline2-fi-4-0010 c8: refused, evaluation-order
+author-inline2-fi-4-0011 c2: accepted
+author-inline2-fi-4-0011 c3: refused, name-collision
+author-inline2-fi-4-0011 c4: accepted
+author-inline2-fi-4-0013 c10: refused, name-collision
+author-inline2-fi-4-0013 c5: refused, evaluation-order
+author-inline2-fi-4-0013 c7: refused, name-collision
+author-inline2-fi-4-0013 c8: accepted
+copies-2026-12-24-array-elem a: refused, struct-mutation-possible
 copies-2026-12-24-callerarg-inner a: accepted
 copies-2026-12-24-callerarg-outer a: refused, caller-info
 copies-2026-12-24-callermember-prop a: refused, caller-info
@@ -43,7 +432,7 @@ independent-2026-12-24-forms a24: refused, not-ordinary-parameter
 independent-2026-12-24-forms a25: accepted
 independent-2026-12-24-forms a26: refused, binding-would-change
 independent-2026-12-24-forms a27: refused, unsupported-construct
-independent-2026-12-24-forms a28: refused, binding-would-change
+independent-2026-12-24-forms a28: accepted
 independent-2026-12-24-forms a29: accepted
 independent-2026-12-24-forms a2: accepted
 independent-2026-12-24-forms a30: accepted
@@ -212,7 +601,7 @@ round3-hand-2026-12-24-misc half: accepted
 round3-hand-2026-12-24-misc iface: refused, target-typed-expression
 round3-hand-2026-12-24-misc incp: accepted
 round3-hand-2026-12-24-misc later: refused, unsupported-construct
-round3-hand-2026-12-24-misc loopp: refused, unsupported-construct
+round3-hand-2026-12-24-misc loopp: accepted
 round3-hand-2026-12-24-misc named: accepted
 round3-hand-2026-12-24-misc nameofp: refused, unsupported-construct
 round3-hand-2026-12-24-misc neg: accepted
@@ -222,7 +611,7 @@ round3-hand-2026-12-24-misc prec: accepted
 round3-hand-2026-12-24-misc precarg: accepted
 round3-hand-2026-12-24-misc refp: accepted
 round3-hand-2026-12-24-misc retconv: refused, target-typed-expression
-round3-hand-2026-12-24-misc shadow: refused, unsupported-construct
+round3-hand-2026-12-24-misc shadow: accepted
 round3-hand-2026-12-24-misc shadowstatic: refused, binding-would-change
 round3-hand-2026-12-24-recv flag: refused, not-static-method
 round3-hand-2026-12-24-recv rofield: refused, not-static-method

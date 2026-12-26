@@ -35,7 +35,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
 | [Extract Method](docs/extract-method.md) | ✅ |
-| [Inline Function](docs/inline-function.md) (static methods with a single return) | 🟡 |
+| [Inline Function](docs/inline-function.md) (static methods with one `return`, at the end) | 🟡 |
 | [Remove Dead Assignment](docs/remove-dead-assignment.md) | 🟡 |
 | [Inline Variable](docs/inline-variable.md) | 🟡 |
 | [Remove Unused Using](docs/remove-unused-using.md) (Python: Remove Unused Import) | 🟡 |
@@ -489,9 +489,9 @@ See more details in [docs/extract-method.md](docs/extract-method.md).
 
 ### Inline Function
 
-Inline Function replaces one call of a static method that returns a single expression with that expression.
+Inline Function replaces a call of a static method with the method's body: its statements go before the call's statement, and the expression that it returns takes the call's place.
 Each argument is first assigned to a new local named after its parameter, just before the call's statement, so every argument is still evaluated once, in the same order.
-The method definition stays.
+The method definition stays, unless `--inline-all` inlines every call.
 
 #### Before
 

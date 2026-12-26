@@ -1,15 +1,16 @@
 class Program
 {
-    static int Total(int a, int b)
+    static int Middle(int start, int end)
     {
-        var sum = a + b;
-        return sum * 2;
+        (int low, int high) range = (start, end);
+        range.high -= range.low;
+        return range.low + (range.high / 2);
     }
 
     static void Main()
     {
-        var total = /*|*/Total(1, 2);
-        Check(total, 6);
+        var middle = /*|*/Middle(2, 8);
+        Check(middle, 5);
     }
 
     static void Check(int actual, int expected)

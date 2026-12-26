@@ -74,13 +74,14 @@ public class ExperimentalRefactoringsTests
             .Where(method => method.ReturnType == typeof(Task<RefactoringResult>))
             .ToList();
 
-        Assert.Equal(22, refactorings.Count);
+        Assert.Equal(23, refactorings.Count);
         foreach (var refactoring in refactorings)
         {
             object?[] arguments = [.. refactoring.GetParameters().Select(parameter => parameter switch
             {
                 { HasDefaultValue: true } => parameter.ParameterType.IsValueType && parameter.DefaultValue is null ? Activator.CreateInstance(parameter.ParameterType) : parameter.DefaultValue,
                 _ when parameter.ParameterType == typeof(Solution) => solution,
+                _ when parameter.ParameterType == typeof(IReadOnlyDictionary<string, string>) => new Dictionary<string, string>(),
                 _ when parameter.ParameterType == typeof(DocumentId) => document,
                 _ when parameter.ParameterType == typeof(string) => "name",
                 _ when parameter.ParameterType == typeof(IReadOnlyList<string>) => Array.Empty<string>(),

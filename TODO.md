@@ -5,8 +5,7 @@
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
-  1. **Inline Function: statements before the `return` (L).** Keep each argument's declared type; scopes, clashes and definite assignment of the body's locals; refuse `using` declarations, lambdas and labels. High risk.
-  1. **Inline Function: `newLocalNames` (S) and `inlineAll` (M).** Need the one before. `inlineAll` must find every call, as Replace Parameter with Value does, and refuse method groups, attributes, and use from other projects that it can't edit. Medium risk.
+  1. **Inline Function: what the caller has already (M).** Let the inlined code assign a variable of the caller, as in Python, when the call's statement assigns it or nothing reads it again; also two calls in one block, and a method that returns nothing.
   1. **Extract Variable: `additionalOccurrences` and `allowFewerEvaluations` (M).** Later occurrences in the block, with the same type and conversions; without the option only for values that can't change. Medium risk.
   1. **Extract Constant: arrays and dictionaries that are only read (M).** A `static readonly` field, not a `const`, so the order of static initializers and the time that the type is initialized matter, and the shared object must not escape. High risk.
   1. **Batch, and the MCP `batch` tool (L).** Loads the solution once, applies each action to the result of the ones before, and maps locations through the edits; renames are checked together. Compiling after each action is slow. Includes `--best-effort`, one commit message with a trailer for each action, and `commit-unsupported-for-batch`. Medium risk.

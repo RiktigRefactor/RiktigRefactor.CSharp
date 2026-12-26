@@ -34,11 +34,14 @@ public static class LostComments
             var root = await rewrite.OldSolution.GetDocument(document)!.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
             warnings.AddRange(root!.DescendantTrivia()
                 .Where(trivia => Comments.IsComment(trivia) && rewrite.MapOld(document, trivia.SpanStart) is null && !written.Contains(Comments.TextOf(trivia)))
-                .Select(comment => new Warning(WarningCodes.CommentLost, $"The change drops the comment `{Shorten(Comments.TextOf(comment))}`.", Ranges.FromLocation(comment.GetLocation()))));
+                .Select(WarningAbout));
         }
 
         return warnings;
     }
+
+    public static Warning WarningAbout(SyntaxTrivia comment)
+        => new(WarningCodes.CommentLost, $"The change drops the comment `{Shorten(Comments.TextOf(comment))}`.", Ranges.FromLocation(comment.GetLocation()));
 
     static string Shorten(string comment)
     {

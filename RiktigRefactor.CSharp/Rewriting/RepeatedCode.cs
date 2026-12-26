@@ -35,15 +35,16 @@ public static class RepeatedCode
     /// Writes <paramref name="pieces"/>, which copy the text of <paramref name="code"/> line by line, so that they can be written more than once.
     /// Unlike <see cref="Pieces"/>, it also accepts discards, <c>nameof</c> and the members of a <c>dynamic</c> value.
     /// </summary>
+    /// <param name="declaredWithin">The code that a copy declares the symbols of again, when that is more than <paramref name="code"/>.</param>
     /// <returns>The pieces, or null if the code has a construct that can't be copied and checked.</returns>
-    public static List<SourcePiece>? FromCopies(IEnumerable<SourcePiece> pieces, SourceText text, SyntaxNode code, SemanticModel model, Func<ISymbol, string> anchorFor, CancellationToken cancellationToken)
+    public static List<SourcePiece>? FromCopies(IEnumerable<SourcePiece> pieces, SourceText text, SyntaxNode code, SemanticModel model, Func<ISymbol, string> anchorFor, CancellationToken cancellationToken, SyntaxNode? declaredWithin = null)
     {
         if (code.DescendantTrivia().Any(trivia => trivia.HasStructure))
         {
             return null;
         }
 
-        var writer = new Writer(model, code, anchorFor, 0, cancellationToken) { AcceptsNamesWithoutSymbol = true };
+        var writer = new Writer(model, declaredWithin ?? code, anchorFor, 0, cancellationToken) { AcceptsNamesWithoutSymbol = true };
         var tokens = code.DescendantTokens().Where(token => !token.Span.IsEmpty).ToList();
         foreach (var piece in pieces)
         {
@@ -199,6 +200,9 @@ public static class RepeatedCode
         };
 
         bool IsDeclaredWithin(ISymbol symbol)
-            => symbol.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == declaredWithin.SyntaxTree && declaredWithin.Span.Contains(reference.Span));
+            => symbol.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == declaredWithin.SyntaxTree && declaredWithin.Span.Contains(reference.Span) && !IsMemberItself(reference.Span));
+
+        /// <summary>A copy of a member's code declares its variables again, but not the member, which the code can call.</summary>
+        bool IsMemberItself(TextSpan span) => declaredWithin is MemberDeclarationSyntax && declaredWithin.Span == span;
     }
 }
