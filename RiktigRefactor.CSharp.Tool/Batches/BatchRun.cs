@@ -44,7 +44,7 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
 
     ActionResult ResultOf(Applied applied, BatchAction action, int index)
         => this._refused.TryGetValue(index, out var refused)
-            ? new ActionResult(action, refused.Refusal, refused.ConflictsWith)
+            ? new ActionResult(action, OptionSpelling.AsInRequests(refused.Refusal, action.Definition), refused.ConflictsWith)
             : new ActionResult(action, applied.Results[index] with { Edits = applied.EditsOf(index), NewSolution = null }, []);
 
     async Task RunEachAloneAsync()
@@ -260,6 +260,11 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
         if (result.Status == RefactoringStatus.Refused)
         {
             return new Failure(result.Reasons[0].Message, [], false);
+        }
+
+        if (result.ReplacedOccurrences != alone.Result.ReplacedOccurrences && alone.Result.Status == RefactoringStatus.Success)
+        {
+            return new Failure("there is another number of occurrences to replace.", [], false);
         }
 
         return await applied.ApplyAsync(index, result, cancellationToken).ConfigureAwait(false) is { Count: > 0 } owners ? new Failure(string.Empty, owners, true) : null;

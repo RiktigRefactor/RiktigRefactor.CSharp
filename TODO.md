@@ -44,6 +44,10 @@
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
+  - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code:
+    1. Every refactoring that looks for `#if`: a symbol that the project file itself defines is the same in every configuration, unless a condition around it is not (`preprocessor-region`: 12 of 42 extractions in Stateless).
+    1. Move Static Member with `--create-target` in an xunit test project, whose `xunit.core.props` has an `<Import>` (`new-file-not-in-build`).
+    1. Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
   - Extract Variable with several occurrences, one kind at a time and each with a proof: between reads of a property, an assignment of another member (`order.Name = ""` for `order.Total`), a call of a function of the program whose whole body is harmless, and library calls that only read; as the expression, a concatenation of strings, whose copies only `ReferenceEquals` tells apart, a static field that is not `readonly` or not of a built-in type, a parameter that is `in`, `ref` or `out`, a field of a struct in its own members, and calls such as `Math.Max` or `name.Trim()`.

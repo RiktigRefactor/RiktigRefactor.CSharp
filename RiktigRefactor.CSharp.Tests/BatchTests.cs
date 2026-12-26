@@ -115,6 +115,32 @@ public class BatchTests
     }
 
     [Fact]
+    public async Task AnActionThatMakesAnotherOccurrenceConflictsWithOneThatReplacesAll()
+    {
+        const string Repeated = """
+            class Program
+            {
+                static void Main()
+                {
+                    var size = 3;
+                    var two = 2;
+                    var first = size * 2;
+                    var second = size * two;
+                    System.Console.Write(first + second);
+                }
+            }
+
+            """;
+
+        var results = await RunAsync(
+            Repeated,
+            Action("inline-variable", "var (two) =", "\"experimental\": true"),
+            Action("extract-variable", @"= (size \* 2);", "\"newName\": \"area\", \"allOccurrences\": true, \"experimental\": true"));
+
+        AssertConflict(results, refused: 1, RefusalCodes.BatchSemanticConflict, 1);
+    }
+
+    [Fact]
     public async Task AnActionThatIsRefusedAloneKeepsItsOwnReason()
     {
         var results = await RunAsync(Source, Rename("var (sum) =", "class"), Rename("var (tax) =", "fee"));

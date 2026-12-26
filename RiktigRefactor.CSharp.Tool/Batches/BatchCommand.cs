@@ -33,7 +33,7 @@ public static class BatchCommand
                     foreach (var refused in result.Actions.Where(action => action.Result.Status == RefactoringStatus.Refused))
                     {
                         await standardError.WriteLineAsync($"Line {refused.Action.Line}, {refused.Action.Definition.Name}:").ConfigureAwait(false);
-                        await RefactoringCommand.WriteRefusalAsync(OptionSpelling.AsInRequests(refused.Result, refused.Action.Definition), json: false, standardOutput, standardError).ConfigureAwait(false);
+                        await RefactoringCommand.WriteRefusalAsync(refused.Result, json: false, standardOutput, standardError).ConfigureAwait(false);
                     }
 
                     if (!result.IsRefused)
