@@ -49,7 +49,7 @@ The variable is declared in a statement of the same function, or is one of its v
 | `invalid-identifier` | The new name is not a valid identifier, or is a word with a meaning. |
 | `not-local-variable` | The variable is a field, a `ref`, `out` or `in` parameter, a `ref` local, a parameter of a primary constructor, a variable of an enclosing function, or one that a pattern, an `out` argument or a loop declares. |
 | `unsupported-place` | The assignment is the body of an `if` or a loop, or has a label, where no variable can be declared. |
-| `value-may-reach-other-uses` | A read can get the value of the assignment or another one, such as after a branch, in the next round of a loop, or in a `catch` or `finally`. Or it gets the value outside the block of the assignment. |
+| `value-may-reach-other-uses` | A read can get the value of the assignment or another one, such as after a branch, in the next round of a loop, or in a `catch` or `finally`, or because the next assignment is in an argument that the compiler can leave out, as that of a `[Conditional]` method. Or a member of a struct is called on the variable while its arguments assign it, as in `x.CompareTo(x = 5)`. Or it gets the value outside the block of the assignment. |
 | `variable-may-change` | Before its next assignment, the variable may change in another way: `+=`, `++`, `??=`, a deconstruction, a `ref`, `out` or `in` argument, or a member of a struct that may change it. |
 | `captured-variable` | A lambda, local function or query uses the variable, and can run at any time. |
 | `ref-or-pointer-across-boundary` | A reference or a pointer to the variable may last. |

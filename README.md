@@ -47,7 +47,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Move Statement into Branches](docs/move-statement-into-branches.md) | 🟡 |
 | Move to Module Level | N/A: C# has no module-level functions; Move Static Member moves between types. |
 | Move to Module | N/A: C# has no modules; Move Static Member covers it. |
-| Extract Generator | N/A: iterator methods are not supported by the refactorings that must move code. |
+| Extract Generator | Not planned: C# has no `yield from`, so variables that the selection changes could not come back; use Extract Method on the code between the `yield` statements. |
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 

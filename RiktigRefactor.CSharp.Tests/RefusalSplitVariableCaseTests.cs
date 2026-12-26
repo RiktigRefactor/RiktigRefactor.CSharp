@@ -49,6 +49,67 @@ public class RefusalSplitVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The filter assigns the variable, is false, and leaves the exception to the next clause.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task NextCatchReadsIt()
+        => SplitVariableCase.InDirectory("refuse/next-catch-reads-it")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The filter runs before the inner `finally`, which so reads its value.
+    [Fact]
+    [Spec("C# spec §13.11 The try statement")]
+    public Task FilterAssignsBeforeInnerFinally()
+        => SplitVariableCase.InDirectory("refuse/filter-assigns-before-inner-finally")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .RunAsync();
+
+    // The compiler leaves out the call, with the assignment in its argument.
+    [Fact]
+    [Spec("C# spec §23.5.3 The Conditional attribute")]
+    public Task AssignmentInOmittedCall()
+        => SplitVariableCase.InDirectory("refuse/assignment-in-omitted-call")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method has no body, so the call is left out.
+    [Fact]
+    [Spec("C# spec §15.6.9 Partial methods")]
+    public Task AssignmentInOmittedPartialMethod()
+        => SplitVariableCase.InDirectory("refuse/assignment-in-omitted-partial-method")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The handler of the string skips its holes.
+    [Fact]
+    [Spec("C# feature: interpolated string handlers")]
+    public Task AssignmentInSkippedHole()
+        => SplitVariableCase.InDirectory("refuse/assignment-in-skipped-hole")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The call gets a reference to the number, and reads it after its argument has assigned it.
+    [Fact]
+    [Spec("C# spec §12.6.6.1 Function member invocation")]
+    public Task ReceiverAssignedInArgument()
+        => SplitVariableCase.InDirectory("refuse/receiver-assigned-in-argument")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .RunAsync();
+
+    // The pointer still refers to the old variable.
+    [Fact]
+    [Spec("C# spec §24.6.5 The address-of operator")]
+    public Task PointerFromReference()
+        => SplitVariableCase.InDirectory("refuse/pointer-from-reference")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The loop leaves the iterator at a `yield`, and only the `finally` runs.
     [Fact]
     [Spec("C# spec §15.15 Synchronous and asynchronous iterators")]

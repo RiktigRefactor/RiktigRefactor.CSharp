@@ -16,7 +16,8 @@
   1. **Selection markers in files (S)** for the command line, with labels for further locations. Low risk.
   1. **Rename: an option for each kind of dynamic access (S)**, such as `dynamic` and reflection, under `--allow-dynamic-access`. Low risk.
   1. **Chain Exclusive Ifs: `allowCustomEquality` (S)**, for a type with its own `==`. Low risk, as it warns.
-  1. **Extract Generator (L)**: `foreach (var x in F()) yield return x;`. An iterator starts late and can't have `ref` parameters, `Dispose` must reach the new one, and changed locals can't be returned, so few selections qualify. High risk; the readme says N/A, so decide first.
+
+  Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
 
   Waiting until Python has merged them, as they are still being attacked:
   - `--all` in Extract Variable and Extract Constant (M, Python #68; after `additionalOccurrences`), and in Extract IIFE (M, Python #69; after #68).
@@ -63,6 +64,7 @@
   - Move Static Member, from the later pass of 2026-12-22: a member with a `static` local function (the call is written `P.L()`), a member of a nested type that uses a sibling without its type (`P.Rate` instead of `OuterP.P.Rate`), `x is P.K ? a : b` when the target is shadowed, and a reference in an interpolation that needs `global::`, which parentheses would allow.
   - Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches: top-level statements, whose list is that of the file and not of a block.
   - Consolidate Duplicate Conditional Fragments and Move Statement into Branches: a branch or statement that shares its line with a brace, and, in Move Statement into Branches with several copies, a named tuple element that the statement declares or a member of an anonymous type.
+  - Simplify Constant Condition: a `return;` that is dropped from a lambda, such as one given to `Task.Run`, and a `return` with a value in a lambda whose type is written.
   - Split And-Condition and Join Nested Ifs: a variable of the condition that a lambda captures, when no `goto` can jump back to before the `if`.
   - Rename: tuple elements, and any name when the program calls a record's synthesized `Equals`, `Deconstruct`, `GetHashCode` or `ToString`.
   - Both extractions, from the fifth pass: one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with `ref-or-pointer-across-boundary`, such as a `DateTime` local declared in the selection, `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection.
@@ -70,6 +72,7 @@
   - Both extractions: an element of a tuple literal that gives it its name, such as `t.Length`, which the call could be given (`Length: …`); and a nested type of another construction of the generic type around the selection (`P<string>.Inner` in `P<T>`), which could be written in full.
   - Extract Method: a selection that touches a keyword (`return-x`, `else(…)`), which needs a space before the call.
   - Unroll Loop: a lambda that captures only the `for` variable, whose delegates are equal, when nothing compares them.
+  - Split Variable: an assignment with parentheses around the variable, such as `(x) = 2;`.
   - Split Variable: a variable that a pattern, an `out` argument or a loop declares, and one whose tuple elements or members of an anonymous type are read by a name that the value declares.
   - Extract Method: a selection that starts with a local function counts that function as one around the selection, so a generic one makes the result fail to compile.
   - Extract Method, from the fifth pass: several statements whose last one has an unbraced body (`int acc = 0; for (...) acc += i;`) give `invalid-selection`, though they are accepted with braces; a primary constructor parameter that is only read (`captured-variable`); an expression-bodied lambda's body in an overloaded call such as `Task.Run(() => expr)` (`binding-would-change`); an argument or tuple with a user-defined implicit conversion, such as `M(GetA(), G())` or `(B, B) t = (a, b)` (`target-typed-expression`); and a call of an extension-block member on a parameter, or a constrained call on a value of a type parameter, refused as a possible reference.
