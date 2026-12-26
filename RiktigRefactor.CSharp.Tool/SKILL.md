@@ -78,7 +78,7 @@ riktig-cs rename --workspace App.sln --file src/Order.cs --selection-pattern 'de
 riktig-cs extract-method --workspace App.sln --file src/Order.cs --selection-pattern 'var sum = (price \* qty);' --new-name Subtotal
 ```
 
-`--workspace` is a `.sln`, `.slnx`, or `.csproj`; loading it needs the .NET SDK.
+`--workspace` is a `.sln`, `.slnx`, or `.csproj`, by default the only one of the current directory; loading it needs the .NET SDK.
 Run `dotnet restore` first, and `dotnet build` if the build generates code: code that does not compile is refused (`input-has-errors`).
 
 Always pass `--selection-pattern`.

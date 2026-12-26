@@ -55,7 +55,7 @@ public static class LocationResolver
             if (location.End is not null || location.SelectionPattern is null)
             {
                 var positions = kind == LocationKind.Cursor ? "a position (`start`, or `--at`)" : "a range (`start` and `end`, or `--range`)";
-                throw new ArgumentException($"The location needs {positions}, or a `selectionPattern` with one capturing group.");
+                throw new ArgumentException($"The location needs {positions}, or a `selectionPattern` with one capturing group. On the command line, the file can have selection markers instead, such as `/*|*/`.");
             }
 
             return null;

@@ -15,6 +15,7 @@ public static class RequestRunner
     {
         var definition = RefactoringCatalog.Find(request.Refactoring) ?? throw new ArgumentException($"There is no refactoring `{request.Refactoring}`.");
         CheckOptions(definition, request.Options);
+        CheckRequiredOptions(definition.Options.Where(option => !request.ReadsMarkers || option.Kind != OptionKind.Location), request.Options);
 
         // The experimental gate comes before anything looks at the workspace.
         var isAllowed = definition.IsProven || request.Options.GetValueOrDefault(RefactoringDefinition.Experimental) is true;
@@ -37,16 +38,36 @@ public static class RequestRunner
         {
             throw new ArgumentException($"`{definition.Name}` has no option `{unknown}`.");
         }
+    }
 
-        if (definition.Options.FirstOrDefault(option => option.IsRequired && !options.ContainsKey(option.Name)) is { } missing)
+    static void CheckRequiredOptions(IEnumerable<RefactoringOption> expected, IReadOnlyDictionary<string, object> options)
+    {
+        if (expected.FirstOrDefault(option => option.IsRequired && !options.ContainsKey(option.Name)) is { } missing)
         {
-            throw new ArgumentException($"The option `{missing.Name}` is required.");
+            var flags = missing.Kind == OptionKind.Location ? $" Give it with `--{missing.Name}-at`, with `--{missing.Name}-selection-pattern`, or with the marker `/*{missing.Name}:|*/`." : string.Empty;
+            throw new ArgumentException($"The option `{missing.Name}` is required.{flags}");
         }
     }
 
     static async Task<Prepared> PrepareAsync(Solution solution, RefactoringDefinition definition, RefactoringRequest request, CancellationToken cancellationToken)
     {
-        var file = request.Location.File ?? throw new ArgumentException("The location needs a `file`.");
+        var file = request.Location.File is { } given ? Path.GetFullPath(given, request.FileBaseDirectory) : null;
+        if (!request.ReadsMarkers || await MarkedSolution.ReadAsync(solution, file, cancellationToken).ConfigureAwait(false) is not { } marked)
+        {
+            CheckRequiredOptions(definition.Options, request.Options);
+            return await PrepareWithoutMarkersAsync(solution, definition, request, cancellationToken).ConfigureAwait(false);
+        }
+
+        // The pattern of the request still checks what the marker marks.
+        var options = marked.AddTo(request.Options, definition, request.FileBaseDirectory);
+        CheckRequiredOptions(definition.Options, options);
+        var located = request with { Location = marked.Selection with { SelectionPattern = request.Location.SelectionPattern }, Options = options };
+        return await PrepareWithoutMarkersAsync(marked.Solution, definition, located, cancellationToken).ConfigureAwait(false) with { Marked = marked };
+    }
+
+    static async Task<Prepared> PrepareWithoutMarkersAsync(Solution solution, RefactoringDefinition definition, RefactoringRequest request, CancellationToken cancellationToken)
+    {
+        var file = request.Location.File ?? throw new ArgumentException("The location needs a `file` (`--file`). On the command line, a selection marker in a file gives both.");
         var document = RefactoringCommand.FindDocument(solution, Path.GetFullPath(file, request.FileBaseDirectory));
         var (location, refusal) = await LocationResolver.ResolveAsync(document, request.Location, definition.Location, cancellationToken).ConfigureAwait(false);
         if (refusal is not null)

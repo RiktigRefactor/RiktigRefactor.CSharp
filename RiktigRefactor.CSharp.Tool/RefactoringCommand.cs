@@ -87,11 +87,12 @@ public static class RefactoringCommand
         var (document, runnable, refusal) = prepared;
         if (refusal is not null)
         {
-            return new Outcome(solution, workspaceRoot, refusal, CommitFailed: false);
+            return new Outcome(solution, workspaceRoot, await WithMarkersAsync(refusal).ConfigureAwait(false), CommitFailed: false);
         }
 
         var text = await document!.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var result = await runnable!.Refactor(document, text, cancellationToken).ConfigureAwait(false);
+        result = await WithMarkersAsync(result).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
             var files = EditedFiles(solution, result.NewSolution!);
@@ -128,6 +129,9 @@ public static class RefactoringCommand
         }
 
         return new Outcome(solution, workspaceRoot, result, commitFailed);
+
+        async Task<RefactoringResult> WithMarkersAsync(RefactoringResult found)
+            => prepared.Marked is { } marked ? await marked.ForFilesWithMarkersAsync(found, cancellationToken).ConfigureAwait(false) : found;
     }
 
     /// <summary>The result as JSON, with paths relative to the workspace's directory.</summary>

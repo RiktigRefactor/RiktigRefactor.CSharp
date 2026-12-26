@@ -16,8 +16,8 @@ public static class CommandLineRefactorings
 
     public static Command CommandOf(RefactoringDefinition definition, ResultOptions resultOptions, TextWriter standardOutput, TextWriter standardError)
     {
-        var workspaceOption = new Option<string>("--workspace") { Description = "The .sln, .slnx or .csproj to load.", Required = true };
-        var fileOption = new Option<string>("--file") { Description = "The file containing the symbol or selection.", Required = true };
+        var workspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to load. By default the only solution of the current directory, or its only project when it has no solution." };
+        var fileOption = new Option<string?>("--file") { Description = "The file containing the symbol or selection. It can be left out when one file marks the location with a comment: /*|*/ for a cursor, or /*[*/ and /*]*/ around a range." };
         var command = new Command(definition.Name, definition.Summary + ExitCodes) { workspaceOption, fileOption };
         var location = new LocationFlags(command, definition.Location);
         var readers = definition.AllOptions
@@ -44,12 +44,14 @@ public static class CommandLineRefactorings
                     options[RefactoringDefinition.Experimental] = true;
                 }
 
+                var requested = location.Read(parseResult, parseResult.GetValue(fileOption));
                 var request = new RefactoringRequest(
                     definition.Name,
-                    parseResult.GetRequiredValue(workspaceOption),
+                    parseResult.GetValue(workspaceOption) ?? DefaultWorkspace.FindIn(currentDirectory),
                     currentDirectory,
-                    location.Read(parseResult, parseResult.GetRequiredValue(fileOption)),
-                    options);
+                    requested,
+                    options,
+                    ReadsMarkers: requested.Start is null);
                 var outcome = await RequestRunner.RunAsync(request, parseResult.GetValue(resultOptions.Apply), resultOptions.CommitRequestOf(parseResult), cancellationToken).ConfigureAwait(false);
                 return await RefactoringCommand.WriteAsync(outcome, parseResult.GetValue(resultOptions.Json), standardOutput, standardError, cancellationToken).ConfigureAwait(false);
             },
@@ -108,6 +110,11 @@ public static class CommandLineRefactorings
         {
             var position = parseResult.GetValue(at) is { } given ? RefactoringCommand.ParsePosition(given) : null;
             var regex = parseResult.GetValue(pattern);
+            if (position is null && regex is null && parseResult.GetValue(file) is null)
+            {
+                return null;
+            }
+
             return position is null && regex is null
                 ? throw new ArgumentException("Give the method to keep with --keep-at, or with --keep-selection-pattern.")
                 : new RequestedLocation(parseResult.GetValue(file), position, null, regex);

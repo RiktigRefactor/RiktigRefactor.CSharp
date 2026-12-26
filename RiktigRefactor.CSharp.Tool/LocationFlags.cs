@@ -45,7 +45,8 @@ public class LocationFlags
             : throw new ArgumentException($"`{range}` is not a range. Use line:column-line:column.");
     }
 
-    public RequestedLocation Read(ParseResult parseResult, string file)
+    /// <param name="file">The file, or null when selection markers have to give it.</param>
+    public RequestedLocation Read(ParseResult parseResult, string? file)
     {
         var pattern = parseResult.GetValue(this._pattern);
         if (this._at is not null)

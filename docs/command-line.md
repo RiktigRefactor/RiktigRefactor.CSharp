@@ -6,11 +6,13 @@ To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.
 
 Positions are 1-based, and columns count Unicode scalar values.
 `--workspace` accepts a `.sln`, `.slnx`, or `.csproj`.
+Without it, the tool loads the only solution of the current directory, or its only project when it has no solution; when there are several, it exits with 2 and names them.
 
 - `--at LINE:COLUMN` gives a cursor, and `--range LINE:COLUMN-LINE:COLUMN` (or `--from` and `--to`) a range, whose end is just after the selection.
 - `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
   It is a .NET regular expression with the `Singleline` and `Multiline` options.
   `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
+- Instead of a position, the file can have [selection markers](#selection-markers).
 - `--apply` writes the changes to disk: all the files, or none.
   It writes nothing when a file cannot be written or has changed since it was read, or when something is where a file would be created.
   If a write fails after that, it puts back what it wrote, removes what it created, and names each file that it could not put back.
@@ -58,6 +60,26 @@ When the tool crashes, it ends its error output with how to run it.
 
 `riktig-cs doctor [--workspace App.sln] [--json]` reports whether the tool can refactor in a workspace: the tool, OS and runtime, whether npm has a newer version, whether the workspace loads, the refactorings (marked when experimental), git, and, under Claude Code, whether the skill can be found.
 It changes nothing, and exits 2 only when the workspace does not load.
+
+## Selection markers
+
+Comments in the code can mark the location, as in the specification's [test cases](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/test-case-format.md#selection-markers):
+
+- `/*|*/` is a cursor, such as `var /*|*/totl = 0;`;
+- `/*[*/` and `/*]*/` are around a range, such as `return /*[*/price * qty/*]*/;`;
+- a label gives a further location: `/*keep:|*/` for `replace-duplicate-method`, and `/*additionalOccurrences:[*/0.2/*additionalOccurrences:]*/` for `extract-constant`.
+
+Then `--file` can be left out, if only one file marks a selection; the method to keep can be marked in another file.
+With `--file`, only the markers of that file count.
+`--selection-pattern` checks what is marked, and positions in the flags come before markers, which then stay in the files.
+
+The change removes the markers, so the preview shows that they go, and `--apply` writes the files without them.
+A refusal changes nothing, so the markers stay.
+It is a mistake (exit code 2) when a marker is all that separates two words or operators, as in `return/*|*/x;`, because the code would be other code without it.
+
+Only the refactoring commands read markers: a JSON request, the MCP server and `riktig-cs request` do not.
+
+## Exit codes
 
 The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.
 
