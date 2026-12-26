@@ -17,7 +17,7 @@ author-simplify-caller-argument a: refused, caller-info
 author-simplify-caller-argument b: refused, caller-info
 author-simplify-caller-argument c: accepted
 author-simplify-captures a: refused, method-identity-observable
-author-simplify-captures b: refused, method-identity-observable
+author-simplify-captures b: accepted
 author-simplify-captures c: refused, method-identity-observable
 author-simplify-captures d: accepted
 author-simplify-comment-line a: accepted

@@ -548,6 +548,15 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The object that holds `offset` for the lambda in the selection holds `this` too, and the handler that uses only `this` is a method of it. Without that lambda it is a method of the button, and equal for all calls.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DelegateOfThisLeftBehind()
+        => ExtractIifeCase.InDirectory("refuse/delegate-of-this-left-behind")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A binary expression can't be the body of a lambda that returns nothing, but the call of the new lambda can, and the instance method that takes an `Action` comes before the extension.
     [Fact]
     [Spec("C# spec §10.7 Anonymous function conversions")]

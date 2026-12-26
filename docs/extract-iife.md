@@ -42,6 +42,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 A compiler warning that the change adds, such as for a nullable value type the lambda returns, changes nothing the program does, so it is no reason to refuse, even where the project treats warnings as errors.
 
 It also refuses, with `method-identity-observable`, a lambda or method group in a static constructor or static initializer, and a variable that the selection declares and a lambda captures while code outside the selection captures another: the compiler keeps their delegates, or the object that holds their variables, differently in the lambda.
+Also a lambda in the selection that captures a parameter or an outermost local of the member, when nothing outside the selection does and another lambda or local function uses only `this`: the object that holds the variable also holds `this`, and is the `Target` of that one's delegates, which would become `this`.
 A selection that uses `this` where another variable is named `@this` is refused with `this-not-rewritable`.
 A lambda in the selection that uses `this` is refused with `captured-variable`, because it would capture the `@this` parameter, and its delegates would no longer be equal.
 

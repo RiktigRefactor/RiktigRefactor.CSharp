@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
-using Microsoft.CodeAnalysis.Text;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -22,11 +21,15 @@ public static class LostCaptures
 
     /// <summary>Finds a lambda or local function in <paramref name="member"/> that captures <c>this</c> and no variable, and is made a delegate that code could compare.</summary>
     public static SyntaxNode? FindDelegateCapturingOnlyThis(SemanticModel model, MemberDeclarationSyntax member, CancellationToken cancellationToken)
-        => FindFunction(model, member, function => CapturedFrom(model, function, [], cancellationToken) is [TypeDeclarationSyntax], cancellationToken);
+        => FindDelegatesCapturingOnlyThis(model, member, cancellationToken) is [var first, ..] ? first : null;
+
+    /// <summary>The lambdas and local functions in <paramref name="member"/> that capture <c>this</c> and no variable, and are made delegates that code could compare.</summary>
+    public static IReadOnlyList<SyntaxNode> FindDelegatesCapturingOnlyThis(SemanticModel model, MemberDeclarationSyntax member, CancellationToken cancellationToken)
+        => [.. FindFunctions(model, member, function => CapturedFrom(model, function, [], cancellationToken) is [TypeDeclarationSyntax], cancellationToken)];
 
     /// <summary>Finds a lambda or local function in <paramref name="member"/> that captures <paramref name="variable"/> and nothing else, and is made a delegate that code could compare.</summary>
     public static SyntaxNode? FindDelegateCapturingOnly(SemanticModel model, MemberDeclarationSyntax member, ISymbol variable, CancellationToken cancellationToken)
-        => FindFunction(
+        => FindFunctions(
             model,
             member,
             function =>
@@ -34,31 +37,12 @@ public static class LostCaptures
                 var uses = member.DescendantNodes().OfType<IdentifierNameSyntax>().Where(name => SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, variable)).ToList();
                 return CapturedFrom(model, function, [], cancellationToken).Count > 0 && CapturedFrom(model, function, uses, cancellationToken).Count == 0;
             },
-            cancellationToken);
+            cancellationToken).FirstOrDefault();
 
-    /// <summary>
-    /// Finds a lambda or local function whose delegates would get another <c>Target</c> when the code in <paramref name="moved"/> goes to another method of the type.
-    /// Where a function captures both `this` and a variable, the object that holds the variable holds `this` too, and a function that captures only `this` is a method of that object, instead of one of `this`.
-    /// So the two must stay in one method.
-    /// </summary>
-    public static SyntaxNode? FindDelegateSharingThis(SemanticModel model, MemberDeclarationSyntax member, TextSpan moved, CancellationToken cancellationToken)
-    {
-        var functions = member.DescendantNodes()
-            .Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
-            .Select(node => (Node: node, IsMoved: moved.Contains(node.Span), Captured: CapturedFrom(model, node, [], cancellationToken)))
-            .Where(function => function.Captured.Any(place => place is TypeDeclarationSyntax))
-            .ToList();
-        return functions
-            .Where(function => function.Captured.Count == 1)
-            .Where(function => functions.Any(other => other.IsMoved != function.IsMoved && other.Captured.Any(place => place is not TypeDeclarationSyntax && place.Contains(function.Node))))
-            .Select(function => function.Node)
-            .FirstOrDefault(function => MayBeCompared(model, function, member, cancellationToken));
-    }
-
-    static SyntaxNode? FindFunction(SemanticModel model, MemberDeclarationSyntax member, Func<SyntaxNode, bool> isAffected, CancellationToken cancellationToken)
+    static IEnumerable<SyntaxNode> FindFunctions(SemanticModel model, MemberDeclarationSyntax member, Func<SyntaxNode, bool> isAffected, CancellationToken cancellationToken)
         => member.DescendantNodes()
             .Where(node => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
-            .FirstOrDefault(function => isAffected(function) && MayBeCompared(model, function, member, cancellationToken));
+            .Where(function => isAffected(function) && MayBeCompared(model, function, member, cancellationToken));
 
     static bool LosesCapture(SemanticModel model, SyntaxNode function, IReadOnlyList<SyntaxNode> removed, SyntaxNode? writtenInstead, CancellationToken cancellationToken)
     {

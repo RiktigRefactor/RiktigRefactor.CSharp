@@ -84,7 +84,7 @@ public static class DroppedCode
 
     static RefusalReason? FindDelegate(SemanticModel model, MemberDeclarationSyntax member, StatementSyntax dropped, CancellationToken cancellationToken)
         => (LostCaptures.FindDelegate(model, member is GlobalStatementSyntax ? member.Parent! : member, [dropped], null, cancellationToken)
-            ?? LostCaptures.FindDelegateSharingThis(model, member, dropped.Span, cancellationToken)) is { } function
+            ?? new DelegatesOfThis(model, member, dropped.Span, cancellationToken).FindLeftBehind()) is { } function
             ? CursorContext.RefuseAt(function, RefusalCodes.MethodIdentityObservable, "Which delegates of this function are equal depends on what the code that never runs captures.")
             : null;
 }
