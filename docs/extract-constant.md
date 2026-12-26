@@ -42,8 +42,8 @@ Each evaluation makes an object of its own, and the field holds one for all, so 
 
 - It is an array with one dimension, a `Dictionary` or a `HashSet`, without a comparer or capacity, whose elements are constants: numbers, strings, characters, booleans or members of an `enum`, and not `null`.
   A dictionary has each key once, since making it would fail otherwise.
-- It is read where it is made: an element or a range of an array (a range is a copy), `Length`, `Contains` or `Array.IndexOf` without a comparer; an element of a dictionary, `Count`, `ContainsKey`, `TryGetValue` or `GetValueOrDefault`; `Contains` or `Count` of a set.
-- The type has no static constructor and no static initializer that is not a constant, because reading the field would run it, perhaps earlier than now.
+- It is read where it is made: an element or a range of an array (a range is a copy), a `foreach` over an array, `Length`, `Contains` or `Array.IndexOf` without a comparer; an element of a dictionary, `Count`, `ContainsKey`, `TryGetValue` or `GetValueOrDefault`; `Contains` or `Count` of a set.
+- The type has no static constructor, and its static initializers are constants, collections of constants, or empty objects such as `new object()` and `new List<int>()`, because reading the field would run them, perhaps earlier than now.
 
 ## What is refused
 

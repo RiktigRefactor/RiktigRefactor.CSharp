@@ -1,4 +1,99 @@
-﻿author-collections-c0008 a: refused, mutable-literal-may-escape
+﻿attack-csharp-59-pass-escape key: refused, mutable-literal-may-escape
+attack-csharp-59-pass-escape set: refused, mutable-literal-may-escape
+attack-csharp-59-pass-escape tryget: refused, mutable-literal-may-escape
+attack-csharp-59-pass-layout comments: accepted
+attack-csharp-59-pass-layout interp: accepted
+attack-csharp-59-pass-layout oneline: accepted
+attack-csharp-59-pass-layout raw: accepted
+attack-csharp-59-pass-layout verbatim: accepted
+attack-csharp-59-pass-types baseinit: accepted
+attack-csharp-59-pass-types cctor: refused, initialization-order
+attack-csharp-59-pass-types chk: refused, would-introduce-errors
+attack-csharp-59-pass-types clash: refused, would-introduce-errors
+attack-csharp-59-pass-types classconst: accepted
+attack-csharp-59-pass-types constinit: accepted
+attack-csharp-59-pass-types decinit: accepted
+attack-csharp-59-pass-types enumnested: accepted
+attack-csharp-59-pass-types exprtree: refused, mutable-literal-may-escape
+attack-csharp-59-pass-types ext: refused, would-introduce-errors
+attack-csharp-59-pass-types fieldinit: refused, initialization-order
+attack-csharp-59-pass-types gen: accepted
+attack-csharp-59-pass-types iface: refused, invalid-target
+attack-csharp-59-pass-types instinit: accepted
+attack-csharp-59-pass-types lambda: accepted
+attack-csharp-59-pass-types localconst: refused, would-introduce-errors
+attack-csharp-59-pass-types modinit: accepted
+attack-csharp-59-pass-types nameofp: refused, would-introduce-errors
+attack-csharp-59-pass-types nested: accepted
+attack-csharp-59-pass-types newinit: accepted
+attack-csharp-59-pass-types partialp: refused, initialization-order
+attack-csharp-59-pass-types propinit: refused, initialization-order
+attack-csharp-59-pass-types rec: accepted
+attack-csharp-59-pass-types refstruct: accepted
+attack-csharp-59-pass-types staticlocal: accepted
+attack-csharp-59-pass-types strct: accepted
+attack-csharp-59-pass-types threadstatic: accepted
+attack-csharp-59-pass-types variant: refused, invalid-target
+attack-csharp-59-pass-uses assignelem: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses asspan: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses castobj: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses collexpr: refused, invalid-selection
+attack-csharp-59-pass-uses condaccess: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses contains: accepted
+attack-csharp-59-pass-uses containscmp: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses decimals: accepted
+attack-csharp-59-pass-uses dictadd: accepted
+attack-csharp-59-pass-uses dictcmp: refused, invalid-selection
+attack-csharp-59-pass-uses dictcount: accepted
+attack-csharp-59-pass-uses dictdecon: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses dictdefault: accepted
+attack-csharp-59-pass-uses dictdup: refused, invalid-selection
+attack-csharp-59-pass-uses dictdupidx: refused, invalid-selection
+attack-csharp-59-pass-uses dictget: accepted
+attack-csharp-59-pass-uses dictincr: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses dictkeys: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses dictmissing: accepted
+attack-csharp-59-pass-uses dictset: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses elem: accepted
+attack-csharp-59-pass-uses emptyarr: accepted
+attack-csharp-59-pass-uses emptyrange: accepted
+attack-csharp-59-pass-uses equalsuse: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses first: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses foreachuse: accepted
+attack-csharp-59-pass-uses fullrange: accepted
+attack-csharp-59-pass-uses hash: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses hat: accepted
+attack-csharp-59-pass-uses inarg: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses inargkw: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses increlem: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses indexof3: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses indexof: accepted
+attack-csharp-59-pass-uses jagged: refused, invalid-selection
+attack-csharp-59-pass-uses keep: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses len: accepted
+attack-csharp-59-pass-uses linq: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses listuse: refused, invalid-selection
+attack-csharp-59-pass-uses lockuse: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses longlen: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses nullable: refused, invalid-selection
+attack-csharp-59-pass-uses nullelem: refused, invalid-selection
+attack-csharp-59-pass-uses objarr: refused, invalid-selection
+attack-csharp-59-pass-uses paramsarg: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses pattern: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses range: accepted
+attack-csharp-59-pass-uses rank: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses refelem: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses ret: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses setadd: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses setarg: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses setcontains: accepted
+attack-csharp-59-pass-uses setcount: accepted
+attack-csharp-59-pass-uses setdup: refused, invalid-selection
+attack-csharp-59-pass-uses sized: accepted
+attack-csharp-59-pass-uses stack: refused, invalid-selection
+attack-csharp-59-pass-uses tostr: refused, mutable-literal-may-escape
+attack-csharp-59-pass-uses twodim: refused, invalid-selection
+author-collections-c0008 a: refused, mutable-literal-may-escape
 author-collections-c0026 a: refused, mutable-literal-may-escape
 author-collections-c0035 a: accepted
 author-collections-c0044 a: refused, mutable-literal-may-escape

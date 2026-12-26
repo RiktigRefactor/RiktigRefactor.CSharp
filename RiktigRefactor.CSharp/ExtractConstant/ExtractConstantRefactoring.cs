@@ -119,7 +119,7 @@ public static class ExtractConstantRefactoring
             return new RefusalReason(RefusalCodes.PreprocessorRegion, $"A file of `{containing.Identifier.Text}` has code that another configuration may compile differently, so the type could have a static initializer there, which reading the new field would run.", null, null);
         }
 
-        return StaticInitialization.FindNonConstant(type, null, model.Compilation, cancellationToken) is null
+        return StaticInitialization.FindNonConstant(type, null, model.Compilation, cancellationToken, (value, valueModel) => CollectionLiteral.IsHarmlessInitializer(value, valueModel, cancellationToken)) is null
             ? null
             : new RefusalReason(RefusalCodes.InitializationOrder, $"`{containing.Identifier.Text}` has a static constructor or a static initializer that is not a constant, and reading the new field could run it at another time.", null, null);
     }

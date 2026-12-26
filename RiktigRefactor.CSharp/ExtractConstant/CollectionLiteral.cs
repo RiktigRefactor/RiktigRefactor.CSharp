@@ -61,6 +61,12 @@ public static class CollectionLiteral
     public static bool IsOnlyRead(ExpressionSyntax expression, SemanticModel model, CancellationToken cancellationToken)
     {
         var outer = ReferencesPassed.WithParenthesesAround(expression);
+        if (outer.Parent is ForEachStatementSyntax loop && loop.Expression == outer)
+        {
+            // The compiler goes through an array by index, and the loop variable gets a copy of each element.
+            return loop.Type is not RefTypeSyntax && loop.AwaitKeyword.IsKind(SyntaxKind.None) && model.GetTypeInfo(expression, cancellationToken).Type is IArrayTypeSymbol;
+        }
+
         var use = outer.Parent switch
         {
             ElementAccessExpressionSyntax access when access.Expression == outer => access,
@@ -78,10 +84,21 @@ public static class CollectionLiteral
             {
                 IArrayElementReferenceOperation or IImplicitIndexerReferenceOperation => true,
                 IPropertyReferenceOperation { Property: var property } => IsOfRuntime(property.ContainingType) && property.MetadataName is "Item" or "Length" or "Count",
-                IInvocationOperation { TargetMethod: var method, Arguments: var arguments } => IsReadingMethod(method.ReducedFrom ?? method, arguments.Count(argument => argument.ArgumentKind == ArgumentKind.Explicit || !argument.IsImplicit)),
+
+                // As an argument of another collection, it would be the item to look for, which a comparer gets.
+                IInvocationOperation { TargetMethod: var method, Arguments: var arguments } => (method.IsStatic || outer.Parent is MemberAccessExpressionSyntax) && IsReadingMethod(method.ReducedFrom ?? method, arguments.Count(argument => argument.ArgumentKind == ArgumentKind.Explicit || !argument.IsImplicit)),
                 _ => false,
             };
     }
+
+    /// <summary>True for the value of a static initializer when nothing can tell that it runs, or when: a collection of constants, or a new object of the runtime that is empty.</summary>
+    public static bool IsHarmlessInitializer(IOperation value, SemanticModel model, CancellationToken cancellationToken) => value switch
+    {
+        IArrayCreationOperation { Initializer: null } creation => creation.DimensionSizes.All(size => size.ConstantValue is { HasValue: true, Value: int and >= 0 }),
+        IObjectCreationOperation { Arguments.IsEmpty: true, Initializer: null, Type: INamedTypeSymbol type } => IsOfRuntime(type)
+            && (type.SpecialType == SpecialType.System_Object || type.MetadataName is "List`1" or "Dictionary`2" or "HashSet`1" or "Queue`1" or "Stack`1" or "StringBuilder"),
+        _ => value.Syntax is ExpressionSyntax expression && FindProblemWithValue(expression, model, cancellationToken) is null,
+    };
 
     /// <param name="given">The number of arguments that the code gives; a comparer could be one of the program.</param>
     static bool IsReadingMethod(IMethodSymbol method, int given)

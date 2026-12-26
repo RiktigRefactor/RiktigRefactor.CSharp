@@ -47,11 +47,33 @@ public class CollectionExtractConstantCaseTests
         => ExtractConstantCase.InDirectory("success/array-range-is-copy", "Names")
             .RunAsync();
 
+    // The loop variable gets a copy of each element.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task ForeachOverArray()
+        => ExtractConstantCase.InDirectory("success/foreach-over-array", "Names")
+            .RunAsync();
+
+    // Nothing can tell when an empty object is made.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task TypeWithHarmlessStaticFields()
+        => ExtractConstantCase.InDirectory("success/type-with-harmless-static-fields", "Names")
+            .RunAsync();
+
     // The field is in the innermost type.
     [Fact]
     [Spec("C# spec §15.5.3 Readonly fields")]
     public Task ArrayInNestedType()
         => ExtractConstantCase.InDirectory("success/array-in-nested-type", "Names")
+            .RunAsync();
+
+    // The comparer of the set gets the array, and changes it.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task ArrayAsItemToLookFor()
+        => ExtractConstantCase.InDirectory("refuse/array-as-item-to-look-for", "Names")
+            .ExpectRefusal("mutable-literal-may-escape")
             .RunAsync();
 
     // The caller changes the array that it gets.
