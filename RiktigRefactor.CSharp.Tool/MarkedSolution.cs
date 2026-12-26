@@ -89,6 +89,9 @@ public class MarkedSolution
         return all;
     }
 
+    /// <summary>The markers of a file, or null if it has none.</summary>
+    public SelectionMarkers? MarkersOf(string? file) => file is null ? null : this._markers.GetValueOrDefault(file);
+
     /// <summary>The result for the files as they are, with the markers, so that applying its edits removes them.</summary>
     public async Task<RefactoringResult> ForFilesWithMarkersAsync(RefactoringResult result, CancellationToken cancellationToken)
     {
@@ -110,6 +113,41 @@ public class MarkedSolution
     /// <summary>A location in the file of the main one needs no file.</summary>
     RequestedLocation InFileOfSelection(RequestedLocation location)
         => location.File == Selection.File ? location with { File = null } : location;
+
+    /// <summary>The description with its location in the file as it is, with the markers.</summary>
+    public CommitDescription InFile(CommitDescription description, string file)
+    {
+        if (MarkersOf(file) is not { } markers)
+        {
+            return description;
+        }
+
+        var places = description.Location.Split('-').Select(RefactoringCommand.ParsePosition).ToList();
+        var range = markers.InFile(new FileRange(file, places[0], places[^1]));
+        var start = $"{range.Start.Line}:{range.Start.Column}";
+        return description with { Location = places.Count == 1 ? start : $"{start}-{range.End.Line}:{range.End.Column}" };
+    }
+
+    /// <summary>The options with their locations in the files as they are, with the markers.</summary>
+    public IReadOnlyDictionary<string, object> InFile(IReadOnlyDictionary<string, object> options, string mainFile, string workspaceRoot)
+        => options.ToDictionary(option => option.Key, option => option.Value switch
+        {
+            RequestedLocation location => InFile(location, mainFile, workspaceRoot),
+            IEnumerable<RequestedLocation> locations => locations.Select(location => InFile(location, mainFile, workspaceRoot)).ToList(),
+            var other => other,
+        });
+
+    RequestedLocation InFile(RequestedLocation location, string mainFile, string workspaceRoot)
+    {
+        var file = location.File is null ? mainFile : Path.GetFullPath(location.File, workspaceRoot);
+        if (location.Start is not { } start || MarkersOf(file) is not { } markers)
+        {
+            return location;
+        }
+
+        var range = markers.InFile(new FileRange(file, start, location.End ?? start));
+        return location with { Start = range.Start, End = location.End is null ? null : range.End };
+    }
 
     FileRange? InFile(FileRange? range)
         => range is not null && this._markers.TryGetValue(range.File, out var markers) ? markers.InFile(range) : range;

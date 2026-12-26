@@ -6,7 +6,9 @@ To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.
 
 Positions are 1-based, and columns count Unicode scalar values.
 `--workspace` accepts a `.sln`, `.slnx`, or `.csproj`.
-Without it, the tool loads the only solution of the current directory, or its only project when it has no solution; when there are several, it exits with 2 and names them.
+Without it, the tool loads the only solution of the current directory.
+When that has no solution, it loads the solution that has the only project of the current directory and is in a directory above it, up to the root of the git repository, and says so on stderr, because other projects of the solution can use the code; without such a solution, it loads the project.
+When there are several, or the current directory has a solution filter (`.slnf`), which leaves out projects, it exits with 2 and names them.
 
 - `--at LINE:COLUMN` gives a cursor, and `--range LINE:COLUMN-LINE:COLUMN` (or `--from` and `--to`) a range, whose end is just after the selection.
 - `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
@@ -16,6 +18,7 @@ Without it, the tool loads the only solution of the current directory, or its on
 - `--apply` writes the changes to disk: all the files, or none.
   It writes nothing when a file cannot be written or has changed since it was read, or when something is where a file would be created.
   If a write fails after that, it puts back what it wrote, removes what it created, and names each file that it could not put back.
+  It writes each file in place, which keeps its owner and permissions, so a tool that is killed while it writes can leave a file half written; get it back from version control.
   A file that projects share through a symbolic link is checked for each project that compiles it, and written once, where the link leads.
   Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `several-file-names`.
 - `--json` prints the result using the shared protocol, without the diff.

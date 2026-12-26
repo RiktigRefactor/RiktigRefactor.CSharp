@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Diagnostics;
+using System.Text.Json;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -98,6 +99,26 @@ public class SelectionMarkerCommandTests : IDisposable
 
         Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
         Assert.Contains("selection-pattern-mismatch", error);
+        Assert.Contains("does not match at 5:18, where there is `count`. It matches at 6:18, 11:16.", error);
+    }
+
+    // The parent commit has the file with the markers.
+    [Fact]
+    public async Task TheTrailerOfACommitGivesThePlaceInTheCommittedFile()
+    {
+        Mark("var count", "var /*|*/count");
+        await GitAsync("init", "--quiet");
+        await GitAsync("config", "user.name", "Test");
+        await GitAsync("config", "user.email", "test@example.com");
+        await GitAsync("config", "commit.gpgsign", "false");
+        File.WriteAllText(this._project.PathOf(".gitignore"), "obj\n");
+        await GitAsync("add", ".");
+        await GitAsync("commit", "--quiet", "--message", "Start");
+
+        var (exitCode, _, error) = await RunAsync("rename", "--new-name", "total", "--commit");
+
+        Assert.Equal((RefactoringCommand.ExitSuccess, string.Empty), (exitCode, error));
+        Assert.Contains("Refactor: rename csharp Program.cs:5:18 ", await GitAsync("log", "-1", "--format=%B"));
     }
 
     [Fact]
@@ -163,6 +184,16 @@ public class SelectionMarkerCommandTests : IDisposable
 
     Task<(int ExitCode, string Output, string Error)> RunAsync(string[] arguments)
         => CommandLineRun.RunAsync(arguments[0], ["--workspace", this._project.Workspace, .. arguments[1..]]);
+
+    async Task<string> GitAsync(params string[] arguments)
+    {
+        var start = new ProcessStartInfo("git", arguments) { WorkingDirectory = Path.GetDirectoryName(this._project.Workspace), RedirectStandardOutput = true };
+        using var process = Process.Start(start)!;
+        var output = await process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
+        await process.WaitForExitAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(0, process.ExitCode);
+        return output;
+    }
 
     static string Apply(string text, string json)
     {

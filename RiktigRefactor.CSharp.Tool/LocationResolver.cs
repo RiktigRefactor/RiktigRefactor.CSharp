@@ -19,11 +19,13 @@ public static class LocationResolver
     static readonly TimeSpan LongestMatch = TimeSpan.FromSeconds(10);
 
     /// <summary>Where the location is, or why the request is refused.</summary>
+    /// <param name="markers">The selection markers that <paramref name="document"/> no longer has, but its file does, so that messages name the places in the file.</param>
     /// <exception cref="ArgumentException">The location is a mistake in the request.</exception>
     public static async Task<(ResolvedLocation? Location, RefactoringResult? Refusal)> ResolveAsync(
         Document document,
         RequestedLocation location,
         LocationKind kind,
+        SelectionMarkers? markers,
         CancellationToken cancellationToken)
     {
         var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
@@ -32,7 +34,7 @@ public static class LocationResolver
         {
             var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false) ?? throw new ArgumentException($"`{document.Name}` has no syntax tree.");
             var file = document.FilePath ?? document.Name;
-            var search = new PatternSearch(file, text, root, kind);
+            var search = new PatternSearch(file, text, root, kind, markers);
             var (found, refusal) = span is { } given ? search.Check(pattern, given) : search.Locate(pattern);
             if (refusal is not null)
             {
@@ -89,11 +91,14 @@ public static class LocationResolver
 
         readonly string _seen;
 
+        readonly SelectionMarkers? _markers;
+
         /// <summary>The offsets in the file of the `\r` of each `\r\n`, which the pattern does not see.</summary>
         readonly List<int> _removed = [];
 
-        public PatternSearch(string file, SourceText text, SyntaxNode root, LocationKind kind)
+        public PatternSearch(string file, SourceText text, SyntaxNode root, LocationKind kind, SelectionMarkers? markers)
         {
+            this._markers = markers;
             this._file = file;
             this._text = text;
             this._root = root;
@@ -130,11 +135,10 @@ public static class LocationResolver
                 return (given, null);
             }
 
-            var position = Ranges.ToPosition(this._text, given.Start);
             var actual = actedOn is { } found ? $"`{this._text.ToString(found)}`" : "no identifier or keyword";
             var elsewhere = Targets(regex, hasGroup).Select(target => ToFile(target.Start)).ToList();
             var matches = elsewhere.Count == 0 ? "It matches nowhere in the file." : $"It matches at {Places(elsewhere)}.";
-            var message = $"`selectionPattern` does not match at {position.Line}:{position.Column}, where there is {actual}. {matches}";
+            var message = $"`selectionPattern` does not match at {PlaceInFile(given.Start)}, where there is {actual}. {matches}";
             return (null, Refuse(RefusalCodes.SelectionPatternMismatch, message, given));
         }
 
@@ -256,9 +260,16 @@ public static class LocationResolver
             return result;
         }
 
+        string PlaceInFile(int offset)
+        {
+            var position = Ranges.ToPosition(this._text, offset);
+            position = this._markers?.InFile(position) ?? position;
+            return $"{position.Line}:{position.Column}";
+        }
+
         string Places(IReadOnlyList<int> offsets)
         {
-            var named = offsets.Take(MostPlacesToName).Select(offset => Ranges.ToPosition(this._text, offset)).Select(position => $"{position.Line}:{position.Column}");
+            var named = offsets.Take(MostPlacesToName).Select(PlaceInFile);
             return string.Join(", ", named) + (offsets.Count > MostPlacesToName ? ", …" : string.Empty);
         }
 

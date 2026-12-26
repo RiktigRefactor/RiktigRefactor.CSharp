@@ -77,6 +77,8 @@ public partial record SelectionMarkers(string Text, IReadOnlyList<(string? Label
     public FileRange InFile(FileRange range)
         => range with { Start = InFile(range.Start, isEnd: false), End = InFile(range.End, isEnd: range.Start != range.End) };
 
+    public Position InFile(Position position) => InFile(position, isEnd: false);
+
     Position InFile(Position position, bool isEnd)
         => position with
         {

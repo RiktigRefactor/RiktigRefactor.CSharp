@@ -39,8 +39,13 @@ public class FileChanges(IReadOnlyList<FileChange> changes)
     /// <summary>Opening a file for writing finds one that is read-only or locked before anything is written.</summary>
     static void ThrowIfNotReady(FileChange change)
     {
-        using (new FileStream(change.Path, FileMode.Open, FileAccess.ReadWrite))
+        try
         {
+            using var writable = new FileStream(change.Path, FileMode.Open, FileAccess.ReadWrite);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            throw new IOException($"{exception.Message} Nothing was changed.", exception);
         }
 
         if (!File.ReadAllBytes(change.Path).AsSpan().SequenceEqual(change.OldBytes!.Value.Span))

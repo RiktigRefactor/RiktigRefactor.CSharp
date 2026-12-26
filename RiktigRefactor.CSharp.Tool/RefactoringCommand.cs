@@ -107,8 +107,16 @@ public static class RefactoringCommand
         {
             editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await runnable.Describe(document, text, cancellationToken).ConfigureAwait(false);
+            var trailerOptions = prepared.TrailerOptions;
+            if (commit == CommitRequest.Commit && prepared.Marked is { } committedMarkers)
+            {
+                // The files have no uncommitted changes, so whoever replays the refactoring finds them with their markers.
+                description = committedMarkers.InFile(description, document.FilePath!);
+                trailerOptions = committedMarkers.InFile(trailerOptions, document.FilePath!, workspaceRoot);
+            }
+
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
-            result = result with { Commit = CommitMessages.Build(description, prepared.TrailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
+            result = result with { Commit = CommitMessages.Build(description, trailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
         }
 
         if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)

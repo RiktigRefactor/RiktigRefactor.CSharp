@@ -16,7 +16,7 @@ public static class CommandLineRefactorings
 
     public static Command CommandOf(RefactoringDefinition definition, ResultOptions resultOptions, TextWriter standardOutput, TextWriter standardError)
     {
-        var workspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to load. By default the only solution of the current directory, or its only project when it has no solution." };
+        var workspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to load. By default the only solution of the current directory, or else the solution above it, in the same repository, that has its only project, or else that project." };
         var fileOption = new Option<string?>("--file") { Description = "The file containing the symbol or selection. It can be left out when one file marks the location with a comment: /*|*/ for a cursor, or /*[*/ and /*]*/ around a range." };
         var command = new Command(definition.Name, definition.Summary + ExitCodes) { workspaceOption, fileOption };
         var location = new LocationFlags(command, definition.Location);
@@ -45,9 +45,19 @@ public static class CommandLineRefactorings
                 }
 
                 var requested = location.Read(parseResult, parseResult.GetValue(fileOption));
+                var workspace = parseResult.GetValue(workspaceOption);
+                if (workspace is null)
+                {
+                    (workspace, var isElsewhere) = await DefaultWorkspace.FindAsync(currentDirectory, cancellationToken).ConfigureAwait(false);
+                    if (isElsewhere)
+                    {
+                        await standardError.WriteLineAsync($"Using `{workspace}`, which has the project of the current directory.").ConfigureAwait(false);
+                    }
+                }
+
                 var request = new RefactoringRequest(
                     definition.Name,
-                    parseResult.GetValue(workspaceOption) ?? DefaultWorkspace.FindIn(currentDirectory),
+                    workspace,
                     currentDirectory,
                     requested,
                     options,
