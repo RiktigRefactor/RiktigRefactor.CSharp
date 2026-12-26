@@ -1,6 +1,6 @@
 # Adversarial passes
 
-The [process](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/testing-releases-and-telemetry.md#adversarial-review) asks for passes by a different model than the one that wrote the checks, repeated until one finds nothing.
+The [process](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/hardening.md#5-adversarial-pass) asks for passes by a different model than the one that wrote the checks, repeated until one is clean.
 Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 `mise run attack` does the parts that need no judgment.
 

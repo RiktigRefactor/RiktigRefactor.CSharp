@@ -40,7 +40,6 @@
 - Have another model make an [adversarial pass](docs/adversarial-pass.md) over Simplify Constant Condition and Split Variable, which had only those of their author.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
-- Make the [core refactorings](README.md) pass an adversarial test that finds nothing, which is what they still need to be ✅; see the [passes so far](docs/hazards.md#adversarial-passes).
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code:
     1. Every refactoring that looks for `#if`: a symbol that no build file defines, and that only `#if` and a `#define` in a comment name (`preprocessor-region`: `WRITE_DOTS_TO_FOLDER` in Stateless). A build could still be given it on its command line, so this needs a decision.
