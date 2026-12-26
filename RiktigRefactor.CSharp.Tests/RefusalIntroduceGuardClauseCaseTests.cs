@@ -12,15 +12,6 @@ public class RefusalIntroduceGuardClauseCaseTests
             .ExpectRefusal("no-guard-form")
             .RunAsync();
 
-    // A method returning Task<int> needs a value for return.
-    [Fact]
-    [Spec("C# spec §15.15 Async functions")]
-    public Task AsyncTaskOfValue()
-        => IntroduceGuardClauseCase.InDirectory("refuse/async-task-of-value")
-            .ExpectRefusal("no-guard-form")
-            .NaiveShouldFail()
-            .RunAsync();
-
     // The body declares a local function with the name the condition calls, so after un-nesting the call would bind to the local function.
     [Fact]
     [Spec("C# spec §7.7.1 Scopes")]

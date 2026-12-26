@@ -41,9 +41,14 @@ public static class IntroduceGuardClauseRefactoring
         RefactoringResult Refuse(string code, string message) => RefactoringResult.Refuse(code, message, location);
 
         var ifStatement = root.FindToken(position).Parent?.AncestorsAndSelf().OfType<IfStatementSyntax>().FirstOrDefault(candidate => position <= candidate.CloseParenToken.Span.End);
+        if (ifStatement is not null && BranchBecomesGuard.Find(new CursorContext(document, root, model, text, position), ifStatement, cancellationToken) is { } otherForm)
+        {
+            return await otherForm.ApplyAsync(allowCallerInfoChanges).ConfigureAwait(false);
+        }
+
         if (ifStatement is null || ifStatement.Else is not null || ifStatement.Parent is not BlockSyntax block || block.Statements.Last() != ifStatement)
         {
-            return Refuse(RefusalCodes.NoGuardForm, "The cursor is not on an `if` without `else` that is the last statement of a block.");
+            return Refuse(RefusalCodes.NoGuardForm, "The cursor is not on an `if` that ends a block, that comes right before a jump such as `return`, or that has a branch which leaves.");
         }
 
         var exit = FindExit(model, block, cancellationToken);
@@ -52,7 +57,7 @@ public static class IntroduceGuardClauseRefactoring
             return Refuse(RefusalCodes.NoGuardForm, "The block is not the body of a void method, constructor, accessor or local function, or of a loop, so the guard has nowhere to leave to.");
         }
 
-        if (!IsInvertedByPredefinedNegation(model, ifStatement.Condition, cancellationToken))
+        if (!Negation.IsPredefined(model, ifStatement.Condition, cancellationToken))
         {
             return Refuse(RefusalCodes.UnsupportedCondition, "The condition, or what its `!` negates, is not a `bool` itself, so an operator or a conversion decides whether it is true, and inverting it could call another one.");
         }
@@ -76,13 +81,13 @@ public static class IntroduceGuardClauseRefactoring
             return Refuse(RefusalCodes.UnsupportedLayout, "The `if` shares its line with other code.");
         }
 
-        if (OtherConfigurations.FindDifference(root, [ifStatement], DescribeRestOfBlock, cancellationToken) is { } difference)
+        if (OtherConfigurations.FindDifference(root, [ifStatement], statement => DescribeRestOfBlock(statement, (statement as IfStatementSyntax)?.Statement), cancellationToken) is { } difference)
         {
             return RefactoringResult.Refuse(difference);
         }
 
         var pieces = new List<SourcePiece> { new LiteralPiece("if (") };
-        pieces.AddRange(NegatedCondition(documentId, ifStatement.Condition));
+        pieces.AddRange(Negation.Pieces(documentId, ifStatement.Condition));
         pieces.Add(new LiteralPiece(")" + lineBreak + ifIndentation + "    " + exit + ";" + lineBreak));
         pieces.AddRange(Dedented(documentId, text, root, region.Value, ifIndentation));
         var edit = SourceEdit.Replace(documentId, ifStatement.Span, [.. pieces]);
@@ -99,13 +104,28 @@ public static class IntroduceGuardClauseRefactoring
                 && block.Contains(target)
                 && !body.Contains(target));
 
-    /// <summary>Whether the `if` is the last statement of its block, and where else the block has the names that its body declares, which would be in scope there.</summary>
-    static string DescribeRestOfBlock(StatementSyntax ifStatement)
+    /// <summary>True if the function around the statement, or the top-level statements, can jump back.</summary>
+    public static bool HasGotoAround(StatementSyntax statement)
+        => statement.Ancestors()
+            .First(ancestor => ancestor is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax or AnonymousFunctionExpressionSyntax or CompilationUnitSyntax)
+            .DescendantNodes().Any(node => node is GotoStatementSyntax);
+
+    /// <summary>
+    /// Whether the `if` is the last statement of its block, where else the block has the names that its body declares, which would be in scope there,
+    /// and, when a function in the body can capture variables, whether a `goto` can run the body again.
+    /// </summary>
+    /// <param name="unnested">The branch whose braces go away.</param>
+    public static string DescribeRestOfBlock(StatementSyntax ifStatement, StatementSyntax? unnested)
     {
-        var declared = ((ifStatement as IfStatementSyntax)?.Statement as BlockSyntax)?.Statements.SelectMany(DeclaredNames).ToHashSet(StringComparer.Ordinal) ?? [];
-        var mentions = ifStatement.Parent!.DescendantTokens().Where(token => declared.Contains(token.ValueText) && !ifStatement.Span.Contains(token.Span)).Select(token => token.SpanStart);
-        var isLast = ifStatement.Parent is BlockSyntax block && block.Statements.Last() == ifStatement;
-        return $"{isLast} {string.Join(' ', mentions)}";
+        IEnumerable<StatementSyntax> statements = unnested is BlockSyntax body ? body.Statements : unnested is null ? [] : [unnested];
+        var declared = statements.SelectMany(DeclaredNames).ToHashSet(StringComparer.Ordinal);
+
+        // What a section of a `switch` declares is in scope in all of them.
+        var scope = ifStatement.Parent is SwitchSectionSyntax section ? section.Parent! : ifStatement.Parent!;
+        var mentions = scope.DescendantTokens().Where(token => declared.Contains(token.ValueText) && !ifStatement.Span.Contains(token.Span)).Select(token => token.SpanStart);
+        var isLast = StatementList.Around(ifStatement)?.Next(ifStatement) is null;
+        var canRunAgain = unnested?.DescendantNodesAndSelf().Any(NestedFunctions.IsNestedFunction) == true && HasGotoAround(ifStatement);
+        return $"{isLast} {canRunAgain} {string.Join(' ', mentions)}";
     }
 
     static IEnumerable<string> DeclaredNames(StatementSyntax statement)
@@ -159,30 +179,6 @@ public static class IntroduceGuardClauseRefactoring
     }
 
     static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
-
-    /// <summary>A type can define `!`, `true` and a conversion to `bool` that disagree, so only the `!` of `bool` is known to give the opposite.</summary>
-    static bool IsInvertedByPredefinedNegation(SemanticModel model, ExpressionSyntax condition, CancellationToken cancellationToken)
-    {
-        var negated = condition is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.LogicalNotExpression } negation ? negation.Operand : condition;
-        return IsBool(model, condition, cancellationToken) && IsBool(model, negated, cancellationToken);
-    }
-
-    static bool IsBool(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
-        => model.GetTypeInfo(expression, cancellationToken) is { Type.SpecialType: SpecialType.System_Boolean, ConvertedType.SpecialType: SpecialType.System_Boolean };
-
-    /// <summary>`!x` becomes `x`, a simple condition gets a `!`, and any other gets `!(...)`; comparisons are not inverted.</summary>
-    static IEnumerable<SourcePiece> NegatedCondition(DocumentId documentId, ExpressionSyntax condition)
-    {
-        if (condition is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.LogicalNotExpression } negation)
-        {
-            return [new CopyPiece(documentId, negation.Operand.Span)];
-        }
-
-        var isSimple = condition is IdentifierNameSyntax or InvocationExpressionSyntax or MemberAccessExpressionSyntax or ParenthesizedExpressionSyntax or ElementAccessExpressionSyntax or ThisExpressionSyntax;
-        return isSimple
-            ? [new LiteralPiece("!"), new CopyPiece(documentId, condition.Span)]
-            : [new LiteralPiece("!("), new CopyPiece(documentId, condition.Span), new LiteralPiece(")")];
-    }
 
     /// <summary>Copies each line of the body without one level of indentation, except lines that start inside a multi-line token or comment, whose text is not ours to change.</summary>
     static IEnumerable<SourcePiece> Dedented(DocumentId documentId, SourceText text, SyntaxNode root, TextSpan region, string ifIndentation)

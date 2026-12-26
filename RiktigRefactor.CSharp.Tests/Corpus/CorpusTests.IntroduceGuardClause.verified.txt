@@ -1,4 +1,384 @@
-﻿copies-2026-12-24-callerarg-dedent a: refused, caller-info
+﻿author-guard-body-leaves a: accepted
+author-guard-body-leaves b: accepted
+author-guard-both-leave a: accepted
+author-guard-callerarg a: refused, caller-info
+author-guard-callerarg-jump a: refused, caller-info
+author-guard-checked a: accepted
+author-guard-comments a: accepted
+author-guard-comments2 a: accepted
+author-guard-comments3 a: accepted
+author-guard-constant a: accepted
+author-guard-constant2 a: accepted
+author-guard-crlf a: accepted
+author-guard-dynamic a: refused, unsupported-condition
+author-guard-else-leaves a: accepted
+author-guard-else-leaves-short a: accepted
+author-guard-else-leaves-short b: accepted
+author-guard-embedded a: refused, no-guard-form
+author-guard-embedded b: refused, no-guard-form
+author-guard-embedded c: refused, no-guard-form
+author-guard-empty a: refused, unsupported-layout
+author-guard-ends-already a: refused, no-guard-form
+author-guard-fuzz-0000 a12: refused, no-guard-form
+author-guard-fuzz-0000 a14: accepted
+author-guard-fuzz-0000 a18: refused, no-guard-form
+author-guard-fuzz-0000 a20: accepted
+author-guard-fuzz-0000 a22: accepted
+author-guard-fuzz-0000 a2: accepted
+author-guard-fuzz-0000 a4: accepted
+author-guard-fuzz-0000 a6: refused, no-guard-form
+author-guard-fuzz-0000 a8: refused, no-guard-form
+author-guard-fuzz-0001 a11: accepted
+author-guard-fuzz-0001 a14: refused, no-guard-form
+author-guard-fuzz-0001 a16: refused, non-local-control-flow
+author-guard-fuzz-0001 a2: refused, no-guard-form
+author-guard-fuzz-0001 a4: refused, no-guard-form
+author-guard-fuzz-0001 a6: accepted
+author-guard-fuzz-0001 a8: refused, non-local-control-flow
+author-guard-fuzz-0002 a10: accepted
+author-guard-fuzz-0002 a12: accepted
+author-guard-fuzz-0002 a1: refused, no-guard-form
+author-guard-fuzz-0002 a4: refused, no-guard-form
+author-guard-fuzz-0002 a6: accepted
+author-guard-fuzz-0002 a8: accepted
+author-guard-fuzz-0003 a10: refused, no-guard-form
+author-guard-fuzz-0003 a13: accepted
+author-guard-fuzz-0003 a15: refused, no-guard-form
+author-guard-fuzz-0003 a17: accepted
+author-guard-fuzz-0003 a1: refused, no-guard-form
+author-guard-fuzz-0003 a23: refused, no-guard-form
+author-guard-fuzz-0003 a25: accepted
+author-guard-fuzz-0003 a27: accepted
+author-guard-fuzz-0003 a32: refused, no-guard-form
+author-guard-fuzz-0003 a36: refused, disposal-would-move
+author-guard-fuzz-0003 a3: refused, no-guard-form
+author-guard-fuzz-0003 a8: accepted
+author-guard-fuzz-0004 a11: refused, no-guard-form
+author-guard-fuzz-0004 a14: accepted
+author-guard-fuzz-0004 a1: accepted
+author-guard-fuzz-0004 a20: accepted
+author-guard-fuzz-0004 a22: refused, no-guard-form
+author-guard-fuzz-0004 a25: accepted
+author-guard-fuzz-0004 a5: refused, disposal-would-move
+author-guard-fuzz-0004 a8: refused, non-local-control-flow
+author-guard-fuzz-0005 a12: accepted
+author-guard-fuzz-0005 a14: refused, non-local-control-flow
+author-guard-fuzz-0005 a16: refused, no-guard-form
+author-guard-fuzz-0005 a22: refused, disposal-would-move
+author-guard-fuzz-0005 a26: refused, no-guard-form
+author-guard-fuzz-0005 a28: refused, no-guard-form
+author-guard-fuzz-0005 a2: accepted
+author-guard-fuzz-0005 a30: refused, non-local-control-flow
+author-guard-fuzz-0005 a32: refused, no-guard-form
+author-guard-fuzz-0005 a37: accepted
+author-guard-fuzz-0005 a39: accepted
+author-guard-fuzz-0005 a43: refused, no-guard-form
+author-guard-fuzz-0005 a45: accepted
+author-guard-fuzz-0005 a49: refused, no-guard-form
+author-guard-fuzz-0005 a51: accepted
+author-guard-fuzz-0005 a55: accepted
+author-guard-fuzz-0005 a58: accepted
+author-guard-fuzz-0005 a60: refused, no-guard-form
+author-guard-fuzz-0005 a68: refused, no-guard-form
+author-guard-fuzz-0005 a6: refused, no-guard-form
+author-guard-fuzz-0006 a1: accepted
+author-guard-fuzz-0007 a10: refused, no-guard-form
+author-guard-fuzz-0007 a14: refused, no-guard-form
+author-guard-fuzz-0007 a18: accepted
+author-guard-fuzz-0007 a1: refused, no-guard-form
+author-guard-fuzz-0007 a20: refused, no-guard-form
+author-guard-fuzz-0007 a22: refused, no-guard-form
+author-guard-fuzz-0007 a24: refused, no-guard-form
+author-guard-fuzz-0007 a34: refused, no-guard-form
+author-guard-fuzz-0007 a3: refused, no-guard-form
+author-guard-fuzz-0007 a8: accepted
+author-guard-fuzz-0008 a10: refused, no-guard-form
+author-guard-fuzz-0008 a12: refused, no-guard-form
+author-guard-fuzz-0008 a15: accepted
+author-guard-fuzz-0008 a18: refused, no-guard-form
+author-guard-fuzz-0008 a1: accepted
+author-guard-fuzz-0008 a20: refused, no-guard-form
+author-guard-fuzz-0008 a22: accepted
+author-guard-fuzz-0008 a3: accepted
+author-guard-fuzz-0008 a5: refused, no-guard-form
+author-guard-fuzz-0008 a8: refused, no-guard-form
+author-guard-fuzz-0009 a10: refused, no-guard-form
+author-guard-fuzz-0009 a12: accepted
+author-guard-fuzz-0009 a14: accepted
+author-guard-fuzz-0009 a16: accepted
+author-guard-fuzz-0009 a18: refused, no-guard-form
+author-guard-fuzz-0009 a1: accepted
+author-guard-fuzz-0009 a20: refused, no-guard-form
+author-guard-fuzz-0009 a23: refused, no-guard-form
+author-guard-fuzz-0009 a27: accepted
+author-guard-fuzz-0009 a32: accepted
+author-guard-fuzz-0009 a34: refused, no-guard-form
+author-guard-fuzz-0009 a37: accepted
+author-guard-fuzz-0009 a39: accepted
+author-guard-fuzz-0009 a41: accepted
+author-guard-fuzz-0009 a45: accepted
+author-guard-fuzz-0009 a49: accepted
+author-guard-fuzz-0009 a52: refused, no-guard-form
+author-guard-fuzz-0009 a54: accepted
+author-guard-fuzz-0009 a7: accepted
+author-guard-fuzz-0010 a1: accepted
+author-guard-fuzz-0010 a4: accepted
+author-guard-fuzz-0011 a10: refused, no-guard-form
+author-guard-fuzz-0011 a12: accepted
+author-guard-fuzz-0011 a14: accepted
+author-guard-fuzz-0011 a16: refused, no-guard-form
+author-guard-fuzz-0011 a1: refused, non-local-control-flow
+author-guard-fuzz-0011 a20: accepted
+author-guard-fuzz-0011 a22: accepted
+author-guard-fuzz-0011 a26: refused, disposal-would-move
+author-guard-fuzz-0011 a29: accepted
+author-guard-fuzz-0011 a33: accepted
+author-guard-fuzz-0011 a37: accepted
+author-guard-fuzz-0011 a39: accepted
+author-guard-fuzz-0011 a41: refused, non-local-control-flow
+author-guard-fuzz-0011 a44: refused, non-local-control-flow
+author-guard-fuzz-0011 a48: accepted
+author-guard-fuzz-0011 a51: accepted
+author-guard-fuzz-0011 a5: refused, no-guard-form
+author-guard-fuzz-0011 a7: refused, no-guard-form
+author-guard-fuzz-0012 a10: accepted
+author-guard-fuzz-0012 a1: refused, no-guard-form
+author-guard-fuzz-0012 a3: refused, no-guard-form
+author-guard-fuzz-0012 a5: refused, no-guard-form
+author-guard-fuzz-0012 a7: refused, no-guard-form
+author-guard-fuzz-0013 a10: refused, no-guard-form
+author-guard-fuzz-0013 a12: accepted
+author-guard-fuzz-0013 a16: accepted
+author-guard-fuzz-0013 a18: accepted
+author-guard-fuzz-0013 a1: refused, no-guard-form
+author-guard-fuzz-0013 a20: refused, no-guard-form
+author-guard-fuzz-0014 a11: accepted
+author-guard-fuzz-0014 a13: accepted
+author-guard-fuzz-0014 a16: accepted
+author-guard-fuzz-0014 a18: refused, non-local-control-flow
+author-guard-fuzz-0014 a1: refused, no-guard-form
+author-guard-fuzz-0014 a21: refused, no-guard-form
+author-guard-fuzz-0014 a25: accepted
+author-guard-fuzz-0014 a4: refused, no-guard-form
+author-guard-fuzz-0014 a7: refused, no-guard-form
+author-guard-fuzz-0015 a14: accepted
+author-guard-fuzz-0015 a17: refused, no-guard-form
+author-guard-fuzz-0015 a19: accepted
+author-guard-fuzz-0015 a1: refused, no-guard-form
+author-guard-fuzz-0015 a21: accepted
+author-guard-fuzz-0015 a23: refused, no-guard-form
+author-guard-fuzz-0015 a26: refused, no-guard-form
+author-guard-fuzz-0015 a3: refused, disposal-would-move
+author-guard-fuzz-0015 a7: accepted
+author-guard-fuzz-0015 a9: refused, no-guard-form
+author-guard-fuzz-0016 a12: accepted
+author-guard-fuzz-0016 a14: refused, no-guard-form
+author-guard-fuzz-0016 a17: refused, no-guard-form
+author-guard-fuzz-0016 a1: refused, no-guard-form
+author-guard-fuzz-0016 a20: accepted
+author-guard-fuzz-0016 a22: accepted
+author-guard-fuzz-0016 a24: accepted
+author-guard-fuzz-0016 a26: refused, no-guard-form
+author-guard-fuzz-0016 a28: accepted
+author-guard-fuzz-0016 a6: refused, no-guard-form
+author-guard-fuzz-0016 a8: accepted
+author-guard-fuzz-0017 a11: accepted
+author-guard-fuzz-0017 a14: refused, no-guard-form
+author-guard-fuzz-0017 a18: refused, no-guard-form
+author-guard-fuzz-0017 a1: accepted
+author-guard-fuzz-0017 a21: refused, no-guard-form
+author-guard-fuzz-0017 a25: refused, no-guard-form
+author-guard-fuzz-0017 a27: accepted
+author-guard-fuzz-0017 a29: refused, no-guard-form
+author-guard-fuzz-0017 a3: accepted
+author-guard-fuzz-0017 a5: accepted
+author-guard-fuzz-0017 a7: refused, no-guard-form
+author-guard-fuzz-0017 a9: accepted
+author-guard-fuzz-0018 a12: refused, no-guard-form
+author-guard-fuzz-0018 a15: accepted
+author-guard-fuzz-0018 a19: refused, no-guard-form
+author-guard-fuzz-0018 a22: refused, no-guard-form
+author-guard-fuzz-0018 a24: accepted
+author-guard-fuzz-0018 a26: accepted
+author-guard-fuzz-0018 a3: refused, no-guard-form
+author-guard-fuzz-0018 a5: refused, no-guard-form
+author-guard-fuzz-0018 a7: refused, no-guard-form
+author-guard-fuzz-0018 a9: refused, no-guard-form
+author-guard-fuzz-0019 a10: refused, no-guard-form
+author-guard-fuzz-0019 a13: refused, no-guard-form
+author-guard-fuzz-0019 a15: accepted
+author-guard-fuzz-0019 a17: accepted
+author-guard-fuzz-0019 a21: accepted
+author-guard-fuzz-0019 a23: accepted
+author-guard-fuzz-0019 a4: accepted
+author-guard-fuzz-0019 a6: refused, non-local-control-flow
+author-guard-fuzz-0020 a10: refused, disposal-would-move
+author-guard-fuzz-0020 a14: refused, no-guard-form
+author-guard-fuzz-0020 a16: refused, no-guard-form
+author-guard-fuzz-0020 a20: refused, non-local-control-flow
+author-guard-fuzz-0020 a22: accepted
+author-guard-fuzz-0020 a25: refused, non-local-control-flow
+author-guard-fuzz-0020 a29: refused, no-guard-form
+author-guard-fuzz-0020 a31: refused, non-local-control-flow
+author-guard-fuzz-0020 a34: refused, no-guard-form
+author-guard-fuzz-0020 a36: refused, no-guard-form
+author-guard-fuzz-0020 a39: accepted
+author-guard-fuzz-0020 a3: refused, non-local-control-flow
+author-guard-fuzz-0020 a42: refused, no-guard-form
+author-guard-fuzz-0020 a45: refused, no-guard-form
+author-guard-fuzz-0020 a47: refused, no-guard-form
+author-guard-fuzz-0020 a51: refused, no-guard-form
+author-guard-fuzz-0020 a56: refused, no-guard-form
+author-guard-fuzz-0020 a59: accepted
+author-guard-fuzz-0020 a61: refused, no-guard-form
+author-guard-fuzz-0020 a63: accepted
+author-guard-fuzz-0020 a66: accepted
+author-guard-fuzz-0020 a69: accepted
+author-guard-fuzz-0020 a73: refused, no-guard-form
+author-guard-fuzz-0020 a75: accepted
+author-guard-fuzz-0020 a78: accepted
+author-guard-fuzz-0020 a7: accepted
+author-guard-fuzz-0021 a1: accepted
+author-guard-fuzz-0021 a3: accepted
+author-guard-fuzz-0022 a11: accepted
+author-guard-fuzz-0022 a13: accepted
+author-guard-fuzz-0022 a17: accepted
+author-guard-fuzz-0022 a1: accepted
+author-guard-fuzz-0022 a20: accepted
+author-guard-fuzz-0022 a22: refused, no-guard-form
+author-guard-fuzz-0022 a25: accepted
+author-guard-fuzz-0022 a27: accepted
+author-guard-fuzz-0022 a32: refused, no-guard-form
+author-guard-fuzz-0022 a34: accepted
+author-guard-fuzz-0022 a36: refused, no-guard-form
+author-guard-fuzz-0022 a3: refused, no-guard-form
+author-guard-fuzz-0022 a40: refused, no-guard-form
+author-guard-fuzz-0022 a42: accepted
+author-guard-fuzz-0022 a46: accepted
+author-guard-fuzz-0022 a48: accepted
+author-guard-fuzz-0022 a50: refused, no-guard-form
+author-guard-fuzz-0022 a52: accepted
+author-guard-fuzz-0022 a54: accepted
+author-guard-fuzz-0022 a56: refused, no-guard-form
+author-guard-fuzz-0022 a58: refused, no-guard-form
+author-guard-fuzz-0022 a60: refused, no-guard-form
+author-guard-fuzz-0022 a62: accepted
+author-guard-fuzz-0022 a66: refused, no-guard-form
+author-guard-fuzz-0022 a69: accepted
+author-guard-fuzz-0022 a72: refused, no-guard-form
+author-guard-fuzz-0022 a75: refused, no-guard-form
+author-guard-fuzz-0022 a77: refused, no-guard-form
+author-guard-fuzz-0022 a79: refused, no-guard-form
+author-guard-fuzz-0022 a81: refused, no-guard-form
+author-guard-fuzz-0022 a85: refused, no-guard-form
+author-guard-fuzz-0022 a87: refused, no-guard-form
+author-guard-fuzz-0022 a89: accepted
+author-guard-fuzz-0022 a93: refused, no-guard-form
+author-guard-fuzz-0022 a9: accepted
+author-guard-fuzz-0023 a10: accepted
+author-guard-fuzz-0023 a13: accepted
+author-guard-fuzz-0023 a15: accepted
+author-guard-fuzz-0023 a1: accepted
+author-guard-fuzz-0023 a5: accepted
+author-guard-fuzz-0023 a7: accepted
+author-guard-fuzz-0024 a11: accepted
+author-guard-fuzz-0024 a15: refused, no-guard-form
+author-guard-fuzz-0024 a17: accepted
+author-guard-fuzz-0024 a19: accepted
+author-guard-fuzz-0024 a21: accepted
+author-guard-fuzz-0024 a2: refused, no-guard-form
+author-guard-fuzz-0024 a4: accepted
+author-guard-fuzz-0024 a6: accepted
+author-guard-fuzz-0024 a9: accepted
+author-guard-fuzz-0025 a10: accepted
+author-guard-fuzz-0025 a13: accepted
+author-guard-fuzz-0025 a16: refused, no-guard-form
+author-guard-fuzz-0025 a19: accepted
+author-guard-fuzz-0025 a2: refused, no-guard-form
+author-guard-fuzz-0025 a4: refused, no-guard-form
+author-guard-fuzz-0025 a8: accepted
+author-guard-fuzz-0026 a12: accepted
+author-guard-fuzz-0026 a17: accepted
+author-guard-fuzz-0026 a19: accepted
+author-guard-fuzz-0026 a1: accepted
+author-guard-fuzz-0026 a22: accepted
+author-guard-fuzz-0026 a24: accepted
+author-guard-fuzz-0026 a31: accepted
+author-guard-fuzz-0026 a34: accepted
+author-guard-fuzz-0026 a4: accepted
+author-guard-fuzz-0026 a6: refused, no-guard-form
+author-guard-fuzz-0026 a9: refused, no-guard-form
+author-guard-fuzz-0027 a12: accepted
+author-guard-fuzz-0027 a15: accepted
+author-guard-fuzz-0027 a17: refused, no-guard-form
+author-guard-fuzz-0027 a1: refused, no-guard-form
+author-guard-fuzz-0027 a21: accepted
+author-guard-fuzz-0027 a23: accepted
+author-guard-fuzz-0027 a26: accepted
+author-guard-fuzz-0027 a28: refused, disposal-would-move
+author-guard-fuzz-0027 a31: accepted
+author-guard-fuzz-0027 a33: accepted
+author-guard-fuzz-0027 a6: refused, no-guard-form
+author-guard-fuzz-0027 a9: refused, no-guard-form
+author-guard-fuzz-0028 a14: accepted
+author-guard-fuzz-0028 a16: accepted
+author-guard-fuzz-0028 a19: refused, no-guard-form
+author-guard-fuzz-0028 a1: refused, no-guard-form
+author-guard-fuzz-0028 a22: refused, no-guard-form
+author-guard-fuzz-0028 a26: refused, no-guard-form
+author-guard-fuzz-0028 a33: refused, no-guard-form
+author-guard-fuzz-0028 a3: refused, no-guard-form
+author-guard-fuzz-0028 a5: accepted
+author-guard-fuzz-0028 a9: accepted
+author-guard-fuzz-0029 a10: accepted
+author-guard-fuzz-0029 a14: accepted
+author-guard-fuzz-0029 a16: accepted
+author-guard-fuzz-0029 a18: accepted
+author-guard-fuzz-0029 a1: accepted
+author-guard-fuzz-0029 a20: accepted
+author-guard-fuzz-0029 a23: refused, no-guard-form
+author-guard-fuzz-0029 a3: refused, no-guard-form
+author-guard-fuzz-0029 a6: refused, no-guard-form
+author-guard-goto-capture a: refused, no-guard-form
+author-guard-goto-capture2 a: refused, non-local-control-flow
+author-guard-iter a: accepted
+author-guard-iter b: accepted
+author-guard-iter c: accepted
+author-guard-iter d: accepted
+author-guard-iter e: accepted
+author-guard-iter f: accepted
+author-guard-jump-names a: refused, unsupported-construct
+author-guard-jump-names2 a: accepted
+author-guard-lambda-jump a: refused, method-identity-observable
+author-guard-loops a: accepted
+author-guard-loops b: accepted
+author-guard-loops c: accepted
+author-guard-loops d: accepted
+author-guard-nan a: accepted
+author-guard-outvar a: refused, declaration-escapes
+author-guard-pattern a: accepted
+author-guard-pattern2 a: accepted
+author-guard-pattern3 a: accepted
+author-guard-return-follows a: accepted
+author-guard-return-follows-unbraced a: accepted
+author-guard-scope-func a: refused, binding-would-change
+author-guard-scope-hide a: refused, binding-would-change
+author-guard-scope-hide2 a: refused, would-introduce-errors
+author-guard-scope-hide3 a: refused, would-introduce-errors
+author-guard-strings a: accepted
+author-guard-switch a: accepted
+author-guard-switch b: accepted
+author-guard-switch c: accepted
+author-guard-throw-follows a: accepted
+author-guard-toplevel a: refused, no-guard-form
+author-guard-toplevel b: refused, no-guard-form
+author-guard-trailing a: refused, unsupported-layout
+author-guard-userdef a: refused, unsupported-condition
+author-guard-userdef-not a: refused, unsupported-condition
+author-guard-using-body a: refused, disposal-would-move
+author-guard-using-else a: refused, disposal-would-move
+author-guard-using-last a: accepted
+copies-2026-12-24-callerarg-dedent a: refused, caller-info
 copies-2026-12-24-loop-unbraced a: accepted
 experimental-2026-12-24-do-while a: accepted
 experimental-2026-12-24-interpolated-raw a: refused, would-introduce-errors
@@ -7,6 +387,108 @@ experimental-2026-12-24-interpolated-verbatim a: accepted
 experimental-2026-12-24-localfn-early a: refused, binding-would-change
 experimental-2026-12-24-nan a: accepted
 experimental-2026-12-24-rawstring a: accepted
+independent-3-blocks a: accepted
+independent-3-blocks b: accepted
+independent-3-blocks c: accepted
+independent-3-blocks d: accepted
+independent-3-blocks e: accepted
+independent-3-blocks f: refused, disposal-would-move
+independent-3-blocks g: accepted
+independent-3-blocks h: accepted
+independent-3-blocks i: accepted
+independent-3-blocks j: accepted
+independent-3-blocks k: accepted
+independent-3-callerinfo b: refused, caller-info
+independent-3-callerinfo c: accepted
+independent-3-callerinfo d: refused, caller-info
+independent-3-callerinfo e: refused, caller-info
+independent-3-closures a: accepted
+independent-3-closures b: accepted
+independent-3-closures c: accepted
+independent-3-closures d: refused, non-local-control-flow
+independent-3-comments a: accepted
+independent-3-comments b: accepted
+independent-3-comments c: accepted
+independent-3-comments d: accepted
+independent-3-comments e: accepted
+independent-3-comments f: accepted
+independent-3-common a: accepted
+independent-3-common b: refused, would-introduce-errors
+independent-3-common c: accepted
+independent-3-common d: accepted
+independent-3-common e: accepted
+independent-3-common f: accepted
+independent-3-common g: refused, disposal-would-move
+independent-3-common h: refused, unsupported-layout
+independent-3-contexts a: accepted
+independent-3-contexts b: accepted
+independent-3-contexts c: accepted
+independent-3-contexts d: accepted
+independent-3-contexts e: accepted
+independent-3-contexts f: accepted
+independent-3-contexts g: accepted
+independent-3-contexts h: accepted
+independent-3-contexts i: accepted
+independent-3-contexts j: accepted
+independent-3-copy-binding a: refused, binding-would-change
+independent-3-copy-binding b: refused, binding-would-change
+independent-3-copy-binding c: accepted
+independent-3-copy-binding d: refused, would-introduce-errors
+independent-3-delegates a: accepted
+independent-3-delegates b: accepted
+independent-3-delegates c: accepted
+independent-3-embedded-if a: refused, no-guard-form
+independent-3-embedded-if b: refused, no-guard-form
+independent-3-embedded-if c: accepted
+independent-3-embedded-if d: accepted
+independent-3-embedded-if e: accepted
+independent-3-embedded-outvar a: refused, binding-would-change
+independent-3-embedded-outvar b: refused, would-introduce-errors
+independent-3-embedded-outvar c: refused, would-introduce-errors
+independent-3-labels a: refused, no-guard-form
+independent-3-labels b: accepted
+independent-3-labels c: refused, would-introduce-errors
+independent-3-localfunc-overload a: refused, binding-would-change
+independent-3-localfunc-overload b: refused, binding-would-change
+independent-3-members a: accepted
+independent-3-members b: accepted
+independent-3-members c: accepted
+independent-3-members d: accepted
+independent-3-members e: accepted
+independent-3-members f: accepted
+independent-3-misc a: refused, unsupported-condition
+independent-3-misc b: refused, unsupported-condition
+independent-3-misc c: accepted
+independent-3-misc d: accepted
+independent-3-misc e: accepted
+independent-3-misc f: accepted
+independent-3-misc g: accepted
+independent-3-misc h: accepted
+independent-3-patterns a: accepted
+independent-3-patterns b: accepted
+independent-3-patterns c: accepted
+independent-3-patterns d: accepted
+independent-3-patterns e: accepted
+independent-3-patterns f: accepted
+independent-3-scope-sibling a: refused, would-introduce-errors
+independent-3-strings a: accepted
+independent-3-strings b: accepted
+independent-3-strings c: accepted
+independent-3-strings d: accepted
+independent-3-strings e: accepted
+independent-3-switch-hides-field a: refused, binding-would-change
+independent-3-switch-hides-field b: refused, would-introduce-errors
+independent-3-toplevel a: refused, no-guard-form
+independent-3-toplevel b: refused, no-guard-form
+independent-3-toplevel c: refused, no-guard-form
+independent-3-toplevel-nested a: accepted
+independent-3-toplevel-nested b: refused, non-local-control-flow
+independent-3-toplevel-nested c: refused, non-local-control-flow
+independent-3-toplevel-nested d: accepted
+independent-3-using-last a: accepted
+independent-3-using-last b: accepted
+independent-3-using-last c: refused, would-introduce-errors
+independent-3-using-last d: accepted
 review-2026-12-24-goto-closure a: refused, non-local-control-flow
 review-2026-12-24-goto-equal a: refused, non-local-control-flow
 review-2026-12-24-goto-using a: refused, would-introduce-errors

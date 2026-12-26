@@ -193,10 +193,10 @@ public static class RefactoringCatalog
             CommitDescriptions.InMember("remove-unused-using", "Remove Unused Using")),
         Cursor(
             "introduce-guard-clause",
-            "Invert the if without else at the cursor, which ends a void method or a loop body, so that it leaves early, and un-nest what was its body.",
+            "Make the if at the cursor leave early, and un-nest its body or its else: an if that ends a void method or a loop body, that comes right before a jump such as return, or that has a branch which leaves.",
             "the main path of a method is indented inside a condition.",
             "A cursor on the if keyword.",
-            "The if has no else and is the last statement of a void method or a loop body.",
+            "The if has no else and is the last statement of a void method or a loop body, or comes right before return, throw, break or continue; or one of its branches never reaches its end.",
             [RefusalCodes.NoGuardForm, RefusalCodes.UnsupportedLayout],
             IntroduceGuardClauseRefactoring.IntroduceAsync,
             CommitDescriptions.InMember("introduce-guard-clause", "Introduce Guard Clause")),
