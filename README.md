@@ -584,6 +584,7 @@ See more details in [docs/remove-unused-using.md](docs/remove-unused-using.md).
 
 Introduce Guard Clause inverts an `if` without `else` that is the last statement of a void (or async `Task`) method, constructor or local function body, or of a loop body, so it leaves early with `return` (`continue` in loops), and un-nests what was its body.
 `!x` becomes `x`, a simple condition gets a leading `!`, any other condition gets `!(...)`, and comparisons are never inverted.
+It also gives an `if` right before a `return` or another jump a copy of that as its guard, and removes an `else` after a branch that leaves.
 
 #### Before
 

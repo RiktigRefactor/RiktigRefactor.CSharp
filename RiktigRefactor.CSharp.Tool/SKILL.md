@@ -57,7 +57,7 @@ Review the diff and run the tests after using one.
 | `inline-function` | cursor on the call | Replaces a call of a static method that returns one expression with that expression. |
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
 | `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
-| `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early. |
+| `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early, also before a `return` or another jump, and removes an `else` after a branch that leaves. |
 | `split-variable --new-name NAME` | cursor on the variable in `name = value;` | Gives that assignment, and the reads that only it reaches, a new variable. |
 | `simplify-constant-condition` | cursor on `if` | Replaces an `if` or `else if` that literals decide, such as `if (1 == 2)`, with the branch that runs. |
 | `split-and-condition` | cursor on `if` | Splits `if (a && b)` into `if (a)` with `if (b)` in it. |

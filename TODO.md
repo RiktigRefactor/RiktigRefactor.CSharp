@@ -5,7 +5,6 @@
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
-  1. **Introduce Guard Clause, the other forms (M).** An `if` followed by `return`, `throw`, `break` or `continue`, and removing an `else` after a jump. Watch the scopes of pattern and `out` variables, and `break` in a `switch`. Low risk.
   1. **Inline Function: statements before the `return` (L).** Keep each argument's declared type; scopes, clashes and definite assignment of the body's locals; refuse `using` declarations, lambdas and labels. High risk.
   1. **Inline Function: `newLocalNames` (S) and `inlineAll` (M).** Need the one before. `inlineAll` must find every call, as Replace Parameter with Value does, and refuse method groups, attributes, and use from other projects that it can't edit. Medium risk.
   1. **Extract Variable: `additionalOccurrences` and `allowFewerEvaluations` (M).** Later occurrences in the block, with the same type and conversions; without the option only for values that can't change. Medium risk.
@@ -72,6 +71,7 @@
   - Both extractions: an element of a tuple literal that gives it its name, such as `t.Length`, which the call could be given (`Length: …`); and a nested type of another construction of the generic type around the selection (`P<string>.Inner` in `P<T>`), which could be written in full.
   - Extract Method: a selection that touches a keyword (`return-x`, `else(…)`), which needs a space before the call.
   - Unroll Loop: a lambda that captures only the `for` variable, whose delegates are equal, when nothing compares them.
+  - Introduce Guard Clause: an `if` that ends a `using` or `lock` block which ends the function, top-level statements, and the first form with other layouts, which the other forms accept.
   - Split Variable: an assignment with parentheses around the variable, such as `(x) = 2;`.
   - Split Variable: a variable that a pattern, an `out` argument or a loop declares, and one whose tuple elements or members of an anonymous type are read by a name that the value declares.
   - Extract Method: a selection that starts with a local function counts that function as one around the selection, so a generic one makes the result fail to compile.

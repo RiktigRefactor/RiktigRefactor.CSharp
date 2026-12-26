@@ -9,7 +9,7 @@ namespace RiktigRefactor.CSharp.IfStatements;
 
 /// <summary>
 /// Checks that the changed text parses as the expected tree, and that the compiler makes the same choices for the code in it as before.
-/// Only blocks, <c>if</c> statements and predefined <c>&amp;&amp;</c> operators are added, removed or regrouped, so everything else in the member must be the same operations in the same order.
+/// Only blocks, <c>if</c> statements and predefined <c>&amp;&amp;</c> and <c>!</c> operators are added, removed or regrouped, so everything else in the member must be the same operations in the same order.
 /// </summary>
 public class RestructuringVerifier(CursorContext context, Restructuring restructuring, RewrittenSolution rewrite)
 {
@@ -49,7 +49,7 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
         var newMember = MemberAt(newModel, rewrite.MapOld(context.Document.Id, restructuring.MemberPosition)!.Value.Start, cancellationToken);
         var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld);
         var after = new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start));
-        return Difference(OperationVerifier.FindFirstDifference(WithoutNesting(member, skippedBefore), WithoutNesting(newMember, skippedAfter), before, after));
+        return Difference(OperationVerifier.FindFirstDifference(InNewOrder(WithoutNesting(member, skippedBefore)), WithoutNesting(newMember, skippedAfter), before, after));
     }
 
     RefusalReason? FindChangeInCopies(SemanticModel newModel, SyntaxNode newRoot, CancellationToken cancellationToken)
@@ -104,8 +104,26 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
         return OperationDescriber.Flatten(member).Where(operation => !IsNesting(operation) && !skippedSpans.Any(span => span.Contains(operation.Syntax.Span)));
     }
 
+    /// <summary>The operations of the original, with those of <see cref="Restructuring.SwappedBranches"/> where the change puts them.</summary>
+    IEnumerable<IOperation> InNewOrder(IEnumerable<IOperation> operations)
+    {
+        if (restructuring.SwappedBranches is not { } branches)
+        {
+            return operations;
+        }
+
+        var all = operations.ToList();
+        var first = all.Where(operation => branches.First.Span.Contains(operation.Syntax.Span)).ToList();
+        var second = all.Where(operation => branches.Second.Span.Contains(operation.Syntax.Span)).ToList();
+        var before = all.TakeWhile(operation => operation != first.FirstOrDefault() && operation != second.FirstOrDefault());
+        return [.. before, .. second, .. first, .. all.Skip(before.Count() + first.Count + second.Count)];
+    }
+
+    /// <summary>The expected tree has every `!`, and the predefined one makes no other choice.</summary>
+    static bool IsPredefinedNot(IOperation operation) => operation is IUnaryOperation { OperatorKind: UnaryOperatorKind.Not, OperatorMethod: null };
+
     static bool IsNesting(IOperation operation)
-        => operation is IBlockOperation or IConditionalOperation { Syntax: IfStatementSyntax } || AndOperands.IsPredefinedAnd(operation);
+        => operation is IBlockOperation or IConditionalOperation { Syntax: IfStatementSyntax } || AndOperands.IsPredefinedAnd(operation) || IsPredefinedNot(operation);
 
     static RefusalReason? Difference(IOperation? operation) => operation is null ? null : OperationVerifier.Changed(operation);
 }

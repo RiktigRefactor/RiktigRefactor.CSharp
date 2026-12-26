@@ -17,6 +17,9 @@ public record Restructuring(IReadOnlyList<SourceEdit> Edits, SyntaxNode Expected
     /// <summary>Gets the code that the change deletes because it never runs, or because its value is known.</summary>
     public IReadOnlyList<SyntaxNode> DeletedCode { get; init; } = [];
 
+    /// <summary>Gets two branches that change places, of which only one runs; the first of them comes first in the original.</summary>
+    public (StatementSyntax First, StatementSyntax Second)? SwappedBranches { get; init; }
+
     /// <summary>Gets the statement that the change writes in other places, or null.</summary>
     public StatementSyntax? CopiedStatement { get; init; }
 
