@@ -98,6 +98,9 @@ public static class RefusalCodes
     public const string FileOutsideWorkspace = "file-outside-workspace";
     public const string SeveralFileNames = "several-file-names";
     public const string UncommittedChanges = "uncommitted-changes";
+    public const string BatchEditsOverlap = "batch-edits-overlap";
+    public const string BatchSemanticConflict = "batch-semantic-conflict";
+    public const string CommitUnsupportedForBatch = "commit-unsupported-for-batch";
     public const string UnsupportedPlace = "unsupported-place";
     public const string ArithmeticContext = "arithmetic-context";
     public const string UnsupportedAttributeOrModifier = "unsupported-attribute-or-modifier";

@@ -91,7 +91,7 @@ public static class RefactoringCatalog
             "The target is in the same project, static initialization runs at the same time, and every reference is written through a type name.",
             [RefusalCodes.NotMovable, RefusalCodes.InitializationOrder, RefusalCodes.Inaccessible],
             [
-                new("target", OptionKind.Text, "The namespace-qualified name of the type to move the member to, such as Shop.Pricing.", IsRequired: true),
+                new("target", OptionKind.Text, "The namespace-qualified name of the type to move the member to, such as Shop.Pricing.", IsRequired: true, NamesWhatExists: true),
                 new("widenAccessibility", OptionKind.Boolean, "Widen the moved member, and members of its type that it uses, as far as the move requires."),
                 new("createTarget", OptionKind.Boolean, "Create the target as a static class in a new file next to the member's file, if no type has its name."),
             ],
@@ -107,7 +107,7 @@ public static class RefactoringCatalog
             "A cursor on the method's name.",
             "The receiver is a required by-value parameter of a class in the same project, and every call passes a proven non-null argument that can be evaluated first.",
             [RefusalCodes.InvalidReceiver, RefusalCodes.ReceiverMayBeNull, RefusalCodes.EvaluationOrder],
-            [new("receiver", OptionKind.Text, "The name of the parameter that becomes the receiver.", IsRequired: true)],
+            [new("receiver", OptionKind.Text, "The name of the parameter that becomes the receiver.", IsRequired: true, NamesWhatExists: true)],
             request => ConvertToInstanceMethodCommand.Runnable(new ConvertToInstanceMethodArguments(request.Workspace, request.File, request.At, request.Text("receiver"), false, false, request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         new(
             "replace-duplicate-method",
@@ -295,7 +295,7 @@ public static class RefactoringCatalog
             [RefusalCodes.UnsupportedBody, RefusalCodes.NotStaticMethod, RefusalCodes.NameCollision, RefusalCodes.Inaccessible],
             [
                 new("inlineAll", OptionKind.Boolean, "Inline every call of the method, and delete the method."),
-                new(NewLocalNames, OptionKind.Names, "The name in the caller of a parameter or local of the method, for when the caller already uses its own."),
+                new(NewLocalNames, OptionKind.Names, "The name in the caller of a parameter or local of the method, for when the caller already uses its own.", NamesWhatExists: true),
             ],
             request => InlineFunctionCommand.Runnable(new InlineFunctionArguments(request.At, request.Flag("inlineAll"), request.Names(NewLocalNames), request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         new(
@@ -307,7 +307,7 @@ public static class RefactoringCatalog
             "The parameters are adjacent, the body does not assign them, and every call can be rewritten.",
             [RefusalCodes.NonContiguousParameters, RefusalCodes.ParameterAssigned, RefusalCodes.DynamicDispatch],
             [
-                new("parameters", OptionKind.TextList, "The names of the contiguous parameters to group into the new record, in order.", IsRequired: true),
+                new("parameters", OptionKind.TextList, "The names of the contiguous parameters to group into the new record, in order.", IsRequired: true, NamesWhatExists: true),
                 new("typeName", OptionKind.Text, "The name of the new record type.", IsRequired: true),
                 new("parameterName", OptionKind.Text, "The name of the new parameter. Defaults to the type name in camelCase."),
             ],
@@ -321,7 +321,7 @@ public static class RefactoringCatalog
             "The function is a method, constructor or local function that is not virtual or an override, and the arguments can be evaluated in the same order.",
             [RefusalCodes.EvaluationOrder, RefusalCodes.DynamicDispatch, RefusalCodes.InvalidOrder],
             [
-                new("parameters", OptionKind.TextList, "The names of all the parameters, in the new order. The receiver of an extension method is not listed.", IsRequired: true),
+                new("parameters", OptionKind.TextList, "The names of all the parameters, in the new order. The receiver of an extension method is not listed.", IsRequired: true, NamesWhatExists: true),
                 new("allowEvaluationOrderChanges", OptionKind.Boolean, "Evaluate the arguments of a call in another order, with a warning at the call, where the order may matter and naming the arguments can't keep it."),
             ],
             request => ReorderParametersCommand.Runnable(new ReorderParametersArguments(request.Workspace, request.File, request.At, request.List("parameters"), false, false, request.Flag("allowEvaluationOrderChanges"), request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),

@@ -17,6 +17,7 @@ Commands:
   report-issue                                 Print a draft issue for a problem with riktig-cs, to fill in and file. It sends nothing itself.
   doctor                                       Check whether riktig-cs can refactor in a workspace, and why not. Changes nothing. Exits 0, or 2 when the workspace does not load.
   request <file>                               Run a refactoring request of the shared protocol, given as JSON. Exits 0 on success, 1 when refused, 2 on error.
+  batch <file>                                 Run several refactoring requests together, whose locations all refer to the files as they are before. Exits 0 when all succeed, 1 when any is refused, 2 on error.
   explain-refusal <code>                       Say what a refusal or warning code means, and what to do about it. Exits 0, or 2 for a code that the tool does not have.
   mcp                                          Run an MCP server on standard input and output, until the input ends.
   rename                                       Rename a symbol and every reference to it. Exits 0 on success, 1 when refused, 2 on error.

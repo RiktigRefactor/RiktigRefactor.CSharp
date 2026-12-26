@@ -9,6 +9,9 @@ public record Prepared(Document? Document, RunnableRefactoring? Runnable, Refact
     /// <summary>Gets the solution without the selection markers that gave the locations, or null when there are none.</summary>
     public MarkedSolution? Marked { get; init; }
 
+    /// <summary>Gets the request with its locations found, or null when the refactoring was not given as one, or is refused.</summary>
+    public ResolvedRequest? Resolved { get; init; }
+
     /// <summary>Gets the options of the request as the commit message writes them, with each file relative to the workspace's directory; none when there is no request.</summary>
     public IReadOnlyDictionary<string, object> TrailerOptions { get; init; } = new Dictionary<string, object>();
 }
