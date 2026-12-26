@@ -11,7 +11,9 @@ Positions are 1-based, and columns count Unicode scalar values.
 - `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
   It is a .NET regular expression with the `Singleline` and `Multiline` options.
   `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
-- `--apply` writes the changes to disk.
+- `--apply` writes the changes to disk: all the files, or none.
+  It writes nothing when a file cannot be written or has changed since it was read, or when something is where a file would be created.
+  If a write fails after that, it puts back what it wrote, removes what it created, and names each file that it could not put back.
   A file that projects share through a symbolic link is checked for each project that compiles it, and written once, where the link leads.
   Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `several-file-names`.
 - `--json` prints the result using the shared protocol, without the diff.
