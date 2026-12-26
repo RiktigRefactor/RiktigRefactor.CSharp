@@ -4,8 +4,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Chain Exclusive Ifs turns an `if` and the `if` right after it into one `if`/`else if` chain, when at most one of their conditions can be true.
 
+## Before
+
 ```csharp
-// Before
 if (points == 0)
 {
     result = "Love";
@@ -14,8 +15,11 @@ if (points == 1)
 {
     result = "Fifteen";
 }
+```
 
-// After
+## After
+
+```csharp
 if (points == 0)
 {
     result = "Love";

@@ -5,14 +5,18 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Extract Constant moves a selected number, string, character or boolean literal to a new `private const` field, and writes the constant's name in its place.
 An [array, dictionary or set of constants](#arrays-dictionaries-and-sets) that is only read becomes a `private static readonly` field.
 
+## Before
+
 ```csharp
-// Before
 class Order
 {
     decimal WithMarkup(decimal price) => price * 1.25m;
 }
+```
 
-// After
+## After
+
+```csharp
 class Order
 {
     private const decimal Markup = 1.25m;
@@ -29,11 +33,15 @@ After extracting, it checks that the result compiles and that every name binds a
 
 ## Arrays, dictionaries and sets
 
-```csharp
-// Before
-static string Score(int points) => new[] { "Love", "Fifteen", "Thirty", "Forty" }[points];
+### Before
 
-// After
+```csharp
+static string Score(int points) => new[] { "Love", "Fifteen", "Thirty", "Forty" }[points];
+```
+
+### After
+
+```csharp
 private static readonly string[] PointNames = new[] { "Love", "Fifteen", "Thirty", "Forty" };
 static string Score(int points) => PointNames[points];
 ```

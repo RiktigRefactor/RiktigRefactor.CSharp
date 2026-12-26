@@ -5,11 +5,15 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Extract Variable assigns a selected expression to a new local declared with `var`, and uses the local in its place.
 The declaration goes in a statement inserted immediately before the statement that holds the expression.
 
-```csharp
-// Before
-return price * qty + shipping;
+## Before
 
-// After
+```csharp
+return price * qty + shipping;
+```
+
+## After
+
+```csharp
 var subtotal = price * qty;
 return subtotal + shipping;
 ```
@@ -27,15 +31,19 @@ After extracting, it checks that the result compiles and that every name binds a
 `--all` (protocol option `allOccurrences`) replaces every occurrence of the expression in the function, or refuses, so that afterwards the expression is in one place.
 The selection can be any of them.
 
+### Before
+
 ```csharp
-// Before
 Log(price * qty);
 if (price * qty > limit)
 {
     return (price * qty) + shipping;
 }
+```
 
-// After, with --all
+### After, with `--all`
+
+```csharp
 var subtotal = price * qty;
 Log(subtotal);
 if (subtotal > limit)

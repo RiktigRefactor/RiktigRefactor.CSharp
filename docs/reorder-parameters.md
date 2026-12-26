@@ -4,13 +4,17 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Reorder Parameters (also called Change Signature) changes the order of a function's parameters, and updates every call in the workspace so that each argument still reaches the same parameter.
 
+## Before
+
 ```csharp
-// Before
 static decimal Quote(string sku, decimal price, int qty) => price * qty;
 var three = Quote(sku, price, 3);
 var many = Quote(Sku(), Price(), Qty());
+```
 
-// After, with the order sku, qty, price
+## After, with the order `sku, qty, price`
+
+```csharp
 static decimal Quote(string sku, int qty, decimal price) => price * qty;
 var three = Quote(sku, 3, price);
 var many = Quote(Sku(), price: Price(), qty: Qty());

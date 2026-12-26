@@ -4,12 +4,16 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Extract Object from Arguments (also called Introduce Parameter Object) groups some of a method's parameters into a new record, and passes the record instead.
 
+## Before
+
 ```csharp
-// Before
 static decimal Quote(string sku, decimal price, int qty) => price * qty;
 var total = Quote(Sku(), Price(), Qty());
+```
 
-// After
+## After
+
+```csharp
 static decimal Quote(string sku, QuoteLine quoteLine) => quoteLine.Price * quoteLine.Qty;
 var total = Quote(Sku(), new QuoteLine(Price(), Qty()));
 

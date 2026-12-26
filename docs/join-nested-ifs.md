@@ -5,8 +5,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Join Nested Ifs turns an `if` whose body is only another `if` into one `if` with both conditions.
 [Split And-Condition](split-and-condition.md) is the opposite.
 
+## Before
+
 ```csharp
-// Before
 if (order != null)
 {
     if (order.IsLate || order.Total > limit)
@@ -14,8 +15,11 @@ if (order != null)
         Review(order);
     }
 }
+```
 
-// After
+## After
+
+```csharp
 if (order != null && (order.IsLate || order.Total > limit))
 {
     Review(order);

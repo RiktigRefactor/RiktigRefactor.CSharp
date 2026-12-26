@@ -4,12 +4,16 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Convert Static Method to Instance Method is the inverse of Make Method Static: a parameter of a class type becomes the receiver, the method moves into that class, and every call passes the argument as the receiver.
 
+## Before
+
 ```csharp
-// Before
 public static class Pricing { public static decimal Total(Order order, int qty) => order.Price * qty; }
 var t = Pricing.Total(order, 3);
+```
 
-// After
+## After
+
+```csharp
 public class Order { public decimal Total(int qty) => this.Price * qty; }
 var t = order.Total(3);
 ```

@@ -5,8 +5,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 When every branch of an `if`/`else if`/`else` chain ends with the same statement, this refactoring removes it from the branches and puts one copy right after the chain.
 [Move Statement into Branches](move-statement-into-branches.md) is the opposite.
 
+## Before
+
 ```csharp
-// Before
 if (isNight)
 {
     cost = 0;
@@ -17,8 +18,11 @@ else
     cost = 35;
     Record(cost);
 }
+```
 
-// After
+## After
+
+```csharp
 if (isNight)
 {
     cost = 0;

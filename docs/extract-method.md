@@ -4,15 +4,19 @@ Extract Method moves a selected expression, or whole statements of one block or 
 It can also move the one statement that is the body of an `if`, `else`, loop, `using` or `lock` without braces.
 The method is declared right after the member that holds the selection.
 
+**Before**:
+
 ```csharp
-// Before
 public decimal Total(decimal price, int qty)
 {
     var total = price * qty;
     return total;
 }
+```
 
-// After
+**After**:
+
+```csharp
 public decimal Total(decimal price, int qty)
 {
     var total = Subtotal(price, qty);
@@ -29,8 +33,9 @@ It never uses `ref` or `out` parameters.
 Statements may contain the `return` of the function around them when no path goes on after them, wherever they are, as in [Extract Non-capturing Lambda / IIFE](extract-iife.md): the method returns what that function returns, and the call is written `return Subtotal(price, qty);`, or `Send(order); return;` where the function returns no value.
 So a branch of a long method can become a method of its own:
 
+**Before**:
+
 ```csharp
-// Before
 if (first >= 4 || second >= 4)
 {
     var lead = first - second;
@@ -43,8 +48,11 @@ if (first >= 4 || second >= 4)
 }
 
 return $"{first}-{second}";
+```
 
-// After
+**After**:
+
+```csharp
 if (first >= 4 || second >= 4)
 {
     return Endgame(first, second);

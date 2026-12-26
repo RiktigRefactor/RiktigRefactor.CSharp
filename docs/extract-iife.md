@@ -2,11 +2,15 @@
 
 Extract Non-capturing Lambda / IIFE (also called extract static lambda) wraps a selected expression, or whole statements of one block, in an immediately-invoked `static` lambda.
 
-```csharp
-// Before
-var total = price * qty;
+## Before
 
-// After
+```csharp
+var total = price * qty;
+```
+
+## After
+
+```csharp
 var total = ((Func<decimal, int, decimal>)(static (price, qty) => price * qty))(price, qty);
 ```
 

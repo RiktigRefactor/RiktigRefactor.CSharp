@@ -4,11 +4,15 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Unroll Loop replaces a `foreach` over a few literals, or a `for` that counts between int literals, with one copy of the body per iteration.
 
-```csharp
-// Before
-foreach (var player in new[] { 1, 2 }) { Score(player); }
+**Before**:
 
-// After
+```csharp
+foreach (var player in new[] { 1, 2 }) { Score(player); }
+```
+
+**After**:
+
+```csharp
 { var player = 1; Score(player); }
 { var player = 2; Score(player); }
 ```
@@ -18,11 +22,15 @@ It does not simplify code that the known values make constant; an `if (i == 1)` 
 
 A `for` variable is one variable that all iterations share, so a `for` is written as one block that declares it once:
 
-```csharp
-// Before
-for (int i = 0; i < 3; i++) { Log(i); }
+**Before**:
 
-// After
+```csharp
+for (int i = 0; i < 3; i++) { Log(i); }
+```
+
+**After**:
+
+```csharp
 {
     int i = 0;
     { Log(i); }

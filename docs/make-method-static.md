@@ -4,12 +4,16 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 
 Make Method Static turns an instance method into a static method on the same type, with the receiver as a new first parameter, and rewrites every call.
 
+## Before
+
 ```csharp
-// Before
 public decimal Total(int qty) => price * qty;
 var t = order.Total(3);
+```
 
-// After
+## After
+
+```csharp
 public static decimal Total(Order order, int qty) => order.price * qty;
 var t = Order.Total(order, 3);
 ```

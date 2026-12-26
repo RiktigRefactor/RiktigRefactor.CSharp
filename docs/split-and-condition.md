@@ -5,14 +5,18 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Split And-Condition turns an `if` whose condition is an `&&` into two nested `if` statements, splitting at the first `&&`.
 [Join Nested Ifs](join-nested-ifs.md) is the opposite.
 
+## Before
+
 ```csharp
-// Before
 if (order != null && order.Total > limit)
 {
     Review(order);
 }
+```
 
-// After
+## After
+
+```csharp
 if (order != null)
 {
     if (order.Total > limit)

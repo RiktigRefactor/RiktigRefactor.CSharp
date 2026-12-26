@@ -5,12 +5,16 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Inline Variable replaces every use of a local variable with the value it was initialized with, and deletes the declaration.
 The cursor can be on the declaration or on any use.
 
+## Before
+
 ```csharp
-// Before
 var sum = a + b;
 var doubled = sum * 2;
+```
 
-// After
+## After
+
+```csharp
 var doubled = (a + b) * 2;
 ```
 

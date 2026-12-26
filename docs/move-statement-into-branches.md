@@ -5,8 +5,9 @@ This refactoring is [experimental](command-line.md): it may change behavior of y
 Move Statement into Branches copies the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, and removes it after the chain.
 [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
 
+## Before
+
 ```csharp
-// Before
 if (isNight)
 {
     cost = 0;
@@ -21,8 +22,11 @@ else
 }
 
 Record(cost);
+```
 
-// After
+## After
+
+```csharp
 if (isNight)
 {
     cost = 0;

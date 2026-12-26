@@ -6,16 +6,20 @@ Split Variable gives one assignment of a local variable, and the reads that only
 Each part of a variable that is assigned more than once can then be read, renamed or inlined on its own.
 It follows the specification's [Split Variable](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/refactorings/split-variable.md).
 
+## Before
+
 ```csharp
-// Before
 var player = 1;
 if (player == 1)
     points += Player1Points;
 player = 2;
 if (player == 1)
     points += Player1Points;
+```
 
-// After, with the new name second
+## After, with the new name `second`
+
+```csharp
 var player = 1;
 if (player == 1)
     points += Player1Points;
