@@ -67,7 +67,7 @@ public class SdkSymbols
         var targetFrameworks = project.Solution.Projects.Where(other => other.Id == project.Id || (project.FilePath is not null && other.FilePath == project.FilePath));
         return new SdkSymbols(
             [.. definitions.SelectMany(definition => definition.Split([';', ',', ' ', '\r', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries))],
-            ProjectSymbols.SameInEveryConfiguration(elements),
+            ProjectSymbols.SameInEveryConfiguration(elements, project.Solution.FilePath),
             [.. targetFrameworks.SelectMany(framework => framework.ParseOptions?.PreprocessorSymbolNames ?? [])],
             mayDefineAny: definitions.Exists(OtherValue.IsMatch) || Named(elements, "DisableImplicitFrameworkDefines").Any());
     }

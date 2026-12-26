@@ -59,6 +59,8 @@ public class ConfigurationDependentCodeTests
     [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("DEBUG", "<PropertyGroup><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<Choose><When Condition=\"'$(TargetFramework)' == 'net10.0'\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></When></Choose>")]
+    [InlineData("TASKS", "<PropertyGroup><Platforms>AnyCPU;x64</Platforms></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|x64'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|x64'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><Platforms>AnyCPU;x64</Platforms></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     public async Task TheProjectDefinesTheSymbolInEveryConfiguration(string symbol, string projectContent)
         => Assert.Null(await FindInProjectAsync(symbol, projectContent, "NET"));
 
@@ -76,17 +78,42 @@ public class ConfigurationDependentCodeTests
     [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><Import Project=\"$(Shared)/Shared.props\" />")]
     [InlineData("TASKS", "<Choose><When Condition=\"'$(Configuration)' == 'Debug'\" /><Otherwise><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></Otherwise></Choose>")]
     [InlineData("TASKS", "<PropertyGroup Condition=\"Exists('tasks.txt')\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><Platforms>AnyCPU;x64</Platforms></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|x64'\"><Optimize>false</Optimize></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Platform)' == 'x64'\"><Optimize>false</Optimize></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"$(Configuration.StartsWith('Release'))\"><Optimize>true</Optimize></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><Configurations>Debug;Release;$(More)</Configurations></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     public async Task TheProjectDefinesTheSymbolInSomeConfigurations(string symbol, string projectContent)
         => Assert.Equal("preprocessor-region", (await FindInProjectAsync(symbol, projectContent, "NET"))?.Code);
 
-    static async Task<Protocol.RefusalReason?> FindInProjectAsync(string symbol, string projectContent, string definedHere)
+    /// <summary>The project defines the symbol for `Debug` and `Release`, and the solution can have more.</summary>
+    [Theory]
+    [InlineData("All.slnx", "<Solution><Project Path=\"App.csproj\" /></Solution>", true)]
+    [InlineData("All.slnx", "<Solution><Configurations><BuildType Name=\"Debug\" /><BuildType Name=\"Staging\" /></Configurations><Project Path=\"App.csproj\" /></Solution>", false)]
+    [InlineData("All.slnx", "<Solution><Project Path=\"App.csproj\"><BuildType Solution=\"Debug|*\" Project=\"Staging\" /></Project></Solution>", false)]
+    [InlineData("All.sln", "\t\t{5C2E}.Debug|x64.ActiveCfg = Debug|Any CPU\r\n\t\t{5C2E}.Release|x64.ActiveCfg = Release|Any CPU\r\n", true)]
+    [InlineData("All.sln", "\t\t{5C2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU\r\n\t\t{5C2E}.Staging|Any CPU.ActiveCfg = Staging|Any CPU\r\n", false)]
+    [InlineData("All.slnf", "{}", false)]
+    public async Task TheSolutionCanHaveOtherConfigurations(string fileName, string content, bool isAccepted)
+    {
+        const string ProjectContent = "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>";
+        Assert.Equal(isAccepted, await FindInProjectAsync("TASKS", ProjectContent, "NET", (fileName, content)) is null);
+    }
+
+    static async Task<Protocol.RefusalReason?> FindInProjectAsync(string symbol, string projectContent, string definedHere, (string Name, string Content)? solutionFile = null)
     {
         var directory = Directory.CreateTempSubdirectory("riktig-cs-");
         try
         {
             var path = Path.Combine(directory.FullName, "App.csproj");
             await File.WriteAllTextAsync(path, $"""<Project Sdk="Microsoft.NET.Sdk">{projectContent}</Project>""", TestContext.Current.CancellationToken);
-            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = $"class A\n{{\n#if {symbol}\n    int F;\n#endif\n}}" });
+            var solutionPath = solutionFile is null ? null : Path.Combine(directory.FullName, solutionFile.Value.Name);
+            if (solutionPath is not null)
+            {
+                await File.WriteAllTextAsync(solutionPath, solutionFile!.Value.Content, TestContext.Current.CancellationToken);
+            }
+
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = $"class A\n{{\n#if {symbol}\n    int F;\n#endif\n}}" }, solutionPath: solutionPath);
             var project = solution.Projects.Single();
             solution = solution.WithProjectFilePath(project.Id, path)
                 .WithProjectParseOptions(project.Id, ((CSharpParseOptions)project.ParseOptions!).WithPreprocessorSymbols(definedHere.Split(' ')));
