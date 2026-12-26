@@ -14,7 +14,7 @@ public static class NaiveSplitVariable
         var target = (IdentifierNameSyntax)root.FindToken(position).Parent!;
         var renamed = root.DescendantNodes().OfType<IdentifierNameSyntax>()
             .Where(name => name.SpanStart > target.Parent!.Span.End && name.Identifier.ValueText == target.Identifier.ValueText)
-            .TakeWhile(name => name.Parent is not AssignmentExpressionSyntax { Parent: ExpressionStatementSyntax } assignment || assignment.Left != name || assignment.OperatorToken.Text != "=");
+            .TakeWhile(name => name.Parent is not AssignmentExpressionSyntax assignment || assignment.Left != name || assignment.OperatorToken.Text != "=");
         var changes = renamed.Select(name => new TextChange(name.Span, newName)).Prepend(new TextChange(target.Span, "var " + newName));
         return solution.WithDocumentText(documentId, (await document.GetTextAsync()).WithChanges(changes));
     }

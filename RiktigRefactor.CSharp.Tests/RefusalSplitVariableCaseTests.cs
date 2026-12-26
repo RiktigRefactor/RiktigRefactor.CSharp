@@ -55,7 +55,6 @@ public class RefusalSplitVariableCaseTests
     public Task NextCatchReadsIt()
         => SplitVariableCase.InDirectory("refuse/next-catch-reads-it")
             .ExpectRefusal("value-may-reach-other-uses")
-            .NaiveShouldFail()
             .RunAsync();
 
     // The filter runs before the inner `finally`, which so reads its value.
@@ -99,6 +98,7 @@ public class RefusalSplitVariableCaseTests
     public Task ReceiverAssignedInArgument()
         => SplitVariableCase.InDirectory("refuse/receiver-assigned-in-argument")
             .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
             .RunAsync();
 
     // The pointer still refers to the old variable.

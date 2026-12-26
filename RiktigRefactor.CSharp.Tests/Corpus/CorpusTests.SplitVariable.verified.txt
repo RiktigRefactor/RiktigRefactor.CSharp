@@ -694,3 +694,232 @@ author-split-types r: accepted
 author-split-types s: accepted
 author-split-types t: accepted
 author-split-types u: accepted
+independent-2-author-fuzz-0001 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a21: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a24: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a25: accepted
+independent-2-author-fuzz-0001 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0002 a1: accepted
+independent-2-author-fuzz-0002 a2: accepted
+independent-2-author-fuzz-0002 a3: accepted
+independent-2-author-fuzz-0003 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a12: accepted
+independent-2-author-fuzz-0003 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a20: accepted
+independent-2-author-fuzz-0003 a21: accepted
+independent-2-author-fuzz-0003 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a23: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a24: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a25: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a26: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a27: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a29: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a2: refused, variable-may-change
+independent-2-author-fuzz-0003 a30: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a31: accepted
+independent-2-author-fuzz-0003 a32: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a33: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a34: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a35: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a36: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a37: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a38: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a3: accepted
+independent-2-author-fuzz-0003 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a5: accepted
+independent-2-author-fuzz-0003 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a9: accepted
+independent-2-author-fuzz-0004 a10: refused, variable-may-change
+independent-2-author-fuzz-0004 a11: accepted
+independent-2-author-fuzz-0004 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a16: accepted
+independent-2-author-fuzz-0004 a17: accepted
+independent-2-author-fuzz-0004 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a19: accepted
+independent-2-author-fuzz-0004 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a2: accepted
+independent-2-author-fuzz-0004 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a17: accepted
+independent-2-author-fuzz-0005 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a1: accepted
+independent-2-author-fuzz-0005 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a3: accepted
+independent-2-author-fuzz-0005 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a11: accepted
+independent-2-author-fuzz-0006 a12: refused, variable-may-change
+independent-2-author-fuzz-0006 a13: refused, variable-may-change
+independent-2-author-fuzz-0006 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a15: accepted
+independent-2-author-fuzz-0006 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a17: accepted
+independent-2-author-fuzz-0006 a18: accepted
+independent-2-author-fuzz-0006 a19: accepted
+independent-2-author-fuzz-0006 a1: accepted
+independent-2-author-fuzz-0006 a20: accepted
+independent-2-author-fuzz-0006 a2: accepted
+independent-2-author-fuzz-0006 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a4: accepted
+independent-2-author-fuzz-0006 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a5: accepted
+independent-2-author-fuzz-0007 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a8: accepted
+independent-2-author-fuzz-0007 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a1: accepted
+independent-2-author-fuzz-0008 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a3: accepted
+independent-2-author-fuzz-0008 a4: accepted
+independent-2-author-fuzz-0008 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a9: accepted
+independent-2-author-fuzz-0009 a1: accepted
+independent-2-author-fuzz-0009 a2: accepted
+independent-2-author-fuzz-0010 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a21: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a23: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a24: accepted
+independent-2-author-fuzz-0010 a25: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a26: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a9: refused, value-may-reach-other-uses
+independent-2-conditional-call a: refused, value-may-reach-other-uses
+independent-2-conditional-call b: refused, value-may-reach-other-uses
+independent-2-debug-assert a: refused, value-may-reach-other-uses
+independent-2-field-kw a: refused, invalid-identifier
+independent-2-field-kw b: refused, would-introduce-errors
+independent-2-filter-sibling a: refused, value-may-reach-other-uses
+independent-2-filter-throws a: refused, value-may-reach-other-uses
+independent-2-handler a: refused, value-may-reach-other-uses
+independent-2-handler b: refused, value-may-reach-other-uses
+independent-2-handler c: refused, value-may-reach-other-uses
+independent-2-loops1 a: refused, value-may-reach-other-uses
+independent-2-loops1 b: refused, value-may-reach-other-uses
+independent-2-loops1 c: refused, value-may-reach-other-uses
+independent-2-loops1 d: refused, value-may-reach-other-uses
+independent-2-loops1 e: refused, value-may-reach-other-uses
+independent-2-loops1 f: refused, value-may-reach-other-uses
+independent-2-loops1 g: refused, value-may-reach-other-uses
+independent-2-loops1 h: refused, value-may-reach-other-uses
+independent-2-loops2 a: refused, value-may-reach-other-uses
+independent-2-loops2 b: refused, value-may-reach-other-uses
+independent-2-loops2 c: accepted
+independent-2-loops2 d: refused, value-may-reach-other-uses
+independent-2-loops2 e: accepted
+independent-2-loops2 f: accepted
+independent-2-loops2 g: refused, value-may-reach-other-uses
+independent-2-misc a: refused, captured-variable
+independent-2-misc b: refused, ref-or-pointer-across-boundary
+independent-2-misc c: refused, ref-or-pointer-across-boundary
+independent-2-misc d: refused, variable-may-change
+independent-2-misc e: accepted
+independent-2-misc f: accepted
+independent-2-misc g: accepted
+independent-2-misc h: accepted
+independent-2-misc2 a: refused, ref-or-pointer-across-boundary
+independent-2-misc2 b: refused, ref-or-pointer-across-boundary
+independent-2-misc2 c: refused, ref-or-pointer-across-boundary
+independent-2-misc2 e: refused, variable-may-change
+independent-2-misc2 f: accepted
+independent-2-misc2 g: accepted
+independent-2-misc2 h: accepted
+independent-2-misc2 i: accepted
+independent-2-names a: refused, binding-would-change
+independent-2-names b: refused, invalid-identifier
+independent-2-names c: refused, binding-would-change
+independent-2-names d: refused, binding-would-change
+independent-2-names e: refused, would-introduce-errors
+independent-2-names f: refused, invalid-identifier
+independent-2-receiver-arg a: refused, value-may-reach-other-uses
+independent-2-receiver-arg b: refused, value-may-reach-other-uses
+independent-2-receiver-arg c: refused, variable-may-change
+independent-2-ref-alias a: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias b: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias c: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias d: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias e: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias f: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias g: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias h: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 a: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 b: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 c: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 d: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 e: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 f: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 g: refused, ref-or-pointer-across-boundary
+independent-2-types a: refused, binding-would-change
+independent-2-types b: refused, ref-or-pointer-across-boundary
+independent-2-types c: accepted
+independent-2-types d: refused, binding-would-change
+independent-2-types e: refused, no-symbol

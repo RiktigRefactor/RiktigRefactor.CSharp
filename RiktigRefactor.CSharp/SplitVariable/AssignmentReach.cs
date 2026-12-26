@@ -2,12 +2,14 @@
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FlowAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Analysis;
 
 namespace RiktigRefactor.CSharp.SplitVariable;
 
 /// <summary>
 /// Finds which uses of a variable can see the value of one assignment, and which can see another value, from the compiler's control flow graph.
-/// It errs only by finding too many: an exception can leave a `try` before or after any assignment in it, and a `finally` that assigns may do it or not.
+/// It errs only by finding too many: an exception can leave a `try` before or after any assignment in it, a `finally` that assigns may do it or not,
+/// and so may an argument of a call that the compiler can leave out.
 /// </summary>
 public class AssignmentReach
 {
@@ -116,20 +118,38 @@ public class AssignmentReach
 
     static IEnumerable<int> BlocksOf(ControlFlowRegion region) => Enumerable.Range(region.FirstBlockOrdinal, region.LastBlockOrdinal - region.FirstBlockOrdinal + 1);
 
-    /// <summary>The `catch`, filter and `finally` regions that an exception in <paramref name="region"/> can lead to.</summary>
+    /// <summary>
+    /// The `catch`, filter and `finally` regions that can run after an exception in <paramref name="region"/>, or after it as a filter.
+    /// All filters run first, while the code that threw is still waiting: then the next `catch` clauses, or the `finally` regions inside the `try`, and only then the `catch` that was chosen.
+    /// </summary>
     static IEnumerable<ControlFlowRegion> HandlersAround(ControlFlowRegion? region)
     {
         for (; region is not null; region = region.EnclosingRegion)
         {
             if (region is { Kind: ControlFlowRegionKind.Try, EnclosingRegion: { } statement })
             {
-                foreach (var handler in statement.NestedRegions.Where(nested => nested.Kind != ControlFlowRegionKind.Try))
+                foreach (var handler in HandlersOf(statement))
                 {
                     yield return handler;
                 }
             }
+            else if (region is { Kind: ControlFlowRegionKind.Filter, EnclosingRegion.EnclosingRegion: { } filtered })
+            {
+                var inside = filtered.NestedRegions.Where(nested => nested.Kind == ControlFlowRegionKind.Try).SelectMany(WithNested);
+                foreach (var next in HandlersOf(filtered).Concat(inside.Where(nested => nested.Kind == ControlFlowRegionKind.Finally)))
+                {
+                    yield return next;
+                }
+            }
         }
     }
+
+    static IEnumerable<ControlFlowRegion> HandlersOf(ControlFlowRegion statement)
+        => statement.NestedRegions
+            .Where(nested => nested.Kind != ControlFlowRegionKind.Try)
+            .SelectMany(handler => handler.Kind == ControlFlowRegionKind.FilterAndHandler ? handler.NestedRegions : [handler]);
+
+    static IEnumerable<ControlFlowRegion> WithNested(ControlFlowRegion region) => region.NestedRegions.SelectMany(WithNested).Prepend(region);
 
     /// <summary>The values at the end of a block, and those that the variable can have anywhere in it.</summary>
     (Values AtEnd, Values Anywhere) Run(BasicBlock block, Values values)
@@ -164,7 +184,7 @@ public class AssignmentReach
             return operation.Syntax switch
             {
                 AssignmentExpressionSyntax assignment when assignment == this._assignment => Values.OfAssignment,
-                AssignmentExpressionSyntax { Left: IdentifierNameSyntax target } when IsVariable(target) => Values.Other,
+                AssignmentExpressionSyntax { Left: IdentifierNameSyntax target } when IsVariable(target) => MayBeLeftOut(target) ? values | Values.Other : Values.Other,
                 VariableDeclaratorSyntax declarator when SymbolEqualityComparer.Default.Equals(this._model.GetDeclaredSymbol(declarator), this._variable) => Values.Other,
                 _ => values,
             };
@@ -176,8 +196,16 @@ public class AssignmentReach
         }
 
         this._seen[name] = this._seen.GetValueOrDefault(name) | values;
-        return Analysis.VariableUses.Classify(this._model, name, CancellationToken.None) == Analysis.VariableUses.Use.Reads ? values : values | Values.Other;
+        return VariableUses.Classify(this._model, name, CancellationToken.None) == VariableUses.Use.Reads ? values : values | Values.Other;
     }
+
+    /// <summary>
+    /// The graph has the arguments of a call that the compiler leaves out, such as of a `[Conditional]` method, and the holes of a string that its handler can skip, as if they always ran.
+    /// </summary>
+    bool MayBeLeftOut(SyntaxNode node)
+        => node.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax)
+            .Any(ancestor => ancestor is InterpolatedStringExpressionSyntax
+                || (ancestor is InvocationExpressionSyntax call && this._model.GetSymbolInfo(call).Symbol is IMethodSymbol method && ConditionalMethods.IsConditional(method)));
 
     bool IsVariable(IdentifierNameSyntax name)
         => name.Identifier.ValueText == this._variable.Name && SymbolEqualityComparer.Default.Equals(this._model.GetSymbolInfo(name).Symbol, this._variable);

@@ -159,6 +159,11 @@ public static class SplitVariableRefactoring
             return CursorContext.RefuseAt(read, RefusalCodes.ValueMayReachOtherUses, $"`{read}` may have the value of the assignment here, or another one.");
         }
 
+        if (IsReceiverAssignedInCall(model, read, cancellationToken))
+        {
+            return CursorContext.RefuseAt(read, RefusalCodes.ValueMayReachOtherUses, $"The call gets a reference to `{read}`, and sees the value that the same expression assigns to it.");
+        }
+
         if (GivesNameToMember(model, read, cancellationToken))
         {
             return CursorContext.RefuseAt(read, RefusalCodes.NameSpelledByCode, $"A member of an anonymous type or a tuple gets the name `{read}` from the variable.") with { Suggestion = $"Write the name first, as in `new {{ {read} = {read} }}` or `({read}: {read}, ...)`." };
@@ -200,6 +205,28 @@ public static class SplitVariableRefactoring
         var name = type.ToMinimalDisplayString(model, statement.SpanStart, ExtractedCodeText.TypeFormat);
         var meant = model.GetSpeculativeTypeInfo(statement.SpanStart, SyntaxFactory.ParseTypeName(name), SpeculativeBindingOption.BindAsTypeOrNamespace).Type;
         return SymbolEqualityComparer.Default.Equals(meant, type) ? [new TypePiece(name, meant!)] : null;
+    }
+
+    /// <summary>
+    /// A member of a struct gets a reference to the variable, and reads it after the arguments have run, as in `x.CompareTo(x = 5)`.
+    /// </summary>
+    static bool IsReceiverAssignedInCall(SemanticModel model, IdentifierNameSyntax read, CancellationToken cancellationToken)
+    {
+        if (model.GetTypeInfo(read, cancellationToken).Type is { IsReferenceType: true })
+        {
+            return false;
+        }
+
+        ExpressionSyntax used = read;
+        while (used.Parent is ParenthesizedExpressionSyntax or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.SuppressNullableWarningExpression })
+        {
+            used = (ExpressionSyntax)used.Parent;
+        }
+
+        var isReceiver = used.Parent is MemberAccessExpressionSyntax or ElementAccessExpressionSyntax or ConditionalAccessExpressionSyntax;
+        return isReceiver && read.Ancestors().TakeWhile(ancestor => ancestor is not (StatementSyntax or AnonymousFunctionExpressionSyntax)).Last()
+            .DescendantNodes().OfType<IdentifierNameSyntax>()
+            .Any(other => other != read && other.Identifier.ValueText == read.Identifier.ValueText && ReferencesPassed.IsWrittenOrReferenced(other));
     }
 
     /// <summary>True if a member of an anonymous type or of a tuple gets its name from the variable.</summary>
