@@ -216,6 +216,16 @@ public class NameExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // With `BindingFlags.IgnoreCase`, reflection would find the new method by its name in another case.
+    [Fact]
+    [Spec(".NET API System.Type.GetMethod")]
+    public Task NameInStringInOtherCase()
+        => ExtractMethodCase.InDirectory("name/name-in-string-in-other-case")
+            .Named("Scale")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `nameof` is a string constant too, here naming a member of another type.
     [Fact]
     [Spec("C# spec §12.8.23 The nameof operator")]

@@ -74,6 +74,74 @@ public class DynamicRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // With `BindingFlags.IgnoreCase`, reflection finds the old name in another case.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionIgnoresCase()
+        => RenameCase.InDirectory("dynamic/reflection-ignores-case")
+            .RenameTo("Double")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The methods of `Expression` ignore case without being asked.
+    [Fact]
+    [Spec(".NET API System.Linq.Expressions.Expression.Property")]
+    public Task ExpressionTreeLookupIgnoresCase()
+        => RenameCase.InDirectory("dynamic/expression-tree-lookup-ignores-case")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime is given the name of a field, and would find nothing.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.Marshal.OffsetOf")]
+    public Task OffsetOfField()
+        => RenameCase.InDirectory("dynamic/offset-of-field")
+            .RenameTo("Height")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The standard library loads the converter by the name in the attribute.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task TypeNamedInAttribute()
+        => RenameCase.InDirectory("dynamic/type-named-in-attribute")
+            .RenameTo("Converter")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The standard library looks for the member that the attribute names.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task MemberNamedInAttribute()
+        => RenameCase.InDirectory("dynamic/member-named-in-attribute")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The descriptors of the properties are found by name.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task PropertyDescriptor()
+        => RenameCase.InDirectory("dynamic/property-descriptor")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The attribute names a member of the type it is on, not of this one.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task AttributeNamesMemberOfOtherType()
+        => RenameCase.InDirectory("dynamic/attribute-names-member-of-other-type")
+            .RenameTo("Sum")
+            .RunAsync();
+
     // Reflection looks for the name in a type that has nothing to do with the one renamed in.
     [Fact]
     [Spec("C# spec §23.1 General (attributes and reflection)")]

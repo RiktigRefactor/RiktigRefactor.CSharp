@@ -125,7 +125,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 
 - Rename: **Refused** by `DynamicAccess`, which finds `dynamic` calls, accesses and named arguments that use the old or new name.
   `ReflectionLookups` finds calls of the reflection API that are given one of the names as a constant string; a `nameof` of the renamed declaration follows it.
-  Cases: `dynamic/reflection-uses-old-name`, `dynamic/reflection-uses-new-name`.
+  It ignores case where the call does: with `BindingFlags.IgnoreCase` or `ignoreCase`, and in the methods of `Expression`.
+  It also finds the attributes that make the standard library look for a type or member by a string, such as `[TypeConverter("Shop.PriceConverter")]` and `[DefaultProperty("Total")]`, and the indexers of property and event descriptors.
+  Cases: `dynamic/reflection-uses-old-name`, `dynamic/reflection-uses-new-name`, `dynamic/reflection-ignores-case`, `dynamic/expression-tree-lookup-ignores-case`, `dynamic/offset-of-field`, `dynamic/type-named-in-attribute`, `dynamic/member-named-in-attribute`, `dynamic/property-descriptor`.
   Cases: `dynamic/member-accessed-by-name`, `dynamic/named-argument-of-dynamic-receiver`, `dynamic/overload-chosen-by-dynamic-argument`, `dynamic/overload-added-to-unqualified-call`.
 - Extract Non-capturing Lambda / IIFE: **Refused** by `MovableOperations`, which has no dynamic operation, and by the check for constants, which run-time binding treats specially.
   Cases: `refuse/dynamic-operation`, `refuse/constant-argument-of-dynamic-call`.
@@ -158,11 +160,12 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `interop/unsafe-accessor`, `interop/dllimport-implicit-entry-point`, `caller-info/caller-argument-expression-parameter-name`, `interop/dllimport-entry-point-nameof`, `interop/dllimport-entry-point-constant`, `interop/dllimport-library-nameof`, `interop/conditional-nameof`, `caller-info/caller-argument-expression-other-nameof`, `interop/unsafe-accessor-type-names-namespace`, `interop/unsafe-accessor-property`, `interop/unsafe-accessor-event`, `interop/marshal-type-names-type`, `interop/dllimport-partial-method`, `interop/dllimport-property-accessor`.
 - Extract Non-capturing Lambda / IIFE: **Cannot arise** because no declaration changes its name or its container.
 - Extract Method: **Refused** when an `[UnsafeAccessor]` method names the new name, by its attribute or by its own name, and when any string constant in the workspace, generated code included, equals it, a literal, a `nameof` or constant strings joined together, because the runtime or reflection that looks a method up by it would find the new method.
+  So is a call of the reflection API that is given the name in another case and may ignore case, as `ReflectionLookups` finds.
   Names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `name/unsafe-accessor-names-the-name`, `name/unsafe-accessor-named-like-the-name`, `name/name-in-string`.
+  Cases: `name/unsafe-accessor-names-the-name`, `name/unsafe-accessor-named-like-the-name`, `name/name-in-string`, `name/name-in-string-in-other-case`.
 - Move Static Member: **Refused** when an attribute that the workspace declares, or that the compiler or the runtime acts on, is given the member's `nameof` (a framework's attribute is a limitation, with a warning), when an `[UnsafeAccessor]` names the member, and when a call of the reflection API is given its name as a constant string, as `ReflectionLookups` finds.
   Any other string equal to the member's name gets a warning (`MoveStaticMemberWarningTests.WarnsWhenAStringEqualsTheMembersName`), and names computed at run time are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access).
-  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`, `refuse/name-in-reflection`.
+  Cases: `refuse/name-in-attribute`, `refuse/unsafe-accessor`, `refuse/name-in-reflection`, `refuse/name-in-reflection-in-other-case`, `refuse/name-in-attribute-of-library`.
 - Split And-Condition: **Cannot arise** because no declaration changes its name or its container.
 - Join Nested Ifs: **Cannot arise** because no declaration changes its name or its container.
 - Chain Exclusive Ifs: **Cannot arise** because no declaration changes its name or its container.
