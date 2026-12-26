@@ -37,7 +37,7 @@ public class McpServerTests : IDisposable
         var response = await client.RequestAsync("tools/list", []);
 
         var tools = response.GetProperty("result").GetProperty("tools").EnumerateArray().ToDictionary(tool => tool.GetProperty("name").GetString()!);
-        string[] expected = [.. RefactoringCatalog.All.Select(definition => definition.ToolName), "batch", "explain_refusal", "list_refactorings"];
+        string[] expected = [.. RefactoringCatalog.All.Select(definition => definition.ToolName), "explain_refusal", "list_refactorings"];
         Assert.Equal(expected, tools.Keys);
         var unroll = tools["unroll_loop"];
         Assert.Contains("may run part of the workspace's MSBuild build", unroll.GetProperty("description").GetString(), StringComparison.Ordinal);
@@ -98,7 +98,6 @@ public class McpServerTests : IDisposable
     [Fact]
     public async Task ABatchAppliesItsActionsTogether()
     {
-        await using var client = await McpClient.StartAsync();
         static JsonObject Rename(string pattern, string newName) => new()
         {
             ["refactoring"] = "rename",
@@ -112,11 +111,22 @@ public class McpServerTests : IDisposable
             ["apply"] = true,
         };
 
-        var applied = await client.CallAsync("batch", arguments);
+        var applied = await McpTools.RunBatchAsync(JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(arguments)!, TestContext.Current.CancellationToken);
 
-        Assert.False(applied.GetProperty("isError").GetBoolean());
+        Assert.False(applied.IsError);
         Assert.Contains("count += Sum(2);\n        count += Total(3);", this._project.ReadProgram().ReplaceLineEndings("\n"));
-        Assert.StartsWith(". r 2 refactorings: Rename", applied.GetProperty("structuredContent").GetProperty("commit").GetProperty("subject").GetString());
+        Assert.StartsWith(". r 2 refactorings: Rename", JsonSerializer.SerializeToElement(applied.StructuredContent).GetProperty("commit").GetProperty("subject").GetString());
+    }
+
+    [Fact]
+    public async Task BatchIsSwitchedOff()
+    {
+        await using var client = await McpClient.StartAsync();
+
+        var refused = await client.CallAsync("batch", new JsonObject { ["workspace"] = this._project.Workspace, ["actions"] = new JsonArray(), ["apply"] = true });
+
+        Assert.True(refused.GetProperty("isError").GetBoolean());
+        Assert.Equal(BatchSwitch.OffMessage, refused.GetProperty("content")[0].GetProperty("text").GetString());
     }
 
     [Fact]

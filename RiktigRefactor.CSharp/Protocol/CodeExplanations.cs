@@ -138,7 +138,7 @@ public static class CodeExplanations
         Explain(WarningCodes.DynamicAccess, "A dynamic or reflective use of the name was not updated, as `allowDynamicAccess` allowed, so behavior can change there.", ["Update the use by hand, and run the tests."]),
         Explain(WarningCodes.NameTextChanged, "A string that the compiler makes of the name, with `nameof` or caller information, is another one now, as `allowNameTextChanges` allowed.", ["Tell the user; check that the string is not data that other code, a file or a database has under the old name."]),
         Explain(WarningCodes.CommitFailed, "The change is applied, but git did not commit it.", ["Fix what git reports, and commit the edited files yourself."]),
-    }.ToDictionary(explanation => explanation.Code, StringComparer.Ordinal);
+    }.Where(explanation => BatchSwitch.IsOn || !BatchSwitch.CodesOfBatch.Contains(explanation.Code)).ToDictionary(explanation => explanation.Code, StringComparer.Ordinal);
 
     /// <summary>Gets every code that has an explanation, in alphabetical order.</summary>
     public static IReadOnlyList<string> Codes { get; } = [.. ByCode.Keys.Order(StringComparer.Ordinal)];

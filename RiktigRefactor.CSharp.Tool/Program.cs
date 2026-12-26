@@ -1,4 +1,5 @@
 ﻿using System.CommandLine;
+using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tool;
 using RiktigRefactor.CSharp.Tool.Batches;
 
@@ -62,34 +63,42 @@ requestCommand.SetAction((parseResult, cancellationToken) => RequestCommand.RunA
     cancellationToken));
 rootCommand.Subcommands.Insert(4, requestCommand);
 
-var batchArgument = new Argument<string>("file") { Description = "The file with one JSON request per line, or - to read it from standard input." };
-var batchWorkspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to load. By default the same as for a refactoring." };
-var bestEffortOption = new Option<bool>("--best-effort") { Description = "Apply the actions that succeed without conflict, instead of none, when some are refused." };
-var batchExperimentalOption = new Option<bool>(ExperimentalOption.Name) { Description = "Allow every action to be an experimental refactoring, which may change behavior of your program." };
-var batchCommand = new Command(BatchCommand.Name, "Run several refactoring requests together, whose locations all refer to the files as they are before. Exits 0 when all succeed, 1 when any is refused, 2 on error.") { batchArgument, batchWorkspaceOption, bestEffortOption, batchExperimentalOption };
-resultOptions.AddTo(batchCommand);
-batchCommand.SetAction((parseResult, cancellationToken) => BatchCommand.RunAsync(
-    new BatchArguments(
-        parseResult.GetValue(batchWorkspaceOption),
-        parseResult.GetRequiredValue(batchArgument),
-        parseResult.GetValue(bestEffortOption),
-        parseResult.GetValue(batchExperimentalOption),
-        parseResult.GetValue(resultOptions.Apply),
-        parseResult.GetValue(jsonOption),
-        resultOptions.CommitRequestOf(parseResult)),
-    Console.Out,
-    Console.Error,
-    cancellationToken));
-rootCommand.Subcommands.Insert(5, batchCommand);
-
 var codeArgument = new Argument<string>("code") { Description = "The code of a refusal or a warning, such as name-collision." };
 var explainRefusalCommand = new Command(ExplainRefusalCommand.Name, "Say what a refusal or warning code means, and what to do about it. Exits 0, or 2 for a code that the tool does not have.") { codeArgument, jsonOption };
 explainRefusalCommand.SetAction(parseResult => ExplainRefusalCommand.RunAsync(parseResult.GetRequiredValue(codeArgument), parseResult.GetValue(jsonOption), Console.Out, Console.Error));
-rootCommand.Subcommands.Insert(6, explainRefusalCommand);
+rootCommand.Subcommands.Insert(5, explainRefusalCommand);
 
 var mcpCommand = new Command(McpCommand.Name, "Run an MCP server on standard input and output, until the input ends.");
 mcpCommand.SetAction((_, cancellationToken) => McpCommand.RunAsync(cancellationToken));
-rootCommand.Subcommands.Insert(7, mcpCommand);
+rootCommand.Subcommands.Insert(6, mcpCommand);
+
+if (BatchSwitch.IsOn)
+{
+    var batchArgument = new Argument<string>("file") { Description = "The file with one JSON request per line, or - to read it from standard input." };
+    var batchWorkspaceOption = new Option<string?>("--workspace") { Description = "The .sln, .slnx or .csproj to load. By default the same as for a refactoring." };
+    var bestEffortOption = new Option<bool>("--best-effort") { Description = "Apply the actions that succeed without conflict, instead of none, when some are refused." };
+    var batchExperimentalOption = new Option<bool>(ExperimentalOption.Name) { Description = "Allow every action to be an experimental refactoring, which may change behavior of your program." };
+    var batchCommand = new Command(BatchCommand.Name, "Run several refactoring requests together, whose locations all refer to the files as they are before. Exits 0 when all succeed, 1 when any is refused, 2 on error.") { batchArgument, batchWorkspaceOption, bestEffortOption, batchExperimentalOption };
+    resultOptions.AddTo(batchCommand);
+    batchCommand.SetAction((parseResult, cancellationToken) => BatchCommand.RunAsync(
+        new BatchArguments(
+            parseResult.GetValue(batchWorkspaceOption),
+            parseResult.GetRequiredValue(batchArgument),
+            parseResult.GetValue(bestEffortOption),
+            parseResult.GetValue(batchExperimentalOption),
+            parseResult.GetValue(resultOptions.Apply),
+            parseResult.GetValue(jsonOption),
+            resultOptions.CommitRequestOf(parseResult)),
+        Console.Out,
+        Console.Error,
+        cancellationToken));
+    rootCommand.Subcommands.Insert(5, batchCommand);
+}
+else if (args is [BatchCommand.Name, ..])
+{
+    await Console.Error.WriteLineAsync(BatchSwitch.OffMessage);
+    return RefactoringCommand.ExitError;
+}
 
 var parseResult = rootCommand.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null }); // A name such as `@class` is not a response file.
 MisspelledFlags.SuggestLongerNames(parseResult, Console.Error);

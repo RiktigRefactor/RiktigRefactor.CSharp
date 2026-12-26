@@ -6,7 +6,6 @@
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
   1. **Inline Function: what the caller has already (M).** Let the inlined code assign a variable of the caller, as in Python, when the call's statement assigns it or nothing reads it again; also two calls in one block, and a method that returns nothing.
-  1. **Batch: speed, and `--commit` (M).** Each action runs twice, alone and after the others; the runs alone could run at the same time, and one that shares no file or symbol with the others need not run again. The specification plans one commit for a batch. A rename and an option that has the same name conflict even when they mean different things, such as parameters of two methods; finding what the name means would allow them.
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
 
