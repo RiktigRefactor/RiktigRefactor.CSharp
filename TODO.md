@@ -16,7 +16,6 @@
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
-  It also refuses in most test projects, because the build files of xunit 2 import `$(_Xunit_ImportPropsFile)`, which nothing defines.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
