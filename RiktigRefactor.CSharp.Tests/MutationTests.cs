@@ -22,7 +22,7 @@ public partial class MutationTests(ITestOutputHelper output)
     static readonly string? Selected = Environment.GetEnvironmentVariable("RIKTIG_MUTATIONS");
 
     /// <summary>Tests that take long, or that are not about what is refused.</summary>
-    static readonly string[] KindsOfTestsLeftOut = ["CommandTests", "CommitTests", "CoverageTests", "FuzzTests", "CorpusTests", "EveryPlaceTests", "MutationTests", "AdversarialPassTests", "NpmLauncherTests", "NpmNewerVersionTests", "HazardAnswersTests", "HelpOutputTests"];
+    static readonly string[] KindsOfTestsLeftOut = ["CommandTests", "CommitTests", "CoverageTests", "FuzzTests", "CorpusTests", "EveryPlaceTests", "MutationTests", "AdversarialPassTests", "NpmLauncherTests", "NpmNewerVersionTests", "HazardAnswersTests", "HelpOutputTests", "CodeExplanationsTests"];
 
     /// <summary>Tests of what several refactorings share, which their own test classes leave to these.</summary>
     static readonly string[] TestsOfSeveralRefactorings = ["EditedFiles", "ConditionalSourceFiles", "SharedFile", "OtherConfigurations"];
