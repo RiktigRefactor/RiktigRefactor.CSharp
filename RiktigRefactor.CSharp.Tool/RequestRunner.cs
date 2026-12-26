@@ -32,7 +32,7 @@ public static class RequestRunner
             cancellationToken).ConfigureAwait(false);
     }
 
-    static void CheckOptions(RefactoringDefinition definition, IReadOnlyDictionary<string, object> options)
+    public static void CheckOptions(RefactoringDefinition definition, IReadOnlyDictionary<string, object> options)
     {
         if (options.Keys.FirstOrDefault(name => definition.AllOptions.All(option => option.Name != name)) is { } unknown)
         {
@@ -40,7 +40,7 @@ public static class RequestRunner
         }
     }
 
-    static void CheckRequiredOptions(IEnumerable<RefactoringOption> expected, IReadOnlyDictionary<string, object> options)
+    public static void CheckRequiredOptions(IEnumerable<RefactoringOption> expected, IReadOnlyDictionary<string, object> options)
     {
         if (expected.FirstOrDefault(option => option.IsRequired && !options.ContainsKey(option.Name)) is { } missing)
         {
@@ -49,7 +49,9 @@ public static class RequestRunner
         }
     }
 
-    static async Task<Prepared> PrepareAsync(Solution solution, RefactoringDefinition definition, RefactoringRequest request, CancellationToken cancellationToken)
+    /// <summary>Checks the options of a request, and finds its locations in <paramref name="solution"/>.</summary>
+    /// <exception cref="ArgumentException">The request is a mistake.</exception>
+    public static async Task<Prepared> PrepareAsync(Solution solution, RefactoringDefinition definition, RefactoringRequest request, CancellationToken cancellationToken)
     {
         var file = request.Location.File is { } given ? Path.GetFullPath(given, request.FileBaseDirectory) : null;
         if (!request.ReadsMarkers || await MarkedSolution.ReadAsync(solution, file, cancellationToken).ConfigureAwait(false) is not { } marked)
@@ -112,8 +114,8 @@ public static class RequestRunner
             trailerOptions[option.Name] = value is RequestedLocation ? written[0] : written;
         }
 
-        var prepared = definition.Prepare(new ResolvedRequest(request.Workspace, location!, request.Options, further));
-        return new Prepared(document, prepared, null) { TrailerOptions = trailerOptions, Marked = marked };
+        var resolvedRequest = new ResolvedRequest(request.Workspace, location!, request.Options, further);
+        return new Prepared(document, definition.Prepare(resolvedRequest), null) { Resolved = resolvedRequest, TrailerOptions = trailerOptions, Marked = marked };
     }
 
     static string RelativeTo(string workspaceRoot, Document document)

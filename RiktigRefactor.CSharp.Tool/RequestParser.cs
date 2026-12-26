@@ -13,10 +13,7 @@ public static class RequestParser
         try
         {
             using var document = JsonDocument.Parse(json);
-            var members = Members(document.RootElement, "The request", "refactoring", "workspace", "location", "options");
-            var name = Text(Required(members, "refactoring", "The request"), "refactoring");
-            var definition = RefactoringCatalog.Find(name) ?? throw new ArgumentException($"There is no refactoring `{name}`.");
-            return Parse(definition, members);
+            return Parse(document.RootElement);
         }
         catch (JsonException exception)
         {
@@ -24,11 +21,21 @@ public static class RequestParser
         }
     }
 
+    /// <param name="defaultWorkspace">The workspace of a request that has none, or null if it must have one.</param>
+    /// <exception cref="ArgumentException">The request is a mistake.</exception>
+    public static RefactoringRequest Parse(JsonElement request, string? defaultWorkspace = null)
+    {
+        var members = Members(request, "The request", "refactoring", "workspace", "location", "options");
+        var name = Text(Required(members, "refactoring", "The request"), "refactoring");
+        var definition = RefactoringCatalog.Find(name) ?? throw new ArgumentException($"There is no refactoring `{name}`.");
+        return Parse(definition, members, defaultWorkspace);
+    }
+
     /// <summary>Reads the members of a request for <paramref name="definition"/>.</summary>
     /// <exception cref="ArgumentException">The request is a mistake.</exception>
-    public static RefactoringRequest Parse(RefactoringDefinition definition, IReadOnlyDictionary<string, JsonElement> members)
+    public static RefactoringRequest Parse(RefactoringDefinition definition, IReadOnlyDictionary<string, JsonElement> members, string? defaultWorkspace = null)
     {
-        var workspace = Path.GetFullPath(Text(Required(members, "workspace", "The request"), "workspace"));
+        var workspace = Path.GetFullPath(defaultWorkspace is not null && !members.ContainsKey("workspace") ? defaultWorkspace : Text(Required(members, "workspace", "The request"), "workspace"));
         var location = Location(Required(members, "location", "The request"), "location");
         var options = new Dictionary<string, object>(StringComparer.Ordinal);
         if (members.TryGetValue("options", out var given))

@@ -44,6 +44,27 @@ public static class McpSchemas
         return ToElement(ObjectSchema(properties, required));
     }
 
+    /// <summary>The options of an action are those of its refactoring, whose own tool lists them.</summary>
+    public static JsonElement ForBatch()
+    {
+        var action = ObjectSchema(
+            new JsonObject
+            {
+                ["refactoring"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray([.. RefactoringCatalog.All.Select(definition => (JsonNode)definition.Name)]), ["description"] = "The refactoring." },
+                ["location"] = Location("The cursor or range of the refactoring, as in its own tool.", "file", "selectionPattern"),
+                ["options"] = new JsonObject { ["type"] = "object", ["description"] = "The options of the refactoring, as in its own tool." },
+            },
+            ["refactoring", "location"]);
+        var properties = new JsonObject
+        {
+            ["workspace"] = Text("The absolute path of the .sln, .slnx or .csproj."),
+            ["actions"] = List(action, "The refactorings, in any order. When two conflict, the later one is refused."),
+            ["bestEffort"] = Boolean("Apply the actions that succeed without conflict, even if others are refused. By default false."),
+            ["apply"] = Boolean("Write the changes to disk. By default false: nothing is written."),
+        };
+        return ToElement(ObjectSchema(properties, ["workspace", "actions"]));
+    }
+
     public static JsonElement ForExplainRefusal()
         => ToElement(ObjectSchema(new JsonObject { ["code"] = Text("The code of a refusal or a warning, from a result.") }, ["code"]));
 

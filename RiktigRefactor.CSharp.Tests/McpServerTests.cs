@@ -37,7 +37,7 @@ public class McpServerTests : IDisposable
         var response = await client.RequestAsync("tools/list", []);
 
         var tools = response.GetProperty("result").GetProperty("tools").EnumerateArray().ToDictionary(tool => tool.GetProperty("name").GetString()!);
-        string[] expected = [.. RefactoringCatalog.All.Select(definition => definition.ToolName), "explain_refusal", "list_refactorings"];
+        string[] expected = [.. RefactoringCatalog.All.Select(definition => definition.ToolName), "batch", "explain_refusal", "list_refactorings"];
         Assert.Equal(expected, tools.Keys);
         var unroll = tools["unroll_loop"];
         Assert.Contains("may run part of the workspace's MSBuild build", unroll.GetProperty("description").GetString(), StringComparison.Ordinal);
@@ -93,6 +93,30 @@ public class McpServerTests : IDisposable
         Assert.True(refused.GetProperty("isError").GetBoolean());
         Assert.Equal(RefusalCodes.ExperimentalRefactoring, Code(refused));
         Assert.Equal(SampleProject.Program, this._project.ReadProgram());
+    }
+
+    [Fact]
+    public async Task ABatchAppliesItsActionsTogether()
+    {
+        await using var client = await McpClient.StartAsync();
+        static JsonObject Rename(string pattern, string newName) => new()
+        {
+            ["refactoring"] = "rename",
+            ["location"] = new JsonObject { ["file"] = "Program.cs", ["selectionPattern"] = pattern },
+            ["options"] = new JsonObject { ["newName"] = newName },
+        };
+        var arguments = new JsonObject
+        {
+            ["workspace"] = this._project.Workspace,
+            ["actions"] = new JsonArray(Rename(@"int (Sum)\(", "Total"), Rename(@"int (Total)\(", "Sum")),
+            ["apply"] = true,
+        };
+
+        var applied = await client.CallAsync("batch", arguments);
+
+        Assert.False(applied.GetProperty("isError").GetBoolean());
+        Assert.Contains("count += Sum(2);\n        count += Total(3);", this._project.ReadProgram().ReplaceLineEndings("\n"));
+        Assert.StartsWith(". r 2 refactorings: Rename", applied.GetProperty("structuredContent").GetProperty("commit").GetProperty("subject").GetString());
     }
 
     [Fact]

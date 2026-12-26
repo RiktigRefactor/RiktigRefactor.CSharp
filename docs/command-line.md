@@ -34,7 +34,7 @@ When there are several, or the current directory has a solution filter (`.slnf`)
   It also refuses with `uncommitted-changes` when another source or build file of the workspace has such changes or is deleted, because the change was checked with them and the commit would not have them.
   Build files, such as `Directory.Build.props`, `.editorconfig` and `.resx` files, count anywhere in the repository; ignored files, and other files such as documents, do not.
   If the change is applied but git does not commit it, such as when a hook fails, the edits stay and the result has a `commit-failed` warning holding git's output; the exit code is then 3.
-  `batch` does not exist yet, so `commit-unsupported-for-batch` is not used.
+  [`batch`](#batch) refuses it with `commit-unsupported-for-batch`.
 - `--experimental` is needed to run any refactoring other than `rename`, `extract-iife`, `extract-method` and `move-static-member`.
   The others are experimental: they have tests, but have not been shown to keep behavior in every case they accept.
   Without the option they are refused with `experimental-refactoring`.
@@ -56,6 +56,27 @@ It is never a reason to refuse.
 Code outside can use what is `public`, or `protected` in a type that is not sealed, and what is `internal` in an assembly with `[InternalsVisibleTo]`.
 
 A comment that a change has no place for is no reason to refuse: the change drops it, and reports a `comment-lost` warning with where it was.
+
+## Batch
+
+`riktig-cs batch --workspace App.sln actions.jsonl` runs several refactorings together, and loads the workspace only once.
+The file, or standard input for `-`, has one [request](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/request-and-result-protocol.md#request) on each line, which can leave out `workspace`:
+
+```json
+{ "refactoring": "rename", "location": { "file": "src/Order.cs", "selectionPattern": "decimal (Totl)\\(" }, "options": { "newName": "Total" } }
+{ "refactoring": "extract-method", "location": { "file": "src/Order.cs", "selectionPattern": "= (price \\* rate);" }, "options": { "newName": "Tax" } }
+```
+
+- Every location refers to the files as they are before the batch, whatever the other actions change.
+- If an action is refused, or conflicts with another, nothing is applied; `--best-effort` applies the others.
+- When two actions conflict, the later one is refused, with `batch-edits-overlap` or `batch-semantic-conflict`, and `conflictsWith` has the lines of the others.
+- Each action runs alone first, and then on the result of the ones before it with all its checks, so a batch of many actions compiles the workspace twice for each.
+  The renames come first, so the other actions use the new names, and names can be swapped (`a` to `b` with `b` to `a`).
+- `--apply`, `--json` and `--commit-message` work as for one refactoring; the message has a `Refactor:` trailer for each action.
+  `--experimental` gives every action the option `experimental`.
+- The exit code is 1 when any action is refused, also when `--best-effort` applied the others.
+
+## Reporting a problem
 
 `riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file, and exits 0.
 It never sends anything itself.

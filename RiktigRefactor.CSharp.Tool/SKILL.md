@@ -113,6 +113,10 @@ The other locations have `--keep-selection-pattern` and `--also-selection-patter
 A file in a request is relative to the workspace's directory.
 An experimental refactoring needs `"experimental": true` in `options`.
 
+`riktig-cs batch --workspace App.sln FILE` runs several requests together, one on each line, and loads the workspace once.
+Every location refers to the files as they are before the batch, and `workspace` can be left out.
+If one is refused, nothing is applied, unless you give `--best-effort`.
+
 ## Results
 
 By default the command prints a diff and writes nothing; `--apply` writes the files, and `--json` prints the result as JSON.

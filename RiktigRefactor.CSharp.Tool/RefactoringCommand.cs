@@ -15,7 +15,7 @@ public static class RefactoringCommand
     /// <summary>The change is applied, but <c>--commit</c> could not commit it.</summary>
     public const int ExitCommitFailed = 3;
 
-    static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
