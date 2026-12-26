@@ -1,0 +1,925 @@
+﻿author-split-alias a: refused, ref-or-pointer-across-boundary
+author-split-alias b: refused, variable-may-change
+author-split-alias c: refused, variable-may-change
+author-split-alias d: refused, variable-may-change
+author-split-alias e: accepted
+author-split-alias f: refused, ref-or-pointer-across-boundary
+author-split-alias g: refused, variable-may-change
+author-split-alias h: accepted
+author-split-alias i: refused, ref-or-pointer-across-boundary
+author-split-alias j: accepted
+author-split-alias k: refused, variable-may-change
+author-split-alias l: refused, variable-may-change
+author-split-alias m: refused, variable-may-change
+author-split-alias n: refused, variable-may-change
+author-split-alias o: accepted
+author-split-basic a: accepted
+author-split-basic b: accepted
+author-split-basic c: accepted
+author-split-callerarg a: refused, name-spelled-by-code
+author-split-capture a: refused, captured-variable
+author-split-capture b: refused, captured-variable
+author-split-capture c: refused, captured-variable
+author-split-coalesce a: accepted
+author-split-coalesce b: accepted
+author-split-coalesce c: accepted
+author-split-coalesce d: accepted
+author-split-coalesce e: accepted
+author-split-coalesce z: refused, no-symbol
+author-split-collision1 a: refused, would-introduce-errors
+author-split-collision2 a: refused, binding-would-change
+author-split-collision3 a: refused, would-introduce-errors
+author-split-collision4 a: accepted
+author-split-collision5 a: refused, would-introduce-errors
+author-split-collision6 a: refused, would-introduce-errors
+author-split-exceptions a: refused, value-may-reach-other-uses
+author-split-exceptions b: refused, value-may-reach-other-uses
+author-split-exceptions c: refused, value-may-reach-other-uses
+author-split-exceptions d: accepted
+author-split-exceptions e: refused, value-may-reach-other-uses
+author-split-exceptions f: refused, value-may-reach-other-uses
+author-split-exceptions g: accepted
+author-split-exceptions h: refused, value-may-reach-other-uses
+author-split-exceptions i: refused, value-may-reach-other-uses
+author-split-exceptions j: refused, value-may-reach-other-uses
+author-split-exceptions k: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a10: accepted
+author-split-fuzz-0000 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0000 a9: accepted
+author-split-fuzz-0001 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a14: accepted
+author-split-fuzz-0001 a15: accepted
+author-split-fuzz-0001 a16: accepted
+author-split-fuzz-0001 a17: accepted
+author-split-fuzz-0001 a18: accepted
+author-split-fuzz-0001 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a4: accepted
+author-split-fuzz-0001 a5: accepted
+author-split-fuzz-0001 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0001 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a11: accepted
+author-split-fuzz-0002 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a15: accepted
+author-split-fuzz-0002 a16: accepted
+author-split-fuzz-0002 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a19: accepted
+author-split-fuzz-0002 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a20: accepted
+author-split-fuzz-0002 a21: accepted
+author-split-fuzz-0002 a2: refused, variable-may-change
+author-split-fuzz-0002 a4: accepted
+author-split-fuzz-0002 a5: accepted
+author-split-fuzz-0002 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0002 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a11: refused, variable-may-change
+author-split-fuzz-0003 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a2: accepted
+author-split-fuzz-0003 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a5: accepted
+author-split-fuzz-0003 a6: accepted
+author-split-fuzz-0003 a7: accepted
+author-split-fuzz-0003 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0003 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a12: accepted
+author-split-fuzz-0004 a13: accepted
+author-split-fuzz-0004 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a16: accepted
+author-split-fuzz-0004 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a1: accepted
+author-split-fuzz-0004 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a23: accepted
+author-split-fuzz-0004 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a25: accepted
+author-split-fuzz-0004 a26: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a2: accepted
+author-split-fuzz-0004 a4: accepted
+author-split-fuzz-0004 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a7: accepted
+author-split-fuzz-0004 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0004 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a10: accepted
+author-split-fuzz-0005 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a2: accepted
+author-split-fuzz-0005 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0005 a7: accepted
+author-split-fuzz-0005 a8: accepted
+author-split-fuzz-0006 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a13: accepted
+author-split-fuzz-0006 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a15: accepted
+author-split-fuzz-0006 a1: accepted
+author-split-fuzz-0006 a2: refused, variable-may-change
+author-split-fuzz-0006 a3: accepted
+author-split-fuzz-0006 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0006 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a10: accepted
+author-split-fuzz-0007 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a12: accepted
+author-split-fuzz-0007 a13: accepted
+author-split-fuzz-0007 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a2: accepted
+author-split-fuzz-0007 a3: accepted
+author-split-fuzz-0007 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0007 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0008 a1: accepted
+author-split-fuzz-0008 a2: accepted
+author-split-fuzz-0008 a3: accepted
+author-split-fuzz-0008 a4: accepted
+author-split-fuzz-0009 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a12: refused, variable-may-change
+author-split-fuzz-0009 a13: refused, variable-may-change
+author-split-fuzz-0009 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a19: refused, variable-may-change
+author-split-fuzz-0009 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a21: refused, variable-may-change
+author-split-fuzz-0009 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0009 a7: accepted
+author-split-fuzz-0009 a8: accepted
+author-split-fuzz-0009 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a16: accepted
+author-split-fuzz-0010 a17: accepted
+author-split-fuzz-0010 a18: accepted
+author-split-fuzz-0010 a19: accepted
+author-split-fuzz-0010 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a2: refused, variable-may-change
+author-split-fuzz-0010 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0010 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0011 a1: accepted
+author-split-fuzz-0011 a2: accepted
+author-split-fuzz-0011 a3: accepted
+author-split-fuzz-0011 a4: refused, variable-may-change
+author-split-fuzz-0012 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0012 a4: accepted
+author-split-fuzz-0012 a5: accepted
+author-split-fuzz-0012 a6: accepted
+author-split-fuzz-0013 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a13: refused, variable-may-change
+author-split-fuzz-0013 a14: accepted
+author-split-fuzz-0013 a15: refused, variable-may-change
+author-split-fuzz-0013 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a17: refused, variable-may-change
+author-split-fuzz-0013 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a1: accepted
+author-split-fuzz-0013 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a4: accepted
+author-split-fuzz-0013 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0013 a8: refused, variable-may-change
+author-split-fuzz-0013 a9: accepted
+author-split-fuzz-0014 a1: accepted
+author-split-fuzz-0014 a2: accepted
+author-split-fuzz-0015 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0015 a11: accepted
+author-split-fuzz-0015 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0015 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0015 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0015 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0015 a8: accepted
+author-split-fuzz-0015 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a15: accepted
+author-split-fuzz-0016 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a23: accepted
+author-split-fuzz-0016 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a27: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a28: accepted
+author-split-fuzz-0016 a29: accepted
+author-split-fuzz-0016 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a4: refused, variable-may-change
+author-split-fuzz-0016 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0016 a9: accepted
+author-split-fuzz-0017 a1: accepted
+author-split-fuzz-0018 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a13: accepted
+author-split-fuzz-0018 a14: accepted
+author-split-fuzz-0018 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a1: accepted
+author-split-fuzz-0018 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a24: refused, variable-may-change
+author-split-fuzz-0018 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a3: accepted
+author-split-fuzz-0018 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0018 a6: refused, variable-may-change
+author-split-fuzz-0018 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a12: accepted
+author-split-fuzz-0019 a13: accepted
+author-split-fuzz-0019 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a26: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a27: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a28: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a29: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a31: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a32: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0019 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a11: accepted
+author-split-fuzz-0020 a12: accepted
+author-split-fuzz-0020 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a6: refused, variable-may-change
+author-split-fuzz-0020 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0020 a8: accepted
+author-split-fuzz-0020 a9: accepted
+author-split-fuzz-0021 a1: accepted
+author-split-fuzz-0021 a2: accepted
+author-split-fuzz-0021 a3: accepted
+author-split-fuzz-0021 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0021 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0021 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0021 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0021 a8: accepted
+author-split-fuzz-0021 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0022 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0022 a2: accepted
+author-split-fuzz-0022 a3: accepted
+author-split-fuzz-0022 a4: refused, variable-may-change
+author-split-fuzz-0022 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0022 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0023 a1: accepted
+author-split-fuzz-0023 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0023 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0024 a1: accepted
+author-split-fuzz-0024 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0024 a3: accepted
+author-split-fuzz-0024 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a17: accepted
+author-split-fuzz-0025 a18: accepted
+author-split-fuzz-0025 a19: accepted
+author-split-fuzz-0025 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a20: accepted
+author-split-fuzz-0025 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a5: accepted
+author-split-fuzz-0025 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0025 a8: refused, variable-may-change
+author-split-fuzz-0025 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a15: refused, variable-may-change
+author-split-fuzz-0026 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a18: accepted
+author-split-fuzz-0026 a19: refused, variable-may-change
+author-split-fuzz-0026 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a20: accepted
+author-split-fuzz-0026 a21: accepted
+author-split-fuzz-0026 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0026 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a11: refused, variable-may-change
+author-split-fuzz-0027 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a1: accepted
+author-split-fuzz-0027 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0027 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a10: accepted
+author-split-fuzz-0028 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a12: accepted
+author-split-fuzz-0028 a13: accepted
+author-split-fuzz-0028 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a17: accepted
+author-split-fuzz-0028 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a1: accepted
+author-split-fuzz-0028 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a22: accepted
+author-split-fuzz-0028 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a26: accepted
+author-split-fuzz-0028 a27: accepted
+author-split-fuzz-0028 a2: accepted
+author-split-fuzz-0028 a4: accepted
+author-split-fuzz-0028 a5: accepted
+author-split-fuzz-0028 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0028 a9: accepted
+author-split-fuzz-0029 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0029 a2: accepted
+author-split-fuzz-0029 a3: accepted
+author-split-fuzz-0029 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0029 a5: accepted
+author-split-fuzz-0030 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a14: accepted
+author-split-fuzz-0030 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a16: accepted
+author-split-fuzz-0030 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a1: accepted
+author-split-fuzz-0030 a20: accepted
+author-split-fuzz-0030 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a5: accepted
+author-split-fuzz-0030 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0030 a7: accepted
+author-split-fuzz-0030 a8: accepted
+author-split-fuzz-0030 a9: accepted
+author-split-fuzz-0031 a10: accepted
+author-split-fuzz-0031 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a1: accepted
+author-split-fuzz-0031 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a4: accepted
+author-split-fuzz-0031 a5: accepted
+author-split-fuzz-0031 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0031 a9: accepted
+author-split-fuzz-0032 a1: accepted
+author-split-fuzz-0032 a2: accepted
+author-split-fuzz-0032 a3: refused, variable-may-change
+author-split-fuzz-0032 a4: accepted
+author-split-fuzz-0032 a5: accepted
+author-split-fuzz-0033 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a19: refused, variable-may-change
+author-split-fuzz-0033 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a26: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a28: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a29: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a2: accepted
+author-split-fuzz-0033 a30: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a31: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a32: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a33: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a34: accepted
+author-split-fuzz-0033 a35: accepted
+author-split-fuzz-0033 a36: accepted
+author-split-fuzz-0033 a37: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a38: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a39: accepted
+author-split-fuzz-0033 a3: accepted
+author-split-fuzz-0033 a40: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a41: accepted
+author-split-fuzz-0033 a42: accepted
+author-split-fuzz-0033 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0033 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a13: accepted
+author-split-fuzz-0034 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a17: accepted
+author-split-fuzz-0034 a18: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a1: refused, variable-may-change
+author-split-fuzz-0034 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a21: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a24: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a26: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a27: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a28: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a29: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a30: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a32: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a33: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a34: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a35: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a36: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a37: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a38: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a39: refused, variable-may-change
+author-split-fuzz-0034 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a40: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a42: accepted
+author-split-fuzz-0034 a43: accepted
+author-split-fuzz-0034 a44: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a45: accepted
+author-split-fuzz-0034 a46: accepted
+author-split-fuzz-0034 a47: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a48: accepted
+author-split-fuzz-0034 a49: accepted
+author-split-fuzz-0034 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a50: accepted
+author-split-fuzz-0034 a51: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a52: accepted
+author-split-fuzz-0034 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0034 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a12: accepted
+author-split-fuzz-0035 a1: accepted
+author-split-fuzz-0035 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a4: accepted
+author-split-fuzz-0035 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a6: accepted
+author-split-fuzz-0035 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0035 a8: accepted
+author-split-fuzz-0035 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a11: accepted
+author-split-fuzz-0036 a12: accepted
+author-split-fuzz-0036 a13: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a15: accepted
+author-split-fuzz-0036 a16: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a17: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a19: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a1: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a20: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a22: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a23: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a24: accepted
+author-split-fuzz-0036 a25: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a26: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a27: accepted
+author-split-fuzz-0036 a28: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a29: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a2: accepted
+author-split-fuzz-0036 a30: accepted
+author-split-fuzz-0036 a31: accepted
+author-split-fuzz-0036 a32: accepted
+author-split-fuzz-0036 a33: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a34: accepted
+author-split-fuzz-0036 a35: accepted
+author-split-fuzz-0036 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0036 a9: accepted
+author-split-fuzz-0037 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a11: accepted
+author-split-fuzz-0037 a12: accepted
+author-split-fuzz-0037 a2: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a3: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a4: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a5: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a7: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0037 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a10: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a11: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a12: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a13: accepted
+author-split-fuzz-0038 a14: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a15: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a1: accepted
+author-split-fuzz-0038 a4: accepted
+author-split-fuzz-0038 a5: accepted
+author-split-fuzz-0038 a6: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a8: refused, value-may-reach-other-uses
+author-split-fuzz-0038 a9: refused, value-may-reach-other-uses
+author-split-fuzz-0039 a1: accepted
+author-split-fuzz-0039 a2: accepted
+author-split-fuzz-0039 a3: accepted
+author-split-fuzz-0039 a4: accepted
+author-split-fuzz-0039 a5: accepted
+author-split-iter a: refused, value-may-reach-other-uses
+author-split-iter b: refused, value-may-reach-other-uses
+author-split-iter c: accepted
+author-split-iter d: accepted
+author-split-name0 a: refused, invalid-identifier
+author-split-name1 a: refused, invalid-identifier
+author-split-name2 a: refused, invalid-identifier
+author-split-name3 a: refused, would-introduce-errors
+author-split-name4 a: refused, invalid-identifier
+author-split-name5 a: accepted
+author-split-name6 a: refused, invalid-identifier
+author-split-name7 a: refused, invalid-identifier
+author-split-name8 a: refused, invalid-identifier
+author-split-name9 a: refused, invalid-identifier
+author-split-nameof a: refused, name-spelled-by-code
+author-split-names a: refused, name-spelled-by-code
+author-split-names b: accepted
+author-split-params a: accepted
+author-split-params b: refused, not-local-variable
+author-split-params c: refused, not-local-variable
+author-split-params d: accepted
+author-split-params e: accepted
+author-split-params f: accepted
+author-split-params g: refused, not-local-variable
+author-split-params h: accepted
+author-split-params i: accepted
+author-split-params j: accepted
+author-split-params k: accepted
+author-split-params l: refused, not-local-variable
+author-split-pattern a: refused, not-local-variable
+author-split-pattern b: refused, not-local-variable
+author-split-pattern c: accepted
+author-split-pattern d: refused, value-may-reach-other-uses
+author-split-pattern e: refused, value-may-reach-other-uses
+author-split-pattern f: refused, value-may-reach-other-uses
+author-split-query-name a: refused, would-introduce-errors
+author-split-scoping a: accepted
+author-split-scoping b: refused, value-may-reach-other-uses
+author-split-scoping c: refused, value-may-reach-other-uses
+author-split-scoping d: refused, unsupported-place
+author-split-scoping e: refused, unsupported-place
+author-split-toplevel a: accepted
+author-split-toplevel b: accepted
+author-split-toplevel c: refused, captured-variable
+author-split-types a: accepted
+author-split-types b: accepted
+author-split-types c: accepted
+author-split-types d: accepted
+author-split-types e: accepted
+author-split-types f: refused, ref-or-pointer-across-boundary
+author-split-types g: accepted
+author-split-types h: accepted
+author-split-types i: accepted
+author-split-types j: accepted
+author-split-types k: accepted
+author-split-types l: refused, binding-would-change
+author-split-types m: refused, binding-would-change
+author-split-types n: refused, binding-would-change
+author-split-types o: accepted
+author-split-types p: accepted
+author-split-types q: accepted
+author-split-types r: accepted
+author-split-types s: accepted
+author-split-types t: accepted
+author-split-types u: accepted
+independent-2-author-fuzz-0001 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a21: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a24: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a25: accepted
+independent-2-author-fuzz-0001 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0001 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0002 a1: accepted
+independent-2-author-fuzz-0002 a2: accepted
+independent-2-author-fuzz-0002 a3: accepted
+independent-2-author-fuzz-0003 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a12: accepted
+independent-2-author-fuzz-0003 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a20: accepted
+independent-2-author-fuzz-0003 a21: accepted
+independent-2-author-fuzz-0003 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a23: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a24: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a25: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a26: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a27: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a29: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a2: refused, variable-may-change
+independent-2-author-fuzz-0003 a30: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a31: accepted
+independent-2-author-fuzz-0003 a32: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a33: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a34: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a35: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a36: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a37: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a38: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a3: accepted
+independent-2-author-fuzz-0003 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a5: accepted
+independent-2-author-fuzz-0003 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0003 a9: accepted
+independent-2-author-fuzz-0004 a10: refused, variable-may-change
+independent-2-author-fuzz-0004 a11: accepted
+independent-2-author-fuzz-0004 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a16: accepted
+independent-2-author-fuzz-0004 a17: accepted
+independent-2-author-fuzz-0004 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a19: accepted
+independent-2-author-fuzz-0004 a1: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a2: accepted
+independent-2-author-fuzz-0004 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0004 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a17: accepted
+independent-2-author-fuzz-0005 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a1: accepted
+independent-2-author-fuzz-0005 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a3: accepted
+independent-2-author-fuzz-0005 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0005 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a11: accepted
+independent-2-author-fuzz-0006 a12: refused, variable-may-change
+independent-2-author-fuzz-0006 a13: refused, variable-may-change
+independent-2-author-fuzz-0006 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a15: accepted
+independent-2-author-fuzz-0006 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a17: accepted
+independent-2-author-fuzz-0006 a18: accepted
+independent-2-author-fuzz-0006 a19: accepted
+independent-2-author-fuzz-0006 a1: accepted
+independent-2-author-fuzz-0006 a20: accepted
+independent-2-author-fuzz-0006 a2: accepted
+independent-2-author-fuzz-0006 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a4: accepted
+independent-2-author-fuzz-0006 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0006 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a5: accepted
+independent-2-author-fuzz-0007 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a7: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0007 a8: accepted
+independent-2-author-fuzz-0007 a9: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a1: accepted
+independent-2-author-fuzz-0008 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a3: accepted
+independent-2-author-fuzz-0008 a4: accepted
+independent-2-author-fuzz-0008 a5: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0008 a9: accepted
+independent-2-author-fuzz-0009 a1: accepted
+independent-2-author-fuzz-0009 a2: accepted
+independent-2-author-fuzz-0010 a10: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a11: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a12: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a13: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a14: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a15: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a16: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a17: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a18: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a19: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a20: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a21: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a22: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a23: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a24: accepted
+independent-2-author-fuzz-0010 a25: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a26: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a2: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a3: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a4: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a6: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a8: refused, value-may-reach-other-uses
+independent-2-author-fuzz-0010 a9: refused, value-may-reach-other-uses
+independent-2-conditional-call a: refused, value-may-reach-other-uses
+independent-2-conditional-call b: refused, value-may-reach-other-uses
+independent-2-debug-assert a: refused, value-may-reach-other-uses
+independent-2-field-kw a: refused, invalid-identifier
+independent-2-field-kw b: refused, would-introduce-errors
+independent-2-filter-sibling a: refused, value-may-reach-other-uses
+independent-2-filter-throws a: refused, value-may-reach-other-uses
+independent-2-handler a: refused, value-may-reach-other-uses
+independent-2-handler b: refused, value-may-reach-other-uses
+independent-2-handler c: refused, value-may-reach-other-uses
+independent-2-loops1 a: refused, value-may-reach-other-uses
+independent-2-loops1 b: refused, value-may-reach-other-uses
+independent-2-loops1 c: refused, value-may-reach-other-uses
+independent-2-loops1 d: refused, value-may-reach-other-uses
+independent-2-loops1 e: refused, value-may-reach-other-uses
+independent-2-loops1 f: refused, value-may-reach-other-uses
+independent-2-loops1 g: refused, value-may-reach-other-uses
+independent-2-loops1 h: refused, value-may-reach-other-uses
+independent-2-loops2 a: refused, value-may-reach-other-uses
+independent-2-loops2 b: refused, value-may-reach-other-uses
+independent-2-loops2 c: accepted
+independent-2-loops2 d: refused, value-may-reach-other-uses
+independent-2-loops2 e: accepted
+independent-2-loops2 f: accepted
+independent-2-loops2 g: refused, value-may-reach-other-uses
+independent-2-misc a: refused, captured-variable
+independent-2-misc b: refused, ref-or-pointer-across-boundary
+independent-2-misc c: refused, ref-or-pointer-across-boundary
+independent-2-misc d: refused, variable-may-change
+independent-2-misc e: accepted
+independent-2-misc f: accepted
+independent-2-misc g: accepted
+independent-2-misc h: accepted
+independent-2-misc2 a: refused, ref-or-pointer-across-boundary
+independent-2-misc2 b: refused, ref-or-pointer-across-boundary
+independent-2-misc2 c: refused, ref-or-pointer-across-boundary
+independent-2-misc2 e: refused, variable-may-change
+independent-2-misc2 f: accepted
+independent-2-misc2 g: accepted
+independent-2-misc2 h: accepted
+independent-2-misc2 i: accepted
+independent-2-names a: refused, binding-would-change
+independent-2-names b: refused, invalid-identifier
+independent-2-names c: refused, binding-would-change
+independent-2-names d: refused, binding-would-change
+independent-2-names e: refused, would-introduce-errors
+independent-2-names f: refused, invalid-identifier
+independent-2-receiver-arg a: refused, value-may-reach-other-uses
+independent-2-receiver-arg b: refused, value-may-reach-other-uses
+independent-2-receiver-arg c: refused, variable-may-change
+independent-2-ref-alias a: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias b: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias c: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias d: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias e: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias f: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias g: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias h: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 a: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 b: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 c: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 d: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 e: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 f: refused, ref-or-pointer-across-boundary
+independent-2-ref-alias2 g: refused, ref-or-pointer-across-boundary
+independent-2-types a: refused, binding-would-change
+independent-2-types b: refused, ref-or-pointer-across-boundary
+independent-2-types c: accepted
+independent-2-types d: refused, binding-would-change
+independent-2-types e: refused, no-symbol

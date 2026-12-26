@@ -30,6 +30,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
+| [Split Variable](docs/split-variable.md) | 🟡 |
 | [Simplify Constant Condition](docs/simplify-constant-condition.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
@@ -46,7 +47,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Move Statement into Branches](docs/move-statement-into-branches.md) | 🟡 |
 | Move to Module Level | N/A: C# has no module-level functions; Move Static Member moves between types. |
 | Move to Module | N/A: C# has no modules; Move Static Member covers it. |
-| Extract Generator | N/A: iterator methods are not supported by the refactorings that must move code. |
+| Extract Generator | Not planned: C# has no `yield from`, so variables that the selection changes could not come back; use Extract Method on the code between the `yield` statements. |
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
@@ -69,6 +70,7 @@ Those are refused now, but no pass since has found nothing (see [docs/hazards.md
   * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
+  * [Split Variable](#split-variable)
   * [Simplify Constant Condition](#simplify-constant-condition)
   * [Extract Constant](#extract-constant)
   * [Extract Variable](#extract-variable)
@@ -367,6 +369,30 @@ foreach (var player in new[] { 1, 2 }) { Score(player); }
 ```
 
 See more details in [docs/unroll-loop.md](docs/unroll-loop.md).
+
+### Split Variable
+
+Split Variable gives one assignment of a local variable, and the reads that only it reaches, a new variable.
+
+#### Before
+
+```csharp
+var player = 1;
+Print(player);
+player = 2;
+Print(player);
+```
+
+#### After
+
+```csharp
+var player = 1;
+Print(player);
+var second = 2;
+Print(second);
+```
+
+See more details in [docs/split-variable.md](docs/split-variable.md).
 
 ### Simplify Constant Condition
 

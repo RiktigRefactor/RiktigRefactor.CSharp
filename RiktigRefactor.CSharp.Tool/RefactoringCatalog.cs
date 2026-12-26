@@ -245,6 +245,16 @@ public static class RefactoringCatalog
             [RefusalCodes.UnsupportedIf, RefusalCodes.UnsupportedLayout, RefusalCodes.DeclarationEscapes],
             MoveStatementIntoBranchesRefactoring.MoveAsync,
             CommitDescriptions.InMember("move-statement-into-branches", "Move Statement into Branches")),
+        new(
+            "split-variable",
+            LocationKind.Cursor,
+            "Give the assignment at the cursor, and the reads that only it reaches, a new variable.",
+            "a local variable is assigned more than once and means something else each time, such as after unrolling a loop.",
+            "A cursor on the variable in an assignment statement, not in its declaration.",
+            "The variable is a plain local or parameter that no lambda uses, and no read gets both the assignment's value and another one.",
+            [RefusalCodes.ValueMayReachOtherUses, RefusalCodes.VariableMayChange, RefusalCodes.CapturedVariable],
+            [NewName],
+            request => SplitVariableCommand.Runnable(new SplitVariableArguments(request.Workspace, request.File, request.At, request.Text("newName")))),
         Cursor(
             "simplify-constant-condition",
             "Replace the if at the cursor, or the else if, whose condition literals alone decide, with the branch that runs.",

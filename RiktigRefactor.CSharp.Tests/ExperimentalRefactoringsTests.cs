@@ -74,7 +74,7 @@ public class ExperimentalRefactoringsTests
             .Where(method => method.ReturnType == typeof(Task<RefactoringResult>))
             .ToList();
 
-        Assert.Equal(21, refactorings.Count);
+        Assert.Equal(22, refactorings.Count);
         foreach (var refactoring in refactorings)
         {
             object?[] arguments = [.. refactoring.GetParameters().Select(parameter => parameter switch

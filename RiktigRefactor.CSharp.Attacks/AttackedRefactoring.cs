@@ -24,6 +24,7 @@ using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
 using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
+using RiktigRefactor.CSharp.SplitVariable;
 using RiktigRefactor.CSharp.UnrollLoop;
 
 namespace RiktigRefactor.CSharp.Attacks;
@@ -368,6 +369,16 @@ public record AttackedRefactoring(
         "/*@a*/if (1 == 2)\n        {\n            Console.WriteLine(1);\n        }\n        else\n        {\n            Console.WriteLine(2);\n        }",
         AtCursor(SimplifyConstantConditionRefactoring.SimplifyAsync));
 
+    public static AttackedRefactoring SplitVariable { get; } = ForStatements(
+        "SplitVariable",
+        "Split Variable",
+        "split-variable.md",
+        "split-variable --at LINE:COLUMN --new-name NAME",
+        "the name of the new variable",
+        "Added",
+        "var count = 1;\n        Console.WriteLine(count);\n        /*@a*/count = 2;\n        Console.WriteLine(count);",
+        (solution, document, attack, cancellationToken) => SplitVariableRefactoring.SplitAsync(solution, document, attack.Place.Start, attack.Argument, experimental: true, cancellationToken));
+
     public static AttackedRefactoring ReturnFromEachBranch { get; } = ForMembers(
         "ReturnFromEachBranch",
         "Return from Each Branch",
@@ -515,6 +526,7 @@ public record AttackedRefactoring(
         IntroduceGuardClause,
         UnrollLoop,
         SimplifyConstantCondition,
+        SplitVariable,
         ReturnFromEachBranch,
         InlineFunction,
         ReplaceParameterWithValue,

@@ -27,6 +27,7 @@ public static class References
         // Without unsafe code, any other reference can only be kept in what the call returns, or in a `ref struct` that it gets.
         return IsReference(member)
             || IsRefStruct(call.Type)
+            || call.Type is IPointerTypeSymbol or IFunctionPointerTypeSymbol
             || IsRefStruct(member.ContainingType)
             || IsRefStruct(parameter.Type)
             || ParametersOf(member).Any(other => IsRefStruct(other.Type));
@@ -47,7 +48,10 @@ public static class References
     static bool IsSafeCode(Compilation compilation, ISymbol member)
         => SymbolEqualityComparer.Default.Equals(member.ContainingAssembly, compilation.Assembly)
             ? !HasUnsafeCode(compilation)
-            : member.DeclaringSyntaxReferences.IsEmpty && IsOfRuntime(member.ContainingAssembly);
+            : member.DeclaringSyntaxReferences.IsEmpty && IsOfRuntime(member.ContainingAssembly) && !IsForUnsafeCode(member.ContainingType);
+
+    /// <summary>The members of these give a pointer, or a reference of another type, to what they get a reference to.</summary>
+    static bool IsForUnsafeCode(INamedTypeSymbol? type) => type?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal";
 
     static bool IsOfRuntime(IAssemblySymbol? assembly)
         => assembly is not null && (assembly.Name is "mscorlib" or "netstandard" or "System" || assembly.Name.StartsWith("System.", StringComparison.Ordinal))

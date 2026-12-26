@@ -38,7 +38,7 @@ public class InputErrorsTests
             .Where(method => method.ReturnType == typeof(Task<RefactoringResult>))
             .ToList();
 
-        Assert.Equal(25, refactorings.Count);
+        Assert.Equal(26, refactorings.Count);
         foreach (var refactoring in refactorings)
         {
             object?[] arguments = [.. refactoring.GetParameters().Select(parameter => parameter switch
