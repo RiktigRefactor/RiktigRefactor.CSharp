@@ -7395,8 +7395,8 @@ tail1-state h: accepted
 tail1-state i: accepted
 tail1-state j: refused, captured-variable
 tail1-state k: accepted
-tail1-state l: refused, non-local-control-flow
-tail1-state m: refused, non-local-control-flow
+tail1-state l: accepted
+tail1-state m: accepted
 tail1-state n: accepted
 tail1-state o: accepted
 tail1-state pa: refused, captured-variable
@@ -7404,7 +7404,7 @@ tail1-state pb: refused, struct-this
 tail1-state pc: refused, struct-this
 tail1-state q: accepted
 tail1-state r: accepted
-tail1-state s: refused, non-local-control-flow
+tail1-state s: refused, would-introduce-errors
 tail1-state t: accepted
 tail1-state u: refused, ref-or-pointer-across-boundary
 tail1-state v: accepted
