@@ -131,8 +131,7 @@ public class BranchBecomesGuard
     /// <summary>Each run of the branch makes the variables anew that its lambdas capture; in the block around it, a jump back would not.</summary>
     RefusalReason? FindSharedVariables()
     {
-        var function = this._if.Ancestors().First(ancestor => ancestor is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax or AnonymousFunctionExpressionSyntax);
-        return Unnested.DescendantNodes().FirstOrDefault(NestedFunctions.IsNestedFunction) is { } nested && function.DescendantNodes().Any(node => node is GotoStatementSyntax)
+        return Unnested.DescendantNodesAndSelf().FirstOrDefault(NestedFunctions.IsNestedFunction) is { } nested && IntroduceGuardClauseRefactoring.HasGotoAround(this._if)
             ? CursorContext.RefuseAt(nested, RefusalCodes.NonLocalControlFlow, "The function has a `goto`, which could run this branch again, and the variables that this captures would then be the same ones.")
             : null;
     }

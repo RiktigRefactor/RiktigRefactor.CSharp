@@ -387,6 +387,108 @@ experimental-2026-12-24-interpolated-verbatim a: accepted
 experimental-2026-12-24-localfn-early a: refused, binding-would-change
 experimental-2026-12-24-nan a: accepted
 experimental-2026-12-24-rawstring a: accepted
+independent-3-blocks a: accepted
+independent-3-blocks b: accepted
+independent-3-blocks c: accepted
+independent-3-blocks d: accepted
+independent-3-blocks e: accepted
+independent-3-blocks f: refused, disposal-would-move
+independent-3-blocks g: accepted
+independent-3-blocks h: accepted
+independent-3-blocks i: accepted
+independent-3-blocks j: accepted
+independent-3-blocks k: accepted
+independent-3-callerinfo b: refused, caller-info
+independent-3-callerinfo c: accepted
+independent-3-callerinfo d: refused, caller-info
+independent-3-callerinfo e: refused, caller-info
+independent-3-closures a: accepted
+independent-3-closures b: accepted
+independent-3-closures c: accepted
+independent-3-closures d: refused, non-local-control-flow
+independent-3-comments a: accepted
+independent-3-comments b: accepted
+independent-3-comments c: accepted
+independent-3-comments d: accepted
+independent-3-comments e: accepted
+independent-3-comments f: accepted
+independent-3-common a: accepted
+independent-3-common b: refused, would-introduce-errors
+independent-3-common c: accepted
+independent-3-common d: accepted
+independent-3-common e: accepted
+independent-3-common f: accepted
+independent-3-common g: refused, disposal-would-move
+independent-3-common h: refused, unsupported-layout
+independent-3-contexts a: accepted
+independent-3-contexts b: accepted
+independent-3-contexts c: accepted
+independent-3-contexts d: accepted
+independent-3-contexts e: accepted
+independent-3-contexts f: accepted
+independent-3-contexts g: accepted
+independent-3-contexts h: accepted
+independent-3-contexts i: accepted
+independent-3-contexts j: accepted
+independent-3-copy-binding a: refused, binding-would-change
+independent-3-copy-binding b: refused, binding-would-change
+independent-3-copy-binding c: accepted
+independent-3-copy-binding d: refused, would-introduce-errors
+independent-3-delegates a: accepted
+independent-3-delegates b: accepted
+independent-3-delegates c: accepted
+independent-3-embedded-if a: refused, no-guard-form
+independent-3-embedded-if b: refused, no-guard-form
+independent-3-embedded-if c: accepted
+independent-3-embedded-if d: accepted
+independent-3-embedded-if e: accepted
+independent-3-embedded-outvar a: refused, binding-would-change
+independent-3-embedded-outvar b: refused, would-introduce-errors
+independent-3-embedded-outvar c: refused, would-introduce-errors
+independent-3-labels a: refused, no-guard-form
+independent-3-labels b: accepted
+independent-3-labels c: refused, would-introduce-errors
+independent-3-localfunc-overload a: refused, binding-would-change
+independent-3-localfunc-overload b: refused, binding-would-change
+independent-3-members a: accepted
+independent-3-members b: accepted
+independent-3-members c: accepted
+independent-3-members d: accepted
+independent-3-members e: accepted
+independent-3-members f: accepted
+independent-3-misc a: refused, unsupported-condition
+independent-3-misc b: refused, unsupported-condition
+independent-3-misc c: accepted
+independent-3-misc d: accepted
+independent-3-misc e: accepted
+independent-3-misc f: accepted
+independent-3-misc g: accepted
+independent-3-misc h: accepted
+independent-3-patterns a: accepted
+independent-3-patterns b: accepted
+independent-3-patterns c: accepted
+independent-3-patterns d: accepted
+independent-3-patterns e: accepted
+independent-3-patterns f: accepted
+independent-3-scope-sibling a: refused, would-introduce-errors
+independent-3-strings a: accepted
+independent-3-strings b: accepted
+independent-3-strings c: accepted
+independent-3-strings d: accepted
+independent-3-strings e: accepted
+independent-3-switch-hides-field a: refused, binding-would-change
+independent-3-switch-hides-field b: refused, would-introduce-errors
+independent-3-toplevel a: refused, no-guard-form
+independent-3-toplevel b: refused, no-guard-form
+independent-3-toplevel c: refused, no-guard-form
+independent-3-toplevel-nested a: accepted
+independent-3-toplevel-nested b: refused, non-local-control-flow
+independent-3-toplevel-nested c: refused, non-local-control-flow
+independent-3-toplevel-nested d: accepted
+independent-3-using-last a: accepted
+independent-3-using-last b: accepted
+independent-3-using-last c: refused, would-introduce-errors
+independent-3-using-last d: accepted
 review-2026-12-24-goto-closure a: refused, non-local-control-flow
 review-2026-12-24-goto-equal a: refused, non-local-control-flow
 review-2026-12-24-goto-using a: refused, would-introduce-errors

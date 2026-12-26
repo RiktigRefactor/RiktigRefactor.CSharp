@@ -104,14 +104,28 @@ public static class IntroduceGuardClauseRefactoring
                 && block.Contains(target)
                 && !body.Contains(target));
 
-    /// <summary>Whether the `if` is the last statement of its block, and where else the block has the names that its body declares, which would be in scope there.</summary>
+    /// <summary>True if the function around the statement, or the top-level statements, can jump back.</summary>
+    public static bool HasGotoAround(StatementSyntax statement)
+        => statement.Ancestors()
+            .First(ancestor => ancestor is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax or AnonymousFunctionExpressionSyntax or CompilationUnitSyntax)
+            .DescendantNodes().Any(node => node is GotoStatementSyntax);
+
+    /// <summary>
+    /// Whether the `if` is the last statement of its block, where else the block has the names that its body declares, which would be in scope there,
+    /// and, when a function in the body can capture variables, whether a `goto` can run the body again.
+    /// </summary>
     /// <param name="unnested">The branch whose braces go away.</param>
     public static string DescribeRestOfBlock(StatementSyntax ifStatement, StatementSyntax? unnested)
     {
-        var declared = (unnested as BlockSyntax)?.Statements.SelectMany(DeclaredNames).ToHashSet(StringComparer.Ordinal) ?? [];
-        var mentions = ifStatement.Parent!.DescendantTokens().Where(token => declared.Contains(token.ValueText) && !ifStatement.Span.Contains(token.Span)).Select(token => token.SpanStart);
-        var isLast = ifStatement.Parent is BlockSyntax block && block.Statements.Last() == ifStatement;
-        return $"{isLast} {string.Join(' ', mentions)}";
+        IEnumerable<StatementSyntax> statements = unnested is BlockSyntax body ? body.Statements : unnested is null ? [] : [unnested];
+        var declared = statements.SelectMany(DeclaredNames).ToHashSet(StringComparer.Ordinal);
+
+        // What a section of a `switch` declares is in scope in all of them.
+        var scope = ifStatement.Parent is SwitchSectionSyntax section ? section.Parent! : ifStatement.Parent!;
+        var mentions = scope.DescendantTokens().Where(token => declared.Contains(token.ValueText) && !ifStatement.Span.Contains(token.Span)).Select(token => token.SpanStart);
+        var isLast = StatementList.Around(ifStatement)?.Next(ifStatement) is null;
+        var canRunAgain = unnested?.DescendantNodesAndSelf().Any(NestedFunctions.IsNestedFunction) == true && HasGotoAround(ifStatement);
+        return $"{isLast} {canRunAgain} {string.Join(' ', mentions)}";
     }
 
     static IEnumerable<string> DeclaredNames(StatementSyntax statement)

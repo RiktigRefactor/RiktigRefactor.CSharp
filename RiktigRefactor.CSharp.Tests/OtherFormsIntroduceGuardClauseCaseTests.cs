@@ -192,4 +192,35 @@ public class OtherFormsIntroduceGuardClauseCaseTests
         => IntroduceGuardClauseCase.InDirectory("refuse/statement-between")
             .ExpectRefusal("no-guard-form")
             .RunAsync();
+
+    // No function is around the `if` but the one that the compiler makes.
+    [Fact]
+    [Spec("C# spec §7.1.3 Using top-level statements")]
+    public Task InTopLevelStatements()
+        => IntroduceGuardClauseCase.InDirectory("basic/in-top-level-statements")
+            .RunAsync();
+
+    // `number` is the field there, and would be the variable that the branch declares.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task BranchWithoutBracesDeclaresNameOfOtherConfiguration()
+        => IntroduceGuardClauseCase.InDirectory("refuse/branch-without-braces-declares-name-of-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The scope of the variable would be all sections of the `switch`, and `total` is the field there.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task OtherSwitchSectionNamesVariableInOtherConfiguration()
+        => IntroduceGuardClauseCase.InDirectory("refuse/other-switch-section-names-variable-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // Each run of the branch makes the variable anew that the lambda captures; the block around it, which the `goto` stays in, would not.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task GotoInOtherConfiguration()
+        => IntroduceGuardClauseCase.InDirectory("refuse/goto-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }
