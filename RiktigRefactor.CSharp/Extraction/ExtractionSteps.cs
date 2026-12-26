@@ -56,6 +56,7 @@ public static class ExtractionSteps
 
         var problem = findPlaceProblem?.Invoke(model!, plan)
             ?? ExtractionPreconditions.FindProblem(model!, plan, form, cancellationToken)
+            ?? await AmbientValues.FindChangeAsync(document.Project.Solution, model!, plan, cancellationToken).ConfigureAwait(false)
             ?? await ConfigurationDependentCode.FindRefusalAsync(document.Project, $"the {form.Noun} might convert or lose a value there", cancellationToken).ConfigureAwait(false);
         return problem is null ? (plan, null) : (null, problem);
     }

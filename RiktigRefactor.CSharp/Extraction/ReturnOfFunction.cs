@@ -15,8 +15,6 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// <param name="NeedsReturnAfterCall">True when the function returns no value and has code that could run after the call.</param>
 public record ReturnOfFunction(IMethodSymbol Function, ITypeSymbol? ValueType, bool HasUnknownAsyncReturnType, bool NeedsReturnAfterCall)
 {
-    static readonly string[] KnownTasks = ["System.Threading.Tasks.Task", "System.Threading.Tasks.Task`1", "System.Threading.Tasks.ValueTask", "System.Threading.Tasks.ValueTask`1"];
-
     /// <returns>Null when no <c>return</c> leaves the selection, something else does, or a path goes on after it to code that the function has there.</returns>
     public static ReturnOfFunction? Find(SemanticModel model, SelectedCode selection, CancellationToken cancellationToken)
     {
@@ -39,7 +37,7 @@ public record ReturnOfFunction(IMethodSymbol Function, ITypeSymbol? ValueType, b
             { IsAsync: true } => (function.ReturnType as INamedTypeSymbol)?.TypeArguments.FirstOrDefault(),
             _ => function.ReturnType,
         };
-        return new ReturnOfFunction(function, valueType, function is { ReturnsVoid: false, IsAsync: true } && !IsKnownTask(model.Compilation, function.ReturnType), valueType is null && !isAtEnd);
+        return new ReturnOfFunction(function, valueType, function is { ReturnsVoid: false, IsAsync: true } && !AwaitsInSelection.IsKnownTask(model.Compilation, function.ReturnType), valueType is null && !isAtEnd);
     }
 
     /// <summary>True if the function ends when the end of the statement is reached: it is the last one of the body, or of a block or branch of an `if` that is.</summary>
@@ -64,7 +62,4 @@ public record ReturnOfFunction(IMethodSymbol Function, ITypeSymbol? ValueType, b
         };
         return symbol as IMethodSymbol;
     }
-
-    static bool IsKnownTask(Compilation compilation, ITypeSymbol type)
-        => KnownTasks.Any(name => SymbolEqualityComparer.Default.Equals(compilation.GetTypeByMetadataName(name), type.OriginalDefinition));
 }

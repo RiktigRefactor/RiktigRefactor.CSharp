@@ -107,6 +107,11 @@ public static class MethodPreconditions
             return Refuse(RefusalCodes.StructThis, "The selection is in a constructor of a struct, where `this` is not yet assigned, so an instance method can't be called.", First(plan), null);
         }
 
+        if (plan.Awaits is not null)
+        {
+            return Refuse(RefusalCodes.StructThis, "The selection contains `await` in an instance member of a struct, and an async method works on a copy of `this`.", First(plan), null);
+        }
+
         if (home.NestedFunctions.Count > 0)
         {
             return Refuse(RefusalCodes.StructThis, "The selection is in a lambda or local function of a struct's instance member, which can't use `this` to call an instance method.", First(plan), null);

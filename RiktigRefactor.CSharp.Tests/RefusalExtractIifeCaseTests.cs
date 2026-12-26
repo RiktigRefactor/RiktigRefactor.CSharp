@@ -12,14 +12,6 @@ public class RefusalExtractIifeCaseTests
             .RunAsync();
 
     [Fact]
-    [Spec("C# spec §12.9.9 Await expressions")]
-    public Task AwaitInSelection()
-        => ExtractIifeCase.InDirectory("refuse/await-in-selection")
-            .ExpectRefusal("contains-await")
-            .NaiveShouldFail()
-            .RunAsync();
-
-    [Fact]
     [Spec("C# spec §12.8.15 Base access")]
     public Task BaseAccess()
         => ExtractIifeCase.InDirectory("refuse/base-access")

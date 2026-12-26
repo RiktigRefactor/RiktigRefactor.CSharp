@@ -20,6 +20,9 @@ public class ExtractedOperationVerifier
     readonly ExtractionForm _form;
     readonly ExtractedText _text;
     readonly InvocationExpressionSyntax _call;
+
+    /// <summary>The call, or the `await` of it.</summary>
+    readonly ExpressionSyntax _result;
     readonly FunctionBody _body;
     readonly OperationDescriber _outsideBefore;
     readonly OperationDescriber _outsideAfter;
@@ -34,6 +37,7 @@ public class ExtractedOperationVerifier
         this._form = form;
         this._text = text;
         this._call = call;
+        this._result = plan.Awaits is null ? call : call.FirstAncestorOrSelf<AwaitExpressionSyntax>() ?? (ExpressionSyntax)call;
         this._body = body;
         var changedDocument = oldSolution.GetDocumentId(oldModel.SyntaxTree)!;
         var fromOutside = plan.VariablesFromOutside.ToHashSet(SymbolEqualityComparer.Default);
@@ -76,7 +80,7 @@ public class ExtractedOperationVerifier
         if (text.InsertedFunctionSpan is { } functionSpan)
         {
             var method = atBody.OfType<MethodDeclarationSyntax>().FirstOrDefault(node => functionSpan.Contains(node.Span));
-            var methodCall = newRoot.FindNode(text.CallSpan, getInnermostNodeForTie: true).DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>().FirstOrDefault(node => text.CallSpan.Contains(node.Span));
+            var methodCall = newRoot.FindNode(text.CallSpan, getInnermostNodeForTie: true).DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>().LastOrDefault(node => text.CallSpan.Contains(node.Span));
             return method is null || methodCall is null ? null : (methodCall, new FunctionBody(method.ExpressionBody?.Expression, method.Body));
         }
 
@@ -149,15 +153,15 @@ public class ExtractedOperationVerifier
             return $"The {this._form.Noun} would not receive the same variables.";
         }
 
-        var assigned = this._call.Parent is AssignmentExpressionSyntax assignment && !this._plan.Selection.IsExpression ? AssignedVariables(assignment.Left, cancellationToken) : [];
+        var assigned = this._result.Parent is AssignmentExpressionSyntax assignment && !this._plan.Selection.IsExpression ? AssignedVariables(assignment.Left, cancellationToken) : [];
         var expected = this._plan.Selection.IsExpression ? [] : this._plan.VariablesReturned.Where(variable => !this._plan.VariablesDeclaredInSelectionAndReturned.Contains(variable)).ToList();
         return AreSame(expected, assigned)
-            ? FindProblemWithReturn(invocation, cancellationToken)
+            ? FindProblemWithReturn(cancellationToken)
             : $"The {this._form.Noun}'s result would not be assigned to the same variables.";
     }
 
     /// <summary>When the selection returned from the function around it, the call must end that function, and return the call's own value, of the type it returned, without converting it.</summary>
-    string? FindProblemWithReturn(IInvocationOperation invocation, CancellationToken cancellationToken)
+    string? FindProblemWithReturn(CancellationToken cancellationToken)
     {
         if (this._plan.ReturnOfFunction is not { } returnOfFunction)
         {
@@ -165,9 +169,10 @@ public class ExtractedOperationVerifier
         }
 
         var statement = this._call.FirstAncestorOrSelf<StatementSyntax>()!;
+        var result = this._newModel.GetOperation(this._result, cancellationToken);
         var returnsTheCall = returnOfFunction.ValueType is { } valueType
-            ? this._newModel.GetOperation(statement, cancellationToken) is IReturnOperation { ReturnedValue: { } returned } && returned == invocation && this._outsideBefore.Describe(valueType) == this._outsideAfter.Describe(invocation.Type)
-            : statement is ExpressionStatementSyntax && invocation.Type?.SpecialType == SpecialType.System_Void && (returnOfFunction.NeedsReturnAfterCall ? FindReturnAfterCall() is not null : ReturnOfFunction.EndsFunction(statement));
+            ? this._newModel.GetOperation(statement, cancellationToken) is IReturnOperation { ReturnedValue: { } returned } && returned == result && this._outsideBefore.Describe(valueType) == this._outsideAfter.Describe(result.Type)
+            : statement is ExpressionStatementSyntax && result?.Type?.SpecialType == SpecialType.System_Void && (returnOfFunction.NeedsReturnAfterCall ? FindReturnAfterCall() is not null : ReturnOfFunction.EndsFunction(statement));
         return returnsTheCall ? null : $"The {this._form.Noun}'s result would not be returned as the selection returned it.";
     }
 
@@ -192,7 +197,7 @@ public class ExtractedOperationVerifier
     {
         var selectedInFunction = SelectedCodeInFunction().ToList();
         var selected = this._plan.Selection.TopLevelNodes.Select(node => this._oldModel.GetOperation(node, cancellationToken)).ToList();
-        SyntaxNode replacement = this._plan.Selection.IsExpression ? this._call : this._call.FirstAncestorOrSelf<StatementSyntax>()!;
+        SyntaxNode replacement = this._plan.Selection.IsExpression ? this._result : this._call.FirstAncestorOrSelf<StatementSyntax>()!;
         var replacementOperation = this._newModel.GetOperation(replacement, cancellationToken);
         var returnAfterCall = FindReturnAfterCall();
         var oldRoots = OperationDescriber.Roots(this._oldModel, cancellationToken).Where(root => !this._plan.Selection.Span.Contains(root.Syntax.Span));

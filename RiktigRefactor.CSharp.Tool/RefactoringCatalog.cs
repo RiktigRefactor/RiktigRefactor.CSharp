@@ -50,7 +50,7 @@ public static class RefactoringCatalog
             "Extract Non-capturing Lambda / IIFE: wrap the selected expression or statements in an immediately-invoked static lambda.",
             "you want to see what a block of a long method reads and writes before deciding where it belongs. Use extract_method if you have a name for it.",
             "A range: one expression, or whole statements of one block.",
-            "No await and no jump out of the selection, and every variable it uses can be passed in and returned.",
+            "No jump out of the selection, and every variable it uses can be passed in and returned.",
             [RefusalCodes.InvalidSelection, RefusalCodes.NonLocalControlFlow, RefusalCodes.CapturedVariable],
             [],
             request => ExtractIifeCommand.Runnable(new ExtractIifeArguments(request.Workspace, request.File, request.At, request.To, false, false, request.Flag(RefactoringDefinition.AllowCallerInfoChanges))))
@@ -63,7 +63,7 @@ public static class RefactoringCatalog
             "Move the selected expression or statements into a new private method declared after the enclosing member, and call it in their place.",
             "a part of a method does one thing that you can name, or you want to test or reuse it.",
             "A range: one expression, or whole statements of one block, inside a method, constructor, accessor, operator or local function.",
-            "No await and no jump out of the selection, the new name is written nowhere in the containing type, and the types can be written out.",
+            "No jump out of the selection, the new name is written nowhere in the containing type, and the types can be written out.",
             [RefusalCodes.InvalidSelection, RefusalCodes.NameCollision, RefusalCodes.CapturedVariable],
             [NewName],
             request => ExtractMethodCommand.Runnable(new ExtractMethodArguments(request.Workspace, request.File, request.At, request.To, request.Text("newName"), false, false, request.Flag(RefactoringDefinition.AllowCallerInfoChanges))))

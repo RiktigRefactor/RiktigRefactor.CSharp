@@ -134,7 +134,7 @@ public class ExtractedNameVerifier
         var newSpan = this._text.CallSpan;
         var newExpression = newRoot.FindNode(newSpan, getInnermostNodeForTie: true)
             .AncestorsAndSelf()
-            .OfType<InvocationExpressionSyntax>()
+            .OfType<ExpressionSyntax>()
             .FirstOrDefault(node => node.Span == newSpan);
         if (newExpression is null)
         {

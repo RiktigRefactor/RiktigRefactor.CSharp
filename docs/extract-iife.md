@@ -26,7 +26,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 - a local that `Unsafe.SkipInit` leaves without a value, which keeps what was in its place before;
 - `return` out of a selection that another path goes on after, and in top-level statements;
 - a selection with a `return` in a function that returns a reference, a `ref struct`, a pointer or a type without a name, or of an async function whose type is not `void`, `Task` or `ValueTask`;
-- `break` and other jumps out of the selection, `await`, `yield`, `base`, and `dynamic` operations;
+- `break` and other jumps out of the selection, `yield`, `base`, and `dynamic` operations;
 - a variable that the selection declares and a lambda or local function in it captures, when a `goto` to a label before the selection in its block can run the selection again: that does not make a new variable, so the lambdas of both runs share one, while each call of the lambda would make its own;
 - a captured variable that never changes, when a lambda in the selection captures it, unless LINQ to Objects takes the lambda, or it is the only lambda in the selection, no code outside captures a variable, and no loop or function between them makes the selection run twice for one variable: the delegates could be told apart otherwise;
 - constant expressions, such as literals, because what they convert to and combine with depends on their being constants;
@@ -44,6 +44,17 @@ A lambda in the selection that uses `this` is refused with `captured-variable`, 
 After extracting, it checks that the result compiles, that every name binds as before, and that the compiler makes the same choices for everything without a name.
 Each refusal has a code, listed in [refusal-codes.md](../refusal-codes.md).
 See [hazards](hazards.md) for why each known way to change behavior is ruled out.
+
+## Selections that await
+
+A selection with `await` becomes an async lambda, whose call is awaited: `var order = await ((Func<int, Task<Order>>)(static async (id) => …))(id);`.
+Where the code after an `await` runs, such as in the context of a user interface, stays the same: when every `await` of the selection has `ConfigureAwait(false)`, the call gets it too.
+An async function also catches the exceptions of its code, and puts back the values that flow with the execution when it returns, so these are refused with `contains-await`:
+
+- `ConfigureAwait(false)` on some of the `await`s only, or an `await` of something other than `Task`, `ValueTask`, `Task.Yield()`, or an `IAsyncEnumerable` or `IAsyncDisposable`, because where the code goes on is not known;
+- a `try` around the selection with an exception filter (`when`), which would run after the `finally` clauses inside the selection instead of before them;
+- a change of an `AsyncLocal`, the current culture, `Activity.Current` or a logging scope, also in a method of the workspace that the selection calls, unless a `using` in the selection ends it, or no code of the function runs after the selection.
+  A library method that changes such a value without its name saying so is not found.
 
 ## Command
 

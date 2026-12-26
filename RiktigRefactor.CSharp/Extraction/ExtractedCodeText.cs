@@ -43,6 +43,32 @@ public static class ExtractedCodeText
         };
     }
 
+    /// <summary>The type that the function is declared with: when it is async, a task that holds what it returns.</summary>
+    public static ITypeSymbol? DeclaredReturnType(Compilation compilation, ExtractionPlan plan, ITypeSymbol? returnedType)
+    {
+        if (plan.Awaits is null)
+        {
+            return returnedType;
+        }
+
+        return returnedType is null
+            ? compilation.GetTypeByMetadataName("System.Threading.Tasks.Task")!
+            : compilation.GetTypeByMetadataName("System.Threading.Tasks.Task`1")!.Construct([returnedType], [returnedType.NullableAnnotation]);
+    }
+
+    /// <summary>What is written right before and after a call of the function, to await it when it is async.</summary>
+    public static (string Before, string After) AroundCall(ExtractionPlan plan)
+    {
+        if (plan.Awaits is not { } awaits)
+        {
+            return (string.Empty, string.Empty);
+        }
+
+        var isOperand = plan.Selection.Expression?.Parent is ExpressionSyntax and not (ParenthesizedExpressionSyntax or AssignmentExpressionSyntax or BinaryExpressionSyntax { RawKind: not ((int)SyntaxKind.AsExpression or (int)SyntaxKind.IsExpression) } or AnonymousFunctionExpressionSyntax);
+        var after = awaits.GoesOnAnywhere ? ".ConfigureAwait(false)" : string.Empty;
+        return isOperand ? ("(await ", after + ")") : ("await ", after);
+    }
+
     /// <summary>What is written after the call and its semicolon: a <c>return;</c> where the function around the selection would go on otherwise.</summary>
     public static string AfterCall(SourceText text, ExtractionPlan plan)
     {

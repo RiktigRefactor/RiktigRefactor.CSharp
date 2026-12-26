@@ -47,6 +47,9 @@ public record ExtractionPlan(
     /// </summary>
     public ReturnOfFunction? ReturnOfFunction { get; init; }
 
+    /// <summary>The <c>await</c>s of the selection, which make the function async; null when it has none.</summary>
+    public AwaitsInSelection? Awaits { get; init; }
+
     /// <summary>Uses of <c>this</c> that can't be rewritten to <c>@this</c>, such as the <c>field</c> keyword.</summary>
     public IReadOnlyList<SyntaxNode> UnrewritableThisUses { get; init; } = [];
 

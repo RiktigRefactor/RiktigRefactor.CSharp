@@ -42,12 +42,12 @@ public static class MethodVerifier
 
     static string? FindDeclarationProblem(ExtractionPlan plan, MethodHome home, IMethodSymbol method)
     {
-        var isPlainPrivateMethod = method is { DeclaredAccessibility: Accessibility.Private, MethodKind: MethodKind.Ordinary, IsVirtual: false, IsOverride: false, IsAbstract: false, IsExtern: false, IsAsync: false, IsExtensionMethod: false, IsPartialDefinition: false, PartialDefinitionPart: null, PartialImplementationPart: null }
+        var isPlainPrivateMethod = method is { DeclaredAccessibility: Accessibility.Private, MethodKind: MethodKind.Ordinary, IsVirtual: false, IsOverride: false, IsAbstract: false, IsExtern: false, IsExtensionMethod: false, IsPartialDefinition: false, PartialDefinitionPart: null, PartialImplementationPart: null }
             && method.ExplicitInterfaceImplementations.IsEmpty
             && method.GetAttributes().IsEmpty
             && method.GetReturnTypeAttributes().IsEmpty
             && method.ContainingType.ToDisplayString(TypeFormat) == home.Type.ToDisplayString(TypeFormat);
-        if (!isPlainPrivateMethod || method.IsStatic != home.IsStatic)
+        if (!isPlainPrivateMethod || method.IsStatic != home.IsStatic || method.IsAsync != (plan.Awaits is not null))
         {
             return "The new method would not be the private method that was planned.";
         }

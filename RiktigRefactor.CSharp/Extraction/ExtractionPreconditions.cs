@@ -16,6 +16,7 @@ public static class ExtractionPreconditions
             ?? FindContextProblem(model, plan.Selection, form, cancellationToken)
             ?? FindControlFlowProblem(model, plan, form)
             ?? FindReturnProblem(plan, form)
+            ?? FindAwaitProblem(model, plan, form, cancellationToken)
             ?? FindThisProblem(model, plan, form)
             ?? FindExpressionProblem(model, plan, form, cancellationToken)
             ?? FindStatementProblem(plan, form)
@@ -101,11 +102,6 @@ public static class ExtractionPreconditions
         }
 
         var outsideNestedFunctions = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf(descendIntoChildren: child => !IsFunction(child) || child == node)).ToList();
-        if (outsideNestedFunctions.FirstOrDefault(IsAwait) is { } awaitNode)
-        {
-            return Refuse(RefusalCodes.ContainsAwait, $"The selection contains `await`, which a {form.Noun} that is not async can't.", awaitNode, null);
-        }
-
         var jump = outsideNestedFunctions.FirstOrDefault(node => node is YieldStatementSyntax or LabeledStatementSyntax || node.IsKind(SyntaxKind.GotoStatement));
         if (jump is not null)
         {
@@ -230,6 +226,35 @@ public static class ExtractionPreconditions
 
         var code = IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
         return Refuse(code, $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
+    }
+
+    /// <summary>An async function that is awaited goes on as the selection did, but it catches the exceptions of its code, and puts back the ambient values that its code changes, when it returns.</summary>
+    static RefusalReason? FindAwaitProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    {
+        if (plan.Awaits is not { } awaits)
+        {
+            return null;
+        }
+
+        if (awaits.Problem is not null)
+        {
+            return awaits.Problem;
+        }
+
+        var function = plan.Selection.TopLevelNodes.First().Ancestors().FirstOrDefault(IsFunction);
+        var symbol = function is AnonymousFunctionExpressionSyntax ? model.GetSymbolInfo(function, cancellationToken).Symbol : function is null ? null : model.GetDeclaredSymbol(function, cancellationToken);
+        if (symbol is not IMethodSymbol { IsAsync: true } method || !(method.ReturnsVoid || method.IsIterator || AwaitsInSelection.IsKnownTask(model.Compilation, method.ReturnType)) || method.GetAttributes().Any(attribute => attribute.AttributeClass?.Name == "AsyncMethodBuilderAttribute"))
+        {
+            return Refuse(RefusalCodes.ContainsAwait, $"The selection contains `await`, and is not in an async function that returns `void`, `Task` or `ValueTask`, so a {form.Noun} might run differently.", awaits.First, null);
+        }
+
+        var filter = plan.Selection.TopLevelNodes.First().Ancestors().TakeWhile(node => node != function).OfType<TryStatementSyntax>()
+            .Where(statement => statement.Block.Span.Contains(plan.Selection.Span))
+            .SelectMany(statement => statement.Catches)
+            .FirstOrDefault(clause => clause.Filter is not null);
+        return filter is null
+            ? null
+            : Refuse(RefusalCodes.ContainsAwait, $"An exception in the selection runs the filter `{Truncate(filter.Filter!)}` before the `finally` clauses inside it, and an async {form.Noun} would run them first.", awaits.First, null);
     }
 
     static RefusalReason? FindThisProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form)
@@ -843,15 +868,6 @@ public static class ExtractionPreconditions
             || node.IsKind(SyntaxKind.RefTypeExpression)
             || node.IsKind(SyntaxKind.RefValueExpression)
             || node.IsKind(SyntaxKind.ArgListExpression);
-
-    static bool IsAwait(SyntaxNode node) => node switch
-    {
-        AwaitExpressionSyntax => true,
-        CommonForEachStatementSyntax forEach => forEach.AwaitKeyword != default,
-        UsingStatementSyntax usingStatement => usingStatement.AwaitKeyword != default,
-        LocalDeclarationStatementSyntax declaration => declaration.AwaitKeyword != default,
-        _ => false,
-    };
 
     public static bool IsFunction(SyntaxNode node) => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or MemberDeclarationSyntax or AccessorDeclarationSyntax;
 
