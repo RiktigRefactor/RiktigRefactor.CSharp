@@ -51,6 +51,12 @@ public class SampleProject : IDisposable
 
     public void Dispose()
     {
+        // Git makes its objects read-only, and Windows does not delete such files.
+        foreach (var file in Directory.EnumerateFiles(this._directory, "*", SearchOption.AllDirectories))
+        {
+            File.SetAttributes(file, FileAttributes.Normal);
+        }
+
         Directory.Delete(this._directory, recursive: true);
         GC.SuppressFinalize(this);
     }
