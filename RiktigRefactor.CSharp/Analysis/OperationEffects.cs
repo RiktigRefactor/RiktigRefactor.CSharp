@@ -85,6 +85,14 @@ public class OperationEffects(SemanticModel model, Solution solution, Cancellati
     public static bool IsStringConcatenation(IBinaryOperation binary)
         => binary is { OperatorKind: BinaryOperatorKind.Add, Type.SpecialType: SpecialType.System_String } && IsOfLanguage(binary.OperatorMethod);
 
+    /// <summary>What the operation does without what its operands do.</summary>
+    /// <param name="meanwhile">As for <see cref="Of"/>.</param>
+    public Effects WithoutOperands(IOperation operation, SyntaxNode meanwhile)
+        => operation.ConstantValue.HasValue ? Effects.None
+            : ReviewedOperations.RunningAnything.ContainsKey(operation.Kind) ? Effects.RunsCode
+            : ReviewedOperations.WithoutHiddenEffect.ContainsKey(operation.Kind) ? OfItself(operation, meanwhile)
+            : Effects.Unknown;
+
     public VariableUses UsesOf(ISymbol variable)
     {
         if (!this._uses.TryGetValue(variable, out var uses))
@@ -336,7 +344,7 @@ public class OperationEffects(SemanticModel model, Solution solution, Cancellati
     }
 
     /// <summary>Roslyn gives a method for some operators that the language defines, such as those of <c>decimal</c> and <c>string</c>.</summary>
-    static bool IsOfLanguage(IMethodSymbol? operatorMethod) => operatorMethod is null || operatorMethod.ContainingType.SpecialType != SpecialType.None;
+    public static bool IsOfLanguage(IMethodSymbol? operatorMethod) => operatorMethod is null || operatorMethod.ContainingType.SpecialType != SpecialType.None;
 
     /// <summary>Not <c>dynamic</c>, a pointer, or a struct, such as a tuple or a union, that the compiler compares by calling its members.</summary>
     static bool IsOperandOfLanguage(ITypeSymbol? type)
@@ -376,6 +384,6 @@ public class OperationEffects(SemanticModel model, Solution solution, Cancellati
     }
 
     /// <summary>A test of a union looks at the value in it, by calling members that the union may declare itself.</summary>
-    static bool IsUnion(ITypeSymbol? type)
+    public static bool IsUnion(ITypeSymbol? type)
         => (NullableTypes.ValueTypeIn(type) ?? type)?.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.UnionAttribute") == true;
 }

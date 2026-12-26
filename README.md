@@ -456,6 +456,8 @@ var subtotal = price * qty;
 return subtotal + shipping;
 ```
 
+With `--all`, it replaces every occurrence of the expression in the function, or refuses.
+
 See more details in [docs/extract-variable.md](docs/extract-variable.md).
 
 ### Extract Method

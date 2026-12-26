@@ -7,7 +7,7 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
 /// <summary>
 /// An Extract Variable test whose input (and, unless a refusal is expected, expected output) live as files in a directory under <c>Cases/ExtractVariable</c>.
-/// The input marks the selection with <c>/*[*/</c> and <c>/*]*/</c>.
+/// The input marks the selection with <c>/*[*/</c> and <c>/*]*/</c>, and each additional occurrence with <c>/*additionalOccurrences:[*/</c> and <c>/*additionalOccurrences:]*/</c>.
 /// </summary>
 /// <param name="CaseDirectory">The case directory relative to <c>Cases/ExtractVariable</c>, such as <c>expression/basic</c>.</param>
 /// <param name="NewName">The name of the new variable.</param>
@@ -15,6 +15,16 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="NaiveMustFail">True for edge cases: the naive extraction must produce a program that fails.</param>
 public record ExtractVariableCase(string CaseDirectory, string NewName = "extracted", string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null)
 {
+    OccurrenceOptions Occurrences { get; init; } = new();
+
+    int? ReplacedOccurrences { get; init; }
+
+    IReadOnlyList<string>? RefusedPlaces { get; init; }
+
+    string? Suggestion { get; init; }
+
+    IReadOnlyList<string> SimilarPlaces { get; init; } = [];
+
     public static ExtractVariableCase InDirectory(string caseDirectory) => new(caseDirectory);
 
     public ExtractVariableCase Named(string newName) => this with { NewName = newName };
@@ -28,59 +38,55 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
 
     public ExtractVariableCase NaiveShouldFail() => this with { NaiveMustFail = true };
 
+    public ExtractVariableCase ReplacingAll(int count = 0) => this with { Occurrences = Occurrences with { All = true }, ReplacedOccurrences = count == 0 ? null : count };
+
+    public ExtractVariableCase AllowingFewerEvaluations() => this with { Occurrences = Occurrences with { AllowFewerEvaluations = true } };
+
+    /// <param name="places">Every place that prevents the extraction, as <c>file:line</c>.</param>
+    public ExtractVariableCase ExpectRefusalAt(string code, params string[] places) => this with { RefusalCode = code, RefusedPlaces = places };
+
+    public ExtractVariableCase ExpectSuggestion(string part) => this with { Suggestion = part };
+
+    /// <param name="places">Every expression that the result says looks like the replaced ones and stays, as <c>file:line</c> in the input.</param>
+    public ExtractVariableCase ExpectSimilarAt(params string[] places) => this with { SimilarPlaces = places };
+
+    public ExtractVariableCase ExpectNoSuggestion() => this with { Suggestion = string.Empty };
+
     public async Task RunAsync()
     {
-        var name = "ExtractVariable/" + CaseDirectory;
-        var testCase = TestCase.Load(name);
-        var (inputFiles, selection) = SelectionMarkers.Strip(testCase.InputFiles);
-        var span = TextSpan.FromBounds(selection.Start, selection.End);
+        RefactoringResult? result = null;
+        await CaseRunner.RunAsync(
+            "ExtractVariable/" + CaseDirectory,
+            null,
+            RefusalCode,
+            NaiveMustFail,
+            ExtractConstantCase.StripMarkers,
+            async (solution, markers) => result = await ExtractVariableRefactoring.ExtractAsync(
+                solution,
+                TestWorkspace.FindDocument(solution, markers.Selected.File),
+                SpanOf(markers),
+                NewName,
+                experimental: true,
+                AllowCallerInfoChanges,
+                Occurrences with { Additional = markers.Additional },
+                TestContext.Current.CancellationToken),
+            (solution, markers) => NaiveExtractVariable.ExtractAsync(solution, TestWorkspace.FindDocument(solution, markers.Selected.File), SpanOf(markers), NewName),
+            CallerInfoWarnings ?? [],
+            RefusedPlaces);
 
-        var runBefore = ProgramRunner.Run(inputFiles);
-        Assert.Null(runBefore.Failure);
-
-        var solution = TestWorkspace.CreateSolution(inputFiles);
-        var documentId = TestWorkspace.FindDocument(solution, selection.File);
-        var result = await ExtractVariableRefactoring.ExtractAsync(solution, documentId, span, NewName, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken);
-
-        if (RefusalCode is { } expectedCode)
+        if (Suggestion is not null)
         {
-            Assert.True(result.Status == RefactoringStatus.Refused, "Expected a refusal, but the extraction succeeded.");
-            Assert.Equal(expectedCode, Assert.Single(result.Reasons).Code);
-            CaseRunner.AssertCallerInfoRefusalSuggestsTheOption(result);
-            await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
-            return;
+            Assert.All(result!.Reasons, reason => Assert.Contains(Suggestion, reason.Suggestion ?? string.Empty));
+            Assert.True(Suggestion.Length > 0 || result.Reasons.All(reason => reason.Suggestion is null));
         }
 
-        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
-        Assert.Equal(CallerInfoWarnings ?? [], CaseRunner.CallerInfoWarnings(result));
-        var outputFiles = await TestWorkspace.ReadFilesAsync(result.NewSolution!);
-        CaseFiles.WriteExpectedIfRequested(name, outputFiles);
-
-        var expectedFiles = testCase.ExpectedFiles ?? throw new InvalidOperationException($"{name}: expected directory is missing.");
-        Assert.Equal(expectedFiles.Keys.Order(StringComparer.Ordinal), outputFiles.Keys.Order(StringComparer.Ordinal));
-        foreach (var (file, expectedText) in expectedFiles)
+        if (RefusalCode is null)
         {
-            Assert.Equal(expectedText, outputFiles[file]);
+            Assert.Equal(SimilarPlaces, result!.Warnings.Where(warning => warning.Code == WarningCodes.SimilarExpressionLeft).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}"));
+            Assert.Equal(ReplacedOccurrences, result!.ReplacedOccurrences);
+            Assert.Equal(Occurrences.AllowFewerEvaluations, result.Warnings.Any(warning => warning.Code == WarningCodes.FewerEvaluations));
         }
-
-        Assert.Null(ProgramRunner.Run(outputFiles).Failure);
-        foreach (var (file, text) in outputFiles)
-        {
-            Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
-        }
-
-        await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
     }
 
-    async Task AssertNaiveFailsIfRequiredAsync(Solution solution, DocumentId documentId, TextSpan span)
-    {
-        if (!NaiveMustFail)
-        {
-            return;
-        }
-
-        var naiveSolution = await NaiveExtractVariable.ExtractAsync(solution, documentId, span, NewName);
-        var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution));
-        Assert.True(naiveRun.Failure is not null, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
-    }
+    static TextSpan SpanOf(ExtractConstantCase.Markers markers) => TextSpan.FromBounds(markers.Selected.Start, markers.Selected.End);
 }

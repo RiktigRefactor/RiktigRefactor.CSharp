@@ -16,8 +16,11 @@ public static class ExtractVariableCommand
 
     public static RunnableRefactoring Runnable(ExtractVariableArguments arguments)
         => new(
-            (document, text, token) => ExtractVariableRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, experimental: true, arguments.AllowCallerInfoChanges, token),
+            (document, text, token) => ExtractVariableRefactoring.ExtractAsync(document.Project.Solution, document.Id, SelectedSpan(text, arguments), arguments.NewName, experimental: true, arguments.AllowCallerInfoChanges, OccurrencesOf(text, arguments), token),
             (document, text, token) => CommitDescriptions.ExtractVariableAsync(document, text, arguments, token));
+
+    static OccurrenceOptions OccurrencesOf(SourceText text, ExtractVariableArguments arguments)
+        => new([.. (arguments.Additional ?? []).Select(additional => ExtractConstantCommand.AdditionalSpan(text, additional))], arguments.All, arguments.AllowFewerEvaluations);
 
     static TextSpan SelectedSpan(SourceText text, ExtractVariableArguments arguments)
     {

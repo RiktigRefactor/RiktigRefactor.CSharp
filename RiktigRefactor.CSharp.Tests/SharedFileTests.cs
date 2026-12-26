@@ -116,7 +116,7 @@ public class SharedFileTests
     static string ProgramWith(string statements) => $"static class Program\n{{\nstatic void Log(int number) {{ }}\nstatic void Run(bool a, bool b, int n)\n{{\n{statements}\n}}\n}}\n";
 
     static Task<RefactoringResult> ExtractVariableAsync(Solution solution, DocumentId document, int position, bool experimental, bool allowCallerInfoChanges, CancellationToken cancellationToken)
-        => ExtractVariableRefactoring.ExtractAsync(solution, document, new TextSpan(position, "n + 1".Length), "number", experimental, allowCallerInfoChanges, cancellationToken);
+        => ExtractVariableRefactoring.ExtractAsync(solution, document, new TextSpan(position, "n + 1".Length), "number", experimental, allowCallerInfoChanges, cancellationToken: cancellationToken);
 
     static async Task<RefactoringResult> RefactorAsync(Refactor refactor, string program, string firstProject, string secondProject, string projectOfCursor = "First", bool allowCallerInfoChanges = false)
     {

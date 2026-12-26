@@ -81,9 +81,13 @@ public static class CommandLineRefactorings
             _ => AddOccurrences(command),
         };
 
-    /// <summary><c>newName</c> is <c>--new-name</c>. An option that holds several names has a flag for each of them.</summary>
-    public static string FlagOf(string optionName)
-        => optionName == RefactoringCatalog.NewLocalNames ? "--new-local-name" : "--" + string.Concat(optionName.Select(character => char.IsUpper(character) ? $"-{char.ToLowerInvariant(character)}" : character.ToString()));
+    /// <summary><c>newName</c> is <c>--new-name</c>. An option that holds several names has a flag for each of them, and <c>allOccurrences</c> is <c>--all</c>.</summary>
+    public static string FlagOf(string optionName) => optionName switch
+    {
+        RefactoringCatalog.NewLocalNames => "--new-local-name",
+        RefactoringCatalog.AllOccurrences => "--all",
+        _ => "--" + string.Concat(optionName.Select(character => char.IsUpper(character) ? $"-{char.ToLowerInvariant(character)}" : character.ToString())),
+    };
 
     static Func<ParseResult, object?> AddSwitch(Command command, RefactoringOption option)
     {
@@ -154,7 +158,7 @@ public static class CommandLineRefactorings
     /// <summary>The flags of <c>additionalOccurrences</c>.</summary>
     static Func<ParseResult, object?> AddOccurrences(Command command)
     {
-        var ranges = new Option<string[]>("--also") { Description = "A further occurrence of the same literal in the same file, as line:column-line:column. Repeat for several." };
+        var ranges = new Option<string[]>("--also") { Description = "A further occurrence of the same expression in the same file, as line:column-line:column. Repeat for several." };
         var patterns = new Option<string[]>("--also-selection-pattern") { Description = "A further occurrence, found by a regular expression with one capturing group around it. Repeat for several." };
         command.Options.Add(ranges);
         command.Options.Add(patterns);

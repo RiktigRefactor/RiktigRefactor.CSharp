@@ -91,6 +91,7 @@ public static class RefusalCodes
     public const string ReturnConversionDiffers = "return-conversion-differs";
     public const string ObservableAfterReturn = "observable-after-return";
     public const string OccurrenceDiffers = "occurrence-differs";
+    public const string OccurrenceNotSupported = "occurrence-not-supported";
     public const string LiteralInConstantExpression = "literal-in-constant-expression";
     public const string NotAGitRepository = "not-a-git-repository";
     public const string FileOutsideWorkspace = "file-outside-workspace";

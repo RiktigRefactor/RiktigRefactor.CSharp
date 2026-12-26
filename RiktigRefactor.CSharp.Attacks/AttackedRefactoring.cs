@@ -51,6 +51,8 @@ public record AttackedRefactoring(
     const string AllowDynamicAccess = "--allow-dynamic-access";
     const string AllowNameTextChanges = "--allow-name-text-changes";
     const string AllowCallerInfoChanges = "--allow-caller-info-changes";
+    const string AllOccurrences = "--all";
+    const string AllowFewerEvaluations = "--allow-fewer-evaluations";
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
     const string AllowEvaluationOrderChanges = "--allow-evaluation-order-changes";
@@ -308,7 +310,17 @@ public record AttackedRefactoring(
         "the name of the new variable",
         "Added",
         "var count = 1; Console.WriteLine(/*[a*/count + 1/*]a*/);",
-        (solution, document, attack, cancellationToken) => ExtractVariableRefactoring.ExtractAsync(solution, document, SelectionOf(attack), attack.Argument, experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
+        (solution, document, attack, cancellationToken) => ExtractVariableRefactoring.ExtractAsync(
+            solution,
+            document,
+            SelectionOf(attack),
+            attack.Argument,
+            experimental: true,
+            attack.Has(AllowCallerInfoChanges),
+            new OccurrenceOptions(All: attack.Has(AllOccurrences), AllowFewerEvaluations: attack.Has(AllowFewerEvaluations)),
+            cancellationToken),
+        AllOccurrences,
+        AllowFewerEvaluations);
 
     public static AttackedRefactoring InlineVariable { get; } = ForStatements(
         "InlineVariable",
@@ -556,8 +568,8 @@ public record AttackedRefactoring(
 
     static TextSpan SelectionOf(Attack attack) => TextSpan.FromBounds(attack.Place.Start, attack.Place.End);
 
-    static AttackedRefactoring ForStatements(string name, string title, string specPage, string commandLine, string argument, string exampleArgument, string exampleStatements, Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> refactorAsync)
-        => ForMembers(name, title, specPage, commandLine, argument, exampleArgument, "    static void Main()\n    {\n        " + exampleStatements + "\n    }", refactorAsync);
+    static AttackedRefactoring ForStatements(string name, string title, string specPage, string commandLine, string argument, string exampleArgument, string exampleStatements, Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> refactorAsync, params string[] otherOptions)
+        => ForMembers(name, title, specPage, commandLine, argument, exampleArgument, "    static void Main()\n    {\n        " + exampleStatements + "\n    }", refactorAsync, otherOptions);
 
     /// <summary>An experimental refactoring; it attacks a selection if its example does.</summary>
     static AttackedRefactoring ForMembers(string name, string title, string specPage, string commandLine, string argument, string exampleArgument, string exampleMembers, Func<Solution, DocumentId, Attack, CancellationToken, Task<RefactoringResult>> refactorAsync, params string[] otherOptions)

@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rename;
@@ -6,7 +7,7 @@ using RiktigRefactor.CSharp.Rename;
 namespace RiktigRefactor.CSharp.Tool;
 
 /// <summary>A solution whose files give the locations of a request with <see cref="SelectionMarkers"/>, and that no longer has the markers.</summary>
-public class MarkedSolution
+public partial class MarkedSolution
 {
     readonly Solution _original;
 
@@ -106,7 +107,7 @@ public class MarkedSolution
         {
             Edits = edits,
             Warnings = [.. result.Warnings.Select(warning => warning with { Location = InFile(warning.Location) })],
-            Reasons = [.. result.Reasons.Select(reason => reason with { Location = InFile(reason.Location) })],
+            Reasons = [.. result.Reasons.Select(reason => reason with { Location = InFile(reason.Location), Suggestion = InFile(reason.Suggestion, reason.Location?.File) })],
         };
     }
 
@@ -148,6 +149,19 @@ public class MarkedSolution
         var range = markers.InFile(new FileRange(file, start, location.End ?? start));
         return location with { Start = range.Start, End = location.End is null ? null : range.End };
     }
+
+    /// <summary>A suggestion can give ranges, such as `--from 3:5 --to 3:9` and `--also 4:5-4:9`.</summary>
+    string? InFile(string? suggestion, string? file)
+        => suggestion is null || file is null || MarkersOf(file) is not { } markers
+            ? suggestion
+            : RangeInText().Replace(suggestion, match =>
+            {
+                var range = markers.InFile(new FileRange(file, RefactoringCommand.ParsePosition(match.Groups["start"].Value), RefactoringCommand.ParsePosition(match.Groups["end"].Value)));
+                return $"{range.Start.Line}:{range.Start.Column}{match.Groups["between"].Value}{range.End.Line}:{range.End.Column}";
+            });
+
+    [GeneratedRegex(@"(?<start>\d+:\d+)(?<between>-| --to )(?<end>\d+:\d+)")]
+    private static partial Regex RangeInText();
 
     FileRange? InFile(FileRange? range)
         => range is not null && this._markers.TryGetValue(range.File, out var markers) ? markers.InFile(range) : range;
