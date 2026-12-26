@@ -989,6 +989,33 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .RunAsync();
 
+    // The object that holds `offset` for the lambda in the selection holds `this` too, and the handler that uses only `this` is a method of it. Without that lambda it is a method of the button, and equal for all calls.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DelegateOfThisLeftBehind()
+        => ExtractMethodCase.InDirectory("refuse/delegate-of-this-left-behind")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `offset` is in a loop, so the handler that uses only `this` is a method of the button. In the new method, `offset` would be an outermost local, and the handler a method of the object that holds it.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DelegateOfThisBesideCapturedLocal()
+        => ExtractMethodCase.InDirectory("refuse/delegate-of-this-beside-captured-local")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The lambda that captures `offset` does not use `this`, but the object that holds `offset` holds `this` for the handler.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DelegateOfThisWithoutCapturedParameter()
+        => ExtractMethodCase.InDirectory("refuse/delegate-of-this-without-captured-parameter")
+            .ExpectRefusal("method-identity-observable")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The object that holds `offset` holds `this` too, so the lambda that uses only `this` is a method of it as well.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]

@@ -17,7 +17,8 @@ public static class DelegateCaches
 {
     public static RefusalReason? FindProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
         => FindDelegateWhereTheTypeInitializes(model, plan, form, cancellationToken)
-            ?? FindClosureSharedWithCodeOutside(plan, form);
+            ?? FindClosureSharedWithCodeOutside(plan, form)
+            ?? FindDelegateOfThisLeftBehind(model, plan, form, cancellationToken);
 
     /// <summary>
     /// The delegates of a static method group that depends on a type parameter of a method are kept for that method alone,
@@ -138,6 +139,16 @@ public static class DelegateCaches
             ? Refuse(
                 $"A lambda or local function captures `{capturedAndDeclaredInside.Name}`, which the compiler may keep in one object with the variables captured outside the selection; in the {form.Noun} it would be in an object of its own.",
                 plan.Selection.TopLevelNodes.First())
+            : null;
+    }
+
+    static RefusalReason? FindDelegateOfThisLeftBehind(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    {
+        var member = plan.Selection.TopLevelNodes.First().Ancestors().OfType<MemberDeclarationSyntax>().First();
+        return new DelegatesOfThis(model, member, plan.Selection.Span, cancellationToken).FindLeftBehind() is { } function
+            ? Refuse(
+                $"`{Truncate(function)}` uses `this` and no variable. Its delegates are methods of the object that holds the variables that lambdas in the selection capture; with those in a {form.Noun}, they would be methods of `this`, which code can tell by comparing the delegates or their `Target`.",
+                function)
             : null;
     }
 

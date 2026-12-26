@@ -58,16 +58,16 @@ public static class MethodPreconditions
             ?? FindLocalDeclarationProblem(model, plan, cancellationToken)
             ?? FindReadonlyWrite(model, plan, cancellationToken)
             ?? FindTypeParameterProblem(plan, home)
-            ?? FindDelegateSharingThis(model, plan, home, cancellationToken)
+            ?? FindMovedDelegateOfThis(model, plan, home, cancellationToken)
             ?? DelegateCaches.FindMethodGroupSharedWithTheMember(model, plan, home.Member, cancellationToken)
             ?? DelegateCaches.FindLambdaSharedWithTheMember(model, plan, home.Member, home.TypeParameters.Count > 0, cancellationToken)
             ?? DelegateCaches.FindLambdaInGenericLocalFunction(model, plan, home.NestedFunctions, cancellationToken);
 
-    static RefusalReason? FindDelegateSharingThis(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
-        => LostCaptures.FindDelegateSharingThis(model, home.Member, plan.Selection.Span, cancellationToken) is { } function
+    static RefusalReason? FindMovedDelegateOfThis(SemanticModel model, ExtractionPlan plan, MethodHome home, CancellationToken cancellationToken)
+        => new DelegatesOfThis(model, home.Member, plan.Selection.Span, cancellationToken).FindMoved() is { } function
             ? Refuse(
                 RefusalCodes.MethodIdentityObservable,
-                $"`{function}` uses `this`, and is a method of the object that holds the variables of another lambda or local function that also does. In different methods they would have different objects, which code can compare as the `Target` of their delegates.",
+                $"`{function}` uses `this` and no variable, so whether its delegates are methods of `this`, or of an object that holds variables, depends on the other lambdas and local functions around it. In the new method it would be the other one, which code can tell by comparing the delegates or their `Target`.",
                 function,
                 null)
             : null;

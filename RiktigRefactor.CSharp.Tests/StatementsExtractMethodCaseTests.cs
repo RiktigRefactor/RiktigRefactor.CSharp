@@ -168,6 +168,13 @@ public class StatementsExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("statements/captured-by-only-lambda")
             .RunAsync();
 
+    // Every lambda that shares the object moves, and the new method makes one for each run too.
+    [Fact]
+    [Spec("C# spec §12.22.6.2 Captured outer variables")]
+    public Task DelegatesThatShareAnObject()
+        => ExtractMethodCase.InDirectory("statements/delegates-that-share-an-object")
+            .RunAsync();
+
     // The lambda captures the `count` that is declared with what the method returns, and the method's own is gone by then.
     [Fact]
     [Spec("C# spec §12.22.6.2 Captured outer variables")]
