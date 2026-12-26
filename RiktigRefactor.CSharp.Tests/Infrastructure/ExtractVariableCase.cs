@@ -23,6 +23,8 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
 
     string? Suggestion { get; init; }
 
+    IReadOnlyList<string> SimilarPlaces { get; init; } = [];
+
     public static ExtractVariableCase InDirectory(string caseDirectory) => new(caseDirectory);
 
     public ExtractVariableCase Named(string newName) => this with { NewName = newName };
@@ -44,6 +46,9 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
     public ExtractVariableCase ExpectRefusalAt(string code, params string[] places) => this with { RefusalCode = code, RefusedPlaces = places };
 
     public ExtractVariableCase ExpectSuggestion(string part) => this with { Suggestion = part };
+
+    /// <param name="places">Every expression that the result says looks like the replaced ones and stays, as <c>file:line</c> in the input.</param>
+    public ExtractVariableCase ExpectSimilarAt(params string[] places) => this with { SimilarPlaces = places };
 
     public ExtractVariableCase ExpectNoSuggestion() => this with { Suggestion = string.Empty };
 
@@ -77,6 +82,7 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
 
         if (RefusalCode is null)
         {
+            Assert.Equal(SimilarPlaces, result!.Warnings.Where(warning => warning.Code == WarningCodes.SimilarExpressionLeft).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}"));
             Assert.Equal(ReplacedOccurrences, result!.ReplacedOccurrences);
             Assert.Equal(Occurrences.AllowFewerEvaluations, result.Warnings.Any(warning => warning.Code == WarningCodes.FewerEvaluations));
         }

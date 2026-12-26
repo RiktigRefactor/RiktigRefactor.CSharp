@@ -45,7 +45,8 @@ if (subtotal > limit)
 ```
 
 - An occurrence is the same expression in the syntax tree, whatever its formatting, comments and parentheses, in which every name means the same.
-  A literal can be spelled in another way: `16` and `0x10` are the same.
+  A literal can be spelled in another way, `16` and `0x10`, and so can a member: `total` and `this.total`, or `Math.Max` and `System.Math.Max`.
+  An expression that only looks the same, because a name in it means something else or its operands are the other way around (`2 * size` for `size * 2`), stays, and gets a `similar-expression-left` warning at its place.
 - The variable is declared before the statement of the first occurrence, and has to reach every other: they are in that statement, or later in its block, also in the blocks inside it.
 - The refusal has a reason with a location for each occurrence that can't be replaced and for each place that may change the value.
   It suggests only what was tried and succeeds, such as the `--also` options for the occurrences that are safe.
@@ -63,7 +64,7 @@ if (subtotal > limit)
 - Code that leaves the function, such as a block that ends with `return` or `throw`, is not in between.
 - An expression that can run code, or that makes an object, also a string, each time is refused.
   `--allow-fewer-evaluations` (protocol option `allowFewerEvaluations`) accepts it, with a `fewer-evaluations` warning; the program can behave differently then.
-  With `--all`, what may change the value in between is still refused; with `--also`, only an assignment of a variable in the expression is.
+  With `--all`, what may change the value in between is still refused, and so is any read of a `volatile` field, or with `Volatile` or `Interlocked`, which another thread changes; with `--also`, only an assignment of a variable in the expression is.
 
 ## What is refused
 

@@ -17,7 +17,12 @@ public class VariableOccurrences(SemanticModel model, Solution solution, Occurre
 
     /// <summary>The occurrences that `allOccurrences` asks for: all in the innermost function around the selection that has a body with statements.</summary>
     public static IReadOnlyList<ExpressionSyntax> FindAll(ExpressionSyntax selection, SemanticModel model, CancellationToken cancellationToken)
-        => ScopeOf(selection) is { } scope ? SameExpressions.In(scope, selection, model, cancellationToken) : [];
+        => ScopeOf(selection) is { } scope ? new SameExpressions(model, cancellationToken).In(scope, selection) : [];
+
+    /// <summary>A warning for each expression that stays, though a reader could take it for an occurrence.</summary>
+    public IEnumerable<Warning> WarnAboutResembling(ExpressionSyntax selection)
+        => new SameExpressions(model, cancellationToken).Resembling(ScopeOf(selection)!, selection)
+            .Select(expression => new Warning(WarningCodes.SimilarExpressionLeft, $"`{ShortText.Of(expression)}` looks like the expression, but stays: a name in it means something else, or its operands are the other way around.", where(expression)));
 
     /// <summary>The body of the innermost function around the selection that has one with statements.</summary>
     public static SyntaxNode? ScopeOf(ExpressionSyntax selection)
@@ -46,9 +51,15 @@ public class VariableOccurrences(SemanticModel model, Solution solution, Occurre
             reasons.Add(new RefusalReason(RefusalCodes.ValueNotStable, "Evaluating the expression once may not give what evaluating it at each occurrence does: it can run code, or make another object each time.", where(first), null));
         }
 
-        if (value.CanChange)
+        if (value.CanChange || value.IsFixedOnlyMeanwhile)
         {
             reasons.AddRange(elsewhere.Select(other => NotSupported("This occurrence is in a function that can run at another time, when the expression may have another value.", other)));
+        }
+
+        // Another thread writes what is volatile, at any time.
+        if (options.All && FindReadOfOtherThreads(first) is { } read)
+        {
+            reasons.Add(Changes($"`{ShortText.Of(read)}` is read in the way that is for values which another thread changes, so it can change between the first occurrence and the last.", read));
         }
 
         // Where the caller chose the occurrences, the option also accepts what may change an object in between.
@@ -70,20 +81,49 @@ public class VariableOccurrences(SemanticModel model, Solution solution, Occurre
     {
         if (WrittenOperations.Of(model, SameExpressions.WithoutParentheses(expression), cancellationToken) is not { } operation)
         {
-            return new Value(false, true);
+            return new Value(false, true, false);
         }
 
         // While the function waits, a constructor can go on and write a readonly field.
         var meanwhile = block.DescendantNodes().Any(node => node is AwaitExpressionSyntax) ? block : (SyntaxNode)expression;
-        var effects = this._effects.Of(operation, meanwhile);
+        var isWaiting = meanwhile == block || block.DescendantNodes().Any(node => node is YieldStatementSyntax);
+        var fixedFields = isWaiting ? [] : operation.DescendantsAndSelf().Where(IsFixedStaticField).ToHashSet();
+        var effects = operation.DescendantsAndSelf().Where(part => !fixedFields.Contains(part)).Aggregate(Effects.None, (all, part) => all | this._effects.WithoutOperands(part, meanwhile));
         var makesObject = operation.DescendantsAndSelf().Any(MakesObject) && operation.Type is not { IsValueType: true, SpecialType: not SpecialType.None };
         var declares = expression.DescendantNodesAndSelf().Any(node => node is VariableDesignationSyntax);
         var isProven = !effects.HasFlag(Effects.RunsCode) && !effects.HasFlag(Effects.Unknown) && !makesObject && !declares;
 
         // The variables in it are looked at apart.
         var readsMemory = operation.DescendantsAndSelf().Any(read => read is not (ILocalReferenceOperation or IParameterReferenceOperation) && this._effects.WithoutOperands(read, meanwhile).HasFlag(Effects.ReadsMemory));
-        return new Value(isProven, !isProven || readsMemory);
+        return new Value(isProven, !isProven || readsMemory, fixedFields.Count > 0);
     }
+
+    /// <summary>
+    /// True for a `static readonly` field of a type whose values can't change. The first read can initialize the class, and the others find that done.
+    /// Only the static constructor and the initializers of the class write the field, and while they call a function, they wait for it.
+    /// </summary>
+    bool IsFixedStaticField(IOperation operation)
+        => operation is IFieldReferenceOperation { Field: { IsStatic: true, IsReadOnly: true, IsVolatile: false } field }
+            && HarmlessOperations.IsOfLanguage(field.Type)
+            && !operation.Syntax.Ancestors().Any(ancestor => ancestor is ConstructorDeclarationSyntax constructor && constructor.Modifiers.Any(SyntaxKind.StaticKeyword))
+            && field.ContainingType.DeclaringSyntaxReferences.All(part => IsNeverLent(field, part.GetSyntax(cancellationToken)));
+
+    /// <summary>A static constructor can lend a reference to the field to a call, which can keep it.</summary>
+    bool IsNeverLent(IFieldSymbol field, SyntaxNode type)
+        => model.Compilation.ContainsSyntaxTree(type.SyntaxTree)
+            && !ConfigurationDependentCode.IsIn(type.SyntaxTree, solution, cancellationToken)
+            && type.DescendantNodes().OfType<IdentifierNameSyntax>()
+                .Where(name => name.Identifier.ValueText == field.Name)
+                .Select(name => name.Parent is MemberAccessExpressionSyntax access && access.Name == name ? access : (ExpressionSyntax)name)
+                .All(use => !ReferencesPassed.IsWrittenOrReferenced(use) || use.Parent is AssignmentExpressionSyntax);
+
+    ExpressionSyntax? FindReadOfOtherThreads(ExpressionSyntax expression)
+        => expression.DescendantNodesAndSelf().OfType<ExpressionSyntax>().FirstOrDefault(part => model.GetSymbolInfo(part, cancellationToken).Symbol switch
+        {
+            IFieldSymbol field => field.IsVolatile,
+            IMethodSymbol method => method.ContainingType?.ToDisplayString() is "System.Threading.Volatile" or "System.Threading.Interlocked" || method.Name == "VolatileRead",
+            _ => false,
+        });
 
     static bool MakesObject(IOperation operation)
         => operation is IArrayCreationOperation or IDelegateCreationOperation or IAnonymousFunctionOperation
@@ -202,7 +242,8 @@ public class VariableOccurrences(SemanticModel model, Solution solution, Occurre
 
     /// <param name="IsProven">Whether each evaluation gives the same as long as nothing that the expression reads is changed.</param>
     /// <param name="CanChange">Whether code that assigns none of the variables in the expression can change the value.</param>
-    record Value(bool IsProven, bool CanChange);
+    /// <param name="IsFixedOnlyMeanwhile">Whether the value can be another one when the function has returned, since the class was not initialized when it ran.</param>
+    record Value(bool IsProven, bool CanChange, bool IsFixedOnlyMeanwhile);
 
     /// <param name="Reasons">Why the occurrences can't be replaced; none if they can.</param>
     /// <param name="IsAssumed">Whether that relies on the caller, who allowed it.</param>

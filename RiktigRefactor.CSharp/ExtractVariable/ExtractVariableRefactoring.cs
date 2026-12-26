@@ -57,7 +57,7 @@ public static class ExtractVariableRefactoring
         var (first, others) = request.Occurrences.All ? FindAll(code, selection) : (selection, []);
         foreach (var span in request.Occurrences.Additional ?? [])
         {
-            if (ExpressionAt(root, span) is not { } other || !SameExpressions.AreSame(first, other, code.Model, cancellationToken))
+            if (ExpressionAt(root, span) is not { } other || !new SameExpressions(code.Model, cancellationToken).AreSame(first, other))
             {
                 return RefactoringResult.Refuse(RefusalCodes.OccurrenceDiffers, "An additional occurrence is not exactly one expression that is the same as the selection, with names that mean the same.", code.Where(span));
             }
@@ -96,7 +96,8 @@ public static class ExtractVariableRefactoring
         }
 
         var warning = new Warning(WarningCodes.FewerEvaluations, "The expression is evaluated once now, instead of at each occurrence, and the tool can't tell that each evaluation gave the same.", code.Where(first.Span));
-        return result.WithWarnings(isAssumed ? [warning] : []) with { ReplacedOccurrences = request.Occurrences.All ? others.Count + 1 : null };
+        var resembling = request.Occurrences.All ? code.Occurrences(request.Occurrences).WarnAboutResembling(selection) : [];
+        return result.WithWarnings(isAssumed ? [warning] : []).WithWarnings(resembling) with { ReplacedOccurrences = request.Occurrences.All ? others.Count + 1 : null };
     }
 
     /// <summary>Every occurrence, and the one to evaluate the expression at: the first, or in a statement with several, the first whose evaluation can be moved to before the statement.</summary>

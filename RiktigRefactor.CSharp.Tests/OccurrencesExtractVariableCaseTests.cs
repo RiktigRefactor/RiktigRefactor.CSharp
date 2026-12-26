@@ -35,6 +35,33 @@ public class OccurrencesExtractVariableCaseTests
     public Task SameTextWithAnotherMeaning()
         => ExtractVariableCase.InDirectory("success/same-text-with-another-meaning")
             .ReplacingAll(2)
+            .ExpectSimilarAt("Program.cs:13")
+            .RunAsync();
+
+    // A written `this.` or name of a type makes no difference.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    public Task MembersWithAndWithoutQualifier()
+        => ExtractVariableCase.InDirectory("success/members-with-and-without-qualifier")
+            .AllowingFewerEvaluations()
+            .ReplacingAll(2)
+            .RunAsync();
+
+    // It is no occurrence, but the result says where it is.
+    [Fact]
+    [Spec("C# spec §12.10.2 Multiplication operator")]
+    public Task OperandsTheOtherWayAround()
+        => ExtractVariableCase.InDirectory("success/operands-the-other-way-around")
+            .ReplacingAll(2)
+            .ExpectSimilarAt("Program.cs:9")
+            .RunAsync();
+
+    // Nothing writes it once the class is initialized.
+    [Fact]
+    [Spec("C# spec §15.5.3 Readonly fields")]
+    public Task StaticReadonlyField()
+        => ExtractVariableCase.InDirectory("success/static-readonly-field")
+            .ReplacingAll(2)
             .RunAsync();
 
     // No call can change a local variable that nothing captures.
@@ -154,6 +181,25 @@ public class OccurrencesExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("refuse/variable-changed-before-jump-back")
             .ReplacingAll()
             .ExpectRefusalAt("variable-may-change", "Program.cs:13")
+            .RunAsync();
+
+    // Another thread writes it, which ends the loop.
+    [Fact]
+    [Spec("C# spec §15.5.4 Volatile fields")]
+    public Task VolatileFieldInLoop()
+        => ExtractVariableCase.InDirectory("refuse/volatile-field-in-loop")
+            .AllowingFewerEvaluations()
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:10", "Program.cs:11")
+            .RunAsync();
+
+    // The function runs while the class is initialized, and the lambda after it.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task StaticReadonlyFieldInLambda()
+        => ExtractVariableCase.InDirectory("refuse/static-readonly-field-in-lambda")
+            .ReplacingAll()
+            .ExpectRefusalAt("occurrence-not-supported", "Program.cs:12")
             .RunAsync();
 
     // The variable is not assigned in the other branch.

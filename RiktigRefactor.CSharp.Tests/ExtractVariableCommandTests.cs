@@ -158,6 +158,22 @@ public class ExtractVariableCommandTests : IDisposable
     }
 
     [Fact]
+    public async Task TheSuggestedRangesAreThoseInTheFileWithItsMarkers()
+    {
+        const string Marked = "class Program\n{\n    static void Main()\n    {\n        var a = 20;\n        System.Console.WriteLine(/*[*/a * 2/*]*/ + a * 2);\n        a = 5;\n        System.Console.WriteLine(a * 2);\n    }\n}\n";
+        WriteProject(Marked);
+        await RestoreAsync();
+        string[] common = ["--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--new-name", "doubled"];
+
+        var (exitCode, _, error) = await CommandLineRun.RunAsync("extract-variable", [.. common, "--all"]);
+
+        Assert.Equal(RefactoringCommand.ExitRefused, exitCode);
+        Assert.Contains("`--from 6:39 --to 6:44 --also 6:52-6:57`", error);
+        var (followed, _, problem) = await CommandLineRun.RunAsync("extract-variable", [.. common, "--from", "6:39", "--to", "6:44", "--also", "6:52-6:57"]);
+        Assert.True(followed == RefactoringCommand.ExitSuccess, problem);
+    }
+
+    [Fact]
     public async Task AllWithAlsoIsAMistake()
     {
         WriteProject(RepeatedSource);

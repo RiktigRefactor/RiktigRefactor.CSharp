@@ -1,4 +1,152 @@
-﻿author-occurrences-all-5-0001 m0_1: accepted
+﻿attack-csharp-58-pass-ident anon: refused, value-not-stable
+attack-csharp-58-pass-ident arr: refused, value-not-stable
+attack-csharp-58-pass-ident asobject: refused, value-not-stable
+attack-csharp-58-pass-ident castiface: refused, value-not-stable
+attack-csharp-58-pass-ident castobj: refused, value-not-stable
+attack-csharp-58-pass-ident chartostr: refused, value-not-stable
+attack-csharp-58-pass-ident constconcat: accepted
+attack-csharp-58-pass-ident defaultexpr: refused, target-typed-expression
+attack-csharp-58-pass-ident enumbox: refused, selection-is-variable
+attack-csharp-58-pass-ident nullableval: refused, variable-may-change
+attack-csharp-58-pass-ident strindex: refused, invalid-selection
+attack-csharp-58-pass-ident substring: refused, invalid-selection
+attack-csharp-58-pass-ident tupleobj: accepted
+attack-csharp-58-pass-ident withexpr: refused, value-not-stable
+attack-csharp-58-pass-ident withstruct: refused, value-not-stable
+attack-csharp-58-pass-middle arrfield: refused, variable-may-change
+attack-csharp-58-pass-middle awaitmid: refused, variable-may-change
+attack-csharp-58-pass-middle brk: refused, variable-may-change
+attack-csharp-58-pass-middle coalesce: refused, variable-may-change
+attack-csharp-58-pass-middle compound: refused, variable-may-change
+attack-csharp-58-pass-middle concat: refused, variable-may-change
+attack-csharp-58-pass-middle decon: refused, variable-may-change
+attack-csharp-58-pass-middle dowhile: refused, invalid-selection
+attack-csharp-58-pass-middle elem: refused, variable-may-change
+attack-csharp-58-pass-middle elemincr: refused, variable-may-change
+attack-csharp-58-pass-middle evt: refused, variable-may-change
+attack-csharp-58-pass-middle foreacharr: accepted
+attack-csharp-58-pass-middle foreachlist: refused, variable-may-change
+attack-csharp-58-pass-middle forheader: refused, invalid-selection
+attack-csharp-58-pass-middle getter: refused, variable-may-change
+attack-csharp-58-pass-middle gotoback: refused, invalid-selection
+attack-csharp-58-pass-middle implconv: refused, variable-may-change
+attack-csharp-58-pass-middle incr: refused, variable-may-change
+attack-csharp-58-pass-middle indexer: refused, variable-may-change
+attack-csharp-58-pass-middle interp: refused, variable-may-change
+attack-csharp-58-pass-middle lambda: refused, variable-may-change
+attack-csharp-58-pass-middle lambdarun: refused, variable-may-change
+attack-csharp-58-pass-middle localonly: accepted
+attack-csharp-58-pass-middle lockstmt: refused, variable-may-change
+attack-csharp-58-pass-middle loopback: accepted
+attack-csharp-58-pass-middle looplater: refused, variable-may-change
+attack-csharp-58-pass-middle loopvar: refused, variable-may-change
+attack-csharp-58-pass-middle newarr: accepted
+attack-csharp-58-pass-middle newobj: refused, variable-may-change
+attack-csharp-58-pass-middle nullcond: refused, variable-may-change
+attack-csharp-58-pass-middle pattern: refused, variable-may-change
+attack-csharp-58-pass-middle refarg: refused, variable-may-change
+attack-csharp-58-pass-middle reflocal: refused, variable-may-change
+attack-csharp-58-pass-middle ret: accepted
+attack-csharp-58-pass-middle retloop: accepted
+attack-csharp-58-pass-middle span: refused, variable-may-change
+attack-csharp-58-pass-middle spin: refused, value-not-stable, variable-may-change
+attack-csharp-58-pass-middle spinplain: refused, occurrence-not-supported
+attack-csharp-58-pass-middle staticinit: refused, variable-may-change
+attack-csharp-58-pass-middle swexpr: accepted
+attack-csharp-58-pass-middle throwcatch: refused, variable-may-change
+attack-csharp-58-pass-middle tryret: refused, variable-may-change
+attack-csharp-58-pass-middle useroper: refused, variable-may-change
+attack-csharp-58-pass-middle usingstmt: refused, variable-may-change
+attack-csharp-58-pass-middle yieldmid: refused, variable-may-change
+attack-csharp-58-pass-middlef arrfield: refused, variable-may-change
+attack-csharp-58-pass-middlef awaitmid: refused, variable-may-change
+attack-csharp-58-pass-middlef brk: refused, variable-may-change
+attack-csharp-58-pass-middlef coalesce: refused, variable-may-change
+attack-csharp-58-pass-middlef compound: refused, variable-may-change
+attack-csharp-58-pass-middlef concat: refused, variable-may-change
+attack-csharp-58-pass-middlef decon: refused, variable-may-change
+attack-csharp-58-pass-middlef dowhile: refused, invalid-selection
+attack-csharp-58-pass-middlef elem: refused, variable-may-change
+attack-csharp-58-pass-middlef elemincr: refused, variable-may-change
+attack-csharp-58-pass-middlef evt: refused, variable-may-change
+attack-csharp-58-pass-middlef foreacharr: accepted
+attack-csharp-58-pass-middlef foreachlist: refused, variable-may-change
+attack-csharp-58-pass-middlef forheader: refused, invalid-selection
+attack-csharp-58-pass-middlef getter: refused, variable-may-change
+attack-csharp-58-pass-middlef gotoback: refused, invalid-selection
+attack-csharp-58-pass-middlef implconv: refused, variable-may-change
+attack-csharp-58-pass-middlef incr: refused, variable-may-change
+attack-csharp-58-pass-middlef indexer: refused, variable-may-change
+attack-csharp-58-pass-middlef interp: refused, variable-may-change
+attack-csharp-58-pass-middlef lambda: refused, variable-may-change
+attack-csharp-58-pass-middlef lambdarun: refused, variable-may-change
+attack-csharp-58-pass-middlef localonly: accepted
+attack-csharp-58-pass-middlef lockstmt: refused, variable-may-change
+attack-csharp-58-pass-middlef loopback: accepted
+attack-csharp-58-pass-middlef looplater: refused, variable-may-change
+attack-csharp-58-pass-middlef loopvar: refused, variable-may-change
+attack-csharp-58-pass-middlef newarr: accepted
+attack-csharp-58-pass-middlef newobj: refused, variable-may-change
+attack-csharp-58-pass-middlef nullcond: refused, variable-may-change
+attack-csharp-58-pass-middlef pattern: refused, variable-may-change
+attack-csharp-58-pass-middlef refarg: refused, variable-may-change
+attack-csharp-58-pass-middlef reflocal: refused, variable-may-change
+attack-csharp-58-pass-middlef ret: accepted
+attack-csharp-58-pass-middlef retloop: accepted
+attack-csharp-58-pass-middlef span: refused, variable-may-change
+attack-csharp-58-pass-middlef spinplain: refused, occurrence-not-supported
+attack-csharp-58-pass-middlef staticinit: refused, variable-may-change
+attack-csharp-58-pass-middlef swexpr: accepted
+attack-csharp-58-pass-middlef throwcatch: refused, variable-may-change
+attack-csharp-58-pass-middlef tryret: refused, variable-may-change
+attack-csharp-58-pass-middlef useroper: refused, variable-may-change
+attack-csharp-58-pass-middlef usingstmt: refused, variable-may-change
+attack-csharp-58-pass-middlef yieldmid: refused, variable-may-change
+attack-csharp-58-pass-same boxed: accepted
+attack-csharp-58-pass-same casex: refused, occurrence-not-supported
+attack-csharp-58-pass-same checkedctx: refused, would-introduce-errors
+attack-csharp-58-pass-same cond: refused, evaluation-order
+attack-csharp-58-pass-same constbyte: refused, target-typed-expression
+attack-csharp-58-pass-same constenum: refused, target-typed-expression
+attack-csharp-58-pass-same constpick: refused, target-typed-expression
+attack-csharp-58-pass-same constuint: refused, invalid-selection
+attack-csharp-58-pass-same formattable: refused, variable-may-change, value-not-stable
+attack-csharp-58-pass-same generic: refused, target-typed-expression
+attack-csharp-58-pass-same interned: refused, value-not-stable
+attack-csharp-58-pass-same lambdause: accepted
+attack-csharp-58-pass-same lambdawrite: refused, variable-may-change
+attack-csharp-58-pass-same literalforms: accepted
+attack-csharp-58-pass-same nameofx: refused, occurrence-not-supported
+attack-csharp-58-pass-same nullable: refused, variable-may-change
+attack-csharp-58-pass-same pattern: accepted
+attack-csharp-58-pass-same plainspin: refused, invalid-selection
+attack-csharp-58-pass-same refarg2: refused, invalid-selection
+attack-csharp-58-pass-same refarg: refused, invalid-selection
+attack-csharp-58-pass-same shadow: accepted
+attack-csharp-58-pass-same staticlambda: refused, would-introduce-errors
+attack-csharp-58-pass-same structelem: refused, invalid-selection
+attack-csharp-58-pass-same structlocal: refused, selection-is-variable
+attack-csharp-58-pass-same structmove: refused, selection-is-variable
+attack-csharp-58-pass-same thisq: refused, variable-may-change
+attack-csharp-58-pass-same trivia: accepted
+attack-csharp-58-pass-same zero: accepted
+attack-csharp-58-pass-scope catchblock: refused, invalid-selection
+attack-csharp-58-pass-scope embedded: refused, invalid-selection
+attack-csharp-58-pass-scope exprlambda: refused, evaluation-order
+attack-csharp-58-pass-scope foreachcoll: refused, variable-may-change
+attack-csharp-58-pass-scope forinit: refused, invalid-selection
+attack-csharp-58-pass-scope ifelse: accepted
+attack-csharp-58-pass-scope inlambda: accepted
+attack-csharp-58-pass-scope lambdascope: refused, variable-may-change
+attack-csharp-58-pass-scope localfn: refused, variable-may-change
+attack-csharp-58-pass-scope nullcond: refused, evaluation-order
+attack-csharp-58-pass-scope shortcircuit: refused, evaluation-order
+attack-csharp-58-pass-scope switchsec2: refused, invalid-selection
+attack-csharp-58-pass-scope switchsec: refused, invalid-selection
+attack-csharp-58-pass-scope ternary: refused, evaluation-order
+attack-csharp-58-pass-scope usingres: refused, invalid-selection
+attack-csharp-58-pass-toplevel a: refused, invalid-selection
+author-occurrences-all-5-0001 m0_1: accepted
 author-occurrences-all-5-0001 m0_2: accepted
 author-occurrences-all-5-0001 m0_3: accepted
 author-occurrences-all-5-0001 m0_4: accepted
