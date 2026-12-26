@@ -31,11 +31,11 @@ public static class ExtractionPlanner
         var passedIn = fromOutside.Where(definitelyAssigned.Contains).ToList();
         var declaredInLambda = fromOutside.Where(variable => !definitelyAssigned.Contains(variable)).ToList();
 
-        var tailReturn = TailReturn.Find(model, selection, cancellationToken);
+        var returnOfFunction = ReturnOfFunction.Find(model, selection, cancellationToken);
         var usedAfter = dataFlow.ReadOutside.Concat(dataFlow.WrittenOutside).ToHashSet(SymbolEqualityComparer.Default);
         var flowsOut = dataFlow.DataFlowsOut.ToHashSet(SymbolEqualityComparer.Default);
-        var declaredAndReturned = declaredInside.Where(variable => tailReturn is null && usedAfter.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
-        var returned = fromOutside.Where(variable => tailReturn is null && flowsOut.Contains(variable))
+        var declaredAndReturned = declaredInside.Where(variable => returnOfFunction is null && usedAfter.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
+        var returned = fromOutside.Where(variable => returnOfFunction is null && flowsOut.Contains(variable))
             .Concat(declaredAndReturned)
             .OrderBy(OrderOfUse)
             .ToList();
@@ -53,7 +53,7 @@ public static class ExtractionPlanner
         {
             UnrewritableThisUses = unrewritable,
             ParameterTypes = parameterTypes,
-            TailReturn = tailReturn,
+            ReturnOfFunction = returnOfFunction,
         };
     }
 

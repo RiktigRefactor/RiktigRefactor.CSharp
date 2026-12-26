@@ -176,14 +176,14 @@ public static class ExtractionPreconditions
             return Refuse(RefusalCodes.InvalidSelection, "Roslyn could not analyze the control flow of the selection.", selection.Statements[0], null);
         }
 
-        if (plan.TailReturn is null && controlFlow.ExitPoints.FirstOrDefault() is { } exit)
+        if (plan.ReturnOfFunction is null && controlFlow.ExitPoints.FirstOrDefault() is { } exit)
         {
             return Refuse(
                 RefusalCodes.NonLocalControlFlow,
                 $"`{Truncate(exit)}` leaves the selection, which it could not do from inside a {form.Noun}.",
                 exit,
                 exit is ReturnStatementSyntax
-                    ? "Extend the selection to the last statement of the function that returns, starting at a statement directly in its body, or shrink it to exclude the `return`."
+                    ? "Extend the selection so that every path through it returns, or shrink it to exclude the `return`."
                     : "Shrink the selection to exclude it, or restructure the code so control leaves only at the end.");
         }
 
@@ -198,27 +198,32 @@ public static class ExtractionPreconditions
     /// <summary>The new function returns what the function around the selection returned, so it must be able to return that type, and the call must return it unchanged.</summary>
     static RefusalReason? FindReturnProblem(ExtractionPlan plan, ExtractionForm form)
     {
-        if (plan.TailReturn is not { } tailReturn)
+        if (plan.ReturnOfFunction is not { } returnOfFunction)
         {
             return null;
         }
 
         var at = plan.Selection.Statements[0];
-        if (tailReturn.Function.ReturnsByRef || tailReturn.Function.ReturnsByRefReadonly)
+        if (returnOfFunction.Function.ReturnsByRef || returnOfFunction.Function.ReturnsByRefReadonly)
         {
             return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection returns a reference, and a {form.Noun} would return a copy of its value instead.", at, null);
         }
 
-        if (tailReturn.HasUnknownAsyncReturnType)
+        if (returnOfFunction.NeedsReturnAfterCall && at.Parent is not (BlockSyntax or SwitchSectionSyntax))
+        {
+            return Refuse(RefusalCodes.NonLocalControlFlow, "The call would need a `return;` after it, for which the statement has no braces around it.", at, "Put braces around the statement.");
+        }
+
+        if (returnOfFunction.HasUnknownAsyncReturnType)
         {
             return Refuse(
                 RefusalCodes.UnsupportedConstruct,
-                $"The selection returns from an async function whose return type `{tailReturn.Function.ReturnType.ToDisplayString()}` is not `Task` or `ValueTask`, so the type of the value it returns is not known.",
+                $"The selection returns from an async function whose return type `{returnOfFunction.Function.ReturnType.ToDisplayString()}` is not `Task` or `ValueTask`, so the type of the value it returns is not known.",
                 at,
                 null);
         }
 
-        if (tailReturn.ValueType is not { } valueType || UnnameableTypePart(valueType) is not { } unnameable)
+        if (returnOfFunction.ValueType is not { } valueType || UnnameableTypePart(valueType) is not { } unnameable)
         {
             return null;
         }
@@ -354,8 +359,9 @@ public static class ExtractionPreconditions
             return null;
         }
 
+        // A selection that ends the function around it also ends the block, and nothing runs between the two.
         var usingDeclaration = selection.Statements.OfType<LocalDeclarationStatementSyntax>().FirstOrDefault(declaration => declaration.UsingKeyword != default);
-        if (usingDeclaration is not null)
+        if (usingDeclaration is not null && plan.ReturnOfFunction is null)
         {
             return Refuse(
                 RefusalCodes.DisposalWouldMove,
@@ -418,7 +424,7 @@ public static class ExtractionPreconditions
         var position = plan.Selection.Span.Start;
         var types = plan.VariablesFromOutside.Concat(plan.VariablesReturned).Select(ExtractionPlan.TypeOf)
             .Append(plan.Selection.IsExpression ? plan.ExpressionType : null)
-            .Append(plan.TailReturn?.ValueType)
+            .Append(plan.ReturnOfFunction?.ValueType)
             .OfType<ITypeSymbol>();
         var misnamed = types.FirstOrDefault(type => IsInConstructedType(type)
             && !SymbolEqualityComparer.Default.Equals(type, model.GetSpeculativeTypeInfo(position, SyntaxFactory.ParseTypeName(type.ToMinimalDisplayString(model, position, ExtractedCodeText.TypeFormat)), SpeculativeBindingOption.BindAsTypeOrNamespace).Type));

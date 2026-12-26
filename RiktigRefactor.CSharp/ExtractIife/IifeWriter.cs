@@ -82,7 +82,7 @@ public static class IifeWriter
         var declarationsEnd = selection.Span.Start + prefix.Length + localDeclarations.Length;
         var returnStatement = ExtractedCodeText.ReturnStatement(plan) is { } returned ? $"{newLine}{bodyIndent}{returned}" : string.Empty;
         var body = ExtractedCodeText.ApplyRelative(selectedText, edits);
-        var newText = $"{prefix}{localDeclarations}{bodyIndent}{body}{returnStatement}{newLine}{indent}}}{callSuffix};";
+        var newText = $"{prefix}{localDeclarations}{bodyIndent}{body}{returnStatement}{newLine}{indent}}}{callSuffix};{ExtractedCodeText.AfterCall(text, plan)}";
         var declarations = TextSpan.FromBounds(selection.Span.Start + beforeCall.Length, declarationsEnd);
         var callSiteDeclarations = new TextSpan(selection.Span.Start, beforeCall.Length);
         return new ExtractedText(selection.Span, newText, callSiteDeclarations, declarations, declarationsEnd + bodyIndent.Length, edits);

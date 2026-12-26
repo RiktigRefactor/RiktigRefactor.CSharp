@@ -18,7 +18,7 @@ public static class MethodWriter
         var variableNames = plan.VariablesPassedIn.Select(variable => ExtractedCodeText.Escape(variable.Name)).ToList();
         var typeArguments = home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
         var beforeCall = selection.IsExpression ? string.Empty : ExtractedCodeText.BeforeCall(plan, Display);
-        var call = $"{beforeCall}{name}{typeArguments}({string.Join(", ", variableNames)}){(selection.IsExpression ? string.Empty : ";")}";
+        var call = $"{beforeCall}{name}{typeArguments}({string.Join(", ", variableNames)}){(selection.IsExpression ? string.Empty : ";" + ExtractedCodeText.AfterCall(text, plan))}";
 
         var returnType = selection.IsExpression ? plan.ExpressionType ?? expressionTypeFallback : ExtractedCodeText.ReturnedType(model.Compilation, plan);
         var newLine = ExtractedCodeText.NewLineAt(text, position);

@@ -76,7 +76,7 @@ public class ExtractedOperationVerifier
         if (text.InsertedFunctionSpan is { } functionSpan)
         {
             var method = atBody.OfType<MethodDeclarationSyntax>().FirstOrDefault(node => functionSpan.Contains(node.Span));
-            var methodCall = newRoot.FindNode(text.CallSpan, getInnermostNodeForTie: true).DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>().FirstOrDefault();
+            var methodCall = newRoot.FindNode(text.CallSpan, getInnermostNodeForTie: true).DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>().FirstOrDefault(node => text.CallSpan.Contains(node.Span));
             return method is null || methodCall is null ? null : (methodCall, new FunctionBody(method.ExpressionBody?.Expression, method.Body));
         }
 
@@ -159,18 +159,25 @@ public class ExtractedOperationVerifier
     /// <summary>When the selection returned from the function around it, the call must end that function, and return the call's own value, of the type it returned, without converting it.</summary>
     string? FindProblemWithReturn(IInvocationOperation invocation, CancellationToken cancellationToken)
     {
-        if (this._plan.TailReturn is not { } tailReturn)
+        if (this._plan.ReturnOfFunction is not { } returnOfFunction)
         {
             return null;
         }
 
         var statement = this._call.FirstAncestorOrSelf<StatementSyntax>()!;
-        var isLastInFunction = statement.Parent is BlockSyntax { Parent: { } function } body && body.Statements[^1] == statement && ExtractionPreconditions.IsFunction(function);
-        var returnsTheCall = tailReturn.ValueType is { } valueType
+        var returnsTheCall = returnOfFunction.ValueType is { } valueType
             ? this._newModel.GetOperation(statement, cancellationToken) is IReturnOperation { ReturnedValue: { } returned } && returned == invocation && this._outsideBefore.Describe(valueType) == this._outsideAfter.Describe(invocation.Type)
-            : statement is ExpressionStatementSyntax && invocation.Type?.SpecialType == SpecialType.System_Void;
-        return isLastInFunction && returnsTheCall ? null : $"The {this._form.Noun}'s result would not be returned as the selection returned it.";
+            : statement is ExpressionStatementSyntax && invocation.Type?.SpecialType == SpecialType.System_Void && (returnOfFunction.NeedsReturnAfterCall ? FindReturnAfterCall() is not null : ReturnOfFunction.EndsFunction(statement));
+        return returnsTheCall ? null : $"The {this._form.Noun}'s result would not be returned as the selection returned it.";
     }
+
+    /// <summary>The `return;` that was written after the call, or null when the call needs none.</summary>
+    ReturnStatementSyntax? FindReturnAfterCall()
+        => this._plan.ReturnOfFunction is { NeedsReturnAfterCall: true }
+            && this._call.FirstAncestorOrSelf<StatementSyntax>()!.GetLastToken().GetNextToken().Parent is ReturnStatementSyntax { Expression: null } added
+            && this._text.CallSpan.Contains(added.Span)
+                ? added
+                : null;
 
     bool AreSame(IReadOnlyList<ISymbol> oldVariables, IReadOnlyList<ISymbol?> newVariables)
         => oldVariables.Select(this._outsideBefore.Describe).SequenceEqual(newVariables.Select(this._outsideAfter.Describe), StringComparer.Ordinal);
@@ -187,6 +194,7 @@ public class ExtractedOperationVerifier
         var selected = this._plan.Selection.TopLevelNodes.Select(node => this._oldModel.GetOperation(node, cancellationToken)).ToList();
         SyntaxNode replacement = this._plan.Selection.IsExpression ? this._call : this._call.FirstAncestorOrSelf<StatementSyntax>()!;
         var replacementOperation = this._newModel.GetOperation(replacement, cancellationToken);
+        var returnAfterCall = FindReturnAfterCall();
         var oldRoots = OperationDescriber.Roots(this._oldModel, cancellationToken).Where(root => !this._plan.Selection.Span.Contains(root.Syntax.Span));
         var newRoots = OperationDescriber.Roots(this._newModel, cancellationToken).Where(root => this._text.InsertedFunctionSpan?.Contains(root.Syntax.Span) != true && !IsIn(selectedInFunction, root));
         return FindDifference(
@@ -194,12 +202,11 @@ public class ExtractedOperationVerifier
             newRoots,
             this._outsideBefore,
             this._outsideAfter,
-            (root, isOld) => FlattenAround(root, operation => IsEndOfFunctionThatTheSelectionEnded(operation) || (isOld ? IsSelectedOrScopeOfSelected(operation, selected) : operation == replacementOperation)));
+            (root, isOld) => FlattenAround(root, operation => IsAddedEndOfFunction(operation) || (isOld ? IsSelectedOrScopeOfSelected(operation, selected) : operation == replacementOperation || (returnAfterCall is not null && operation.Syntax == returnAfterCall))));
     }
 
-    /// <summary>The compiler adds a `return` without a value where the end of a function can be reached, as it can after a call that replaced a `return;`, and returning there is the same.</summary>
-    bool IsEndOfFunctionThatTheSelectionEnded(IOperation operation)
-        => this._plan.TailReturn is { ValueType: null } && operation is IReturnOperation { IsImplicit: true, ReturnedValue: null };
+    /// <summary>The compiler adds a `return` without a value where the end of a function can be reached, as it can after a call that replaced a `return;` or a `throw`, and returning there is the same.</summary>
+    static bool IsAddedEndOfFunction(IOperation operation) => operation is IReturnOperation { IsImplicit: true, ReturnedValue: null };
 
     /// <summary>
     /// An embedded statement that is not a block, such as the body of an `if`, is the scope of the variables it declares, which the compiler gives an implicit block of its own.
