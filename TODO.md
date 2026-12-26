@@ -15,8 +15,7 @@
   - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71).
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
-  Move Static Member with `--create-target` refuses in a project with several target frameworks, because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
-  It also refuses in most test projects, because the build files of xunit 2 import `$(_Xunit_ImportPropsFile)`, which nothing defines.
+  Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
@@ -46,7 +45,6 @@
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code:
     1. Every refactoring that looks for `#if`: a symbol that the project file itself defines is the same in every configuration, unless a condition around it is not (`preprocessor-region`: 12 of 42 extractions in Stateless).
-    1. Move Static Member with `--create-target` in an xunit test project, whose `xunit.core.props` has an `<Import>` (`new-file-not-in-build`).
     1. Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
