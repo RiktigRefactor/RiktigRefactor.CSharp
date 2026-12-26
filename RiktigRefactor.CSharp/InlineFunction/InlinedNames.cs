@@ -22,12 +22,13 @@ public class InlinedNames(IReadOnlyList<ISymbol> variables, IReadOnlyDictionary<
     /// <summary>Gives the pieces, which copy code of the method, the names that its variables have in the caller.</summary>
     public IReadOnlyList<SourcePiece> In(IEnumerable<SourcePiece> pieces) => [.. pieces.Select(In)];
 
+    /// <summary>What is no variable, such as a named element of a tuple type, keeps its name.</summary>
     SourcePiece In(SourcePiece piece) => piece switch
     {
-        DeclarationPiece declaration => declaration with { Text = NameOf(this._byAnchor[declaration.Anchor], declaration.Text) },
-        NamePiece { Expected: BindsToDeclaration { Anchor: var anchor } } name => UsedAsTheyAre.TryGetValue(this._byAnchor[anchor], out var original)
+        DeclarationPiece declaration when this._byAnchor.TryGetValue(declaration.Anchor, out var variable) => declaration with { Text = NameOf(variable, declaration.Text) },
+        NamePiece { Expected: BindsToDeclaration { Anchor: var anchor } } name when this._byAnchor.TryGetValue(anchor, out var variable) => UsedAsTheyAre.TryGetValue(variable, out var original)
             ? new NamePiece(name.Text, new BindsToOriginal(original))
-            : name with { Text = NameOf(this._byAnchor[anchor], name.Text) },
+            : name with { Text = NameOf(variable, name.Text) },
         _ => piece,
     };
 }

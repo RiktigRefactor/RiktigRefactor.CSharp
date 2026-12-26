@@ -51,6 +51,11 @@ public class InlinedCode(CursorContext caller, CursorContext callee, InvocationE
             before.Add(nextLine);
         }
 
+        if (!DeclaresWhatItNames([.. before, .. returned]))
+        {
+            return null;
+        }
+
         var replacement = call.Parent is ExpressionStatementSyntax && !IsStatementExpression(method.Returned)
             ? [new NamePiece("_", new BindsToDiscard()), new LiteralPiece(" = "), .. returned]
             : NeedsParentheses() ? [new LiteralPiece("("), .. returned, new LiteralPiece(")")] : returned;
@@ -59,6 +64,13 @@ public class InlinedCode(CursorContext caller, CursorContext callee, InvocationE
             : before.Count == 0
                 ? [SourceEdit.Replace(document, call.Span, [.. replacement])]
                 : [SourceEdit.Insert(document, statement.SpanStart, [.. before]), SourceEdit.Replace(document, call.Span, [.. replacement])];
+    }
+
+    /// <summary>False if a name is declared only in code that is not copied, such as a tuple element that is named in the type of a parameter that gets no variable.</summary>
+    static bool DeclaresWhatItNames(IReadOnlyList<SourcePiece> pieces)
+    {
+        var declared = pieces.OfType<DeclarationPiece>().Select(piece => piece.Anchor).ToHashSet(StringComparer.Ordinal);
+        return pieces.OfType<NamePiece>().All(name => name.Expected is not BindsToDeclaration { Anchor: var anchor } || declared.Contains(anchor));
     }
 
     public static bool IsStatementExpression(ExpressionSyntax expression)

@@ -1,4 +1,185 @@
-﻿author-inline2-body-odds a: refused, name-collision
+﻿attack-csharp-56-pass-all-args-order a: refused, name-collision
+attack-csharp-56-pass-all-attr-string a: accepted
+attack-csharp-56-pass-all-cref a: refused, method-group-reference
+attack-csharp-56-pass-all-derived a: accepted
+attack-csharp-56-pass-all-disabled a: refused, preprocessor-region
+attack-csharp-56-pass-all-dynamic a: refused, dynamic-access-possible
+attack-csharp-56-pass-all-exprtree a: refused, expression-tree-or-query
+attack-csharp-56-pass-all-fieldinit a: refused, invalid-selection
+attack-csharp-56-pass-all-group a: refused, method-group-reference
+attack-csharp-56-pass-all-interp a: refused, name-collision
+attack-csharp-56-pass-all-lambda a: refused, evaluation-order
+attack-csharp-56-pass-all-main-like a: accepted
+attack-csharp-56-pass-all-mutual a: refused, evaluation-order
+attack-csharp-56-pass-all-nameof a: refused, method-group-reference
+attack-csharp-56-pass-all-nested a: refused, name-collision
+attack-csharp-56-pass-all-overload a: accepted
+attack-csharp-56-pass-all-plain a: accepted
+attack-csharp-56-pass-all-reflect a: refused, string-names-symbol
+attack-csharp-56-pass-all-region a: accepted
+attack-csharp-56-pass-all-same-block a: refused, name-collision
+attack-csharp-56-pass-all-two-blocks a: accepted
+attack-csharp-56-pass-args a: accepted
+attack-csharp-56-pass-args b: accepted
+attack-csharp-56-pass-args c: accepted
+attack-csharp-56-pass-args d: refused, name-collision
+attack-csharp-56-pass-args e: refused, name-collision
+attack-csharp-56-pass-args f: refused, name-collision
+attack-csharp-56-pass-args g: accepted
+attack-csharp-56-pass-args h: accepted
+attack-csharp-56-pass-args i: refused, name-collision
+attack-csharp-56-pass-asis a: refused, name-collision
+attack-csharp-56-pass-asis b: refused, name-collision
+attack-csharp-56-pass-asis c: refused, name-collision
+attack-csharp-56-pass-asis d: refused, name-collision
+attack-csharp-56-pass-asis e: refused, name-collision
+attack-csharp-56-pass-asis f: accepted
+attack-csharp-56-pass-asis g: accepted
+attack-csharp-56-pass-asis h: refused, name-collision
+attack-csharp-56-pass-asis i: refused, name-collision
+attack-csharp-56-pass-asis j: refused, evaluation-order
+attack-csharp-56-pass-asis2 a: refused, name-collision
+attack-csharp-56-pass-asis2 b: refused, name-collision
+attack-csharp-56-pass-asis2 c: refused, name-collision
+attack-csharp-56-pass-asis2 d: refused, name-collision
+attack-csharp-56-pass-asis2 e: refused, name-collision
+attack-csharp-56-pass-asis2 f: refused, name-collision
+attack-csharp-56-pass-asis2 g: refused, name-collision
+attack-csharp-56-pass-asis2 h: refused, name-collision
+attack-csharp-56-pass-asis2 i: refused, name-collision
+attack-csharp-56-pass-asis2 j: accepted
+attack-csharp-56-pass-asis2 k: refused, name-collision
+attack-csharp-56-pass-asis2 l: refused, name-collision
+attack-csharp-56-pass-consts b: refused, binding-would-change
+attack-csharp-56-pass-consts c: refused, binding-would-change
+attack-csharp-56-pass-consts d: refused, binding-would-change
+attack-csharp-56-pass-consts e: accepted
+attack-csharp-56-pass-consts f: refused, evaluation-order
+attack-csharp-56-pass-consts g: refused, would-introduce-errors
+attack-csharp-56-pass-consts h: accepted
+attack-csharp-56-pass-consts i: accepted
+attack-csharp-56-pass-decls a: accepted
+attack-csharp-56-pass-decls b: accepted
+attack-csharp-56-pass-decls c: refused, unsupported-construct
+attack-csharp-56-pass-decls d: accepted
+attack-csharp-56-pass-decls e: refused, unsupported-construct
+attack-csharp-56-pass-decls f: accepted
+attack-csharp-56-pass-decls g: accepted
+attack-csharp-56-pass-decls h: accepted
+attack-csharp-56-pass-decls i: accepted
+attack-csharp-56-pass-decls j: accepted
+attack-csharp-56-pass-decls k: accepted
+attack-csharp-56-pass-decls l: accepted
+attack-csharp-56-pass-decls m: accepted
+attack-csharp-56-pass-decls n: accepted
+attack-csharp-56-pass-discard a: refused, binding-would-change
+attack-csharp-56-pass-discard b: refused, binding-would-change
+attack-csharp-56-pass-discard c: refused, binding-would-change
+attack-csharp-56-pass-discard d: accepted
+attack-csharp-56-pass-discard e: refused, would-introduce-errors
+attack-csharp-56-pass-fieldkw a: refused, would-introduce-errors
+attack-csharp-56-pass-fieldkw b: refused, name-collision
+attack-csharp-56-pass-fieldkw c: refused, would-introduce-errors
+attack-csharp-56-pass-files a: refused, binding-would-change
+attack-csharp-56-pass-files b: refused, binding-would-change
+attack-csharp-56-pass-files c: refused, binding-would-change
+attack-csharp-56-pass-files d: refused, would-introduce-errors
+attack-csharp-56-pass-files e: refused, conditional-call
+attack-csharp-56-pass-files f: refused, conditional-call
+attack-csharp-56-pass-files g: refused, caller-info
+attack-csharp-56-pass-files h: refused, caller-info
+attack-csharp-56-pass-lambdas a: refused, captured-variable
+attack-csharp-56-pass-lambdas b: refused, captured-variable
+attack-csharp-56-pass-lambdas c: refused, captured-variable
+attack-csharp-56-pass-lambdas d: refused, captured-variable
+attack-csharp-56-pass-lambdas e: refused, unsupported-construct
+attack-csharp-56-pass-lambdas f: refused, captured-variable
+attack-csharp-56-pass-lambdas2 a: accepted
+attack-csharp-56-pass-lambdas2 b: accepted
+attack-csharp-56-pass-lambdas2 c: accepted
+attack-csharp-56-pass-lambdas2 d: accepted
+attack-csharp-56-pass-names a: accepted
+attack-csharp-56-pass-names b: refused, name-collision
+attack-csharp-56-pass-names c: accepted
+attack-csharp-56-pass-names d: refused, binding-would-change
+attack-csharp-56-pass-names e: refused, name-collision
+attack-csharp-56-pass-names f: refused, binding-would-change
+attack-csharp-56-pass-names g: refused, name-collision
+attack-csharp-56-pass-names h: refused, invalid-identifier
+attack-csharp-56-pass-names i: refused, invalid-identifier
+attack-csharp-56-pass-names j: refused, would-introduce-errors
+attack-csharp-56-pass-names k: refused, name-collision
+attack-csharp-56-pass-names l: accepted
+attack-csharp-56-pass-order a: refused, evaluation-order
+attack-csharp-56-pass-order b: refused, evaluation-order
+attack-csharp-56-pass-order c: refused, evaluation-order
+attack-csharp-56-pass-order d: refused, evaluation-order
+attack-csharp-56-pass-order e: refused, evaluation-order
+attack-csharp-56-pass-order f: refused, evaluation-order
+attack-csharp-56-pass-order g: refused, evaluation-order
+attack-csharp-56-pass-order h: refused, evaluation-order
+attack-csharp-56-pass-order i: refused, evaluation-order
+attack-csharp-56-pass-order j: refused, evaluation-order
+attack-csharp-56-pass-order k: refused, evaluation-order
+attack-csharp-56-pass-order l: refused, evaluation-order
+attack-csharp-56-pass-places a: accepted
+attack-csharp-56-pass-places b: accepted
+attack-csharp-56-pass-places c: refused, invalid-selection
+attack-csharp-56-pass-places d: refused, invalid-selection
+attack-csharp-56-pass-places e: refused, invalid-selection
+attack-csharp-56-pass-places f: refused, target-typed-expression
+attack-csharp-56-pass-places g: refused, invalid-selection
+attack-csharp-56-pass-places h: accepted
+attack-csharp-56-pass-places i: refused, name-collision
+attack-csharp-56-pass-places j: accepted
+attack-csharp-56-pass-places k: accepted
+attack-csharp-56-pass-places l: refused, evaluation-order
+attack-csharp-56-pass-places m: accepted
+attack-csharp-56-pass-prec a: accepted
+attack-csharp-56-pass-prec b: accepted
+attack-csharp-56-pass-prec c: accepted
+attack-csharp-56-pass-prec d: accepted
+attack-csharp-56-pass-prec e: accepted
+attack-csharp-56-pass-prec f: accepted
+attack-csharp-56-pass-prec g: refused, name-collision
+attack-csharp-56-pass-prec h: refused, name-collision
+attack-csharp-56-pass-prec i: accepted
+attack-csharp-56-pass-prec j: accepted
+attack-csharp-56-pass-prec k: accepted
+attack-csharp-56-pass-prec l: accepted
+attack-csharp-56-pass-prec m: refused, name-collision
+attack-csharp-56-pass-prec n: accepted
+attack-csharp-56-pass-prec o: refused, evaluation-order
+attack-csharp-56-pass-prec p: refused, evaluation-order
+attack-csharp-56-pass-prec2 a: accepted
+attack-csharp-56-pass-prec2 b: refused, name-collision
+attack-csharp-56-pass-prec2 c: refused, evaluation-order
+attack-csharp-56-pass-prec2 d: accepted
+attack-csharp-56-pass-prec2 e: accepted
+attack-csharp-56-pass-prec2 f: refused, name-collision
+attack-csharp-56-pass-prec2 g: accepted
+attack-csharp-56-pass-prec2 h: accepted
+attack-csharp-56-pass-prec2 i: refused, name-collision
+attack-csharp-56-pass-prec2 j: refused, evaluation-order
+attack-csharp-56-pass-prec2 k: refused, name-collision
+attack-csharp-56-pass-prec2 l: refused, name-collision
+attack-csharp-56-pass-prec2 m: accepted
+attack-csharp-56-pass-prec2 n: accepted
+attack-csharp-56-pass-shadow a: refused, no-such-parameter
+attack-csharp-56-pass-shadow b: refused, binding-would-change
+attack-csharp-56-pass-shadow c: refused, no-such-parameter
+attack-csharp-56-pass-shadow d: refused, binding-would-change
+attack-csharp-56-pass-shadow e: refused, binding-would-change
+attack-csharp-56-pass-shadow f: accepted
+attack-csharp-56-pass-stmts a: refused, struct-mutation-possible
+attack-csharp-56-pass-stmts b: accepted
+attack-csharp-56-pass-stmts c: accepted
+attack-csharp-56-pass-stmts d: accepted
+attack-csharp-56-pass-stmts e: accepted
+attack-csharp-56-pass-stmts f: accepted
+attack-csharp-56-pass-stmts g: accepted
+attack-csharp-56-pass-stmts h: refused, struct-mutation-possible
+author-inline2-body-odds a: refused, name-collision
 author-inline2-body-odds b: accepted
 author-inline2-body-odds c: refused, unsupported-construct
 author-inline2-body-odds d: refused, name-collision

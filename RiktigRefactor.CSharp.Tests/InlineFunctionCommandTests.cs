@@ -120,6 +120,18 @@ public class InlineFunctionCommandTests : IDisposable
     }
 
     [Fact]
+    public async Task InlineAllWarnsAboutAStringThatEqualsTheName()
+    {
+        WriteProject(ProgramSource + "\nclass Names { public const string Reflected = \"Area\"; }\n");
+        await RestoreAsync();
+
+        var (exitCode, _, error) = await RunAsync(at: "3:16", apply: false, json: false, "--inline-all");
+
+        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+        Assert.Contains("Warning (string-matches-old-name): A string equals the name `Area` of the deleted method.", error);
+    }
+
+    [Fact]
     public async Task AMalformedNewNameIsAMistake()
     {
         var (exitCode, _, error) = await RunAsync(at: "3:16", apply: true, json: false, "--new-local-name", "width");

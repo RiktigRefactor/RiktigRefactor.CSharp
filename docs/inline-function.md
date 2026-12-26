@@ -65,6 +65,8 @@ The result composes with other refactorings: Inline Variable removes locals you 
   Each call is checked like a single one, so two calls in one block are refused with `name-collision`: inline them one at a time, with other names, and use `inlineAll` for the rest.
   It refuses when the method is used in another way than by calling it, when reflection, a `dynamic` operation or conditional code may look for it, and when it calls itself or implements a member of an interface.
   Its comments that no copy keeps are reported with `comment-lost`, and a method that code outside the workspace can call with `visible-outside-workspace`.
+  A string that equals the method's name gets `string-matches-old-name`, as reflection may use it.
+  A project that is not loaded can compile the same file, as a linked one, and call an internal method too; the tool doesn't see that, so load the solution that has every project.
 
 ## What it refuses
 
@@ -98,6 +100,9 @@ After rewriting, it checks that the result compiles and that every name binds as
 | `caller-info` | The result would change caller information, unless `--allow-caller-info-changes` is given. This includes the calls in the returned expression, which get the name of the method and the text of its arguments. |
 | `conditional-call` | The call is in an argument of a call of a `[Conditional]` method, which a configuration without its symbol leaves out with its arguments, so the arguments of the call would run where they did not. Or the body calls a `[Conditional]` method, and the caller is in another file, and one of them has a `#define`. |
 | `struct-mutation-possible` | The method returns the value of a variable, such as a field, and the call is used in a way that would use or change the variable itself: a member of a struct that may change it, or an `in` parameter. |
+
+A method that returns a constant string, called in a concatenation of constants, is one that the compiler joins after inlining, so the result is the same object as an equal literal.
+Only a comparison of references, such as `ReferenceEquals`, can tell.
 
 ## Command
 

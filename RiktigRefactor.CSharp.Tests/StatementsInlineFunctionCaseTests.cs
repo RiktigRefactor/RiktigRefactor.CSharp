@@ -164,4 +164,33 @@ public class StatementsInlineFunctionCaseTests
             .InliningAll()
             .ExpectRefusal("unsupported-construct")
             .RunAsync();
+
+    // The names of the elements are declared in the type of the parameter.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task NamedTupleParameter()
+        => InlineFunctionCase.InDirectory("success/named-tuple-parameter")
+            .RunAsync();
+
+    // The names of the elements are declared in the type of the local.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task NamedTupleLocal()
+        => InlineFunctionCase.InDirectory("success/named-tuple-local")
+            .RunAsync();
+
+    // The names in a literal are both uses and declarations, which the copy does not write.
+    [Fact]
+    [Spec("C# spec §12.8.6 Tuple expressions")]
+    public Task TupleLiteralWithNames()
+        => InlineFunctionCase.InDirectory("refuse/tuple-literal-with-names")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // The parameter gets no variable, so its type is not copied.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task NamedTupleArgumentUsedAsItIs()
+        => InlineFunctionCase.InDirectory("success/named-tuple-argument-used-as-it-is")
+            .RunAsync();
 }

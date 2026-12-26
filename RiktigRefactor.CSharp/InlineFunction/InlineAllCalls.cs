@@ -120,8 +120,11 @@ public static class InlineAllCalls
         }
 
         var lostComments = await FindLostCommentsAsync(deleted.NewSolution!, method.Declaration, cancellationToken).ConfigureAwait(false);
+        var name = method.Symbol.Name;
+        var strings = await StringsMatchingName.FindAsync(original, name, $"A string equals the name `{name}` of the deleted method. If it's used for reflection or serialization, it no longer finds the method.", cancellationToken).ConfigureAwait(false);
         return (deleted with { Edits = await Edits.ComputeAsync(original, deleted.NewSolution!, cancellationToken).ConfigureAwait(false), Warnings = [.. lostComments] })
             .WithWarnings(warnings)
+            .WithWarnings(strings)
             .WithWarnings(OutsideVisibility.FindWarnings([method.Symbol], "where calls of it would no longer find it"));
     }
 
