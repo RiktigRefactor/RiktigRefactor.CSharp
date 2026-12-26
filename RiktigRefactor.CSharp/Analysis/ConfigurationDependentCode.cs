@@ -9,7 +9,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// Finds code that another build configuration may compile differently: an `#if` or `#elif` whose condition depends on a symbol that can differ between configurations, such as `DEBUG`.
 /// Only one configuration is loaded, and code it does not compile can change the types and members that any code binds to, so what was checked in this one may not hold in another.
 /// It can't where the file has the same declarations in every configuration (<see cref="DeclarationsByConfiguration"/>): then it matters only in the member that has the directive.
-/// The symbols that the SDK alone defines are the same in every configuration (<see cref="SdkSymbols"/>), and every target framework is loaded, and so are symbols a file defines or undefines itself.
+/// The symbols that the SDK alone defines, or the build files whatever the configuration is, are the same in every configuration (<see cref="SdkSymbols"/>), and every target framework is loaded, and so are symbols a file defines or undefines itself.
 /// </summary>
 public static class ConfigurationDependentCode
 {

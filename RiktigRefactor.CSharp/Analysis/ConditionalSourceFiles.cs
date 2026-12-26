@@ -76,6 +76,9 @@ public static class ConditionalSourceFiles
         return null;
     }
 
+    /// <summary>True for a property or function whose value only the target framework and the place of the files decide. A property that the build files define is not one, since a build can be given another value for it.</summary>
+    public static bool IsFixed(string name) => FixedProperties.Concat(FixedFunctions).Contains(name, StringComparer.OrdinalIgnoreCase);
+
     static bool MayAddUnloadedCode(XElement element, HashSet<string> loaded)
     {
         if (element.Name.LocalName is "CompilerResponseFile" or "Csc")
@@ -105,7 +108,7 @@ public static class ConditionalSourceFiles
     };
 
     /// <summary>What the element says, and the conditions on it and around it, including those of the other branches of a `Choose`.</summary>
-    static IEnumerable<string> TextsThatDecide(XElement element)
+    public static IEnumerable<string> TextsThatDecide(XElement element)
     {
         var conditions = element.AncestorsAndSelf().Concat(element.Ancestors().Where(ancestor => ancestor.Name.LocalName == "Choose").Elements()).Attributes("Condition");
         var contents = element.Name.LocalName == "Output"
@@ -146,7 +149,7 @@ public static class ConditionalSourceFiles
         _ => null,
     };
 
-    static IEnumerable<string> MentionedNames(string text)
+    public static IEnumerable<string> MentionedNames(string text)
         => Property.Matches(text).Select(match => match.Groups[1].Value)
             .Concat(Item.Matches(text).Select(match => "@" + match.Groups[1].Value + match.Groups[2].Value))
             .Concat(Function.Matches(text).Select(match => $"{match.Groups[1].Value}.{match.Groups[2].Value}"));

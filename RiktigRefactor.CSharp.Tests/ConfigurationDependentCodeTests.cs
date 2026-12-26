@@ -51,6 +51,34 @@ public class ConfigurationDependentCodeTests
     public async Task AConfigurationCanDefineTheSymbol(string symbol, string projectContent, string definedHere)
         => Assert.Equal("preprocessor-region", (await FindInProjectAsync(symbol, projectContent, definedHere))?.Code);
 
+    [Theory]
+    [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net10.0'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>$(DefineConstants);CHECKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("DEBUG", "<PropertyGroup><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<Choose><When Condition=\"'$(TargetFramework)' == 'net10.0'\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></When></Choose>")]
+    public async Task TheProjectDefinesTheSymbolInEveryConfiguration(string symbol, string projectContent)
+        => Assert.Null(await FindInProjectAsync(symbol, projectContent, "NET"));
+
+    [Theory]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(OS)' == 'Windows_NT'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(EnableTasks)' != 'false'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><EnableTasks>true</EnableTasks></PropertyGroup><PropertyGroup Condition=\"'$(EnableTasks)' == 'true'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TRACE</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TRACE</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup><Configurations>Debug;Release;Profile</Configurations></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("DEBUG", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net10.0'\"><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<Target Name=\"Add\" BeforeTargets=\"CoreCompile\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></Target>")]
+    [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><Import Project=\"$(Shared)/Shared.props\" />")]
+    [InlineData("TASKS", "<Choose><When Condition=\"'$(Configuration)' == 'Debug'\" /><Otherwise><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></Otherwise></Choose>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"Exists('tasks.txt')\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    public async Task TheProjectDefinesTheSymbolInSomeConfigurations(string symbol, string projectContent)
+        => Assert.Equal("preprocessor-region", (await FindInProjectAsync(symbol, projectContent, "NET"))?.Code);
+
     static async Task<Protocol.RefusalReason?> FindInProjectAsync(string symbol, string projectContent, string definedHere)
     {
         var directory = Directory.CreateTempSubdirectory("riktig-cs-");
