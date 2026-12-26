@@ -1,5 +1,4 @@
-﻿using System.Text;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
@@ -88,11 +87,12 @@ public static class RefactoringCommand
         var (document, runnable, refusal) = prepared;
         if (refusal is not null)
         {
-            return new Outcome(solution, workspaceRoot, refusal, CommitFailed: false);
+            return new Outcome(solution, workspaceRoot, await WithMarkersAsync(refusal).ConfigureAwait(false), CommitFailed: false);
         }
 
         var text = await document!.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var result = await runnable!.Refactor(document, text, cancellationToken).ConfigureAwait(false);
+        result = await WithMarkersAsync(result).ConfigureAwait(false);
         if (result.Status == RefactoringStatus.Success)
         {
             var files = EditedFiles(solution, result.NewSolution!);
@@ -100,15 +100,23 @@ public static class RefactoringCommand
             result = RefuseEditsOutside(workspaceRoot, files) ?? RefuseHardLinked(files) ?? result;
         }
 
-        var filesToWrite = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FilesToWrite([], []);
+        var filesToWrite = result.Status == RefactoringStatus.Success ? await PrepareFilesAsync(solution, result.NewSolution!, cancellationToken).ConfigureAwait(false) : new FileChanges([]);
         GitRepository? repository = null;
         IReadOnlyList<string> editedFiles = [];
         if (result.Status == RefactoringStatus.Success && commit != CommitRequest.None)
         {
             editedFiles = EditedFiles(solution, result.NewSolution!);
             var description = await runnable.Describe(document, text, cancellationToken).ConfigureAwait(false);
+            var trailerOptions = prepared.TrailerOptions;
+            if (commit == CommitRequest.Commit && prepared.Marked is { } committedMarkers)
+            {
+                // The files have no uncommitted changes, so whoever replays the refactoring finds them with their markers.
+                description = committedMarkers.InFile(description, document.FilePath!);
+                trailerOptions = committedMarkers.InFile(trailerOptions, document.FilePath!, workspaceRoot);
+            }
+
             var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
-            result = result with { Commit = CommitMessages.Build(description, prepared.TrailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
+            result = result with { Commit = CommitMessages.Build(description, trailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
         }
 
         if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)
@@ -119,7 +127,7 @@ public static class RefactoringCommand
         var commitFailed = false;
         if (result.Status == RefactoringStatus.Success && (apply || commit == CommitRequest.Commit))
         {
-            await ApplyAsync(filesToWrite).ConfigureAwait(false);
+            await filesToWrite.WriteAsync().ConfigureAwait(false);
             if (repository is not null)
             {
                 var failure = await repository.CommitAsync(editedFiles, result.Commit!.ToString()).ConfigureAwait(false);
@@ -129,6 +137,9 @@ public static class RefactoringCommand
         }
 
         return new Outcome(solution, workspaceRoot, result, commitFailed);
+
+        async Task<RefactoringResult> WithMarkersAsync(RefactoringResult found)
+            => prepared.Marked is { } marked ? await marked.ForFilesWithMarkersAsync(found, cancellationToken).ConfigureAwait(false) : found;
     }
 
     /// <summary>The result as JSON, with paths relative to the workspace's directory.</summary>
@@ -356,88 +367,23 @@ public static class RefactoringCommand
             .Select(id => newSolution.GetDocument(id)!);
 
     /// <summary>Prepares every file before writing any, also for a preview, so that a file that can't be rewritten leaves the workspace untouched and is not reported as a success.</summary>
-    static async Task<FilesToWrite> PrepareFilesAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
+    static async Task<FileChanges> PrepareFilesAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
     {
-        var creates = new Dictionary<string, (string Text, Encoding Encoding)>(StringComparer.Ordinal);
+        var changes = new Dictionary<string, FileChange>(StringComparer.Ordinal);
         foreach (var newDocument in AddedDocuments(oldSolution, newSolution))
         {
             var path = newDocument.FilePath ?? throw new ArgumentException($"{newDocument.Name} has no file path.");
-            if (File.Exists(path) || Directory.Exists(path))
-            {
-                throw new IOException($"`{path}` already exists, so it can't be created.");
-            }
-
-            var text = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
-            creates[path] = (text.ToString(), text.Encoding ?? new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            changes[path] = FileChange.Create(path, await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false));
         }
 
-        var writes = new Dictionary<string, (string Text, Encoding Encoding)>(StringComparer.Ordinal);
         foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, newSolution))
         {
             var path = oldDocument.FilePath ?? throw new ArgumentException($"{oldDocument.Name} has no file path.");
-            var text = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
             var oldText = await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
-            writes[path] = (text.ToString(), DetectEncoding(path, oldText.ToString()));
+            var newText = await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
+            changes[path] = FileChange.Rewrite(path, oldText, newText);
         }
 
-        return new FilesToWrite(creates, writes);
+        return new FileChanges([.. changes.Values]);
     }
-
-    static async Task ApplyAsync(FilesToWrite files)
-    {
-        // Opening each file for writing finds one that is read-only or locked before anything is written.
-        foreach (var path in files.Changed.Keys)
-        {
-            await using var writable = new FileStream(path, FileMode.Open, FileAccess.ReadWrite);
-        }
-
-        foreach (var (path, (text, encoding)) in files.Created)
-        {
-            await using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
-            await using var writer = new StreamWriter(stream, encoding);
-            await writer.WriteAsync(text).ConfigureAwait(false);
-        }
-
-        foreach (var (path, (text, encoding)) in files.Changed)
-        {
-            await File.WriteAllTextAsync(path, text, encoding, CancellationToken.None).ConfigureAwait(false);
-        }
-    }
-
-    /// <summary>Finds the encoding to write back with, so that a file keeps its byte order mark (or lack of one). Only Unicode encodings are supported.</summary>
-    static Encoding DetectEncoding(string path, string loadedText)
-    {
-        var bytes = File.ReadAllBytes(path);
-        Encoding encoding = bytes switch
-        {
-            [0xEF, 0xBB, 0xBF, ..] => new UTF8Encoding(encoderShouldEmitUTF8Identifier: true),
-            [0xFF, 0xFE, ..] => new UnicodeEncoding(bigEndian: false, byteOrderMark: true),
-            [0xFE, 0xFF, ..] => new UnicodeEncoding(bigEndian: true, byteOrderMark: true),
-            _ => IsValidUtf8(bytes)
-                ? new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)
-                : throw new ArgumentException($"`{path}` is not UTF-8 or UTF-16, so it can't be rewritten safely."),
-        };
-
-        // The compiler reads a file with the project's `CodePage`, which need not be the encoding that the bytes look like.
-        var preamble = encoding.GetPreamble().Length;
-        return encoding.GetString(bytes, preamble, bytes.Length - preamble) == loadedText
-            ? encoding
-            : throw new ArgumentException($"`{path}` is read by the compiler in another encoding than the one it seems to have, or changed while the tool ran, so it can't be rewritten safely.");
-    }
-
-    static bool IsValidUtf8(byte[] bytes)
-    {
-        try
-        {
-            _ = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetString(bytes);
-            return true;
-        }
-        catch (DecoderFallbackException)
-        {
-            return false;
-        }
-    }
-
-    /// <summary>The text and encoding of every file that a change creates or changes, by path.</summary>
-    record FilesToWrite(Dictionary<string, (string Text, Encoding Encoding)> Created, Dictionary<string, (string Text, Encoding Encoding)> Changed);
 }

@@ -6,12 +6,19 @@ To run it from a clone instead, use `dotnet run --project RiktigRefactor.CSharp.
 
 Positions are 1-based, and columns count Unicode scalar values.
 `--workspace` accepts a `.sln`, `.slnx`, or `.csproj`.
+Without it, the tool loads the only solution of the current directory.
+When that has no solution, it loads the solution that has the only project of the current directory and is in a directory above it, up to the root of the git repository, and says so on stderr, because other projects of the solution can use the code; without such a solution, it loads the project.
+When there are several, or the current directory has a solution filter (`.slnf`), which leaves out projects, it exits with 2 and names them.
 
 - `--at LINE:COLUMN` gives a cursor, and `--range LINE:COLUMN-LINE:COLUMN` (or `--from` and `--to`) a range, whose end is just after the selection.
 - `--selection-pattern` checks the location, or gives it when the position is left out, as the specification's [Checking the location](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/request-and-result-protocol.md#checking-the-location) says.
   It is a .NET regular expression with the `Singleline` and `Multiline` options.
   `replace-duplicate-method` takes `--keep-selection-pattern`, and `extract-constant` `--also-selection-pattern`, in the same way.
-- `--apply` writes the changes to disk.
+- Instead of a position, the file can have [selection markers](#selection-markers).
+- `--apply` writes the changes to disk: all the files, or none.
+  It writes nothing when a file cannot be written or has changed since it was read, or when something is where a file would be created.
+  If a write fails after that, it puts back what it wrote, removes what it created, and names each file that it could not put back.
+  It writes each file in place, which keeps its owner and permissions, so a tool that is killed while it writes can leave a file half written; get it back from version control.
   A file that projects share through a symbolic link is checked for each project that compiles it, and written once, where the link leads.
   Nothing is written, and the exit code is 2, when a link leads out of the directory of the workspace; a file with several names on disk (hard links) is refused with `several-file-names`.
 - `--json` prints the result using the shared protocol, without the diff.
@@ -37,6 +44,7 @@ Positions are 1-based, and columns count Unicode scalar values.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 - `--allow-dynamic-access` (`rename` only) renames even where a `dynamic` operation or a call of the reflection API uses the old or the new name, and reports each such use as a `dynamic-access` warning.
   Without it, such a rename is refused with `dynamic-access-possible`.
+  `--allow-dynamic-binding-access` allows only the `dynamic` operations, and `--allow-reflection-access` only the calls of the reflection API.
 - `--allow-name-text-changes` (`rename` only) renames even where a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name changes and [may be data](rename.md#names-that-may-become-data), and reports each such use as a `name-text-changed` warning.
   Without it, such a rename is refused with `name-may-be-data`.
 - `--allow-evaluation-order-changes` (`reorder-parameters` only) lets a call evaluate its arguments in another order, where the order may matter and naming the arguments can't keep it, and reports each such call as an `evaluation-order-changed` warning.
@@ -55,6 +63,26 @@ When the tool crashes, it ends its error output with how to run it.
 
 `riktig-cs doctor [--workspace App.sln] [--json]` reports whether the tool can refactor in a workspace: the tool, OS and runtime, whether npm has a newer version, whether the workspace loads, the refactorings (marked when experimental), git, and, under Claude Code, whether the skill can be found.
 It changes nothing, and exits 2 only when the workspace does not load.
+
+## Selection markers
+
+Comments in the code can mark the location, as in the specification's [test cases](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/test-case-format.md#selection-markers):
+
+- `/*|*/` is a cursor, such as `var /*|*/totl = 0;`;
+- `/*[*/` and `/*]*/` are around a range, such as `return /*[*/price * qty/*]*/;`;
+- a label gives a further location: `/*keep:|*/` for `replace-duplicate-method`, and `/*additionalOccurrences:[*/0.2/*additionalOccurrences:]*/` for `extract-constant`.
+
+Then `--file` can be left out, if only one file marks a selection; the method to keep can be marked in another file.
+With `--file`, only the markers of that file count.
+`--selection-pattern` checks what is marked, and positions in the flags come before markers, which then stay in the files.
+
+The change removes the markers, so the preview shows that they go, and `--apply` writes the files without them.
+A refusal changes nothing, so the markers stay.
+It is a mistake (exit code 2) when a marker is all that separates two words or operators, as in `return/*|*/x;`, because the code would be other code without it.
+
+Only the refactoring commands read markers: a JSON request, the MCP server and `riktig-cs request` do not.
+
+## Exit codes
 
 The exit code is 0 on success, 1 when the refactoring is refused, 2 on an error such as an unknown file, and 3 when `--commit` applied the change but could not commit it.
 

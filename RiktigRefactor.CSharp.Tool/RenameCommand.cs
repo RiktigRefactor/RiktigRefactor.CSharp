@@ -26,6 +26,8 @@ public static class RenameCommand
                 arguments.NewName,
                 arguments.AllowDynamicAccess,
                 arguments.AllowNameTextChanges,
+                arguments.AllowDynamicBindingAccess,
+                arguments.AllowReflectionAccess,
                 token),
             (document, text, token) => CommitDescriptions.RenameAsync(document, text, arguments, token));
 }

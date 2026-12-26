@@ -70,6 +70,20 @@ public class CommitMessagesTests
     }
 
     [Theory]
+    [InlineData("allowReflectionAccess", "allowReflectionAccess")]
+    [InlineData("allowDynamicAccess", "allowDynamicAccess")]
+    [InlineData("allowReflectionAccess allowDynamicAccess", "allowDynamicAccess")]
+    [InlineData("allowReflectionAccess allowDynamicBindingAccess", "allowReflectionAccess")]
+    public void NamesTheOptionForOneKindOfDynamicAccessWhenThatAllowedIt(string given, string named)
+    {
+        var warning = new Warning(WarningCodes.DynamicAccess, "Message", null) { AllowedBy = "allowReflectionAccess" };
+
+        var message = CommitMessages.Build(new CommitDescription("rename", "Subject", "1:1"), given.Split(' ').ToDictionary(option => option, _ => (object)true), "Order.cs", 1, [warning]);
+
+        Assert.Equal($"Rename in 1 file.\nBehavior may change: relied on {named}; warned dynamic-access.", message.Body);
+    }
+
+    [Theory]
     [InlineData(WarningCodes.CommentLost)]
     [InlineData(WarningCodes.CommitFailed)]
     [InlineData(WarningCodes.AccessibilityWidened)]

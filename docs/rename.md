@@ -12,7 +12,7 @@ It refuses (exit code 1) when:
 - a name would be captured, or an overload resolution would change, in a way that is not fixed by qualifying the name;
 - the compiler would choose a different constructor, operator, conversion or member for code that names none;
 - another member would implement an interface member or override a base member, which changes what calls through it run;
-- a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, unless `--allow-dynamic-access` is given;
+- a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, unless [an option](#uses-by-name-when-the-program-runs) allows it;
 - a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name would change and [may be data](#names-that-may-become-data), unless `--allow-name-text-changes` is given;
 - an `[UnsafeAccessor]` method finds a member with the old or new name;
 - the symbol is a tuple element;
@@ -25,6 +25,20 @@ See [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/mai
 Rename warns when any other string literal equals the old name.
 
 See [hazards](hazards.md) for why each known way to change behavior is ruled out.
+
+## Uses by name when the program runs
+
+Code can find a declaration by its name when the program runs, and would find something else, or nothing, after the rename.
+So Rename refuses with `dynamic-access-possible`, unless an option allows that kind of use:
+
+| Option | Allows |
+| --- | --- |
+| `--allow-dynamic-binding-access` | a member access, call or named argument on a `dynamic` value, or in a call with a `dynamic` argument, that uses the old or new name |
+| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")` |
+| `--allow-dynamic-access` | both |
+
+Each such use gets a `dynamic-access` warning, because the program can behave differently there.
+The options lift no other refusal: an `[UnsafeAccessor]` with the name is still refused.
 
 ## Names that may become data
 

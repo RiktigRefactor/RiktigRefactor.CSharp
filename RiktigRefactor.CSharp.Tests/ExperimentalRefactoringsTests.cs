@@ -92,9 +92,13 @@ public class ExperimentalRefactoringsTests
         }
     }
 
-    internal static async Task<(int ExitCode, string Output, string Error)> RunToolAsync(params string[] arguments)
+    internal static Task<(int ExitCode, string Output, string Error)> RunToolAsync(params string[] arguments)
+        => RunToolInAsync(null, arguments);
+
+    /// <param name="directory">The current directory of the tool, or null for that of the tests.</param>
+    internal static async Task<(int ExitCode, string Output, string Error)> RunToolInAsync(string? directory, params string[] arguments)
     {
-        var start = new ProcessStartInfo("dotnet", [typeof(RefactoringCommand).Assembly.Location, .. arguments]) { RedirectStandardOutput = true, RedirectStandardError = true };
+        var start = new ProcessStartInfo("dotnet", [typeof(RefactoringCommand).Assembly.Location, .. arguments]) { RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = directory ?? string.Empty };
         using var process = Process.Start(start)!;
         var output = process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
         var error = process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);

@@ -9,12 +9,7 @@
   1. **Inline Function: `newLocalNames` (S) and `inlineAll` (M).** Need the one before. `inlineAll` must find every call, as Replace Parameter with Value does, and refuse method groups, attributes, and use from other projects that it can't edit. Medium risk.
   1. **Extract Variable: `additionalOccurrences` and `allowFewerEvaluations` (M).** Later occurrences in the block, with the same type and conversions; without the option only for values that can't change. Medium risk.
   1. **Extract Constant: arrays and dictionaries that are only read (M).** A `static readonly` field, not a `const`, so the order of static initializers and the time that the type is initialized matter, and the shared object must not escape. High risk.
-  1. **`--apply` puts back what it wrote when a write fails (S)**, and refuses a file that changed since it was read. Low risk; do it before batch.
   1. **Batch, and the MCP `batch` tool (L).** Loads the solution once, applies each action to the result of the ones before, and maps locations through the edits; renames are checked together. Compiling after each action is slow. Includes `--best-effort`, one commit message with a trailer for each action, and `commit-unsupported-for-batch`. Medium risk.
-  1. **`--workspace` left out (S)**: the only solution or project of the current directory; a mistake in the request when there are several. Low risk.
-  1. **Selection markers in files (S)** for the command line, with labels for further locations. Low risk.
-  1. **Rename: an option for each kind of dynamic access (S)**, such as `dynamic` and reflection, under `--allow-dynamic-access`. Low risk.
-  1. **Chain Exclusive Ifs: `allowCustomEquality` (S)**, for a type with its own `==`. Low risk, as it warns.
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
 

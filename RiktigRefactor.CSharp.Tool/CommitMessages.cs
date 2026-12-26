@@ -15,7 +15,7 @@ public static class CommitMessages
     public static CommitMessage Build(CommitDescription description, IReadOnlyDictionary<string, object> requestOptions, string relativeFile, int editedFileCount, IReadOnlyList<Warning> warnings)
     {
         var kinds = warnings.Select(warning => warning.Code).Distinct().Order(StringComparer.Ordinal).Select(WarningKinds.Of).ToList();
-        var options = kinds.Select(kind => kind.AllowedBy).OfType<string>().ToList();
+        var options = warnings.Select(warning => OptionThatAllowed(warning, requestOptions)).OfType<string>().Distinct().Order(StringComparer.Ordinal).ToList();
         var codes = kinds.Where(kind => kind.MeansThatSomethingMayBreak).Select(kind => kind.Code).ToList();
 
         // Almost every change to a public declaration has this warning, and it says nothing about the code of the workspace.
@@ -31,6 +31,13 @@ public static class CommitMessages
         var replayedOptions = replayed.Count == 0 ? string.Empty : $" {TrailerOptions.ToJson(replayed)}";
         var trailer = $"Refactor: {description.Name} csharp {relativeFile}:{description.Location}{replayedOptions}\nRefactor-Tool: riktig-cs {Version()}";
         return new CommitMessage(subject, body, trailer);
+    }
+
+    /// <summary>The option for one kind of use, when the request gave that one and not the option for all of them.</summary>
+    static string? OptionThatAllowed(Warning warning, IReadOnlyDictionary<string, object> requestOptions)
+    {
+        var forAll = WarningKinds.Of(warning.Code).AllowedBy;
+        return warning.AllowedBy is { } narrow && requestOptions.GetValueOrDefault(narrow) is true && requestOptions.GetValueOrDefault(forAll!) is not true ? narrow : forAll;
     }
 
     static string WhyBehaviorMayChange(List<string> options, List<string> codes)
