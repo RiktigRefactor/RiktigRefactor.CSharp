@@ -15,8 +15,9 @@ public static class StaticInitialization
     public static Location? FindStaticConstructor(INamedTypeSymbol type)
         => type.StaticConstructors.FirstOrDefault(constructor => !constructor.IsImplicitlyDeclared)?.Locations[0];
 
+    /// <param name="isHarmless">Tells which other values the caller accepts.</param>
     /// <returns>The type's static constructor, or a static initializer that is not a constant, other than the initializer of <paramref name="excluded"/>; null if there is none.</returns>
-    public static Location? FindNonConstant(INamedTypeSymbol type, ISymbol? excluded, Compilation compilation, CancellationToken cancellationToken)
+    public static Location? FindNonConstant(INamedTypeSymbol type, ISymbol? excluded, Compilation compilation, CancellationToken cancellationToken, Func<IOperation, SemanticModel, bool>? isHarmless = null)
     {
         if (FindStaticConstructor(type) is { } constructor)
         {
@@ -33,7 +34,7 @@ public static class StaticInitialization
                     PropertyDeclarationSyntax property => property.Initializer?.Value,
                     _ => null,
                 };
-                if (initializer is not null && !IsConstant(member, initializer, compilation, cancellationToken))
+                if (initializer is not null && !IsConstant(member, initializer, compilation, cancellationToken, isHarmless))
                 {
                     return initializer.GetLocation();
                 }
@@ -48,7 +49,7 @@ public static class StaticInitialization
     /// An interpolated string converted to `FormattableString` calls a factory, which the workspace may declare.
     /// The initializer of a <c>[ThreadStatic]</c> field runs only for the thread that initializes the type, so when it runs is observable.
     /// </summary>
-    public static bool IsConstant(ISymbol member, ExpressionSyntax initializer, Compilation compilation, CancellationToken cancellationToken)
+    public static bool IsConstant(ISymbol member, ExpressionSyntax initializer, Compilation compilation, CancellationToken cancellationToken, Func<IOperation, SemanticModel, bool>? isHarmless = null)
     {
         var isThreadStatic = new[] { member, BackingFieldOf(member) }.OfType<ISymbol>().SelectMany(storage => storage.GetAttributes()).Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.ThreadStaticAttribute");
         var model = compilation.GetSemanticModel(initializer.SyntaxTree);
@@ -58,7 +59,7 @@ public static class StaticInitialization
             value = conversion.Operand;
         }
 
-        return !isThreadStatic && (value is { ConstantValue.HasValue: true } or IDefaultValueOperation);
+        return !isThreadStatic && (value is { ConstantValue.HasValue: true } or IDefaultValueOperation || (value is not null && isHarmless?.Invoke(value, model) == true));
     }
 
     /// <summary>The field that the compiler makes for a property, which has the attributes written as `[field: …]`.</summary>

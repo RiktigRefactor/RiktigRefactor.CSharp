@@ -6,7 +6,6 @@
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
   1. **Inline Function: what the caller has already (M).** Let the inlined code assign a variable of the caller, as in Python, when the call's statement assigns it or nothing reads it again; also two calls in one block, and a method that returns nothing.
-  1. **Extract Constant: arrays and dictionaries that are only read (M).** A `static readonly` field, not a `const`, so the order of static initializers and the time that the type is initialized matter, and the shared object must not escape. High risk.
   1. **Batch, and the MCP `batch` tool (L).** Loads the solution once, applies each action to the result of the ones before, and maps locations through the edits; renames are checked together. Compiling after each action is slow. Includes `--best-effort`, one commit message with a trailer for each action, and `commit-unsupported-for-batch`. Medium risk.
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
@@ -48,6 +47,7 @@
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
   - Extract Variable with several occurrences, one kind at a time and each with a proof: between reads of a property, an assignment of another member (`order.Name = ""` for `order.Total`), a call of a function of the program whose whole body is harmless, and library calls that only read; as the expression, a concatenation of strings, whose copies only `ReferenceEquals` tells apart, a static field that is not `readonly` or not of a built-in type, a parameter that is `in`, `ref` or `out`, a field of a struct in its own members, and calls such as `Math.Max` or `name.Trim()`.
+  - Extract Constant, for a collection: a type with a static constructor, which has run before any other code of a class that is not nested; a static initializer that makes a logger or a `Regex`; an `#if` in a file of the type that gives it no static initializer; `string.Join` with an array; a new `List`; a collection expression; and a further occurrence with other spacing.
   - Extract Variable: an expression in an initializer, or after `&&`, `||`, `??` or `?.`, which is what it refuses most in real projects.
   - Make Method Static: a call through a receiver that may be null or has a constructed generic type.
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, and primary constructor parameters.

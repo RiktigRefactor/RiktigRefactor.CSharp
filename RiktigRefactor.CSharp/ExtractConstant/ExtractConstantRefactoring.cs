@@ -3,6 +3,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.Extraction;
+using RiktigRefactor.CSharp.IfStatements;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Rewriting;
 using RiktigRefactor.CSharp.Verification;
@@ -10,7 +12,7 @@ using RiktigRefactor.CSharp.Verification;
 namespace RiktigRefactor.CSharp.ExtractConstant;
 
 /// <summary>
-/// Extract Constant: moves a selected number, string, character or boolean literal to a new private <c>const</c> field, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
+/// Extract Constant: moves a selected number, string, character or boolean literal to a new private <c>const</c> field, or a collection of constants that is only read to a <c>static readonly</c> one, as the first member of the innermost type that holds every occurrence, and writes the constant's name in its place.
 /// The caller may name further occurrences of the same literal, in the same file, to replace too.
 /// </summary>
 public static class ExtractConstantRefactoring
@@ -79,13 +81,22 @@ public static class ExtractConstantRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidTarget, "No class, struct or record with a body holds every occurrence.", Where(selectedSpan));
         }
 
+        var isCollection = CollectionLiteral.IsWrittenLikeOne(occurrences[0]);
+        if (isCollection && FindProblemWithField(containing, model, document.Project.Solution, cancellationToken) is { } initialization)
+        {
+            return RefactoringResult.Refuse(initialization with { Location = Where(selectedSpan) });
+        }
+
         if (await NewNameLookups.FindAsync(solution, newName, cancellationToken).ConfigureAwait(false) is { } lookup)
         {
             return RefactoringResult.Refuse(lookup);
         }
 
-        var typeKeyword = KeywordFor(type);
-        var edits = new List<SourceEdit> { InsertField(text, documentId, containing, typeKeyword, newName, selectedSpan) };
+        var layout = new Reindentation(await CursorContext.ReadAsync(solution, documentId, selectedSpan.Start, cancellationToken).ConfigureAwait(false));
+        SourcePiece[] declaration = isCollection
+            ? [new LiteralPiece("private static readonly "), new TypePiece(type.ToMinimalDisplayString(model, containing.OpenBraceToken.Span.End, ExtractedCodeText.TypeFormat), type)]
+            : [new LiteralPiece("private const " + KeywordFor(type))];
+        var edits = new List<SourceEdit> { InsertField(text, documentId, containing, declaration, newName, selectedSpan, layout) };
         var use = new NamePiece(newName, new BindsToDeclaration(Anchor));
         foreach (var occurrence in occurrences)
         {
@@ -93,10 +104,27 @@ public static class ExtractConstantRefactoring
             edits.Add(SourceEdit.Replace(documentId, occurrence.Span, needsSpace ? [new LiteralPiece(" "), use] : [use]));
         }
 
-        return await RewriteAndVerify.RunAsync(solution, edits, (_, _) => false, new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
+        return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == root.SyntaxTree && occurrences.Skip(1).Any(other => other.Span.Contains(name.Span)), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
 
-    static SourceEdit InsertField(SourceText text, DocumentId documentId, TypeDeclarationSyntax containing, string typeKeyword, string newName, TextSpan selectedSpan)
+    /// <summary>
+    /// A constant needs no initialization, but reading a <c>static readonly</c> field runs every static initializer of its type, and its static constructor, which might not have run then.
+    /// The field comes first, but in a type with several parts that is not for all of them.
+    /// </summary>
+    static RefusalReason? FindProblemWithField(TypeDeclarationSyntax containing, SemanticModel model, Solution solution, CancellationToken cancellationToken)
+    {
+        var type = model.GetDeclaredSymbol(containing, cancellationToken)!;
+        if (type.DeclaringSyntaxReferences.Any(part => ConfigurationDependentCode.IsIn(part.SyntaxTree, solution, cancellationToken)))
+        {
+            return new RefusalReason(RefusalCodes.PreprocessorRegion, $"A file of `{containing.Identifier.Text}` has code that another configuration may compile differently, so the type could have a static initializer there, which reading the new field would run.", null, null);
+        }
+
+        return StaticInitialization.FindNonConstant(type, null, model.Compilation, cancellationToken, (value, valueModel) => CollectionLiteral.IsHarmlessInitializer(value, valueModel, cancellationToken)) is null
+            ? null
+            : new RefusalReason(RefusalCodes.InitializationOrder, $"`{containing.Identifier.Text}` has a static constructor or a static initializer that is not a constant, and reading the new field could run it at another time.", null, null);
+    }
+
+    static SourceEdit InsertField(SourceText text, DocumentId documentId, TypeDeclarationSyntax containing, SourcePiece[] declaration, string newName, TextSpan selectedSpan, Reindentation layout)
     {
         var typeLine = text.Lines.GetLineFromPosition(containing.SpanStart);
         var lineBreak = typeLine.EndIncludingLineBreak == typeLine.End ? "\n" : text.ToString(TextSpan.FromBounds(typeLine.End, typeLine.EndIncludingLineBreak));
@@ -104,11 +132,16 @@ public static class ExtractConstantRefactoring
         return SourceEdit.Insert(
             documentId,
             containing.OpenBraceToken.Span.End,
-            new LiteralPiece(lineBreak + indentation + "private const " + typeKeyword + " "),
-            new DeclarationPiece(newName, Anchor),
-            new LiteralPiece(" = "),
-            new CopyPiece(documentId, selectedSpan),
-            new LiteralPiece(";"));
+            [new LiteralPiece(lineBreak + indentation), .. declaration, new LiteralPiece(" "), new DeclarationPiece(newName, Anchor), new LiteralPiece(" = "), .. ValueAt(indentation), new LiteralPiece(";")]);
+
+        // The lines after the first are indented like the line that the literal starts in.
+        IEnumerable<SourcePiece> ValueAt(string to)
+        {
+            var firstLine = text.Lines.GetLineFromPosition(selectedSpan.Start);
+            return firstLine.EndIncludingLineBreak >= selectedSpan.End
+                ? [new CopyPiece(documentId, selectedSpan)]
+                : [new CopyPiece(documentId, TextSpan.FromBounds(selectedSpan.Start, firstLine.EndIncludingLineBreak)), .. layout.MovedTo(TextSpan.FromBounds(firstLine.EndIncludingLineBreak, selectedSpan.End), layout.IndentationAt(selectedSpan.Start), to)];
+        }
     }
 
     static string? FirstMemberIndentation(SourceText text, TypeDeclarationSyntax containing)
@@ -168,9 +201,16 @@ public static class ExtractConstantRefactoring
         var expression = root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span);
         var isLiteral = expression is LiteralExpressionSyntax { RawKind: not ((int)SyntaxKind.NullLiteralExpression or (int)SyntaxKind.DefaultLiteralExpression) }
             or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NumericLiteralExpression } };
+        if (expression is not null && CollectionLiteral.IsWrittenLikeOne(expression))
+        {
+            return CollectionLiteral.FindProblemWithValue(expression, model, cancellationToken) is { } problem ? Refuse(RefusalCodes.InvalidSelection, problem)
+                : CollectionLiteral.IsOnlyRead(expression, model, cancellationToken) ? new Found(expression, null)
+                : Refuse(RefusalCodes.MutableLiteralMayEscape, "Each run makes a collection of its own here, and this use could change it or keep it, so it can't be one object. Only reading an element, a count, or whether it has an element is accepted.");
+        }
+
         if (expression is null || !isLiteral)
         {
-            return Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one number, string, character or boolean literal.");
+            return Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one number, string, character or boolean literal, or a collection of constants.");
         }
 
         if (!IsSupportedType(model.GetTypeInfo(expression, cancellationToken).Type))

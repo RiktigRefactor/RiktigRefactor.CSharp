@@ -53,7 +53,7 @@ Review the diff and run the tests after using one.
 | `convert-to-instance-method --receiver NAME` | cursor on the method | Makes a static method an instance method on the type of its parameter `NAME`. |
 | `replace-duplicate-method --keep-at LINE:COLUMN [--keep-file FILE]` | cursor on the duplicate | Calls the identical method at `--keep-at` instead, and deletes the duplicate. |
 | `extract-variable --new-name NAME [--all \| --also RANGE...]` | range on the expression | Assigns an expression to a new local just before its statement and uses the local in its place; `--all` replaces every occurrence in the function or refuses, naming each obstacle. |
-| `extract-constant --new-name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field; `--also` replaces more copies of it in the same file. |
+| `extract-constant --new-name NAME [--also RANGE]...` | range on the literal | Moves a literal to a new `private const` field, or an array or dictionary of constants that is only read to a `static readonly` one; `--also` replaces more copies of it in the same file. |
 | `inline-variable` | cursor on the variable | Replaces the uses of a local that is assigned once with its value. |
 | `inline-function [--new-local-name OLD=NEW] [--inline-all]` | cursor on the call | Replaces a call of a static method with its body, when its only `return` is at the end; `--inline-all` does so for every call and deletes the method. |
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |

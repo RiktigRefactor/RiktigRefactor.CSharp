@@ -90,6 +90,7 @@ public static class RefusalCodes
     public const string BranchesDoNotAssign = "branches-do-not-assign";
     public const string ReturnConversionDiffers = "return-conversion-differs";
     public const string ObservableAfterReturn = "observable-after-return";
+    public const string MutableLiteralMayEscape = "mutable-literal-may-escape";
     public const string OccurrenceDiffers = "occurrence-differs";
     public const string OccurrenceNotSupported = "occurrence-not-supported";
     public const string LiteralInConstantExpression = "literal-in-constant-expression";
