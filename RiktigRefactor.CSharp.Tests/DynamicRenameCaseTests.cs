@@ -74,6 +74,36 @@ public class DynamicRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // With `BindingFlags.IgnoreCase`, reflection finds the old name in another case.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionIgnoresCase()
+        => RenameCase.InDirectory("dynamic/reflection-ignores-case")
+            .RenameTo("Double")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The methods of `Expression` ignore case without being asked.
+    [Fact]
+    [Spec(".NET API System.Linq.Expressions.Expression.Property")]
+    public Task ExpressionTreeLookupIgnoresCase()
+        => RenameCase.InDirectory("dynamic/expression-tree-lookup-ignores-case")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The runtime is given the name of a field, and would find nothing.
+    [Fact]
+    [Spec(".NET API System.Runtime.InteropServices.Marshal.OffsetOf")]
+    public Task OffsetOfField()
+        => RenameCase.InDirectory("dynamic/offset-of-field")
+            .RenameTo("Height")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Reflection looks for the name in a type that has nothing to do with the one renamed in.
     [Fact]
     [Spec("C# spec §23.1 General (attributes and reflection)")]

@@ -52,6 +52,11 @@ public static class NewNameLookups
                 $"Choose another name than `{name}`.");
         }
 
+        if (await ReflectionLookups.FindAsync(solution, name, null, cancellationToken).ConfigureAwait(false) is { } lookup)
+        {
+            return lookup with { Suggestion = $"Choose another name than `{name}`." };
+        }
+
         return await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
             ? new RefusalReason(
                 RefusalCodes.PreprocessorRegion,
