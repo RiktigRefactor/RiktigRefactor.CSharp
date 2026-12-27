@@ -36,6 +36,16 @@ Edge cases call `.NaiveShouldFail()` so the tests prove the assertion can detect
 `mise run corpus` repeats the attacks of earlier adversarial passes; run it before you push a change to what a refactoring accepts or how it edits.
 After an adversarial pass, add its attacks to the corpus; see [docs/adversarial-pass.md](docs/adversarial-pass.md) and [docs/corpus.md](docs/corpus.md).
 
+## Adding a refactoring
+
+Merge a narrow first version, which refuses whatever it need not accept yet, and widen it in later pull requests.
+Before you fix the design, count on three real projects how often it would apply and why it would refuse, and put the numbers into the pull request.
+
+`git grep IntroduceParameter` and `git grep introduce-parameter` find every place that has to know about a refactoring.
+Answer every hazard in `docs/hazards.md`, and explain each new code in `CodeExplanations`.
+
+Before each push, run the tests that go through all refactorings, and raise the number that they expect: `./build-and-test --filter-class "*InputErrorsTests" --filter-class "*ExperimentalRefactoringsTests" --filter-class "*CodeExplanationsTests" --filter-class "*HazardAnswersTests"`.
+
 ## Secrets
 
 Always obscure API keys and other secrets, especially in saved screenshots.
