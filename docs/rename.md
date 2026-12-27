@@ -48,6 +48,7 @@ For a member, one string has the full name of its type, or of a type that inheri
 - The full name can be a part of the text, as in `"App.Order, App"`, `"App.Shop+Order"`, ``"App.Box`1"`` and ``"System.Collections.Generic.List`1[App.Order]"``.
 - The string can be verbatim, raw, interpolated or UTF-8, and it can be joined from constants: `Prefix + ".Order"`.
 - A type or namespace without a namespace around it has an ordinary word as its full name, so that word has to be the whole text, or be written as only the name of a type is, such as `"Order, App"` or `"Order+Line"`.
+  A label such as `"Order.Total"` does not name such a type.
 - Another case counts only when the workspace has a lookup that may ignore case.
 
 Excepted is a string that is written directly in a call that only prints it, logs it or puts it in the message of an exception, such as `Console.WriteLine`, `Debug.WriteLine`, `logger.LogInformation` and `new ArgumentException`, or in an attribute with text for people, such as `[Obsolete]`; [`TextsForPeople`](../RiktigRefactor.CSharp/Analysis/TextsForPeople.cs) lists them, one by one.

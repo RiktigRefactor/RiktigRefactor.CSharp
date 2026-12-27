@@ -2472,7 +2472,7 @@ p05b_create_target 1_14: refused, invalid-target
 p05b_create_target 1_15: accepted
 p05b_create_target 1_2: accepted
 p05b_create_target 1_3: refused, would-introduce-errors
-p05b_create_target 1_4: refused, conflicting-declaration
+p05b_create_target 1_4: refused, string-names-symbol
 p05b_create_target 1_5: refused, binding-would-change
 p05b_create_target 1_6: refused, target-file-exists
 p05b_create_target 1_7: refused, invalid-target

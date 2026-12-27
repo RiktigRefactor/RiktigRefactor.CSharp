@@ -43,8 +43,9 @@ public record FullName(string Dotted, string? Assembly, IReadOnlyCollection<stri
 
     /// <summary>Whether the text has the name itself, or that of <paramref name="member"/> after it.</summary>
     public bool IsOwnerIn(string text, string member, StringComparison comparison)
-        => (IsOneWord && IsWordNaming(text, comparison))
-            || NamesIn(text).Any(name => (!IsOneWord && name.Equals(Dotted, comparison)) || StartsWith(name, $"{Dotted}.{member}", comparison));
+        => IsOneWord
+            ? IsWordNaming(text, comparison)
+            : NamesIn(text).Any(name => name.Equals(Dotted, comparison) || StartsWith(name, $"{Dotted}.{member}", comparison));
 
     /// <summary>One word is also an ordinary one, so it has to be the whole text, or have something next to it that only the name of a type has.</summary>
     bool IsWordNaming(string text, StringComparison comparison)

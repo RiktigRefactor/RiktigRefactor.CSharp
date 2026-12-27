@@ -49,9 +49,9 @@ c1-unsafe_accessor a: refused, string-names-symbol
 c1-unsafe_accessor b: refused, string-names-symbol
 c1-value_kw a: accepted
 c1-value_kw b: accepted
-c1-var_type a: refused, would-introduce-errors
-c1-var_type a_2: refused, binding-would-change
-c1-var_type a_3: refused, binding-would-change
+c1-var_type a: refused, dynamic-access-possible
+c1-var_type a_2: refused, dynamic-access-possible
+c1-var_type a_3: refused, dynamic-access-possible
 c1-wk_caller a: refused, not-renameable
 c1-wk_caller b: refused, not-renameable
 c1-wk_handler a: refused, not-renameable
@@ -271,7 +271,7 @@ c3-dyn_ops c: accepted
 c3-dyn_ops d: accepted
 c3-dyn_zwnj a: refused, invalid-identifier
 c3-dyn_zwnj b: refused, invalid-identifier
-c3-file_order a: accepted
+c3-file_order a: refused, dynamic-access-possible
 c3-main_async_sync a: refused, binding-would-change
 c3-main_async_sync b: refused, would-introduce-errors
 c3-main_two a: refused, binding-would-change
@@ -390,6 +390,14 @@ c8-h2_spread_count c: accepted
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
+full-names-2026-12-26-kept array: refused, dynamic-access-possible
+full-names-2026-12-26-kept dict: refused, dynamic-access-possible
+full-names-2026-12-26-kept field: refused, dynamic-access-possible
+full-names-2026-12-26-kept joined: refused, dynamic-access-possible
+full-names-2026-12-26-kept local: refused, dynamic-access-possible
+full-names-2026-12-26-kept member: refused, dynamic-access-possible
+full-names-2026-12-26-kept nested: refused, dynamic-access-possible
+full-names-2026-12-26-kept shown: accepted
 hazards-2026-12-26-asyncbuilder a: accepted
 hazards-2026-12-26-asyncbuilder b: refused, binding-would-change
 hazards-2026-12-26-attrstrings a: refused, dynamic-access-possible
@@ -475,8 +483,8 @@ hazards-2026-12-26-threadlocalstat a: accepted
 hazards-2026-12-26-threadlocalstat b: refused, binding-would-change
 hazards-2026-12-26-threadlocalstat c: refused, conflicting-declaration
 hazards-2026-12-26-typesimplify a: accepted
-hazards-2026-12-26-typesimplify b: refused, binding-would-change
-hazards-2026-12-26-typesimplify c: accepted
+hazards-2026-12-26-typesimplify b: refused, dynamic-access-possible
+hazards-2026-12-26-typesimplify c: refused, dynamic-access-possible
 hazards-2026-12-26-typesimplify d: accepted
 hazards-2026-12-26-typesimplify e: accepted
 hazards-2026-12-26-typesimplify f: refused, binding-would-change
@@ -515,16 +523,16 @@ independent-2026-12-24-recordgen d: refused, binding-would-change
 independent-2026-12-24-recordgen e: refused, binding-would-change
 independent-2026-12-24-recordgen f: refused, binding-would-change
 independent-2026-12-24-recordgen g: refused, binding-would-change
-independent-2026-12-24-varname a: refused, binding-would-change
-independent-2026-12-24-varname b: refused, binding-would-change
-independent-2026-12-24-varname c: refused, binding-would-change
-independent-2026-12-24-varname d: refused, would-introduce-errors
-independent-2026-12-24-varname e: refused, would-introduce-errors
-independent-2026-12-24-varname f: refused, binding-would-change
-independent-2026-12-24-varname g: accepted
-independent-2026-12-24-varname h: refused, would-introduce-errors
-independent-2026-12-24-varname i: refused, would-introduce-errors
-independent-2026-12-24-varname j: refused, would-introduce-errors
+independent-2026-12-24-varname a: refused, dynamic-access-possible
+independent-2026-12-24-varname b: refused, dynamic-access-possible
+independent-2026-12-24-varname c: refused, dynamic-access-possible
+independent-2026-12-24-varname d: refused, dynamic-access-possible
+independent-2026-12-24-varname e: refused, dynamic-access-possible
+independent-2026-12-24-varname f: refused, dynamic-access-possible
+independent-2026-12-24-varname g: refused, dynamic-access-possible
+independent-2026-12-24-varname h: refused, dynamic-access-possible
+independent-2026-12-24-varname i: refused, dynamic-access-possible
+independent-2026-12-24-varname j: refused, dynamic-access-possible
 names-2026-12-24-ac-const a: accepted
 names-2026-12-24-ac-ctor-param a: accepted
 names-2026-12-24-ac-delegate a: accepted
@@ -983,9 +991,9 @@ rename-2026-12-22b-kw-not b: refused, would-introduce-errors
 rename-2026-12-22b-kw-not c: refused, would-introduce-errors
 rename-2026-12-22b-kw-not d: accepted
 rename-2026-12-22b-kw-not e: accepted
-rename-2026-12-22b-kw-types a: refused, would-introduce-errors
+rename-2026-12-22b-kw-types a: refused, dynamic-access-possible
 rename-2026-12-22b-kw-types b: refused, would-introduce-errors
-rename-2026-12-22b-kw-types c: refused, binding-would-change
+rename-2026-12-22b-kw-types c: refused, dynamic-access-possible
 rename-2026-12-22b-kw-types d: refused, binding-would-change
 rename-2026-12-22b-kw-types e: refused, binding-would-change
 rename-2026-12-22b-kw-types f: refused, would-introduce-errors
@@ -1018,14 +1026,14 @@ rename-2026-12-22b-modern f: accepted
 rename-2026-12-22b-modern g: accepted
 rename-2026-12-22b-modern h: refused, conflicting-declaration
 rename-2026-12-22b-modern i: refused, binding-would-change
-rename-2026-12-22b-nameof-runtime a: refused, string-names-symbol
+rename-2026-12-22b-nameof-runtime a: refused, dynamic-access-possible
 rename-2026-12-22b-nameof-runtime b: refused, string-names-symbol
 rename-2026-12-22b-nameof-runtime c: refused, string-names-symbol
 rename-2026-12-22b-nameof-runtime e: refused, string-names-symbol
 rename-2026-12-22b-ns-merge-ext14 a: refused, binding-would-change
-rename-2026-12-22b-ns-merge-foreach a: refused, binding-would-change
+rename-2026-12-22b-ns-merge-foreach a: refused, dynamic-access-possible
 rename-2026-12-22b-ns-merge-foreach b: accepted
-rename-2026-12-22b-ns-merge-foreach c: accepted
+rename-2026-12-22b-ns-merge-foreach c: refused, dynamic-access-possible
 rename-2026-12-22b-ns-merge-foreach d: accepted
 rename-2026-12-22b-ns-merge-query a: refused, binding-would-change
 rename-2026-12-22b-ns-merge-query b: refused, binding-would-change
