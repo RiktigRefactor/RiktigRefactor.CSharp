@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.ReplaceConditionWithKnownValue;
+﻿using RiktigRefactor.CSharp.ReplaceConditionWithKnownValue;
 
 namespace RiktigRefactor.CSharp.Tool;
 
