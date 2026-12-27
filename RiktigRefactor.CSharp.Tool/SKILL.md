@@ -27,7 +27,7 @@ A refactoring changes how code is written, not what it does.
 | Remove duplication | `replace-duplicate-method`, `consolidate-duplicate-conditional-fragments`, `extract-constant` |
 | Simplify a signature | `extract-object-from-arguments`, `replace-parameter-with-value`, `reorder-parameters`, `introduce-parameter`, `remove-unused-returned-value` |
 | Untangle conditions | `split-and-condition`, `join-nested-ifs`, `chain-exclusive-ifs`, `return-from-each-branch` |
-| Test a condition once that nested code tests again and again | `introduce-empty-conditional`, then `move-statement-into-branches`, and simplify each branch |
+| Test a condition once that nested code tests again and again | `introduce-empty-conditional`, then `move-statement-into-branches`; in each branch `replace-condition-with-known-value` and `simplify-constant-condition` |
 | Specialize code for one case, then simplify it | `inline-function`, `unroll-loop`, then `split-variable`, `inline-variable` and `simplify-constant-condition` |
 | Remove a needless layer | `inline-function` |
 
@@ -62,6 +62,7 @@ Review the diff and run the tests after using one.
 | `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early, also before a `return` or another jump, and removes an `else` after a branch that leaves. |
 | `split-variable --new-name NAME` | cursor on the variable in `name = value;` | Gives that assignment, and the reads that only it reaches, a new variable. |
 | `introduce-empty-conditional --condition CONDITION` | cursor on the statement | Puts an `if` with an `else`, both empty, before the statement; the first step of lifting a condition out of nested code. |
+| `replace-condition-with-known-value` | range | Replaces a condition that an `if` around it has already decided with `true` or `false`. |
 | `simplify-constant-condition` | cursor on `if` | Replaces an `if` or `else if` that literals decide, such as `if (1 == 2)`, with the branch that runs. |
 | `split-and-condition` | cursor on `if` | Splits `if (a && b)` into `if (a)` with `if (b)` in it. |
 | `join-nested-ifs` | cursor on the outer `if` | Joins an `if` whose body is only another `if` into one with `&&`. |

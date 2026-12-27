@@ -113,6 +113,9 @@ public static class CommitDescriptions
         return new("remove-unused-returned-value", $"Remove Unused Returned Value `{value.Name}` of `{Qualified(value.Function)}`", arguments.At);
     }
 
+    public static async Task<CommitDescription> ReplaceConditionWithKnownValueAsync(Document document, SourceText text, ReplaceConditionWithKnownValueArguments arguments, CancellationToken cancellationToken)
+        => new("replace-condition-with-known-value", $"Replace Condition with Known Value in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To));
+
     public static async Task<CommitDescription> SplitVariableAsync(Document document, SourceText text, SplitVariableArguments arguments, CancellationToken cancellationToken)
     {
         var variable = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);

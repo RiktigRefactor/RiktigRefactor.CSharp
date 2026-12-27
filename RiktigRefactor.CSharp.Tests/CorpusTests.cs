@@ -78,6 +78,9 @@ public class CorpusTests
     public Task ReorderParameters() => CheckAsync(AttackedRefactoring.ReorderParameters);
 
     [Fact]
+    public Task ReplaceConditionWithKnownValue() => CheckAsync(AttackedRefactoring.ReplaceConditionWithKnownValue);
+
+    [Fact]
     public Task ReplaceDuplicateMethod() => CheckAsync(AttackedRefactoring.ReplaceDuplicateMethod);
 
     [Fact]

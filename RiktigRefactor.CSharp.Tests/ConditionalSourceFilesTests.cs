@@ -23,6 +23,7 @@ using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.Rename;
 using RiktigRefactor.CSharp.ReorderParameters;
+using RiktigRefactor.CSharp.ReplaceConditionWithKnownValue;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
@@ -55,6 +56,7 @@ public class ConditionalSourceFilesTests : IDisposable
         ["Remove Dead Assignment"] = (solution, document, position) => RemoveDeadAssignmentRefactoring.RemoveAsync(solution, document, position, experimental: true),
         ["Remove Unused Returned Value"] = (solution, document, position) => RemoveUnusedReturnedValueRefactoring.RemoveAsync(solution, document, position, experimental: true),
         ["Reorder Parameters"] = (solution, document, position) => ReorderParametersRefactoring.ReorderAsync(solution, document, position, ["size", "count"], experimental: true),
+        ["Replace Condition with Known Value"] = (solution, document, position) => ReplaceConditionWithKnownValueRefactoring.ReplaceAsync(solution, document, new TextSpan(position, "!isOpen".Length), experimental: true),
         ["Replace Duplicate Method with Call"] = (solution, document, position) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, position, document, position + "First() => 5; static int ".Length, experimental: true),
         ["Replace Parameter with Value"] = (solution, document, position) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, position, experimental: true),
         ["Return from Each Branch"] = (solution, document, position) => ReturnFromEachBranchRefactoring.ReturnAsync(solution, document, position, experimental: true),
@@ -85,6 +87,7 @@ public class ConditionalSourceFilesTests : IDisposable
         { "Remove Dead Assignment", "static void Run(Order order, bool isOpen, int count)\n{\nint two;\n|two = 2;\nLog(1);\n}" },
         { "Remove Unused Returned Value", "static void Run(Order order, bool isOpen, int count)\n{\nvar (_, second) = Both(1);\nLog(second);\n} static (int, int) Both(int value) { return (|value, 2); }" },
         { "Reorder Parameters", "static void Run(Order order, bool isOpen, int count)\n{\nArea(1, 2);\n} static int |Area(int count, int size) => count * size;" },
+        { "Replace Condition with Known Value", "static void Run(Order order, bool isOpen, int count)\n{\nif (isOpen)\n{\nif (|!isOpen) { Log(1); }\n}\n}" },
         { "Replace Duplicate Method with Call", "static void Run(Order order, bool isOpen, int count)\n{\nLog(First() + Second());\n} static int |First() => 5; static int Second() => 5;" },
         { "Replace Parameter with Value", "static void Run(Order order, bool isOpen, int count)\n{\nPrint(5);\n} static void Print(int |value) { Log(value); }" },
         { "Return from Each Branch", "static void Run(Order order, bool isOpen, int count)\n{\nPick(isOpen);\n} static int Pick(bool isOpen)\n{\nint result;\nif (isOpen)\n{\nresult = 1;\n}\nelse\n{\nresult = 2;\n}\nreturn |result;\n}" },

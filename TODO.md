@@ -11,7 +11,7 @@
 
   Waiting until Python has merged them, as they are still being attacked:
   - `--all` in Extract Constant (S, Python #68), and in Extract IIFE (M, Python #69), which Extract Variable's refusal can then suggest.
-  - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71).
+  - Move Statement into Branches replacing an empty statement (S, Python #71).
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
@@ -42,11 +42,15 @@
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
   The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
 - Have another model make an [adversarial pass](docs/adversarial-pass.md) over Simplify Constant Condition and Split Variable, which had only those of their author.
+- Have another model make an [adversarial pass](docs/adversarial-pass.md) over Replace Condition with Known Value, which had none, before it can get its ✅.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
+- Replace Condition with Known Value: accept an assignment in another branch of the outer `if`, or after the repeat outside a loop.
+  Then a variable that keeps its value in a lambda, and a condition that an `&&`, a `?:` or a loop around the repeat decided.
+  `UnchangedVariable`, which it shares with Chain Exclusive Ifs, also refuses a variable that is the condition of a loop, and an object of the program whose inherited method is called, which can't change the variable.
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code: Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.

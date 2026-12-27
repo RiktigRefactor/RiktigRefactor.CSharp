@@ -21,6 +21,7 @@ public partial class HazardAnswersTests
         { "Move Statement into Branches", "MoveStatementIntoBranches" },
         { "Introduce Parameter", "IntroduceParameter" },
         { "Introduce Empty Conditional", "IntroduceEmptyConditional" },
+        { "Replace Condition with Known Value", "ReplaceConditionWithKnownValue" },
         { "Remove Unused Returned Value", "RemoveUnusedReturnedValue" },
     };
 

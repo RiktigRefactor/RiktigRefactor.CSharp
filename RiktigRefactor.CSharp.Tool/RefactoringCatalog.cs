@@ -306,6 +306,16 @@ public static class RefactoringCatalog
             [RefusalCodes.UnsupportedCondition, RefusalCodes.UnsupportedLayout],
             [new("condition", OptionKind.Text, "The condition of the new `if`, such as `kind is null`.", IsRequired: true)],
             request => IntroduceEmptyConditionalCommand.Runnable(new IntroduceEmptyConditionalArguments(request.Workspace, request.File, request.At, request.Text("condition")))),
+        new(
+            "replace-condition-with-known-value",
+            LocationKind.Range,
+            "Replace the selected condition, which an if around it has already decided, with true or false.",
+            "a branch tests again what its `if` has tested; `simplify-constant-condition` then removes the code that never runs.",
+            "A range: one condition in a branch of an if, or a larger one that contains it.",
+            "The condition tests local variables and parameters, and nothing in the outer if assigns them.",
+            [RefusalCodes.ConditionNotKnown, RefusalCodes.VariableMayChange, RefusalCodes.NotLocalVariable],
+            [],
+            request => ReplaceConditionWithKnownValueCommand.Runnable(new ReplaceConditionWithKnownValueArguments(request.Workspace, request.File, request.At, request.To, request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         Cursor(
             "simplify-constant-condition",
             "Replace the if at the cursor, or the else if, whose condition literals alone decide, with the branch that runs.",

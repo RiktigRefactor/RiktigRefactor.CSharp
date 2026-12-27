@@ -65,6 +65,7 @@ public class CaseCoverageTests
     [InlineData("MoveStatementIntoBranches")]
     [InlineData("SimplifyConstantCondition")]
     [InlineData("SplitVariable")]
+    [InlineData("ReplaceConditionWithKnownValue")]
     [InlineData("IntroduceEmptyConditional")]
     public void EveryCaseDirectoryHasATest(string refactoring)
     {

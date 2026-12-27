@@ -22,6 +22,7 @@ using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.Rename;
 using RiktigRefactor.CSharp.ReorderParameters;
+using RiktigRefactor.CSharp.ReplaceConditionWithKnownValue;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
@@ -386,6 +387,16 @@ public record AttackedRefactoring(
         "var count = 1; Console.WriteLine();\n        /*@a*/Console.WriteLine(count);",
         (solution, document, attack, cancellationToken) => IntroduceEmptyConditionalRefactoring.IntroduceAsync(solution, document, attack.Place.Start, attack.Argument, experimental: true, cancellationToken));
 
+    public static AttackedRefactoring ReplaceConditionWithKnownValue { get; } = ForStatements(
+        "ReplaceConditionWithKnownValue",
+        "Replace Condition with Known Value",
+        "replace-condition-with-known-value.md",
+        "replace-condition-with-known-value --from LINE:COLUMN --to LINE:COLUMN",
+        NoArgument,
+        "-",
+        "var count = 1; if (count == 1) { Console.WriteLine(/*[a*/count != 1/*]a*/); }",
+        (solution, document, attack, cancellationToken) => ReplaceConditionWithKnownValueRefactoring.ReplaceAsync(solution, document, SelectionOf(attack), experimental: true, attack.Has(AllowCallerInfoChanges), cancellationToken));
+
     public static AttackedRefactoring SimplifyConstantCondition { get; } = ForStatements(
         "SimplifyConstantCondition",
         "Simplify Constant Condition",
@@ -600,6 +611,7 @@ public record AttackedRefactoring(
         IntroduceGuardClause,
         UnrollLoop,
         IntroduceEmptyConditional,
+        ReplaceConditionWithKnownValue,
         SimplifyConstantCondition,
         SplitVariable,
         ReturnFromEachBranch,
