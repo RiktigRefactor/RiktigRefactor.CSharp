@@ -28,8 +28,6 @@
   Record `Analysis` again with the *Mutations* workflow, as its files changed after it was recorded: there `BatchTests.NamesCanBeSwapped` fails before anything is taken out, though it passes in the build.
 
   `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
-- Both extractions with `await`, under a synchronization context that gives each callback a new copy of itself, as that of WPF does by default: the code after the call is posted once more, so another callback that was waiting runs before it (`after 1`, `other` becomes `other`, `after 1`).
-  Decide whether that is a limitation, as [the one next to it](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-flow-with-the-execution) is, or a reason to refuse an `await` without `ConfigureAwait(false)`.
 - Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
   The [specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#files-that-are-not-source) asks each repo to list the files it looks in.
 - Inline Variable, Remove Dead Assignment, Replace Parameter with Value and the other 🟡 refactorings that remove a use of a variable from a lambda: when it was the last captured parameter or outermost local of the member, the delegates of another lambda that uses only `this` get another `Target`, and can become equal.
