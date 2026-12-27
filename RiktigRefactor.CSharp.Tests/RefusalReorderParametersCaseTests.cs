@@ -462,4 +462,14 @@ public class RefusalReorderParametersCaseTests
             .WithOrder("right", "left")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // One string has the full name of the type, and another one the name of the method, and reflection gets them later.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameAndTypeKeptApart()
+        => ReorderParametersCase.InDirectory("refuse/name-and-type-kept-apart")
+            .WithOrder("second", "first")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

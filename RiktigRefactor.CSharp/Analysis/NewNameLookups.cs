@@ -52,7 +52,7 @@ public static class NewNameLookups
                 $"Choose another name than `{name}`.");
         }
 
-        if (await ReflectionLookups.FindAsync(solution, name, null, cancellationToken).ConfigureAwait(false) is { } lookup)
+        if (await ReflectionLookups.FindNewAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } lookup)
         {
             return lookup with { Suggestion = $"Choose another name than `{name}`." };
         }

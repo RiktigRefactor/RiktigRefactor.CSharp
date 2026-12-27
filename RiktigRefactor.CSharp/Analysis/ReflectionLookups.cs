@@ -45,14 +45,40 @@ public static class ReflectionLookups
 
     static readonly HashSet<string> Namespaces = new(StringComparer.Ordinal) { "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices" };
 
-    /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a type or of a member of <paramref name="container"/>.</summary>
-    /// <param name="container">The type that declares the member, or null for a type. A call on `typeof` of a type that has nothing to do with it finds something else.</param>
-    public static async Task<RefusalReason?> FindAsync(Solution solution, string name, INamedTypeSymbol? container, CancellationToken cancellationToken)
-        => (await FindAllAsync(solution, name, container, null, cancellationToken).ConfigureAwait(false)) is [var lookup, ..]
-            ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null)
-            : null;
+    /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a new declaration of any kind.</summary>
+    public static async Task<RefusalReason?> FindNewAsync(Solution solution, string name, CancellationToken cancellationToken)
+        => Refuse(await FindAllAsync(solution, name, null, null, cancellationToken).ConfigureAwait(false));
 
-    /// <summary>A warning for each such use, for a refactoring that the caller allows to change what it finds.</summary>
+    /// <summary>Refuses when reflection looks for <paramref name="member"/>, or texts have its name and the full name of its type, which reflection can get later.</summary>
+    /// <param name="newContainer">The type that gets the member, or null when it stays where it is.</param>
+    public static async Task<RefusalReason?> FindMemberAsync(Solution solution, ISymbol member, INamedTypeSymbol? newContainer, CancellationToken cancellationToken)
+        => Refuse(await FindAllAsync(solution, member.Name, member.ContainingType, null, cancellationToken).ConfigureAwait(false))
+            ?? Refuse(await FullNamesInTexts.FindMemberAsync(solution, newContainer is null ? [member.ContainingType] : [member.ContainingType, newContainer], [member.Name], null, cancellationToken).ConfigureAwait(false));
+
+    static RefusalReason? Refuse(IReadOnlyList<Warning> lookups)
+        => lookups is [var lookup, ..] ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null) : null;
+
+    /// <summary>The names by which reflection finds a member: its own, and those of its accessors.</summary>
+    public static IEnumerable<string> SpellingsOf(string name) => AccessorPrefixes.Select(prefix => prefix + name);
+
+    /// <summary>Whether the workspace has a lookup by name that may ignore case.</summary>
+    public static async Task<bool> AnyMayIgnoreCaseAsync(Solution solution, CancellationToken cancellationToken)
+    {
+        foreach (var document in solution.Projects.SelectMany(project => project.Documents))
+        {
+            var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
+            var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
+            if (root.DescendantNodes().Any(use => use is InvocationExpressionSyntax { ArgumentList.Arguments.Count: > 0 } && MayFindByName(use) && IsReflection(model, use, cancellationToken) && MayIgnoreCase(model, use, cancellationToken)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>A warning for each use that looks for <paramref name="name"/>, as the name of a type or of a member of <paramref name="container"/>, for a refactoring that the caller allows to change what it finds.</summary>
+    /// <param name="container">The type that declares the member, or null for a type. A call on `typeof` of a type that has nothing to do with it finds something else.</param>
     /// <param name="renamed">A declaration that is renamed, whose `nameof` gives the new name, or null.</param>
     public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
     {
@@ -123,7 +149,7 @@ public static class ReflectionLookups
             .Where(argument => renamed is null || !IsNameOf(model, argument, renamed, cancellationToken))
             .Select(argument => model.GetConstantValue(argument, cancellationToken).Value)
             .OfType<string>()
-            .Any(text => AccessorPrefixes.Any(prefix => IdentifierText.Mentions(text, prefix + name, comparison)));
+            .Any(text => SpellingsOf(name).Any(spelling => IdentifierText.Mentions(text, spelling, comparison)));
     }
 
     static bool MayIgnoreCase(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
@@ -138,7 +164,8 @@ public static class ReflectionLookups
         _ => false,
     };
 
-    static bool IsNameOf(SemanticModel model, ExpressionSyntax expression, ISymbol symbol, CancellationToken cancellationToken)
+    /// <summary>Whether it is `nameof` of the symbol.</summary>
+    public static bool IsNameOf(SemanticModel model, ExpressionSyntax expression, ISymbol symbol, CancellationToken cancellationToken)
         => expression is InvocationExpressionSyntax { ArgumentList.Arguments: [{ Expression: var named }] }
             && model.GetOperation(expression, cancellationToken) is INameOfOperation
             && model.GetSymbolInfo(named, cancellationToken) is var info

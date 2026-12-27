@@ -14,18 +14,6 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
     /// <summary>Methods that the compiler calls in a compiled <c>async</c> method, and that <see cref="MethodTargets.PatternNames"/> does not have.</summary>
     static readonly string[] AsyncBuilderMethods = ["AwaitOnCompleted", "AwaitUnsafeOnCompleted"];
 
-    /// <summary>Attributes whose strings are text for people, so a function's name in one is a word, and nothing looks the function up by it.</summary>
-    static readonly HashSet<string> AttributesWithText = new(StringComparer.Ordinal)
-    {
-        "System.ObsoleteAttribute",
-        "System.ComponentModel.CategoryAttribute",
-        "System.ComponentModel.DescriptionAttribute",
-        "System.ComponentModel.DisplayNameAttribute",
-        "System.Reflection.AssemblyDescriptionAttribute",
-        "System.Reflection.AssemblyProductAttribute",
-        "System.Reflection.AssemblyTitleAttribute",
-    };
-
     /// <summary>The parameters as they are declared, or null when the function is not one that this refactoring handles.</summary>
     public static BaseParameterListSyntax? ParameterListOf(IMethodSymbol function, CancellationToken cancellationToken)
         => function.DeclaringSyntaxReferences is [var reference]
@@ -46,7 +34,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
             ?? await InterceptorLocations.FindAsync(solution, cancellationToken).ConfigureAwait(false)
             ?? await DynamicAccess.FindAsync(solution, [function.Name], cancellationToken).ConfigureAwait(false)
             ?? await FindAttributeNamingFunctionAsync().ConfigureAwait(false)
-            ?? (function.MethodKind == MethodKind.Ordinary ? await ReflectionLookups.FindAsync(solution, function.Name, function.ContainingType, cancellationToken).ConfigureAwait(false) : null)
+            ?? (function.MethodKind == MethodKind.Ordinary ? await ReflectionLookups.FindMemberAsync(solution, function, null, cancellationToken).ConfigureAwait(false) : null)
             ?? await FindConditionalCodeAsync().ConfigureAwait(false);
 
     RefusalReason? FindUnsupportedFunction()
@@ -118,7 +106,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
     bool MayNameFunction(SemanticModel model, AttributeSyntax attribute)
         => function.MethodKind == MethodKind.Constructor
             ? model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.Name == "UnsafeAccessorAttribute"
-            : !AttributesWithText.Contains(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString() ?? string.Empty)
+            : !TextsForPeople.Attributes.Contains(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType.ToDisplayString() ?? string.Empty)
                 && !FrameworkUse.IsFrameworkAttribute(model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType)
                 && attribute.ArgumentList?.DescendantNodes().OfType<ExpressionSyntax>().Any(expression => model.GetConstantValue(expression, cancellationToken).Value is string text && IdentifierText.Mentions(text, function.Name)) == true;
 

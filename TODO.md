@@ -28,6 +28,7 @@
   Record `Analysis` again with the *Mutations* workflow, as its files changed after it was recorded: there `BatchTests.NamesCanBeSwapped` fails before anything is taken out, though it passes in the build.
 
   `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
+- A new type can be found by its full name in a string that is kept first, such as `"App.OrderArguments"` in an array: Extract Object from Arguments and Move Static Member with `--create-target` compare only the simple name, or none.
 - Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
   The [specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#files-that-are-not-source) asks each repo to list the files it looks in.
 - Inline Variable, Remove Dead Assignment, Replace Parameter with Value and the other 🟡 refactorings that remove a use of a variable from a lambda: when it was the last captured parameter or outermost local of the member, the delegates of another lambda that uses only `this` get another `Target`, and can become equal.
