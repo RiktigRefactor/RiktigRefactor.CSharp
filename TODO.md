@@ -44,6 +44,9 @@
 - Have another model make an [adversarial pass](docs/adversarial-pass.md) over Simplify Constant Condition and Split Variable, which had only those of their author.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
+- Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
+  Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
+- Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code: Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.

@@ -28,6 +28,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Replace Duplicate Method](docs/replace-duplicate-method.md) | 🟡 |
 | [Replace Parameter with Value](docs/replace-parameter-with-value.md) | 🟡 |
 | [Introduce Parameter](docs/introduce-parameter.md) | 🟡 |
+| [Remove Unused Returned Value](docs/remove-unused-returned-value.md) | 🟡 |
 | [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
@@ -68,6 +69,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
   * [Extract Object from Arguments](#extract-object-from-arguments)
   * [Replace Parameter with Value](#replace-parameter-with-value)
   * [Introduce Parameter](#introduce-parameter)
+  * [Remove Unused Returned Value](#remove-unused-returned-value)
   * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
@@ -308,6 +310,26 @@ static decimal Bill(decimal price) => Total(price, 2, 1.25m);
 ```
 
 See more details in [docs/introduce-parameter.md](docs/introduce-parameter.md).
+
+### Remove Unused Returned Value
+
+When no caller reads one of the values that a method returns as a tuple, this takes it out of the return type, out of every `return`, and out of every caller.
+
+#### Before
+
+```csharp
+static (string, string) Endgame(string lead) { return (lead, "Win, " + lead); }
+static string Score() { var (lead, result) = Endgame("ahead"); return result; }
+```
+
+#### After
+
+```csharp
+static string Endgame(string lead) { return "Win, " + lead; }
+static string Score() { var result = Endgame("ahead"); return result; }
+```
+
+See more details in [docs/remove-unused-returned-value.md](docs/remove-unused-returned-value.md).
 
 ### Reorder Parameters
 

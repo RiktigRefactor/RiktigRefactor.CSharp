@@ -25,7 +25,7 @@ A refactoring changes how code is written, not what it does.
 | Test one part of a method | `extract-method`, then `make-method-static` if it needs no object |
 | Put behavior where its data is | `make-method-static`, `move-static-member`, `convert-to-instance-method` |
 | Remove duplication | `replace-duplicate-method`, `consolidate-duplicate-conditional-fragments`, `extract-constant` |
-| Simplify a signature | `extract-object-from-arguments`, `replace-parameter-with-value`, `reorder-parameters`, `introduce-parameter` |
+| Simplify a signature | `extract-object-from-arguments`, `replace-parameter-with-value`, `reorder-parameters`, `introduce-parameter`, `remove-unused-returned-value` |
 | Untangle conditions | `split-and-condition`, `join-nested-ifs`, `chain-exclusive-ifs`, `return-from-each-branch` |
 | Specialize code for one case, then simplify it | `inline-function`, `unroll-loop`, then `split-variable`, `inline-variable` and `simplify-constant-condition` |
 | Remove a needless layer | `inline-function` |
@@ -68,6 +68,7 @@ Review the diff and run the tests after using one.
 | `move-statement-into-branches` | cursor on the statement | Moves the statement right after an `if` chain to the end of each branch. |
 | `replace-parameter-with-value` | cursor on the parameter | Drops a parameter that every call passes the same literal, and assigns the literal in the body. |
 | `introduce-parameter --new-name NAME [--use-default-value]` | range | Makes an expression of a method a parameter, and passes the expression at every call: a constant, or what the method evaluates first. |
+| `remove-unused-returned-value` | cursor on the value in a `return`, or where a caller receives it | Takes a value that no caller reads out of a returned tuple. |
 | `return-from-each-branch` | cursor | Returns the value from each branch instead of assigning a variable that is then returned. |
 | `unroll-loop` | cursor on `for` or `foreach` | Replaces a small loop with a copy of its body per iteration. |
 | `extract-object-from-arguments --parameters A B --type-name NAME` | cursor on the method | Groups parameters into a new record and updates the calls. |

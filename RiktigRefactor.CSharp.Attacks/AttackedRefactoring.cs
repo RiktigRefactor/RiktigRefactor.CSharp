@@ -18,6 +18,7 @@ using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.RemoveDeadAssignment;
+using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.Rename;
 using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.ReplaceDuplicateMethod;
@@ -478,6 +479,19 @@ public record AttackedRefactoring(
             cancellationToken),
         UseDefaultValue);
 
+    public static AttackedRefactoring RemoveUnusedReturnedValue { get; } = ForMembers(
+        "RemoveUnusedReturnedValue",
+        "Remove Unused Returned Value",
+        "remove-unused-returned-value.md",
+        "remove-unused-returned-value --at LINE:COLUMN",
+        NoArgument,
+        "-",
+        """
+            static (int, int) Both(int x) { return (/*@a*/x, 2 * x); }
+            static void Main() { var (_, twice) = Both(3); Console.WriteLine(twice); }
+        """,
+        AtCursor(RemoveUnusedReturnedValueRefactoring.RemoveAsync));
+
     public static AttackedRefactoring ExtractObjectFromArguments { get; } = ForMembers(
         "ExtractObjectFromArguments",
         "Extract Object from Arguments",
@@ -580,6 +594,7 @@ public record AttackedRefactoring(
         InlineFunction,
         ReplaceParameterWithValue,
         IntroduceParameter,
+        RemoveUnusedReturnedValue,
         ExtractObjectFromArguments,
         MakeMethodStatic,
         ConvertToInstanceMethod,
