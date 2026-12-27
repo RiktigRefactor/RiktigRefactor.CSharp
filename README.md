@@ -51,7 +51,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
-The latest adversarial pass over the ✅ refactorings, by another model (189 tries, 97 accepted), found no change of behavior that is not documented (see [docs/hazards.md](docs/hazards.md#adversarial-passes)).
+The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 accepted), found no change of behavior that is not documented (see [docs/hazards.md](docs/hazards.md#adversarial-passes)).
 
 <!-- toc -->
 ## Contents
