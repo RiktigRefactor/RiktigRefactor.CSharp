@@ -1105,4 +1105,24 @@ public class MoveStaticMemberCaseTests
             .MoveTo("System.Runtime.CompilerServices.Helpers")
             .ExpectRefusal("not-movable")
             .RunAsync();
+
+    // One string has the full name of the type, and another one the name of the method, and reflection gets them later.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameAndTypeKeptApart()
+        => MoveStaticMemberCase.InDirectory("refuse/name-and-type-kept-apart")
+            .MoveTo("App.Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Reflection looks for the method in the type that gets it, and would find it, where it found nothing.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameAndNewTypeKeptApart()
+        => MoveStaticMemberCase.InDirectory("refuse/name-and-new-type-kept-apart")
+            .MoveTo("App.Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

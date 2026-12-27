@@ -38,6 +38,19 @@ public class RenameWarningTests
         Assert.Empty(result.Edits);
     }
 
+    [Fact]
+    public async Task WarnsAtAFullNameWhenReflectionIsAllowed()
+    {
+        const string source = "namespace App;\nclass Order { }\nclass Program\n{\n    static void Main()\n    {\n        string[] names = { \"App.Order\" };\n    }\n}\n";
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = source });
+        var document = TestWorkspace.FindDocument(solution, "Program.cs");
+
+        var allowed = await RenameRefactoring.RenameAsync(solution, document, source.IndexOf("Order", StringComparison.Ordinal), "Purchase", allowReflectionAccess: true, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(RefactoringStatus.Success, allowed.Status);
+        Assert.Equal(new Position(7, 28), Assert.Single(allowed.Warnings, warning => warning.Code == WarningCodes.DynamicAccess).Location!.Start);
+    }
+
     [Theory]
     [InlineData("dynamic program = new Program(); program.Twice();", 6)]
     [InlineData("typeof(Program).GetMethod(\"Twice\");", 6)]

@@ -12,7 +12,7 @@ It refuses (exit code 1) when:
 - a name would be captured, or an overload resolution would change, in a way that is not fixed by qualifying the name;
 - the compiler would choose a different constructor, operator, conversion or member for code that names none;
 - another member would implement an interface member or override a base member, which changes what calls through it run;
-- a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, unless [an option](#uses-by-name-when-the-program-runs) allows it;
+- a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, or a string [has the full name](#full-names-in-strings) of the type or namespace, or of the member's type, unless [an option](#uses-by-name-when-the-program-runs) allows it;
 - a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name would change and [may be data](#names-that-may-become-data), unless `--allow-name-text-changes` is given;
 - an `[UnsafeAccessor]` method finds a member with the old or new name;
 - the symbol is a tuple element;
@@ -34,11 +34,38 @@ So Rename refuses with `dynamic-access-possible`, unless an option allows that k
 | Option | Allows |
 | --- | --- |
 | `--allow-dynamic-binding-access` | a member access, call or named argument on a `dynamic` value, or in a call with a `dynamic` argument, that uses the old or new name |
-| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")`, also in an attribute of the standard library that looks it up, such as `[TypeConverter("Shop.PriceConverter")]` |
+| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")`, also in an attribute of the standard library that looks it up, such as `[TypeConverter("Shop.PriceConverter")]`; and a [full name in a string](#full-names-in-strings) |
 | `--allow-dynamic-access` | both |
 
 Each such use gets a `dynamic-access` warning, because the program can behave differently there.
 The options lift no other refusal: an `[UnsafeAccessor]` with the name is still refused.
+
+### Full names in strings
+
+A string anywhere in the workspace that has the full name of the renamed type or namespace, old or new, refuses, wherever it goes from there: `"App.Order"` in an array, a dictionary, a field, a `switch` or an attribute can be given to `Type.GetType` later.
+For a member, one string has the full name of its type, or of a type that inherits it, and the same or another one the name of the member.
+
+- The full name can be a part of the text, as in `"App.Order, App"`, `"App.Shop+Order"`, ``"App.Box`1"`` and ``"System.Collections.Generic.List`1[App.Order]"``.
+- The string can be verbatim, raw, interpolated or UTF-8, and it can be joined from constants: `Prefix + ".Order"`.
+- A type or namespace without a namespace around it has an ordinary word as its full name, so that word has to be the whole text, or be written as only the name of a type is, such as `"Order, App"` or `"Order+Line"`.
+  A label such as `"Order.Total"` does not name such a type.
+- Another case counts only when the workspace has a lookup that may ignore case.
+
+Excepted is a string that is written directly in a call that only prints it, logs it or puts it in the message of an exception, such as `Console.WriteLine`, `Debug.WriteLine`, `logger.LogInformation` and `new ArgumentException`, or in an attribute with text for people, such as `[Obsolete]`; [`TextsForPeople`](../RiktigRefactor.CSharp/Analysis/TextsForPeople.cs) lists them, one by one.
+Comparing is not excepted, because the text can be compared with `Type.FullName`.
+
+The simple name of a type or member in a string is no reason to refuse by itself, and gets a warning when it is the whole string.
+
+A name that is put together at run time is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access): no string in the code has it.
+Rename accepts renaming `Order` here, and `GetType` then gives `null`:
+
+```csharp
+static readonly string Prefix = "App.";
+
+var type = Type.GetType(Prefix + "Order");
+```
+
+The same goes for `string.Concat("App.", "Order")`, `string.Format("App.{0}", kind)` and `"xApp.Order".Substring(1)`.
 
 ## Names that may become data
 

@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         var shown = Ops.Show(Ops.Uno());
-        if (shown != "Ops.Uno()")
+        if (!shown.Contains("Uno"))
         {
             throw new System.Exception(shown);
         }

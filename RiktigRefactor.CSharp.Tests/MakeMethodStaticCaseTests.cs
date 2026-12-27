@@ -363,4 +363,13 @@ public class MakeMethodStaticCaseTests
             .ExpectRefusal("string-names-symbol")
             .NaiveShouldFail()
             .RunAsync();
+
+    // One string has the full name of the type, and another one the name of the method, and reflection gets them later.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameAndTypeKeptApart()
+        => MakeMethodStaticCase.InDirectory("refuse/name-and-type-kept-apart")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }
