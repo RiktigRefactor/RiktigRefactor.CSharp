@@ -12,6 +12,7 @@ using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.RemoveDeadAssignment;
 using RiktigRefactor.CSharp.RemoveUnusedUsing;
+using RiktigRefactor.CSharp.ReplaceConditionWithKnownValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
 using RiktigRefactor.CSharp.SimplifyConstantCondition;
 using RiktigRefactor.CSharp.SplitAndCondition;
@@ -39,6 +40,7 @@ public class SharedFileTests
         ["inline-variable"] = (InlineVariableRefactoring.InlineAsync, "var /*|*/number = 1;\nLog(number);", "Log(1);"),
         ["remove-dead-assignment"] = (RemoveDeadAssignmentRefactoring.RemoveAsync, "var /*|*/unused = 1;\nLog(1);", "Log(1);"),
         ["unroll-loop"] = (UnrollLoopRefactoring.UnrollAsync, "/*|*/foreach (var each in new[] { 1, 2 })\n{\nLog(each);\n}\n", "{\n    var each = 1;\nLog(each);\n}\n{\n    var each = 2;\nLog(each);\n}\n"),
+        ["replace-condition-with-known-value"] = ((solution, document, position, experimental, allowCallerInfoChanges, cancellationToken) => ReplaceConditionWithKnownValueRefactoring.ReplaceAsync(solution, document, new TextSpan(position, "!a".Length), experimental, allowCallerInfoChanges, cancellationToken), "if (a) { if (/*|*/!a) { Log(1); } }", "if (a) { if (false) { Log(1); } }"),
         ["simplify-constant-condition"] = (SimplifyConstantConditionRefactoring.SimplifyAsync, "/*|*/if (1 == 1)\n{\n    Log(1);\n}\nelse\n{\n    Log(2);\n}\n", "Log(1);\n"),
         ["split-variable"] = ((solution, document, position, experimental, _, cancellationToken) => SplitVariableRefactoring.SplitAsync(solution, document, position, "second", experimental, cancellationToken), "Log(n);\n/*|*/n = 2;\nLog(n);", "Log(n);\nint second = 2;\nLog(second);"),
         ["extract-variable"] = (ExtractVariableAsync, "Log(/*|*/n + 1);", "var number = n + 1;\nLog(number);"),

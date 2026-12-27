@@ -11,7 +11,7 @@
 
   Waiting until Python has merged them, as they are still being attacked:
   - `--all` in Extract Constant (S, Python #68), and in Extract IIFE (M, Python #69), which Extract Variable's refusal can then suggest.
-  - Introduce Empty Conditional (M) and Replace Condition with Known Value (M), and Move Statement into Branches replacing an empty statement (S, Python #71).
+  - Move Statement into Branches replacing an empty statement (S, Python #71).
   - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
@@ -47,6 +47,8 @@
 - Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
+- Replace Condition with Known Value: accept an assignment in another branch of the outer `if`, or after the repeat outside a loop.
+  `UnchangedVariable`, which it shares with Chain Exclusive Ifs, also refuses a variable that is the condition of a loop, and an object of the program whose inherited method is called, which can't change the variable.
 - Accept more where it can be proven. The adversarial tests noted these refusals:
   - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code: Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.

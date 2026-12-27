@@ -45,13 +45,22 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
     RefusalReason? FindChangeInMember(SemanticModel newModel, SyntaxNode newRoot, CancellationToken cancellationToken)
     {
         var skippedBefore = restructuring.DeletedCopies.Concat(restructuring.DeletedCode).Concat(restructuring.CopiedStatement is { } copied ? [copied] : []);
-        IEnumerable<SyntaxNode> skippedAfter = restructuring.AddedIf is not null ? [FindAddedIf(newRoot)] : restructuring.CopiedStatement is null ? [] : FindNewCopies(newRoot);
+        var skippedAfter = AddedCode(newRoot);
         var member = MemberAt(context.Model, restructuring.MemberPosition, cancellationToken);
         var newMember = MemberAt(newModel, rewrite.MapOld(context.Document.Id, restructuring.MemberPosition)!.Value.Start, cancellationToken);
-        var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld);
-        var after = new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start));
+
+        // With a constant in it, a condition can be a constant itself.
+        var compareConstants = restructuring.ReplacedWithConstant is null;
+        var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, compareOtherConstants: compareConstants);
+        var after = new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), compareOtherConstants: compareConstants);
         return Difference(OperationVerifier.FindFirstDifference(InNewOrder(WithoutNesting(member, skippedBefore)), WithoutNesting(newMember, skippedAfter), before, after));
     }
+
+    IEnumerable<SyntaxNode> AddedCode(SyntaxNode newRoot)
+        => restructuring.AddedIf is not null ? [FindAddedIf(newRoot)]
+            : restructuring.ReplacedWithConstant is { } replaced ? [newRoot.FindToken(rewrite.MapOld(context.Document.Id, replaced.GetFirstToken().GetPreviousToken().SpanStart)!.Value.Start).GetNextToken().Parent!]
+            : restructuring.CopiedStatement is null ? []
+            : FindNewCopies(newRoot);
 
     RefusalReason? FindProblemWithAddedIf(SemanticModel newModel, SyntaxNode newRoot)
         => restructuring.AddedIf is { } added ? added.FindProblem(FindAddedIf(newRoot), newModel) : null;

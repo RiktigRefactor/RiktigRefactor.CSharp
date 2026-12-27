@@ -34,6 +34,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
 | [Split Variable](docs/split-variable.md) | 🟡 |
 | [Introduce Empty Conditional](docs/introduce-empty-conditional.md) | 🟡 |
+| [Replace Condition with Known Value](docs/replace-condition-with-known-value.md) | 🟡 |
 | [Simplify Constant Condition](docs/simplify-constant-condition.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
@@ -76,6 +77,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
   * [Unroll Loop](#unroll-loop)
   * [Split Variable](#split-variable)
   * [Introduce Empty Conditional](#introduce-empty-conditional)
+  * [Replace Condition with Known Value](#replace-condition-with-known-value)
   * [Simplify Constant Condition](#simplify-constant-condition)
   * [Extract Constant](#extract-constant)
   * [Extract Variable](#extract-variable)
@@ -464,6 +466,24 @@ if (age < 6) { price = 0; }
 ```
 
 See more details in [docs/introduce-empty-conditional.md](docs/introduce-empty-conditional.md).
+
+### Replace Condition with Known Value
+
+In a branch where an `if` already decided a condition, this replaces a repeat of the condition with `true` or `false`.
+
+#### Before
+
+```csharp
+if (kind == "night") { Close(kind != "night"); }
+```
+
+#### After
+
+```csharp
+if (kind == "night") { Close(false); }
+```
+
+See more details in [docs/replace-condition-with-known-value.md](docs/replace-condition-with-known-value.md).
 
 ### Simplify Constant Condition
 

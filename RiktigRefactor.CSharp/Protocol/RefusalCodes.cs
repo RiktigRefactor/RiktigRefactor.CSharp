@@ -75,6 +75,7 @@ public static class RefusalCodes
     public const string UnsupportedLayout = "unsupported-layout";
     public const string NameIsUsed = "name-is-used";
     public const string NotAssignedOnce = "not-assigned-once";
+    public const string ConditionNotKnown = "condition-not-known";
     public const string ValueNotStable = "value-not-stable";
     public const string VariableIsRead = "variable-is-read";
     public const string ValueHasEffect = "value-has-effect";

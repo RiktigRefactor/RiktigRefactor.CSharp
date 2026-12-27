@@ -42,6 +42,7 @@ jobs:
           - RemoveUnusedReturnedValue
           - Rename
           - ReorderParameters
+          - ReplaceConditionWithKnownValue
           - ReplaceDuplicateMethod
           - ReplaceParameterWithValue
           - ReturnFromEachBranch
