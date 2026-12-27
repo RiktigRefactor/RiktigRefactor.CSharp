@@ -4,15 +4,21 @@
 
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
-- C# lacks these things that Python has (compared with Python's `d7763297`), in the order to build them, with their size:
-  1. **Inline Function: what the caller has already (M).** Let the inlined code assign a variable of the caller, as in Python, when the call's statement assigns it or nothing reads it again; also two calls in one block, and a method that returns nothing.
+- C# lacks these things that Python has, the most useful for the effort first; the issues have the details and counts:
+  1. [Simplify Constant Condition on partly constant conditions](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/75)
+  1. [Collapse Else-If](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/76)
+  1. [Remove Empty Conditional](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/77)
+  1. [`--all` in Extract Constant](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/78)
+  1. [`--all` in Extract IIFE](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/79)
+  1. [Introduce Guard Clause through `using` and `lock`](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/80)
+  1. [Expand Else-If](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/81)
+  1. [`--allow-attribute-reads` in Extract Variable](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/82)
+  1. [Variables of the caller in Inline Function](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/83)
+  1. [Nested `if`s in Return from Each Branch](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/84)
+
+  Two smaller ones have no issue: Move Statement into Branches replacing an empty statement (no use found in four real projects), and whether Split Variable before a `return` is covered (untested).
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
-
-  Waiting until Python has merged them, as they are still being attacked:
-  - `--all` in Extract Constant (S, Python #68), and in Extract IIFE (M, Python #69), which Extract Variable's refusal can then suggest.
-  - Move Statement into Branches replacing an empty statement (S, Python #71).
-  - Return from Each Branch in nested `if` statements, and Split Variable before a `return` (S, Python #70).
 - Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
@@ -77,7 +83,7 @@
   - Both extractions: an element of a tuple literal that gives it its name, such as `t.Length`, which the call could be given (`Length: …`); and a nested type of another construction of the generic type around the selection (`P<string>.Inner` in `P<T>`), which could be written in full.
   - Extract Method: a selection that touches a keyword (`return-x`, `else(…)`), which needs a space before the call.
   - Unroll Loop: a lambda that captures only the `for` variable, whose delegates are equal, when nothing compares them.
-  - Introduce Guard Clause: an `if` that ends a `using` or `lock` block which ends the function, top-level statements, and the first form with other layouts, which the other forms accept.
+  - Introduce Guard Clause: top-level statements, and the first form with other layouts, which the other forms accept.
   - Split Variable: an assignment with parentheses around the variable, such as `(x) = 2;`.
   - Split Variable: a variable that a pattern, an `out` argument or a loop declares, and one whose tuple elements or members of an anonymous type are read by a name that the value declares.
   - Extract Method: a selection that starts with a local function counts that function as one around the selection, so a generic one makes the result fail to compile.
