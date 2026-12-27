@@ -20,6 +20,7 @@ public partial class HazardAnswersTests
         { "Consolidate Duplicate Conditional Fragments", "ConsolidateConditionalFragments" },
         { "Move Statement into Branches", "MoveStatementIntoBranches" },
         { "Introduce Parameter", "IntroduceParameter" },
+        { "Remove Unused Returned Value", "RemoveUnusedReturnedValue" },
     };
 
     [Theory]

@@ -49,6 +49,7 @@ public class CaseCoverageTests
     [InlineData("ReplaceDuplicateMethod")]
     [InlineData("ReplaceParameterWithValue")]
     [InlineData("IntroduceParameter")]
+    [InlineData("RemoveUnusedReturnedValue")]
     [InlineData("ReorderParameters")]
     [InlineData("UnrollLoop")]
     [InlineData("RemoveUnusedUsing")]

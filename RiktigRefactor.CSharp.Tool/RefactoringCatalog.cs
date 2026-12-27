@@ -6,6 +6,7 @@ using RiktigRefactor.CSharp.JoinNestedIfs;
 using RiktigRefactor.CSharp.MoveStatementIntoBranches;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.RemoveDeadAssignment;
+using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.RemoveUnusedUsing;
 using RiktigRefactor.CSharp.ReplaceParameterWithValue;
 using RiktigRefactor.CSharp.ReturnFromEachBranch;
@@ -195,6 +196,15 @@ public static class RefactoringCatalog
             [RefusalCodes.EvaluationOrder, RefusalCodes.UsesLocalDeclaration, RefusalCodes.ArgumentNotRepeatable, RefusalCodes.DynamicDispatch],
             [NewName, new("useDefaultValue", OptionKind.Boolean, "Make the selected literal the default value of the parameter, and leave every call as it is.")],
             request => IntroduceParameterCommand.Runnable(new IntroduceParameterArguments(request.Workspace, request.File, request.At, request.To, request.Text("newName"), request.Flag("useDefaultValue"), request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
+        Cursor(
+            "remove-unused-returned-value",
+            "Take the value at the cursor, which no caller reads, out of the tuple that a method returns, and out of every caller.",
+            "a method returns several values, and nobody reads one of them.",
+            "A cursor on the value in `return (a, b);`, or on the variable that receives it in `var (a, b) = F();`.",
+            "Every use of the method is a call that takes the tuple apart, and no caller reads the value, which is a number, a string or another plain one.",
+            [RefusalCodes.VariableIsRead, RefusalCodes.ValueHasEffect, RefusalCodes.ValueEndMayMatter],
+            RemoveUnusedReturnedValueRefactoring.RemoveAsync,
+            CommitDescriptions.RemoveUnusedReturnedValueAsync),
         Cursor(
             "inline-variable",
             "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",

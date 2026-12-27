@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.Verification;
 
@@ -104,6 +105,13 @@ public static class CommitDescriptions
 
     public static async Task<CommitDescription> IntroduceParameterAsync(Document document, SourceText text, IntroduceParameterArguments arguments, CancellationToken cancellationToken)
         => new("introduce-parameter", $"Introduce Parameter `{arguments.NewName}` of `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To));
+
+    public static async Task<CommitDescription> RemoveUnusedReturnedValueAsync(Document document, SourceText text, CursorArguments arguments, CancellationToken cancellationToken)
+    {
+        var model = await SemanticModelOf(document, cancellationToken).ConfigureAwait(false);
+        var value = ReturnedValue.Find(model, Ranges.ToOffset(text, RefactoringCommand.ParsePosition(arguments.At)), cancellationToken)!;
+        return new("remove-unused-returned-value", $"Remove Unused Returned Value `{value.Name}` of `{Qualified(value.Function)}`", arguments.At);
+    }
 
     public static async Task<CommitDescription> SplitVariableAsync(Document document, SourceText text, SplitVariableArguments arguments, CancellationToken cancellationToken)
     {

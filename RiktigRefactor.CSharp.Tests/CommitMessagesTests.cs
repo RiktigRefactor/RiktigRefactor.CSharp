@@ -18,6 +18,7 @@ public class CommitMessagesTests
     [InlineData("extract-object-from-arguments", "Extract Object from Arguments")]
     [InlineData("reorder-parameters", "Reorder Parameters")]
     [InlineData("introduce-parameter", "Introduce Parameter")]
+    [InlineData("remove-unused-returned-value", "Remove Unused Returned Value")]
     public void TheBodyNamesTheRefactoringInTitleCase(string commandName, string title)
     {
         var message = CommitMessages.Build(new CommitDescription(commandName, "Subject", "1:1"), NoOptions, "Order.cs", 1, []);

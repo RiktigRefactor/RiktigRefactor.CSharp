@@ -81,6 +81,7 @@ public static class RefusalCodes
     public const string NotOrdinaryParameter = "not-ordinary-parameter";
     public const string CallDoesNotBind = "call-does-not-bind";
     public const string ArgumentNotLiteral = "argument-not-literal";
+    public const string ValueEndMayMatter = "value-end-may-matter";
     public const string ArgumentNotRepeatable = "argument-not-repeatable";
     public const string ArgumentsDiffer = "arguments-differ";
     public const string UnsupportedLoop = "unsupported-loop";

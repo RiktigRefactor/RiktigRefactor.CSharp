@@ -66,6 +66,9 @@ public class CorpusTests
     public Task RemoveDeadAssignment() => CheckAsync(AttackedRefactoring.RemoveDeadAssignment);
 
     [Fact]
+    public Task RemoveUnusedReturnedValue() => CheckAsync(AttackedRefactoring.RemoveUnusedReturnedValue);
+
+    [Fact]
     public Task Rename() => CheckAsync(AttackedRefactoring.Rename);
 
     [Fact]
