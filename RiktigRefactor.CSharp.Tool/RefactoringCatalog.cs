@@ -296,6 +296,16 @@ public static class RefactoringCatalog
             [RefusalCodes.ValueMayReachOtherUses, RefusalCodes.VariableMayChange, RefusalCodes.CapturedVariable],
             [NewName],
             request => SplitVariableCommand.Runnable(new SplitVariableArguments(request.Workspace, request.File, request.At, request.Text("newName")))),
+        new(
+            "introduce-empty-conditional",
+            LocationKind.Cursor,
+            "Put an if with an else, both empty, before the statement at the cursor.",
+            "nested code tests one condition again and again: move the code into both branches (`move-statement-into-branches`), and simplify each.",
+            "A cursor on the statement.",
+            "The condition tests only local variables and parameters: a bool, a comparison with a constant, or a test for null.",
+            [RefusalCodes.UnsupportedCondition, RefusalCodes.UnsupportedLayout],
+            [new("condition", OptionKind.Text, "The condition of the new `if`, such as `kind is null`.", IsRequired: true)],
+            request => IntroduceEmptyConditionalCommand.Runnable(new IntroduceEmptyConditionalArguments(request.Workspace, request.File, request.At, request.Text("condition")))),
         Cursor(
             "simplify-constant-condition",
             "Replace the if at the cursor, or the else if, whose condition literals alone decide, with the branch that runs.",

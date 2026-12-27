@@ -33,6 +33,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
 | [Split Variable](docs/split-variable.md) | 🟡 |
+| [Introduce Empty Conditional](docs/introduce-empty-conditional.md) | 🟡 |
 | [Simplify Constant Condition](docs/simplify-constant-condition.md) | 🟡 |
 | [Extract Constant](docs/extract-constant.md) | 🟡 |
 | [Extract Variable](docs/extract-variable.md) | 🟡 |
@@ -74,6 +75,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
   * [Split Variable](#split-variable)
+  * [Introduce Empty Conditional](#introduce-empty-conditional)
   * [Simplify Constant Condition](#simplify-constant-condition)
   * [Extract Constant](#extract-constant)
   * [Extract Variable](#extract-variable)
@@ -437,6 +439,31 @@ Print(second);
 ```
 
 See more details in [docs/split-variable.md](docs/split-variable.md).
+
+### Introduce Empty Conditional
+
+Introduce Empty Conditional puts an `if` with an `else`, both empty, before a statement.
+It is the first step of lifting a condition out of nested code that tests it again and again.
+
+#### Before
+
+```csharp
+if (age < 6) { price = 0; }
+```
+
+#### After
+
+```csharp
+if (kind is null)
+{
+}
+else
+{
+}
+if (age < 6) { price = 0; }
+```
+
+See more details in [docs/introduce-empty-conditional.md](docs/introduce-empty-conditional.md).
 
 ### Simplify Constant Condition
 

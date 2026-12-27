@@ -30,6 +30,7 @@ jobs:
           - IfStatements
           - InlineFunction
           - InlineVariable
+          - IntroduceEmptyConditional
           - IntroduceGuardClause
           - IntroduceParameter
           - JoinNestedIfs

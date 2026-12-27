@@ -5,6 +5,7 @@ using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 using RiktigRefactor.CSharp.ExtractConstant;
 using RiktigRefactor.CSharp.ExtractVariable;
 using RiktigRefactor.CSharp.InlineVariable;
+using RiktigRefactor.CSharp.IntroduceEmptyConditional;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
 using RiktigRefactor.CSharp.JoinNestedIfs;
 using RiktigRefactor.CSharp.MoveStatementIntoBranches;
@@ -32,6 +33,7 @@ public class SharedFileTests
         ["chain-exclusive-ifs"] = (ChainExclusiveIfsRefactoring.ChainAsync, "/*|*/if (n == 0) { Log(1); }\nif (n == 1) { Log(2); }", "if (n == 0) { Log(1); }\nelse if (n == 1) { Log(2); }"),
         ["consolidate-duplicate-conditional-fragments"] = (ConsolidateConditionalFragmentsRefactoring.ConsolidateAsync, "/*|*/if (a)\n{\nLog(1);\n}\nelse\n{\nLog(1);\n}\n", "if (a)\n{\n}\nelse\n{\n}\nLog(1);\n"),
         ["move-statement-into-branches"] = (MoveStatementIntoBranchesRefactoring.MoveAsync, "if (a)\n{\nLog(1);\n}\nelse\n{\nLog(2);\n}\n/*|*/Log(3);\n", "if (a)\n{\nLog(1);\nLog(3);\n}\nelse\n{\nLog(2);\nLog(3);\n}\n"),
+        ["introduce-empty-conditional"] = ((solution, document, position, experimental, _, cancellationToken) => IntroduceEmptyConditionalRefactoring.IntroduceAsync(solution, document, position, "a", experimental, cancellationToken), "/*|*/Log(1);", "if (a)\n{\n}\nelse\n{\n}\nLog(1);"),
         ["introduce-guard-clause"] = (IntroduceGuardClauseRefactoring.IntroduceAsync, "/*|*/if (a)\n{\nLog(1);\n}", "if (!a)\n    return;\nLog(1);"),
         ["return-from-each-branch"] = (ReturnFromEachBranchRefactoring.ReturnAsync, "}\nstatic int Choose(bool a, int n)\n{\nif (a) { n = 1; } else { n = 2; }\nreturn /*|*/n;\n", "}\nstatic int Choose(bool a, int n)\n{\nif (a) { return 1; } else { return 2; }\n"),
         ["inline-variable"] = (InlineVariableRefactoring.InlineAsync, "var /*|*/number = 1;\nLog(number);", "Log(1);"),

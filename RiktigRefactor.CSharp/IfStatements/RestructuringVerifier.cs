@@ -23,7 +23,8 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
         }
 
         var newModel = (await newDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
-        return FindChangeInMember(newModel, newRoot, cancellationToken)
+        return FindProblemWithAddedIf(newModel, newRoot)
+            ?? FindChangeInMember(newModel, newRoot, cancellationToken)
             ?? FindChangeInCopies(newModel, newRoot, cancellationToken)
             ?? await GeneratedFiles.FindEditedAsync(rewrite.OldSolution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
     }
@@ -44,12 +45,22 @@ public class RestructuringVerifier(CursorContext context, Restructuring restruct
     RefusalReason? FindChangeInMember(SemanticModel newModel, SyntaxNode newRoot, CancellationToken cancellationToken)
     {
         var skippedBefore = restructuring.DeletedCopies.Concat(restructuring.DeletedCode).Concat(restructuring.CopiedStatement is { } copied ? [copied] : []);
-        var skippedAfter = restructuring.CopiedStatement is null ? [] : FindNewCopies(newRoot);
+        IEnumerable<SyntaxNode> skippedAfter = restructuring.AddedIf is not null ? [FindAddedIf(newRoot)] : restructuring.CopiedStatement is null ? [] : FindNewCopies(newRoot);
         var member = MemberAt(context.Model, restructuring.MemberPosition, cancellationToken);
         var newMember = MemberAt(newModel, rewrite.MapOld(context.Document.Id, restructuring.MemberPosition)!.Value.Start, cancellationToken);
         var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld);
         var after = new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start));
         return Difference(OperationVerifier.FindFirstDifference(InNewOrder(WithoutNesting(member, skippedBefore)), WithoutNesting(newMember, skippedAfter), before, after));
+    }
+
+    RefusalReason? FindProblemWithAddedIf(SemanticModel newModel, SyntaxNode newRoot)
+        => restructuring.AddedIf is { } added ? added.FindProblem(FindAddedIf(newRoot), newModel) : null;
+
+    IfStatementSyntax FindAddedIf(SyntaxNode newRoot)
+    {
+        var statement = newRoot.FindToken(rewrite.MapOld(context.Document.Id, restructuring.MemberPosition)!.Value.Start).Parent!.AncestorsAndSelf().OfType<StatementSyntax>()
+            .First(candidate => StatementList.Around(candidate)?.Previous(candidate) is IfStatementSyntax added && !rewrite.IsOriginal(context.Document.Id, added.SpanStart));
+        return (IfStatementSyntax)StatementList.Around(statement)!.Previous(statement)!;
     }
 
     RefusalReason? FindChangeInCopies(SemanticModel newModel, SyntaxNode newRoot, CancellationToken cancellationToken)

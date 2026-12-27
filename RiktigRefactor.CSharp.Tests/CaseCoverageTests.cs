@@ -11,7 +11,7 @@ public class CaseCoverageTests
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*RenameCaseTests.cs").Select(File.ReadAllText));
 
         var untested = TestCase.FindDirectories("Rename")
-            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\")", StringComparison.Ordinal))
+            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\"", StringComparison.Ordinal))
             .ToList();
 
         Assert.Empty(untested);
@@ -23,7 +23,7 @@ public class CaseCoverageTests
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*ExtractIifeCaseTests.cs").Select(File.ReadAllText));
 
         var untested = TestCase.FindDirectories("ExtractIife")
-            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\")", StringComparison.Ordinal))
+            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\"", StringComparison.Ordinal))
             .ToList();
 
         Assert.Empty(untested);
@@ -65,12 +65,13 @@ public class CaseCoverageTests
     [InlineData("MoveStatementIntoBranches")]
     [InlineData("SimplifyConstantCondition")]
     [InlineData("SplitVariable")]
+    [InlineData("IntroduceEmptyConditional")]
     public void EveryCaseDirectoryHasATest(string refactoring)
     {
         var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), $"*{refactoring}CaseTests.cs").Select(File.ReadAllText));
 
         var untested = TestCase.FindDirectories(refactoring)
-            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\")", StringComparison.Ordinal))
+            .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\"", StringComparison.Ordinal))
             .ToList();
 
         Assert.Empty(untested);
