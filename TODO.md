@@ -22,12 +22,18 @@
 - Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; they are recorded as they were found, and most are there because another check refuses the same.
   Not shown to be so one by one, so add a case or remove the check:
   - what checks the result: `OperationVerifier` in Rename and Reorder Parameters, `FindCallProblem` and `FindOtherReferenceAsync` of `MethodVerifier`, and the new compile errors in `ExtractionSteps`;
-  - Rename's check of names in generated code, and those of Replace Duplicate Method with Call;
-  - in Move Static Member, the checks of preprocessor directives and disabled text, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, or gets a file outside its directory.
+  - the checks of names of Replace Duplicate Method with Call;
+  - in Move Static Member, the check of preprocessor directives in the declaration, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, has a `Directory.Build.rsp`, or gets a file outside its directory or next to a `.resx`.
 
-  Record the lists again with the *Mutations* workflow: the files of `Analysis` changed after they were recorded, and `SdkSymbols` is new.
+  Record `Analysis` again with the *Mutations* workflow, as its files changed after it was recorded: there `BatchTests.NamesCanBeSwapped` fails before anything is taken out, though it passes in the build.
 
   `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
+- Both extractions with `await`, under a synchronization context that gives each callback a new copy of itself, as that of WPF does by default: the code after the call is posted once more, so another callback that was waiting runs before it (`after 1`, `other` becomes `other`, `after 1`).
+  Decide whether that is a limitation, as [the one next to it](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#values-that-flow-with-the-execution) is, or a reason to refuse an `await` without `ConfigureAwait(false)`.
+- Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
+  The [specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#files-that-are-not-source) asks each repo to list the files it looks in.
+- Inline Variable, Remove Dead Assignment, Replace Parameter with Value and the other 🟡 refactorings that remove a use of a variable from a lambda: when it was the last captured parameter or outermost local of the member, the delegates of another lambda that uses only `this` get another `Target`, and can become equal.
+  `DelegatesOfThis` finds this for the extractions and Simplify Constant Condition.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over the other experimental refactorings, until a pass finds nothing: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
   The independent testers of 2026-12-24 attacked Extract Variable, Inline Variable and Inline Function, and each found ways to change behavior; Introduce Guard Clause, Replace Parameter with Value, Extract Object from Arguments and Replace Duplicate Method with Call had only the pass whose author saw the source.
   They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`.
@@ -41,9 +47,7 @@
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
 - Accept more where it can be proven. The adversarial tests noted these refusals:
-  - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code:
-    1. Every refactoring that looks for `#if`: a symbol that no build file defines, and that only `#if` and a `#define` in a comment name (`preprocessor-region`: `WRITE_DOTS_TO_FOLDER` in Stateless). A build could still be given it on its command line, so this needs a decision.
-    1. Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
+  - Most useful, from the pass of 2026-12-26 over the core refactorings, on common code: Move Static Member: an extension method that goes to another namespace, when another project calls it as an extension; Extract Method: the new name `Add` (`implicit-reference`); Rename: a local whose name is also in a generated file (`generated-code`).
   - Both extractions: a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it.
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
   - Extract Variable with several occurrences, one kind at a time and each with a proof: between reads of a property, an assignment of another member (`order.Name = ""` for `order.Total`), a call of a function of the program whose whole body is harmless, and library calls that only read; as the expression, a concatenation of strings, whose copies only `ReferenceEquals` tells apart, a static field that is not `readonly` or not of a built-in type, a parameter that is `in`, `ref` or `out`, a field of a struct in its own members, and calls such as `Math.Max` or `name.Trim()`.
