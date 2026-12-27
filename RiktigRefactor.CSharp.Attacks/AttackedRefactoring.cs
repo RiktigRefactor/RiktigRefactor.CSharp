@@ -11,6 +11,7 @@ using RiktigRefactor.CSharp.ExtractVariable;
 using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
+using RiktigRefactor.CSharp.IntroduceParameter;
 using RiktigRefactor.CSharp.JoinNestedIfs;
 using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStatementIntoBranches;
@@ -56,6 +57,7 @@ public record AttackedRefactoring(
     const string WidenAccessibility = "--widen-accessibility";
     const string CreateTarget = "--create-target";
     const string AllowEvaluationOrderChanges = "--allow-evaluation-order-changes";
+    const string UseDefaultValue = "--use-default-value";
     const string NoArgument = "`-`, as it takes none";
 
     /// <summary>The list of refactorings, for one that has no page of its own yet.</summary>
@@ -454,6 +456,28 @@ public record AttackedRefactoring(
         """,
         AtCursor(ReplaceParameterWithValueRefactoring.ReplaceAsync));
 
+    public static AttackedRefactoring IntroduceParameter { get; } = ForMembers(
+        "IntroduceParameter",
+        "Introduce Parameter",
+        "introduce-parameter.md",
+        "introduce-parameter --from LINE:COLUMN --to LINE:COLUMN --new-name NAME",
+        "the name of the new parameter",
+        "Added",
+        """
+            static int Twice(int x) => /*[a*/2/*]a*/ * x;
+            static void Main() { Console.WriteLine(Twice(3)); }
+        """,
+        (solution, document, attack, cancellationToken) => IntroduceParameterRefactoring.IntroduceAsync(
+            solution,
+            document,
+            SelectionOf(attack),
+            attack.Argument,
+            attack.Has(UseDefaultValue),
+            experimental: true,
+            attack.Has(AllowCallerInfoChanges),
+            cancellationToken),
+        UseDefaultValue);
+
     public static AttackedRefactoring ExtractObjectFromArguments { get; } = ForMembers(
         "ExtractObjectFromArguments",
         "Extract Object from Arguments",
@@ -555,6 +579,7 @@ public record AttackedRefactoring(
         ReturnFromEachBranch,
         InlineFunction,
         ReplaceParameterWithValue,
+        IntroduceParameter,
         ExtractObjectFromArguments,
         MakeMethodStatic,
         ConvertToInstanceMethod,

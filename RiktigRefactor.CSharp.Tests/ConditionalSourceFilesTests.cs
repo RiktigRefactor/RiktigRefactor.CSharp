@@ -12,6 +12,7 @@ using RiktigRefactor.CSharp.ExtractVariable;
 using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
+using RiktigRefactor.CSharp.IntroduceParameter;
 using RiktigRefactor.CSharp.JoinNestedIfs;
 using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStatementIntoBranches;
@@ -44,6 +45,7 @@ public class ConditionalSourceFilesTests : IDisposable
         ["Inline Function"] = (solution, document, position) => InlineFunctionRefactoring.InlineAsync(solution, document, position, experimental: true),
         ["Inline Variable"] = (solution, document, position) => InlineVariableRefactoring.InlineAsync(solution, document, position, experimental: true),
         ["Introduce Guard Clause"] = (solution, document, position) => IntroduceGuardClauseRefactoring.IntroduceAsync(solution, document, position, experimental: true),
+        ["Introduce Parameter"] = (solution, document, position) => IntroduceParameterRefactoring.IntroduceAsync(solution, document, new TextSpan(position, 1), "factor", experimental: true),
         ["Join Nested Ifs"] = (solution, document, position) => JoinNestedIfsRefactoring.JoinAsync(solution, document, position, experimental: true),
         ["Make Method Static"] = (solution, document, position) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, position, experimental: true),
         ["Move Statement into Branches"] = (solution, document, position) => MoveStatementIntoBranchesRefactoring.MoveAsync(solution, document, position, experimental: true),
@@ -71,6 +73,7 @@ public class ConditionalSourceFilesTests : IDisposable
         { "Inline Function", "static void Run(Order order, bool isOpen, int count)\n{\nLog(|Two());\n} static int Two() => 2;" },
         { "Inline Variable", "static void Run(Order order, bool isOpen, int count)\n{\nvar |two = 2;\nLog(two);\n}" },
         { "Introduce Guard Clause", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen)\n{\nLog(1);\n}\n}" },
+        { "Introduce Parameter", "static void Run(Order order, bool isOpen, int count)\n{\nLog(Twice(1));\n} static int Twice(int value) => value * |2;" },
         { "Join Nested Ifs", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen) { if (count == 1) { Log(1); } }\n}" },
         { "Make Method Static", "static void Run(Order order, bool isOpen, int count)\n{\nnew Program().Work();\n} void |Work() => Log(1);" },
         { "Move Statement into Branches", "static void Run(Order order, bool isOpen, int count)\n{\nif (isOpen)\n{\nLog(1);\n}\nelse\n{\nLog(2);\n}\n|Log(3);\n}" },

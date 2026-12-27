@@ -27,6 +27,7 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Extract Object from Arguments](docs/extract-object-from-arguments.md) (a record) | 🟡 |
 | [Replace Duplicate Method](docs/replace-duplicate-method.md) | 🟡 |
 | [Replace Parameter with Value](docs/replace-parameter-with-value.md) | 🟡 |
+| [Introduce Parameter](docs/introduce-parameter.md) | 🟡 |
 | [Reorder Parameters](docs/reorder-parameters.md) | 🟡 |
 | [Return from Each Branch](docs/return-from-each-branch.md) | 🟡 |
 | [Unroll Loop](docs/unroll-loop.md) | 🟡 |
@@ -67,6 +68,7 @@ A later check of every answer in that page found 4 kinds of change of behavior, 
   * [Replace Duplicate Method with Call](#replace-duplicate-method-with-call)
   * [Extract Object from Arguments](#extract-object-from-arguments)
   * [Replace Parameter with Value](#replace-parameter-with-value)
+  * [Introduce Parameter](#introduce-parameter)
   * [Reorder Parameters](#reorder-parameters)
   * [Return from Each Branch](#return-from-each-branch)
   * [Unroll Loop](#unroll-loop)
@@ -286,6 +288,27 @@ var score = RunningScore(game);
 ```
 
 See more details in [docs/replace-parameter-with-value.md](docs/replace-parameter-with-value.md).
+
+### Introduce Parameter
+
+Introduce Parameter turns an expression of a method into a parameter, and passes the expression at every call, across the whole workspace.
+The expression is a constant, or what the method evaluates first.
+
+#### Before
+
+```csharp
+static decimal Total(decimal price, int count) => price * count * 1.25m;
+static decimal Bill(decimal price) => Total(price, 2);
+```
+
+#### After
+
+```csharp
+static decimal Total(decimal price, int count, decimal tax) => price * count * tax;
+static decimal Bill(decimal price) => Total(price, 2, 1.25m);
+```
+
+See more details in [docs/introduce-parameter.md](docs/introduce-parameter.md).
 
 ### Reorder Parameters
 

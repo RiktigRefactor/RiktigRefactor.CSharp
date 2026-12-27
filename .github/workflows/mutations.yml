@@ -31,6 +31,7 @@ jobs:
           - InlineFunction
           - InlineVariable
           - IntroduceGuardClause
+          - IntroduceParameter
           - JoinNestedIfs
           - MakeMethodStatic
           - MoveStatementIntoBranches

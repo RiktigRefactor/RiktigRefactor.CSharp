@@ -185,6 +185,16 @@ public static class RefactoringCatalog
             [RefusalCodes.ArgumentsDiffer, RefusalCodes.ArgumentNotLiteral, RefusalCodes.DynamicDispatch],
             ReplaceParameterWithValueRefactoring.ReplaceAsync,
             CommitDescriptions.ReplaceParameterWithValueAsync),
+        new(
+            "introduce-parameter",
+            LocationKind.Range,
+            "Turn the selected expression of a method into a parameter, and pass the expression at every call.",
+            "a method decides something that its callers or a test should choose, such as a rate or the current time.",
+            "A range: one expression in the body of a method or a local function.",
+            "Every call is known, and the expression is a constant, or the method evaluates it once and before everything else.",
+            [RefusalCodes.EvaluationOrder, RefusalCodes.UsesLocalDeclaration, RefusalCodes.ArgumentNotRepeatable, RefusalCodes.DynamicDispatch],
+            [NewName, new("useDefaultValue", OptionKind.Boolean, "Make the selected literal the default value of the parameter, and leave every call as it is.")],
+            request => IntroduceParameterCommand.Runnable(new IntroduceParameterArguments(request.Workspace, request.File, request.At, request.To, request.Text("newName"), request.Flag("useDefaultValue"), request.Flag(RefactoringDefinition.AllowCallerInfoChanges)))),
         Cursor(
             "inline-variable",
             "Replace every use of the local variable at the cursor, which is assigned once, with its value, and delete the declaration.",
