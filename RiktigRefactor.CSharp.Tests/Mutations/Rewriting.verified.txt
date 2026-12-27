@@ -1,1 +1,3 @@
 ﻿Rewriting/DeclarationMove.cs ReindentLines: sourceIndent == targetIndent
+Rewriting/EveryCopy.cs CombineAsync: await LinkedFiles.FindDivergingAsync(newSolution, cancellationToken).ConfigureAwait(false) is { } diverging
+Rewriting/RewriteAndVerify.cs RunAsync: await LinkedFiles.FindDivergingAsync(rewrite.NewSolution, cancellationToken).ConfigureAwait(false) is { } dive...

@@ -173,6 +173,66 @@ h12_static_virtual 2: refused, binding-would-change
 h12_static_virtual 3: refused, binding-would-change
 h12_static_virtual 4: refused, binding-would-change
 h12_static_virtual 5: accepted
+hazards-2026-12-26-bestfit a: refused, would-introduce-errors
+hazards-2026-12-26-bestfit b: accepted
+hazards-2026-12-26-ctxcalls a: accepted
+hazards-2026-12-26-ctxcalls b: accepted
+hazards-2026-12-26-ctxcalls c: accepted
+hazards-2026-12-26-ctxcalls d: refused, binding-would-change
+hazards-2026-12-26-deconst a: refused, invalid-target
+hazards-2026-12-26-deconst b: refused, invalid-target
+hazards-2026-12-26-deconst c: accepted
+hazards-2026-12-26-extq a: refused, invalid-target
+hazards-2026-12-26-extq b: accepted
+hazards-2026-12-26-extq c: accepted
+hazards-2026-12-26-exttiers a: accepted
+hazards-2026-12-26-exttiers b: accepted
+hazards-2026-12-26-failinit a: refused, inaccessible
+hazards-2026-12-26-failinit b: refused, inaccessible
+hazards-2026-12-26-initorder a: accepted
+hazards-2026-12-26-initorder b: accepted
+hazards-2026-12-26-initorder c: refused, initialization-order
+hazards-2026-12-26-initorder d: refused, initialization-order
+hazards-2026-12-26-interp a: accepted
+hazards-2026-12-26-interp b: accepted
+hazards-2026-12-26-interp c: accepted
+hazards-2026-12-26-lambdas a: refused, method-identity-observable
+hazards-2026-12-26-lambdas b: accepted
+hazards-2026-12-26-lambdas c: accepted
+hazards-2026-12-26-lambdas d: accepted
+hazards-2026-12-26-members a: accepted
+hazards-2026-12-26-members b: accepted
+hazards-2026-12-26-members c: accepted
+hazards-2026-12-26-members d: accepted
+hazards-2026-12-26-members e: accepted
+hazards-2026-12-26-members f: accepted
+hazards-2026-12-26-members g: accepted
+hazards-2026-12-26-members h: accepted
+hazards-2026-12-26-members i: accepted
+hazards-2026-12-26-members j: refused, lock-on-type
+hazards-2026-12-26-nested3 a: refused, binding-would-change
+hazards-2026-12-26-nested3 b: refused, unsupported-construct
+hazards-2026-12-26-nested3 c: refused, would-introduce-errors
+hazards-2026-12-26-nested3 d: refused, binding-would-change
+hazards-2026-12-26-propinit a: accepted
+hazards-2026-12-26-propinit b: accepted
+hazards-2026-12-26-propinit c: accepted
+hazards-2026-12-26-propinit d: refused, would-introduce-errors
+hazards-2026-12-26-protocols a: accepted
+hazards-2026-12-26-protocols b: accepted
+hazards-2026-12-26-protocols c: refused, not-movable
+hazards-2026-12-26-protocols d: accepted
+hazards-2026-12-26-structtarget a: accepted
+hazards-2026-12-26-structtarget b: accepted
+hazards-2026-12-26-structtarget c: refused, name-collision
+hazards-2026-12-26-targets2 a: accepted
+hazards-2026-12-26-targets2 b: accepted
+hazards-2026-12-26-targets2 c: refused, name-collision
+hazards-2026-12-26-targets2 d: refused, name-collision
+hazards-2026-12-26-unsafectx a: accepted
+hazards-2026-12-26-unsafectx b: accepted
+hazards-2026-12-26-unsafectx c: accepted
+hazards-2026-12-26-xmlschema a: refused, string-names-symbol
 i01_partial_cctor 1: refused, initialization-order
 i01_partial_cctor 1_2: refused, initialization-order
 i01_partial_cctor 2: refused, initialization-order
