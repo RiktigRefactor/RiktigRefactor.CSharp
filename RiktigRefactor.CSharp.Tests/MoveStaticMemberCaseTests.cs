@@ -380,6 +380,15 @@ public class MoveStaticMemberCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
+    // With `TRACING` defined, the lambda in the body of the other method would share its object with the moved one.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task ConfigurationDependentDelegate()
+        => MoveStaticMemberCase.InDirectory("refuse/configuration-dependent-delegate")
+            .MoveTo("Pricing")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
     // Each constructed `Box<T>` has its own `Count`; moving it would share one field.
     [Fact]
     [Spec("C# spec §15.5.2 Static and instance fields")]

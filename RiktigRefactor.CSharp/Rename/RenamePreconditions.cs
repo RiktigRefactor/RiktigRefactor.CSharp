@@ -105,6 +105,19 @@ public static class RenamePreconditions
             : null;
 
     /// <summary>
+    /// Refuses the name that the compiler gives an accessor of the type, such as `get_Item`.
+    /// Roslyn fails when it tries to explain the conflict with an accessor that has no declaration of its own.
+    /// </summary>
+    public static RefusalReason? FindAccessorNamed(ISymbol symbol, string newName)
+        => symbol.ContainingType?.GetMembers(newName).OfType<IMethodSymbol>().FirstOrDefault(method => method.AssociatedSymbol is not null) is { } accessor
+            ? new RefusalReason(
+                RefusalCodes.ConflictingDeclaration,
+                $"The compiler gives an accessor of `{accessor.AssociatedSymbol!.ToDisplayString()}` the name `{newName}`.",
+                Ranges.FromLocation(accessor.AssociatedSymbol.Locations[0]),
+                null)
+            : null;
+
+    /// <summary>
     /// Refuses when the member overrides or implements a member declared outside the workspace.
     /// Renaming it would silently stop it from overriding or implementing that member.
     /// </summary>

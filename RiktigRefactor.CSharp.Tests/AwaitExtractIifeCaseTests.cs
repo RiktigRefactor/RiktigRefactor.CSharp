@@ -101,6 +101,15 @@ public class AwaitExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The builder of the method runs code at each `await`, and an extracted function would have the builder of `Task`.
+    [Fact]
+    [Spec("C# spec §15.14.3 Evaluation of an async function")]
+    public Task AwaitWithOwnMethodBuilder()
+        => ExtractIifeCase.InDirectory("refuse/await-with-own-method-builder")
+            .ExpectRefusal("contains-await")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The filter runs before the `finally` inside, and after it once a task holds the exception.
     [Fact]
     [Spec("C# spec §13.11 The try statement")]

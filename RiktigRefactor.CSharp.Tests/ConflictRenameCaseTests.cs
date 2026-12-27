@@ -22,6 +22,15 @@ public class ConflictRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler gives the accessor of the indexer the same name.
+    [Fact]
+    [Spec("C# spec §15.3.10 Reserved member names")]
+    public Task AccessorOfIndexer()
+        => RenameCase.InDirectory("conflict/accessor-of-indexer")
+            .RenameTo("get_Item")
+            .ExpectRefusal("conflicting-declaration")
+            .RunAsync();
+
     [Fact]
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task ParameterNameAlreadyUsed()

@@ -390,6 +390,105 @@ c8-h2_spread_count c: accepted
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
+hazards-2026-12-26-asyncbuilder a: accepted
+hazards-2026-12-26-asyncbuilder b: refused, binding-would-change
+hazards-2026-12-26-attrstrings a: refused, dynamic-access-possible
+hazards-2026-12-26-attrstrings b: refused, dynamic-access-possible
+hazards-2026-12-26-attrstrings c: refused, dynamic-access-possible
+hazards-2026-12-26-attrstrings d: refused, dynamic-access-possible
+hazards-2026-12-26-attrstrings e: refused, dynamic-access-possible
+hazards-2026-12-26-attrstrings f: refused, dynamic-access-possible
+hazards-2026-12-26-collbuild a: refused, would-introduce-errors
+hazards-2026-12-26-collbuild b: accepted
+hazards-2026-12-26-compoundop a: accepted
+hazards-2026-12-26-compoundop b: refused, binding-would-change
+hazards-2026-12-26-compoundop c: refused, not-renameable
+hazards-2026-12-26-convnames a: accepted
+hazards-2026-12-26-convnames b: accepted
+hazards-2026-12-26-convnames c: refused, conflicting-declaration
+hazards-2026-12-26-convnames d: refused, conflicting-declaration
+hazards-2026-12-26-convnames e: accepted
+hazards-2026-12-26-convnames f: accepted
+hazards-2026-12-26-convnames g: accepted
+hazards-2026-12-26-convnames h: accepted
+hazards-2026-12-26-covariant a: refused, conflicting-declaration
+hazards-2026-12-26-covariant b: accepted
+hazards-2026-12-26-debugattrs a: accepted
+hazards-2026-12-26-debugattrs b: refused, dynamic-access-possible
+hazards-2026-12-26-debugattrs c: accepted
+hazards-2026-12-26-descriptors a: refused, dynamic-access-possible
+hazards-2026-12-26-descriptors b: refused, dynamic-access-possible
+hazards-2026-12-26-extblocks a: refused, binding-would-change
+hazards-2026-12-26-extblocks b: accepted
+hazards-2026-12-26-extblocks c: accepted
+hazards-2026-12-26-extblocks d: accepted
+hazards-2026-12-26-extblocks e: accepted
+hazards-2026-12-26-extcond a: accepted
+hazards-2026-12-26-extcond b: accepted
+hazards-2026-12-26-exthandler a: refused, binding-would-change
+hazards-2026-12-26-exthandler b: accepted
+hazards-2026-12-26-genericparam a: accepted
+hazards-2026-12-26-genericparam b: accepted
+hazards-2026-12-26-genericparam c: refused, binding-would-change
+hazards-2026-12-26-goto a: accepted
+hazards-2026-12-26-goto b: accepted
+hazards-2026-12-26-goto c: accepted
+hazards-2026-12-26-hideprop a: refused, binding-would-change
+hazards-2026-12-26-hideprop b: refused, binding-would-change
+hazards-2026-12-26-hideprop c: refused, binding-would-change
+hazards-2026-12-26-ignorecase a: refused, dynamic-access-possible
+hazards-2026-12-26-ignorecase b: refused, dynamic-access-possible
+hazards-2026-12-26-ignorecase c: refused, dynamic-access-possible
+hazards-2026-12-26-inferredtuple a: refused, binding-would-change
+hazards-2026-12-26-inferredtuple b: accepted
+hazards-2026-12-26-inferredtuple c: accepted
+hazards-2026-12-26-localsinqueries a: accepted
+hazards-2026-12-26-localsinqueries b: accepted
+hazards-2026-12-26-localsinqueries c: accepted
+hazards-2026-12-26-nullassign a: accepted
+hazards-2026-12-26-nullassign b: accepted
+hazards-2026-12-26-nullassign c: accepted
+hazards-2026-12-26-offsetof a: refused, dynamic-access-possible
+hazards-2026-12-26-paramnames a: accepted
+hazards-2026-12-26-paramnames b: accepted
+hazards-2026-12-26-paramnames c: refused, conflicting-declaration
+hazards-2026-12-26-partials a: refused, binding-would-change
+hazards-2026-12-26-partials b: accepted
+hazards-2026-12-26-partials c: accepted
+hazards-2026-12-26-partials d: accepted
+hazards-2026-12-26-priority a: refused, binding-would-change
+hazards-2026-12-26-priority b: refused, binding-would-change
+hazards-2026-12-26-privateimpl a: refused, binding-would-change
+hazards-2026-12-26-privateimpl b: accepted
+hazards-2026-12-26-privateimpl c: accepted
+hazards-2026-12-26-recordmembers a: refused, invalid-identifier
+hazards-2026-12-26-recordmembers b: refused, binding-would-change
+hazards-2026-12-26-recordmembers c: refused, binding-would-change
+hazards-2026-12-26-recordmembers d: refused, binding-would-change
+hazards-2026-12-26-recordmembers e: refused, binding-would-change
+hazards-2026-12-26-recordmembers f: refused, binding-would-change
+hazards-2026-12-26-statvirt a: refused, binding-would-change
+hazards-2026-12-26-statvirt b: refused, binding-would-change
+hazards-2026-12-26-switchnameof a: refused, name-may-be-data
+hazards-2026-12-26-switchnameof b: accepted
+hazards-2026-12-26-threadlocalstat a: accepted
+hazards-2026-12-26-threadlocalstat b: refused, binding-would-change
+hazards-2026-12-26-threadlocalstat c: refused, conflicting-declaration
+hazards-2026-12-26-typesimplify a: accepted
+hazards-2026-12-26-typesimplify b: refused, binding-would-change
+hazards-2026-12-26-typesimplify c: accepted
+hazards-2026-12-26-typesimplify d: accepted
+hazards-2026-12-26-typesimplify e: accepted
+hazards-2026-12-26-typesimplify f: refused, binding-would-change
+hazards-2026-12-26-typesimplify g: refused, would-introduce-errors
+hazards-2026-12-26-typesimplify h: refused, would-introduce-errors
+hazards-2026-12-26-typesimplify i: accepted
+hazards-2026-12-26-union a: accepted
+hazards-2026-12-26-union b: accepted
+hazards-2026-12-26-union c: accepted
+hazards-2026-12-26-usingstatic a: accepted
+hazards-2026-12-26-usingstatic b: accepted
+hazards-2026-12-26-usingstatic c: accepted
 independent-2026-12-24-extblock a: refused, binding-would-change
 independent-2026-12-24-extblock b: accepted
 independent-2026-12-24-extblock c: refused, binding-would-change

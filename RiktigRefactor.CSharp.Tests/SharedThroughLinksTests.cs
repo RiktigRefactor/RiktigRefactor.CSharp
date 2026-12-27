@@ -50,6 +50,21 @@ public class SharedThroughLinksTests : IDisposable
         Assert.Equal(Shared, Read("Common/Shared.cs"));
     }
 
+    // Each project has a `Caller` of its own, and only the one of the first gets another name.
+    [Fact]
+    public async Task AChangeThatDiffersBetweenTheProjectsIsRefused()
+    {
+        WriteTwoProjects(throughDirectory: false, Caller);
+        var shared = Shared + "\npublic static class Again { public static string Run() => Caller.Run(); }\n";
+        Write("Common/Shared.cs", shared);
+
+        var (exitCode, error) = await RenameAsync("App/Caller.cs");
+
+        Assert.True(exitCode == RefactoringCommand.ExitRefused, error);
+        Assert.Contains("differently in each", error, StringComparison.Ordinal);
+        Assert.Equal(shared, Read("Common/Shared.cs"));
+    }
+
     [Fact]
     public async Task AFileWithTwoNamesOnDiskIsRefused()
     {

@@ -1291,6 +1291,146 @@ b9-cae_multiline h: refused, caller-info
 b9-cae_multiline_crlf a: refused, caller-info
 b9-cae_multiline_crlf c: accepted
 b9-cae_multiline_crlf e: accepted
+hazards-2026-12-26-asyncexc a: refused, writes-lost-on-exception
+hazards-2026-12-26-asyncexc b: accepted
+hazards-2026-12-26-asyncexc c: refused, contains-await
+hazards-2026-12-26-asyncmix a: accepted
+hazards-2026-12-26-asyncmix b: accepted
+hazards-2026-12-26-asyncmix c: refused, non-local-control-flow
+hazards-2026-12-26-asyncmix d: accepted
+hazards-2026-12-26-asyncmix e: refused, unsupported-construct
+hazards-2026-12-26-asyncmix f: accepted
+hazards-2026-12-26-asyncmix g: accepted
+hazards-2026-12-26-attrs a: accepted
+hazards-2026-12-26-attrs b: accepted
+hazards-2026-12-26-attrs c: accepted
+hazards-2026-12-26-attrs d: accepted
+hazards-2026-12-26-attrs e: accepted
+hazards-2026-12-26-capturednever a: refused, captured-variable
+hazards-2026-12-26-capturednever b: accepted
+hazards-2026-12-26-capturednever c: accepted
+hazards-2026-12-26-capturednever d: refused, captured-variable
+hazards-2026-12-26-capturednever e: accepted
+hazards-2026-12-26-capturednever f: refused, captured-variable
+hazards-2026-12-26-capturednever g: refused, captured-variable
+hazards-2026-12-26-closures a: refused, captured-variable
+hazards-2026-12-26-closures b: refused, method-identity-observable
+hazards-2026-12-26-closures c: refused, captured-variable
+hazards-2026-12-26-closures d: refused, target-typed-expression
+hazards-2026-12-26-closures e: refused, target-typed-expression
+hazards-2026-12-26-condattr a: refused, conditional-call
+hazards-2026-12-26-condattr b: refused, conditional-call
+hazards-2026-12-26-condattr c: accepted
+hazards-2026-12-26-conv a: accepted
+hazards-2026-12-26-conv b: accepted
+hazards-2026-12-26-conv c: accepted
+hazards-2026-12-26-conv d: accepted
+hazards-2026-12-26-conv e: accepted
+hazards-2026-12-26-conv f: refused, target-typed-expression
+hazards-2026-12-26-conv g: accepted
+hazards-2026-12-26-conv h: refused, target-typed-expression
+hazards-2026-12-26-conv i: accepted
+hazards-2026-12-26-conv j: accepted
+hazards-2026-12-26-conv k: refused, target-typed-expression
+hazards-2026-12-26-conv l: refused, target-typed-expression
+hazards-2026-12-26-conv m: accepted
+hazards-2026-12-26-conv n: accepted
+hazards-2026-12-26-conv o: accepted
+hazards-2026-12-26-conv p: refused, unsupported-construct
+hazards-2026-12-26-conv q: accepted
+hazards-2026-12-26-conv r: accepted
+hazards-2026-12-26-copyingcontext a: refused, contains-await
+hazards-2026-12-26-custombuilder a: refused, contains-await
+hazards-2026-12-26-custombuilder b: refused, contains-await
+hazards-2026-12-26-dcache a: accepted
+hazards-2026-12-26-dcache b: refused, target-typed-expression
+hazards-2026-12-26-dcache c: accepted
+hazards-2026-12-26-dcache d: accepted
+hazards-2026-12-26-dcache e: accepted
+hazards-2026-12-26-dcache g: accepted
+hazards-2026-12-26-exprtree a: refused, expression-tree-or-query
+hazards-2026-12-26-exprtree b: refused, expression-tree-or-query
+hazards-2026-12-26-exprtree c: refused, expression-tree-or-query
+hazards-2026-12-26-flow a: refused, non-local-control-flow
+hazards-2026-12-26-flow b: refused, non-local-control-flow
+hazards-2026-12-26-flow c: accepted
+hazards-2026-12-26-flow d: refused, writes-lost-on-exception
+hazards-2026-12-26-flow e: refused, invalid-selection
+hazards-2026-12-26-flow f: refused, non-local-control-flow
+hazards-2026-12-26-iterlock a: accepted
+hazards-2026-12-26-iterlock b: accepted
+hazards-2026-12-26-iterlock c: accepted
+hazards-2026-12-26-iterlock d: accepted
+hazards-2026-12-26-overl a: accepted
+hazards-2026-12-26-overl b: refused, type-not-nameable
+hazards-2026-12-26-overl c: accepted
+hazards-2026-12-26-overl d: accepted
+hazards-2026-12-26-overl e: refused, selection-is-variable
+hazards-2026-12-26-overl f: accepted
+hazards-2026-12-26-overl g: accepted
+hazards-2026-12-26-overl h: accepted
+hazards-2026-12-26-overl i: accepted
+hazards-2026-12-26-overl j: refused, type-not-nameable
+hazards-2026-12-26-overl k: refused, selection-is-variable
+hazards-2026-12-26-overl l: accepted
+hazards-2026-12-26-patterns a: refused, declaration-escapes
+hazards-2026-12-26-patterns b: accepted
+hazards-2026-12-26-patterns c: accepted
+hazards-2026-12-26-patterns d: accepted
+hazards-2026-12-26-primaryctor a: refused, captured-variable
+hazards-2026-12-26-primaryctor b: refused, captured-variable
+hazards-2026-12-26-primaryctor c: refused, captured-variable
+hazards-2026-12-26-refs a: refused, ref-or-pointer-across-boundary
+hazards-2026-12-26-refs b: accepted
+hazards-2026-12-26-refs c: refused, expression-writes-variable
+hazards-2026-12-26-refs d: refused, selection-is-variable
+hazards-2026-12-26-refs e: refused, ref-or-pointer-across-boundary
+hazards-2026-12-26-refs f: refused, expression-writes-variable
+hazards-2026-12-26-refs g: refused, expression-writes-variable
+hazards-2026-12-26-samectx a: accepted
+hazards-2026-12-26-sched a: accepted
+hazards-2026-12-26-staticinit a: accepted
+hazards-2026-12-26-staticinit b: accepted
+hazards-2026-12-26-staticinit c: accepted
+hazards-2026-12-26-staticinit d: accepted
+hazards-2026-12-26-strs a: accepted
+hazards-2026-12-26-strs b: accepted
+hazards-2026-12-26-strs c: accepted
+hazards-2026-12-26-strs d: refused, invalid-selection
+hazards-2026-12-26-strs e: accepted
+hazards-2026-12-26-strs f: accepted
+hazards-2026-12-26-strs g: accepted
+hazards-2026-12-26-structs a: accepted
+hazards-2026-12-26-structs b: accepted
+hazards-2026-12-26-structs c: accepted
+hazards-2026-12-26-structs d: accepted
+hazards-2026-12-26-structs e: accepted
+hazards-2026-12-26-structs f: accepted
+hazards-2026-12-26-structs g: refused, expression-writes-variable
+hazards-2026-12-26-structs h: refused, expression-writes-variable
+hazards-2026-12-26-structs i: refused, selection-is-variable
+hazards-2026-12-26-thisonly1 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly10 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly11 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly12 a: refused, captured-variable
+hazards-2026-12-26-thisonly2 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly3 a: refused, captured-variable
+hazards-2026-12-26-thisonly4 a: refused, captured-variable
+hazards-2026-12-26-thisonly5 a: refused, captured-variable
+hazards-2026-12-26-thisonly6 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly7 a: refused, method-identity-observable
+hazards-2026-12-26-thisonly8 a: refused, captured-variable
+hazards-2026-12-26-thisonly9 a: refused, method-identity-observable
+hazards-2026-12-26-trydef a: accepted
+hazards-2026-12-26-trydef b: accepted
+hazards-2026-12-26-trydef c: accepted
+hazards-2026-12-26-trydef d: accepted
+hazards-2026-12-26-trydef e: accepted
+hazards-2026-12-26-trydef f: refused, would-introduce-errors
+hazards-2026-12-26-valuethis a: refused, struct-this
+hazards-2026-12-26-valuethis b: refused, struct-this
+hazards-2026-12-26-valuethis c: refused, struct-this
+hazards-2026-12-26-valuethis d: accepted
 iife-2026-12-22b-cae-trivia a: refused, caller-info
 iife-2026-12-22b-cae-trivia b: accepted
 iife-2026-12-22b-cae-trivia c: refused, caller-info
