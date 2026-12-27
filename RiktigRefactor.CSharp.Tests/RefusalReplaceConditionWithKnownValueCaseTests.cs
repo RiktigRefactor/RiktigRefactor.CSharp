@@ -1,4 +1,4 @@
-using RiktigRefactor.CSharp.Protocol;
+﻿using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tests.Infrastructure;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -151,5 +151,38 @@ public class RefusalReplaceConditionWithKnownValueCaseTests
     public Task ConstantOfAnotherConfiguration()
         => ReplaceConditionWithKnownValueCase.InDirectory("refuse/constant-of-another-configuration")
             .ExpectRefusal(RefusalCodes.PreprocessorRegion)
+            .RunAsync();
+
+    // In another configuration there is no `else`, so the code runs in both cases.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task ElseOfAnotherConfiguration()
+        => ReplaceConditionWithKnownValueCase.InDirectory("refuse/else-of-another-configuration")
+            .ExpectRefusal(RefusalCodes.PreprocessorRegion)
+            .RunAsync();
+
+    // The constant would take the directive away.
+    [Fact]
+    [Spec("C# spec §6.5.9 Pragma directives")]
+    public Task DirectiveInTheSelection()
+        => ReplaceConditionWithKnownValueCase.InDirectory("refuse/directive-in-the-selection")
+            .ExpectRefusal(RefusalCodes.PreprocessorRegion)
+            .RunAsync();
+
+    // `false ? 1 : 2` is a constant, which converts to `byte`, so the compiler would choose another operator.
+    [Fact]
+    [Spec("C# spec §10.2.11 Implicit constant expression conversions")]
+    public Task OperatorThatTakesAConstant()
+        => ReplaceConditionWithKnownValueCase.InDirectory("refuse/operator-that-takes-a-constant")
+            .ExpectRefusal(RefusalCodes.BindingWouldChange)
+            .NaiveShouldFailWith(false)
+            .RunAsync();
+
+    // The tool that wrote the file would write the condition again.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task GeneratedFile()
+        => ReplaceConditionWithKnownValueCase.InDirectory("refuse/generated-file")
+            .ExpectRefusal(RefusalCodes.GeneratedCode)
             .RunAsync();
 }

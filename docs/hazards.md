@@ -102,7 +102,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Refused** by `HarmlessCondition` unless every operator is a built-in one, and nothing converts the variable to `bool`.
   Cases: `refuse/operator-of-the-program`, `refuse/conversion-of-the-program`.
 - Replace Condition with Known Value: **Refused** by `VariableTest`, which reads only tests by built-in operators and patterns for `null`; an operand that never runs can have any operator.
-  Cases: `refuse/operator-of-the-program`.
+  `ReplacedConditionVerifier` refuses when the constant leads the compiler to another choice in the code around it.
+  Cases: `refuse/operator-of-the-program`, `refuse/operator-that-takes-a-constant`.
 
 ## [H-3](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-3-relationships-that-no-reference-names): Relationships that no reference names
 
@@ -694,7 +695,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Refused** by `OtherConfigurations` when the statement, or the code around it, is another one in some configuration.
   Cases: `refuse/other-configuration`.
 - Replace Condition with Known Value: **Refused** when code that a configuration leaves out mentions the variable, and by `OtherConfigurations` when the statements are other ones in some configuration.
-  Cases: `refuse/other-configuration`.
+  Cases: `refuse/other-configuration`, `refuse/else-of-another-configuration`, `refuse/directive-in-the-selection`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 

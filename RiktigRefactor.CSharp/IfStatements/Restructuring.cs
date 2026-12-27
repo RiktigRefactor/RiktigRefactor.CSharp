@@ -26,9 +26,6 @@ public record Restructuring(IReadOnlyList<SourceEdit> Edits, SyntaxNode Expected
     /// <summary>Gets the empty <c>if</c> that the change adds, or null.</summary>
     public AddedIf? AddedIf { get; init; }
 
-    /// <summary>Gets the expression that the change writes a constant instead of, or null.</summary>
-    public ExpressionSyntax? ReplacedWithConstant { get; init; }
-
     /// <summary>Gets how to find, in the changed file, the statements that take the place of <see cref="CopiedStatement"/> or of <see cref="DeletedCopies"/>, given where the first token of the <c>if</c> is now.</summary>
     public Func<IfStatementSyntax, IEnumerable<StatementSyntax>> FindNewCopies { get; init; } = _ => [];
 
