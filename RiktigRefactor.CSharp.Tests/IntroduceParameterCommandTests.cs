@@ -25,7 +25,7 @@ public class IntroduceParameterCommandTests
         Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
         Assert.Contains("static int Total(int price, int tax) => price * tax;", project.ReadProgram(), StringComparison.Ordinal);
         Assert.Contains("Total(2, 3) - 6", project.ReadProgram(), StringComparison.Ordinal);
-        Assert.Contains(". r Introduce Parameter `tax` in `Program.Total`", output, StringComparison.Ordinal);
+        Assert.Contains(". r Introduce Parameter `tax` of `Program.Total`", output, StringComparison.Ordinal);
         Assert.Contains("""{"newName":"tax"}""", output, StringComparison.Ordinal);
     }
 

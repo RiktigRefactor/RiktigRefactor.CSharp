@@ -103,7 +103,7 @@ public static class CommitDescriptions
         => new("inline-function", $"Inline Function `{Qualified(await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false))}`", arguments.At);
 
     public static async Task<CommitDescription> IntroduceParameterAsync(Document document, SourceText text, IntroduceParameterArguments arguments, CancellationToken cancellationToken)
-        => new("introduce-parameter", $"Introduce Parameter `{arguments.NewName}` in `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To));
+        => new("introduce-parameter", $"Introduce Parameter `{arguments.NewName}` of `{await EnclosingMemberAsync(document, text, arguments.From, cancellationToken).ConfigureAwait(false)}`", Range(arguments.From, arguments.To));
 
     public static async Task<CommitDescription> SplitVariableAsync(Document document, SourceText text, SplitVariableArguments arguments, CancellationToken cancellationToken)
     {
