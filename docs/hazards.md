@@ -1,6 +1,6 @@
 # Hazards
 
-How the core refactorings, the five that restructure `if` statements, Introduce Parameter and Remove Unused Returned Value answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
+How the core refactorings, the five that restructure `if` statements, Introduce Parameter, Remove Unused Returned Value and Introduce Empty Conditional answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
 
 - **Cannot arise**, **Refused**, **Preserved** and **Limitation** are the kinds of answer the catalogue defines.
 - Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring; those of Consolidate Duplicate Conditional Fragments are in `ConsolidateConditionalFragments`.
@@ -61,6 +61,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Remove Unused Returned Value: **Refused** by `ReceivedValues` when the variable that a caller no longer declares is named anywhere, so that no name can come to mean something else; `RewriteVerifier` re-binds every name in the solution.
   A discard stays one: `var (a, _) = F()` becomes `_ = F()`, and is refused where `_` is a variable.
   Cases: `refuse/value-is-read-in-a-lambda`, `basic/value-that-is-left-is-discarded`.
+- Introduce Empty Conditional: **Refused** by `RewriteVerifier` when a name of the condition would not mean what it means before the statement, and by the compiler when it would hide or meet another; the change declares nothing.
+  Cases: `refuse/variable-declared-later`, `refuse/unknown-name`.
 
 ## [H-2](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-2-choices-made-without-a-name): Choices made without a name
 
@@ -95,6 +97,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `constant/a-literal`, `constant/boxed-number`, `constant/null`, `refuse/argument-that-is-converted`.
 - Remove Unused Returned Value: **Preserved** because each value that is left is converted to the return type and to the variable that receives it as before, which `RemovedValueCheck` compares, with what the compiler chose everywhere else.
   Cases: `basic/conversion-of-what-is-left`.
+- Introduce Empty Conditional: **Refused** by `HarmlessCondition` unless every operator is a built-in one, and nothing converts the variable to `bool`.
+  Cases: `refuse/operator-of-the-program`, `refuse/conversion-of-the-program`.
 
 ## [H-3](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-3-relationships-that-no-reference-names): Relationships that no reference names
 
@@ -117,6 +121,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/virtual`, `refuse/implements-interface`.
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, when the method is virtual, overrides, or implements an interface member.
   Cases: `refuse/virtual`.
+- Introduce Empty Conditional: **Cannot arise** because the refactoring changes no declaration.
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
@@ -138,6 +143,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/found-by-the-compiler`, `refuse/constructor`.
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, for a name that the compiler, the runtime or the standard library looks up; an `async` method, which something else awaits, is refused too.
   Cases: `refuse/async`.
+- Introduce Empty Conditional: **Cannot arise** because the refactoring changes no declaration, and calls nothing.
 
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-5-binding-at-run-time): Binding at run time
 
@@ -170,6 +176,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/dynamic-call`, `refuse/number-in-a-dynamic-operation`.
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, when a dynamic operation may call the method by its name; a dynamic use of the result is no deconstruction in a statement.
   Cases: `refuse/dynamic-call`, `refuse/tuple-as-a-whole`.
+- Introduce Empty Conditional: **Refused** by `HarmlessCondition` for a `dynamic` variable.
+  Cases: `refuse/dynamic`.
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-6-names-in-strings): Names in strings
 
@@ -198,6 +206,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, when a string that is given to reflection, or in an attribute, names the method.
   The names of the tuple's elements are read nowhere, as every caller takes the tuple apart by position.
   Cases: `refuse/name-in-reflection`.
+- Introduce Empty Conditional: **Cannot arise** because no name changes.
 
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-7-order-and-count): Order and count
 
@@ -238,6 +247,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Remove Unused Returned Value: **Refused** unless the value is a constant, or a variable whose reading does nothing, and what receives the value that is left is a variable or a field of the same object, whose evaluation does nothing either.
   The other values are evaluated in the same order.
   Cases: `refuse/value-with-an-effect`, `refuse/property-receives-what-is-left`.
+- Introduce Empty Conditional: **Refused** by `HarmlessCondition` unless evaluating the condition does nothing: it reads local variables and parameters, compares them with constants by built-in operators, and tests them for `null`.
+  Cases: `refuse/property`, `refuse/call`, `refuse/assignment`.
 
 ## [H-8](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-8-arguments-that-are-not-always-evaluated): Arguments that are not always evaluated
 
@@ -264,6 +275,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Where the call itself is such an argument, the function did not run before, and the expression does not run now.
   Cases: `refuse/not-always-evaluated`.
 - Remove Unused Returned Value: **Cannot arise** because no expression moves; a call that is not always evaluated is no statement of its own, and so is refused.
+- Introduce Empty Conditional: **Cannot arise** because no expression moves.
 
 ## [H-9](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-9-constants): Constants
 
@@ -289,6 +301,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/pattern`, `refuse/number-in-a-dynamic-operation`.
 - Remove Unused Returned Value: **Preserved** because a constant that is left stays in its `return`, and is converted to the same type there.
   Cases: `basic/middle-of-three`, `basic/literal-and-instance-method`.
+- Introduce Empty Conditional: **Cannot arise** because a constant is only compared, and every test has a variable, so the compiler finds the same code reachable.
 
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-10-arithmetic-context): Arithmetic context
 
@@ -308,6 +321,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Parameter: **Refused** when the expression is not a constant and it, or the call, is in `checked` or `unchecked`, or the call is in another project, whose options can differ; a constant that overflows does not compile outside its `unchecked`.
   Cases: `refuse/checked-call`, `refuse/unchecked-constant`.
 - Remove Unused Returned Value: **Cannot arise** because no arithmetic moves: every value that is left stays in its statement.
+- Introduce Empty Conditional: **Cannot arise** because the condition has no arithmetic.
 
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-11-copies-of-values): Copies of values
 
@@ -361,6 +375,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/struct-parameter`, `refuse/copy-of-a-struct`, `refuse/reference-to-a-field`.
 - Remove Unused Returned Value: **Preserved** because a value that is left is copied out of the function and into a variable once, as from the tuple.
   Cases: `basic/literal-and-instance-method`.
+- Introduce Empty Conditional: **Refused** for a reference, which can refer to anything; reading any other local variable copies its value.
+  Cases: `refuse/reference`.
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
@@ -399,6 +415,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/in-a-lambda`, `constant/boxed-number`.
 - Remove Unused Returned Value: **Refused** when a caller uses the tuple as an object; otherwise no object or delegate is created more or less often.
   Cases: `refuse/tuple-as-a-whole`.
+- Introduce Empty Conditional: **Cannot arise** because the condition creates no object and captures nothing.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-13-lifetime): Lifetime
 
@@ -424,6 +441,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A `using` declaration is not replaced by a parameter.
 - Remove Unused Returned Value: **Refused** by `ReleasedValues` unless the value, and what the variable of the caller could hold before, are numbers, strings or other plain values, which do nothing when they are freed.
   Cases: `refuse/object-that-may-do-something-when-freed`, `refuse/variable-that-may-hold-another-object`.
+- Introduce Empty Conditional: **Cannot arise** because the condition holds nothing, and the `if` has no variable; the compiler can keep the object that a variable refers to until the condition has read it, as it can for any later use.
 
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved
 
@@ -449,6 +467,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Parameter: **Refused** by `IntroducedArgument` when the type of the function has a static constructor, which the call starts, the call is not in that type, and the expression is not a constant.
   Cases: `refuse/static-constructor`, `refuse/static-constructor-changes-what-it-reads`.
 - Remove Unused Returned Value: **Cannot arise** because every call stays where it is, and the value that goes away is a constant or a variable, whose reading starts no type.
+- Introduce Empty Conditional: **Refused** for a static member, whose reading could start its type; a member of an enumeration starts none.
+  Cases: `refuse/field`.
 
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-15-failure): Failure
 
@@ -475,6 +495,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `first/exception-in-the-caller-try`, `refuse/receiver-may-be-null`.
 - Remove Unused Returned Value: **Preserved** because the value that goes away can't fail, and a conversion of it by code of the program is refused.
   Cases: `refuse/value-that-is-converted`.
+- Introduce Empty Conditional: **Refused** by `HarmlessCondition` for everything that can throw, and by the compiler for a variable that may be unassigned.
+  Cases: `refuse/reference`, `refuse/maybe-unassigned`.
 
 ## [H-16](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-16-suspension-and-concurrency): Suspension and concurrency
 
@@ -512,6 +534,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/async`, `constant/in-an-iterator`.
 - Remove Unused Returned Value: **Refused** for an `async` method and an iterator; a caller can be one, as its statement still has one call.
   Cases: `refuse/async`.
+- Introduce Empty Conditional: **Preserved** because the condition reads variables once more and writes nothing, also where a lambda or another thread writes them.
+  Cases: `basic/captured-variable`.
 
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
@@ -539,6 +563,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/private-member`, `refuse/generic-type-parameter`.
 - Remove Unused Returned Value: **Preserved** because the type of the value that is left was a part of the return type already, so it is as accessible.
   Cases: `basic/first-of-two`.
+- Introduce Empty Conditional: **Refused** by the compiler where a member of an enumeration can't be used; all else that the condition names is a variable of the function.
+  Cases: `refuse/unknown-name`.
 
 ## [H-18](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration): Attributes and markers tied to a declaration
 
@@ -563,6 +589,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/attribute-of-the-program`.
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, for an attribute that is not known to ignore the method's type.
   Cases: `refuse/attribute-of-the-program`.
+- Introduce Empty Conditional: **Cannot arise** because no declaration changes or moves.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
@@ -636,6 +663,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/type-in-another-configuration`.
 - Remove Unused Returned Value: **Refused** by `FunctionPreconditions`, as in Reorder Parameters, when code that is left out may call the method, and when a directive is in the code that changes; `ConfigurationDependentCode` refuses a conditional region in the method.
   Cases: `refuse/other-configuration`.
+- Introduce Empty Conditional: **Refused** by `OtherConfigurations` when the statement, or the code around it, is another one in some configuration.
+  Cases: `refuse/other-configuration`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
@@ -677,6 +706,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   The stack trace of an exception that the expression throws has one frame less, which is [not behavior](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior).
   Cases: `refuse/current-method`, `refuse/caller-name`, `refuse/text-of-the-expression`.
 - Remove Unused Returned Value: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change), though only columns change.
+- Introduce Empty Conditional: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
 
 ## Adversarial passes
 

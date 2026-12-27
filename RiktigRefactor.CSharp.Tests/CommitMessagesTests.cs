@@ -18,6 +18,7 @@ public class CommitMessagesTests
     [InlineData("extract-object-from-arguments", "Extract Object from Arguments")]
     [InlineData("reorder-parameters", "Reorder Parameters")]
     [InlineData("introduce-parameter", "Introduce Parameter")]
+    [InlineData("introduce-empty-conditional", "Introduce Empty Conditional")]
     [InlineData("remove-unused-returned-value", "Remove Unused Returned Value")]
     public void TheBodyNamesTheRefactoringInTitleCase(string commandName, string title)
     {

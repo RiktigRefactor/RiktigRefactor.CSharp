@@ -10,6 +10,7 @@ using RiktigRefactor.CSharp.ExtractObjectFromArguments;
 using RiktigRefactor.CSharp.ExtractVariable;
 using RiktigRefactor.CSharp.InlineFunction;
 using RiktigRefactor.CSharp.InlineVariable;
+using RiktigRefactor.CSharp.IntroduceEmptyConditional;
 using RiktigRefactor.CSharp.IntroduceGuardClause;
 using RiktigRefactor.CSharp.IntroduceParameter;
 using RiktigRefactor.CSharp.JoinNestedIfs;
@@ -375,6 +376,16 @@ public record AttackedRefactoring(
         "/*@a*/for (var i = 0; i < 2; i++)\n        {\n            Console.WriteLine(i);\n        }",
         AtCursor(UnrollLoopRefactoring.UnrollAsync));
 
+    public static AttackedRefactoring IntroduceEmptyConditional { get; } = ForStatements(
+        "IntroduceEmptyConditional",
+        "Introduce Empty Conditional",
+        "introduce-empty-conditional.md",
+        "introduce-empty-conditional --at LINE:COLUMN --condition CONDITION",
+        "the condition",
+        "count == 1",
+        "var count = 1; Console.WriteLine();\n        /*@a*/Console.WriteLine(count);",
+        (solution, document, attack, cancellationToken) => IntroduceEmptyConditionalRefactoring.IntroduceAsync(solution, document, attack.Place.Start, attack.Argument, experimental: true, cancellationToken));
+
     public static AttackedRefactoring SimplifyConstantCondition { get; } = ForStatements(
         "SimplifyConstantCondition",
         "Simplify Constant Condition",
@@ -588,6 +599,7 @@ public record AttackedRefactoring(
         RemoveDeadAssignment,
         IntroduceGuardClause,
         UnrollLoop,
+        IntroduceEmptyConditional,
         SimplifyConstantCondition,
         SplitVariable,
         ReturnFromEachBranch,

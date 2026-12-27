@@ -60,6 +60,9 @@ public class CorpusTests
     public Task MoveStaticMember() => CheckAsync(AttackedRefactoring.MoveStaticMember);
 
     [Fact]
+    public Task IntroduceEmptyConditional() => CheckAsync(AttackedRefactoring.IntroduceEmptyConditional);
+
+    [Fact]
     public Task IntroduceParameter() => CheckAsync(AttackedRefactoring.IntroduceParameter);
 
     [Fact]
