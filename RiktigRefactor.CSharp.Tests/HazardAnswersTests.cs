@@ -19,6 +19,7 @@ public partial class HazardAnswersTests
         { "Chain Exclusive Ifs", "ChainExclusiveIfs" },
         { "Consolidate Duplicate Conditional Fragments", "ConsolidateConditionalFragments" },
         { "Move Statement into Branches", "MoveStatementIntoBranches" },
+        { "Introduce Parameter", "IntroduceParameter" },
     };
 
     [Theory]

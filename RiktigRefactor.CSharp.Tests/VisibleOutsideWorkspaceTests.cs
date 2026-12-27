@@ -1,6 +1,8 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ConvertToInstanceMethod;
 using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+using RiktigRefactor.CSharp.IntroduceParameter;
 using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
@@ -43,6 +45,7 @@ public class VisibleOutsideWorkspaceTests
         ["Make Method Static"] = ("Total(", (solution, document, at) => MakeMethodStaticRefactoring.MakeStaticAsync(solution, document, at, experimental: true)),
         ["Convert Static Method to Instance Method"] = ("TotalOf(", (solution, document, at) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, at, "order", experimental: true)),
         ["Replace Duplicate Method with Call"] = ("Twice(", (solution, document, at) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, At("Double("), document, at, experimental: true)),
+        ["Introduce Parameter"] = ("Twice(", (solution, document, at) => IntroduceParameterRefactoring.IntroduceAsync(solution, document, new TextSpan(at + "Twice(int number) => number * ".Length, 1), "factor", experimental: true)),
         ["Replace Parameter with Value"] = ("quantity)", (solution, document, at) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, at, experimental: true)),
         ["Extract Object from Arguments"] = ("Twice(", (solution, document, at) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, at, ["number"], "Input", experimental: true)),
         ["Reorder Parameters"] = ("TotalOf(", (solution, document, at) => ReorderParametersRefactoring.ReorderAsync(solution, document, at, ["quantity", "order"], experimental: true)),

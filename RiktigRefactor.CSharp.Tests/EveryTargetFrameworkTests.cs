@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ConvertToInstanceMethod;
 using RiktigRefactor.CSharp.ExtractObjectFromArguments;
+using RiktigRefactor.CSharp.IntroduceParameter;
 using RiktigRefactor.CSharp.MakeMethodStatic;
 using RiktigRefactor.CSharp.MoveStaticMember;
 using RiktigRefactor.CSharp.Protocol;
@@ -64,6 +65,7 @@ public class EveryTargetFrameworkTests
         ["convert-to-instance-method"] = ((solution, document, position) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", experimental: true), "Tax(", "public int Tax(int rate) =>", "order.Tax(3)"),
         ["reorder-parameters"] = ((solution, document, position) => ReorderParametersRefactoring.ReorderAsync(solution, document, position, ["height", "width"], experimental: true), "Area(", "Area(int height, int width)", "Order.Area(5, 4)"),
         ["extract-object-from-arguments"] = ((solution, document, position) => ExtractObjectFromArgumentsRefactoring.ExtractAsync(solution, document, position, ["width", "height"], "Size", experimental: true), "Area(", "Area(Size size)", "Order.Area(new Size(4, 5))"),
+        ["introduce-parameter"] = ((solution, document, position) => IntroduceParameterRefactoring.IntroduceAsync(solution, document, new TextSpan(position + "Scale(int factor) { return factor * ".Length, 1), "times", experimental: true), "Scale(", "Scale(int factor, int times) { return factor * times; }", "Order.Scale(7, 3)"),
         ["replace-parameter-with-value"] = ((solution, document, position) => ReplaceParameterWithValueRefactoring.ReplaceAsync(solution, document, position + "Scale(int ".Length, experimental: true), "Scale(", "Scale()", "Order.Scale()"),
         ["replace-duplicate-method"] = ((solution, document, position) => ReplaceDuplicateMethodRefactoring.ReplaceAsync(solution, document, position, document, Library.IndexOf("Surface(", StringComparison.Ordinal), experimental: true), "Area(", "height) => width * height;\n    public static int Scale", "Order.Area(1, 2)"),
     };

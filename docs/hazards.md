@@ -1,6 +1,6 @@
 # Hazards
 
-How the core refactorings, and the five that restructure `if` statements, answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
+How the core refactorings, the five that restructure `if` statements, and Introduce Parameter answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
 
 - **Cannot arise**, **Refused**, **Preserved** and **Limitation** are the kinds of answer the catalogue defines.
 - Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring; those of Consolidate Duplicate Conditional Fragments are in `ConsolidateConditionalFragments`.
@@ -56,6 +56,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/local-of-branch`, `refuse/last-branch-uses-field`, `refuse/out-variable`, `refuse/pattern-variable-of-else-if`.
 - Move Statement into Branches: **Refused** by `RewriteVerifier`, as every name of every copy must refer to what it did after the `if`, and by `MovableStatement` when the statement declares a name into its block.
   Cases: `refuse/local-named-like-assigned-field`, `refuse/local-function-of-branch`, `refuse/pattern-variable-of-else-if`, `refuse/out-variable`.
+- Introduce Parameter: **Refused** by `RewriteVerifier`, which re-binds every name in the solution: the names of the expression at each call, those that the new parameter could hide, and the calls, which could choose another overload.
+  Cases: `refuse/name-means-something-else-at-a-call`, `refuse/name-that-the-function-uses`, `refuse/other-overload`, `refuse/default-value-changes-an-overload`, `refuse/reads-a-local`.
 
 ## [H-2](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-2-choices-made-without-a-name): Choices made without a name
 
@@ -85,6 +87,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `basic/nested-declarations`, `basic/discards-and-anonymous-types`.
 - Move Statement into Branches: **Preserved** as `RestructuringVerifier` checks: it compares every constructor, operator, conversion and pattern member of the statement with those of each copy, and of the rest of the member.
   Cases: `basic/declarations-of-many-kinds`, `basic/named-arguments-and-generics`.
+- Introduce Parameter: **Preserved** because the parameter has the type of the expression, so what converts it or chooses an operator stays in the function; `IntroducedParameterCheck` compares what the compiler chose everywhere.
+  A number has the type that it is converted to, as a constant converts in more ways than a variable, and an argument that the call converts to the type of its parameter is not written twice.
+  Cases: `constant/a-literal`, `constant/boxed-number`, `constant/null`, `refuse/argument-that-is-converted`.
 
 ## [H-3](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-3-relationships-that-no-reference-names): Relationships that no reference names
 
@@ -103,6 +108,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Chain Exclusive Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 - Move Statement into Branches: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Introduce Parameter: **Refused** by `FunctionPreconditions` when the function is virtual, overrides, or implements an interface member, and by `DispatchVerifier` when another member would take such a place after the change.
+  Cases: `refuse/virtual`, `refuse/implements-interface`.
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
@@ -120,6 +127,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Chain Exclusive Ifs: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
 - Move Statement into Branches: **Cannot arise** because the refactoring declares no member, and changes no name, signature or container of one.
+- Introduce Parameter: **Refused** by `FunctionPreconditions` for the names that the compiler, the runtime or the standard library look up, such as `Main`, as in Reorder Parameters (`RefusalReorderParametersCaseTests`), and for constructors.
+  Cases: `refuse/found-by-the-compiler`, `refuse/constructor`.
 
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-5-binding-at-run-time): Binding at run time
 
@@ -148,6 +157,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because a `dynamic` call in the statement binds from the same type, with arguments of the same types, wherever in the method it is.
 - Move Statement into Branches: **Preserved** because a `dynamic` call in the statement binds from the same type, with arguments of the same types, wherever in the method it is.
   Cases: `basic/names-without-declaration`.
+- Introduce Parameter: **Refused** when a dynamic operation may call the function by its name, and when the expression is a constant in a dynamic operation.
+  Cases: `refuse/dynamic-call`, `refuse/number-in-a-dynamic-operation`.
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-6-names-in-strings): Names in strings
 
@@ -171,6 +182,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Chain Exclusive Ifs: **Cannot arise** because no declaration changes its name or its container.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because no declaration changes its name or its container.
 - Move Statement into Branches: **Cannot arise** because no declaration changes its name or its container.
+- Introduce Parameter: **Refused** by `FunctionPreconditions` when a string that is given to reflection, or in an attribute, names the function, as in Reorder Parameters.
+  Cases: `refuse/name-in-reflection`.
 
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-7-order-and-count): Order and count
 
@@ -204,6 +217,10 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Move Statement into Branches: **Preserved** because exactly one branch runs, and has a copy at its end unless the compiler finds its end unreachable.
   A chain without `else` is refused.
   Cases: `basic/branch-that-returns`, `basic/goto`, `basic/endless-loop`, `basic/in-try-in-loop`, `refuse/no-else`, `refuse/chain-without-else`.
+- Introduce Parameter: **Refused** by `MovedExpression` unless the function evaluates the expression exactly once in each call, before all else that it does, and by `IntroducedArgument` when something in the call would come after it: another argument, or the check of the object that the call is on.
+  A constant can be evaluated anywhere.
+  An argument that is written twice is a literal, or a variable that nothing else in the call changes.
+  Cases: `first/clock`, `refuse/evaluated-in-a-branch`, `refuse/evaluated-in-a-loop`, `refuse/after-another-effect`, `refuse/after-a-call-in-the-statement`, `refuse/argument-with-an-effect`, `refuse/argument-that-another-changes`, `refuse/optional-argument-after-it`.
 
 ## [H-8](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-8-arguments-that-are-not-always-evaluated): Arguments that are not always evaluated
 
@@ -226,6 +243,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Chain Exclusive Ifs: **Cannot arise** because no expression moves; the conditions that the chain does not evaluate are under H-7.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because a whole statement moves, with everything that decides whether its parts are evaluated.
 - Move Statement into Branches: **Cannot arise** because a whole statement moves, with everything that decides whether its parts are evaluated.
+- Introduce Parameter: **Refused** when the expression is an operand that is not always evaluated, or an argument of a `[Conditional]` method (`PlacementChecks`).
+  Where the call itself is such an argument, the function did not run before, and the expression does not run now.
+  Cases: `refuse/not-always-evaluated`.
 
 ## [H-9](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-9-constants): Constants
 
@@ -245,6 +265,10 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/character-and-its-code`, `refuse/enumeration-members-with-one-value`, `refuse/uint-with-negative`, `refuse/named-constant`.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because the statement keeps its text, so an expression in it that is a constant stays one; `RestructuringVerifier` compares the constants.
 - Move Statement into Branches: **Cannot arise** because the statement keeps its text, so an expression in it that is a constant stays one; `RestructuringVerifier` compares the constants.
+- Introduce Parameter: **Refused** by the compiler, or by the check of the place, where a constant is needed, and in a dynamic operation.
+  A constant of another assembly has the value that it had when the workspace was compiled, at the calls as in the function.
+  A default value is a literal, which a caller in another assembly copies when it is compiled.
+  Cases: `refuse/pattern`, `refuse/number-in-a-dynamic-operation`.
 
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-10-arithmetic-context): Arithmetic context
 
@@ -261,6 +285,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/double-variable`, `refuse/decimal-variable`, `refuse/int-compared-as-float`.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because a `checked` or `unchecked` statement around the copy would be the branch itself, which must be a plain block; `RestructuringVerifier` compares the context of every operation.
 - Move Statement into Branches: **Cannot arise** because every branch that gets a copy is a plain block; `RestructuringVerifier` compares the context of every operation.
+- Introduce Parameter: **Refused** when the expression is not a constant and it, or the call, is in `checked` or `unchecked`, or the call is in another project, whose options can differ; a constant that overflows does not compile outside its `unchecked`.
+  Cases: `refuse/checked-call`, `refuse/unchecked-constant`.
 
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-11-copies-of-values): Copies of values
 
@@ -309,6 +335,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/body-assigns-variable`, `refuse/closure-that-assigns`, `refuse/query-that-assigns`, `refuse/local-function-that-assigns`, `refuse/ref-local-made-before`, `refuse/pointer-made-before`, `refuse/reference-kept-by-out-call`, `refuse/reference-kept-by-positional-pattern`, `refuse/reference-returned-by-lambda`, `refuse/reference-returned-by-local-function`, `refuse/extension-with-ref-this`, `refuse/extension-block-with-ref-receiver`, `refuse/primary-constructor-parameter`, `refuse/expression-tree-that-passes-by-reference`, `basic/expression-tree-that-reads`, `basic/query-as-expression-tree`, `basic/closure-that-reads`, `basic/query-that-reads`.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because no variable is replaced or copied: a statement that declares or uses a variable of its branch is refused, as H-1 tells.
 - Move Statement into Branches: **Cannot arise** because no variable is replaced or copied: a statement that declares a variable into its block is refused, as H-1 tells.
+- Introduce Parameter: **Refused** when the expression uses a parameter of a struct type or one that is passed by reference, or the struct that the function is called on, as the caller would use another copy.
+  An expression that is a variable of a struct type is not accepted either.
+  Cases: `refuse/struct-parameter`, `refuse/copy-of-a-struct`, `refuse/reference-to-a-field`.
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
@@ -342,6 +371,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/lambda`, `refuse/query`, `refuse/local-function`, `basic/discards-and-anonymous-types`.
 - Move Statement into Branches: **Refused** when the statement has a lambda, an anonymous method, a query or a local function, and more than one branch gets a copy.
   Cases: `refuse/lambda`, `refuse/local-function`, `basic/lambda-in-only-copy`.
+- Introduce Parameter: **Refused** for an expression in a lambda, which would capture the parameter and be a new delegate for each call.
+  An object that the expression creates is created once for each call, as before, and a number is boxed where it was.
+  Cases: `refuse/in-a-lambda`, `constant/boxed-number`.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-13-lifetime): Lifetime
 
@@ -363,6 +395,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/using-declaration`, `refuse/await-using-declaration`, `refuse/labeled-using-declaration`, `refuse/labeled-await-using-declaration`, `basic/using-statement-in-branch`.
 - Move Statement into Branches: **Refused** by `UsingDeclarations` when a branch that gets a copy directly has a `using` or `await using` declaration, with a label or without, as the copy would run before the disposal.
   Cases: `refuse/using-declaration`, `refuse/labeled-using-declaration`, `refuse/using-declaration-as-statement`, `basic/using-declaration-in-branch-that-returns`.
+- Introduce Parameter: **Limitation** see [when the runtime frees an object](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#when-the-runtime-frees-an-object): the caller, and not the function, makes the object.
+  A `using` declaration is not replaced by a parameter.
 
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved
 
@@ -385,6 +419,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/named-constant`, `basic/enumeration`.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
 - Move Statement into Branches: **Cannot arise** because the same code runs in the same order in the same method, so every type is first used at the same time.
+- Introduce Parameter: **Refused** by `IntroducedArgument` when the type of the function has a static constructor, which the call starts, the call is not in that type, and the expression is not a constant.
+  Cases: `refuse/static-constructor`, `refuse/static-constructor-changes-what-it-reads`.
 
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-15-failure): Failure
 
@@ -406,6 +442,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `basic/in-try-in-loop`.
 - Move Statement into Branches: **Preserved** because the same expressions run in the same order inside the same `try` statements, so an exception leaves the same state and reaches the same handler.
   Cases: `basic/in-try-in-loop`.
+- Introduce Parameter: **Preserved** because the expression is in no `try` of the function, and nothing that can be seen happens between it and the start of the function.
+  A call on `null` fails after its arguments are evaluated, so an expression that runs code is refused where the object of the call may be null.
+  Cases: `first/exception-in-the-caller-try`, `refuse/receiver-may-be-null`.
 
 ## [H-16](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-16-suspension-and-concurrency): Suspension and concurrency
 
@@ -439,6 +478,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `basic/await`.
 - Move Statement into Branches: **Preserved** because no code moves across an `await`, a `yield` or a `lock`: everything runs in the same order.
   Cases: `basic/yield-break`.
+- Introduce Parameter: **Refused** for an `async` function, an iterator or a synchronized one, unless the expression is a constant, which the function then keeps with its other parameters.
+  Cases: `refuse/async`, `constant/in-an-iterator`.
 
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
@@ -462,6 +503,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A `#pragma` or `#nullable` inside the `if` is refused.
 - Move Statement into Branches: **Cannot arise** because everything stays in the same member, so access, `unsafe` contexts and type parameters are the same.
   A `#pragma` or `#nullable` inside the `if` or before the statement is refused.
+- Introduce Parameter: **Refused** by the compiler where a call can't use what the expression names, or the type of the parameter is less accessible than the function; pointers are not accepted.
+  Cases: `refuse/private-member`, `refuse/generic-type-parameter`.
 
 ## [H-18](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration): Attributes and markers tied to a declaration
 
@@ -482,6 +525,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Chain Exclusive Ifs: **Cannot arise** because no declaration changes or moves.
 - Consolidate Duplicate Conditional Fragments: **Cannot arise** because no declaration of a member or a type changes or moves; a statement with a local function is refused.
 - Move Statement into Branches: **Cannot arise** because no declaration of a member or a type changes or moves; a local function as the statement, or in one that is copied more than once, is refused.
+- Introduce Parameter: **Refused** by `FunctionPreconditions` for an attribute that is not known to ignore the parameters, as in Reorder Parameters.
+  Cases: `refuse/attribute-of-the-program`.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
@@ -550,6 +595,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   A project that compiles other files in another configuration (`ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`), generated files (`IfStatementWorkspaceTests.GeneratedCodeIsRefused`), and a file that several projects, or several target frameworks, would change differently are refused (`SharedFileTests.ARefusalInEitherProjectIsOne`).
   What `#if` changes elsewhere, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
   Cases: `refuse/directive-in-branch`, `refuse/directive-between`, `refuse/loop-around-if-in-other-configuration`, `refuse/else-in-other-configuration`.
+- Introduce Parameter: **Refused** by `ConfigurationDependentCode` when an `#if` in the member, or one that could give the expression another type, is in the project, and by `FunctionPreconditions` when code that is left out may call the function.
+  Every target framework is changed alike, or none (`EveryTargetFrameworkTests.EveryFileIsChangedOnceForAllTargetFrameworks`).
+  Cases: `refuse/type-in-another-configuration`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
@@ -587,6 +635,9 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Caller information is refused by `CallerInfoChanges`, also when an argument that spans lines, or one that has the whole `if` in a lambda, gets another text.
   An interceptor, which names a call by its position, is refused (`IfStatementWorkspaceTests.AnInterceptorIsRefusedBecauseItNamesItsCallByPosition`).
   Cases: `refuse/caller-argument-expression`, `basic/caller-argument-expression-allowed`.
+- Introduce Parameter: **Refused** for an expression that tells which function runs it, or that gets its name by caller information, and when the text of the expression is caller information itself.
+  The stack trace of an exception that the expression throws has one frame less, which is [not behavior](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#not-part-of-behavior).
+  Cases: `refuse/current-method`, `refuse/caller-name`, `refuse/text-of-the-expression`.
 
 ## Adversarial passes
 
