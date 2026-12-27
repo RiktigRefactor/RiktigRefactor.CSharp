@@ -1,4 +1,5 @@
-﻿using System.Xml.Linq;
+﻿using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.Analysis;
@@ -63,14 +64,27 @@ public static class ResourceNames
         }
 
         var elements = BuildFiles.Elements(projectPath);
-        var included = elements.Where(element => element.Name.LocalName == "EmbeddedResource").Attributes("Include").SelectMany(include => include.Value.Split(';'))
-            .Where(file => file.IndexOfAny(['$', '@', '%', '*', '?']) < 0)
-            .Select(file => Path.GetFullPath(Path.Combine(directory, file.Trim())));
-        var resx = Directory.EnumerateFiles(directory, "*.resx", SearchOption.AllDirectories)
+        var includes = elements.Where(element => element.Name.LocalName == "EmbeddedResource").Attributes("Include").SelectMany(include => include.Value.Split(';')).ToLookup(IsPattern);
+        var included = includes[false].Select(file => Path.GetFullPath(Path.Combine(directory, file.Trim())));
+        var patterns = includes[true].Select(MatchingFiles).ToList();
+        var found = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+            .Where(file => file.EndsWith(".resx", StringComparison.OrdinalIgnoreCase) || patterns.Exists(pattern => pattern.IsMatch(Path.GetRelativePath(directory, file).Replace('\\', '/'))))
             .Where(file => !Path.GetRelativePath(directory, file).Split('/', '\\').Any(part => part.Equals("bin", StringComparison.OrdinalIgnoreCase) || part.Equals("obj", StringComparison.OrdinalIgnoreCase)));
         var root = project.DefaultNamespace ?? Path.GetFileNameWithoutExtension(projectPath);
-        var conventional = resx.Concat(included).Select(file => root + "." + Path.GetRelativePath(directory, Path.ChangeExtension(file, Path.GetExtension(file).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? ".resources" : Path.GetExtension(file))).Replace('/', '.').Replace('\\', '.'));
+        var conventional = found.Concat(included).Select(file => root + "." + Path.GetRelativePath(directory, Path.ChangeExtension(file, Path.GetExtension(file).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? ".resources" : Path.GetExtension(file))).Replace('/', '.').Replace('\\', '.'));
         return conventional.Concat(elements.Where(element => element.Name.LocalName == "LogicalName").Select(element => element.Value.Trim()));
+    }
+
+    static bool IsPattern(string include) => include.IndexOfAny(['$', '@', '%', '*', '?']) >= 0;
+
+    /// <summary>A pattern with a property, or an item or metadata, whose value is not known here, may match any file that is not source.</summary>
+    static Regex MatchingFiles(string include)
+    {
+        var pattern = include.Trim().Replace('\\', '/');
+        var expression = pattern.IndexOfAny(['$', '@', '%']) >= 0
+            ? @"(?<!\.cs)$"
+            : $"^{Regex.Escape(pattern).Replace(@"\*\*/", "(.*/)?", StringComparison.Ordinal).Replace(@"\*", "[^/]*", StringComparison.Ordinal).Replace(@"\?", "[^/]", StringComparison.Ordinal)}$";
+        return new Regex(expression, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     }
 
     static bool NamesResource(Document document)
