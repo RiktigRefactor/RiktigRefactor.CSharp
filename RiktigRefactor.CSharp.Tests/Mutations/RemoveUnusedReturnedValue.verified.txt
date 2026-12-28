@@ -1,0 +1,1 @@
+﻿RemoveUnusedReturnedValue/ReturningFunction.cs Read: type is null || function.IsAsync || function.IsIterator
