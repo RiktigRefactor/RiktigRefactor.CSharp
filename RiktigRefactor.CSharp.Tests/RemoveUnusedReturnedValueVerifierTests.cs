@@ -19,7 +19,7 @@ public class RemoveUnusedReturnedValueVerifierTests
         }
         """;
 
-    /// <summary>The compiler needs a constructor of this attribute for a nullable type in a signature, and looks for it only when it writes the assembly.</summary>
+    /// <summary>The compiler needs a constructor that this attribute does not have, to write a nullable type in a signature into the assembly.</summary>
     const string UnusableNullableAttribute = "namespace System.Runtime.CompilerServices { class NullableAttribute : Attribute { } class NullableContextAttribute : Attribute { } }";
 
     static readonly (string Old, string New)[] SecondValueRemoved = [("(int, int)", "int"), ("(1, 2)", "1"), ("var (", "var "), (", second)", "")];
@@ -40,7 +40,7 @@ public class RemoveUnusedReturnedValueVerifierTests
         => AssertRefused(RefusalCodes.BindingWouldChange, "would choose a different constructor, operator, conversion", await FindProblemAsync([.. SecondValueRemoved, ("sum = 3", "sum = 3L")]));
 
     [Fact]
-    public async Task RefusesAnErrorThatTheCompilerFindsWhenItWritesTheAssembly()
+    public async Task RefusesWhatTheCompilerCannotWriteIntoTheAssembly()
         => AssertRefused(RefusalCodes.WouldIntroduceErrors, "CS0656", await FindProblemAsync([.. SecondValueRemoved, ("/* another method */", "\n#nullable enable\nstatic void Print(string? text) { }\n#nullable restore\n")]));
 
     static void AssertRefused(string code, string message, RefusalReason? reason)
