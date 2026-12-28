@@ -25,7 +25,7 @@ public partial class MutationTests(ITestOutputHelper output)
     static readonly string[] KindsOfTestsLeftOut = ["CommandTests", "CommitTests", "CoverageTests", "FuzzTests", "CorpusTests", "EveryPlaceTests", "MutationTests", "AdversarialPassTests", "NpmLauncherTests", "NpmNewerVersionTests", "HazardAnswersTests", "HelpOutputTests", "CodeExplanationsTests"];
 
     /// <summary>Tests of what several refactorings share, which their own test classes leave to these.</summary>
-    static readonly string[] TestsOfSeveralRefactorings = ["EditedFiles", "ConditionalSourceFiles", "SharedFile", "OtherConfigurations"];
+    static readonly string[] TestsOfSeveralRefactorings = ["EditedFiles", "ConditionalSourceFiles", "SharedFile", "OtherConfigurations", "InputErrors"];
 
     /// <summary>What the names of the test classes have for a directory whose name they do not have, or not all; the files of any other directory are tried on all tests.</summary>
     static readonly Dictionary<string, string[]> CasesOfSharedCode = new(StringComparer.Ordinal)
