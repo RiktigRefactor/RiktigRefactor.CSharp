@@ -380,4 +380,132 @@ public class RefusalIntroduceParameterCaseTests
             .ExpectRefusal(RefusalCodes.UnsupportedAttributeOrModifier)
             .NaiveShouldFail()
             .RunAsync();
+
+    // A keyword is no name.
+    [Fact]
+    [Spec("C# spec §6.4.4 Keywords")]
+    public Task NewNameIsKeyword()
+        => IntroduceParameterCase.InDirectory("refuse/new-name-is-keyword")
+            .Named("class")
+            .ExpectRefusal(RefusalCodes.InvalidIdentifier)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An operation with the parameter would choose its operator when it runs.
+    [Fact]
+    [Spec("C# spec §8.7 The dynamic type")]
+    public Task DynamicValue()
+        => IntroduceParameterCase.InDirectory("refuse/dynamic-value")
+            .ExpectRefusal(RefusalCodes.TargetTypedExpression)
+            .RunAsync();
+
+    // Another configuration has other code in the function.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task OtherConfiguration()
+        => IntroduceParameterCase.InDirectory("refuse/other-configuration")
+            .ExpectRefusal(RefusalCodes.PreprocessorRegion)
+            .RunAsync();
+
+    // The `params` parameter comes last, and an optional one after it is no C#.
+    [Fact]
+    [Spec("C# spec §15.6.2.4 Parameter arrays")]
+    public Task DefaultValueBeforeParams()
+        => IntroduceParameterCase.InDirectory("refuse/default-value-before-params")
+            .UsingADefaultValue()
+            .ExpectRefusal(RefusalCodes.UnsupportedFunction)
+            .RunAsync();
+
+    // What `default` means depends on where it is.
+    [Fact]
+    [Spec("C# spec §12.8.21 Default value expressions")]
+    public Task DefaultExpression()
+        => IntroduceParameterCase.InDirectory("refuse/default-expression")
+            .ExpectRefusal(RefusalCodes.TargetTypedExpression)
+            .RunAsync();
+
+    // With its sign, the number is an `int`, and without it, it is not.
+    [Fact]
+    [Spec("C# spec §6.4.5.3 Integer literals")]
+    public Task LowestNumberWithoutItsSign()
+        => IntroduceParameterCase.InDirectory("refuse/lowest-number-without-its-sign")
+            .ExpectRefusal(RefusalCodes.BindingWouldChange)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Only a constant is moved out of a body that is an expression.
+    [Fact]
+    [Spec("C# spec §15.6.11 Method body")]
+    public Task ExpressionBody()
+        => IntroduceParameterCase.InDirectory("refuse/expression-body")
+            .ExpectRefusal(RefusalCodes.UnsupportedBody)
+            .RunAsync();
+
+    // The arithmetic would no longer be `unchecked` where the project checks it.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task InsideCheckedExpression()
+        => IntroduceParameterCase.InDirectory("refuse/inside-checked-expression")
+            .ExpectRefusal(RefusalCodes.ArithmeticContext)
+            .RunAsync();
+
+    // An array is not among what is known to do the same at the calls.
+    [Fact]
+    [Spec("C# spec §12.8.17.4 Array creation expressions")]
+    public Task Array()
+        => IntroduceParameterCase.InDirectory("refuse/array")
+            .ExpectRefusal(RefusalCodes.UnsupportedConstruct)
+            .RunAsync();
+
+    // Only the name of a member is no expression that the compiler evaluates.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    public Task NameOfMemberAlone()
+        => IntroduceParameterCase.InDirectory("refuse/name-of-member-alone")
+            .ExpectRefusal(RefusalCodes.UnsupportedConstruct)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler leaves out the call with its argument, and the caller would evaluate it.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ArgumentOfACallThatIsLeftOut()
+        => IntroduceParameterCase.InDirectory("refuse/argument-of-a-call-that-is-left-out")
+            .ExpectRefusal(RefusalCodes.ConditionalCall)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // With the new parameter, the method has the signature of a member of the interface, whose own body would no longer run.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task BecomesImplementationOfInterface()
+        => IntroduceParameterCase.InDirectory("refuse/becomes-implementation-of-interface")
+            .ExpectRefusal(RefusalCodes.BindingWouldChange)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A tool wrote the caller, and would write it again.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task GeneratedCaller()
+        => IntroduceParameterCase.InDirectory("refuse/generated-caller")
+            .ExpectRefusal(RefusalCodes.GeneratedCode)
+            .RunAsync();
+
+    // Compiled `async` methods call `Create` on the builder, which the compiler checks only when it writes the assembly.
+    [Fact]
+    [Spec("C# feature: async method builders")]
+    public Task AsyncMethodBuilder()
+        => IntroduceParameterCase.InDirectory("refuse/async-method-builder")
+            .ExpectRefusal(RefusalCodes.WouldIntroduceErrors)
+            .RunAsync();
+
+    // Another project can have other options, such as whether arithmetic is checked.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task CallInAnotherProject()
+        => IntroduceParameterCase.InDirectory("refuse/call-in-another-project")
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Shop"] = [], ["App"] = ["Shop"] })
+            .ExpectRefusal(RefusalCodes.UnsupportedConstruct)
+            .RunAsync();
 }
