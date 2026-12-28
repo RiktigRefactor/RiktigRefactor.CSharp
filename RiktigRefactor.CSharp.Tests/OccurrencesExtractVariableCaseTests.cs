@@ -357,4 +357,39 @@ public class OccurrencesExtractVariableCaseTests
             .AllowingFewerEvaluations()
             .ExpectRefusalAt("variable-may-change", "Program.cs:9")
             .RunAsync();
+
+    // An occurrence can be replaced only once.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task AdditionalOccurrenceTwice()
+        => ExtractVariableCase.InDirectory("refuse/additional-occurrence-twice")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // Nothing in a query is replaced, as its provider may see the code.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task OccurrenceInQuery()
+        => ExtractVariableCase.InDirectory("refuse/occurrence-in-query")
+            .ReplacingAll()
+            .ExpectRefusalAt("occurrence-not-supported", "Program.cs:10")
+            .RunAsync();
+
+    // The sum fails in the `checked` block, and wraps around outside.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task OccurrenceWithCheckedArithmetic()
+        => ExtractVariableCase.InDirectory("refuse/occurrence-with-checked-arithmetic")
+            .ReplacingAll()
+            .ExpectRefusalAt("occurrence-not-supported", "Program.cs:14")
+            .RunAsync();
+
+    // There is no line for the variable, so no occurrence is replaced.
+    [Fact]
+    [Spec("C# spec §13.6.2 Local variable declarations")]
+    public Task EveryOccurrenceInStatementsOnOneLine()
+        => ExtractVariableCase.InDirectory("refuse/every-occurrence-in-statements-on-one-line")
+            .ReplacingAll()
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
 }
