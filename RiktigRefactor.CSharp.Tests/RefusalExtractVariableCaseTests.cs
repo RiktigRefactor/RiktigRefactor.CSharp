@@ -811,4 +811,13 @@ public class RefusalExtractVariableCaseTests
             .Named("value")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // Only the name of a member is no expression that the compiler evaluates.
+    [Fact]
+    [Spec("C# spec §12.8.7 Member access")]
+    public Task NameOfMemberAlone()
+        => ExtractVariableCase.InDirectory("refuse/name-of-member-alone")
+            .ExpectRefusal("evaluation-order")
+            .NaiveShouldFail()
+            .RunAsync();
 }
