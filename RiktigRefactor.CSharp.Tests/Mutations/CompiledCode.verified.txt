@@ -1,0 +1,1 @@
+﻿CompiledCode/EmittedAssembly.cs WithoutWarningsAsErrors: !hasWarningsAsErrors
