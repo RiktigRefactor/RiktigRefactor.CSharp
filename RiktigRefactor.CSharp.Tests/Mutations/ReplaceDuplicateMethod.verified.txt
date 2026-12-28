@@ -9,5 +9,5 @@ ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindContainerProblem: ne
 ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs PlanReferencesAsync: this._checkPreconditions
 ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs FindReferenceProblem: !IsSameContainingType && !isReduced && QualifierOf(name) is { } qualifier && model.GetSymbolInfo(qualifier, th...
 ReplaceDuplicateMethod/ReplaceDuplicateMethodPlanner.cs PlanImportsAsync: this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root)
-ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceAsync: result.Status == RefactoringStatus.Success
-ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceAsync: !widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason]
+ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceInOneCopyAsync: result.Status == RefactoringStatus.Success
+ReplaceDuplicateMethod/ReplaceDuplicateMethodRefactoring.cs ReplaceInOneCopyAsync: !widenAccessibility && result.Reasons is [{ Code: RefusalCodes.Inaccessible } reason]
