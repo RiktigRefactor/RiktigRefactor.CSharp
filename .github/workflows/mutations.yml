@@ -3,6 +3,8 @@ name: Mutations
 # Takes each reason to refuse out of the library in turn, and checks that a test notices; see MutationTests.
 
 on:
+  schedule:
+    - cron: '47 7 * * 0'
   workflow_dispatch:
 
 permissions:
