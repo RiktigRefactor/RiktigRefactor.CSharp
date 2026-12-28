@@ -172,4 +172,45 @@ public class RefusalRemoveUnusedReturnedValueCaseTests
         => RemoveUnusedReturnedValueCase.InDirectory("refuse/other-configuration")
             .ExpectRefusal(RefusalCodes.PreprocessorRegion)
             .RunAsync();
+
+    // The directive is in code that would go away.
+    [Fact]
+    [Spec("C# spec §6.5.9 Pragma directives")]
+    public Task DirectiveBetweenTargets()
+        => RemoveUnusedReturnedValueCase.InDirectory("refuse/directive-between-targets")
+            .ExpectRefusal(RefusalCodes.PreprocessorRegion)
+            .RunAsync();
+
+    // The function has no `return` with a tuple.
+    [Fact]
+    [Spec("C# spec §15.6.11 Method body")]
+    public Task NoBlockBody()
+        => RemoveUnusedReturnedValueCase.InDirectory("refuse/no-block-body")
+            .ExpectRefusal(RefusalCodes.UnsupportedBody)
+            .RunAsync();
+
+    // No variable of the caller holds the object, but the returned tuple does.
+    [Fact]
+    [Spec("C# spec §7.9 Automatic memory management")]
+    public Task DiscardedObjectThatMayDoSomethingWhenFreed()
+        => RemoveUnusedReturnedValueCase.InDirectory("refuse/discarded-object-that-may-do-something-when-freed")
+            .ExpectRefusal(RefusalCodes.ValueEndMayMatter)
+            .RunAsync();
+
+    // With one value less, the method has the signature of a member of the interface, whose own body would no longer run.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task BecomesImplementationOfInterface()
+        => RemoveUnusedReturnedValueCase.InDirectory("refuse/becomes-implementation-of-interface")
+            .ExpectRefusal(RefusalCodes.BindingWouldChange)
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A tool wrote the caller, and would write it again.
+    [Fact]
+    [Spec("C# spec §12.7 Deconstruction")]
+    public Task GeneratedCaller()
+        => RemoveUnusedReturnedValueCase.InDirectory("refuse/generated-caller")
+            .ExpectRefusal(RefusalCodes.GeneratedCode)
+            .RunAsync();
 }

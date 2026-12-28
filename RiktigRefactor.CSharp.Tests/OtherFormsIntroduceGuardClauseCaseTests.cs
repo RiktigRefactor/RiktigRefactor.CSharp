@@ -223,4 +223,29 @@ public class OtherFormsIntroduceGuardClauseCaseTests
         => IntroduceGuardClauseCase.InDirectory("refuse/goto-in-other-configuration")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // The condition is converted to `bool`, but a `!` in front of it would call the operator of its own type.
+    [Fact]
+    [Spec("C# spec §12.27 Boolean expressions")]
+    public Task ElseLeavesAfterConditionConvertedToBool()
+        => IntroduceGuardClauseCase.InDirectory("refuse/else-leaves-after-condition-converted-to-bool")
+            .ExpectRefusal("unsupported-condition")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // There is nothing in the `else` to un-nest.
+    [Fact]
+    [Spec("C# spec §13.3 Blocks")]
+    public Task EmptyElse()
+        => IntroduceGuardClauseCase.InDirectory("refuse/empty-else")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
+
+    // Other code is before the `if` on its line.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task IfWithElseSharesLine()
+        => IntroduceGuardClauseCase.InDirectory("refuse/if-with-else-shares-line")
+            .ExpectRefusal("unsupported-layout")
+            .RunAsync();
 }

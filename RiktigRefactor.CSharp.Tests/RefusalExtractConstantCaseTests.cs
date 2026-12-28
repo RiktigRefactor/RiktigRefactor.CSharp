@@ -181,4 +181,13 @@ public class RefusalExtractConstantCaseTests
         => ExtractConstantCase.InDirectory("refuse/same-occurrence-twice", "Step")
             .ExpectRefusal("invalid-selection")
             .RunAsync();
+
+    // A method gives the string to reflection, which would find the new constant.
+    [Fact]
+    [Spec("C# spec §15.4 Constants")]
+    public Task StringPassedOnToReflection()
+        => ExtractConstantCase.InDirectory("refuse/string-passed-on-to-reflection", "Factor")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
 }

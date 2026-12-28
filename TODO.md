@@ -30,10 +30,6 @@
   - what checks the result: `OperationVerifier` in Rename and Reorder Parameters, `FindCallProblem` and `FindOtherReferenceAsync` of `MethodVerifier`, and the new compile errors in `ExtractionSteps`;
   - the checks of names of Replace Duplicate Method with Call;
   - in Move Static Member, the check of preprocessor directives in the declaration, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, has a `Directory.Build.rsp`, or gets a file outside its directory or next to a `.resx`.
-
-  Record `Analysis` again with the *Mutations* workflow, as its files changed after it was recorded: there `BatchTests.NamesCanBeSwapped` fails before anything is taken out, though it passes in the build.
-
-  `CompiledCode` has no list yet: its run in the *Mutations* workflow has not finished, first because it used up the memory of the machine, which `MutationTests` now limits.
 - A new type can be found by its full name in a string that is kept first, such as `"App.OrderArguments"` in an array: Extract Object from Arguments and Move Static Member with `--create-target` compare only the simple name, or none.
 - Rename needs a new [adversarial pass](docs/adversarial-pass.md) to keep its ✅, because it now refuses full names in any string (`FullNamesInTexts`); Move Static Member shares that check for members.
 - Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
@@ -96,4 +92,7 @@
   Load a solution with the MSBuild of the repo's SDK, which `MSBuildLocator` finds; test first that this works in a single file, and fall back to `dotnet msbuild` for sources, references and defines if not.
 - Decide whether the other refactorings should accept an attribute that the workspace declares, as Extract Method does.
   Make Method Static, Convert Static Method to Instance Method, Reorder Parameters, Extract Object from Arguments, Replace Parameter with Value and Replace Duplicate Method with Call refuse one on the method or a parameter, though they accept one of a library with `framework-may-use`; Move Static Member refuses one that is given the member's `nameof`.
+- Split Variable accepts a change that reflection can see: with `Item3 = 2; var pair = (Item3, "two"); var read = () => pair;`, the tuple element gets the name of the new variable, because `Item3` could not name it before.
+  `KeepsName` looks only for the old name, and `OperationDescriber` leaves out the names of tuple elements.
+- Renames in batch mode that also add code, such as `this.`, still get their edits from Roslyn's tree differ, which can join two edits at random, so that the batch is refused.
 - Refuse cleanly when the repo uses a language version the bundled analyzer cannot parse.

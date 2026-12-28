@@ -80,10 +80,10 @@ public record ExtractVariableCase(string CaseDirectory, string NewName = "extrac
             Assert.True(Suggestion.Length > 0 || result.Reasons.All(reason => reason.Suggestion is null));
         }
 
+        Assert.Equal(ReplacedOccurrences, result!.ReplacedOccurrences);
         if (RefusalCode is null)
         {
-            Assert.Equal(SimilarPlaces, result!.Warnings.Where(warning => warning.Code == WarningCodes.SimilarExpressionLeft).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}"));
-            Assert.Equal(ReplacedOccurrences, result!.ReplacedOccurrences);
+            Assert.Equal(SimilarPlaces, result.Warnings.Where(warning => warning.Code == WarningCodes.SimilarExpressionLeft).Select(warning => $"{warning.Location!.File}:{warning.Location.Start.Line}"));
             Assert.Equal(Occurrences.AllowFewerEvaluations, result.Warnings.Any(warning => warning.Code == WarningCodes.FewerEvaluations));
         }
     }

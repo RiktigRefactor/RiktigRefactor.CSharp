@@ -193,4 +193,106 @@ public class StatementsInlineFunctionCaseTests
     public Task NamedTupleArgumentUsedAsItIs()
         => InlineFunctionCase.InDirectory("success/named-tuple-argument-used-as-it-is")
             .RunAsync();
+
+    // Another configuration has another statement in the method.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task MethodInOtherConfiguration()
+        => InlineFunctionCase.InDirectory("refuse/method-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The copy of the body would hold the call again.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task CallInTheMethodItself()
+        => InlineFunctionCase.InDirectory("refuse/call-in-the-method-itself")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // Only the file of the method defines the symbol that the call of `Record` depends on.
+    [Fact]
+    [Spec("C# spec §23.5.3.2 Conditional methods")]
+    public Task ConditionalCallWithSymbolOfOneFile()
+        => InlineFunctionCase.InDirectory("refuse/conditional-call-with-symbol-of-one-file")
+            .ExpectRefusal("conditional-call")
+            .RunAsync();
+
+    // Each call has a variable of its own for the lambda, and the jump back would use one for all.
+    [Fact]
+    [Spec("C# spec §12.21.6.3 Instantiation of local variables")]
+    public Task LambdaAndGoto()
+        => InlineFunctionCase.InDirectory("refuse/lambda-and-goto")
+            .ExpectRefusal("captured-variable")
+            .RunAsync();
+
+    // Both branches return, so there is no expression at the end.
+    [Fact]
+    [Spec("C# spec §13.10.5 The return statement")]
+    public Task NoReturnAtTheEnd()
+        => InlineFunctionCase.InDirectory("refuse/no-return-at-the-end")
+            .ExpectRefusal("unsupported-body")
+            .RunAsync();
+
+    // What a dynamic operation can use depends on the type that it is in.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task DynamicOperationInBody()
+        => InlineFunctionCase.InDirectory("refuse/dynamic-operation-in-body")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // Only a static method is inlined.
+    [Fact]
+    [Spec("C# spec §12.8.10 Invocation expressions")]
+    public Task InlineAllOfInstanceMethod()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-of-instance-method")
+            .InliningAll()
+            .ExpectRefusal("not-static-method")
+            .RunAsync();
+
+    // Without the method, the default one of the interface would run.
+    [Fact]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task InlineAllOfInterfaceMember()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-of-interface-member")
+            .InliningAll()
+            .ExpectRefusal("dynamic-dispatch")
+            .RunAsync();
+
+    // Reflection needs the method.
+    [Fact]
+    [Spec(".NET API System.Type.GetMethod")]
+    public Task InlineAllWithNameInReflection()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-with-name-in-reflection")
+            .InliningAll()
+            .ExpectRefusal("string-names-symbol")
+            .RunAsync();
+
+    // One of the calls can't be inlined, so the method stays, and all calls.
+    [Fact]
+    [Spec("C# spec §13.9.2 The while statement")]
+    public Task InlineAllWithCallInLoopCondition()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-with-call-in-loop-condition")
+            .InliningAll()
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // The start of the region would go with the method, and its end would stay.
+    [Fact]
+    [Spec("C# spec §6.5.7 Region directives")]
+    public Task InlineAllNextToDirective()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-next-to-directive")
+            .InliningAll()
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The program starts at the method.
+    [Fact]
+    [Spec("C# spec §7.1 Application startup")]
+    public Task InlineAllOfMain()
+        => InlineFunctionCase.InDirectory("refuse/inline-all-of-main")
+            .InliningAll()
+            .ExpectRefusal("would-introduce-errors")
+            .RunAsync();
 }

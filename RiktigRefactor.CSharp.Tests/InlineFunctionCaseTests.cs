@@ -226,6 +226,7 @@ public class InlineFunctionCaseTests
     public Task NameCollision()
         => InlineFunctionCase.InDirectory("refuse/name-collision")
             .ExpectRefusal("name-collision")
+            .ExpectSuggestion("--new-local-name")
             .RunAsync();
 
     // Margin names the callee's constant, but at the call it would name the caller's own constant.
@@ -386,5 +387,38 @@ public class InlineFunctionCaseTests
         => InlineFunctionCase.InDirectory("refuse/evaluation-order-initializer-that-waits")
             .ExpectRefusal("evaluation-order")
             .NaiveShouldFail()
+            .RunAsync();
+
+    // The new name of the parameter is no name.
+    [Fact]
+    [Spec("C# spec §6.4.4 Keywords")]
+    public Task NewNameIsKeyword()
+        => InlineFunctionCase.InDirectory("refuse/new-name-is-keyword")
+            .WithNewName("size", "class")
+            .ExpectRefusal("invalid-identifier")
+            .RunAsync();
+
+    // Another configuration has other code after the call.
+    [Fact]
+    [Spec("C# spec §6.5.6 Conditional compilation directives")]
+    public Task CallerInOtherConfiguration()
+        => InlineFunctionCase.InDirectory("refuse/caller-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // With DEBUG, `Numbers.Big` returns an int, which `Wide` converts to long; the directive is in a file that has neither the call nor the method.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task TypeInOtherConfigurationOfAnotherFile()
+        => InlineFunctionCase.InDirectory("refuse/type-in-other-configuration-of-another-file")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // The query is refused as a whole, whatever else is around the call.
+    [Fact]
+    [Spec("C# spec §12.23 Query expressions")]
+    public Task CallAfterAndInQuery()
+        => InlineFunctionCase.InDirectory("refuse/call-after-and-in-query")
+            .ExpectRefusal("expression-tree-or-query")
             .RunAsync();
 }

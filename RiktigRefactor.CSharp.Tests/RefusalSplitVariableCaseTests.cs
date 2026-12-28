@@ -291,4 +291,46 @@ public class RefusalSplitVariableCaseTests
         => SplitVariableCase.InDirectory("refuse/code-of-other-configuration")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // A keyword is no name.
+    [Fact]
+    [Spec("C# spec §6.4.4 Keywords")]
+    public Task NewNameIsKeyword()
+        => SplitVariableCase.InDirectory("refuse/new-name-is-keyword", "class")
+            .ExpectRefusal("invalid-identifier")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The new variable ends with the block.
+    [Fact]
+    [Spec("C# spec §7.7 Scopes")]
+    public Task ReadAfterTheBlock()
+        => SplitVariableCase.InDirectory("refuse/read-after-the-block")
+            .ExpectRefusal("value-may-reach-other-uses")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // In another configuration, a comment hides the start of the method, and the assignment is the body of a loop.
+    [Fact]
+    [Spec("C# spec §6.5.5 Conditional compilation directives")]
+    public Task LoopBodyInOtherConfiguration()
+        => SplitVariableCase.InDirectory("refuse/loop-body-in-other-configuration")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
+
+    // An interceptor names the call it replaces by its position, which the edit changes.
+    [Fact]
+    [Spec("C# feature: interceptors")]
+    public Task Interceptor()
+        => SplitVariableCase.InDirectory("refuse/interceptor")
+            .ExpectRefusal("unsupported-construct")
+            .RunAsync();
+
+    // `Item3` can't name an element, and the new name can, so the compiler converts a tuple of another type.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task TupleElementGetsNameFromNewVariable()
+        => SplitVariableCase.InDirectory("refuse/tuple-element-gets-name-from-new-variable")
+            .ExpectRefusal("binding-would-change")
+            .RunAsync();
 }

@@ -1,4 +1,5 @@
 ﻿using RiktigRefactor.CSharp.InlineFunction;
+using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
@@ -12,6 +13,8 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 public record InlineFunctionCase(string CaseDirectory, string? RefusalCode = null, bool NaiveMustFail = false, IReadOnlyDictionary<string, IReadOnlyList<string>>? Projects = null, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null, bool InlineAll = false)
 {
     IReadOnlyDictionary<string, string> NewNames { get; init; } = new Dictionary<string, string>();
+
+    string? Suggestion { get; init; }
 
     public static InlineFunctionCase InDirectory(string caseDirectory) => new(caseDirectory);
 
@@ -28,15 +31,25 @@ public record InlineFunctionCase(string CaseDirectory, string? RefusalCode = nul
 
     public InlineFunctionCase ExpectRefusal(string code) => this with { RefusalCode = code };
 
+    public InlineFunctionCase ExpectSuggestion(string part) => this with { Suggestion = part };
+
     public InlineFunctionCase NaiveShouldFail() => this with { NaiveMustFail = true };
 
-    public Task RunAsync()
-        => CaseRunner.RunAsync(
+    public async Task RunAsync()
+    {
+        RefactoringResult? result = null;
+        await CaseRunner.RunAsync(
             "InlineFunction/" + CaseDirectory,
             Projects,
             RefusalCode,
             NaiveMustFail,
-            (solution, documentId, selection) => InlineFunctionRefactoring.InlineAsync(solution, documentId, selection.Start, InlineAll, NewNames, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
+            async (solution, documentId, selection) => result = await InlineFunctionRefactoring.InlineAsync(solution, documentId, selection.Start, InlineAll, NewNames, experimental: true, AllowCallerInfoChanges, TestContext.Current.CancellationToken),
             (solution, documentId, selection) => NaiveInlineFunction.InlineAsync(solution, documentId, selection.Start),
             CallerInfoWarnings ?? []);
+
+        if (Suggestion is not null)
+        {
+            Assert.All(result!.Reasons, reason => Assert.Contains(Suggestion, reason.Suggestion ?? string.Empty));
+        }
+    }
 }
