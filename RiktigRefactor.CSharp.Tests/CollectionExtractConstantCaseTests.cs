@@ -163,4 +163,20 @@ public class CollectionExtractConstantCaseTests
         => ExtractConstantCase.InDirectory("refuse/collection-in-expression-tree", "Names")
             .ExpectRefusal("mutable-literal-may-escape")
             .RunAsync();
+
+    // The element is added by a call that is bound at run time, and is another one each time.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task SetWithDynamicElement()
+        => ExtractConstantCase.InDirectory("refuse/set-with-dynamic-element", "Numbers")
+            .ExpectRefusal("invalid-selection")
+            .RunAsync();
+
+    // In another configuration, the type has a static initializer that writes to the console, which reading the field would run.
+    [Fact]
+    [Spec("C# spec §15.5.6.2 Static field initialization")]
+    public Task CollectionInTypeWithInitializerOfOtherConfiguration()
+        => ExtractConstantCase.InDirectory("refuse/collection-in-type-with-initializer-of-other-configuration", "Numbers")
+            .ExpectRefusal("preprocessor-region")
+            .RunAsync();
 }
