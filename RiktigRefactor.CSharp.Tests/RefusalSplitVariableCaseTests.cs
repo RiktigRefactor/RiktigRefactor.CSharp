@@ -296,7 +296,7 @@ public class RefusalSplitVariableCaseTests
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task NewNameIsKeyword()
-        => SplitVariableCase.WithNewName("refuse/new-name-is-keyword", "class")
+        => SplitVariableCase.InDirectory("refuse/new-name-is-keyword", "class")
             .ExpectRefusal("invalid-identifier")
             .NaiveShouldFail()
             .RunAsync();
