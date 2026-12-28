@@ -11,6 +11,8 @@ public static class Edits
     /// Computes the edits that turn <paramref name="oldSolution"/> into <paramref name="newSolution"/>.
     /// Roslyn's text differ may split a renamed identifier (<c>Double</c> to <c>Twice</c> becomes <c>Doubl</c> to <c>Twic</c>),
     /// so each edit is widened to cover whole tokens.
+    /// It is only asked where more than the text of tokens changes, because its answer depends on which nodes the two trees share, and so on what else the process has parsed:
+    /// it can join two renamed identifiers and the code between them into one edit, or delete a statement and insert it again.
     /// A file linked into several projects appears once per project; its identical edits are reported once.
     /// </summary>
     public static async Task<IReadOnlyList<FileEdit>> ComputeAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
@@ -24,9 +26,11 @@ public static class Edits
                 var newDocument = newSolution.GetDocument(documentId)!;
                 var oldText = await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
                 var oldRoot = await oldDocument.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
-                var changes = await newDocument.GetTextChangesAsync(oldDocument, cancellationToken).ConfigureAwait(false);
+                var newRoot = await newDocument.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
+                var changes = FindChangedTokens(oldRoot!, newRoot!)
+                    ?? WidenToTokens(oldText, oldRoot!, await newDocument.GetTextChangesAsync(oldDocument, cancellationToken).ConfigureAwait(false));
                 var path = oldDocument.FilePath ?? oldDocument.Name;
-                foreach (var (span, newText) in WidenToTokens(oldText, oldRoot!, changes))
+                foreach (var (span, newText) in changes)
                 {
                     edits.Add(new FileEdit(path, Ranges.ToPosition(oldText, span.Start), Ranges.ToPosition(oldText, span.End), newText));
                 }
@@ -34,6 +38,25 @@ public static class Edits
         }
 
         return [.. edits.Distinct()];
+    }
+
+    /// <returns>An edit for each token with another text, or null if there are other changes.</returns>
+    static List<(TextSpan Span, string NewText)>? FindChangedTokens(SyntaxNode oldRoot, SyntaxNode newRoot)
+    {
+        var oldTokens = oldRoot.DescendantTokens(descendIntoTrivia: true).ToList();
+        var newTokens = newRoot.DescendantTokens(descendIntoTrivia: true).ToList();
+        return TextsBetween(oldRoot, oldTokens).SequenceEqual(TextsBetween(newRoot, newTokens), StringComparer.Ordinal)
+            ? [.. oldTokens.Zip(newTokens).Where(pair => pair.First.Text != pair.Second.Text).Select(pair => (pair.First.Span, pair.Second.Text))]
+            : null;
+    }
+
+    /// <summary>The text before, between and after the tokens, so there is one more than there are tokens.</summary>
+    static IEnumerable<string> TextsBetween(SyntaxNode root, List<SyntaxToken> tokens)
+    {
+        var text = root.ToFullString();
+        var starts = tokens.Select(token => token.Span.End).Prepend(0);
+        var ends = tokens.Select(token => token.SpanStart).Append(text.Length);
+        return starts.Zip(ends, (start, end) => text[start..end]);
     }
 
     static List<(TextSpan Span, string NewText)> WidenToTokens(SourceText oldText, SyntaxNode oldRoot, IEnumerable<TextChange> changes)
