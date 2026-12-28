@@ -611,4 +611,30 @@ public class RefusalInlineVariableCaseTests
         => InlineVariableCase.InDirectory("refuse/argument-on-another-platform")
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
+
+    // Nothing in the target of an assignment is inlined, also when it is only read.
+    [Fact]
+    [Spec("C# spec §12.21.2 Simple assignment")]
+    public Task IndexOfAssignedElement()
+        => InlineVariableCase.InDirectory("refuse/index-of-assigned-element")
+            .ExpectRefusal("not-assigned-once")
+            .RunAsync();
+
+    // The clauses would run the call for each number.
+    [Fact]
+    [Spec("C# spec §12.20 Query expressions")]
+    public Task CallUsedTwiceInQuery()
+        => InlineVariableCase.InDirectory("refuse/call-used-twice-in-query")
+            .ExpectRefusal("expression-tree-or-query")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The statement in between, and the other call in the statement of the use, would run before the call.
+    [Fact]
+    [Spec("C# spec §13.1 Statements")]
+    public Task CallUsedAfterAnotherInLaterStatement()
+        => InlineVariableCase.InDirectory("refuse/call-used-after-another-in-later-statement")
+            .ExpectRefusal("value-not-stable")
+            .NaiveShouldFail()
+            .RunAsync();
 }
