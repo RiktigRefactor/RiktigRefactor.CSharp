@@ -191,10 +191,12 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
             }
         }
 
+        string? whyNotInTwoSteps = null;
         if (left.Count > 1)
         {
             var ring = applied.Copy();
-            if (await TryApplyInTwoStepsAsync(ring, left).ConfigureAwait(false))
+            whyNotInTwoSteps = await TryApplyInTwoStepsAsync(ring, left).ConfigureAwait(false);
+            if (whyNotInTwoSteps is null)
             {
                 applied.TakeOver(ring);
                 left = [];
@@ -203,26 +205,32 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
 
         foreach (var index in left)
         {
-            this._refused[index] = (this._alone[index].Result, []);
+            this._refused[index] = (WithReason(this._alone[index].Result, whyNotInTwoSteps), []);
         }
     }
 
-    async Task<bool> TryApplyInTwoStepsAsync(Applied applied, IReadOnlyList<int> indexes)
+    static RefactoringResult WithReason(RefactoringResult refusal, string? whyNotInTwoSteps)
+        => whyNotInTwoSteps is null
+            ? refusal
+            : refusal with { Reasons = [refusal.Reasons[0] with { Message = $"{refusal.Reasons[0].Message} {whyNotInTwoSteps}" }, .. refusal.Reasons.Skip(1)] };
+
+    /// <returns>Why they can't be applied, or null when they are.</returns>
+    async Task<string?> TryApplyInTwoStepsAsync(Applied applied, IReadOnlyList<int> indexes)
     {
         foreach (var index in indexes)
         {
-            if (await TryApplyAsync(applied, index, Temporary(index)).ConfigureAwait(false) is not null)
+            if (await TryApplyAsync(applied, index, Temporary(index)).ConfigureAwait(false) is { } failure)
             {
-                return false;
+                return WhyNotInTwoSteps(index, Temporary(index), failure);
             }
         }
 
         foreach (var index in indexes)
         {
             var first = applied.Results[index];
-            if (await TryApplyAsync(applied, index).ConfigureAwait(false) is not null)
+            if (await TryApplyAsync(applied, index).ConfigureAwait(false) is { } failure)
             {
-                return false;
+                return WhyNotInTwoSteps(index, NewNameOf(index), failure);
             }
 
             var warnings = first.Warnings.Select(warning => warning with { Message = warning.Message.Replace(Temporary(index), NewNameOf(index), StringComparison.Ordinal) })
@@ -230,7 +238,13 @@ public class BatchRun(Solution original, IReadOnlyList<BatchAction> actions, Can
             applied.Results[index] = applied.Results[index] with { Warnings = [.. warnings.Distinct()] };
         }
 
-        return true;
+        return null;
+    }
+
+    string WhyNotInTwoSteps(int index, string newName, Failure failure)
+    {
+        var why = failure.IsOverlap ? $"it edits text that line {string.Join(", ", failure.Owners.Order().Select(owner => actions[owner].Line))} also edits." : failure.Message;
+        return $"By way of temporary names, renaming line {actions[index].Line} to `{newName}` fails: {why}";
     }
 
     static string Temporary(int index) => $"riktigTemporary{index}";

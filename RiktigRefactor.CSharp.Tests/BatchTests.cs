@@ -55,6 +55,31 @@ public class BatchTests
     }
 
     [Fact]
+    public async Task ASwapThatIsRefusedSaysWhyTemporaryNamesDoNotHelp()
+    {
+        const string TemporaryNameIsTaken = """
+            class Program
+            {
+                static void Main()
+                {
+                    var sum = 1;
+                    var tax = 2;
+                    var riktigTemporary0 = 3;
+                    System.Console.Write(sum + tax + riktigTemporary0);
+                }
+            }
+
+            """;
+
+        var results = await RunAsync(TemporaryNameIsTaken, Rename("var (sum) =", "tax"), Rename("var (tax) =", "sum"));
+
+        Assert.All(results, result => Assert.Contains(
+            "By way of temporary names, renaming line 1 to `riktigTemporary0` fails: Renaming `sum` to `riktigTemporary0` would introduce compile errors (CS0128)",
+            Assert.Single(result.Result.Reasons).Message,
+            StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task NamesCanGoRound()
     {
         var after = await ApplyAsync(Source, Rename("var (sum) =", "tax"), Rename("var (tax) =", "price"), Rename("int (price),", "sum"));
