@@ -141,4 +141,12 @@ public class RefusalIntroduceEmptyConditionalCaseTests
         => IntroduceEmptyConditionalCase.InDirectory("refuse/shares-its-line", "isNew")
             .ExpectRefusal(RefusalCodes.UnsupportedLayout)
             .RunAsync();
+
+    // An interceptor names the call it replaces by its position, which the edit changes.
+    [Fact]
+    [Spec("C# feature: interceptors")]
+    public Task Interceptor()
+        => IntroduceEmptyConditionalCase.InDirectory("refuse/interceptor", "isNew")
+            .ExpectRefusal(RefusalCodes.UnsupportedConstruct)
+            .RunAsync();
 }
