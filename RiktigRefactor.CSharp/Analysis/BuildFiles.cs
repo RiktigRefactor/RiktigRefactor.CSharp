@@ -31,6 +31,14 @@ public static class BuildFiles
         "_BlazorWebAssemblyPropsFile", "_BlazorWebAssemblyTargetsFile", "_BlazorWebAssemblyVersionedTargetsFile", "_WebAssemblyPropsFile", "_WebAssemblyTargetsFile",
     ];
 
+    /// <summary>Properties that the SDK puts into the path of an `Import`, as a directory or the name of a file, unless it always sets them itself.</summary>
+    static readonly string[] PartsOfImportedPaths =
+    [
+        "MSBuildExtensionsPath", "MSBuildExtensionsPath32", "MSBuildUserExtensionsPath", "RoslynTargetsPath",
+        "_DirectoryBuildPropsFile", "_DirectoryBuildPropsBasePath", "_DirectoryBuildTargetsFile", "_DirectoryBuildTargetsBasePath", "_DirectoryPackagesPropsFile", "_DirectoryPackagesPropsBasePath",
+        "_PublishProfilesDir", "_PublishTargetsDir", "_TransformTargetsDir", "_CopyTargetsDir", "_ComputeTargetsDir", "_DotNetCLIToolTargetsDir",
+    ];
+
     /// <summary>Properties that say which publish profile the SDK imports, in `Microsoft.NET.Sdk.ImportPublishProfile.targets`, in every build and not only to publish.</summary>
     static readonly string[] PropertiesOfPublishProfile = ["PublishProfile", "PublishProfileName", "PublishProfileFullPath", "WebPublishProfileFile", "AppDesignerFolder", "_PublishProfileRootFolder"];
 
@@ -82,8 +90,8 @@ public static class BuildFiles
     /// <summary>Whether the element is one of these properties, items, tasks or metadata, in whose names MSBuild ignores case. It doesn't in those of its own elements, such as `ItemGroup`.</summary>
     public static bool IsNamed(XElement element, params string[] names) => names.Contains(element.Name.LocalName, StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Whether the element is a property that names files for the SDK to import.</summary>
-    public static bool IsImportingProperty(XElement element) => IsNamed(element, ImportedProperties);
+    /// <summary>Whether the element is a property that names files for the SDK to import, or a part of their path.</summary>
+    public static bool IsImportingProperty(XElement element) => IsNamed(element, ImportedProperties) || IsNamed(element, PartsOfImportedPaths);
 
     public static bool IsAboutPublishProfile(XElement element) => IsNamed(element, PropertiesOfPublishProfile);
 
@@ -135,6 +143,11 @@ public static class BuildFiles
 
         foreach (var import in root.Descendants().ToList())
         {
+            if (ReplacesFilesOfSdk(import))
+            {
+                import.AddAnnotation(new UnknownFiles());
+            }
+
             if (ImportedFiles(import) is not { } imported)
             {
                 continue;
@@ -153,11 +166,16 @@ public static class BuildFiles
         return root;
     }
 
+    /// <summary>Whether the SDK may import other files than its own, because the property gives them another place than one of the SDK or of a package.</summary>
+    static bool ReplacesFilesOfSdk(XElement element)
+        => element.Parent?.Name.LocalName == "PropertyGroup" && IsNamed(element, PartsOfImportedPaths) && !ConditionalSourceFiles.IsInTarget(element)
+            && !string.IsNullOrWhiteSpace(element.Value) && !InstalledFile.IsMatch(element.Value.Trim());
+
     /// <summary>What the element says to import, itself or by a property that the SDK reads. MSBuild imports files before it runs a target.</summary>
     static string? ImportedFiles(XElement element) => element switch
     {
         { Name.LocalName: "Import" } => element.Attribute("Sdk") is null ? element.Attribute("Project")?.Value : null,
-        { Parent.Name.LocalName: "PropertyGroup" } when IsImportingProperty(element) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
+        { Parent.Name.LocalName: "PropertyGroup" } when IsNamed(element, ImportedProperties) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
         { Parent.Name.LocalName: "PropertyGroup" } when IsAboutPublishProfile(element) && !ConditionalSourceFiles.IsInTarget(element) => PublishProfiles(element),
         _ => null,
     };

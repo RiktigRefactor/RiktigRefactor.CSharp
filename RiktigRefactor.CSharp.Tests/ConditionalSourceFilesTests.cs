@@ -334,6 +334,29 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Null(FindProblemInProject($"<PropertyGroup>{properties}</PropertyGroup>"));
     }
 
+    // The SDK imports files from these directories, or with these names.
+    [Theory]
+    [InlineData("MSBuildUserExtensionsPath", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("msbuildUserExtensionsPath", "../extensions")]
+    [InlineData("MSBuildExtensionsPath", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("MSBuildExtensionsPath32", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("RoslynTargetsPath", "$(MSBuildProjectDirectory)/roslyn")]
+    [InlineData("_DirectoryBuildPropsFile", "Other.props")]
+    [InlineData("_DirectoryBuildTargetsBasePath", "$(MSBuildProjectDirectory)/build")]
+    [InlineData("_DirectoryPackagesPropsFile", "Other.props")]
+    [InlineData("_PublishTargetsDir", "$(MSBuildProjectDirectory)/publish/")]
+    public void RefusesWhenAPropertyGivesTheFilesThatTheSdkImportsAnotherPlace(string property, string value)
+        => Assert.Equal("conditional-source-file", FindProblemInProject($"<PropertyGroup><{property}>{value}</{property}></PropertyGroup>")?.Code);
+
+    [Theory]
+    [InlineData("<RoslynTargetsPath />")]
+    [InlineData("""<RoslynTargetsPath>$(MSBuildToolsPath)\Roslyn</RoslynTargetsPath>""")]
+    [InlineData("""<RoslynTargetsPath>$(PkgMicrosoft_Net_Compilers_Toolset)\tasks\netcore</RoslynTargetsPath>""")]
+    [InlineData("""<VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>""")]
+    [InlineData("""<VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>""")]
+    public void AcceptsAPropertyThatNamesAPlaceOfTheSdkOrOfAPackage(string property)
+        => Assert.Null(FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>"));
+
     [Fact]
     public async Task EveryProvenRefactoringRefuses()
     {

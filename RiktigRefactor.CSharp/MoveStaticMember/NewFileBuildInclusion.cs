@@ -18,7 +18,7 @@ public static class NewFileBuildInclusion
     const string ThisFileDirectory = "$(MSBuildThisFileDirectory)";
 
     /// <summary>Properties that make MSBuild read the files this check reads from somewhere else. Those that name a file to import are in <see cref="BuildFiles.IsImportingProperty"/>.</summary>
-    static readonly string[] MovingProperties = ["BaseIntermediateOutputPath", "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath", "NuGetPackageRoot", "MSBuildUserExtensionsPath"];
+    static readonly string[] MovingProperties = ["BaseIntermediateOutputPath", "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath", "NuGetPackageRoot"];
 
     static readonly string[] AncestorBuildFiles = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props"];
 

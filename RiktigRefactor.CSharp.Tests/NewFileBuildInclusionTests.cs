@@ -46,6 +46,8 @@ public class NewFileBuildInclusionTests : IDisposable
     [InlineData("<ItemGroup><compile Remove=\"Numbers.cs\" /></ItemGroup>")]
     [InlineData("<PropertyGroup><AfterMicrosoftNETSdkTargets>more.targets</AfterMicrosoftNETSdkTargets></PropertyGroup>")]
     [InlineData("<PropertyGroup><customAfterMicrosoftCommonTargets>more.targets</customAfterMicrosoftCommonTargets></PropertyGroup>")]
+    [InlineData("<PropertyGroup><MSBuildUserExtensionsPath>extensions</MSBuildUserExtensionsPath></PropertyGroup>")]
+    [InlineData("<PropertyGroup><RoslynTargetsPath>compiler</RoslynTargetsPath></PropertyGroup>")]
     public void TheProjectMayChangeWhatIsCompiled(string projectContent)
         => Assert.Equal("new-file-not-in-build", FindProblem(string.Empty, projectContent)?.Code);
 
