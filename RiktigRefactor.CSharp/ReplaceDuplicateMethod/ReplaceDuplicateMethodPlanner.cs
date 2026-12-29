@@ -69,12 +69,12 @@ public class ReplaceDuplicateMethodPlanner
         if (keep is null || duplicate is null)
         {
             var which = keep is null ? "the method to keep" : "the duplicate";
-            return (null, Refuse(RefusalCodes.NoSymbol, $"There is no method at the cursor for {which}.", null, "Put each cursor on a method's name, in its declaration or a reference."));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NoSymbol, $"There is no method at the cursor for {which}.", null, "Put each cursor on a method's name, in its declaration or a reference."));
         }
 
         if (SymbolEqualityComparer.Default.Equals(keep, duplicate))
         {
-            return (null, Refuse(RefusalCodes.NotReplaceable, $"Both cursors are on `{keep.Name}`.", keep.Locations.FirstOrDefault(), "Put one cursor on the method to keep and the other on its duplicate."));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, $"Both cursors are on `{keep.Name}`.", keep.Locations.FirstOrDefault(), "Put one cursor on the method to keep and the other on its duplicate."));
         }
 
         var keepSide = await SideAsync(solution, keep, cancellationToken).ConfigureAwait(false);
@@ -82,7 +82,7 @@ public class ReplaceDuplicateMethodPlanner
         if (keepSide is null || duplicateSide is null)
         {
             var method = keepSide is null ? keep : duplicate;
-            return (null, Refuse(RefusalCodes.NotReplaceable, $"`{method.Name}` is not a method with a body declared once in the workspace.", method.Locations.FirstOrDefault(), null));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, $"`{method.Name}` is not a method with a body declared once in the workspace.", method.Locations.FirstOrDefault(), null));
         }
 
         var planner = new ReplaceDuplicateMethodPlanner(solution, keepSide, duplicateSide, checkPreconditions, cancellationToken);
@@ -153,11 +153,11 @@ public class ReplaceDuplicateMethodPlanner
             && method.ContainingType is { TypeKind: TypeKind.Class or TypeKind.Struct, IsImplicitlyDeclared: false };
         if (!isOrdinary)
         {
-            return Refuse(RefusalCodes.NotReplaceable, $"`{method.Name}` is not an ordinary method declared once, with a body, in a class, struct or record.", method.Locations[0], null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, $"`{method.Name}` is not an ordinary method declared once, with a body, in a class, struct or record.", method.Locations[0], null);
         }
 
         return method.Name == "Main"
-            ? Refuse(RefusalCodes.NotReplaceable, "`Main` may be the program's entry point, which is found by its name.", method.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, "`Main` may be the program's entry point, which is found by its name.", method.Locations[0], null)
             : null;
     }
 
@@ -166,19 +166,19 @@ public class ReplaceDuplicateMethodPlanner
         var location = Duplicate.Locations[0];
         if (Duplicate.IsStatic != Keep.IsStatic)
         {
-            return Refuse(RefusalCodes.NotReplaceable, "One method is static and the other is not.", location, "Use Make Method Static or Convert Static Method to Instance Method first.");
+            return RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, "One method is static and the other is not.", location, "Use Make Method Static or Convert Static Method to Instance Method first.");
         }
 
         if (!Duplicate.IsStatic && !IsSameContainingType)
         {
-            return Refuse(RefusalCodes.NotReplaceable, "Instance methods can only replace each other within the same type.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, "Instance methods can only replace each other within the same type.", location, null);
         }
 
         var keepProject = this._solution.GetDocument(this._keep.Declaration.SyntaxTree)!.Project.Id;
         var duplicateProject = this._solution.GetDocument(this._duplicate.Declaration.SyntaxTree)!.Project.Id;
         return keepProject == duplicateProject
             ? null
-            : Refuse(RefusalCodes.NotReplaceable, "The methods are in different projects, which can compile the same code differently.", location, null);
+            : RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, "The methods are in different projects, which can compile the same code differently.", location, null);
     }
 
     async Task<RefusalReason?> FindDynamicDispatchAsync(IMethodSymbol method)
@@ -186,7 +186,7 @@ public class ReplaceDuplicateMethodPlanner
         var takesPartInDispatch = method.IsVirtual || method.IsAbstract || method.IsOverride || method.IsSealed
             || await MethodTargets.ImplementsInterfaceMemberAsync(this._solution, method, this._cancellationToken).ConfigureAwait(false);
         return takesPartInDispatch
-            ? Refuse(RefusalCodes.DynamicDispatch, $"`{method.Name}` is virtual, abstract, an override, or implements an interface member.", method.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.DynamicDispatch, $"`{method.Name}` is virtual, abstract, an override, or implements an interface member.", method.Locations[0], null)
             : null;
     }
 
@@ -196,7 +196,7 @@ public class ReplaceDuplicateMethodPlanner
         var hasDirective = declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(SyntaxKind.DisabledTextTrivia))
             || declaration.GetLeadingTrivia().Any(trivia => trivia.IsDirective);
         return hasDirective || ConditionalRegions.Contains(declaration)
-            ? Refuse(RefusalCodes.PreprocessorRegion, $"`{side.Method.Name}` is in or contains a conditionally compiled region.", side.Method.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, $"`{side.Method.Name}` is in or contains a conditionally compiled region.", side.Method.Locations[0], null)
             : null;
     }
 
@@ -212,22 +212,22 @@ public class ReplaceDuplicateMethodPlanner
         var types = new[] { Duplicate.ContainingType, Keep.ContainingType };
         if (types.Any(MoveGenerics.IsGenericOrInGeneric))
         {
-            return Refuse(RefusalCodes.GenericType, "A method's type is generic, or nested in a generic type; each constructed type has its own static state and type parameters.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.GenericType, "A method's type is generic, or nested in a generic type; each constructed type has its own static state and type parameters.", location, null);
         }
 
         if (new[] { this._duplicate, this._keep }.Any(side => SynchronizedFunctions.AreIn(side.Model, side.Declaration, this._cancellationToken)))
         {
-            return Refuse(RefusalCodes.LockOnType, "The methods lock on their type objects, which differ.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.LockOnType, "The methods lock on their type objects, which differ.", location, null);
         }
 
         if (SkipsLocalsInit(Duplicate.ContainingType) != SkipsLocalsInit(Keep.ContainingType))
         {
-            return Refuse(RefusalCodes.NotEquivalent, "Only one of the methods' types skips zeroing locals (`[SkipLocalsInit]`).", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotEquivalent, "Only one of the methods' types skips zeroing locals (`[SkipLocalsInit]`).", location, null);
         }
 
         if ((FindDynamicOperation(this._duplicate) ?? FindDynamicOperation(this._keep)) is { } dynamicOperation)
         {
-            return Refuse(RefusalCodes.NotEquivalent, "The body uses `dynamic`, which the runtime binds with the accessibility of the type the code is in, and the types differ.", dynamicOperation, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotEquivalent, "The body uses `dynamic`, which the runtime binds with the accessibility of the type the code is in, and the types differ.", dynamicOperation, null);
         }
 
         if (new SharedDelegates(this._duplicate.Model.Compilation, this._duplicate.Declaration, this._cancellationToken).FindChange(types) is { } shared)
@@ -239,7 +239,7 @@ public class ReplaceDuplicateMethodPlanner
         {
             if (StaticInitialization.FindStaticConstructor(type) is { } constructor)
             {
-                return Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so calling the other type's method would run static initialization at a different time.", constructor, null);
+                return RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so calling the other type's method would run static initialization at a different time.", constructor, null);
             }
         }
 
@@ -274,7 +274,7 @@ public class ReplaceDuplicateMethodPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.NotReplaceable, $"Source-generated code ({generated.HintName}) refers to `{Duplicate.Name}`, and generated code can't be edited.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, $"Source-generated code ({generated.HintName}) refers to `{Duplicate.Name}`, and generated code can't be edited.", location, null);
                 }
 
                 continue;
@@ -287,7 +287,7 @@ public class ReplaceDuplicateMethodPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.ImplicitReference, $"`{Duplicate.Name}` is used implicitly here, and the use can't be retargeted.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"`{Duplicate.Name}` is used implicitly here, and the use can't be retargeted.", location, null);
                 }
 
                 continue;
@@ -296,7 +296,7 @@ public class ReplaceDuplicateMethodPlanner
             var kind = ClassifyReference(model, name);
             if (this._checkPreconditions && kind == ReferenceKind.Value && keepIsUsedAsValue)
             {
-                return Refuse(RefusalCodes.MethodIdentityObservable, $"Both methods are used as delegates or function pointers, which could be compared; after the change they would be equal.", location, null);
+                return RefactoringResult.ReasonAt(RefusalCodes.MethodIdentityObservable, $"Both methods are used as delegates or function pointers, which could be compared; after the change they would be equal.", location, null);
             }
 
             if (IsInDuplicateDeclaration(document.Id, name))
@@ -364,23 +364,23 @@ public class ReplaceDuplicateMethodPlanner
     {
         if (kind == ReferenceKind.NameOf)
         {
-            return Refuse(RefusalCodes.MethodIdentityObservable, $"`nameof` reads the name `{Duplicate.Name}`, which would change.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.MethodIdentityObservable, $"`nameof` reads the name `{Duplicate.Name}`, which would change.", name.GetLocation(), null);
         }
 
         if (ExpressionTrees.IsInsideExpressionTreeOrQuery(model, name, this._cancellationToken))
         {
-            return Refuse(RefusalCodes.ExpressionTreeOrQuery, "The reference is inside an expression tree or a query, whose shape would show the method's name.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.ExpressionTreeOrQuery, "The reference is inside an expression tree or a query, whose shape would show the method's name.", name.GetLocation(), null);
         }
 
         if (ConditionalRegions.Contains(name))
         {
-            return Refuse(RefusalCodes.PreprocessorRegion, "The reference is in a conditionally compiled region.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "The reference is in a conditionally compiled region.", name.GetLocation(), null);
         }
 
         var isReduced = model.GetSymbolInfo(name, this._cancellationToken).Symbol is IMethodSymbol { ReducedFrom: not null };
         if (!IsSameContainingType && !isReduced && QualifierOf(name) is { } qualifier && model.GetSymbolInfo(qualifier, this._cancellationToken).Symbol is not INamedTypeSymbol)
         {
-            return Refuse(RefusalCodes.NotReplaceable, $"`{qualifier}` is not a type name, so the reference can't be retargeted to another type.", qualifier.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotReplaceable, $"`{qualifier}` is not a type name, so the reference can't be retargeted to another type.", qualifier.GetLocation(), null);
         }
 
         return null;
@@ -441,7 +441,7 @@ public class ReplaceDuplicateMethodPlanner
             var keepParameter = Keep.Parameters[parameter.Ordinal];
             if (this._checkPreconditions && keepParameter.Name != parameter.Name)
             {
-                return Refuse(RefusalCodes.ParameterNameDiffers, $"The argument is named `{parameter.Name}`, and the kept method's parameter in that position is `{keepParameter.Name}`.", argumentName.GetLocation(), $"Rename the parameter `{keepParameter.Name}` to `{parameter.Name}`, or the other way around, first.");
+                return RefactoringResult.ReasonAt(RefusalCodes.ParameterNameDiffers, $"The argument is named `{parameter.Name}`, and the kept method's parameter in that position is `{keepParameter.Name}`.", argumentName.GetLocation(), $"Rename the parameter `{keepParameter.Name}` to `{parameter.Name}`, or the other way around, first.");
             }
 
             Replace(documentId, argumentName.Identifier.Span, new NamePiece(argumentName.Identifier.Text, new BindsToOriginal(keepParameter)));
@@ -520,7 +520,7 @@ public class ReplaceDuplicateMethodPlanner
             var root = (CompilationUnitSyntax)(await this._solution.GetDocument(documentId)!.GetSyntaxRootAsync(this._cancellationToken).ConfigureAwait(false))!;
             if (this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root))
             {
-                return Refuse(RefusalCodes.PreprocessorRegion, "A file needs a `using` for the kept method, and its `using`s are conditionally compiled.", root.GetLocation(), null);
+                return RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "A file needs a `using` for the kept method, and its `using`s are conditionally compiled.", root.GetLocation(), null);
             }
 
             this._edits.Add(ImportsForMovedDeclaration.AddUsings(documentId, root, [.. namespaces.OrderBy(needed => needed.ToDisplayString(), StringComparer.Ordinal)]));
@@ -555,7 +555,4 @@ public class ReplaceDuplicateMethodPlanner
         this._warnings.AddRange(widening.Warnings);
         return refusal;
     }
-
-    static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
-        => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
 }
