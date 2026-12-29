@@ -16,10 +16,10 @@ public static class ReferencesPassed
     {
         IInvocationOperation call => call.TargetMethod.ReturnsByRef
             || call.TargetMethod.ReturnsByRefReadonly
-            || IsRefStruct(call.TargetMethod.ReturnType)
-            || IsRefStruct(call.Instance?.Type)
+            || References.IsRefStruct(call.TargetMethod.ReturnType)
+            || References.IsRefStruct(call.Instance?.Type)
             || call.Arguments.Any(HasRefStruct),
-        IObjectCreationOperation creation => IsRefStruct(creation.Type) || creation.Arguments.Any(HasRefStruct),
+        IObjectCreationOperation creation => References.IsRefStruct(creation.Type) || creation.Arguments.Any(HasRefStruct),
         _ => true,
     };
 
@@ -37,7 +37,7 @@ public static class ReferencesPassed
         {
             if (around is IRecursivePatternOperation { DeconstructSymbol: var member })
             {
-                return member is IMethodSymbol deconstruct && (IsRefStruct(deconstruct.ContainingType) || deconstruct.Parameters.Any(parameter => IsRefStruct(parameter.Type)));
+                return member is IMethodSymbol deconstruct && (References.IsRefStruct(deconstruct.ContainingType) || deconstruct.Parameters.Any(parameter => References.IsRefStruct(parameter.Type)));
             }
         }
 
@@ -87,7 +87,5 @@ public static class ReferencesPassed
         return expression;
     }
 
-    static bool HasRefStruct(IArgumentOperation argument) => IsRefStruct(argument.Parameter?.Type) || IsRefStruct(argument.Value.Type);
-
-    static bool IsRefStruct(ITypeSymbol? type) => type is { IsRefLikeType: true } or ITypeParameterSymbol { AllowsRefLikeType: true };
+    static bool HasRefStruct(IArgumentOperation argument) => References.IsRefStruct(argument.Parameter?.Type) || References.IsRefStruct(argument.Value.Type);
 }
