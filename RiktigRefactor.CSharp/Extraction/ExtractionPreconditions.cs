@@ -648,13 +648,13 @@ public static class ExtractionPreconditions
             || (functions is [{ Parent: IDelegateCreationOperation }] && IsOnlyCaptureOfItsScope(plan, variable, cancellationToken));
     }
 
-    private static bool IsAssignedOnlyWhereDeclared(ISymbol variable, CancellationToken cancellationToken) => variable switch
-        {
-            IParameterSymbol { RefKind: RefKind.None } => true,
-            ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
-                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
-            _ => false,
-        };
+    static bool IsAssignedOnlyWhereDeclared(ISymbol variable, CancellationToken cancellationToken) => variable switch
+    {
+        IParameterSymbol { RefKind: RefKind.None } => true,
+        ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
+            => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
+        _ => false,
+    };
 
     /// <summary>
     /// The delegate of the only lambda in the selection is the same to the program when it captures the function's copy:

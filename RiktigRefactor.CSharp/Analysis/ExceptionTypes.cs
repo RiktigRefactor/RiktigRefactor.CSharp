@@ -2,7 +2,7 @@
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-internal static class ExceptionTypes
+static class ExceptionTypes
 {
     internal static bool IsException(INamedTypeSymbol type)
     {

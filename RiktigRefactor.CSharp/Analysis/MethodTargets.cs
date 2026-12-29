@@ -1,9 +1,9 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.FindSymbols;
-using RiktigRefactor.CSharp.Verification;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Operations;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -135,10 +135,10 @@ public static class MethodTargets
     };
 
     internal static ExpressionSyntax? QualifierOf(SimpleNameSyntax name) => name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
-            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
-            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
-            _ => null,
-        };
+    {
+        MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
+        QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
+        NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
+        _ => null,
+    };
 }

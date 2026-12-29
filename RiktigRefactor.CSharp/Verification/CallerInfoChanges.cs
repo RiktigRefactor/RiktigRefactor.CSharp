@@ -54,7 +54,7 @@ public static class CallerInfoChanges
         Func<DocumentId, int, (DocumentId Document, int Start)?> mapOld,
         CancellationToken cancellationToken)
     {
-        Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>? newCalls = await FindCallsByPlaceAsync(newDocuments, newSolution, cancellationToken).ConfigureAwait(false);
+        var newCalls = await FindCallsByPlaceAsync(newDocuments, newSolution, cancellationToken).ConfigureAwait(false);
 
         var changes = new List<CallerInfoChange>();
         foreach (var documentId in oldDocuments.Distinct())
@@ -84,7 +84,7 @@ public static class CallerInfoChanges
             .ThenBy(change => change.Location?.Start.Column)];
     }
 
-    private static async Task<Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>> FindCallsByPlaceAsync(IEnumerable<DocumentId> newDocuments, Solution newSolution, CancellationToken cancellationToken)
+    static async Task<Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>> FindCallsByPlaceAsync(IEnumerable<DocumentId> newDocuments, Solution newSolution, CancellationToken cancellationToken)
     {
         var newCalls = new Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>();
         foreach (var documentId in newDocuments.Distinct())
