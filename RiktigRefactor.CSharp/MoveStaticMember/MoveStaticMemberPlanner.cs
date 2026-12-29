@@ -120,7 +120,7 @@ public class MoveStaticMemberPlanner
         var found = await SymbolFinder.FindSymbolAtPositionAsync(document, position, cancellationToken).ConfigureAwait(false);
         if (found is null or INamespaceOrTypeSymbol or ILocalSymbol or IParameterSymbol or IRangeVariableSymbol or ILabelSymbol)
         {
-            return (null, Refuse(RefusalCodes.NoSymbol, "There is no member at the cursor.", null, "Put the cursor on the member's name."));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NoSymbol, "There is no member at the cursor.", null, "Put the cursor on the member's name."));
         }
 
         var member = SymbolIdentity.Normalize(found);
@@ -133,7 +133,7 @@ public class MoveStaticMemberPlanner
         var suggestion = TargetCreation.CouldCreate(compilation, target)
             ? "Check the name, or create the target as part of the move (`--create-target`)."
             : "Write the target's namespace-qualified name, such as `Shop.Pricing`.";
-        return Refuse(RefusalCodes.InvalidTarget, $"`{target}` is not a class, struct or record with a body declared in the same project as the member.", null, suggestion);
+        return RefactoringResult.ReasonAt(RefusalCodes.InvalidTarget, $"`{target}` is not a class, struct or record with a body declared in the same project as the member.", null, suggestion);
     }
 
     MoveStaticMemberPlan Plan()
@@ -152,7 +152,7 @@ public class MoveStaticMemberPlanner
         var location = member.Locations.FirstOrDefault();
         if (member is IMethodSymbol { IsStatic: false } or IPropertySymbol { IsStatic: false } or IEventSymbol { IsStatic: false } or IFieldSymbol { IsStatic: false, IsConst: false })
         {
-            return Refuse(RefusalCodes.NotMovable, $"`{member.Name}` is an instance member, which needs an instance.", location, "Use Make Method Static first.");
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, $"`{member.Name}` is an instance member, which needs an instance.", location, "Use Make Method Static first.");
         }
 
         var isSupportedKind = member is IMethodSymbol { MethodKind: MethodKind.Ordinary, IsExtern: false, IsPartialDefinition: false, PartialImplementationPart: null, PartialDefinitionPart: null }
@@ -160,7 +160,7 @@ public class MoveStaticMemberPlanner
         var isInSupportedType = member.ContainingType is { TypeKind: TypeKind.Class or TypeKind.Struct, IsImplicitlyDeclared: false };
         if (!isSupportedKind || !isInSupportedType || member.IsAbstract || member.IsVirtual || member.IsOverride || MovedDeclaration(member, cancellationToken) is null)
         {
-            return Refuse(RefusalCodes.NotMovable, $"`{member.Name}` is not a static method, field, property, event or constant declared once, with its own declaration, in a class, struct or record.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, $"`{member.Name}` is not a static method, field, property, event or constant declared once, with its own declaration, in a class, struct or record.", location, null);
         }
 
         return null;
@@ -253,7 +253,7 @@ public class MoveStaticMemberPlanner
         var root = this._targetDeclaration.SyntaxTree.GetCompilationUnitRoot(this._cancellationToken);
         if (this._checkPreconditions && ImportsForMovedDeclaration.HasConditionalUsings(root))
         {
-            return Refuse(RefusalCodes.PreprocessorRegion, "The target's file needs a `using`, and its `using`s are conditionally compiled.", this._targetDeclaration.Identifier.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "The target's file needs a `using`, and its `using`s are conditionally compiled.", this._targetDeclaration.Identifier.GetLocation(), null);
         }
 
         this._edits.Add(ImportsForMovedDeclaration.AddUsings(targetDocument.Id, root, missing));
@@ -267,37 +267,37 @@ public class MoveStaticMemberPlanner
         var location = this._member.Locations[0];
         if (SymbolEqualityComparer.Default.Equals(this._source, this._target))
         {
-            return Refuse(RefusalCodes.InvalidTarget, $"`{this._member.Name}` is already in `{this._target.Name}`.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidTarget, $"`{this._member.Name}` is already in `{this._target.Name}`.", location, null);
         }
 
         if (MoveGenerics.IsGenericOrInGeneric(this._source) || MoveGenerics.IsGenericOrInGeneric(this._target))
         {
-            return Refuse(RefusalCodes.GenericType, "The member's type or the target is generic, or nested in a generic type; each constructed type has its own static state and type parameters.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.GenericType, "The member's type or the target is generic, or nested in a generic type; each constructed type has its own static state and type parameters.", location, null);
         }
 
         if (this._member is IMethodSymbol { IsExtensionMethod: true } && !this._target.IsStatic)
         {
-            return Refuse(RefusalCodes.InvalidTarget, "An extension method can only move to a static class.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidTarget, "An extension method can only move to a static class.", location, null);
         }
 
         if (this._member is IMethodSymbol { IsExtensionMethod: true } && (this._target.ContainingType is not null || MethodTargets.PatternNames.Contains(this._member.Name)))
         {
-            return Refuse(RefusalCodes.InvalidTarget, "An extension method can only move to a top-level static class, and not when its name is looked up by pattern.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidTarget, "An extension method can only move to a top-level static class, and not when its name is looked up by pattern.", location, null);
         }
 
         if (RecognizedNames.MayBeRecognized(this._member, this._member.Name) || RecognizedNames.MayBeRecognized(this._target, this._target.Name))
         {
-            return Refuse(RefusalCodes.NotMovable, $"The compiler or the runtime may recognize `{this._source.Name}`, `{this._target.Name}` or `{this._member.Name}` by its full name.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, $"The compiler or the runtime may recognize `{this._source.Name}`, `{this._target.Name}` or `{this._member.Name}` by its full name.", location, null);
         }
 
         if (this._member.Name == "Main" && this._member is IMethodSymbol)
         {
-            return Refuse(RefusalCodes.NotMovable, "`Main` may be the program's entry point, which is found by its containing type.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, "`Main` may be the program's entry point, which is found by its containing type.", location, null);
         }
 
         if (this._member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.ModuleInitializerAttribute"))
         {
-            return Refuse(RefusalCodes.NotMovable, "Module initializers run in an order that depends on where they are declared, which the move would change.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, "Module initializers run in an order that depends on where they are declared, which the move would change.", location, null);
         }
 
         return FindNameCollision()
@@ -342,14 +342,14 @@ public class MoveStaticMemberPlanner
         var existing = this._target.GetMembers(this._member.Name).Cast<ISymbol>().Concat(this._target.GetTypeMembers(this._member.Name));
         if (existing.Any(other => this._member is not IMethodSymbol || other is not IMethodSymbol))
         {
-            return Refuse(RefusalCodes.NameCollision, $"`{this._target.Name}` already has a member named `{this._member.Name}`.", location, "Rename the member first.");
+            return RefactoringResult.ReasonAt(RefusalCodes.NameCollision, $"`{this._target.Name}` already has a member named `{this._member.Name}`.", location, "Rename the member first.");
         }
 
         for (var baseType = this._target.BaseType; baseType is not null; baseType = baseType.BaseType)
         {
             if (!baseType.GetMembers(this._member.Name).IsEmpty || !baseType.GetTypeMembers(this._member.Name).IsEmpty)
             {
-                return Refuse(RefusalCodes.NameCollision, $"`{this._member.Name}` would hide a member of `{baseType.Name}`, a base type of the target.", location, "Rename the member first.");
+                return RefactoringResult.ReasonAt(RefusalCodes.NameCollision, $"`{this._member.Name}` would hide a member of `{baseType.Name}`, a base type of the target.", location, "Rename the member first.");
             }
         }
 
@@ -369,7 +369,7 @@ public class MoveStaticMemberPlanner
             || SynchronizedFunctions.AreIn(this._compilation!.GetSemanticModel(this._declaration.SyntaxTree), this._declaration, this._cancellationToken);
         var locksType = this._declaration.DescendantNodes().OfType<LockStatementSyntax>().Any(statement => statement.Expression is TypeOfExpressionSyntax);
         return isSynchronized || locksType
-            ? Refuse(RefusalCodes.LockOnType, "The member locks on its type object, or an object of its type, which would change.", this._member.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.LockOnType, "The member locks on its type object, or an object of its type, which would change.", this._member.Locations[0], null)
             : null;
     }
 
@@ -383,7 +383,7 @@ public class MoveStaticMemberPlanner
         different.SymmetricExceptWith(ContextAttributes(this._target));
         return different.Count == 0
             ? null
-            : Refuse(RefusalCodes.InvalidTarget, $"Only one of the types has `[{different.First()}]`, which says something about the code in it.", this._member.Locations[0], null);
+            : RefactoringResult.ReasonAt(RefusalCodes.InvalidTarget, $"Only one of the types has `[{different.First()}]`, which says something about the code in it.", this._member.Locations[0], null);
     }
 
     static IEnumerable<string> ContextAttributes(INamedTypeSymbol type)
@@ -404,7 +404,7 @@ public class MoveStaticMemberPlanner
             .Where(root => this._declaration.Span.Contains(root.Syntax.Span))
             .SelectMany(OperationDescriber.Flatten);
         return MovableOperations.FindUnmovableWithMember(operations) is { } unmovable
-            ? Refuse(RefusalCodes.UnsupportedConstruct, $"The member contains `{unmovable.Syntax}`, whose meaning may depend on the type it is in.", unmovable.Syntax.GetLocation(), null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.UnsupportedConstruct, $"The member contains `{unmovable.Syntax}`, whose meaning may depend on the type it is in.", unmovable.Syntax.GetLocation(), null)
             : null;
     }
 
@@ -427,7 +427,7 @@ public class MoveStaticMemberPlanner
 
         if (InitializerOf(this._declaration) is { } initializer && !StaticInitialization.IsConstant(this._member, initializer, this._compilation!, this._cancellationToken))
         {
-            return Refuse(RefusalCodes.InitializationOrder, $"`{this._member.Name}` has an initializer that is not a constant, and it would run at a different time.", initializer.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{this._member.Name}` has an initializer that is not a constant, and it would run at a different time.", initializer.GetLocation(), null);
         }
 
         var types = new[] { this._source, this._target };
@@ -438,12 +438,12 @@ public class MoveStaticMemberPlanner
 
     static RefusalReason? FindStaticConstructorProblem(INamedTypeSymbol type)
         => StaticInitialization.FindStaticConstructor(type) is { } constructor
-            ? Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so using the member there would run it at a different time.", constructor, null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor, so using the member there would run it at a different time.", constructor, null)
             : null;
 
     RefusalReason? FindStaticInitializationProblem(INamedTypeSymbol type)
         => StaticInitialization.FindNonConstant(type, this._member, this._compilation!, this._cancellationToken) is { } initialization
-            ? Refuse(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor or a static initializer that is not a constant, so using the member there would run it at a different time.", initialization, null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{type.Name}` has a static constructor or a static initializer that is not a constant, so using the member there would run it at a different time.", initialization, null)
             : null;
 
     bool MemberHasNoStorage() => this._member switch
@@ -464,7 +464,7 @@ public class MoveStaticMemberPlanner
     RefusalReason? FindPreprocessorDirectiveInDeclaration()
         => this._declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.IsDirective || trivia.IsKind(SyntaxKind.DisabledTextTrivia))
             || this._declaration.GetLeadingTrivia().Any(trivia => trivia.IsDirective)
-            ? Refuse(RefusalCodes.PreprocessorRegion, "The member's declaration contains a preprocessor directive.", this._member.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "The member's declaration contains a preprocessor directive.", this._member.Locations[0], null)
             : null;
 
     /// <summary>
@@ -477,11 +477,11 @@ public class MoveStaticMemberPlanner
         var location = this._member.Locations[0];
         if (declarations.Any(declaration => Directives(declaration.SyntaxTree).Any(directive => directive is DefineDirectiveTriviaSyntax or UndefDirectiveTriviaSyntax)))
         {
-            return Refuse(RefusalCodes.PreprocessorRegion, "The member's or the target's file has `#define` or `#undef`, which decides which calls to `[Conditional]` methods it compiles.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "The member's or the target's file has `#define` or `#undef`, which decides which calls to `[Conditional]` methods it compiles.", location, null);
         }
 
         return declarations.Any(IsInConditionalRegion)
-            ? Refuse(RefusalCodes.PreprocessorRegion, "The member or the target is inside `#if`, so it exists only in some configurations.", location, null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, "The member or the target is inside `#if`, so it exists only in some configurations.", location, null)
             : null;
     }
 
@@ -506,7 +506,7 @@ public class MoveStaticMemberPlanner
 
     static async Task<RefusalReason?> FindDisabledTextAsync(Solution solution, string name, CancellationToken cancellationToken)
         => await MethodTargets.FindDisabledTextMentioningAsync(solution, name, cancellationToken).ConfigureAwait(false) is { } disabled
-            ? Refuse(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{name}`, so its references can't be updated in every configuration.", disabled, null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.PreprocessorRegion, $"A conditionally compiled region mentions `{name}`, so its references can't be updated in every configuration.", disabled, null)
             : null;
 
     async Task<RefusalReason?> PlanReferencesAsync()
@@ -521,7 +521,7 @@ public class MoveStaticMemberPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.ImplicitReference, $"`{this._member.Name}` is used implicitly here, and the use can't be rewritten.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"`{this._member.Name}` is used implicitly here, and the use can't be rewritten.", location, null);
                 }
 
                 continue;
@@ -532,7 +532,7 @@ public class MoveStaticMemberPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.NotMovable, $"Source-generated code ({generated.HintName}) refers to `{this._member.Name}`, and generated code can't be edited.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, $"Source-generated code ({generated.HintName}) refers to `{this._member.Name}`, and generated code can't be edited.", location, null);
                 }
 
                 continue;
@@ -557,7 +557,7 @@ public class MoveStaticMemberPlanner
         }
         else if (this._checkPreconditions && attribute is not null)
         {
-            return Refuse(RefusalCodes.StringNamesSymbol, $"An attribute is given the name of `{this._member.Name}`, and may look for it in the type it is in, as test data attributes do.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.StringNamesSymbol, $"An attribute is given the name of `{this._member.Name}`, and may look for it in the type it is in, as test data attributes do.", name.GetLocation(), null);
         }
 
         if (model.GetSymbolInfo(name, this._cancellationToken).Symbol is IMethodSymbol { ReducedFrom: not null })
@@ -574,7 +574,7 @@ public class MoveStaticMemberPlanner
 
         if (this._checkPreconditions && model.GetSymbolInfo(qualifier, this._cancellationToken).Symbol is not INamedTypeSymbol)
         {
-            return Refuse(RefusalCodes.NotMovable, $"`{qualifier}` is not a type name, so the reference can't be rewritten.", qualifier.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotMovable, $"`{qualifier}` is not a type name, so the reference can't be rewritten.", qualifier.GetLocation(), null);
         }
 
         this._replacedQualifiers.Add((documentId, qualifier.Span));
@@ -608,7 +608,7 @@ public class MoveStaticMemberPlanner
                 || (node is ParenthesizedExpressionSyntax or BaseArgumentListSyntax && node.SpanStart < edit.Span.Start));
             if (nearest is InterpolationSyntax)
             {
-                return Refuse(RefusalCodes.BindingWouldChange, $"The reference in `{nearest}` would need `global::`, whose `:` would start a format there.", place.GetLocation(), "Put parentheses around the expression in the interpolation.");
+                return RefactoringResult.ReasonAt(RefusalCodes.BindingWouldChange, $"The reference in `{nearest}` would need `global::`, whose `:` would start a format there.", place.GetLocation(), "Put parentheses around the expression in the interpolation.");
             }
         }
 
@@ -635,7 +635,4 @@ public class MoveStaticMemberPlanner
 
     void Replace(DocumentId documentId, TextSpan span, params SourcePiece[] pieces)
         => this._edits.Add(SourceEdit.Replace(documentId, span, pieces));
-
-    static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
-        => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
 }
