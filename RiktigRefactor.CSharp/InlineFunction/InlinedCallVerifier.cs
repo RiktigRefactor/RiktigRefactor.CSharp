@@ -112,8 +112,8 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
         var (document, start) = rewrite.MapOld(rewrite.OldSolution.GetDocumentId(call.SyntaxTree)!, next.SpanStart)!.Value;
         var newModel = (await rewrite.NewSolution.GetDocument(document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var last = (await newModel.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false)).FindToken(start).GetPreviousToken();
-        var returned = WithoutParentheses(method.Returned);
-        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(WithoutParentheses).First(candidate => HasSameTokens(candidate, returned));
+        var returned = SameExpressions.WithoutParentheses(method.Returned);
+        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(SameExpressions.WithoutParentheses).First(candidate => HasSameTokens(candidate, returned));
         var newStatement = copy.Ancestors().OfType<StatementSyntax>().First();
         var list = ((BlockSyntax)newStatement.Parent!).Statements;
         var copies = list.Skip(list.IndexOf(newStatement) - method.Statements.Count).Take(method.Statements.Count);
@@ -123,9 +123,6 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
             .. CallerInfoChanges.FindInReplacedCode(method.Model, returned, newModel, copy, cancellationToken),
         ];
     }
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
 
     /// <summary>The names of variables can differ.</summary>
     static bool HasSameTokens(SyntaxNode left, SyntaxNode right)
