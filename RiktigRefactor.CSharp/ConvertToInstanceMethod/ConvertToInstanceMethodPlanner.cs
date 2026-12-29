@@ -445,7 +445,7 @@ public class ConvertToInstanceMethodPlanner
     void PlanRequalifiedName(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
         var type = new TypePiece(this._receiverType.ToMinimalDisplayString(model, name.SpanStart), this._receiverType);
-        var qualifier = QualifierOf(name);
+        var qualifier = MethodTargets.QualifierOf(name);
         if (qualifier is null)
         {
             this._edits.Add(SourceEdit.Insert(documentId, name.SpanStart, type, new LiteralPiece(".")));
@@ -455,14 +455,6 @@ public class ConvertToInstanceMethodPlanner
         this._deletedSpans.Add((documentId, qualifier.Span));
         this._edits.Add(SourceEdit.Replace(documentId, qualifier.Span, type));
     }
-
-    private static ExpressionSyntax? QualifierOf(SimpleNameSyntax name) => name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
-            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
-            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
-            _ => null,
-        };
 
     static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
         => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);

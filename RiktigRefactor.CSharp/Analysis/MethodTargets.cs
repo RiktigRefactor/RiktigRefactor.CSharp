@@ -133,4 +133,12 @@ public static class MethodTargets
         MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
         _ => null,
     };
+
+    internal static ExpressionSyntax? QualifierOf(SimpleNameSyntax name) => name.Parent switch
+        {
+            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
+            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
+            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
+            _ => null,
+        };
 }
