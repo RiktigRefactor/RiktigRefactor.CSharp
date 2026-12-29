@@ -41,10 +41,11 @@ public record IntroducedExpression(
     ];
 
     /// <summary>Members that tell which function runs them, or from where.</summary>
-    static readonly HashSet<string> NamesThatObserveTheFunction = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> NamesThatObserveTheFunction =
+    [
+        with(StringComparer.Ordinal),
         "GetCurrentMethod", "GetCallingAssembly", "GetExecutingAssembly", "GetEntryAssembly", "StackTrace", "StackFrame", "GetFrame", "GetFrames",
-    };
+    ];
 
     public static async Task<(IntroducedExpression? Expression, RefusalReason? Problem)> FindAsync(Selection selection, string newName, bool useDefaultValue, CancellationToken cancellationToken)
     {

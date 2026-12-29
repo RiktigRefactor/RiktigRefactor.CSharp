@@ -12,8 +12,8 @@ namespace RiktigRefactor.CSharp.Rename;
 /// </summary>
 public static class PatternLookupScope
 {
-    static readonly HashSet<string> EnumeratorNames = new(StringComparer.Ordinal) { "GetEnumerator", "MoveNext", "Current", "Dispose" };
-    static readonly HashSet<string> AwaiterNames = new(StringComparer.Ordinal) { "GetAwaiter", "GetResult", "IsCompleted", "OnCompleted", "UnsafeOnCompleted" };
+    static readonly HashSet<string> EnumeratorNames = [with(StringComparer.Ordinal), "GetEnumerator", "MoveNext", "Current", "Dispose"];
+    static readonly HashSet<string> AwaiterNames = [with(StringComparer.Ordinal), "GetAwaiter", "GetResult", "IsCompleted", "OnCompleted", "UnsafeOnCompleted"];
 
     /// <summary>The types declaring the renamed member and the members renamed with it, or null if any of them can be found by lookups on unrelated types (extension members).</summary>
     public static IReadOnlyList<INamedTypeSymbol>? ContainingTypesOfRenamedMembers(ISymbol symbol, IEnumerable<ISymbol> relatedMembers)

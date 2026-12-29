@@ -12,9 +12,9 @@ public record Mutant(string File, string Rule, string Text)
 {
     const int LongestRule = 110;
 
-    static readonly HashSet<string> MethodsThatRefuse = new(StringComparer.Ordinal) { "Refuse", "Refused", "RefuseAt", "BindingChanged", "Changed", "Collision", "RefuseConditional", "Internal", "Failed" };
+    static readonly HashSet<string> MethodsThatRefuse = [with(StringComparer.Ordinal), "Refuse", "Refused", "RefuseAt", "BindingChanged", "Changed", "Collision", "RefuseConditional", "Internal", "Failed"];
 
-    static readonly HashSet<string> TypesOfReasons = new(StringComparer.Ordinal) { "RefusalReason", "Problem" };
+    static readonly HashSet<string> TypesOfReasons = [with(StringComparer.Ordinal), "RefusalReason", "Problem"];
 
     /// <summary>
     /// Each check in a file, taken out in turn: an <c>if</c> statement that only refuses, a refusal in a conditional expression, and a check in a chain of <c>??</c>.

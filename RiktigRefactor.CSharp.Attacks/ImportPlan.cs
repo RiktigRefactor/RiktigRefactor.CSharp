@@ -7,7 +7,7 @@ public partial class ImportPlan(string passName, string corpus, IReadOnlyCollect
 {
     static readonly TimeSpan LongestRun = TimeSpan.FromSeconds(60);
 
-    readonly Dictionary<string, string> _additions = new(StringComparer.Ordinal);
+    readonly Dictionary<string, string> _additions = [with(StringComparer.Ordinal)];
     readonly List<AttackResult> _stillWrong = [];
     readonly List<string> _leftOut = [];
     readonly List<string> _hazardsRows = [];

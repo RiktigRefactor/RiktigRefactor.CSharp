@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.InlineFunction;
 /// <summary>The method whose call is inlined: the statements of its body, and the expression that it returns after them.</summary>
 public record InlinedMethod(IMethodSymbol Symbol, MethodDeclarationSyntax Declaration, IReadOnlyList<StatementSyntax> Statements, ExpressionSyntax Returned, SemanticModel Model)
 {
-    static readonly HashSet<string> NamesThatObserveTheCurrentMethod = new(StringComparer.Ordinal) { "GetCurrentMethod", "GetCallingAssembly", "GetExecutingAssembly", "StackTrace", "StackFrame" };
+    static readonly HashSet<string> NamesThatObserveTheCurrentMethod = [with(StringComparer.Ordinal), "GetCurrentMethod", "GetCallingAssembly", "GetExecutingAssembly", "StackTrace", "StackFrame"];
 
     IEnumerable<SyntaxNode> Nodes => Statements.Append<SyntaxNode>(Returned).SelectMany(part => part.DescendantNodesAndSelf());
 

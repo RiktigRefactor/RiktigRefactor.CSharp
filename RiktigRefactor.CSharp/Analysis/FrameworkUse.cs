@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 public static class FrameworkUse
 {
     /// <summary>Names that common application frameworks and designers look up.</summary>
-    static readonly HashSet<string> Names = new(StringComparer.Ordinal) { "Configure", "ConfigureServices", "ConfigureContainer", "InvokeAsync", "InitializeComponent" };
+    static readonly HashSet<string> Names = [with(StringComparer.Ordinal), "Configure", "ConfigureServices", "ConfigureContainer", "InvokeAsync", "InitializeComponent"];
 
     /// <summary>Game engines find members of the types that derive from theirs by name, private ones too: methods such as `Awake`, `Update`, `OnEnable` and `_Ready`, and the fields that they save.</summary>
     static readonly string[] NamespacesOfEnginesThatCallByName = ["UnityEngine", "UnityEditor", "Godot"];

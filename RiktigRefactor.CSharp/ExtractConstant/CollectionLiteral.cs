@@ -12,7 +12,11 @@ namespace RiktigRefactor.CSharp.ExtractConstant;
 /// </summary>
 public static class CollectionLiteral
 {
-    static readonly HashSet<string> RuntimeAssemblies = new(StringComparer.Ordinal) { "System.Private.CoreLib", "System.Runtime", "System.Collections", "System.Linq", "System.Memory", "mscorlib", "netstandard", "System", "System.Core" };
+    static readonly HashSet<string> RuntimeAssemblies =
+    [        with(StringComparer.Ordinal),
+
+        "System.Private.CoreLib", "System.Runtime", "System.Collections", "System.Linq", "System.Memory", "mscorlib", "netstandard", "System", "System.Core"
+    ];
 
     /// <summary>True if the expression is written like one, whether or not it is accepted.</summary>
     public static bool IsWrittenLikeOne(ExpressionSyntax? expression)

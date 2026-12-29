@@ -21,7 +21,7 @@ public class RewriteVerifier
 
     readonly RewrittenSolution _rewrite;
     readonly Func<SimpleNameSyntax, SemanticModel, bool> _mayDisappear;
-    readonly Dictionary<ISymbol, string> _reboundAnchors = new(SymbolEqualityComparer.Default);
+    readonly Dictionary<ISymbol, string> _reboundAnchors = [with(SymbolEqualityComparer.Default)];
 
     RewriteVerifier(RewrittenSolution rewrite, Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear, IReadOnlyList<(ISymbol Old, string Anchor)> reboundSymbols)
     {

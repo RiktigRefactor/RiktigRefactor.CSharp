@@ -16,10 +16,10 @@ public class BuildConfigurations
 
     static readonly Regex OfProjectInSolution = new(@"^\s*\{[^}]+\}\.[^=]+\.(ActiveCfg|Build\.0)\s*=\s*(?<pair>.+?)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    readonly HashSet<string> _platforms = new(StringComparer.OrdinalIgnoreCase) { "AnyCPU" };
+    readonly HashSet<string> _platforms = [with(StringComparer.OrdinalIgnoreCase), "AnyCPU"];
 
     /// <summary>Gets the names of the configurations.</summary>
-    public HashSet<string> Names { get; } = new(StringComparer.OrdinalIgnoreCase) { "Debug", "Release" };
+    public HashSet<string> Names { get; } = [with(StringComparer.OrdinalIgnoreCase), "Debug", "Release"];
 
     /// <summary>Gets a value indicating whether every name could be read.</summary>
     public bool IsComplete { get; private set; } = true;

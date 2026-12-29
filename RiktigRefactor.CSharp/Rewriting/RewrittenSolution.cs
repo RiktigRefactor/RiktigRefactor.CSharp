@@ -17,10 +17,10 @@ public class RewrittenSolution
     readonly Dictionary<DocumentId, List<Segment>> _segmentsByNewDocument = [];
     readonly List<WrittenName> _names = [];
     readonly List<WrittenType> _types = [];
-    readonly Dictionary<string, (DocumentId Document, int Start)> _declarations = new(StringComparer.Ordinal);
+    readonly Dictionary<string, (DocumentId Document, int Start)> _declarations = [with(StringComparer.Ordinal)];
     readonly Dictionary<DocumentId, SourceText> _texts = [];
     readonly Dictionary<CopyPiece, List<SourceEdit>> _editsInsideCopies = [];
-    readonly HashSet<SourceEdit> _renderedEdits = new(ReferenceEqualityComparer.Instance);
+    readonly HashSet<SourceEdit> _renderedEdits = [with(ReferenceEqualityComparer.Instance)];
 
     RewrittenSolution(Solution oldSolution)
     {

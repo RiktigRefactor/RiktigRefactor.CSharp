@@ -15,7 +15,7 @@ public static class MethodRoles
     };
 
     /// <summary>The names among <see cref="ConventionNames"/> that mean something only in the builder of an <c>async</c> method.</summary>
-    static readonly HashSet<string> NamesInAsyncBuilders = new(StringComparer.Ordinal) { "SetResult", "SetException", "SetStateMachine", "Start", "AwaitOnCompleted", "AwaitUnsafeOnCompleted", "Task" };
+    static readonly HashSet<string> NamesInAsyncBuilders = [with(StringComparer.Ordinal), "SetResult", "SetException", "SetStateMachine", "Start", "AwaitOnCompleted", "AwaitUnsafeOnCompleted", "Task"];
 
     /// <summary>The serializers and type descriptors of the standard library look for a method with one of these before the name of a property.</summary>
     static readonly string[] PrefixesOfPropertyNames = ["ShouldSerialize", "Reset"];
@@ -24,8 +24,9 @@ public static class MethodRoles
     /// Attributes that make nothing call the function, and say nothing about the position of a parameter.
     /// Those that name a parameter do so by its name.
     /// </summary>
-    static readonly HashSet<string> AttributesWithoutRole = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> AttributesWithoutRole =
+    [
+        with(StringComparer.Ordinal),
         "System.ObsoleteAttribute",
         "System.Diagnostics.DebuggerHiddenAttribute",
         "System.Diagnostics.DebuggerNonUserCodeAttribute",
@@ -47,7 +48,7 @@ public static class MethodRoles
         "System.Runtime.CompilerServices.CallerLineNumberAttribute",
         "System.Runtime.CompilerServices.CallerMemberNameAttribute",
         "System.Runtime.CompilerServices.MethodImplAttribute",
-    };
+    ];
 
     /// <summary>These are about the calls of the method that the code writes, which a change of the method keeps.</summary>
     static readonly string[] AttributesThatOnlyMatterAtCalls =

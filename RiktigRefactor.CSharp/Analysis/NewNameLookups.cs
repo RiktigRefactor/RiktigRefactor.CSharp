@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 public static class NewNameLookups
 {
     /// <summary>Words that mean something to the compiler where a name can stand, and that Roslyn does not list as contextual keywords.</summary>
-    static readonly HashSet<string> WordsWithMeaning = new(StringComparer.Ordinal) { "dynamic", "nint", "nuint", "notnull", "unmanaged", "field", "extension", "allows", "var", "nameof", "_" };
+    static readonly HashSet<string> WordsWithMeaning = [with(StringComparer.Ordinal), "dynamic", "nint", "nuint", "notnull", "unmanaged", "field", "extension", "allows", "var", "nameof", "_"];
 
     /// <summary>True for an identifier that means nothing to the compiler anywhere, and that is written as the compiler reads it.</summary>
     public static bool IsPlainIdentifier(string name)

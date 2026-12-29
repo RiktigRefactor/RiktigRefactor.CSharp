@@ -17,8 +17,8 @@ public partial class CompiledProject
 {
     readonly Dictionary<TypeDefinitionHandle, string> _typeIds = [];
     readonly Dictionary<EntityHandle, string> _memberIds = [];
-    readonly Dictionary<string, TypeDefinitionHandle> _typesByName = new(StringComparer.Ordinal);
-    readonly Dictionary<string, CompiledProject> _references = new(StringComparer.Ordinal);
+    readonly Dictionary<string, TypeDefinitionHandle> _typesByName = [with(StringComparer.Ordinal)];
+    readonly Dictionary<string, CompiledProject> _references = [with(StringComparer.Ordinal)];
     readonly OperationDescriber _describer;
 
     public CompiledProject(ProjectId id, Compilation compilation, ImmutableArray<byte> image, IEnumerable<CompiledProject> references, OperationDescriber describer)

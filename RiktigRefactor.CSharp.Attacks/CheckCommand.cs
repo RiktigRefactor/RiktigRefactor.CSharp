@@ -11,7 +11,7 @@ public static class CheckCommand
         var programs = pass.FindPrograms(filter).ToList();
         if (programs.Count == 0)
         {
-            await output.WriteLineAsync($"No programs in {Path.Combine(pass.Path, "corpus")}.").ConfigureAwait(false);
+            await output.WriteLineAsync($"No programs in {Path.Combine(pass.Path, "corpus")}.", cancellationToken).ConfigureAwait(false);
             return 2;
         }
 
@@ -25,7 +25,7 @@ public static class CheckCommand
             }
 
             await WriteDetailsAsync(pass, refactoring, results, cancellationToken).ConfigureAwait(false);
-            await output.WriteLineAsync(Summarize(refactoring, results)).ConfigureAwait(false);
+            await output.WriteLineAsync(Summarize(refactoring, results), cancellationToken).ConfigureAwait(false);
             foundSomething |= results.Any(result => result is { Problem: not null, IsUnusableProgram: false });
         }
 

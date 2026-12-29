@@ -8,7 +8,7 @@ namespace RiktigRefactor.CSharp.Tool.Batches;
 /// <summary>The solution after some actions of a batch, and where its text comes from.</summary>
 public record Applied(Solution Solution, IReadOnlyList<BatchAction> Actions)
 {
-    readonly Dictionary<string, EditedText> _files = new(StringComparer.Ordinal);
+    readonly Dictionary<string, EditedText> _files = [with(StringComparer.Ordinal)];
 
     /// <summary>Gets the solution after the actions.</summary>
     public Solution Solution { get; private set; } = Solution;
@@ -21,7 +21,7 @@ public record Applied(Solution Solution, IReadOnlyList<BatchAction> Actions)
 
     public Applied Copy()
     {
-        var copy = new Applied(Solution, Actions) { Results = new(Results) };
+        var copy = new Applied(Solution, Actions) { Results = [with(Results)] };
         foreach (var (path, file) in this._files)
         {
             copy._files[path] = file.Copy();

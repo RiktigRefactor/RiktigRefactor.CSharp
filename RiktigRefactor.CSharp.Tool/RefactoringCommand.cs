@@ -151,7 +151,7 @@ public static class RefactoringCommand
         var (solution, workspaceRoot, result, commitFailed) = outcome;
         if (json)
         {
-            await standardOutput.WriteLineAsync(ToJson(result.WithWorkspaceRelativePaths(workspaceRoot))).ConfigureAwait(false);
+            await standardOutput.WriteLineAsync(ToJson(result.WithWorkspaceRelativePaths(workspaceRoot)), cancellationToken).ConfigureAwait(false);
         }
         else
         {
@@ -302,7 +302,7 @@ public static class RefactoringCommand
         await WriteReasonsAsync(result, standardError).ConfigureAwait(false);
         foreach (var warning in result.Warnings)
         {
-            await standardError.WriteLineAsync($"Warning ({warning.Code}): {warning.Message}{Describe(warning.Location)}").ConfigureAwait(false);
+            await standardError.WriteLineAsync($"Warning ({warning.Code}): {warning.Message}{Describe(warning.Location)}", cancellationToken).ConfigureAwait(false);
         }
 
         if (result.NewSolution is null)
@@ -312,26 +312,26 @@ public static class RefactoringCommand
 
         if (result.ReplacedOccurrences is { } replaced)
         {
-            await standardError.WriteLineAsync(replaced == 1 ? "Replaced the selection, which is the only occurrence." : $"Replaced {replaced} occurrences.").ConfigureAwait(false);
+            await standardError.WriteLineAsync(replaced == 1 ? "Replaced the selection, which is the only occurrence." : $"Replaced {replaced} occurrences.", cancellationToken).ConfigureAwait(false);
         }
 
         foreach (var (oldDocument, newDocument) in ChangedDocuments(oldSolution, result.NewSolution).DistinctBy(changed => DisplayPath(changed.Old), StringComparer.Ordinal))
         {
             var oldText = (await oldDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
-            await standardOutput.WriteAsync(UnifiedDiff.Format(DisplayPath(oldDocument), oldText, newText)).ConfigureAwait(false);
+            await standardOutput.WriteAsync(UnifiedDiff.Format(DisplayPath(oldDocument), oldText, newText), cancellationToken).ConfigureAwait(false);
         }
 
         foreach (var newDocument in AddedDocuments(oldSolution, result.NewSolution))
         {
             var newText = (await newDocument.GetTextAsync(cancellationToken).ConfigureAwait(false)).ToString();
-            await standardOutput.WriteAsync(UnifiedDiff.FormatNewFile(DisplayPath(newDocument), newText)).ConfigureAwait(false);
+            await standardOutput.WriteAsync(UnifiedDiff.FormatNewFile(DisplayPath(newDocument), newText), cancellationToken).ConfigureAwait(false);
         }
 
         if (result.Commit is not null)
         {
-            await standardOutput.WriteLineAsync().ConfigureAwait(false);
-            await standardOutput.WriteAsync(result.Commit.ToString()).ConfigureAwait(false);
+            await standardOutput.WriteLineAsync(cancellationToken).ConfigureAwait(false);
+            await standardOutput.WriteAsync(result.Commit.ToString(), cancellationToken).ConfigureAwait(false);
         }
     }
 

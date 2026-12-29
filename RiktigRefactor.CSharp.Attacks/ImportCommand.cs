@@ -16,8 +16,8 @@ public static class ImportCommand
 
         if (plan.StillWrong.Count > 0)
         {
-            await output.WriteLineAsync("Nothing was added, because these attacks still change behavior or crash. Fix the refactoring, or pass `--limitation PROGRAM/ID` for a documented limitation:").ConfigureAwait(false);
-            await output.WriteLineAsync(string.Join('\n', plan.StillWrong.Select(result => $"  {result}"))).ConfigureAwait(false);
+            await output.WriteLineAsync("Nothing was added, because these attacks still change behavior or crash. Fix the refactoring, or pass `--limitation PROGRAM/ID` for a documented limitation:", cancellationToken).ConfigureAwait(false);
+            await output.WriteLineAsync(string.Join('\n', plan.StillWrong.Select(result => $"  {result}")), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
@@ -27,8 +27,8 @@ public static class ImportCommand
             await File.WriteAllTextAsync(path, text, cancellationToken).ConfigureAwait(false);
         }
 
-        await output.WriteLineAsync($"Added {plan.Additions.Count} programs, and left out {plan.LeftOut.Count}.").ConfigureAwait(false);
-        await output.WriteLineAsync(string.Join('\n', [.. plan.LeftOut, "For the table in docs/hazards.md:", .. plan.HazardsRows])).ConfigureAwait(false);
+        await output.WriteLineAsync($"Added {plan.Additions.Count} programs, and left out {plan.LeftOut.Count}.", cancellationToken).ConfigureAwait(false);
+        await output.WriteLineAsync(string.Join('\n', [.. plan.LeftOut, "For the table in docs/hazards.md:", .. plan.HazardsRows]), cancellationToken).ConfigureAwait(false);
         return plan.Additions.Count == 0 ? 2 : 0;
     }
 }

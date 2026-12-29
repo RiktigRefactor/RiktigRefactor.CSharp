@@ -9,8 +9,9 @@ namespace RiktigRefactor.CSharp.Analysis;
 public static class TextsForPeople
 {
     /// <summary>Attributes whose strings are text for people, or the name of an assembly.</summary>
-    public static readonly HashSet<string> Attributes = new(StringComparer.Ordinal)
-    {
+    public static readonly HashSet<string> Attributes =
+    [
+        with(StringComparer.Ordinal),
         "System.ObsoleteAttribute",
         "System.ComponentModel.CategoryAttribute",
         "System.ComponentModel.DescriptionAttribute",
@@ -20,19 +21,19 @@ public static class TextsForPeople
         "System.Reflection.AssemblyProductAttribute",
         "System.Reflection.AssemblyTitleAttribute",
         "System.Runtime.CompilerServices.InternalsVisibleToAttribute",
-    };
+    ];
 
-    static readonly HashSet<string> Printing = new(StringComparer.Ordinal) { "Write", "WriteLine", "WriteAsync", "WriteLineAsync" };
+    static readonly HashSet<string> Printing = [with(StringComparer.Ordinal), "Write", "WriteLine", "WriteAsync", "WriteLineAsync"];
 
-    static readonly HashSet<string> Tracing = new(StringComparer.Ordinal)
-    {
-        "Write", "WriteLine", "WriteIf", "WriteLineIf", "Print", "Assert", "Fail", "TraceError", "TraceWarning", "TraceInformation",
-    };
+    static readonly HashSet<string> Tracing =
+    [
+with(StringComparer.Ordinal),         "Write", "WriteLine", "WriteIf", "WriteLineIf", "Print", "Assert", "Fail", "TraceError", "TraceWarning", "TraceInformation",
+    ];
 
-    static readonly HashSet<string> Logging = new(StringComparer.Ordinal) { "Log", "LogTrace", "LogDebug", "LogInformation", "LogWarning", "LogError", "LogCritical" };
+    static readonly HashSet<string> Logging = [with(StringComparer.Ordinal), "Log", "LogTrace", "LogDebug", "LogInformation", "LogWarning", "LogError", "LogCritical"];
 
     /// <summary>What an exception of a library calls the parameters whose texts it shows in its message.</summary>
-    static readonly HashSet<string> PartsOfMessages = new(StringComparer.Ordinal) { "message", "paramName", "objectName" };
+    static readonly HashSet<string> PartsOfMessages = [with(StringComparer.Ordinal), "message", "paramName", "objectName"];
 
     /// <summary>Whether the text is written directly as an argument of a call or attribute that only shows it.</summary>
     public static bool Has(SemanticModel model, ExpressionSyntax text, CancellationToken cancellationToken)

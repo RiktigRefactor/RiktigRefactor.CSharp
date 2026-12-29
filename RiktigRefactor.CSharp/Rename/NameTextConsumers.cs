@@ -13,13 +13,14 @@ public class NameTextConsumers(RenamedMemberLookups lookups)
     const string CallerArgumentExpressionAttribute = "System.Runtime.CompilerServices.CallerArgumentExpressionAttribute";
 
     /// <summary>Attributes that only the compiler's analysis or a debugger reads.</summary>
-    static readonly HashSet<string> AttributesForToolsOnly = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> AttributesForToolsOnly =
+    [
+        with(StringComparer.Ordinal),
         "System.Diagnostics.DebuggerDisplayAttribute",
         "System.Diagnostics.CodeAnalysis.MemberNotNullAttribute",
         "System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute",
         "System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute",
-    };
+    ];
 
     public async Task<bool> IsKnownNotToBeDataAsync(NameTextChange change, CancellationToken cancellationToken)
     {

@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// </summary>
 public class ArgumentIndependence(SemanticModel model, CancellationToken cancellationToken)
 {
-    readonly Dictionary<ISymbol, VariableUses> _uses = new(SymbolEqualityComparer.Default);
+    readonly Dictionary<ISymbol, VariableUses> _uses = [with(SymbolEqualityComparer.Default)];
 
     public bool AreIndependent(IArgumentOperation first, IArgumentOperation second)
         => !DeclaresNameUsedIn(first.Syntax, second.Syntax)

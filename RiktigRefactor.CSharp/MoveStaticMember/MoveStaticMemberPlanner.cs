@@ -16,8 +16,9 @@ namespace RiktigRefactor.CSharp.MoveStaticMember;
 /// </summary>
 public class MoveStaticMemberPlanner
 {
-    static readonly HashSet<string> ContextAttributeNames = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> ContextAttributeNames =
+    [
+        with(StringComparer.Ordinal),
         "SkipLocalsInitAttribute",
         "RequiresPreviewFeaturesAttribute",
         "SupportedOSPlatformAttribute",
@@ -25,7 +26,7 @@ public class MoveStaticMemberPlanner
         "RequiresUnreferencedCodeAttribute",
         "RequiresDynamicCodeAttribute",
         "RequiresAssemblyFilesAttribute",
-    };
+    ];
 
     readonly Solution _solution;
     readonly ISymbol _member;
