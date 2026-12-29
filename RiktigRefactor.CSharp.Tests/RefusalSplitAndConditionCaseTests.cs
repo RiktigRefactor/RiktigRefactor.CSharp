@@ -102,7 +102,6 @@ public class RefusalSplitAndConditionCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The condition has no `&&` to split.
     [Fact]
     [Spec("C# spec §13.8.2 The if statement")]
     public Task NotAnd()
