@@ -106,3 +106,11 @@
   `KeepsName` looks only for the old name, and `OperationDescriber` leaves out the names of tuple elements.
 - Renames in batch mode that also add code, such as `this.`, still get their edits from Roslyn's tree differ, which can join two edits at random, so that the batch is refused.
 - Refuse cleanly when the repo uses a language version the bundled analyzer cannot parse.
+- Tool problems found by refactoring this repo with itself:
+  - Extract Method declares `Dictionary<…>? x = …` for a value that is never null, where this repo uses `var`.
+  - A multi-line expression that becomes `=>` keeps the old indentation on its later lines.
+  - Extract Method can put a `CancellationToken` parameter before others (seen previewing the extraction of `FindNewErrorsAsync`).
+  - Extracting `declaration switch { … _ => (null, null) }` in `ReplaceInOneCopyAsync` is refused as `internal-verification-failed`; a more specific code would say why.
+  - Move Static Member with `--create-target` puts the new file next to the source member even when the target namespace belongs to another folder, as documented, but the file is misplaced.
+  - Replace Duplicate Method with Call can leave an unused `using` (seen in `SplitVerifier.cs`).
+  - Move Static Member adds `using`s out of order, and in a file without a `using` for the target namespace writes calls qualified, such as `Analysis.VariableUses.TypeOf(...)`.
