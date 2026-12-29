@@ -84,13 +84,13 @@ public class RewriteVerifier
         {
             return this._mayDisappear(oldName, oldModel)
                 ? null
-                : Internal(oldName, $"`{oldName.Identifier.ValueText}` was rewritten unexpectedly.");
+                : InternalFailureAt(oldName, $"`{oldName.Identifier.ValueText}` was rewritten unexpectedly.");
         }
 
         var newName = await FindNameAsync(this._rewrite.NewSolution, mapped.Document, mapped.Start, oldName.Identifier.ValueText, cancellationToken).ConfigureAwait(false);
         if (newName is null)
         {
-            return Internal(oldName, $"`{oldName.Identifier.ValueText}` could not be found after the change.");
+            return InternalFailureAt(oldName, $"`{oldName.Identifier.ValueText}` could not be found after the change.");
         }
 
         var newModel = (await this._rewrite.NewSolution.GetDocument(mapped.Document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
@@ -108,7 +108,7 @@ public class RewriteVerifier
             var newName = await FindNameAsync(this._rewrite.NewSolution, written.Document, written.Start, Unescaped(written.Piece.Text), cancellationToken).ConfigureAwait(false);
             if (newName is null)
             {
-                return Internal(null, $"The written name `{written.Piece.Text}` could not be found.");
+                return InternalFailureAt(null, $"The written name `{written.Piece.Text}` could not be found.");
             }
 
             var newModel = (await this._rewrite.NewSolution.GetDocument(written.Document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
@@ -154,7 +154,7 @@ public class RewriteVerifier
                     || this._rewrite.Types.Any(written => written.Document == documentId && written.Span.Contains(start));
                 if (!isAccounted)
                 {
-                    return Internal(name, $"The edit wrote `{name}`, which nothing checks.");
+                    return InternalFailureAt(name, $"The edit wrote `{name}`, which nothing checks.");
                 }
             }
         }
@@ -242,6 +242,6 @@ public class RewriteVerifier
     static RefusalReason BindingChanged(SyntaxNode? node, string message)
         => new(RefusalCodes.BindingWouldChange, message, node is null ? null : Ranges.FromSpan(node.SyntaxTree, node.Span), null);
 
-    static RefusalReason Internal(SyntaxNode? node, string message)
+    static RefusalReason InternalFailureAt(SyntaxNode? node, string message)
         => new(RefusalCodes.InternalVerificationFailed, message, node is null ? null : Ranges.FromSpan(node.SyntaxTree, node.Span), "Please report this as a bug.");
 }
