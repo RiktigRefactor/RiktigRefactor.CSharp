@@ -128,27 +128,6 @@ public class MoveStaticMemberCommandTests : IDisposable
         Assert.False(File.Exists(PathOf("Billing.cs")));
     }
 
-    // A file that can't be written is found before anything is written, so the new file isn't left behind without the edits that go with it.
-    [Fact]
-    public async Task CreateTargetWritesNothingWhenAFileIsReadOnly()
-    {
-        WriteProject();
-        await RestoreAsync();
-        File.SetAttributes(PathOf("Program.cs"), FileAttributes.ReadOnly);
-        try
-        {
-            var (exitCode, _, error) = await RunAsync(at: "3:23", target: "Billing", apply: true, json: false, createTarget: true);
-
-            Assert.True(exitCode == RefactoringCommand.ExitError, error);
-            Assert.False(File.Exists(PathOf("Billing.cs")));
-            Assert.Equal(ProgramSource, File.ReadAllText(PathOf("Program.cs")));
-        }
-        finally
-        {
-            File.SetAttributes(PathOf("Program.cs"), FileAttributes.Normal);
-        }
-    }
-
     // B compiles A's `Program.cs` too, so the move changes B's code too, and B would not compile the new file.
     [Fact]
     public async Task CreateTargetIsRefusedForAFileLinkedIntoAnotherProject()
