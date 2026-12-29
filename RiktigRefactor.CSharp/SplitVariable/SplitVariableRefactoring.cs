@@ -52,7 +52,7 @@ public static class SplitVariableRefactoring
         }
 
         var variable = context.Model.GetSymbolInfo(target, cancellationToken).Symbol!;
-        var function = FunctionAround(target);
+        var function = NestedFunctions.FunctionAround(target);
         var uses = function.DescendantNodes().OfType<IdentifierNameSyntax>()
             .Where(name => name.Identifier.ValueText == variable.Name && SymbolEqualityComparer.Default.Equals(context.Model.GetSymbolInfo(name, cancellationToken).Symbol, variable))
             .ToList();
@@ -93,15 +93,12 @@ public static class SplitVariableRefactoring
         return result with { Reasons = [.. result.Reasons.Select(reason => reason.Code == RefusalCodes.CallerInfo ? reason with { Code = RefusalCodes.NameSpelledByCode, Suggestion = "Write the text that the call gets as an argument first." } : reason)] };
     }
 
-    static SyntaxNode FunctionAround(SyntaxNode node)
-        => node.Ancestors().First(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or CompilationUnitSyntax);
-
     static RefusalReason? FindProblemWithPlace(CursorContext context, IdentifierNameSyntax target, ExpressionStatementSyntax statement, CancellationToken cancellationToken)
     {
-        var function = FunctionAround(target);
+        var function = NestedFunctions.FunctionAround(target);
         var isOfFunction = context.Model.GetSymbolInfo(target, cancellationToken).Symbol switch
         {
-            ILocalSymbol { IsRef: false } local => local.DeclaringSyntaxReferences is [var declaration] && declaration.GetSyntax(cancellationToken) is VariableDeclaratorSyntax declarator && FunctionAround(declarator) == function,
+            ILocalSymbol { IsRef: false } local => local.DeclaringSyntaxReferences is [var declaration] && declaration.GetSyntax(cancellationToken) is VariableDeclaratorSyntax declarator && NestedFunctions.FunctionAround(declarator) == function,
             IParameterSymbol { RefKind: RefKind.None } parameter => parameter.DeclaringSyntaxReferences is [var declaration] && declaration.GetSyntax(cancellationToken) is var syntax && syntax.Parent?.Parent is not TypeDeclarationSyntax && FunctionOf(syntax) == function,
             _ => false,
         };
