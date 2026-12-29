@@ -5,16 +5,34 @@ using System.Xml.Linq;
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files and `Directory.Packages.props` above it, and what they import.
+/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files and `Directory.Packages.props` above it, and what they import or make the SDK import by a property.
 /// Files of the SDK and of packages are not read.
 /// </summary>
 public static class BuildFiles
 {
     static readonly string[] NamesAbove = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props"];
 
+    /// <summary>Properties whose value the SDK imports, unless it always sets them itself: those in an `Import` of its `.props` and `.targets` files as `Project="$(Name)"`, but for other languages.</summary>
+    static readonly string[] ImportedProperties =
+    [
+        "DirectoryBuildPropsPath", "DirectoryBuildTargetsPath", "DirectoryPackagesPropsPath", "AlternateCommonProps", "LanguageTargets",
+        "CustomBeforeDirectoryBuildProps", "CustomAfterDirectoryBuildProps", "CustomBeforeDirectoryBuildTargets", "CustomAfterDirectoryBuildTargets",
+        "CustomBeforeMicrosoftCommonProps", "CustomAfterMicrosoftCommonProps", "CustomBeforeMicrosoftCommonTargets", "CustomAfterMicrosoftCommonTargets",
+        "CustomBeforeMicrosoftCommonCrossTargetingTargets", "CustomAfterMicrosoftCommonCrossTargetingTargets", "CustomBeforeMicrosoftCSharpTargets", "CustomAfterMicrosoftCSharpTargets",
+        "AfterMicrosoftNetSdkProps", "BeforeMicrosoftNETSdkTargets", "AfterMicrosoftNETSdkTargets", "BeforeTargetFrameworkInferenceTargets", "AfterTargetFrameworkInferenceTargets",
+        "CSharpCoreTargetsPath", "CSharpDesignTimeTargetsPath", "CSharpDevKitAdditionalProjectDataTargets", "CrossGenTargetsPath", "ILCompilerTargetsPath", "ILLinkTargetsPath",
+        "CodeAnalysisTargets", "MicrosoftNETBuildExtensionsTargets", "MsAppxPackageTargets", "MsTestToolsTargets", "ReportingServicesTargets", "VSTestTargets",
+        "NuGetBuildTasksPackTargets", "NuGetPropsFile", "NuGetRestoreTargets", "PublishProfileFullPath", "WebPublishProfileFile",
+        "NETCoreSdkBundledVersionsProps", "NETCoreSdkBundledCliToolsProps", "NETCoreSdkBundledMSBuildInformationProps",
+        "CustomBeforeRazorSdkTargets", "CustomAfterRazorSdkTargets", "RazorSdkCurrentVersionProps", "RazorSdkCurrentVersionTargets", "RazorDesignTimeTargets",
+        "CustomBeforeStaticWebAssetsSdkTargets", "CustomAfterStaticWebAssetsSdkTargets", "StaticWebAssetsSdkCurrentVersionProps", "StaticWebAssetsSdkCurrentVersionTargets",
+        "CustomBeforeBlazorWebAssemblySdkTargets", "CustomAfterBlazorWebAssemblySdkTargets",
+        "_BlazorWebAssemblyPropsFile", "_BlazorWebAssemblyTargetsFile", "_BlazorWebAssemblyVersionedTargetsFile", "_WebAssemblyPropsFile", "_WebAssemblyTargetsFile",
+    ];
+
     static readonly Regex InstalledFile = new(@"^\$\((MSBuildExtensionsPath\w*|MSBuildToolsPath\w*|MSBuildBinPath|MSBuildSDKsPath|VSToolsPath|MicrosoftNET\w*|NuGetPackageRoot|Pkg\w+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    /// <returns>All elements of the files. The contents of an imported file are inside its `Import` element, so the conditions around an element are those of its ancestors.</returns>
+    /// <returns>All elements of the files. The contents of an imported file are inside its `Import` element, or that of the property that names it, so the conditions around an element are those of its ancestors.</returns>
     public static List<XElement> Elements(string? projectPath)
     {
         if (projectPath is null || !File.Exists(projectPath))
@@ -67,14 +85,14 @@ public static class BuildFiles
         try
         {
             var root = XDocument.Load(path).Root!;
-            foreach (var import in root.Descendants().Where(element => element.Name.LocalName == "Import").ToList())
+            foreach (var import in root.Descendants().ToList())
             {
-                if (import.Attribute("Project") is not { } imported || import.Attribute("Sdk") is not null)
+                if (ImportedFiles(import) is not { } imported)
                 {
                     continue;
                 }
 
-                if (ImportedPaths(path, projectDirectory, imported.Value) is { } importedPaths)
+                if (ImportedPaths(path, projectDirectory, imported) is { } importedPaths)
                 {
                     import.Add(importedPaths.Select(importedPath => Load(importedPath, projectDirectory, [.. importedBy, path])));
                 }
@@ -91,6 +109,14 @@ public static class BuildFiles
             return null;
         }
     }
+
+    /// <summary>What the element says to import, itself or by a property that the SDK reads. MSBuild imports files before it runs a target.</summary>
+    static string? ImportedFiles(XElement element) => element switch
+    {
+        { Name.LocalName: "Import" } => element.Attribute("Sdk") is null ? element.Attribute("Project")?.Value : null,
+        { Parent.Name.LocalName: "PropertyGroup" } when IsNamed(element, ImportedProperties) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
+        _ => null,
+    };
 
     /// <returns>The files; empty if they belong to the SDK or a package, or are read anyway; null if they can't be found out.</returns>
     static List<string>? ImportedPaths(string importingFile, string projectDirectory, string imported)
