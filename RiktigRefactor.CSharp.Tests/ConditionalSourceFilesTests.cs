@@ -213,6 +213,14 @@ public class ConditionalSourceFilesTests : IDisposable
     }
 
     [Fact]
+    public void RefusesWhenAnImportedFileImportsAFileThatCannotBeFound()
+    {
+        WriteNextToProject("Files.props", """<Project><Import Project="$(BuildDirectory)common.targets" /></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject("""<Import Project="Files.props" />""")?.Code);
+    }
+
+    [Fact]
     public async Task EveryProvenRefactoringRefuses()
     {
         const string code = "class Program { static int Two() => 1 + int.Parse(\"1\"); static void Main() => Two(); } class Target { }";

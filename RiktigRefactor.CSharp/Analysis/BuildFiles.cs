@@ -90,7 +90,8 @@ public static class BuildFiles
 
         try
         {
-            var root = XDocument.Load(path).Root!;
+            // Not the root of an `XDocument`, which `Add` below would copy without its annotations.
+            var root = XElement.Load(path);
             foreach (var import in root.Descendants().ToList())
             {
                 if (ImportedFiles(import) is not { } imported)
