@@ -8,5 +8,6 @@ if ! command -v mise >/dev/null 2>&1; then
     exit 127
 fi
 
+scripts/check-sdk-versions.sh
 mise --quiet install
 mise task run build-and-test -- "$@"
