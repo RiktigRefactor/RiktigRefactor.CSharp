@@ -49,9 +49,9 @@ public class ExtractedOperationVerifier
         string? DescribeThisIfPassed(IOperation operation)
             => form.PassesThisAsParameter && operation is IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } ? DescribeVariable("this", operation) : null;
         string? DescribeIfDeclaredIn(TextSpan span, IOperation operation)
-            => ReferencedVariable(operation) is { } variable && IsDeclaredIn(variable, span) ? DescribeVariable(variable.Name, operation) : null;
+            => Analysis.VariableUses.ReferencedVariable(operation) is { } variable && IsDeclaredIn(variable, span) ? DescribeVariable(variable.Name, operation) : null;
         string? DescribeIfOneOf(IReadOnlySet<ISymbol> variables, IOperation operation)
-            => ReferencedVariable(operation) is { } variable && variables.Contains(variable) ? DescribeVariable(variable.Name, operation) : null;
+            => Analysis.VariableUses.ReferencedVariable(operation) is { } variable && variables.Contains(variable) ? DescribeVariable(variable.Name, operation) : null;
 
         this._outsideBefore = new OperationDescriber(oldSolution, MapOld, operation => DescribeIfOneOf(plan.VariablesDeclaredInSelectionAndReturned, operation));
         this._outsideAfter = new OperationDescriber(newSolution, KeepNew, operation => DescribeIfDeclaredIn(text.CallSiteDeclarationsSpan, operation));
@@ -88,14 +88,6 @@ public class ExtractedOperationVerifier
         var call = lambda?.Ancestors().OfType<InvocationExpressionSyntax>().FirstOrDefault(node => text.CallSpan.Contains(node.Span));
         return lambda is null || call is null ? null : (call, new FunctionBody(lambda.ExpressionBody, lambda.Block));
     }
-
-    /// <summary>The variable or parameter that an operation reads, writes or declares.</summary>
-    static ISymbol? ReferencedVariable(IOperation operation) => operation switch
-    {
-        ILocalReferenceOperation local => local.Local,
-        IParameterReferenceOperation parameter => parameter.Parameter,
-        _ => null,
-    };
 
     static string DescribeVariable(string name, IOperation operation)
         => $"variable {name} {operation.Type?.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} constant {operation.ConstantValue.HasValue}";
@@ -143,7 +135,7 @@ public class ExtractedOperationVerifier
             return $"The {this._form.Noun} is not called.";
         }
 
-        var passed = invocation.Arguments.Select(argument => ReferencedVariable(argument.Value)).Where(variable => variable is not null).ToList();
+        var passed = invocation.Arguments.Select(argument => Analysis.VariableUses.ReferencedVariable(argument.Value)).Where(variable => variable is not null).ToList();
         var passesThis = invocation.Arguments is [{ Value: IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } }, ..];
         var mustPassThis = this._form.PassesThisAsParameter && this._plan.InstanceType is not null;
         var expectedCount = this._plan.VariablesPassedIn.Count + (mustPassThis ? 1 : 0);
