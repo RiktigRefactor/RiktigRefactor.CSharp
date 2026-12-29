@@ -32,7 +32,7 @@ public class ArgumentCheck
         var document = SymbolIdentity.RegularDocumentId(rewrite.OldSolution, location.SourceTree)!;
         if (rewrite.MapOld(document, location.SourceSpan.Start) is not var (newDocument, newStart))
         {
-            return Failed(null, "The declaration of the function could not be found after the change.");
+            return RefactoringResult.InternalFailureAt(null, "The declaration of the function could not be found after the change.");
         }
 
         var before = ReorderedFunction.Create(rewrite.OldSolution, function);
@@ -54,14 +54,14 @@ public class ArgumentCheck
         {
             if (this._rewrite.MapOld(call.Document, call.Node.GetLastToken().SpanStart) is not var (document, start) || !remaining.Remove((document, start, call.Node.Kind()), out var changed))
             {
-                return Failed(call.Node, "A call of the function would call something else.");
+                return RefactoringResult.InternalFailureAt(call.Node, "A call of the function would call something else.");
             }
 
             var expected = Describe(call, index => index, position => this._rewrite.MapOld(call.Document, position)?.Start);
             var actual = Describe(changed, index => this._order.OldIndexes[index], position => position);
             if (!expected.SequenceEqual(actual, StringComparer.Ordinal))
             {
-                return Failed(call.Node, "An argument of this call would reach another parameter, or be converted differently.");
+                return RefactoringResult.InternalFailureAt(call.Node, "An argument of this call would reach another parameter, or be converted differently.");
             }
         }
 
@@ -111,7 +111,4 @@ public class ArgumentCheck
             : null;
 
     static bool IsCallOf(IOperation? operation, ReorderedFunction function) => FunctionReferences.CallOf(operation) is var (called, _) && function.Is(called);
-
-    static RefusalReason Failed(SyntaxNode? node, string message)
-        => new(RefusalCodes.InternalVerificationFailed, message, node is null ? null : Ranges.FromSpan(node.SyntaxTree, node.Span), "Please report this as a bug.");
 }
