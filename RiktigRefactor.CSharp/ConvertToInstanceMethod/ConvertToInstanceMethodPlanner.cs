@@ -315,12 +315,7 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
         }
 
-        var call = name.Parent switch
-        {
-            InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
-            MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
-            _ => null,
-        };
+        var call = CallOf(name);
         if (call is null)
         {
             return this._checkPreconditions
@@ -366,6 +361,13 @@ public class ConvertToInstanceMethodPlanner
         this._edits.Add(SourceEdit.Delete(documentId, deleted));
         return null;
     }
+
+    private static InvocationExpressionSyntax? CallOf(SimpleNameSyntax name) => name.Parent switch
+        {
+            InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
+            MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
+            _ => null,
+        };
 
     RefusalReason? FindCallProblem(SemanticModel model, InvocationExpressionSyntax call, ArgumentSyntax receiverArgument)
     {
