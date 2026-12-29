@@ -23,13 +23,16 @@ public static class BuildFiles
         "AfterMicrosoftNetSdkProps", "BeforeMicrosoftNETSdkTargets", "AfterMicrosoftNETSdkTargets", "BeforeTargetFrameworkInferenceTargets", "AfterTargetFrameworkInferenceTargets",
         "CSharpCoreTargetsPath", "CSharpDesignTimeTargetsPath", "CSharpDevKitAdditionalProjectDataTargets", "CrossGenTargetsPath", "ILCompilerTargetsPath", "ILLinkTargetsPath",
         "CodeAnalysisTargets", "MicrosoftNETBuildExtensionsTargets", "MsAppxPackageTargets", "MsTestToolsTargets", "ReportingServicesTargets", "VSTestTargets",
-        "NuGetBuildTasksPackTargets", "NuGetPropsFile", "NuGetRestoreTargets", "PublishProfileFullPath", "WebPublishProfileFile",
+        "NuGetBuildTasksPackTargets", "NuGetPropsFile", "NuGetRestoreTargets",
         "NETCoreSdkBundledVersionsProps", "NETCoreSdkBundledCliToolsProps", "NETCoreSdkBundledMSBuildInformationProps",
         "CustomBeforeRazorSdkTargets", "CustomAfterRazorSdkTargets", "RazorSdkCurrentVersionProps", "RazorSdkCurrentVersionTargets", "RazorDesignTimeTargets",
         "CustomBeforeStaticWebAssetsSdkTargets", "CustomAfterStaticWebAssetsSdkTargets", "StaticWebAssetsSdkCurrentVersionProps", "StaticWebAssetsSdkCurrentVersionTargets",
         "CustomBeforeBlazorWebAssemblySdkTargets", "CustomAfterBlazorWebAssemblySdkTargets",
         "_BlazorWebAssemblyPropsFile", "_BlazorWebAssemblyTargetsFile", "_BlazorWebAssemblyVersionedTargetsFile", "_WebAssemblyPropsFile", "_WebAssemblyTargetsFile",
     ];
+
+    /// <summary>Properties that say which publish profile the SDK imports, in `Microsoft.NET.Sdk.ImportPublishProfile.targets`, in every build and not only to publish.</summary>
+    static readonly string[] PropertiesOfPublishProfile = ["PublishProfile", "PublishProfileName", "PublishProfileFullPath", "WebPublishProfileFile", "AppDesignerFolder", "_PublishProfileRootFolder"];
 
     static readonly Regex InstalledFile = new(@"^\$\((MSBuildExtensionsPath\w*|MSBuildToolsPath\w*|MSBuildBinPath|MSBuildSDKsPath|VSToolsPath|MicrosoftNET\w*|NuGetPackageRoot|Pkg\w+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
@@ -81,6 +84,12 @@ public static class BuildFiles
 
     /// <summary>Whether the element is a property that names files for the SDK to import.</summary>
     public static bool IsImportingProperty(XElement element) => IsNamed(element, ImportedProperties);
+
+    public static bool IsAboutPublishProfile(XElement element) => IsNamed(element, PropertiesOfPublishProfile);
+
+    /// <summary>Whether the property, in the file with this path, makes the SDK import a publish profile that exists or can't be found out.</summary>
+    public static bool ImportsPublishProfile(XElement element, string path, string projectDirectory)
+        => IsAboutPublishProfile(element) && PublishProfiles(element) is { } profiles && ImportedPaths(path, projectDirectory, profiles) is not [];
 
     /// <summary>The values that an item gives the metadata, as attributes or as elements in it.</summary>
     public static IEnumerable<string> Metadata(XElement item, string name)
@@ -149,8 +158,28 @@ public static class BuildFiles
     {
         { Name.LocalName: "Import" } => element.Attribute("Sdk") is null ? element.Attribute("Project")?.Value : null,
         { Parent.Name.LocalName: "PropertyGroup" } when IsImportingProperty(element) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
+        { Parent.Name.LocalName: "PropertyGroup" } when IsAboutPublishProfile(element) && !ConditionalSourceFiles.IsInTarget(element) => PublishProfiles(element),
         _ => null,
     };
+
+    /// <summary>The profile that the property names, or, where it gives the profiles another place, all in that. Each can have a user file.</summary>
+    static string? PublishProfiles(XElement property)
+    {
+        const string DefaultFolder = "Properties";
+        var value = property.Value.Trim();
+        var profile = property.Name.LocalName.ToUpperInvariant() switch
+        {
+            "PUBLISHPROFILE" => $"$(MSBuildProjectDirectory)/{DefaultFolder}/PublishProfiles/{NameOfProfile(value)}.pubxml",
+            "PUBLISHPROFILENAME" => $"$(MSBuildProjectDirectory)/{DefaultFolder}/PublishProfiles/{value}.pubxml",
+            "APPDESIGNERFOLDER" => value == DefaultFolder ? null : $"$(MSBuildProjectDirectory)/{value}/PublishProfiles/*.pubxml",
+            "_PUBLISHPROFILEROOTFOLDER" => $"{value}/*.pubxml",
+            _ => value,
+        };
+        return string.IsNullOrEmpty(value) || profile is null ? null : $"{profile};{profile}.user";
+    }
+
+    /// <summary>The SDK leaves out the directory and extension that `PublishProfile` may have.</summary>
+    static string NameOfProfile(string value) => value.Contains("$(", StringComparison.Ordinal) ? value : Path.GetFileNameWithoutExtension(value.Replace('\\', '/'));
 
     /// <returns>The files; empty if they belong to the SDK or a package, or are read anyway; null if they can't be found out.</returns>
     static List<string>? ImportedPaths(string importingFile, string projectDirectory, string imported)

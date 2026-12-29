@@ -303,6 +303,37 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Null(FindProblemInProject("<PropertyGroup><BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/obj/</BaseIntermediateOutputPath></PropertyGroup>"));
     }
 
+    // The SDK imports the profile in every build, not only when it publishes.
+    [Theory]
+    [InlineData("<PublishProfile>Folder</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<publishProfile>Folder.pubxml</publishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("""<PublishProfile>Properties\PublishProfiles\Folder.pubxml</PublishProfile>""", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfileName>To.Folder</PublishProfileName>", "Properties/PublishProfiles/To.Folder.pubxml")]
+    [InlineData("<PublishProfile>Folder</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml.user")]
+    [InlineData("<PublishProfileFullPath>$(MSBuildProjectDirectory)/Folder.pubxml</PublishProfileFullPath>", "Folder.pubxml.user")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><AppDesignerFolder>Mine</AppDesignerFolder>", "Mine/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfile>$(Profile)</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><_PublishProfileRootFolder>$(MSBuildProjectDirectory)/Mine/</_PublishProfileRootFolder>", "Mine/Folder.pubxml")]
+    public void RefusesWhenAPublishProfileMayHaveTheCondition(string properties, string profile)
+    {
+        WriteNextToProject(profile, """<Project><ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject($"<PropertyGroup>{properties}</PropertyGroup>")?.Code);
+    }
+
+    [Theory]
+    [InlineData("<PublishProfile>Folder</PublishProfile>")]
+    [InlineData("<PublishProfile>DefaultContainer</PublishProfile>")]
+    [InlineData("<PublishProfile />")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><AppDesignerFolder>Properties</AppDesignerFolder>")]
+    public void AcceptsAnOrdinaryPublishProfile(string properties)
+    {
+        WriteNextToProject("Properties/PublishProfiles/Folder.pubxml", "<Project><PropertyGroup><Configuration>Release</Configuration><PublishDir>bin/publish/</PublishDir></PropertyGroup></Project>");
+        WriteNextToProject("Properties/PublishProfiles/Other.pubxml", """<Project><ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup></Project>""");
+
+        Assert.Null(FindProblemInProject($"<PropertyGroup>{properties}</PropertyGroup>"));
+    }
+
     [Fact]
     public async Task EveryProvenRefactoringRefuses()
     {

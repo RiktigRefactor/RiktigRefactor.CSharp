@@ -37,6 +37,7 @@ public class NewFileBuildInclusionTests : IDisposable
     [InlineData("<ItemGroup><OldProgram Include=\"@(Compile)\" Condition=\"'%(FileName)' != 'Tester.Program'\" /><Compile Remove=\"@(OldProgram)\" /></ItemGroup>", "")]
     [InlineData(RemovesOldProgram, "<ItemGroup><OldProgram Include=\"Numbers.cs\" /></ItemGroup>")]
     [InlineData("<ItemGroup><compile Remove=\"Numbers.cs\" /></ItemGroup>", "")]
+    [InlineData("<PropertyGroup><PublishProfile>Folder</PublishProfile></PropertyGroup>", "")]
     [InlineData("<PropertyGroup><AfterMicrosoftNetSdkProps>$(MSBuildProjectDirectory)/more.props</AfterMicrosoftNetSdkProps></PropertyGroup>", "")]
     public void ThePackageMayChangeWhatIsCompiled(string packageContent, string projectContent)
         => Assert.Equal("new-file-not-in-build", FindProblem(packageContent, projectContent)?.Code);
@@ -47,6 +48,17 @@ public class NewFileBuildInclusionTests : IDisposable
     [InlineData("<PropertyGroup><customAfterMicrosoftCommonTargets>more.targets</customAfterMicrosoftCommonTargets></PropertyGroup>")]
     public void TheProjectMayChangeWhatIsCompiled(string projectContent)
         => Assert.Equal("new-file-not-in-build", FindProblem(string.Empty, projectContent)?.Code);
+
+    [Theory]
+    [InlineData("Folder", false)]
+    [InlineData("DefaultContainer", true)]
+    public void ThePublishProfileMayChangeWhatIsCompiledWhenItIsInTheProject(string profile, bool compilesNewFile)
+    {
+        var profiles = Directory.CreateDirectory(Path.Combine(this._directory, "App", "Properties", "PublishProfiles"));
+        File.WriteAllText(Path.Combine(profiles.FullName, "Folder.pubxml"), "<Project><ItemGroup><Compile Remove=\"Numbers.cs\" /></ItemGroup></Project>");
+
+        Assert.Equal(compilesNewFile, FindProblem(string.Empty, $"<PropertyGroup><PublishProfile>{profile}</PublishProfile></PropertyGroup>") is null);
+    }
 
     [Fact]
     public void AnOrdinaryProjectCompilesTheNewFile()

@@ -111,6 +111,7 @@ public static class NewFileBuildInclusion
         var customization = elements.FirstOrDefault(element => BuildFiles.IsNamed(element, "Compile")
             || ChangesDefaultItems(element)
             || BuildFiles.IsImportingProperty(element)
+            || BuildFiles.ImportsPublishProfile(element, path, projectDirectory)
             || (element.Name.LocalName == "Import" && !IsAncestorBuildFileImport(element.Attribute("Project")?.Value, path, projectDirectory)));
         return Describe(path, customization);
     }
@@ -256,6 +257,7 @@ public static class NewFileBuildInclusion
 
             var customization = elements.FirstOrDefault(element => (BuildFiles.IsNamed(element, "Compile") && element.Attribute("Remove") is not null && !RemovesOnlyOtherFiles(element, inputs))
                 || ChangesDefaultItems(element)
+                || BuildFiles.IsAboutPublishProfile(element)
                 || (BuildFiles.IsImportingProperty(element) && !ImportsOnlyWithinPackage(element, path, packageDirectory))
                 || (element.Name.LocalName == "Import" && !IsImportWithinPackage(element.Attribute("Project")?.Value, path, packageDirectory) && !IsSkippedImport(element, package, inputs)));
             if (customization is not null)
