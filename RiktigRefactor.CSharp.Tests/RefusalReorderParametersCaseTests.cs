@@ -362,7 +362,6 @@ public class RefusalReorderParametersCaseTests
             .ExpectRefusal("generated-code")
             .RunAsync();
 
-    // A parameter is missing.
     [Fact]
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task MissingName()
