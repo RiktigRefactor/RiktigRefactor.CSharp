@@ -2,6 +2,9 @@
 
 ## Remaining work
 
+- Rename refuses every name in the solution (`binding-would-change`) when the program calls a record's synthesized `ToString`, `Equals`, `GetHashCode` or `Deconstruct` by name, even if the renamed symbol has nothing to do with the record.
+  `BindingVerifier` looks for a token with the member's name where the member is declared, but a synthesized member has the location of the record's name; `SymbolIdentity.DeclaringTokenText` should give that name, as it does for constructors.
+  In this repo, [one call](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/3d2cb26a8470c2c0726fa49cb3bcb6b067fc1642/RiktigRefactor.CSharp.Attacks/AttackRunner.cs#L86) blocks every rename in the whole solution.
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has, the most useful for the effort first; the issues have the details and counts:
@@ -68,6 +71,7 @@
   `Negation` now only removes a `!`; Simplify Negation and Invert If, in the [specification's list](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/TODO.md), need the same.
 - Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
+  Then an expression that is not a constant in an `async` method, when every call is awaited at once, so that an exception comes out at the same place.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
 - Change Comment and Remove Comment:
   - Count in projects that are built how often a source generator reads the file (`code-would-change`), or could where files are not loaded (`conditional-source-file`), as with the interceptors of the SDK for ASP.NET Core, and accept an interceptor whose hash alone changes.
@@ -82,7 +86,7 @@
   - Inline Variable: a field read whose use is in the first statement of a `checked` or `try` block that comes right after the declaration; a call there would run under other rules.
   - Extract Variable with several occurrences, one kind at a time and each with a proof: between reads of a property, an assignment of another member (`order.Name = ""` for `order.Total`), a call of a function of the program whose whole body is harmless, and library calls that only read; as the expression, a concatenation of strings, whose copies only `ReferenceEquals` tells apart, a static field that is not `readonly` or not of a built-in type, a parameter that is `in`, `ref` or `out`, a field of a struct in its own members, and calls such as `Math.Max` or `name.Trim()`.
   - Extract Constant, for a collection: a type with a static constructor, which has run before any other code of a class that is not nested; a static initializer that makes a logger or a `Regex`; an `#if` in a file of the type that gives it no static initializer; `string.Join` with an array; a new `List`; a collection expression; and a further occurrence with other spacing.
-  - Extract Variable: an expression in an initializer, or after `&&`, `||`, `??` or `?.`, which is what it refuses most in real projects.
+  - Extract Variable: an expression in an initializer, in a collection expression (`["restore", PathOf("Sample.csproj")]`), or after `&&`, `||`, `??` or `?.`, which is what it refuses most in real projects.
   - Make Method Static: a call through a receiver that may be null or has a constructed generic type.
   - Extract Non-capturing Lambda / IIFE: every assignment in a `try` to a variable read outside the selection, and primary constructor parameters.
   - Both extractions: a variable that the selection declares and a lambda captures, when a label before the selection in its block has a `goto` that can't run after the selection, or when the variable is declared in a block inside the selection, which each run enters again; and in Extract Method, any `goto case` or `goto default` in a `switch` around the selection.
@@ -93,11 +97,13 @@
   - Consolidate Duplicate Conditional Fragments and Move Statement into Branches: a branch or statement that shares its line with a brace, and, in Move Statement into Branches with several copies, a named tuple element that the statement declares or a member of an anonymous type.
   - Simplify Constant Condition: a `return;` that is dropped from a lambda, such as one given to `Task.Run`, and a `return` with a value in a lambda whose type is written.
   - Split And-Condition and Join Nested Ifs: a variable of the condition that a lambda captures, when no `goto` can jump back to before the `if`.
-  - Rename: tuple elements, and any name when the program calls a record's synthesized `Equals`, `Deconstruct`, `GetHashCode` or `ToString`.
-  - Both extractions, from the fifth pass: one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with `ref-or-pointer-across-boundary`, such as a `DateTime` local declared in the selection, `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection.
+  - Rename: tuple elements.
+  - Both extractions, from the fifth pass: one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with `ref-or-pointer-across-boundary`, such as a `DateTime` local declared in the selection, a local of a library's struct (`SymbolRenameOptions` in `RenameInCompilingCodeAsync`), `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection.
   - Both extractions: a method that only reads a struct, called on a variable of a struct type or of a type parameter, such as `first.Area()` (`struct-mutation-possible`), which its body could show; and any `dynamic` operation.
   - Both extractions, for a selection that returns from the function around it: an async function with its own task type; and in a `try`, a variable that the selection writes and that only code before it, or on a path that the `return` ends, reads.
   - Both extractions: an element of a tuple literal that gives it its name, such as `t.Length`, which the call could be given (`Length: …`); and a nested type of another construction of the generic type around the selection (`P<string>.Inner` in `P<T>`), which could be written in full.
+  - Extract Method: a selection with a `using` declaration that goes to the end of a function that returns nothing (`disposal-would-move`), since nothing runs between the two disposals.
+    The suggestion, to extend the selection to the end of the block, does not help there.
   - Extract Method: a selection that touches a keyword (`return-x`, `else(…)`), which needs a space before the call.
   - Unroll Loop: a lambda that captures only the `for` variable, whose delegates are equal, when nothing compares them.
   - Introduce Guard Clause: top-level statements, and the first form with other layouts, which the other forms accept.
@@ -113,6 +119,7 @@
   Load a solution with the MSBuild of the repo's SDK, which `MSBuildLocator` finds; test first that this works in a single file, and fall back to `dotnet msbuild` for sources, references and defines if not.
 - Decide whether the other refactorings should accept an attribute that the workspace declares, as Extract Method does.
   Make Method Static, Convert Static Method to Instance Method, Reorder Parameters, Extract Object from Arguments, Replace Parameter with Value and Replace Duplicate Method with Call refuse one on the method or a parameter, though they accept one of a library with `framework-may-use`; Move Static Member refuses one that is given the member's `nameof`.
+  In this repo, `[Spec]` keeps Make Method Static from any test that has it, and so keeps large test classes from being split with Move Static Member.
 - Split Variable accepts a change that reflection can see: with `Item3 = 2; var pair = (Item3, "two"); var read = () => pair;`, the tuple element gets the name of the new variable, because `Item3` could not name it before.
   `KeepsName` looks only for the old name, and `OperationDescriber` leaves out the names of tuple elements.
 - Renames in batch mode that also add code, such as `this.`, still get their edits from Roslyn's tree differ, which can join two edits at random, so that the batch is refused.
@@ -125,3 +132,6 @@
   - Move Static Member with `--create-target` puts the new file next to the source member even when the target namespace belongs to another folder, as documented, but the file is misplaced (moving [`IsWritten`](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/130bba3a0611abf0cdb46563333597a0fa091a9d/RiktigRefactor.CSharp/ExtractObjectFromArguments/ExtractObjectFromArgumentsRefactoring.cs#L276-L280) to `RiktigRefactor.CSharp.Analysis.WrittenNames` would create the file in `ExtractObjectFromArguments/`).
   - Replace Duplicate Method with Call can leave an unused `using` (seen in `SplitVerifier.cs`) ([result](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/9a2df39d00e54bdfeb43ea7d1e91bb519c645f6e/RiktigRefactor.CSharp/SplitVariable/SplitVerifier.cs#L3)).
   - Move Static Member adds `using`s out of order, and in a file without a `using` for the target namespace writes calls qualified, such as `Analysis.VariableUses.TypeOf(...)` ([order](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/130bba3a0611abf0cdb46563333597a0fa091a9d/RiktigRefactor.CSharp/Analysis/MethodTargets.cs#L1-L6), [qualified](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/130bba3a0611abf0cdb46563333597a0fa091a9d/RiktigRefactor.CSharp/ChainExclusiveIfs/ConstantTest.cs#L39-L41)).
+    Replace Duplicate Method with Call also writes such calls, `Infrastructure.CaseRunner.TestsDirectory()` ([result](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/2d1fc8e9b0a036e3362292310aa17c663c5a4b1f/RiktigRefactor.CSharp.Tests/HazardAnswersTests.cs#L47)).
+  - Introduce Guard Clause drops the braces of the `if`, and leaves no blank line after the guard ([input](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/3d2cb26a8470c2c0726fa49cb3bcb6b067fc1642/RiktigRefactor.CSharp/Rewriting/RewriteVerifier.cs#L155)).
+  - Make Method Static writes `async static` instead of `static async`, and qualifies calls inside the type itself (previewed on [`RestoreAsync`](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/3d2cb26a8470c2c0726fa49cb3bcb6b067fc1642/RiktigRefactor.CSharp.Tests/ConvertToInstanceMethodCommandTests.cs#L78)).
