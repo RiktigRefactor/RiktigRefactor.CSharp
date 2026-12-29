@@ -24,6 +24,7 @@ When there are several, or the current directory has a solution filter (`.slnf`)
 - `--json` prints the result using the shared protocol, without the diff.
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
   The subject starts with `. r`, or with `! r` when the change relies on an `--allow-…` option or a warning says that something may break, and the body then names the option or the warning.
+  A change of comments only has `c` instead of `r`.
   Those warnings are `framework-may-use`, `dynamic-access` and `string-matches-old-name`; `visible-outside-workspace` alone keeps `. r`, and the body names it after saying that the change preserves behavior.
   The `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version.
   The `Refactor:` trailer ends with the request's `options` as JSON, such as `Refactor: rename csharp src/Order.cs:12:17 {"newName":"Total"}`, as the specification's [Body and trailers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/commit-message-generation.md#body-and-trailers) says.

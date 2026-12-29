@@ -1,0 +1,78 @@
+﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.ChangeComment;
+using RiktigRefactor.CSharp.Tests.Infrastructure;
+
+namespace RiktigRefactor.CSharp.Tests;
+
+/// <summary>
+/// Removes and replaces every comment of the case inputs, and compares the code before and after in another way than the refactoring does.
+/// It does so with none of the symbols that the file tests and with all of them, though the refactoring sees only one of the two.
+/// </summary>
+public class EveryCommentTests
+{
+    static readonly string[] NewTexts = ["// a", "// a\n  // b", "/* a */", "/* a\n   b */", "/* a\n#else\n b */", "/// <a/>", "// a */ b", "/* a */ b"];
+
+    [Theory]
+    [InlineData("ChangeComment")]
+    [InlineData("RemoveComment")]
+    [InlineData("ExtractMethod")]
+    [InlineData("SimplifyConstantCondition")]
+    [InlineData("Rename")]
+    public void RemovingOrReplacingItKeepsTheCode(string refactoring)
+    {
+        var accepted = 0;
+        foreach (var (path, text) in TestCase.FindDirectories(refactoring).SelectMany(directory => TestCase.Load($"{refactoring}/{directory}").InputFiles.Where(file => file.Key.EndsWith(".cs", StringComparison.Ordinal)).Select(file => (Name: $"{directory}/{file.Key}", Text: file.Value))))
+        {
+            var symbols = SymbolsIn(text);
+            foreach (var options in new[] { ProgramRunner.ParseOptions, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols) }.Take(symbols.Length == 0 ? 1 : 2))
+            {
+                accepted += CountAccepted(path, text, options, symbols);
+            }
+        }
+
+        Assert.True(accepted > 100, $"Only {accepted} edits were accepted.");
+    }
+
+    static int CountAccepted(string path, string text, CSharpParseOptions options, string[] symbols)
+    {
+        var root = CSharpSyntaxTree.ParseText(text, options, path).GetRoot(TestContext.Current.CancellationToken);
+        var file = new CommentedFile(path, SourceText.From(text));
+        var accepted = 0;
+        foreach (var comment in WholeComment.AllIn(root))
+        {
+            foreach (var newText in NewTexts.Prepend(null))
+            {
+                if (CommentEdit.Plan(file, [root], comment.Span, newText).Edit is not { } edit)
+                {
+                    continue;
+                }
+
+                accepted++;
+                Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions), CodeOf(edit.FileText, ProgramRunner.ParseOptions));
+                Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)), CodeOf(edit.FileText, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)));
+            }
+        }
+
+        return accepted;
+    }
+
+    /// <summary>
+    /// The tokens, each with the kinds of the nodes around it, and after them the directives.
+    /// <see cref="SyntaxFactory.AreEquivalent(SyntaxNode, SyntaxNode, bool)"/> won't do: it tells a block with one statement from the same one that is longer than 60 characters.
+    /// </summary>
+    static string CodeOf(string text, CSharpParseOptions options)
+    {
+        var root = CSharpSyntaxTree.ParseText(text, options).GetRoot();
+        var tokens = root.DescendantTokens().Select(token => $"{token.Text} {string.Join(' ', token.Parent!.AncestorsAndSelf().Select(node => node.Kind()))}");
+        var directives = root.DescendantTrivia().Where(trivia => trivia.IsDirective).Select(trivia => trivia.GetStructure()!.NormalizeWhitespace().ToFullString().Split("//")[0].Trim());
+        return string.Join('\n', tokens.Concat(directives));
+    }
+
+    static string[] SymbolsIn(string text)
+        => [.. CSharpSyntaxTree.ParseText(text).GetRoot().DescendantNodes(descendIntoTrivia: true).OfType<ConditionalDirectiveTriviaSyntax>()
+            .SelectMany(directive => directive.Condition.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>())
+            .Select(name => name.Identifier.ValueText).Distinct(StringComparer.Ordinal)];
+}

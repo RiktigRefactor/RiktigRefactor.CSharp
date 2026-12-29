@@ -19,6 +19,7 @@ public static class WarningKinds
         new(WarningCodes.SimilarExpressionLeft, false),
         new(WarningCodes.StringMatchesOldName, true),
         new(WarningCodes.TargetCreated, false),
+        new(WarningCodes.ToolMayReadComment, false),
         new(WarningCodes.VisibleOutsideWorkspace, true),
     ];
 

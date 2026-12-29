@@ -14,5 +14,6 @@ public static class WarningCodes
     public const string DynamicAccess = "dynamic-access";
     public const string NameTextChanged = "name-text-changed";
     public const string FrameworkMayUse = "framework-may-use";
+    public const string ToolMayReadComment = "tool-may-read-comment";
     public const string CommitFailed = "commit-failed";
 }

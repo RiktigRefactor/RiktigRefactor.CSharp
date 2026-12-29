@@ -42,6 +42,8 @@ This is the C# implementation of the [RiktigRefactor specification](https://gith
 | [Inline Function](docs/inline-function.md) (static methods with one `return`, at the end) | 🟡 |
 | [Remove Dead Assignment](docs/remove-dead-assignment.md) | 🟡 |
 | [Inline Variable](docs/inline-variable.md) | 🟡 |
+| [Change Comment](docs/change-comment.md) | 🟡 |
+| [Remove Comment](docs/change-comment.md) | 🟡 |
 | [Remove Unused Using](docs/remove-unused-using.md) (Python: Remove Unused Import) | 🟡 |
 | [Introduce Guard Clause](docs/introduce-guard-clause.md) | 🟡 |
 | [Split And-Condition](docs/split-and-condition.md) | 🟡 |
@@ -85,6 +87,8 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
   * [Inline Function](#inline-function)
   * [Remove Dead Assignment](#remove-dead-assignment)
   * [Inline Variable](#inline-variable)
+  * [Change Comment](#change-comment)
+  * [Remove Comment](#remove-comment)
   * [Remove Unused Using](#remove-unused-using)
   * [Introduce Guard Clause](#introduce-guard-clause)
   * [Split And-Condition](#split-and-condition)
@@ -652,6 +656,46 @@ var doubled = (a + b) * 2;
 ```
 
 See more details in [docs/inline-variable.md](docs/inline-variable.md).
+
+### Change Comment
+
+Change Comment replaces a comment with another one, and proves that the program stays the same.
+You decide that the comment should change, and give the new text; the tool can't tell whether it is true.
+
+#### Before
+
+```csharp
+// get the rows
+// and sort them
+Array.Sort(rows, (a, b) => a.Length - b.Length);
+```
+
+#### After
+
+```csharp
+// Ties can come in any order.
+Array.Sort(rows, (a, b) => a.Length - b.Length);
+```
+
+See more details in [docs/change-comment.md](docs/change-comment.md).
+
+### Remove Comment
+
+Remove Comment deletes a comment, and proves that the program stays the same.
+
+#### Before
+
+```csharp
+return rows[^1]; // last one
+```
+
+#### After
+
+```csharp
+return rows[^1];
+```
+
+See more details in [docs/change-comment.md](docs/change-comment.md).
 
 ### Remove Unused Using
 

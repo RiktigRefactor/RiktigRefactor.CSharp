@@ -117,4 +117,9 @@ public static class RefusalCodes
     public const string InvalidSelectionPattern = "invalid-selection-pattern";
     public const string PatternNotFound = "pattern-not-found";
     public const string PatternAmbiguous = "pattern-ambiguous";
+    public const string NotOneWholeComment = "not-one-whole-comment";
+    public const string NewTextNotOneComment = "new-text-not-one-comment";
+    public const string CommentUnchanged = "comment-unchanged";
+    public const string CommentReadByLanguage = "comment-read-by-language";
+    public const string CodeWouldChange = "code-would-change";
 }

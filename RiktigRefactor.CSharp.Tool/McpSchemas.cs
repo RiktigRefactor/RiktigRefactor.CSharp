@@ -81,6 +81,7 @@ public static class McpSchemas
         {
             OptionKind.Boolean => Boolean(option.Description),
             OptionKind.Text => Text(option.Description),
+            OptionKind.LongText => new JsonObject { ["type"] = "string", ["description"] = option.Description },
             OptionKind.Names => new JsonObject { ["type"] = "object", ["additionalProperties"] = Text("The new name."), ["minProperties"] = 1, ["description"] = option.Description },
             OptionKind.TextList => List(Text("A name."), option.Description),
             OptionKind.Location => Location($"{option.Description} Its file defaults to that of `location`.", "selectionPattern"),

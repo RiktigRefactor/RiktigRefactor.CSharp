@@ -104,6 +104,7 @@ public static class RequestParser
         {
             OptionKind.Boolean => Boolean(value, option.Name),
             OptionKind.Text => Text(value, option.Name),
+            OptionKind.LongText => value.ValueKind == JsonValueKind.String ? value.GetString()! : throw new ArgumentException($"`{option.Name}` must be a string."),
             OptionKind.TextList => (IReadOnlyList<string>)[.. Items(value, option.Name).Select(item => Text(item, option.Name))],
             OptionKind.Location => Location(value, option.Name),
             OptionKind.Names => Names(value, option.Name),

@@ -53,6 +53,8 @@ public class CaseCoverageTests
     [InlineData("ReorderParameters")]
     [InlineData("UnrollLoop")]
     [InlineData("RemoveUnusedUsing")]
+    [InlineData("ChangeComment")]
+    [InlineData("RemoveComment")]
     [InlineData("ReturnFromEachBranch")]
     [InlineData("IntroduceGuardClause")]
     [InlineData("InlineVariable")]
