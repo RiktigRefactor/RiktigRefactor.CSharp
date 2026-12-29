@@ -25,9 +25,12 @@ public static class GeneratorWorkspace
     {
         var solution = new AdhocWorkspace().CurrentSolution;
         var project = AddProject(ref solution, "App", OutputKind.ConsoleApplication);
-        solution = solution.AddAnalyzerReference(project, new AnalyzerFileReference(typeof(TypeNamesSourceGenerator).Assembly.Location, new TestAssemblyLoader()));
+        solution = solution.AddAnalyzerReference(project, TestGenerators(typeof(TypeNamesSourceGenerator).Assembly.Location));
         return solution.AddAdditionalDocument(DocumentId.CreateNewId(project), additionalFile, SourceText.From(additionalText), filePath: additionalFile);
     }
+
+    /// <param name="path">The assembly of the tests, or a copy of it.</param>
+    public static AnalyzerReference TestGenerators(string path) => new AnalyzerFileReference(path, new TestAssemblyLoader());
 
     public static Solution AddDocument(Solution solution, string name, string text)
     {

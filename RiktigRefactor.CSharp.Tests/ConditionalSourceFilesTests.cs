@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.ChainExclusiveIfs;
-using RiktigRefactor.CSharp.ChangeComment;
 using RiktigRefactor.CSharp.ConsolidateConditionalFragments;
 using RiktigRefactor.CSharp.ConvertToInstanceMethod;
 using RiktigRefactor.CSharp.ExtractConstant;
@@ -40,8 +39,6 @@ public class ConditionalSourceFilesTests : IDisposable
 {
     static readonly Dictionary<string, Func<Solution, DocumentId, int, Task<RefactoringResult>>> Refactorings = new(StringComparer.Ordinal)
     {
-        ["Change Comment"] = (solution, document, position) => ChangeCommentRefactoring.ChangeAsync(solution, document, new TextSpan(position, "// one".Length), "// two", experimental: true),
-        ["Remove Comment"] = (solution, document, position) => RemoveCommentRefactoring.RemoveAsync(solution, document, new TextSpan(position, "// one".Length), experimental: true),
         ["Chain Exclusive Ifs"] = (solution, document, position) => ChainExclusiveIfsRefactoring.ChainAsync(solution, document, position, experimental: true),
         ["Consolidate Duplicate Conditional Fragments"] = (solution, document, position) => ConsolidateConditionalFragmentsRefactoring.ConsolidateAsync(solution, document, position, experimental: true),
         ["Convert Static Method to Instance Method"] = (solution, document, position) => ConvertToInstanceMethodRefactoring.MoveAsync(solution, document, position, "order", experimental: true),
@@ -73,8 +70,6 @@ public class ConditionalSourceFilesTests : IDisposable
 
     public static TheoryData<string, string> OtherRefactorings { get; } = new()
     {
-        { "Change Comment", "static void Run(Order order, bool isOpen, int count)\n{\n|// one\nLog(1);\n}" },
-        { "Remove Comment", "static void Run(Order order, bool isOpen, int count)\n{\n|// one\nLog(1);\n}" },
         { "Chain Exclusive Ifs", "static void Run(Order order, bool isOpen, int count)\n{\n|if (count == 1) { Log(1); }\nif (count == 2) { Log(2); }\n}" },
         { "Consolidate Duplicate Conditional Fragments", "static void Run(Order order, bool isOpen, int count)\n{\n|if (isOpen)\n{\nLog(1);\n}\nelse\n{\nLog(1);\n}\n}" },
         { "Convert Static Method to Instance Method", "static void Run(Order order, bool isOpen, int count) => Total(new Order()); public static int |Total(Order order) => order.Count;" },

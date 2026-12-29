@@ -38,7 +38,9 @@ static class CommentChange
 
         var changed = SourceText.From(edit.FileText, file.Text.Encoding, file.Text.ChecksumAlgorithm);
         var newSolution = copies.Aggregate(solution, (current, copy) => current.WithDocumentText(copy, changed));
-        if (await FindProblemAsync(solution, newSolution, cancellationToken).ConfigureAwait(false) is { } problem)
+        var (unloaded, unloadedCall) = UnloadedCode.FindProblems(solution, file, roots, edit, cancellationToken);
+        var refused = unloaded ?? (allowCallerInfoChanges ? null : unloadedCall);
+        if ((refused ?? await FindProblemAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)) is { } problem)
         {
             return RefactoringResult.Refuse(problem);
         }
@@ -51,13 +53,13 @@ static class CommentChange
 
         var callerInfoChanges = await CallerInfoChanges.FindAsync(solution, copies, newSolution, copies, (copy, start) => Map(edit, copy, start), cancellationToken).ConfigureAwait(false);
         var fileEdit = new FileEdit(file.Path, Ranges.ToPosition(file.Text, edit.Span.Start), Ranges.ToPosition(file.Text, edit.Span.End), edit.NewText);
-        var result = new RefactoringResult(RefactoringStatus.Success, [fileEdit], edit.Warnings, []) { NewSolution = newSolution };
+        IEnumerable<Warning> warnings = unloadedCall is null ? edit.Warnings : [.. edit.Warnings, new Warning(WarningCodes.CallerInfoChanged, unloadedCall.Message, unloadedCall.Location)];
+        var result = new RefactoringResult(RefactoringStatus.Success, [fileEdit], [.. warnings], []) { NewSolution = newSolution };
         return CallerInfoChanges.Apply(result, [.. callerInfoChanges.Distinct()], allowCallerInfoChanges);
     }
 
     static async Task<RefusalReason?> FindProblemAsync(Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
-        => ConditionalSourceFiles.FindProblem(oldSolution)
-            ?? await GeneratedFiles.FindEditedAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
+        => await GeneratedFiles.FindEditedAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false)
             ?? await InterceptorLocations.FindAsync(oldSolution, cancellationToken).ConfigureAwait(false)
             ?? await FindReadingGeneratorAsync(oldSolution, newSolution, cancellationToken).ConfigureAwait(false);
 
