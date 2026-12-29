@@ -10,4 +10,7 @@ public static class NestedFunctions
 
     /// <summary>True if <paramref name="node"/> is in a function nested in <paramref name="outer"/>, one of its ancestors.</summary>
     public static bool IsInsideOne(SyntaxNode node, SyntaxNode outer) => node.Ancestors().TakeWhile(ancestor => ancestor != outer).Any(IsNestedFunction);
+
+    internal static SyntaxNode FunctionAround(SyntaxNode node)
+        => node.Ancestors().First(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or CompilationUnitSyntax);
 }

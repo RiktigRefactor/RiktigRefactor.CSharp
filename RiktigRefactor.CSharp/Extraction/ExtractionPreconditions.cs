@@ -127,7 +127,7 @@ public static class ExtractionPreconditions
         foreach (var ancestor in first.Ancestors())
         {
             var isQueryClause = ancestor is QueryExpressionSyntax;
-            var isExpressionTreeLambda = ancestor is AnonymousFunctionExpressionSyntax lambda && IsExpressionTree(model.GetTypeInfo(lambda, cancellationToken).ConvertedType);
+            var isExpressionTreeLambda = ancestor is AnonymousFunctionExpressionSyntax lambda && ExpressionTrees.IsExpressionTree(model.GetTypeInfo(lambda, cancellationToken).ConvertedType);
             if (isQueryClause || isExpressionTreeLambda)
             {
                 return Refuse(
@@ -621,13 +621,7 @@ public static class ExtractionPreconditions
         var isOnlyPassedIn = plan.VariablesPassedIn.Contains(variable, SymbolEqualityComparer.Default)
             && !plan.VariablesReturned.Contains(variable, SymbolEqualityComparer.Default)
             && !plan.DataFlow.WrittenInside.Contains(variable, SymbolEqualityComparer.Default);
-        var isAssignedOnlyWhereDeclared = variable switch
-        {
-            IParameterSymbol { RefKind: RefKind.None } => true,
-            ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
-                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
-            _ => false,
-        };
+        var isAssignedOnlyWhereDeclared = IsAssignedOnlyWhereDeclared(variable, cancellationToken);
         if (!isOnlyPassedIn || !isAssignedOnlyWhereDeclared)
         {
             return false;
@@ -649,10 +643,18 @@ public static class ExtractionPreconditions
         }
 
         var functions = ExtractionPlanner.Operations(model, plan.Selection, cancellationToken).Where(operation => operation is IAnonymousFunctionOperation or ILocalFunctionOperation).ToList();
-        var capturing = functions.Where(function => function.Descendants().Any(use => ReferencedVariable(use) is { } used && SymbolEqualityComparer.Default.Equals(used, variable))).ToList();
+        var capturing = functions.Where(function => function.Descendants().Any(use => VariableUses.ReferencedVariable(use) is { } used && SymbolEqualityComparer.Default.Equals(used, variable))).ToList();
         return capturing.TrueForAll(function => function.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation))
             || (functions is [{ Parent: IDelegateCreationOperation }] && IsOnlyCaptureOfItsScope(plan, variable, cancellationToken));
     }
+
+    static bool IsAssignedOnlyWhereDeclared(ISymbol variable, CancellationToken cancellationToken) => variable switch
+    {
+        IParameterSymbol { RefKind: RefKind.None } => true,
+        ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
+            => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
+        _ => false,
+    };
 
     /// <summary>
     /// The delegate of the only lambda in the selection is the same to the program when it captures the function's copy:
@@ -704,12 +706,12 @@ public static class ExtractionPreconditions
         var crossing = plan.VariablesFromOutside.Concat(plan.VariablesReturned).ToHashSet(SymbolEqualityComparer.Default);
         foreach (var call in ExtractionPlanner.Operations(model, selection, cancellationToken).OfType<IInvocationOperation>().Where(call => ConditionalMethods.IsConditional(call.TargetMethod)))
         {
-            var written = ArgumentOperations(call).FirstOrDefault(operation => ReferencedVariable(operation) is { } variable && crossing.Contains(variable) && StructCopies.MayWrite(operation));
+            var written = ArgumentOperations(call).FirstOrDefault(operation => VariableUses.ReferencedVariable(operation) is { } variable && crossing.Contains(variable) && StructCopies.MayWrite(operation));
             if (written is not null)
             {
                 return Refuse(
                     RefusalCodes.ConditionalCall,
-                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it may change `{ReferencedVariable(written)!.Name}`, which the {form.Noun} would change only in its copy.",
+                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it may change `{VariableUses.ReferencedVariable(written)!.Name}`, which the {form.Noun} would change only in its copy.",
                     call.Syntax,
                     null);
             }
@@ -724,7 +726,7 @@ public static class ExtractionPreconditions
             .Where(call => ConditionalMethods.IsConditional(call.TargetMethod));
         foreach (var call in callsOutside)
         {
-            var read = ArgumentOperations(call).Select(ReferencedVariable).FirstOrDefault(variable => variable is not null && assigned.Contains(variable));
+            var read = ArgumentOperations(call).Select(VariableUses.ReferencedVariable).FirstOrDefault(variable => variable is not null && assigned.Contains(variable));
             if (read is not null)
             {
                 return Refuse(
@@ -740,13 +742,6 @@ public static class ExtractionPreconditions
 
     static IEnumerable<IOperation> ArgumentOperations(IInvocationOperation call)
         => call.Arguments.SelectMany(argument => argument.Value.DescendantsAndSelf());
-
-    static ISymbol? ReferencedVariable(IOperation operation) => operation switch
-    {
-        ILocalReferenceOperation local => local.Local,
-        IParameterReferenceOperation parameter => parameter.Parameter,
-        _ => null,
-    };
 
     /// <summary>
     /// Finds a use of a variable from outside that could change it although Roslyn's data-flow analysis did not count a write to it, such as calling a member of a mutable struct.
@@ -845,19 +840,6 @@ public static class ExtractionPreconditions
     }
 
     static bool IsRefOrPointer(ITypeSymbol type) => type.IsRefLikeType || type.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer;
-
-    static bool IsExpressionTree(ITypeSymbol? type)
-    {
-        for (var current = type; current is not null; current = current.BaseType)
-        {
-            if (current.ToDisplayString() == "System.Linq.Expressions.LambdaExpression")
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     static bool IsUnsafeOrRefOnly(SyntaxNode node)
         => node is StackAllocArrayCreationExpressionSyntax or ImplicitStackAllocArrayCreationExpressionSyntax or FixedStatementSyntax or UnsafeStatementSyntax or PointerTypeSyntax or FunctionPointerTypeSyntax

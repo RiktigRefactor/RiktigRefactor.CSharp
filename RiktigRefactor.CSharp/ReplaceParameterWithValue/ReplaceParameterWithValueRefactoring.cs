@@ -206,8 +206,7 @@ public static class ReplaceParameterWithValueRefactoring
             }
 
             var expression = argumentSyntax.Expression;
-            var isLiteral = expression is LiteralExpressionSyntax { RawKind: not (int)SyntaxKind.DefaultLiteralExpression }
-                or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NumericLiteralExpression } };
+            var isLiteral = IntroduceParameter.IntroducedExpression.IsLiteral(expression);
             if (!isLiteral || model.GetConstantValue(expression, cancellationToken) is not { HasValue: true } constant)
             {
                 return Refused(RefusalCodes.ArgumentNotLiteral, "An argument is not a literal number, string, character, boolean or null.");
@@ -286,15 +285,8 @@ public static class ReplaceParameterWithValueRefactoring
 
         var braceLine = text.Lines.GetLineFromPosition(openBrace.SpanStart);
         var lineBreak = braceLine.EndIncludingLineBreak == braceLine.End ? "\n" : text.ToString(TextSpan.FromBounds(braceLine.End, braceLine.EndIncludingLineBreak));
-        var indentation = body.Statements.Count > 0 ? LineIndentation(text, body.Statements[0].SpanStart) : LineIndentation(text, openBrace.SpanStart) + "    ";
+        var indentation = body.Statements.Count > 0 ? Extraction.ExtractedCodeText.IndentationAt(text, body.Statements[0].SpanStart) : Extraction.ExtractedCodeText.IndentationAt(text, openBrace.SpanStart) + "    ";
         return SourceEdit.Insert(documentId, openBrace.Span.End, [new LiteralPiece(lineBreak + indentation), .. pieces]);
-    }
-
-    static string LineIndentation(SourceText text, int position)
-    {
-        var line = text.Lines.GetLineFromPosition(position);
-        var lineText = text.ToString(line.Span);
-        return lineText[..(lineText.Length - lineText.TrimStart().Length)];
     }
 
     record Calls(Problem? Problem, IReadOnlyList<ArgumentSyntax> Arguments, string? Literal);

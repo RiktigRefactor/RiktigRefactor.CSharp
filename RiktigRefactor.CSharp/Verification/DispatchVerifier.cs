@@ -29,11 +29,7 @@ public static class DispatchVerifier
                 return new RefusalReason(RefusalCodes.BindingWouldChange, "The program would start at a different method.", null, null);
             }
 
-            var newTypes = new Dictionary<string, INamedTypeSymbol>(StringComparer.Ordinal);
-            foreach (var type in MethodTargets.AllTypes(newCompilation.Assembly.GlobalNamespace))
-            {
-                newTypes[after.Describe(type)] = type;
-            }
+            var newTypes = TypesByDescription(newCompilation, after);
 
             foreach (var oldType in MethodTargets.AllTypes(oldCompilation.Assembly.GlobalNamespace))
             {
@@ -60,6 +56,16 @@ public static class DispatchVerifier
         }
 
         return null;
+    }
+
+    static Dictionary<string, INamedTypeSymbol> TypesByDescription(Compilation newCompilation, OperationDescriber after)
+    {
+        var newTypes = new Dictionary<string, INamedTypeSymbol>(StringComparer.Ordinal);
+        foreach (var type in MethodTargets.AllTypes(newCompilation.Assembly.GlobalNamespace))
+        {
+            newTypes[after.Describe(type)] = type;
+        }
+        return newTypes;
     }
 
     static IEnumerable<(string Key, string Value, string Slot)> Relationships(INamedTypeSymbol type, OperationDescriber describer, Compilation compilation)

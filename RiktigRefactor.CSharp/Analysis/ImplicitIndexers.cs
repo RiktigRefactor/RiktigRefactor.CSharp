@@ -12,10 +12,7 @@ public static class ImplicitIndexers
     /// When a value of type <see cref="Range"/> is in its place, the compiler has to read the length first.
     /// </summary>
     public static bool IsRangeInImplicitIndexer(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
-        => WithoutParentheses(expression) is RangeExpressionSyntax range
+        => SameExpressions.WithoutParentheses(expression) is RangeExpressionSyntax range
             && range.Ancestors().OfType<BaseArgumentListSyntax>().FirstOrDefault()?.Parent is { } indexing
             && model.GetOperation(indexing, cancellationToken) is IImplicitIndexerReferenceOperation;
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
 }

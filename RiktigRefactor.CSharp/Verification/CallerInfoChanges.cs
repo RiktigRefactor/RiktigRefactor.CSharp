@@ -54,21 +54,7 @@ public static class CallerInfoChanges
         Func<DocumentId, int, (DocumentId Document, int Start)?> mapOld,
         CancellationToken cancellationToken)
     {
-        var newCalls = new Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>();
-        foreach (var documentId in newDocuments.Distinct())
-        {
-            foreach (var call in await FindCallsAsync(newSolution.GetDocument(documentId)!, cancellationToken).ConfigureAwait(false))
-            {
-                var key = (documentId, call.Anchor);
-                if (!newCalls.TryGetValue(key, out var list))
-                {
-                    list = [];
-                    newCalls[key] = list;
-                }
-
-                list.Add(call);
-            }
-        }
+        var newCalls = await FindCallsByPlaceAsync(newDocuments, newSolution, cancellationToken).ConfigureAwait(false);
 
         var changes = new List<CallerInfoChange>();
         foreach (var documentId in oldDocuments.Distinct())
@@ -96,6 +82,26 @@ public static class CallerInfoChanges
             .OrderBy(change => change.Location?.File, StringComparer.Ordinal)
             .ThenBy(change => change.Location?.Start.Line)
             .ThenBy(change => change.Location?.Start.Column)];
+    }
+
+    static async Task<Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>> FindCallsByPlaceAsync(IEnumerable<DocumentId> newDocuments, Solution newSolution, CancellationToken cancellationToken)
+    {
+        var newCalls = new Dictionary<(DocumentId Document, int Start), List<CallWithCallerInfo>>();
+        foreach (var documentId in newDocuments.Distinct())
+        {
+            foreach (var call in await FindCallsAsync(newSolution.GetDocument(documentId)!, cancellationToken).ConfigureAwait(false))
+            {
+                var key = (documentId, call.Anchor);
+                if (!newCalls.TryGetValue(key, out var list))
+                {
+                    list = [];
+                    newCalls[key] = list;
+                }
+
+                list.Add(call);
+            }
+        }
+        return newCalls;
     }
 
     static string Describe(CallWithCallerInfo call, CallWithCallerInfo? now)

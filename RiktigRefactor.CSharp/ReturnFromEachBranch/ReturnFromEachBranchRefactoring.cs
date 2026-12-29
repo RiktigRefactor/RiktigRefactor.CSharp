@@ -187,10 +187,8 @@ public static class ReturnFromEachBranchRefactoring
         }
 
         var converted = model.GetTypeInfo(value, cancellationToken).ConvertedType;
-        return SymbolEqualityComparer.Default.Equals(converted, TypeOf(variable)) ? new BranchAssignment(statement, target, value) : null;
+        return SymbolEqualityComparer.Default.Equals(converted, VariableUses.TypeOf(variable)) ? new BranchAssignment(statement, target, value) : null;
     }
-
-    static ITypeSymbol TypeOf(ISymbol variable) => variable is ILocalSymbol local ? local.Type : ((IParameterSymbol)variable).Type;
 
     static ITypeSymbol? ReturnTypeUnlessAsyncOrByRef(IMethodSymbol? method)
         => method is null or { IsAsync: true } or { ReturnsByRef: true } or { ReturnsByRefReadonly: true } ? null : method.ReturnType;
@@ -208,7 +206,7 @@ public static class ReturnFromEachBranchRefactoring
             LocalFunctionStatementSyntax local => ReturnTypeUnlessAsyncOrByRef(model.GetDeclaredSymbol(local, cancellationToken)),
             _ => null,
         };
-        if (returnType is null || !SymbolEqualityComparer.Default.Equals(returnType, TypeOf(variable)))
+        if (returnType is null || !SymbolEqualityComparer.Default.Equals(returnType, VariableUses.TypeOf(variable)))
         {
             return (RefusalCodes.ReturnConversionDiffers, "The function's return type is not the variable's type, or it is async or returns by reference, so `return value` could convert differently.");
         }

@@ -22,13 +22,6 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
         FindCallerInfoChangesInCopiesAsync = FindCallerInfoChangesAsync,
     };
 
-    static ISymbol? ReferencedVariable(IOperation operation) => operation switch
-    {
-        ILocalReferenceOperation local => local.Local,
-        IParameterReferenceOperation parameter => parameter.Parameter,
-        _ => null,
-    };
-
     static (DocumentId? Document, int Start) PlaceOf(Solution solution, ISymbol variable)
         => variable.Locations is [{ SourceTree: { } tree } location, ..] ? (solution.GetDocumentId(tree), location.SourceSpan.Start) : (null, 0);
 
@@ -92,8 +85,8 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
             rewrite.OldSolution,
             rewrite.NewSolution,
             rewrite.MapOld,
-            new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, operation => ReferencedVariable(operation) is { } variable ? oldNames.GetValueOrDefault(PlaceOf(rewrite.OldSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
-            new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), operation => ReferencedVariable(operation) is { } variable ? newNames.GetValueOrDefault(PlaceOf(rewrite.NewSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
+            new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, operation => VariableUses.ReferencedVariable(operation) is { } variable ? oldNames.GetValueOrDefault(PlaceOf(rewrite.OldSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
+            new OperationDescriber(rewrite.NewSolution, (document, start) => (document, start), operation => VariableUses.ReferencedVariable(operation) is { } variable ? newNames.GetValueOrDefault(PlaceOf(rewrite.NewSolution, variable)) : null, compareStrings: false, compareOtherConstants: false),
             root => OperationDescriber.Flatten(root, WithMethod),
             root => OperationDescriber.Flatten(root, WithoutNewVariables),
             cancellationToken);
@@ -112,8 +105,8 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
         var (document, start) = rewrite.MapOld(rewrite.OldSolution.GetDocumentId(call.SyntaxTree)!, next.SpanStart)!.Value;
         var newModel = (await rewrite.NewSolution.GetDocument(document)!.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var last = (await newModel.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false)).FindToken(start).GetPreviousToken();
-        var returned = WithoutParentheses(method.Returned);
-        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(WithoutParentheses).First(candidate => HasSameTokens(candidate, returned));
+        var returned = SameExpressions.WithoutParentheses(method.Returned);
+        var copy = last.Parent!.AncestorsAndSelf().OfType<ExpressionSyntax>().Select(SameExpressions.WithoutParentheses).First(candidate => HasSameTokens(candidate, returned));
         var newStatement = copy.Ancestors().OfType<StatementSyntax>().First();
         var list = ((BlockSyntax)newStatement.Parent!).Statements;
         var copies = list.Skip(list.IndexOf(newStatement) - method.Statements.Count).Take(method.Statements.Count);
@@ -123,9 +116,6 @@ public class InlinedCallVerifier(SemanticModel model, InvocationExpressionSyntax
             .. CallerInfoChanges.FindInReplacedCode(method.Model, returned, newModel, copy, cancellationToken),
         ];
     }
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
 
     /// <summary>The names of variables can differ.</summary>
     static bool HasSameTokens(SyntaxNode left, SyntaxNode right)

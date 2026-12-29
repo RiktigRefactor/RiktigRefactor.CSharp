@@ -106,24 +106,11 @@ public class NameTextConsumers(RenamedMemberLookups lookups)
             || type.Name.EndsWith("Assert", StringComparison.Ordinal);
 
     static bool IsConstructorOfLibraryException(IParameterSymbol parameter)
-        => IsStringOfLibrary(parameter) && parameter.ContainingSymbol is IMethodSymbol { MethodKind: MethodKind.Constructor, ContainingType: { } type } && IsException(type);
+        => IsStringOfLibrary(parameter) && parameter.ContainingSymbol is IMethodSymbol { MethodKind: MethodKind.Constructor, ContainingType: { } type } && Analysis.ExceptionTypes.IsException(type);
 
     static bool IsStringOfLibrary(IParameterSymbol parameter)
         => parameter.Type.SpecialType == SpecialType.System_String && !parameter.ContainingSymbol.Locations.Any(location => location.IsInSource);
 
     static bool TakesTextOfArgument(IParameterSymbol parameter)
         => parameter.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == CallerArgumentExpressionAttribute);
-
-    static bool IsException(INamedTypeSymbol type)
-    {
-        for (var current = type; current is not null; current = current.BaseType)
-        {
-            if (current.ToDisplayString() == "System.Exception")
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }

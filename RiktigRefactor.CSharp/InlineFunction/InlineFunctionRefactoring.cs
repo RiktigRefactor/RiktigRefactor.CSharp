@@ -198,7 +198,7 @@ public static class InlineFunctionRefactoring
             return (RefusalCodes.ConditionalCall, "The method calls a `[Conditional]` method, and one of the two files defines symbols of its own, so the call might be compiled in only one of them.");
         }
 
-        if (method.HasLambda() && FunctionAround(call).DescendantNodes().Any(node => node is GotoStatementSyntax))
+        if (method.HasLambda() && NestedFunctions.FunctionAround(call).DescendantNodes().Any(node => node is GotoStatementSyntax))
         {
             return (RefusalCodes.CapturedVariable, "The method has a lambda, and the function around the call has a `goto`, which could run the inlined code again without making new variables for the lambda.");
         }
@@ -208,9 +208,6 @@ public static class InlineFunctionRefactoring
             ? (RefusalCodes.InitializationOrder, "The method's type has a static constructor, and the call is what starts it.")
             : null;
     }
-
-    static SyntaxNode FunctionAround(SyntaxNode node)
-        => node.Ancestors().First(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or CompilationUnitSyntax);
 
     /// <summary>A `#define` counts in its own file only.</summary>
     static bool HasConditionalCallOfAnotherFile(InvocationExpressionSyntax call, InlinedMethod method, CancellationToken cancellationToken)

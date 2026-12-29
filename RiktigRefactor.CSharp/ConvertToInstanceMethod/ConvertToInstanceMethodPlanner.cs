@@ -241,7 +241,7 @@ public class ConvertToInstanceMethodPlanner
                 continue;
             }
 
-            if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && IsInsideNameof(model, name, this._cancellationToken))))
+            if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && MethodTargets.IsInsideNameof(model, name, this._cancellationToken))))
             {
                 return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or takes its own name with `nameof`, which `this` can't be.", name.GetLocation(), null);
             }
@@ -304,7 +304,7 @@ public class ConvertToInstanceMethodPlanner
 
     RefusalReason? PlanReference(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
-        if (name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || IsInsideNameof(model, name, this._cancellationToken))
+        if (name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || MethodTargets.IsInsideNameof(model, name, this._cancellationToken))
         {
             PlanRequalifiedName(documentId, model, name);
             return null;
@@ -315,12 +315,7 @@ public class ConvertToInstanceMethodPlanner
             return Refuse(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
         }
 
-        var call = name.Parent switch
-        {
-            InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
-            MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
-            _ => null,
-        };
+        var call = MethodTargets.CallOf(name);
         if (call is null)
         {
             return this._checkPreconditions
@@ -450,13 +445,7 @@ public class ConvertToInstanceMethodPlanner
     void PlanRequalifiedName(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
         var type = new TypePiece(this._receiverType.ToMinimalDisplayString(model, name.SpanStart), this._receiverType);
-        var qualifier = name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
-            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
-            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
-            _ => null,
-        };
+        var qualifier = MethodTargets.QualifierOf(name);
         if (qualifier is null)
         {
             this._edits.Add(SourceEdit.Insert(documentId, name.SpanStart, type, new LiteralPiece(".")));
@@ -466,11 +455,6 @@ public class ConvertToInstanceMethodPlanner
         this._deletedSpans.Add((documentId, qualifier.Span));
         this._edits.Add(SourceEdit.Replace(documentId, qualifier.Span, type));
     }
-
-    static bool IsInsideNameof(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
-        => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
-            invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
-            && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
 
     static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
         => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);

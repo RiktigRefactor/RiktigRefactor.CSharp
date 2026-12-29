@@ -564,13 +564,7 @@ public class MoveStaticMemberPlanner
             return null;
         }
 
-        var qualifier = name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
-            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
-            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
-            _ => null,
-        };
+        var qualifier = MethodTargets.QualifierOf(name);
         if (qualifier is null)
         {
             Insert(documentId, name.SpanStart, TargetType(model, name.SpanStart), new LiteralPiece("."));

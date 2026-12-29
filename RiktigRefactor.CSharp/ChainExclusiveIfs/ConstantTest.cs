@@ -36,9 +36,9 @@ public record ConstantTest(ExpressionSyntax Condition, RefusalReason? Problem, I
             return Refuse(condition, "does not compare a local variable or parameter with a literal or a member of an enumeration");
         }
 
-        if (operation.OperatorMethod is not null || !IsAccepted(TypeOf(variable)))
+        if (operation.OperatorMethod is not null || !IsAccepted(Analysis.VariableUses.TypeOf(variable)))
         {
-            return Refuse(condition, $"compares values of type `{TypeOf(variable)}`, whose equality is not known to have no effect and to tell the constants apart");
+            return Refuse(condition, $"compares values of type `{Analysis.VariableUses.TypeOf(variable)}`, whose equality is not known to have no effect and to tell the constants apart");
         }
 
         if (constantSide.IsKind(SyntaxKind.NullLiteralExpression))
@@ -73,8 +73,6 @@ public record ConstantTest(ExpressionSyntax Condition, RefusalReason? Problem, I
 
     static bool IsEnumerationInSource(SemanticModel model, ExpressionSyntax expression, CancellationToken cancellationToken)
         => IsEnumerationMember(model, expression, cancellationToken) && model.GetSymbolInfo(expression, cancellationToken).Symbol!.ContainingType.Locations.Any(location => location.IsInSource);
-
-    static ITypeSymbol TypeOf(ISymbol variable) => variable is ILocalSymbol local ? local.Type : ((IParameterSymbol)variable).Type;
 
     static bool IsAccepted(ITypeSymbol type)
         => WithoutNullable(type) is var plain && (plain.TypeKind == TypeKind.Enum || (VariableTypes.Contains(plain.SpecialType) && !plain.IsNativeIntegerType));

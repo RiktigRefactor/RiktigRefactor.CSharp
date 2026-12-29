@@ -41,7 +41,7 @@ public record VariableTest(ISymbol Variable, object? Value, bool IsNegated, bool
 
     /// <summary>A `bool` that is not `true` is `false`, unless it can be null.</summary>
     bool IsOtherBoolean(VariableTest known)
-        => Value is bool && known.Value is bool && TypeOf(Variable).SpecialType == SpecialType.System_Boolean;
+        => Value is bool && known.Value is bool && Analysis.VariableUses.TypeOf(Variable).SpecialType == SpecialType.System_Boolean;
 
     static VariableTest? ReadComparison(SemanticModel model, IBinaryOperation comparison, CancellationToken cancellationToken)
     {
@@ -62,8 +62,6 @@ public record VariableTest(ISymbol Variable, object? Value, bool IsNegated, bool
         IParameterReferenceOperation parameter => parameter.Parameter,
         _ => null,
     };
-
-    static ITypeSymbol TypeOf(ISymbol variable) => variable is ILocalSymbol local ? local.Type : ((IParameterSymbol)variable).Type;
 
     /// <summary>The conversions of a comparison keep the value of a number, so numbers of different types can be compared as numbers.</summary>
     static object? ValueOf(object? constant) => constant switch

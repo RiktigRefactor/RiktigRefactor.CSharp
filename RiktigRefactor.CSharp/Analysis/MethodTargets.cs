@@ -1,6 +1,8 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
+using Microsoft.CodeAnalysis.Operations;
 using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Analysis;
@@ -119,4 +121,24 @@ public static class MethodTargets
             yield return nested;
         }
     }
+
+    internal static bool IsInsideNameof(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
+        => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
+            invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
+            && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
+
+    internal static InvocationExpressionSyntax? CallOf(SimpleNameSyntax name) => name.Parent switch
+    {
+        InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
+        MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
+        _ => null,
+    };
+
+    internal static ExpressionSyntax? QualifierOf(SimpleNameSyntax name) => name.Parent switch
+    {
+        MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
+        QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
+        NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
+        _ => null,
+    };
 }
