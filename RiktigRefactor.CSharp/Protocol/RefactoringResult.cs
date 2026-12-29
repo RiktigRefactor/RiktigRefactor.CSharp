@@ -54,4 +54,7 @@ public record RefactoringResult(
 
     internal static RefusalReason ReasonAt(string code, string message, Location? location, string? suggestion)
         => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
+
+    internal static RefusalReason InternalFailureAt(SyntaxNode? node, string message)
+        => new(RefusalCodes.InternalVerificationFailed, message, node is null ? null : Ranges.FromSpan(node.SyntaxTree, node.Span), "Please report this as a bug.");
 }
