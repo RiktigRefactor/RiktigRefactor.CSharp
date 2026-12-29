@@ -13,14 +13,13 @@ namespace RiktigRefactor.CSharp.Tests;
 /// <summary>
 /// Tries the proven refactorings and Extract Method at every place of larger programs, where features meet that no test case combines,
 /// and checks that every program they accept to change still compiles and prints the same.
-/// By default it tries a sample of the places; with <c>RIKTIG_EVERY_PLACE=1</c> it tries all.
+/// It is skipped unless <c>RIKTIG_EVERY_PLACE=1</c>; the <em>Fuzz</em> workflow runs it every night.
 /// </summary>
 public class EveryPlaceTests
 {
-    const int SampleSize = 60;
     const int LongestSelection = 3;
 
-    static readonly bool TriesAllPlaces = Environment.GetEnvironmentVariable("RIKTIG_EVERY_PLACE") == "1";
+    static readonly bool IsEnabled = Environment.GetEnvironmentVariable("RIKTIG_EVERY_PLACE") == "1";
 
     public static TheoryData<string> Programs { get; } = [.. Directory.EnumerateFiles(ProgramsDirectory(), "*.cs").Select(path => Path.GetFileName(path)).Order(StringComparer.Ordinal)];
 
@@ -46,6 +45,7 @@ public class EveryPlaceTests
 
     static async Task CheckAsync(string program, Func<SyntaxNode, IEnumerable<TextSpan>> findPlaces, Func<Solution, DocumentId, TextSpan, Task<RefactoringResult>> refactor)
     {
+        Assert.SkipUnless(IsEnabled, "Set RIKTIG_EVERY_PLACE=1 to run it.");
         var code = await File.ReadAllTextAsync(Path.Combine(ProgramsDirectory(), program), TestContext.Current.CancellationToken) + "\nclass Target\n{\n}\n";
         var files = new Dictionary<string, string>(StringComparer.Ordinal) { [program] = code };
         var runBefore = ProgramRunner.Run(files);
@@ -55,12 +55,6 @@ public class EveryPlaceTests
         var document = TestWorkspace.FindDocument(solution, program);
         var root = await solution.GetDocument(document)!.GetSyntaxRootAsync(TestContext.Current.CancellationToken);
         var places = findPlaces(root!).Distinct().ToArray();
-        if (!TriesAllPlaces)
-        {
-            new Random(program.Length).Shuffle(places);
-            places = places[..Math.Min(SampleSize, places.Length)];
-        }
-
         var accepted = 0;
         var changed = new List<string>();
         foreach (var place in places)
