@@ -204,7 +204,7 @@ public class MakeMethodStaticPlanner
 
     /// <summary>A name in <c>nameof</c> or a cref still names the method once it is static.</summary>
     bool IsLeftAsWritten(SimpleNameSyntax name, SemanticModel model)
-        => name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || IsInsideNameof(model, name, this._cancellationToken);
+        => name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || MethodTargets.IsInsideNameof(model, name, this._cancellationToken);
 
     RefusalReason? PlanReference(SimpleNameSyntax name, SemanticModel model, DocumentId documentId)
     {
@@ -347,11 +347,6 @@ public class MakeMethodStaticPlanner
         IArrayElementReferenceOperation => true,
         _ => false,
     };
-
-    static bool IsInsideNameof(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
-        => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
-            invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
-            && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
 
     async Task<RefusalReason?> PlanBodyAsync()
     {
