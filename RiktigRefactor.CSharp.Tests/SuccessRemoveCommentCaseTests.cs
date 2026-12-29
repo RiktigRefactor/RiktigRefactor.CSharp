@@ -156,6 +156,13 @@ public class SuccessRemoveCommentCaseTests
 
     [Fact]
     [Spec("C# spec §6.3.4 White space")]
+    public Task BeforeAnArgument()
+        => RemoveCommentCase.InDirectory("success/before-an-argument")
+            .Selecting("/* two */")
+            .RunAsync();
+
+    [Fact]
+    [Spec("C# spec §6.3.4 White space")]
     public Task BetweenOperands()
         => RemoveCommentCase.InDirectory("success/between-operands")
             .Selecting("/* the count */")
