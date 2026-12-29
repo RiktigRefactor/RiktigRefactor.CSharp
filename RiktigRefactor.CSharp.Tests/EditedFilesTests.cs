@@ -109,6 +109,29 @@ public class EditedFilesTests
     [InlineData("""<EmbeddedResource Include="Data.txt" LogicalName="App.Other.Data" />""", false)]
     public Task RenameRefusesWhenAResourceHasALogicalNameLikeTheType(string item, bool refused) => AssertRenameOfTargetAsync(item, refused);
 
+    // The build names the resource after its `Link`, and the SDK gives one to every file outside the project's directory.
+    [Theory]
+    [InlineData("""<EmbeddedResource Include="Data.txt" Link="Target\Data.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt"><Link>Target/Data.txt</Link></EmbeddedResource>""", true)]
+    [InlineData("""<embeddedResource Include="Data.txt" link="Target.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Update="Data.resx" Link="Target/Data.resx" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" TargetPath="Target/Data.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" Link="$(Place)/Data.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" Link="Tar$(Place).txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="../Shared/Data.txt" LinkBase="Target" />""", true)]
+    [InlineData("""<EmbeddedResource Include="../Shared/Target.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="..\Shared\**\*.json" />""", true)]
+    [InlineData("""<EmbeddedResource Include="../Shared/**/*.json" Link="Target/%(Filename)%(Extension)" />""", true)]
+    [InlineData("""<EmbeddedResource Include="$(Shared)Target.txt" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" Link="Other/Data.txt" />""", false)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" Link="Other/$(Place).txt" />""", false)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" LinkBase="Target" />""", false)]
+    [InlineData("""<EmbeddedResource Include="../Shared/Data.txt" />""", false)]
+    [InlineData("""<EmbeddedResource Include="../Shared/**/*.json" Link="Other/%(RecursiveDir)%(Filename)%(Extension)" />""", false)]
+    [InlineData("""<EmbeddedResource Include="$(Shared)Data.txt" />""", false)]
+    [InlineData("""<None Include="Data.txt" Link="Target/Data.txt" />""", false)]
+    public Task RenameRefusesWhenAResourceHasALinkLikeTheType(string item, bool refused) => AssertRenameOfTargetAsync(item, refused);
+
     // The build names the resource `Data.resources` after the first class in the file.
     [Theory]
     [InlineData("""<EmbeddedResource Update="Data.resx"><DependentUpon>Program.cs</DependentUpon></EmbeddedResource>""", true)]
@@ -152,9 +175,11 @@ public class EditedFilesTests
         var directory = Directory.CreateTempSubdirectory("riktig-cs-");
         try
         {
-            var projectPath = Path.Combine(directory.FullName, "App.csproj");
+            directory.CreateSubdirectory("Shared/Target");
+            await File.WriteAllTextAsync(Path.Combine(directory.FullName, "Shared", "Target", "Data.json"), "{}", TestContext.Current.CancellationToken);
+            var projectPath = Path.Combine(directory.CreateSubdirectory("App").FullName, "App.csproj");
             await File.WriteAllTextAsync(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>{item}</ItemGroup></Project>""", TestContext.Current.CancellationToken);
-            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = code });
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "App", "Program.cs")] = code });
             solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
 
             var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf("Target", StringComparison.Ordinal), "Renamed", cancellationToken: TestContext.Current.CancellationToken);

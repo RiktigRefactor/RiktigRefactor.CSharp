@@ -45,18 +45,18 @@ public static class ResourceNames
 
         var fullName = target.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", string.Empty, StringComparison.Ordinal);
         var resource = solution.Projects.SelectMany(EmbeddedResourceNames)
-            .FirstOrDefault(name => name.StartsWith(fullName + ".", StringComparison.Ordinal));
+            .FirstOrDefault(name => name.MayStartWith(fullName + "."));
         return resource is null
             ? null
             : new RefusalReason(
                 RefusalCodes.StringNamesSymbol,
-                $"The embedded resource `{resource}` is named like `{fullName}`, and code may find it by the type, which the rename would not update.",
+                $"The embedded resource `{resource.Text}` is named like `{fullName}`, and code may find it by the type, which the rename would not update.",
                 null,
                 null);
     }
 
-    /// <summary>The names the build gives the project's resource files, by its default convention or by `LogicalName`.</summary>
-    static IEnumerable<string> EmbeddedResourceNames(Project project)
+    /// <summary>The names the build gives the project's resource files, by its default convention, for the place of the file or its `Link`, or by `LogicalName`.</summary>
+    static IEnumerable<ResourceName> EmbeddedResourceNames(Project project)
     {
         if (project.FilePath is not { } projectPath || Path.GetDirectoryName(projectPath) is not { } directory || !Directory.Exists(directory))
         {
@@ -71,14 +71,18 @@ public static class ResourceNames
             .Where(file => file.EndsWith(".resx", StringComparison.OrdinalIgnoreCase) || patterns.Exists(pattern => pattern.IsMatch(Path.GetRelativePath(directory, file).Replace('\\', '/'))))
             .Where(file => !Path.GetRelativePath(directory, file).Split('/', '\\').Any(part => part.Equals("bin", StringComparison.OrdinalIgnoreCase) || part.Equals("obj", StringComparison.OrdinalIgnoreCase)));
         var root = project.DefaultNamespace ?? Path.GetFileNameWithoutExtension(projectPath);
-        var conventional = found.Concat(included).Select(file => root + "." + Path.GetRelativePath(directory, Path.ChangeExtension(file, Path.GetExtension(file).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? ".resources" : Path.GetExtension(file))).Replace('/', '.').Replace('\\', '.'));
-        return conventional.Concat(elements.SelectMany(element => BuildFiles.Metadata(element, "LogicalName")).Select(name => name.Trim()));
+        var conventional = found.Concat(included).Select(file => new ResourceName(NameByConvention(Path.GetRelativePath(directory, file))));
+        var linked = ResourceLinks.Places(elements, directory).Select(place => new ResourceName(NameByConvention(place.Path), place.IsComplete));
+        return conventional.Concat(linked).Concat(elements.SelectMany(element => BuildFiles.Metadata(element, "LogicalName")).Select(name => new ResourceName(name.Trim())));
+
+        string NameByConvention(string place)
+            => root + "." + (Path.GetExtension(place).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? Path.ChangeExtension(place, ".resources") : place).Replace('/', '.').Replace('\\', '.');
     }
 
     static bool IsPattern(string include) => include.IndexOfAny(['$', '@', '%', '*', '?']) >= 0;
 
     /// <summary>A pattern with a property, or an item or metadata, whose value is not known here, may match any file that is not source.</summary>
-    static Regex MatchingFiles(string include)
+    public static Regex MatchingFiles(string include)
     {
         var pattern = include.Trim().Replace('\\', '/');
         var expression = pattern.IndexOfAny(['$', '@', '%']) >= 0
@@ -107,5 +111,11 @@ public static class ResourceNames
         var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
         var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
         return [.. root.DescendantNodes().OfType<BaseTypeDeclarationSyntax>().Select(type => model.GetDeclaredSymbol(type, cancellationToken)!.ToDisplayString())];
+    }
+
+    /// <param name="IsComplete">Whether nothing that is not known follows the text.</param>
+    record ResourceName(string Text, bool IsComplete = true)
+    {
+        public bool MayStartWith(string beginning) => Text.StartsWith(beginning, StringComparison.Ordinal) || (!IsComplete && beginning.StartsWith(Text, StringComparison.Ordinal));
     }
 }
