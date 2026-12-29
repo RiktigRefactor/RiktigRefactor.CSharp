@@ -621,13 +621,7 @@ public static class ExtractionPreconditions
         var isOnlyPassedIn = plan.VariablesPassedIn.Contains(variable, SymbolEqualityComparer.Default)
             && !plan.VariablesReturned.Contains(variable, SymbolEqualityComparer.Default)
             && !plan.DataFlow.WrittenInside.Contains(variable, SymbolEqualityComparer.Default);
-        var isAssignedOnlyWhereDeclared = variable switch
-        {
-            IParameterSymbol { RefKind: RefKind.None } => true,
-            ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
-                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
-            _ => false,
-        };
+        var isAssignedOnlyWhereDeclared = IsAssignedOnlyWhereDeclared(variable, cancellationToken);
         if (!isOnlyPassedIn || !isAssignedOnlyWhereDeclared)
         {
             return false;
@@ -653,6 +647,14 @@ public static class ExtractionPreconditions
         return capturing.TrueForAll(function => function.Parent is IDelegateCreationOperation creation && DelegateIdentity.IsPassedToEnumerable(creation))
             || (functions is [{ Parent: IDelegateCreationOperation }] && IsOnlyCaptureOfItsScope(plan, variable, cancellationToken));
     }
+
+    private static bool IsAssignedOnlyWhereDeclared(ISymbol variable, CancellationToken cancellationToken) => variable switch
+        {
+            IParameterSymbol { RefKind: RefKind.None } => true,
+            ILocalSymbol { RefKind: RefKind.None, IsConst: false, IsFixed: false } local
+                => local.DeclaringSyntaxReferences is [var reference] && reference.GetSyntax(cancellationToken) is VariableDeclaratorSyntax { Initializer: not null, Parent.Parent: LocalDeclarationStatementSyntax } or ForEachStatementSyntax,
+            _ => false,
+        };
 
     /// <summary>
     /// The delegate of the only lambda in the selection is the same to the program when it captures the function's copy:
