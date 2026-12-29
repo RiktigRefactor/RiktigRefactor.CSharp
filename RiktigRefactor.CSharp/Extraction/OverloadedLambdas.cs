@@ -201,7 +201,7 @@ public static class OverloadedLambdas
     /// </summary>
     static int CountFitting(SemanticModel? model, SyntaxNode at, List<ISymbol> candidates, List<ExpressionSyntax> arguments, bool hasNames, AnonymousFunctionExpressionSyntax lambda)
     {
-        var lambdaPosition = hasNames ? -1 : arguments.FindIndex(argument => WithoutParentheses(argument) == lambda);
+        var lambdaPosition = hasNames ? -1 : arguments.FindIndex(argument => Analysis.SameExpressions.WithoutParentheses(argument) == lambda);
         var lambdaParameterCount = lambda switch
         {
             SimpleLambdaExpressionSyntax => 1,
@@ -215,9 +215,6 @@ public static class OverloadedLambdas
             .DistinctBy(candidate => candidate.Key, SymbolEqualityComparer.Default)
             .Count(candidate => TakesArguments(candidate.Parameters!.Value, arguments.Count) && (lambdaPosition < 0 || TakesLambda(candidate.Parameters!.Value, lambdaPosition, lambdaParameterCount)));
     }
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
 
     static ISymbol Definition(ISymbol candidate) => candidate is IMethodSymbol method ? (method.ReducedFrom ?? method).OriginalDefinition : candidate.OriginalDefinition;
 
