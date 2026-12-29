@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ChangeComment;
+using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Tests.Infrastructure;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -14,6 +15,8 @@ namespace RiktigRefactor.CSharp.Tests;
 public class EveryCommentTests
 {
     static readonly string[] NewTexts = ["// a", "// a\n  // b", "/* a */", "/* a\n   b */", "/* a\n#else\n b */", "/// <a/>", "// a */ b", "/* a */ b"];
+
+    static readonly LanguageVersion[] LanguageVersions = [.. Enum.GetValues<LanguageVersion>().Where(version => version == version.MapSpecifiedToEffectiveVersion())];
 
     [Theory]
     [InlineData("ChangeComment")]
@@ -36,24 +39,65 @@ public class EveryCommentTests
         Assert.True(accepted > 100, $"Only {accepted} edits were accepted.");
     }
 
+    /// <summary>A line break in a string interpolation, an error before C# 11, is the one difference, which <see cref="ChangeCommentConditionalFilesTests"/> has.</summary>
+    [Theory]
+    [InlineData("ChangeComment")]
+    [InlineData("RemoveComment")]
+    public void EveryLanguageVersionReadsTheSameCodeAfterIt(string refactoring)
+    {
+        var accepted = 0;
+        foreach (var text in TestCase.FindDirectories(refactoring).SelectMany(directory => TestCase.Load($"{refactoring}/{directory}").InputFiles.Values))
+        {
+            var root = CSharpSyntaxTree.ParseText(text, ProgramRunner.ParseOptions, cancellationToken: TestContext.Current.CancellationToken).GetRoot(TestContext.Current.CancellationToken);
+            foreach (var edit in EditsOf("Program.cs", text, root).Where(edit => !IsInInterpolation(root, edit.Span)))
+            {
+                accepted++;
+                Assert.All(LanguageVersions, version => Assert.Equal(CodeAndErrorsOf(text, version), CodeAndErrorsOf(edit.FileText, version)));
+            }
+        }
+
+        Assert.True(accepted > 100, $"Only {accepted} edits were accepted.");
+    }
+
+    /// <summary>The compiler finds the end of a raw string in every version, though using one is an error before C# 11, so a line in it is no directive.</summary>
+    [Fact]
+    public void ATextThatGoesOnPastADirectiveIsFoundInEveryLanguageVersion()
+    {
+        const string Program = "class Program\n{\n#if NEW\n    string text = \"\"\"\n#else\n    /*\n#endif\n    \"\"\"; // */ one\n}\n";
+        foreach (var version in LanguageVersions)
+        {
+            var root = CSharpSyntaxTree.ParseText(Program, ProgramRunner.ParseOptions.WithLanguageVersion(version).WithPreprocessorSymbols("NEW"), cancellationToken: TestContext.Current.CancellationToken).GetRoot(TestContext.Current.CancellationToken);
+            var comment = Assert.Single(WholeComment.AllIn(root));
+
+            Assert.Equal(RefusalCodes.PreprocessorRegion, CommentEdit.Plan(new CommentedFile("Program.cs", SourceText.From(Program)), [root], comment.Span, null).Refusal?.Code);
+        }
+    }
+
+    static bool IsInInterpolation(SyntaxNode root, TextSpan edit)
+        => root.DescendantNodes().OfType<InterpolatedStringExpressionSyntax>().Any(text => text.Span.Contains(edit));
+
+    static string CodeAndErrorsOf(string text, LanguageVersion version)
+    {
+        var options = ProgramRunner.ParseOptions.WithLanguageVersion(version);
+        var errors = CSharpSyntaxTree.ParseText(text, options).GetDiagnostics().Select(error => error.Id);
+        return CodeOf(text, options) + string.Join(' ', errors);
+    }
+
+    static IEnumerable<CommentEdit> EditsOf(string path, string text, SyntaxNode root)
+    {
+        var file = new CommentedFile(path, SourceText.From(text));
+        return WholeComment.AllIn(root).SelectMany(comment => NewTexts.Prepend(null).Select(newText => CommentEdit.Plan(file, [root], comment.Span, newText).Edit)).OfType<CommentEdit>();
+    }
+
     static int CountAccepted(string path, string text, CSharpParseOptions options, string[] symbols)
     {
         var root = CSharpSyntaxTree.ParseText(text, options, path).GetRoot(TestContext.Current.CancellationToken);
-        var file = new CommentedFile(path, SourceText.From(text));
         var accepted = 0;
-        foreach (var comment in WholeComment.AllIn(root))
+        foreach (var edit in EditsOf(path, text, root))
         {
-            foreach (var newText in NewTexts.Prepend(null))
-            {
-                if (CommentEdit.Plan(file, [root], comment.Span, newText).Edit is not { } edit)
-                {
-                    continue;
-                }
-
-                accepted++;
-                Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions), CodeOf(edit.FileText, ProgramRunner.ParseOptions));
-                Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)), CodeOf(edit.FileText, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)));
-            }
+            accepted++;
+            Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions), CodeOf(edit.FileText, ProgramRunner.ParseOptions));
+            Assert.Equal(CodeOf(text, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)), CodeOf(edit.FileText, ProgramRunner.ParseOptions.WithPreprocessorSymbols(symbols)));
         }
 
         return accepted;
