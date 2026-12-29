@@ -23,7 +23,7 @@ public static class MissingPackages
         foreach (var project in projects.Where(project => project.FilePath is not null).DistinctBy(project => project.FilePath, StringComparer.Ordinal))
         {
             var elements = BuildFiles.Elements(project.FilePath);
-            var references = elements.Where(element => element.Name.LocalName == "PackageReference" && element.Attribute("Include") is not null).ToList();
+            var references = elements.Where(element => BuildFiles.IsNamed(element, "PackageReference") && element.Attribute("Include") is not null).ToList();
             if (references.Count == 0)
             {
                 continue;
@@ -41,7 +41,7 @@ public static class MissingPackages
             }
 
             var restored = RestoredPackages(assetsFile);
-            var removed = elements.Where(element => element.Name.LocalName == "PackageReference").Select(element => element.Attribute("Remove")?.Value).OfType<string>().SelectMany(Names).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var removed = elements.Where(element => BuildFiles.IsNamed(element, "PackageReference")).Select(element => element.Attribute("Remove")?.Value).OfType<string>().SelectMany(Names).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var missing = references.Where(IsUnconditional).SelectMany(reference => Names(reference.Attribute("Include")!.Value))
                 .FirstOrDefault(name => !restored.Contains(name) && !removed.Contains(name) && !name.Contains("$(", StringComparison.Ordinal) && !name.Contains("@(", StringComparison.Ordinal));
             if (missing is not null)

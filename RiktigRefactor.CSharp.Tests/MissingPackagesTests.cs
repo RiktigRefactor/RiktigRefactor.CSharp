@@ -29,6 +29,10 @@ public class MissingPackagesTests : IDisposable
     }
 
     [Fact]
+    public void TheCaseOfTheItemTypeDoesNotMatter()
+        => Assert.Equal(RefusalCodes.InputHasErrors, FindProblem("""<ItemGroup><packageReference Include="Humanizer.Core" Version="2.14.1" /></ItemGroup>""")?.Code);
+
+    [Fact]
     public void ARestoredPackageIsNotMissing()
     {
         WriteAssets("obj", "humanizer.core");

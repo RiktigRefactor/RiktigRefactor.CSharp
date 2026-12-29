@@ -64,7 +64,7 @@ public static class ResourceNames
         }
 
         var elements = BuildFiles.Elements(projectPath);
-        var includes = elements.Where(element => element.Name.LocalName == "EmbeddedResource").Attributes("Include").SelectMany(include => include.Value.Split(';')).ToLookup(IsPattern);
+        var includes = elements.Where(element => BuildFiles.IsNamed(element, "EmbeddedResource")).Attributes("Include").SelectMany(include => include.Value.Split(';')).ToLookup(IsPattern);
         var included = includes[false].Select(file => Path.GetFullPath(Path.Combine(directory, file.Trim())));
         var patterns = includes[true].Select(MatchingFiles).ToList();
         var found = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
@@ -72,7 +72,7 @@ public static class ResourceNames
             .Where(file => !Path.GetRelativePath(directory, file).Split('/', '\\').Any(part => part.Equals("bin", StringComparison.OrdinalIgnoreCase) || part.Equals("obj", StringComparison.OrdinalIgnoreCase)));
         var root = project.DefaultNamespace ?? Path.GetFileNameWithoutExtension(projectPath);
         var conventional = found.Concat(included).Select(file => root + "." + Path.GetRelativePath(directory, Path.ChangeExtension(file, Path.GetExtension(file).Equals(".resx", StringComparison.OrdinalIgnoreCase) ? ".resources" : Path.GetExtension(file))).Replace('/', '.').Replace('\\', '.'));
-        return conventional.Concat(elements.Where(element => element.Name.LocalName == "LogicalName").Select(element => element.Value.Trim()));
+        return conventional.Concat(elements.SelectMany(element => BuildFiles.Metadata(element, "LogicalName")).Select(name => name.Trim()));
     }
 
     static bool IsPattern(string include) => include.IndexOfAny(['$', '@', '%', '*', '?']) >= 0;
@@ -96,9 +96,10 @@ public static class ResourceNames
 
         var fileName = Path.GetFileName(path);
         return Directory.EnumerateFiles(directory, Path.GetFileNameWithoutExtension(path) + ".*").Any(file => Path.GetExtension(file).ToUpperInvariant() is ".RESX" or ".RESTEXT" or ".RESOURCES" or ".TXT")
-            || BuildFiles.Elements(document.Project.FilePath).Any(element => element.Name.LocalName == "DependentUpon"
-                && (Path.GetFileName(element.Value.Trim()).Equals(fileName, StringComparison.OrdinalIgnoreCase) || element.Value.Contains("%(", StringComparison.Ordinal))
-                && element.Parent?.Name.LocalName == "EmbeddedResource");
+            || BuildFiles.Elements(document.Project.FilePath)
+                .Where(element => BuildFiles.IsNamed(element, "EmbeddedResource"))
+                .SelectMany(resource => BuildFiles.Metadata(resource, "DependentUpon"))
+                .Any(source => Path.GetFileName(source.Trim()).Equals(fileName, StringComparison.OrdinalIgnoreCase) || source.Contains("%(", StringComparison.Ordinal));
     }
 
     static async Task<List<string>> TypeNamesAsync(Document document, CancellationToken cancellationToken)

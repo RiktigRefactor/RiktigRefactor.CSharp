@@ -122,6 +122,10 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<Target Name="Define" BeforeTargets="BeforeBuild"><PropertyGroup><DefineConstants>$(DefineConstants);FOO</DefineConstants></PropertyGroup></Target>""")]
     [InlineData("""<PropertyGroup><CompilerResponseFile>extra.rsp</CompilerResponseFile></PropertyGroup>""")]
     [InlineData("""<Import Project="$(BuildDirectory)common.targets" />""")]
+    [InlineData("""<ItemGroup><compile Include="../Release.cs" Condition="'$(Configuration)' == 'Release'" /></ItemGroup>""")]
+    [InlineData("""<PropertyGroup><enableDefaultCompileItems Condition="'$(Configuration)' == 'Release'">false</enableDefaultCompileItems></PropertyGroup>""")]
+    [InlineData("""<PropertyGroup><compilerResponseFile>extra.rsp</compilerResponseFile></PropertyGroup>""")]
+    [InlineData("""<Target Name="CompileMore"><csc Sources="Extra.cs" /></Target>""")]
     public void Refuses(string content)
         => Assert.Equal("conditional-source-file", FindProblemInProject(content)?.Code);
 
@@ -148,6 +152,22 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
     }
 
+    [Fact]
+    public void RefusesWhenTheFileOfCentralPackageVersionsHasTheCondition()
+    {
+        File.WriteAllText(Path.Combine(this._directory, "Directory.Packages.props"), """<Project><ItemGroup><Compile Include="../Release.cs" Condition="'$(Configuration)' == 'Release'" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    [Fact]
+    public void AcceptsCentralPackageVersions()
+    {
+        File.WriteAllText(Path.Combine(this._directory, "Directory.Packages.props"), """<Project><PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup><ItemGroup><PackageVersion Include="Humanizer.Core" Version="2.14.1" /></ItemGroup></Project>""");
+
+        Assert.Null(FindProblemInProject("""<ItemGroup><PackageReference Include="Humanizer.Core" /></ItemGroup>"""));
+    }
+
     [Theory]
     [InlineData("Files.props")]
     [InlineData("*.props")]
@@ -157,6 +177,39 @@ public class ConditionalSourceFilesTests : IDisposable
         File.WriteAllText(Path.Combine(this._directory, "App", "Files.props"), """<Project><ItemGroup><Compile Remove="Debug.cs" /></ItemGroup></Project>""");
 
         Assert.Equal("conditional-source-file", FindProblemInProject($"""<Import Project="{imported}" Condition="'$(Optimize)' == 'true'" />""")?.Code);
+    }
+
+    [Theory]
+    [InlineData("""<DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)Files.props</DirectoryBuildPropsPath>""")]
+    [InlineData("""<directoryBuildTargetsPath>$(MSBuildProjectDirectory)/Files.props</directoryBuildTargetsPath>""")]
+    [InlineData("""<DirectoryPackagesPropsPath>$(MSBuildThisFileDirectory)..\App\Files.props</DirectoryPackagesPropsPath>""")]
+    [InlineData("""<CustomBeforeMicrosoftCommonTargets>$(MSBuildThisFileDirectory)Files.props</CustomBeforeMicrosoftCommonTargets>""")]
+    [InlineData("""<AfterMicrosoftNETSdkTargets>$(MSBuildThisFileDirectory)Files.props</AfterMicrosoftNETSdkTargets>""")]
+    [InlineData("""<CustomAfterMicrosoftCSharpTargets>$(SharedDirectory)Shared.targets</CustomAfterMicrosoftCSharpTargets>""")]
+    public void RefusesWhenAFileThatAPropertyMakesTheSdkImportMayHaveTheCondition(string property)
+    {
+        WriteNextToProject("Files.props", """<Project><ItemGroup><Compile Include="../Release.cs" Condition="'$(Configuration)' == 'Release'" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>")?.Code);
+    }
+
+    [Fact]
+    public void RefusesWhenAPropertyMakesTheSdkImportAFileInOneConfiguration()
+    {
+        WriteNextToProject("Files.props", """<Project><ItemGroup><Compile Remove="Debug.cs" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject("""<PropertyGroup Condition="'$(Configuration)' == 'Release'"><CustomAfterMicrosoftCommonTargets>$(MSBuildThisFileDirectory)Files.props</CustomAfterMicrosoftCommonTargets></PropertyGroup>""")?.Code);
+    }
+
+    [Theory]
+    [InlineData("""<DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)Files.props</DirectoryBuildPropsPath>""")]
+    [InlineData("""<DirectoryBuildPropsPath />""")]
+    [InlineData("""<LanguageTargets>$(MSBuildToolsPath)\Microsoft.CSharp.targets</LanguageTargets>""")]
+    public void AcceptsAPropertyThatMakesTheSdkImportAnOrdinaryFile(string property)
+    {
+        WriteNextToProject("Files.props", """<Project><PropertyGroup Condition="'$(Configuration)' == 'Release'"><Optimize>true</Optimize></PropertyGroup></Project>""");
+
+        Assert.Null(FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>"));
     }
 
     [Fact]
@@ -201,6 +254,9 @@ public class ConditionalSourceFilesTests : IDisposable
     }
 
     RefusalReason? FindProblemInProject(string content) => ConditionalSourceFiles.FindProblem(CreateSolution(content, "class Program;"));
+
+    void WriteNextToProject(string fileName, string content)
+        => File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(this._directory, "App")).FullName, fileName), content);
 
     Solution CreateSolution(string projectContent, string code)
     {

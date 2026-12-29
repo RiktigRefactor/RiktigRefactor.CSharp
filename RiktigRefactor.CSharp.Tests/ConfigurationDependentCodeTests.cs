@@ -100,13 +100,24 @@ public class ConfigurationDependentCodeTests
         Assert.Equal(isAccepted, await FindInProjectAsync("TASKS", ProjectContent, "NET", (fileName, content)) is null);
     }
 
-    static async Task<Protocol.RefusalReason?> FindInProjectAsync(string symbol, string projectContent, string definedHere, (string Name, string Content)? solutionFile = null)
+    /// <summary>The project defines the symbol for `Debug` and `Release`, and the file of central package versions can name more.</summary>
+    [Theory]
+    [InlineData("""<ItemGroup><PackageVersion Include="Humanizer.Core" Version="2.14.1" /></ItemGroup>""", true)]
+    [InlineData("""<ItemGroup Condition="'$(Configuration)' == 'Staging'"><PackageVersion Include="Humanizer.Core" Version="2.14.1" /></ItemGroup>""", false)]
+    public async Task TheFileOfCentralPackageVersionsCanNameOtherConfigurations(string content, bool isAccepted)
+    {
+        const string ProjectContent = "<PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>";
+        Assert.Equal(isAccepted, await FindInProjectAsync("TASKS", ProjectContent, "NET", centralPackageVersions: content) is null);
+    }
+
+    static async Task<Protocol.RefusalReason?> FindInProjectAsync(string symbol, string projectContent, string definedHere, (string Name, string Content)? solutionFile = null, string centralPackageVersions = "")
     {
         var directory = Directory.CreateTempSubdirectory("riktig-cs-");
         try
         {
             var path = Path.Combine(directory.FullName, "App.csproj");
             await File.WriteAllTextAsync(path, $"""<Project Sdk="Microsoft.NET.Sdk">{projectContent}</Project>""", TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(directory.FullName, "Directory.Packages.props"), $"<Project>{centralPackageVersions}</Project>", TestContext.Current.CancellationToken);
             var solutionPath = solutionFile is null ? null : Path.Combine(directory.FullName, solutionFile.Value.Name);
             if (solutionPath is not null)
             {

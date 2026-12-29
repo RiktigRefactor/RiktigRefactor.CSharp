@@ -93,6 +93,9 @@ public class ChangeCommentConditionalFilesTests : IDisposable
     [InlineData("""<Target Name="Read" BeforeTargets="BeforeBuild"><ItemGroup><ProjectReference Include="Generator.csproj" OutputItemType="Analyzer" /></ItemGroup></Target>""")]
     [InlineData("""<Target Name="Read" BeforeTargets="BeforeBuild"><ItemGroup><PackageReference Include="Generator" /></ItemGroup></Target>""")]
     [InlineData("""<Target Name="Read" BeforeTargets="BeforeBuild"><ItemGroup><PackageReference Update="Generator" PrivateAssets="build" /></ItemGroup></Target>""")]
+    [InlineData("""<Target Name="Read" BeforeTargets="BeforeBuild"><ItemGroup><PackageReference Update="Generator" privateAssets="build" /></ItemGroup></Target>""")]
+    [InlineData("""<PropertyGroup><compilerResponseFile>extra.rsp</compilerResponseFile></PropertyGroup>""")]
+    [InlineData("""<Target Name="Compile"><csc Sources="Program.cs" /></Target>""")]
     public async Task ABuildThatMayAddWhatReadsTheFileIsRefused(string projectContent)
         => await AssertRefusedAsync(CreateSolution(projectContent, Statement), "// one", "options that are not loaded");
 

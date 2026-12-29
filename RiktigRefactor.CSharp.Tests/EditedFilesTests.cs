@@ -30,6 +30,7 @@ public class EditedFilesTests
     [InlineData("""<Target Name="Generate" BeforeTargets="CoreCompile"><Copy SourceFiles="Program.txt" DestinationFiles="Code/Program.cs" /></Target>""")]
     [InlineData("""<PropertyGroup><GeneratedFile>Program.cs</GeneratedFile></PropertyGroup>""")]
     [InlineData("""<ItemGroup><None Update="Program.tt"><LastGenOutput>Program.cs</LastGenOutput></None></ItemGroup>""")]
+    [InlineData("""<ItemGroup><None Update="Program.tt" LastGenOutput="Program.cs" /></ItemGroup>""")]
     public async Task EveryProvenRefactoringRefusesToEditAFileThatTheBuildMayWrite(string projectContent)
     {
         var results = await RefactorInProjectAsync(projectContent);
@@ -39,6 +40,9 @@ public class EditedFilesTests
 
     [Theory]
     [InlineData("""<ItemGroup><Compile Update="Program.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup><compile Update="Program.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup><Compile Include="../Shared/Program.cs" Link="Program.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup><None Update="Program.txt" DependentUpon="Program.cs" /></ItemGroup>""")]
     [InlineData("""<PropertyGroup><Template>Old.Program.cs</Template></PropertyGroup>""")]
     public async Task EditsAFileThatTheBuildOnlyReads(string projectContent)
     {
@@ -97,6 +101,22 @@ public class EditedFilesTests
         }
     }
 
+    // The build names the resource as the project says, and code can find it by the type `App.Target`.
+    [Theory]
+    [InlineData("""<EmbeddedResource Include="Data.txt"><LogicalName>App.Target.Data</LogicalName></EmbeddedResource>""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" LogicalName="App.Target.Data" />""", true)]
+    [InlineData("""<embeddedResource Include="Data.txt" logicalName="App.Target.Data" />""", true)]
+    [InlineData("""<EmbeddedResource Include="Data.txt" LogicalName="App.Other.Data" />""", false)]
+    public Task RenameRefusesWhenAResourceHasALogicalNameLikeTheType(string item, bool refused) => AssertRenameOfTargetAsync(item, refused);
+
+    // The build names the resource `Data.resources` after the first class in the file.
+    [Theory]
+    [InlineData("""<EmbeddedResource Update="Data.resx"><DependentUpon>Program.cs</DependentUpon></EmbeddedResource>""", true)]
+    [InlineData("""<EmbeddedResource Update="Data.resx" DependentUpon="Program.cs" />""", true)]
+    [InlineData("""<embeddedResource Update="Data.resx" dependentUpon="Program.cs" />""", true)]
+    [InlineData("""<EmbeddedResource Update="Data.resx" DependentUpon="Other.cs" />""", false)]
+    public Task RenameRefusesWhenAResourceDependsOnTheFile(string item, bool refused) => AssertRenameOfTargetAsync(item, refused);
+
     // The build names the resource `App.Texts.Data.json`, and code can find it by a type in the namespace `App.Texts`.
     [Theory]
     [InlineData("""Texts/*.json""", true)]
@@ -117,6 +137,27 @@ public class EditedFilesTests
             solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
 
             var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf("Texts", StringComparison.Ordinal), "Renamed", cancellationToken: TestContext.Current.CancellationToken);
+
+            Assert.Equal(refused, result.Reasons.Any(reason => reason.Code == "string-names-symbol"));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    static async Task AssertRenameOfTargetAsync(string item, bool refused)
+    {
+        const string code = "namespace App { class Target { static void Main() { } } }";
+        var directory = Directory.CreateTempSubdirectory("riktig-cs-");
+        try
+        {
+            var projectPath = Path.Combine(directory.FullName, "App.csproj");
+            await File.WriteAllTextAsync(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>{item}</ItemGroup></Project>""", TestContext.Current.CancellationToken);
+            var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(directory.FullName, "Program.cs")] = code });
+            solution = solution.WithProjectFilePath(solution.ProjectIds[0], projectPath).WithProjectDefaultNamespace(solution.ProjectIds[0], "App");
+
+            var result = await RenameRefactoring.RenameAsync(solution, solution.Projects.Single().DocumentIds[0], code.IndexOf("Target", StringComparison.Ordinal), "Renamed", cancellationToken: TestContext.Current.CancellationToken);
 
             Assert.Equal(refused, result.Reasons.Any(reason => reason.Code == "string-names-symbol"));
         }
