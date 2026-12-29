@@ -39,6 +39,7 @@ public class EditedFilesTests
 
     [Theory]
     [InlineData("""<ItemGroup><Compile Update="Program.cs" /></ItemGroup>""")]
+    [InlineData("""<ItemGroup><compile Update="Program.cs" /></ItemGroup>""")]
     [InlineData("""<PropertyGroup><Template>Old.Program.cs</Template></PropertyGroup>""")]
     public async Task EditsAFileThatTheBuildOnlyReads(string projectContent)
     {

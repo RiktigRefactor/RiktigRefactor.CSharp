@@ -92,7 +92,7 @@ public static class ConditionalSourceFiles
 
     static bool MayAddUnloadedCode(XElement element, HashSet<string> loaded)
     {
-        if (element.Name.LocalName is "CompilerResponseFile" or "Csc")
+        if (BuildFiles.IsNamed(element, "CompilerResponseFile", "Csc"))
         {
             return true;
         }
@@ -110,13 +110,10 @@ public static class ConditionalSourceFiles
     /// <summary>The directory has another name in each configuration, but the build fills it with the same files.</summary>
     static string WithoutIntermediateDirectory(string text) => text.Replace("$(IntermediateOutputPath)", string.Empty, StringComparison.OrdinalIgnoreCase);
 
-    static bool ChoosesSourceFiles(XElement element) => element.Name.LocalName switch
-    {
-        "Compile" => element.Attribute("Update") is null,
-        "EnableDefaultCompileItems" or "EnableDefaultItems" or "DefaultItemExcludes" => true,
-        "Output" => DefinedName(element) == "@Compile",
-        _ => false,
-    };
+    static bool ChoosesSourceFiles(XElement element)
+        => (BuildFiles.IsNamed(element, "Compile") && element.Attribute("Update") is null)
+            || BuildFiles.IsNamed(element, "EnableDefaultCompileItems", "EnableDefaultItems", "DefaultItemExcludes")
+            || (element.Name.LocalName == "Output" && "@Compile".Equals(DefinedName(element), StringComparison.OrdinalIgnoreCase));
 
     /// <summary>What the element says, and the conditions on it and around it, including those of the other branches of a `Choose`.</summary>
     public static IEnumerable<string> TextsThatDecide(XElement element)

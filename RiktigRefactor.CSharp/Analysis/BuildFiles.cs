@@ -44,9 +44,17 @@ public static class BuildFiles
     /// <summary>Whether the element imports files that this class can't find, so that what they say is unknown.</summary>
     public static bool IsUnknownImport(XElement element) => element.Annotation<UnknownFiles>() is not null;
 
+    /// <summary>Whether the element is one of these properties, items, tasks or metadata, in whose names MSBuild ignores case. It doesn't in those of its own elements, such as `ItemGroup`.</summary>
+    public static bool IsNamed(XElement element, params string[] names) => names.Contains(element.Name.LocalName, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The values that an item gives the metadata, as attributes or as elements in it.</summary>
+    public static IEnumerable<string> Metadata(XElement item, string name)
+        => item.Attributes().Where(attribute => attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(attribute => attribute.Value)
+            .Concat(item.Elements().Where(child => IsNamed(child, name)).Select(child => child.Value));
+
     static bool OnlyReadsFiles(XElement element)
-        => element.Name.LocalName == "DependentUpon"
-            || (element.Name.LocalName is "Compile" or "None" or "Content" or "EmbeddedResource" or "AdditionalFiles"
+        => IsNamed(element, "DependentUpon")
+            || (IsNamed(element, "Compile", "None", "Content", "EmbeddedResource", "AdditionalFiles")
                 && !element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "Target"));
 
     static XElement? Load(string path, string projectDirectory, string[] importedBy)

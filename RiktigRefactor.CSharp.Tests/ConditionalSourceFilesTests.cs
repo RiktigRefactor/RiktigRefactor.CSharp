@@ -122,6 +122,10 @@ public class ConditionalSourceFilesTests : IDisposable
     [InlineData("""<Target Name="Define" BeforeTargets="BeforeBuild"><PropertyGroup><DefineConstants>$(DefineConstants);FOO</DefineConstants></PropertyGroup></Target>""")]
     [InlineData("""<PropertyGroup><CompilerResponseFile>extra.rsp</CompilerResponseFile></PropertyGroup>""")]
     [InlineData("""<Import Project="$(BuildDirectory)common.targets" />""")]
+    [InlineData("""<ItemGroup><compile Include="../Release.cs" Condition="'$(Configuration)' == 'Release'" /></ItemGroup>""")]
+    [InlineData("""<PropertyGroup><enableDefaultCompileItems Condition="'$(Configuration)' == 'Release'">false</enableDefaultCompileItems></PropertyGroup>""")]
+    [InlineData("""<PropertyGroup><compilerResponseFile>extra.rsp</compilerResponseFile></PropertyGroup>""")]
+    [InlineData("""<Target Name="CompileMore"><csc Sources="Extra.cs" /></Target>""")]
     public void Refuses(string content)
         => Assert.Equal("conditional-source-file", FindProblemInProject(content)?.Code);
 

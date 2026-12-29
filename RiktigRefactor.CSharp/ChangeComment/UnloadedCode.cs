@@ -83,7 +83,7 @@ public static class UnloadedCode
     /// <summary>Whether the build may give the compiler a source generator, an encoding of the files or interceptors that are not loaded. The other options change only what the same code means.</summary>
     static bool MayAddReader(XElement element)
         => BuildFiles.IsUnknownImport(element)
-            || element.Name.LocalName is "CompilerResponseFile" or "Csc"
+            || BuildFiles.IsNamed(element, "CompilerResponseFile", "Csc")
             || (ConditionalSourceFiles.IsInTarget(element) && ConditionalSourceFiles.DefinedName(element)?.ToUpperInvariant() switch
             {
                 "CODEPAGE" or "FEATURES" => true,
@@ -97,8 +97,7 @@ public static class UnloadedCode
 
     /// <summary>Without this, the projects that use the project get the source generators of its package.</summary>
     static bool KeepsAnalyzersPrivate(XElement element)
-        => element.Attributes().Where(attribute => attribute.Name.LocalName == "PrivateAssets").Select(attribute => attribute.Value)
-            .Concat(element.Elements().Where(child => child.Name.LocalName == "PrivateAssets").Select(child => child.Value))
+        => BuildFiles.Metadata(element, "PrivateAssets")
             .All(assets => assets.Contains("analyzers", StringComparison.OrdinalIgnoreCase) || assets.Trim().Equals("all", StringComparison.OrdinalIgnoreCase));
 
     static bool MayReadComments(AnalyzerReference reference)
