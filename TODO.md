@@ -36,7 +36,6 @@
   - `<PublishProfile>P</PublishProfile>` imports `Properties/PublishProfiles/P.pubxml` in every build.
   - `Link` on an `EmbeddedResource` changes the name of the resource, which `ResourceNames` ignores.
   - Properties that name only a directory or a part of a path are not followed, such as `MSBuildUserExtensionsPath`, `RoslynTargetsPath` and `_DirectoryBuildPropsFile`.
-  - `MissingPackages` doesn't look at `GlobalPackageReference`.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.
 - Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; they are recorded as they were found, and most are there because another check refuses the same.

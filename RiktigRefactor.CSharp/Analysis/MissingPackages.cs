@@ -15,6 +15,8 @@ public static class MissingPackages
     /// <summary>What a restore writes next to the project's other intermediate files.</summary>
     const string AssetsFile = "project.assets.json";
 
+    const string CentralVersions = "ManagePackageVersionsCentrally";
+
     /// <summary>Properties that give the assets file another place than `obj`.</summary>
     static readonly string[] PropertiesThatMoveIt = ["BaseIntermediateOutputPath", "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath"];
 
@@ -23,7 +25,7 @@ public static class MissingPackages
         foreach (var project in projects.Where(project => project.FilePath is not null).DistinctBy(project => project.FilePath, StringComparer.Ordinal))
         {
             var elements = BuildFiles.Elements(project.FilePath);
-            var references = elements.Where(element => BuildFiles.IsNamed(element, "PackageReference") && element.Attribute("Include") is not null).ToList();
+            var references = References(elements);
             if (references.Count == 0)
             {
                 continue;
@@ -41,9 +43,9 @@ public static class MissingPackages
             }
 
             var restored = RestoredPackages(assetsFile);
-            var removed = elements.Where(element => BuildFiles.IsNamed(element, "PackageReference")).Select(element => element.Attribute("Remove")?.Value).OfType<string>().SelectMany(Names).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var missing = references.Where(IsUnconditional).SelectMany(reference => Names(reference.Attribute("Include")!.Value))
-                .FirstOrDefault(name => !restored.Contains(name) && !removed.Contains(name) && !name.Contains("$(", StringComparison.Ordinal) && !name.Contains("@(", StringComparison.Ordinal));
+            var missing = references.Where(reference => IsUnconditional(reference) && (IsOrdinary(reference) || AreGlobalPackagesCertain(elements)))
+                .SelectMany(reference => Names(reference.Attribute("Include")!.Value).Except(Removed(elements, reference.Name.LocalName), StringComparer.OrdinalIgnoreCase))
+                .FirstOrDefault(name => !restored.Contains(name) && !name.Contains("$(", StringComparison.Ordinal) && !name.Contains("@(", StringComparison.Ordinal));
             if (missing is not null)
             {
                 return Refuse($"The package `{missing}` of `{Path.GetFileName(project.FilePath)}` was not there yet when its packages were last restored, so the tool can't see its code.");
@@ -52,6 +54,25 @@ public static class MissingPackages
 
         return null;
     }
+
+    /// <summary>The packages that the project may use. NuGet adds each `GlobalPackageReference` of any build file to them, but only with central package versions.</summary>
+    static List<XElement> References(List<XElement> elements)
+    {
+        var mayHaveGlobalPackages = ValuesOf(elements, CentralVersions).Any(value => !value.Trim().Equals("false", StringComparison.OrdinalIgnoreCase));
+        return [.. elements.Where(element => (IsOrdinary(element) || (mayHaveGlobalPackages && BuildFiles.IsNamed(element, "GlobalPackageReference"))) && element.Attribute("Include") is not null)];
+    }
+
+    static bool IsOrdinary(XElement reference) => BuildFiles.IsNamed(reference, "PackageReference");
+
+    static bool AreGlobalPackagesCertain(List<XElement> elements)
+        => elements.Where(element => BuildFiles.IsNamed(element, CentralVersions)).All(element => IsUnconditional(element) && element.Value.Trim().Equals("true", StringComparison.OrdinalIgnoreCase))
+            && !ValuesOf(elements, "RestoreEnableGlobalPackageReference").Any();
+
+    static IEnumerable<string> ValuesOf(List<XElement> elements, string property) => elements.Where(element => BuildFiles.IsNamed(element, property)).Select(element => element.Value);
+
+    /// <summary>Removing a package from the ordinary references doesn't remove it from the global ones, which NuGet adds later.</summary>
+    static IEnumerable<string> Removed(List<XElement> elements, string itemType)
+        => elements.Where(element => BuildFiles.IsNamed(element, itemType)).Select(element => element.Attribute("Remove")?.Value).OfType<string>().SelectMany(Names);
 
     static RefusalReason Refuse(string message) => new(RefusalCodes.InputHasErrors, message, null, "Run `dotnet restore`, and try again.");
 

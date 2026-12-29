@@ -8,6 +8,8 @@ public class MissingPackagesTests : IDisposable
 {
     const string Reference = """<ItemGroup><PackageReference Include="Humanizer.Core" Version="2.14.1" /></ItemGroup>""";
 
+    const string CentralVersions = "<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>";
+
     readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
 
     public void Dispose()
@@ -59,6 +61,58 @@ public class MissingPackagesTests : IDisposable
         Assert.Null(FindProblem(content));
     }
 
+    // NuGet adds it to the packages of every project with central package versions.
+    [Fact]
+    public void AGlobalPackageThatIsNotRestoredIsMissing()
+    {
+        WriteCentralPackageVersions(CentralVersions);
+
+        Assert.Equal(RefusalCodes.InputHasErrors, FindProblem(string.Empty)?.Code);
+
+        WriteAssets("obj", "Other");
+
+        Assert.Contains("`Humanizer.Core`", FindProblem(string.Empty)?.Message, StringComparison.Ordinal);
+
+        WriteAssets("obj", "Humanizer.Core");
+
+        Assert.Null(FindProblem(string.Empty));
+    }
+
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>", "")]
+    [InlineData(CentralVersions, "<PropertyGroup><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup>")]
+    [InlineData(CentralVersions + "<RestoreEnableGlobalPackageReference>false</RestoreEnableGlobalPackageReference>", "")]
+    [InlineData("""<ManagePackageVersionsCentrally Condition="'$(UseIt)' == 'true'">true</ManagePackageVersionsCentrally>""", "")]
+    [InlineData(CentralVersions, """<ItemGroup><GlobalPackageReference Remove="Humanizer.Core" /></ItemGroup>""")]
+    public void AGlobalPackageThatTheProjectMayNotUseIsNotMissingAfterARestore(string properties, string projectContent)
+    {
+        WriteCentralPackageVersions(properties);
+        WriteAssets("obj", "Other");
+
+        Assert.Null(FindProblem(projectContent));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>")]
+    public void AGlobalPackageThatNuGetIgnoresNeedNotBeRestored(string properties)
+    {
+        WriteCentralPackageVersions(properties);
+
+        Assert.Null(FindProblem(string.Empty));
+    }
+
+    // A `PackageReference` is removed before NuGet adds the global one.
+    [Fact]
+    public void RemovingTheOrdinaryReferenceKeepsTheGlobalOne()
+    {
+        WriteCentralPackageVersions(CentralVersions);
+        WriteAssets("obj", "Other");
+
+        Assert.Contains("`Humanizer.Core`", FindProblem("""<ItemGroup><PackageReference Remove="Humanizer.Core" /></ItemGroup>""")?.Message, StringComparison.Ordinal);
+    }
+
     // The restore wrote the file where the property says, which this test does not work out.
     [Fact]
     public void WhereAPropertyMovesTheFileOnlyTheCompilerTells()
@@ -81,6 +135,11 @@ public class MissingPackagesTests : IDisposable
         var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [Path.Combine(this._directory, sourceFile)] = "class Program;" });
         return MissingPackages.FindProblem(solution.WithProjectFilePath(solution.ProjectIds[0], project).Projects);
     }
+
+    void WriteCentralPackageVersions(string properties)
+        => File.WriteAllText(
+            Path.Combine(this._directory, "Directory.Packages.props"),
+            $"""<Project><PropertyGroup>{properties}</PropertyGroup><ItemGroup><GlobalPackageReference Include="Humanizer.Core" Version="2.14.1" /></ItemGroup></Project>""");
 
     void WriteAssets(string directory, string package)
     {
