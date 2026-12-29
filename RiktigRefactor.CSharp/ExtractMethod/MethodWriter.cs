@@ -32,15 +32,7 @@ public static class MethodWriter
         function.Append(newLine).Append(newLine).Append(indent).Append(Modifiers(home)).Append(plan.Awaits is null ? string.Empty : "async ");
         function.Append(returnType is null ? "void" : Display(returnType)).Append(' ').Append(name);
         var declarationsStart = functionStart + function.Length;
-        var repeated = new Dictionary<int, int>();
-        for (var index = 0; index < home.TypeParameters.Count; index++)
-        {
-            function.Append(index == 0 ? "<" : ", ");
-            repeated[home.TypeParameters[index].Locations[0].SourceSpan.Start] = functionStart + function.Length;
-            function.Append(ExtractedCodeText.Escape(home.TypeParameters[index].Name));
-        }
-
-        function.Append(home.TypeParameters.Count == 0 ? string.Empty : ">");
+        Dictionary<int, int>? repeated = AppendTypeParameters(home, function, functionStart);
         var parameters = plan.VariablesPassedIn.Zip(variableNames, (variable, variableName) => $"{Display(plan.ParameterTypes.GetValueOrDefault(variable) ?? ExtractionPlan.TypeOf(variable))} {variableName}");
         function.Append('(').AppendJoin(", ", parameters).Append(')');
         foreach (var constraints in home.TypeParameters.Select(parameter => MethodTypeParameters.Constraints(parameter, Display)).Where(constraints => constraints.Count > 0))
@@ -81,6 +73,20 @@ public static class MethodWriter
             InsertedFunction = (home.InsertionPosition, function.ToString()),
             DeclarationsRepeatedInFunction = repeated,
         };
+    }
+
+    private static Dictionary<int, int> AppendTypeParameters(MethodHome home, StringBuilder function, int functionStart)
+    {
+        var repeated = new Dictionary<int, int>();
+        for (var index = 0; index < home.TypeParameters.Count; index++)
+        {
+            function.Append(index == 0 ? "<" : ", ");
+            repeated[home.TypeParameters[index].Locations[0].SourceSpan.Start] = functionStart + function.Length;
+            function.Append(ExtractedCodeText.Escape(home.TypeParameters[index].Name));
+        }
+
+        function.Append(home.TypeParameters.Count == 0 ? string.Empty : ">");
+        return repeated;
     }
 
     static string TypeArgumentList(MethodHome home) => home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
