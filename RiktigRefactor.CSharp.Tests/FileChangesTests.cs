@@ -68,6 +68,22 @@ public class FileChangesTests : IDisposable
     }
 
     [Fact]
+    public async Task WritesNothingWhenAFileIsLocked()
+    {
+        File.WriteAllText(PathOf("Old.cs"), "old");
+        var changes = new FileChanges([Create("New.cs", "new"), Rewrite("Old.cs", "old", "changed")]);
+
+        IOException error;
+        using (new FileStream(PathOf("Old.cs"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            error = await Assert.ThrowsAsync<IOException>(changes.WriteAsync);
+        }
+
+        Assert.EndsWith("Nothing was changed.", error.Message);
+        Assert.Equal(["Old.cs: old"], Contents());
+    }
+
+    [Fact]
     public async Task KeepsAFileThatAppearedWhereOneWouldBeCreated()
     {
         File.WriteAllText(PathOf("Old.cs"), "old");
