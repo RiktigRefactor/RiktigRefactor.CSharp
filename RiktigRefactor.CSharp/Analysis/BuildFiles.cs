@@ -1,6 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -38,9 +39,9 @@ public static class BuildFiles
     static readonly string[] AttributesOfReadItems = ["Include", "Exclude", "Remove", "Update", "Condition", .. MetadataAboutPlace];
 
     /// <returns>All elements of the files. The contents of an imported file are inside its `Import` element, or that of the property that names it, so the conditions around an element are those of its ancestors.</returns>
-    public static List<XElement> Elements(string? projectPath)
+    public static List<XElement> Elements(Project project)
     {
-        if (projectPath is null || !File.Exists(projectPath))
+        if (project.FilePath is not { } projectPath || !File.Exists(projectPath))
         {
             return [];
         }

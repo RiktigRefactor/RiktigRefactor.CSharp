@@ -63,7 +63,7 @@ public static class ResourceNames
             return [];
         }
 
-        var elements = BuildFiles.Elements(projectPath);
+        var elements = BuildFiles.Elements(project);
         var includes = elements.Where(element => BuildFiles.IsNamed(element, "EmbeddedResource")).Attributes("Include").SelectMany(include => include.Value.Split(';')).ToLookup(IsPattern);
         var included = includes[false].Select(file => Path.GetFullPath(Path.Combine(directory, file.Trim())));
         var patterns = includes[true].Select(MatchingFiles).ToList();
@@ -96,7 +96,7 @@ public static class ResourceNames
 
         var fileName = Path.GetFileName(path);
         return Directory.EnumerateFiles(directory, Path.GetFileNameWithoutExtension(path) + ".*").Any(file => Path.GetExtension(file).ToUpperInvariant() is ".RESX" or ".RESTEXT" or ".RESOURCES" or ".TXT")
-            || BuildFiles.Elements(document.Project.FilePath)
+            || BuildFiles.Elements(document.Project)
                 .Where(element => BuildFiles.IsNamed(element, "EmbeddedResource"))
                 .SelectMany(resource => BuildFiles.Metadata(resource, "DependentUpon"))
                 .Any(source => Path.GetFileName(source.Trim()).Equals(fileName, StringComparison.OrdinalIgnoreCase) || source.Contains("%(", StringComparison.Ordinal));
