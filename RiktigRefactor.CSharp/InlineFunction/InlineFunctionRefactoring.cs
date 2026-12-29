@@ -145,10 +145,10 @@ public static class InlineFunctionRefactoring
         return SuggestNewLocalNameForConflicts(result);
     }
 
-    private static RefactoringResult SuggestNewLocalNameForConflicts(RefactoringResult result) => result with
-        {
-            Reasons = [.. result.Reasons.Select(reason => reason.Code is RefusalCodes.NameCollision or RefusalCodes.BindingWouldChange && reason.Suggestion is null ? reason with { Suggestion = "If a new variable has a name that the caller uses, give it another one (`--new-local-name`)." } : reason)],
-        };
+    static RefactoringResult SuggestNewLocalNameForConflicts(RefactoringResult result) => result with
+    {
+        Reasons = [.. result.Reasons.Select(reason => reason.Code is RefusalCodes.NameCollision or RefusalCodes.BindingWouldChange && reason.Suggestion is null ? reason with { Suggestion = "If a new variable has a name that the caller uses, give it another one (`--new-local-name`)." } : reason)],
+    };
 
     internal static InvocationExpressionSyntax? FindCall(SyntaxNode root, int position)
     {

@@ -83,7 +83,7 @@ public static class MethodWriter
         };
     }
 
-    private static string TypeArgumentList(MethodHome home) => home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
+    static string TypeArgumentList(MethodHome home) => home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
 
     static string Modifiers(MethodHome home)
     {

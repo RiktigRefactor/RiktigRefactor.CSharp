@@ -147,13 +147,13 @@ public static class RenameRefactoring
         return Apply(result, nameTexts, allowNameTextChanges);
     }
 
-    private static RefactoringResult RefuseDynamicAccess(Warning notAllowed)
+    static RefactoringResult RefuseDynamicAccess(Warning notAllowed)
     {
         var option = notAllowed.AllowedBy == AllowReflection ? "--allow-reflection-access" : "--allow-dynamic-binding-access";
         return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, notAllowed.Message, notAllowed.Location, $"Allow the program's behavior to change there (`{option}`, or `--allow-dynamic-access` for every kind of use by name).");
     }
 
-    private static RefactoringResult RefuseNewCompileErrors(List<(string File, string Id)> newErrors, string oldName, string unescapedNewName)
+    static RefactoringResult RefuseNewCompileErrors(List<(string File, string Id)> newErrors, string oldName, string unescapedNewName)
     {
         var isDeclarationConflict = newErrors.Any(error => DeclarationConflictErrors.Contains(error.Id));
         return RefactoringResult.Refuse(
