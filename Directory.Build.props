@@ -9,7 +9,7 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <AnalysisMode>All</AnalysisMode>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <!-- Required for IDE0005 to run on build. -->
+    <!-- Makes the build check XML documentation comments, such as a `cref` that resolves to nothing. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
     <MinVerTagPrefix>v</MinVerTagPrefix>
