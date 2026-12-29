@@ -39,7 +39,7 @@ public class NpmLauncherTests
         return (process.ExitCode, await output, await error);
     }
 
-    static string FindRepository()
+    internal static string FindRepository()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(directory.FullName, "package.json")))
