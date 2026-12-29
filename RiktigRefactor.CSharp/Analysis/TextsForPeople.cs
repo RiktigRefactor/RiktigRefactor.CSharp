@@ -60,7 +60,7 @@ public static class TextsForPeople
 
         if (method.MethodKind == MethodKind.Constructor)
         {
-            return IsException(method.ContainingType)
+            return ExceptionTypes.IsException(method.ContainingType)
                 && model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter.Name: var parameter }
                 && PartsOfMessages.Contains(parameter);
         }
@@ -85,17 +85,4 @@ public static class TextsForPeople
         => call is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Expression: var writer } }
             && model.GetSymbolInfo(writer, cancellationToken).Symbol is IPropertySymbol property
             && property.ContainingType.ToDisplayString() == "System.Console";
-
-    static bool IsException(INamedTypeSymbol type)
-    {
-        for (var current = type; current is not null; current = current.BaseType)
-        {
-            if (current.ToDisplayString() == "System.Exception")
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }
