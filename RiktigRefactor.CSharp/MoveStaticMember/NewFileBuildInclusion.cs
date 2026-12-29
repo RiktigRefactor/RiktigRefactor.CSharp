@@ -15,12 +15,10 @@ namespace RiktigRefactor.CSharp.MoveStaticMember;
 /// </summary>
 public static class NewFileBuildInclusion
 {
-    /// <summary>Properties that make MSBuild import other files, or read the files this check reads from somewhere else.</summary>
-    static readonly string[] ImportingProperties =
-    [
-        "DirectoryBuildPropsPath", "DirectoryBuildTargetsPath", "DirectoryPackagesPropsPath", "BaseIntermediateOutputPath",
-        "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath", "NuGetPackageRoot", "MSBuildUserExtensionsPath",
-    ];
+    const string ThisFileDirectory = "$(MSBuildThisFileDirectory)";
+
+    /// <summary>Properties that make MSBuild read the files this check reads from somewhere else. Those that name a file to import are in <see cref="BuildFiles.IsImportingProperty"/>.</summary>
+    static readonly string[] MovingProperties = ["BaseIntermediateOutputPath", "MSBuildProjectExtensionsPath", "UseArtifactsOutput", "ArtifactsPath", "NuGetPackageRoot", "MSBuildUserExtensionsPath"];
 
     static readonly string[] AncestorBuildFiles = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props"];
 
@@ -110,8 +108,9 @@ public static class NewFileBuildInclusion
             return sdkProblem;
         }
 
-        var customization = elements.FirstOrDefault(element => element.Name.LocalName == "Compile"
+        var customization = elements.FirstOrDefault(element => BuildFiles.IsNamed(element, "Compile")
             || ChangesDefaultItems(element)
+            || BuildFiles.IsImportingProperty(element)
             || (element.Name.LocalName == "Import" && !IsAncestorBuildFileImport(element.Attribute("Project")?.Value, path, projectDirectory)));
         return Describe(path, customization);
     }
@@ -213,7 +212,7 @@ public static class NewFileBuildInclusion
                     return problem;
                 }
             }
-            else if (element.Name.LocalName == "Compile" || (ChangesDefaultItems(element) && element.Name.LocalName != "NuGetPackageRoot"))
+            else if (BuildFiles.IsNamed(element, "Compile") || BuildFiles.IsImportingProperty(element) || (ChangesDefaultItems(element) && element.Name.LocalName != "NuGetPackageRoot"))
             {
                 return Describe(path, element);
             }
@@ -255,8 +254,9 @@ public static class NewFileBuildInclusion
                 return $"`{path}` can't be read as XML.";
             }
 
-            var customization = elements.FirstOrDefault(element => (element.Name.LocalName == "Compile" && element.Attribute("Remove") is not null && !RemovesOnlyOtherFiles(element, inputs))
+            var customization = elements.FirstOrDefault(element => (BuildFiles.IsNamed(element, "Compile") && element.Attribute("Remove") is not null && !RemovesOnlyOtherFiles(element, inputs))
                 || ChangesDefaultItems(element)
+                || (BuildFiles.IsImportingProperty(element) && !ImportsOnlyWithinPackage(element, path, packageDirectory))
                 || (element.Name.LocalName == "Import" && !IsImportWithinPackage(element.Attribute("Project")?.Value, path, packageDirectory) && !IsSkippedImport(element, package, inputs)));
             if (customization is not null)
             {
@@ -317,7 +317,6 @@ public static class NewFileBuildInclusion
     /// </summary>
     static bool IsImportWithinPackage(string? imported, string importingFile, string packageDirectory)
     {
-        const string ThisFileDirectory = "$(MSBuildThisFileDirectory)";
         if (imported is null)
         {
             return false;
@@ -335,19 +334,25 @@ public static class NewFileBuildInclusion
         return isFromThisFile && relative.Split(['\\', '/']).Count(segment => segment == "..") <= depth;
     }
 
+    /// <summary>
+    /// True for a property that adds files of the package to those that the SDK imports, as Verify does:
+    /// <c>&lt;AfterMicrosoftNetSdkProps&gt;$(AfterMicrosoftNetSdkProps);$(MSBuildThisFileDirectory)Verify.AfterMicrosoftNetSdk.props&lt;/AfterMicrosoftNetSdkProps&gt;</c>.
+    /// </summary>
+    static bool ImportsOnlyWithinPackage(XElement property, string path, string packageDirectory)
+        => property.Value.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).All(file => file.Equals($"$({property.Name.LocalName})", StringComparison.OrdinalIgnoreCase)
+            || (file.StartsWith(ThisFileDirectory, StringComparison.OrdinalIgnoreCase) && IsImportWithinPackage(file, path, packageDirectory)));
+
     static bool IsWithin(string path, string directory)
         => path.StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>True for a property that decides which files default items include, or that imports files or moves the ones this check reads.</summary>
+    /// <summary>True for a property that decides which files default items include, or that moves the ones this check reads.</summary>
     static bool ChangesDefaultItems(XElement element)
     {
         var name = element.Name.LocalName;
         return name.StartsWith("EnableDefault", StringComparison.OrdinalIgnoreCase)
             || name.Contains("DefaultItemExcludes", StringComparison.OrdinalIgnoreCase)
             || name.Equals("DefaultExcludesInProjectFolder", StringComparison.OrdinalIgnoreCase)
-            || name.StartsWith("CustomBefore", StringComparison.OrdinalIgnoreCase)
-            || name.StartsWith("CustomAfter", StringComparison.OrdinalIgnoreCase)
-            || ImportingProperties.Contains(name, StringComparer.OrdinalIgnoreCase);
+            || MovingProperties.Contains(name, StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>MSBuild reads environment variables as properties, as in NuGet's `$(UserProfile)\.nuget\packages\`.</summary>

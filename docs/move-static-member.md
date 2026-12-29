@@ -38,7 +38,7 @@ It refuses when the file already exists, when a type or namespace already has th
 The last is decided conservatively, by reading every file the build imports that is not part of the .NET SDK.
 The project must be a restored `.csproj` using `Microsoft.NET.Sdk` (or one of its `Microsoft.NET.Sdk.*` variants), whose default items include the file.
 Its project file and `.user` file, every `Directory.Build.props`, `Directory.Build.targets` and `Directory.Packages.props` above it, and the other files restore wrote to `obj`, must not mention `Compile` items, set properties that change default items or import other files (such as `CustomAfterMicrosoftCommonTargets`), or import anything but the `Directory.Build` files above them.
-The packages they import may add `Compile` items, but must not remove them, change default items, or import files outside the package.
+The packages they import may add `Compile` items, but must not remove them, change default items, or import files outside the package, themselves or by such a property.
 A `Directory.Build.rsp` above the project is refused, since it can set properties on MSBuild's command line.
 The two options work together: with both, members are widened to what the new class needs.
 

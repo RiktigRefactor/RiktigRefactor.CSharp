@@ -70,6 +70,9 @@ public static class BuildFiles
     /// <summary>Whether the element is one of these properties, items, tasks or metadata, in whose names MSBuild ignores case. It doesn't in those of its own elements, such as `ItemGroup`.</summary>
     public static bool IsNamed(XElement element, params string[] names) => names.Contains(element.Name.LocalName, StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Whether the element is a property that names files for the SDK to import.</summary>
+    public static bool IsImportingProperty(XElement element) => IsNamed(element, ImportedProperties);
+
     /// <summary>The values that an item gives the metadata, as attributes or as elements in it.</summary>
     public static IEnumerable<string> Metadata(XElement item, string name)
         => item.Attributes().Where(attribute => attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(attribute => attribute.Value)
@@ -136,7 +139,7 @@ public static class BuildFiles
     static string? ImportedFiles(XElement element) => element switch
     {
         { Name.LocalName: "Import" } => element.Attribute("Sdk") is null ? element.Attribute("Project")?.Value : null,
-        { Parent.Name.LocalName: "PropertyGroup" } when IsNamed(element, ImportedProperties) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
+        { Parent.Name.LocalName: "PropertyGroup" } when IsImportingProperty(element) && !ConditionalSourceFiles.IsInTarget(element) => element.Value,
         _ => null,
     };
 

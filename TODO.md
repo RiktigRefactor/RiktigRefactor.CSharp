@@ -35,7 +35,6 @@
   - `BuildFiles` doesn't read an `obj/<project file>.*.props` or `.targets` that is written by hand.
   - `<PublishProfile>P</PublishProfile>` imports `Properties/PublishProfiles/P.pubxml` in every build.
   - `Link` on an `EmbeddedResource` changes the name of the resource, which `ResourceNames` ignores.
-  - `NewFileBuildInclusion` compares `Compile` with case, and has its own, shorter list of properties that import files.
   - Properties that name only a directory or a part of a path are not followed, such as `MSBuildUserExtensionsPath`, `RoslynTargetsPath` and `_DirectoryBuildPropsFile`.
   - `MissingPackages` doesn't look at `GlobalPackageReference`.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
