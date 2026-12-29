@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-/// <summary>Code as a message quotes it: on one line, and not longer than a reader needs to find it.</summary>
+/// <summary>Code as a message quotes it: not longer than a reader needs to find it.</summary>
 public static class ShortText
 {
     const int Longest = 60;
