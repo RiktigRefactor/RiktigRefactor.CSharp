@@ -70,8 +70,7 @@ public static class RenameRefactoring
         var dynamicAccesses = await FindDynamicAccessesAsync(solution, target, oldName, unescapedNewName, cancellationToken).ConfigureAwait(false);
         if (dynamicAccesses.FirstOrDefault(access => !allowed.Includes(access)) is { } notAllowed)
         {
-            var option = notAllowed.AllowedBy == AllowReflection ? "--allow-reflection-access" : "--allow-dynamic-binding-access";
-            return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, notAllowed.Message, notAllowed.Location, $"Allow the program's behavior to change there (`{option}`, or `--allow-dynamic-access` for every kind of use by name).");
+            return RefuseDynamicAccess(notAllowed);
         }
 
         var (originalSolution, originalTarget) = (solution, target);
@@ -146,6 +145,12 @@ public static class RenameRefactoring
             .WithWarnings(renamedSymbols.Keys.SelectMany(symbol => FrameworkUse.FindWarnings(symbol, newName: unescapedNewName)))
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
         return Apply(result, nameTexts, allowNameTextChanges);
+    }
+
+    private static RefactoringResult RefuseDynamicAccess(Warning notAllowed)
+    {
+        var option = notAllowed.AllowedBy == AllowReflection ? "--allow-reflection-access" : "--allow-dynamic-binding-access";
+        return RefactoringResult.Refuse(RefusalCodes.DynamicAccessPossible, notAllowed.Message, notAllowed.Location, $"Allow the program's behavior to change there (`{option}`, or `--allow-dynamic-access` for every kind of use by name).");
     }
 
     private static RefactoringResult RefuseNewCompileErrors(List<(string File, string Id)> newErrors, string oldName, string unescapedNewName)
