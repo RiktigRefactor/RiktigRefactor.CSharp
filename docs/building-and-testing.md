@@ -1,7 +1,7 @@
 # Building and testing
 
 Install [Git](https://git-scm.com/) and [Mise](https://mise.jdx.dev/).
-Mise provides the .NET SDK pinned in `global.json` and the .NET 10 runtime the projects target, so nothing else needs to be installed:
+Mise provides the .NET SDK pinned in `global.json`, so nothing else needs to be installed:
 
 ```shell
 ./build-and-test
@@ -10,6 +10,10 @@ Mise provides the .NET SDK pinned in `global.json` and the .NET 10 runtime the p
 `build-and-test` builds and runs every test case; `build-and-test.cmd` does the same on Windows through Git for Windows' Bash.
 Run `./tidy-code` to format the code.
 CI formats the code and updates the Markdown snippets in separate workflows.
+
+The projects target .NET 10, and the tests roll forward to the runtime of the SDK.
+`mise run build-and-test-on-dotnet-10` installs the .NET 10 runtime and runs the tests on it, as CI also does.
+The runtime stays installed, so later runs of `./build-and-test` use it too.
 
 Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-case-format.md).
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
