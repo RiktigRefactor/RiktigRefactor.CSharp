@@ -49,6 +49,10 @@
 - Have another model make an [adversarial pass](docs/adversarial-pass.md) over Replace Condition with Known Value, which had none, before it can get its ✅.
 - Repeat the [adversarial pass](docs/adversarial-pass.md) by another model over Split And-Condition, Join Nested Ifs, Chain Exclusive Ifs, Consolidate Duplicate Conditional Fragments and Move Statement into Branches until a pass finds nothing.
   The [passes so far](docs/hazards.md#adversarial-passes) say what was not tried: source generators, analyzers, conditional items in build files, several projects with different symbols, and very large programs.
+- Introduce Guard Clause: refuse an `if` without an `else` whose body already leaves, since it is a guard clause already.
+  At the end of a loop, `if (problem is not null) { return problem; }` now becomes `if (!(problem is not null)) continue; return problem;`, which removes no nesting.
+- Introduce Guard Clause: write the exact opposite of the condition where there is one, instead of `!(...)`: always for `is` and `is not`, for `==` and `!=` with predefined operators, and for `<`, `>`, `<=` and `>=` with operands that can't be `NaN` or null.
+  `Negation` now only removes a `!`; Simplify Negation and Invert If, in the [specification's list](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/TODO.md), need the same.
 - Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
