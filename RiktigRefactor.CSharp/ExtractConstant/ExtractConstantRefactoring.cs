@@ -100,12 +100,14 @@ public static class ExtractConstantRefactoring
         var use = new NamePiece(newName, new BindsToDeclaration(Anchor));
         foreach (var occurrence in occurrences)
         {
-            var needsSpace = occurrence.SpanStart > 0 && (char.IsLetterOrDigit(text[occurrence.SpanStart - 1]) || text[occurrence.SpanStart - 1] == '_');
+            var needsSpace = ComesRightAfterWord(occurrence, text);
             edits.Add(SourceEdit.Replace(documentId, occurrence.Span, needsSpace ? [new LiteralPiece(" "), use] : [use]));
         }
 
         return await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == root.SyntaxTree && occurrences.Skip(1).Any(other => other.Span.Contains(name.Span)), new Dictionary<string, string>(), allowCallerInfoChanges, cancellationToken).ConfigureAwait(false);
     }
+
+    private static bool ComesRightAfterWord(ExpressionSyntax occurrence, SourceText text) => occurrence.SpanStart > 0 && (char.IsLetterOrDigit(text[occurrence.SpanStart - 1]) || text[occurrence.SpanStart - 1] == '_');
 
     /// <summary>
     /// A constant needs no initialization, but reading a <c>static readonly</c> field runs every static initializer of its type, and its static constructor, which might not have run then.
