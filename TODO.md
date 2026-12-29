@@ -23,6 +23,10 @@
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
+- `BuildFiles` makes projects refuse that need not be: it reads a `Directory.Build` file that MSBuild doesn't import, because a nearer one doesn't import it, and it can't find an import through a property that the build files define, such as `$(MyDir)`.
+- Move `BuildFiles` to MSBuild's `ProjectRootElement`, together with `Project.Imports`, which also ends those refusals.
+  This needs MSBuild loaded from the repo's SDK, on a runtime at least as new (`RollForward=LatestMajor`).
+  `Imports` leaves out an import whose condition is false in the loaded configuration, so those still have to be found.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.
 - Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; they are recorded as they were found, and most are there because another check refuses the same.
