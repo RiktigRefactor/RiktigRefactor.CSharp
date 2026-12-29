@@ -17,4 +17,10 @@ public static class ShortText
         var text = WhiteSpace.Replace(code.Trim(), " ");
         return text.Length <= Longest ? text : text[..Longest] + "...";
     }
+
+    internal static string CutKeepingLineBreaks(SyntaxNode node)
+    {
+        var text = node.ToString().Trim();
+        return text.Length <= 60 ? text : text[..60] + "...";
+    }
 }

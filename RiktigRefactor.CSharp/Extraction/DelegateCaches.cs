@@ -45,7 +45,7 @@ public static class DelegateCaches
         return shared is null
             ? null
             : Refuse(
-                $"`{CutKeepingLineBreaks(shared.Syntax)}` shares its delegate with the same conversion elsewhere in the member, which the compiler keeps for each method alone when it depends on a type parameter of the method.",
+                $"`{ShortText.CutKeepingLineBreaks(shared.Syntax)}` shares its delegate with the same conversion elsewhere in the member, which the compiler keeps for each method alone when it depends on a type parameter of the method.",
                 shared.Syntax);
     }
 
@@ -65,7 +65,7 @@ public static class DelegateCaches
         var isAnotherOutside = member.DescendantNodes().Any(node => node is AnonymousFunctionExpressionSyntax or QueryExpressionSyntax or LocalFunctionStatementSyntax && !plan.Selection.Span.Contains(node.Span) && !node.Span.Contains(plan.Selection.Span));
         return selected is not null && isAnotherOutside
             ? Refuse(
-                $"`{CutKeepingLineBreaks(selected.Syntax)}` is in a generic method, where the compiler keeps the delegates of lambdas in an object for that method alone, which the lambdas outside the selection would no longer share.",
+                $"`{ShortText.CutKeepingLineBreaks(selected.Syntax)}` is in a generic method, where the compiler keeps the delegates of lambdas in an object for that method alone, which the lambdas outside the selection would no longer share.",
                 selected.Syntax)
             : null;
     }
@@ -90,7 +90,7 @@ public static class DelegateCaches
         return lambda is null
             ? null
             : Refuse(
-                $"`{CutKeepingLineBreaks(lambda.Syntax)}` is in a generic local function, where the compiler makes a new delegate each time a lambda runs; in the new method it may make one and keep it, so delegates that were different would be the same one.",
+                $"`{ShortText.CutKeepingLineBreaks(lambda.Syntax)}` is in a generic local function, where the compiler makes a new delegate each time a lambda runs; in the new method it may make one and keep it, so delegates that were different would be the same one.",
                 lambda.Syntax);
     }
 
@@ -113,7 +113,7 @@ public static class DelegateCaches
         return creation is null
             ? null
             : Refuse(
-                $"`{CutKeepingLineBreaks(creation.Syntax)}` makes a new delegate each time it runs where the type initializes, but the compiler may make it once in a {form.Noun}, so delegates that were different would be the same one.",
+                $"`{ShortText.CutKeepingLineBreaks(creation.Syntax)}` makes a new delegate each time it runs where the type initializes, but the compiler may make it once in a {form.Noun}, so delegates that were different would be the same one.",
                 creation.Syntax);
     }
 
@@ -147,7 +147,7 @@ public static class DelegateCaches
         var member = plan.Selection.TopLevelNodes.First().Ancestors().OfType<MemberDeclarationSyntax>().First();
         return new DelegatesOfThis(model, member, plan.Selection.Span, cancellationToken).FindLeftBehind() is { } function
             ? Refuse(
-                $"`{CutKeepingLineBreaks(function)}` uses `this` and no variable. Its delegates are methods of the object that holds the variables that lambdas in the selection capture; with those in a {form.Noun}, they would be methods of `this`, which code can tell by comparing the delegates or their `Target`.",
+                $"`{ShortText.CutKeepingLineBreaks(function)}` uses `this` and no variable. Its delegates are methods of the object that holds the variables that lambdas in the selection capture; with those in a {form.Noun}, they would be methods of `this`, which code can tell by comparing the delegates or their `Target`.",
                 function)
             : null;
     }
@@ -169,12 +169,6 @@ public static class DelegateCaches
         INamedTypeSymbol named => named.TypeArguments.Any(MentionsTypeParameterOfMethod) || MentionsTypeParameterOfMethod(named.ContainingType),
         _ => false,
     };
-
-    static string CutKeepingLineBreaks(SyntaxNode node)
-    {
-        var text = node.ToString().Trim();
-        return text.Length <= 60 ? text : text[..60] + "...";
-    }
 
     static RefusalReason Refuse(string message, SyntaxNode at)
         => new(RefusalCodes.MethodIdentityObservable, message, Ranges.FromSpan(at.SyntaxTree, at.Span), null);
