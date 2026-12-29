@@ -2,7 +2,7 @@
 
 > riktig-cs makes behavior-preserving refactorings of C#, and refuses when it cannot prove that a change is safe.
 
-Install it with `npm install -g riktig-cs` (Node.js 22 or later; running it needs the .NET SDK 10 or later).
+Install it with `npm install -g riktig-cs` (Node.js 22 or later; running it needs the .NET SDK 11 or later).
 Run `riktig-cs skill` for the instructions for AI agents.
 Start the MCP server, on stdio, with `riktig-cs mcp`.
 

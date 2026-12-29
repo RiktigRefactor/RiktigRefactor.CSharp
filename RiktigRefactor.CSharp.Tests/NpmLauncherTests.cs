@@ -23,7 +23,7 @@ public class NpmLauncherTests
         var (exitCode, _, error) = await RunLauncherAsync("no-such-dotnet", "--help");
 
         Assert.Equal(2, exitCode);
-        Assert.Contains("riktig-cs needs the .NET SDK 10 or later", error);
+        Assert.Contains("riktig-cs needs the .NET SDK 11 or later", error);
         Assert.Contains("no-such-dotnet: not found", error);
     }
 

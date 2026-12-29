@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <!-- Run on the newer runtime that the pinned SDK brings, so a machine with only that SDK can run the tests. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Let a machine that has only a later .NET than the target framework run the tool. -->
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

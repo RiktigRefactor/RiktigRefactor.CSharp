@@ -103,7 +103,7 @@ Often the project does build, and the tool sees less than the build does:
   A source file that is not there yet is reported as an error, with exit code 2.
 - A source generator does not load, or fails, in the tool: it is refused even when the code compiles without what it generates, because that could use what the change renames or moves.
   An analyzer that does not load makes no difference.
-  The compiler of the build runs on the .NET of its SDK, and `riktig-cs` on the oldest .NET that it supports and finds, 10 or later.
+  The compiler of the build runs on the .NET of its SDK, and `riktig-cs` on the oldest .NET that it supports and finds, 11 or later.
   For a generator that needs a newer one, install that and set the environment variable `DOTNET_ROLL_FORWARD=LatestMajor`.
   The MCP server goes on with the generator that it loaded first, so restart it after building a generator again; until then it refuses.
 

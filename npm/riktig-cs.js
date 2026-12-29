@@ -9,7 +9,7 @@ const { version } = require("../package.json");
 
 const packageDirectory = path.join(__dirname, "..");
 const toolDll = path.join(__dirname, "tool", "RiktigRefactor.CSharp.Tool.dll");
-const minimumSdkMajorVersion = 10;
+const minimumSdkMajorVersion = 11;
 const exitError = 2;
 
 function sdkMajorVersionsOf(dotnet) {
