@@ -123,7 +123,7 @@ The tool does not know every such comment, so having no warning proves nothing.
 | `// lang=regex` | an editor | [Roslyn](https://github.com/dotnet/roslyn/blob/main/src/Features/Core/Portable/EmbeddedLanguages/EmbeddedLanguageCommentDetector.cs) |
 | `//#region Totals` | an editor | [Visual Studio Code](https://code.visualstudio.com/docs/editing/codebasics) |
 | `// vim: set ts=4:` | an editor | [Vim](https://vimhelp.org/options.txt.html) |
-| `// -*- mode: csharp -*-` | an editor | [Emacs](https://www.gnu.org/software/emacs/manual/html_node/emacs/Specifying-File-Variables.html) |
+| `// -*- mode: csharp -*-` | an editor | [Emacs](https://github.com/emacs-mirror/emacs/blob/master/doc/emacs/custom.texi) |
 
 `TODO` and the like, which editors list, are not recognized.
 
