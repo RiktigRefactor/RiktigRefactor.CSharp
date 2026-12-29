@@ -8,6 +8,7 @@ Update these by hand:
   Keep the SDK the same as in `global.json`, including when Dependabot changes that.
   `./build-and-test` checks this, so a Dependabot SDK pull request waits until `.mise.toml` and `mise.lock` are updated on its branch.
 - `habit-hooks` and `habit-hooks-csharp`, pinned in the `habit-hooks` task of `.mise.toml`.
+- `TargetFramework` in [Directory.Build.props](Directory.Build.props).
 - The major version of npm that [npm-publish.yml](.github/workflows/npm-publish.yml) installs.
 
 The projects in `perf/config.json` are pinned to commits so that timings stay comparable; they are not updates to make.
