@@ -107,11 +107,7 @@ public static class RenameRefactoring
 
         if (newErrors.Count > 0)
         {
-            var isDeclarationConflict = newErrors.Any(error => DeclarationConflictErrors.Contains(error.Id));
-            return RefactoringResult.Refuse(
-                isDeclarationConflict ? RefusalCodes.ConflictingDeclaration : RefusalCodes.WouldIntroduceErrors,
-                $"Renaming `{oldName}` to `{unescapedNewName}` would introduce compile errors ({string.Join(", ", newErrors.Select(error => error.Id).Distinct())}) in {string.Join(", ", newErrors.Select(error => error.File).Distinct())}.",
-                suggestion: "Choose a different name.");
+            return RefuseNewCompileErrors(newErrors, oldName, unescapedNewName);
         }
 
         var generatedOutputChange = await GeneratedSources.FindChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
@@ -150,6 +146,15 @@ public static class RenameRefactoring
             .WithWarnings(renamedSymbols.Keys.SelectMany(symbol => FrameworkUse.FindWarnings(symbol, newName: unescapedNewName)))
             .WithWarnings(OutsideVisibility.FindWarnings(renamedSymbols.Keys, "where its uses keep the old name, and would no longer find it"));
         return Apply(result, nameTexts, allowNameTextChanges);
+    }
+
+    private static RefactoringResult RefuseNewCompileErrors(List<(string File, string Id)> newErrors, string oldName, string unescapedNewName)
+    {
+        var isDeclarationConflict = newErrors.Any(error => DeclarationConflictErrors.Contains(error.Id));
+        return RefactoringResult.Refuse(
+            isDeclarationConflict ? RefusalCodes.ConflictingDeclaration : RefusalCodes.WouldIntroduceErrors,
+            $"Renaming `{oldName}` to `{unescapedNewName}` would introduce compile errors ({string.Join(", ", newErrors.Select(error => error.Id).Distinct())}) in {string.Join(", ", newErrors.Select(error => error.File).Distinct())}.",
+            suggestion: "Choose a different name.");
     }
 
     /// <summary>Refuses or warns at each of <paramref name="nameTexts"/>.</summary>
