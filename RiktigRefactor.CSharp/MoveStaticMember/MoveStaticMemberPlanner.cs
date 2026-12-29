@@ -564,13 +564,7 @@ public class MoveStaticMemberPlanner
             return null;
         }
 
-        var qualifier = name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
-            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
-            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
-            _ => null,
-        };
+        var qualifier = QualifierOf(name);
         if (qualifier is null)
         {
             Insert(documentId, name.SpanStart, TargetType(model, name.SpanStart), new LiteralPiece("."));
@@ -586,6 +580,14 @@ public class MoveStaticMemberPlanner
         Replace(documentId, qualifier.Span, TargetType(model, qualifier.SpanStart));
         return null;
     }
+
+    private static ExpressionSyntax? QualifierOf(SimpleNameSyntax name) => name.Parent switch
+        {
+            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess.Expression,
+            QualifiedNameSyntax qualified when qualified.Right == name => qualified.Left,
+            NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
+            _ => null,
+        };
 
     /// <summary>The attribute that is given the name in a <c>nameof</c>, or null.</summary>
     static AttributeSyntax? FindAttributeGivenName(SimpleNameSyntax name)
