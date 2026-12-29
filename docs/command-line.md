@@ -41,6 +41,7 @@ When there are several, or the current directory has a solution filter (`.slnf`)
   The library refuses them in the same way unless the argument `experimental` is true.
 - `--allow-caller-info-changes` (every command except `rename`) makes a change that would pass a different value to a `[CallerFilePath]`, `[CallerMemberName]` or `[CallerArgumentExpression]` parameter, and reports each such call as a `caller-info-changed` warning.
   Without it, such a change is refused with `caller-info`.
+  `change-comment` and `remove-comment` also take it for calls in [files that are not loaded](change-comment.md#files-that-are-not-loaded), with one warning for all of them.
   `[CallerLineNumber]` values are not compared: refactorings move lines, so line numbers can change either way.
 - `--allow-dynamic-access` (`rename` only) renames even where a `dynamic` operation or a call of the reflection API uses the old or the new name, and reports each such use as a `dynamic-access` warning.
   Without it, such a rename is refused with `dynamic-access-possible`.

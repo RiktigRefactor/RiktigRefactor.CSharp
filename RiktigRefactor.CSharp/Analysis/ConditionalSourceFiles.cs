@@ -45,36 +45,47 @@ public static class ConditionalSourceFiles
     static readonly Regex Item = new(@"@\(\s*(\w+)|%\(\s*(\w+)\.", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     static readonly Regex Function = new(@"\[([\w.]+)\]::(\w+)", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    public static RefusalReason? FindProblem(Solution solution)
+    public static RefusalReason? FindProblem(Solution solution) => FindProblems(solution).Select(found => found.Problem).FirstOrDefault();
+
+    /// <summary>Each project that has the problem, once for all its target frameworks, with the elements of its build files.</summary>
+    public static IEnumerable<(IReadOnlyList<Project> Projects, List<XElement> Elements, RefusalReason Problem)> FindProblems(Solution solution)
     {
         foreach (var projects in solution.Projects.Where(project => project.FilePath is not null).GroupBy(project => project.FilePath!, StringComparer.OrdinalIgnoreCase))
         {
-            var path = projects.Key;
-            var elements = BuildFiles.Elements(path);
-            var loaded = projects.SelectMany(project => project.Documents).Select(document => Path.GetFileName(document.FilePath ?? document.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            if (elements.FirstOrDefault(element => BuildFiles.IsUnknownImport(element) || MayAddUnloadedCode(element, loaded)) is { } hidden)
+            var elements = BuildFiles.Elements(projects.Key);
+            if (FindProblemIn(projects, elements) is { } problem)
             {
-                return new RefusalReason(
-                    RefusalCodes.ConditionalSourceFile,
-                    $"`{Path.GetFileName(path)}` may give the compiler files or options that are not loaded (`{hidden.ToString(SaveOptions.DisableFormatting)}`).",
-                    null,
-                    null);
-            }
-
-            var fixedNames = FixedNames(elements);
-            var conditional = elements.FirstOrDefault(element => ChoosesSourceFiles(element) && !TextsThatDecide(element).SelectMany(MentionedNames).All(fixedNames.Contains));
-            if (conditional is not null)
-            {
-                return new RefusalReason(
-                    RefusalCodes.ConditionalSourceFile,
-                    $"`{Path.GetFileName(path)}` may compile different files in another configuration or on another platform (`{conditional.ToString(SaveOptions.DisableFormatting)}`), and only those of one are loaded.",
-                    null,
-                    null);
+                yield return ([.. projects], elements, problem);
             }
         }
-
-        return null;
     }
+
+    static RefusalReason? FindProblemIn(IGrouping<string, Project> projects, List<XElement> elements)
+    {
+        var path = projects.Key;
+        var loaded = projects.SelectMany(project => project.Documents).Select(document => Path.GetFileName(document.FilePath ?? document.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (elements.FirstOrDefault(element => BuildFiles.IsUnknownImport(element) || MayAddUnloadedCode(element, loaded)) is { } hidden)
+        {
+            return Refuse(path, hidden);
+        }
+
+        var fixedNames = FixedNames(elements);
+        var conditional = elements.FirstOrDefault(element => ChoosesSourceFiles(element) && !TextsThatDecide(element).SelectMany(MentionedNames).All(fixedNames.Contains));
+        return conditional is null
+            ? null
+            : new RefusalReason(
+                RefusalCodes.ConditionalSourceFile,
+                $"`{Path.GetFileName(path)}` may compile different files in another configuration or on another platform (`{conditional.ToString(SaveOptions.DisableFormatting)}`), and only those of one are loaded.",
+                null,
+                null);
+    }
+
+    public static RefusalReason Refuse(string? projectPath, XElement hidden)
+        => new(
+            RefusalCodes.ConditionalSourceFile,
+            $"`{Path.GetFileName(projectPath)}` may give the compiler files or options that are not loaded (`{hidden.ToString(SaveOptions.DisableFormatting)}`).",
+            null,
+            null);
 
     /// <summary>True for a property or function whose value only the target framework and the place of the files decide. A property that the build files define is not one, since a build can be given another value for it.</summary>
     public static bool IsFixed(string name) => FixedProperties.Concat(FixedFunctions).Contains(name, StringComparer.OrdinalIgnoreCase);
@@ -86,7 +97,7 @@ public static class ConditionalSourceFiles
             return true;
         }
 
-        if (!element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "Target") || DefinedName(element) is not { } name)
+        if (!IsInTarget(element) || DefinedName(element) is not { } name)
         {
             return false;
         }
@@ -140,7 +151,10 @@ public static class ConditionalSourceFiles
         return names;
     }
 
-    static string? DefinedName(XElement element) => element switch
+    public static bool IsInTarget(XElement element) => element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "Target");
+
+    /// <summary>The property that the element sets, or the kind of item that it adds, removes or changes, with an `@`.</summary>
+    public static string? DefinedName(XElement element) => element switch
     {
         { Parent.Name.LocalName: "PropertyGroup" } => element.Name.LocalName,
         { Parent.Name.LocalName: "ItemGroup" } => "@" + element.Name.LocalName,

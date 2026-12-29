@@ -76,10 +76,39 @@ Remove Comment deletes what the comment leaves behind:
 
 A program that reads its own source, or depends on [line numbers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#line-numbers-change), can notice the edit.
 So can one that reads the XML documentation file at run time.
-Caller information is compared only in the configurations that are loaded.
+Caller information is compared only in the configurations that are loaded, except in a project that may compile [files that are not loaded](#files-that-are-not-loaded).
 
 Without its documentation comment, a public member can get the warning CS1591, and a wrong one can give others, such as CS1570.
 A warning is no reason to refuse, also where the project makes it an error with `TreatWarningsAsErrors`, so such a build can fail.
+
+## Files that are not loaded
+
+A project can compile other files in another configuration or on another platform, or because of a target, and only those of one are loaded.
+The other refactorings [refuse such a project](../refusal-codes.md), because code that they can't see could use what they change.
+These two go on, because the code of the edited file stays the same for whatever compiles it:
+
+- The symbols make no difference, by the rules for lines that start with `#`.
+  These look at the lines of the file, and not at which code the loaded configuration includes.
+- The language version makes no difference.
+  The compiler finds the ends of comments and strings in the same way in every version, and reports what is too new as an error; so it is refused to write a line break into a string interpolation, an error before C# 11 (`conditional-source-file`).
+- A mark of a generated file is refused wherever another configuration could look for it.
+- So it does not matter whether the edited file itself is compiled in only some configurations, or also by another project in some.
+
+That leaves what reads the text of the file, or names a place in it, so these are refused with `conditional-source-file`:
+
+- The comment is inside an expression that a call could receive as text, since another file can have an overload with `[CallerArgumentExpression]`.
+  That is a part of a larger expression, such as an argument, what a method is called on, or a lambda that is passed on with all of its body, but not all of a statement.
+  It counts too when an `#if` can put the comment into one, and when the file tests more than 8 symbols, which are too many to try.
+  With `--allow-caller-info-changes`, the refactoring goes on, with one warning `caller-info-changed`, since it can't name the calls.
+- The project has a source generator besides those that come with .NET itself, which don't read comments.
+  With other files, it could write other code because of the comment.
+  The compiler of Razor files is one too, so a project for ASP.NET Core with such files is refused.
+- The project allows interceptors in a namespace besides those of the SDK's own source generators, since a file that is not loaded could have an `[InterceptsLocation]`.
+  Without such a namespace, the compiler does not accept one.
+- The build files may give the compiler a source generator, a response file, a code page or features that are not loaded, or import a file that the tool can't find.
+  In another code page, the bytes of a comment can be a line break.
+
+What a package or the SDK adds only in another configuration is not accounted for, as in [the other refactorings](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#other-build-configurations).
 
 ## Comments that the compiler reads
 
@@ -142,7 +171,7 @@ The tool does not know every such comment, so having no warning proves nothing.
 | `caller-info` | The comment is inside an argument whose text a call receives by `[CallerArgumentExpression]`, unless `--allow-caller-info-changes` is given. |
 | `unsupported-construct` | A file has an `[InterceptsLocation]`, which names a place that the edit could move. |
 | `generated-code` | The file is generated, or may be. |
-| `conditional-source-file` | The project may compile files that are not loaded, as in every other refactoring. |
+| `conditional-source-file` | A project may compile files that are not loaded, and the comment could matter to [what reads the text of the file there](#files-that-are-not-loaded). |
 
 ## Commit message
 

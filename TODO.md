@@ -19,7 +19,7 @@
   Two smaller ones have no issue: Move Statement into Branches replacing an empty statement (no use found in four real projects), and whether Split Variable before a `return` is covered (untested).
 
   Extract Generator is not planned: C# has no `yield from`, so variables that the selection changes can't come back from the new iterator, and few selections would qualify; Extract Method on the code between the `yield` statements covers most of the need.
-- Every refactoring refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
+- Every refactoring but Change Comment and Remove Comment refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
@@ -57,9 +57,7 @@
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
 - Change Comment and Remove Comment:
-  - Accept a project that may compile files that are not loaded (`conditional-source-file`), which refuses 222 of 600 random comments of four real projects, all in EF Core and Newtonsoft.Json, where the edit itself is fine.
-    An edit of a comment changes the code in no configuration, so only an `[InterceptsLocation]` or a source generator in such a file could matter.
-  - Count in projects that are built how often a source generator reads the file (`code-would-change`), as with the interceptors of the SDK for ASP.NET Core, and accept an interceptor whose hash alone changes.
+  - Count in projects that are built how often a source generator reads the file (`code-would-change`), or could where files are not loaded (`conditional-source-file`), as with the interceptors of the SDK for ASP.NET Core, and accept an interceptor whose hash alone changes.
   - Have another model make an [adversarial pass](docs/adversarial-pass.md), and attack them in the [corpus](docs/corpus.md).
 - Answer hazard H-21, comments that something reads, for the other refactorings in [hazards](docs/hazards.md); only Change Comment and Remove Comment have answers.
 - Replace Condition with Known Value: accept an assignment in another branch of the outer `if`, or after the repeat outside a loop.
