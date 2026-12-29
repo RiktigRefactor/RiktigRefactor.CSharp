@@ -2,7 +2,8 @@
 
 Behavior-preserving refactorings for C#, built for AI agents: `riktig-cs` refuses when it cannot prove that a change is safe.
 
-It needs the .NET SDK 11 or later.
+It needs the .NET SDK 11 or later, to run it.
+Your project can use an older SDK, 8 or later, and does not have to change.
 
 ```shell
 dotnet tool install -g RiktigRefactor.CSharp.Tool
