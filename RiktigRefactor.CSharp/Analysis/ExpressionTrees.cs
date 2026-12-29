@@ -10,7 +10,7 @@ public static class ExpressionTrees
         => node.Ancestors().Any(ancestor => ancestor is QueryExpressionSyntax
             || (ancestor is LambdaExpressionSyntax lambda && IsExpressionTree(model.GetTypeInfo(lambda, cancellationToken).ConvertedType)));
 
-    static bool IsExpressionTree(ITypeSymbol? type)
+    internal static bool IsExpressionTree(ITypeSymbol? type)
     {
         for (var current = type; current is not null; current = current.BaseType)
         {

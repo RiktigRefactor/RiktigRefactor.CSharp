@@ -127,7 +127,7 @@ public static class ExtractionPreconditions
         foreach (var ancestor in first.Ancestors())
         {
             var isQueryClause = ancestor is QueryExpressionSyntax;
-            var isExpressionTreeLambda = ancestor is AnonymousFunctionExpressionSyntax lambda && IsExpressionTree(model.GetTypeInfo(lambda, cancellationToken).ConvertedType);
+            var isExpressionTreeLambda = ancestor is AnonymousFunctionExpressionSyntax lambda && ExpressionTrees.IsExpressionTree(model.GetTypeInfo(lambda, cancellationToken).ConvertedType);
             if (isQueryClause || isExpressionTreeLambda)
             {
                 return Refuse(
@@ -845,19 +845,6 @@ public static class ExtractionPreconditions
     }
 
     static bool IsRefOrPointer(ITypeSymbol type) => type.IsRefLikeType || type.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer;
-
-    static bool IsExpressionTree(ITypeSymbol? type)
-    {
-        for (var current = type; current is not null; current = current.BaseType)
-        {
-            if (current.ToDisplayString() == "System.Linq.Expressions.LambdaExpression")
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     static bool IsUnsafeOrRefOnly(SyntaxNode node)
         => node is StackAllocArrayCreationExpressionSyntax or ImplicitStackAllocArrayCreationExpressionSyntax or FixedStatementSyntax or UnsafeStatementSyntax or PointerTypeSyntax or FunctionPointerTypeSyntax
