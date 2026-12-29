@@ -53,7 +53,13 @@ public static class CommentLayout
         }
 
         var needsNoSpace = text[before - 1] is '(' or '[' || text[after] is ')' or ']' or ';' or ',';
-        return (TextSpan.FromBounds(before, needsNoSpace ? after : comment.Span.End), true);
+        if (needsNoSpace)
+        {
+            return (TextSpan.FromBounds(before, after), true);
+        }
+
+        var hasSpaceAfter = after > comment.Span.End;
+        return (TextSpan.FromBounds(hasSpaceAfter ? before : comment.Span.Start, comment.Span.End), true);
     }
 
     /// <summary>The lines of the comment, and the smaller of the groups of blank lines before and after it, or both at the start or the end of the file.</summary>
