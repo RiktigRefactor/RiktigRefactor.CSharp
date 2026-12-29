@@ -12,7 +12,7 @@ public static class StartCommand
     {
         if (FindProblem(refactoring, pass, repository, specification) is { } problem)
         {
-            await output.WriteLineAsync(problem).ConfigureAwait(false);
+            await output.WriteLineAsync(problem, cancellationToken).ConfigureAwait(false);
             return 2;
         }
 
@@ -28,7 +28,7 @@ public static class StartCommand
         Directory.CreateDirectory(pass.Programs(refactoring));
         var hazards = await File.ReadAllTextAsync(Path.Combine(repository, "docs", "hazards.md"), cancellationToken).ConfigureAwait(false);
         await File.WriteAllTextAsync(pass.Brief, Brief.Write(refactoring, pass, PassHistory.WhatHeld(hazards, refactoring.Title), ReadIdeas(refactoring, repository)), cancellationToken).ConfigureAwait(false);
-        await output.WriteLineAsync($"Give {pass.Brief} to a fresh agent, and nothing else.").ConfigureAwait(false);
+        await output.WriteLineAsync($"Give {pass.Brief} to a fresh agent, and nothing else.", cancellationToken).ConfigureAwait(false);
         return 0;
     }
 
@@ -66,13 +66,13 @@ public static class StartCommand
 
     static async Task<bool> PublishAsync(string project, string target, TextWriter output, CancellationToken cancellationToken)
     {
-        await output.WriteLineAsync($"Publishing {Path.GetFileName(project)}.").ConfigureAwait(false);
+        await output.WriteLineAsync($"Publishing {Path.GetFileName(project)}.", cancellationToken).ConfigureAwait(false);
         using var publish = Process.Start(new ProcessStartInfo("dotnet", ["publish", project, "--configuration", "Release", "--output", target, "--nologo", "--verbosity", "quiet"]) { RedirectStandardOutput = true })!;
         var log = await publish.StandardOutput.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
         await publish.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
         if (publish.ExitCode != 0)
         {
-            await output.WriteLineAsync(log).ConfigureAwait(false);
+            await output.WriteLineAsync(log, cancellationToken).ConfigureAwait(false);
         }
 
         return publish.ExitCode == 0;

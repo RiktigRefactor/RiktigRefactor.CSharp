@@ -55,7 +55,7 @@ Aim for several hundred attacks, many small programs rather than a few large one
 
 ## Attacks that need a project of their own
 
-The checker compiles for .NET 10 with the default options of a console program.
+The checker compiles for .NET 11 with the default options of a console program.
 For project options, several projects, source generators, encodings, a newer runtime or language preview, make a directory for each in `{DIRECTORY}/special/`, with `orig/` that you leave unchanged and `ref/` to refactor, restore both (`dotnet restore`; without it, the tool sees a program full of errors and refuses), and run the tool itself:
 
 ```shell

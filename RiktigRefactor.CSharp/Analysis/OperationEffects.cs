@@ -32,8 +32,8 @@ public enum Effects
 /// <param name="cancellationToken">Stops the search.</param>
 public class OperationEffects(SemanticModel model, Solution solution, CancellationToken cancellationToken)
 {
-    readonly Dictionary<ISymbol, VariableUses> _uses = new(SymbolEqualityComparer.Default);
-    readonly Dictionary<ISymbol, bool> _fixedMembers = new(SymbolEqualityComparer.Default);
+    readonly Dictionary<ISymbol, VariableUses> _uses = [with(SymbolEqualityComparer.Default)];
+    readonly Dictionary<ISymbol, bool> _fixedMembers = [with(SymbolEqualityComparer.Default)];
 
     /// <summary>
     /// True if evaluating the two in either order gives the same: one of them does nothing and depends on nothing, or neither runs code, and at most one can fail.

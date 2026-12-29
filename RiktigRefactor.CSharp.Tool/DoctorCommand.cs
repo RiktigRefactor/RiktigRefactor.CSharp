@@ -30,7 +30,7 @@ public static class DoctorCommand
     public static async Task<int> RunAsync(string? workspace, bool json, Environment environment, TextWriter standardOutput, CancellationToken cancellationToken)
     {
         var report = await CheckAsync(workspace, environment, cancellationToken).ConfigureAwait(false);
-        await standardOutput.WriteAsync(json ? JsonSerializer.Serialize(report, JsonOptions) + "\n" : Render(report)).ConfigureAwait(false);
+        await standardOutput.WriteAsync(json ? JsonSerializer.Serialize(report, JsonOptions) + "\n" : Render(report), cancellationToken).ConfigureAwait(false);
         return report.Workspace.Status == "failed" ? RefactoringCommand.ExitError : RefactoringCommand.ExitSuccess;
     }
 

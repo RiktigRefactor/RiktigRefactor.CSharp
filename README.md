@@ -103,7 +103,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
 
 ## Install
 
-It needs Node.js 22 or later, to install it, and the .NET SDK 10 or later, to run it.
+It needs Node.js 22 or later, to install it, and the .NET SDK 11 or later, to run it.
 
 ```shell
 npm install -g riktig-cs

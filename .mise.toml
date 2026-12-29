@@ -1,10 +1,10 @@
 [settings]
-# The .NET SDK and runtime share one dotnet-install.sh, so installing them at once can fail with "Permission denied".
-jobs = 1
+# Mise installs the .NET SDK that global.json asks for, so only that file sets its version.
+idiomatic_version_file_enable_tools = ["dotnet"]
+# Otherwise mise.lock has the SDK too, and CI's `mise install --locked` fails on Dependabot's updates of global.json.
+lockfile_idiomatic_version_files = false
 
 [tools]
-# The SDK, and the runtime of the version the projects target, so the tests don't roll forward to the SDK's runtime.
-dotnet = ["11.0.101", { version = "10.0.16", runtime = "dotnet" }]
 gh = "2.108.0"
 node = "26.15.1"
 "npm:jscpd" = "5.4.4"
@@ -37,7 +37,7 @@ run = "dotnet run --project RiktigRefactor.CSharp.Attacks --"
 [tasks.habit-hooks]
 description = "Report code smells, with guidance for fixing each one"
 run = "uvx --from habit-hooks==1.5.0 --with habit-hooks-csharp==0.1.0 habit-hooks"
-# The C# plugin targets .NET 8; run it on a newer one of the pinned runtimes.
+# The C# plugin targets .NET 8; run it on the newer runtime of the pinned SDK.
 env = { DOTNET_ROLL_FORWARD = "Major" }
 
 [tasks.release]

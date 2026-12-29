@@ -1,7 +1,7 @@
 # Building and testing
 
 Install [Git](https://git-scm.com/) and [Mise](https://mise.jdx.dev/).
-Mise provides the .NET SDK pinned in `global.json` and the .NET 10 runtime the projects target, so nothing else needs to be installed:
+Mise provides the .NET SDK pinned in `global.json` so nothing else needs to be installed:
 
 ```shell
 ./build-and-test

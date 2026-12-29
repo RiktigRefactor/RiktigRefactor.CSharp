@@ -11,38 +11,40 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// </summary>
 public static class AmbientWrites
 {
-    static readonly HashSet<string> Properties = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> Properties =
+    [
+        with(StringComparer.Ordinal),
         "System.Threading.AsyncLocal<T>.Value",
         "System.Globalization.CultureInfo.CurrentCulture", "System.Globalization.CultureInfo.CurrentUICulture",
         "System.Threading.Thread.CurrentCulture", "System.Threading.Thread.CurrentUICulture", "System.Threading.Thread.CurrentPrincipal",
         "System.Diagnostics.Activity.Current", "System.Transactions.Transaction.Current", "System.Web.HttpContext.Current",
         "Microsoft.AspNetCore.Http.IHttpContextAccessor.HttpContext", "Microsoft.AspNetCore.Http.HttpContextAccessor.HttpContext",
-    };
+    ];
 
-    static readonly HashSet<string> Methods = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> Methods =
+    [
+        with(StringComparer.Ordinal),
         "System.Threading.SynchronizationContext.SetSynchronizationContext",
         "System.Threading.ExecutionContext.SuppressFlow", "System.Threading.ExecutionContext.RestoreFlow", "System.Threading.ExecutionContext.Restore",
         "System.Threading.AsyncFlowControl.Undo", "System.Threading.AsyncFlowControl.Dispose",
         "System.Diagnostics.Activity.Start", "System.Diagnostics.Activity.Stop", "System.Diagnostics.Activity.Dispose",
         "System.Transactions.TransactionScope.Dispose",
         "System.Runtime.Remoting.Messaging.CallContext.LogicalSetData", "System.Runtime.Remoting.Messaging.CallContext.SetData", "System.Runtime.Remoting.Messaging.CallContext.FreeNamedDataSlot",
-    };
+    ];
 
     /// <summary>Methods of logging and tracing libraries whose result ends what they begin when it is disposed.</summary>
-    static readonly HashSet<string> NamesOfMethodsThatBeginScopes = new(StringComparer.Ordinal) { "BeginScope", "StartActivity", "PushProperty", "PushProperties", "PushScope", "PushNestedState" };
+    static readonly HashSet<string> NamesOfMethodsThatBeginScopes = [with(StringComparer.Ordinal), "BeginScope", "StartActivity", "PushProperty", "PushProperties", "PushScope", "PushNestedState"];
 
-    static readonly HashSet<string> TypesThatAreScopes = new(StringComparer.Ordinal) { "System.Transactions.TransactionScope", "System.Diagnostics.Activity", "System.Threading.AsyncFlowControl" };
+    static readonly HashSet<string> TypesThatAreScopes = [with(StringComparer.Ordinal), "System.Transactions.TransactionScope", "System.Diagnostics.Activity", "System.Threading.AsyncFlowControl"];
 
     static readonly HashSet<string> NamesOfProperties = [.. Properties.Select(LastPart)];
 
     static readonly HashSet<string> NamesOfMethods = [.. Methods.Select(LastPart), .. NamesOfMethodsThatBeginScopes];
 
     /// <summary>Methods whose names say little: they count only where the workspace names a type that has them.</summary>
-    static readonly HashSet<string> CommonNames = new(StringComparer.Ordinal) { "Start", "Stop", "Dispose", "Undo", "Restore" };
+    static readonly HashSet<string> CommonNames = [with(StringComparer.Ordinal), "Start", "Stop", "Dispose", "Undo", "Restore"];
 
-    static readonly HashSet<string> TypesWithCommonNames = new(StringComparer.Ordinal) { "Activity", "ActivitySource", "StartActivity", "TransactionScope", "ExecutionContext", "AsyncFlowControl", "SuppressFlow" };
+    static readonly HashSet<string> TypesWithCommonNames = [with(StringComparer.Ordinal), "Activity", "ActivitySource", "StartActivity", "TransactionScope", "ExecutionContext", "AsyncFlowControl", "SuppressFlow"];
 
     /// <summary>True if some code of the workspace may write such a value.</summary>
     public static async Task<bool> AreInWorkspaceAsync(Solution solution, CancellationToken cancellationToken)

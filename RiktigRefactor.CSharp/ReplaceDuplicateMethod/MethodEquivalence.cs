@@ -17,8 +17,8 @@ public class MethodEquivalence
     readonly MethodSide _duplicate;
     readonly MethodSide _keep;
     readonly CancellationToken _cancellationToken;
-    readonly Dictionary<ISymbol, ISymbol> _duplicateToKeep = new(SymbolEqualityComparer.Default);
-    readonly Dictionary<ISymbol, ISymbol> _keepToDuplicate = new(SymbolEqualityComparer.Default);
+    readonly Dictionary<ISymbol, ISymbol> _duplicateToKeep = [with(SymbolEqualityComparer.Default)];
+    readonly Dictionary<ISymbol, ISymbol> _keepToDuplicate = [with(SymbolEqualityComparer.Default)];
     readonly List<(SyntaxToken Duplicate, SyntaxToken Keep)> _identifiers = [];
     readonly List<(SyntaxNode Duplicate, SyntaxNode Keep)> _nodes = [];
 

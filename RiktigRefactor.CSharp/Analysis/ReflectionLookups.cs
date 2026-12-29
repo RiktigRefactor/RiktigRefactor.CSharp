@@ -16,34 +16,37 @@ public static class ReflectionLookups
     static readonly string[] AccessorPrefixes = ["", "get_", "set_", "add_", "remove_"];
 
     /// <summary>The methods that find a declaration by its name, in the namespaces below.</summary>
-    static readonly HashSet<string> MethodsThatFindByName = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> MethodsThatFindByName =
+    [
+        with(StringComparer.Ordinal),
         "GetMethod", "GetField", "GetProperty", "GetEvent", "GetMember", "GetNestedType", "GetInterface", "GetType", "InvokeMember",
         "GetRuntimeMethod", "GetRuntimeField", "GetRuntimeProperty", "GetRuntimeEvent",
         "GetDeclaredMethod", "GetDeclaredMethods", "GetDeclaredField", "GetDeclaredProperty", "GetDeclaredEvent", "GetDeclaredNestedType",
         "CreateInstance", "CreateInstanceFrom", "CreateInstanceAndUnwrap", "CreateDelegate",
         "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf", "Find",
-    };
+    ];
 
     /// <summary>Attributes with the name of a type, which the standard library loads.</summary>
-    static readonly HashSet<string> AttributesThatFindTypes = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> AttributesThatFindTypes =
+    [
+        with(StringComparer.Ordinal),
         "System.ComponentModel.TypeConverterAttribute", "System.ComponentModel.TypeDescriptionProviderAttribute", "System.ComponentModel.EditorAttribute", "System.ComponentModel.DesignerAttribute",
         "System.ComponentModel.ToolboxItemAttribute", "System.ComponentModel.AttributeProviderAttribute", "System.ComponentModel.Design.Serialization.DesignerSerializerAttribute",
         "System.Runtime.InteropServices.ComSourceInterfacesAttribute",
-    };
+    ];
 
     /// <summary>Attributes with the name of a member of the type that they are on, which the standard library looks for.</summary>
-    static readonly HashSet<string> AttributesThatFindMembers = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> AttributesThatFindMembers =
+    [
+        with(StringComparer.Ordinal),
         "System.ComponentModel.DefaultPropertyAttribute", "System.ComponentModel.DefaultEventAttribute", "System.ComponentModel.DefaultBindingPropertyAttribute",
         "System.ComponentModel.LookupBindingPropertiesAttribute", "System.ComponentModel.ComplexBindingPropertiesAttribute",
         "System.Reflection.DefaultMemberAttribute", "System.Xml.Serialization.XmlSchemaProviderAttribute",
-    };
+    ];
 
-    static readonly HashSet<string> CollectionsOfMembers = new(StringComparer.Ordinal) { "System.ComponentModel.PropertyDescriptorCollection", "System.ComponentModel.EventDescriptorCollection" };
+    static readonly HashSet<string> CollectionsOfMembers = [with(StringComparer.Ordinal), "System.ComponentModel.PropertyDescriptorCollection", "System.ComponentModel.EventDescriptorCollection"];
 
-    static readonly HashSet<string> Namespaces = new(StringComparer.Ordinal) { "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices" };
+    static readonly HashSet<string> Namespaces = [with(StringComparer.Ordinal), "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices"];
 
     /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a new declaration of any kind.</summary>
     public static async Task<RefusalReason?> FindNewAsync(Solution solution, string name, CancellationToken cancellationToken)

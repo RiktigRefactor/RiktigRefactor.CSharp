@@ -31,8 +31,8 @@ public class ReachableCode(Solution solution, Func<IOperation, bool> isMatch, Ca
     ];
 
     readonly HashSet<(string? File, int Start, string Name)> _seenFunctions = [];
-    readonly HashSet<string> _seenTypes = new(StringComparer.Ordinal);
-    readonly HashSet<string> _seenArguments = new(StringComparer.Ordinal);
+    readonly HashSet<string> _seenTypes = [with(StringComparer.Ordinal)];
+    readonly HashSet<string> _seenArguments = [with(StringComparer.Ordinal)];
     readonly Queue<ISymbol> _toSearch = new();
     ILookup<string, IMethodSymbol>? _calledByLibrary;
 
