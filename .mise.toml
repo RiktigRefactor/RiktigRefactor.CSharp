@@ -25,6 +25,14 @@ run = [
   "dotnet test",
 ]
 
+[tasks.build-and-test-on-dotnet-10]
+description = "Build and run all tests on the .NET 10 runtime, which users may run the tool on"
+run = [
+  # .NET prefers an installed runtime of the targeted version to rolling forward.
+  'mise install "dotnet[runtime=dotnet]@10.0.16"',
+  { task = "build-and-test" },
+]
+
 [tasks.corpus]
 description = "Repeat the attacks of earlier adversarial passes"
 run = 'dotnet test --project RiktigRefactor.CSharp.Tests --filter-class "*CorpusTests"'
