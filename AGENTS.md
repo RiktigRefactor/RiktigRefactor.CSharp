@@ -79,7 +79,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
   Open pull requests with `gh api repos/OWNER/REPO/pulls -f title=... -f head=... -f base=main -f body=...`.
 - Cloud sessions reach the network only through an allowlisting proxy.
   Hosts needed: NuGet (`api.nuget.org`, `*.nuget.org`), PyPI (`pypi.org`, `files.pythonhosted.org`), and LLVM (`apt.llvm.org`, `github.com` for LLVM release downloads).
-- Cloud sessions need both the .NET 11 SDK and the .NET 10 runtime, because the tests target `net10.0`.
+- Cloud sessions need the .NET 11 SDK.
 
 ## Memory
 
