@@ -32,11 +32,8 @@ public static class PlainConversions
     public static bool IsTupleLiteralConvertedToAnotherTupleType(ExpressionSyntax expression, TypeInfo typeInfo)
     {
         var target = typeInfo.ConvertedType is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable ? nullable.TypeArguments[0] : typeInfo.ConvertedType;
-        return WithoutParentheses(expression) is TupleExpressionSyntax
+        return SameExpressions.WithoutParentheses(expression) is TupleExpressionSyntax
             && target is { IsTupleType: true }
             && typeInfo.Type?.ToDisplayString() != target.ToDisplayString();
     }
-
-    static ExpressionSyntax WithoutParentheses(ExpressionSyntax expression)
-        => expression is ParenthesizedExpressionSyntax parenthesized ? WithoutParentheses(parenthesized.Expression) : expression;
 }
