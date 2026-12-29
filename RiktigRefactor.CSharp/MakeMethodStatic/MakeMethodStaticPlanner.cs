@@ -78,7 +78,7 @@ public class MakeMethodStaticPlanner
     {
         if (method.MethodKind != MethodKind.Ordinary || method.IsStatic)
         {
-            return ReasonAt(RefusalCodes.NotInstanceMethod, $"`{method.Name}` is not an instance method.", method.Locations.FirstOrDefault(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotInstanceMethod, $"`{method.Name}` is not an instance method.", method.Locations.FirstOrDefault(), null);
         }
 
         var isSupportedDeclaration = method.DeclaringSyntaxReferences is [var reference]
@@ -90,7 +90,7 @@ public class MakeMethodStaticPlanner
             && method.PartialDefinitionPart is null;
         return isSupportedDeclaration
             ? null
-            : ReasonAt(RefusalCodes.NotInstanceMethod, $"`{method.Name}` is not an instance method with a body declared in a class, struct or record of the workspace.", method.Locations.FirstOrDefault(), null);
+            : RefactoringResult.ReasonAt(RefusalCodes.NotInstanceMethod, $"`{method.Name}` is not an instance method with a body declared in a class, struct or record of the workspace.", method.Locations.FirstOrDefault(), null);
     }
 
     async Task<RefusalReason?> PlanAsync()
@@ -122,7 +122,7 @@ public class MakeMethodStaticPlanner
         if (method.IsVirtual || method.IsAbstract || method.IsOverride || !method.ExplicitInterfaceImplementations.IsEmpty
             || await MethodTargets.ImplementsInterfaceMemberAsync(this._solution, method, this._cancellationToken).ConfigureAwait(false))
         {
-            return ReasonAt(RefusalCodes.DynamicDispatch, $"`{method.Name}` takes part in dynamic dispatch (virtual, abstract, override, or an interface implementation), and a static method can't.", method.Locations[0], null);
+            return RefactoringResult.ReasonAt(RefusalCodes.DynamicDispatch, $"`{method.Name}` takes part in dynamic dispatch (virtual, abstract, override, or an interface implementation), and a static method can't.", method.Locations[0], null);
         }
 
         if (MethodRoles.FindRole(method) is { } role)
@@ -133,17 +133,17 @@ public class MakeMethodStaticPlanner
         var model = (await this._solution.GetDocument(this._declarationDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         if (SynchronizedFunctions.AreIn(model, this._declaration, this._cancellationToken))
         {
-            return ReasonAt(RefusalCodes.LockOnType, $"`{method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks the object it is called on, and a static one would lock the type.", method.Locations[0], null);
+            return RefactoringResult.ReasonAt(RefusalCodes.LockOnType, $"`{method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks the object it is called on, and a static one would lock the type.", method.Locations[0], null);
         }
 
         if (IsStruct && StaticInitialization.FindStaticConstructor(method.ContainingType) is not null)
         {
-            return ReasonAt(RefusalCodes.InitializationOrder, $"`{method.ContainingType.Name}` is a struct with a static constructor, which a call of a static method starts, but not a call on a `default` value.", method.Locations[0], null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{method.ContainingType.Name}` is a struct with a static constructor, which a call of a static method starts, but not a call on a `default` value.", method.Locations[0], null);
         }
 
         if (LostCaptures.FindDelegateCapturingOnlyThis(model, this._declaration, this._cancellationToken) is { } identified)
         {
-            return ReasonAt(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are equal, because they capture only `this`, and those that capture a parameter would not be.", identified.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are equal, because they capture only `this`, and those that capture a parameter would not be.", identified.GetLocation(), null);
         }
 
         return await MemberLookups.FindAsync(this._solution, method, this._cancellationToken).ConfigureAwait(false);
@@ -163,7 +163,7 @@ public class MakeMethodStaticPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return ReasonAt(RefusalCodes.ImplicitReference, $"`{this._method.Name}` is called implicitly here, and the call can't be rewritten.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"`{this._method.Name}` is called implicitly here, and the call can't be rewritten.", location, null);
                 }
 
                 continue;
@@ -173,7 +173,7 @@ public class MakeMethodStaticPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return ReasonAt(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
                 }
 
                 continue;
@@ -208,20 +208,20 @@ public class MakeMethodStaticPlanner
 
         if (this._checkPreconditions && ExpressionTrees.IsInsideExpressionTreeOrQuery(model, name, this._cancellationToken))
         {
-            return ReasonAt(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
         }
 
         if (name.Parent is MemberBindingExpressionSyntax)
         {
             return this._checkPreconditions
-                ? ReasonAt(RefusalCodes.ReceiverMayBeNull, "The call is null-conditional, so its receiver may be null.", name.GetLocation(), null)
+                ? RefactoringResult.ReasonAt(RefusalCodes.ReceiverMayBeNull, "The call is null-conditional, so its receiver may be null.", name.GetLocation(), null)
                 : null;
         }
 
         if (MethodTargets.CallOf(name) is not { } call)
         {
             return this._checkPreconditions
-                ? ReasonAt(RefusalCodes.MethodGroupReference, $"`{this._method.Name}` is used as a method group, which binds the receiver; a lambda would change when the receiver is evaluated.", name.GetLocation(), "Write the delegate as a lambda that calls the method first.")
+                ? RefactoringResult.ReasonAt(RefusalCodes.MethodGroupReference, $"`{this._method.Name}` is used as a method group, which binds the receiver; a lambda would change when the receiver is evaluated.", name.GetLocation(), "Write the delegate as a lambda that calls the method first.")
                 : null;
         }
 
@@ -274,24 +274,24 @@ public class MakeMethodStaticPlanner
         if (receiver is null)
         {
             return IsStruct && !PassesReceiverByIn && !IsInsideMethodOrMutableStructMember(model, call)
-                ? ReasonAt(RefusalCodes.ReceiverNotVariable, "`this` is read-only here, so the call ran on a copy, and passing it by `ref` would not.", call.GetLocation(), null)
+                ? RefactoringResult.ReasonAt(RefusalCodes.ReceiverNotVariable, "`this` is read-only here, so the call ran on a copy, and passing it by `ref` would not.", call.GetLocation(), null)
                 : null;
         }
 
         var receiverType = model.GetTypeInfo(receiver, this._cancellationToken).Type;
         if (!IsSupportedReceiverType(receiverType))
         {
-            return ReasonAt(RefusalCodes.UnsupportedReceiver, $"The receiver `{receiver}` has type `{receiverType}`, which can't be passed as the new parameter without a conversion that might change behavior.", receiver.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.UnsupportedReceiver, $"The receiver `{receiver}` has type `{receiverType}`, which can't be passed as the new parameter without a conversion that might change behavior.", receiver.GetLocation(), null);
         }
 
         if (!IsStruct && !NonNullExpressions.IsProvablyNonNull(model, receiver, this._cancellationToken))
         {
-            return ReasonAt(RefusalCodes.ReceiverMayBeNull, $"The receiver `{receiver}` might be null. A null receiver fails before the body runs, but a static method would run the body.", receiver.GetLocation(), "Make sure the receiver is not null, for example by assigning it a new object in a local that is never assigned again.");
+            return RefactoringResult.ReasonAt(RefusalCodes.ReceiverMayBeNull, $"The receiver `{receiver}` might be null. A null receiver fails before the body runs, but a static method would run the body.", receiver.GetLocation(), "Make sure the receiver is not null, for example by assigning it a new object in a local that is never assigned again.");
         }
 
         if (IsStruct && !PassesReceiverByIn && !IsMutableVariable(model.GetOperation(receiver, this._cancellationToken)))
         {
-            return ReasonAt(RefusalCodes.ReceiverNotVariable, $"The receiver `{receiver}` is not a mutable variable, so the call ran on a copy, and passing it by `ref` would not.", receiver.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.ReceiverNotVariable, $"The receiver `{receiver}` is not a mutable variable, so the call ran on a copy, and passing it by `ref` would not.", receiver.GetLocation(), null);
         }
 
         return null;
@@ -351,7 +351,7 @@ public class MakeMethodStaticPlanner
             switch (node)
             {
                 case BaseExpressionSyntax when this._checkPreconditions:
-                    return ReasonAt(RefusalCodes.BaseAccess, "The method uses `base`, which a static method can't.", node.GetLocation(), null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.BaseAccess, "The method uses `base`, which a static method can't.", node.GetLocation(), null);
                 case ThisExpressionSyntax:
                     this._edits.Add(SourceEdit.Replace(this._declarationDocument, node.Span, ReceiverName()));
                     break;
@@ -421,7 +421,4 @@ public class MakeMethodStaticPlanner
     NamePiece ReceiverName() => new(this._receiverName, new BindsToDeclaration(ReceiverAnchor));
 
     static Microsoft.CodeAnalysis.Text.TextSpan TextSpan(int start, int end) => Microsoft.CodeAnalysis.Text.TextSpan.FromBounds(start, end);
-
-    static RefusalReason ReasonAt(string code, string message, Location? location, string? suggestion)
-        => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
 }
