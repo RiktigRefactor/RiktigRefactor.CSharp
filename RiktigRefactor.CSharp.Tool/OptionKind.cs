@@ -5,6 +5,9 @@ public enum OptionKind
 {
     Boolean,
     Text,
+
+    /// <summary>Text that can have several lines and can be empty. The command line reads it from stdin for <c>-</c>, since not every shell can give such an argument.</summary>
+    LongText,
     TextList,
     Location,
     LocationList,

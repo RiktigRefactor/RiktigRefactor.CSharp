@@ -56,6 +56,12 @@
 - Introduce Parameter: accept constructors (10 of 206 methods with a literal), and a literal in a lambda that captures something of its method already.
   Then an expression-bodied method whose expression is evaluated first, and an interpolated string.
 - Remove Unused Returned Value: `allowEarlierRelease`, `async` methods, whose callers have `await`, and methods with an expression body.
+- Change Comment and Remove Comment:
+  - Accept a project that may compile files that are not loaded (`conditional-source-file`), which refuses 222 of 600 random comments of four real projects, all in EF Core and Newtonsoft.Json, where the edit itself is fine.
+    An edit of a comment changes the code in no configuration, so only an `[InterceptsLocation]` or a source generator in such a file could matter.
+  - Count in projects that are built how often a source generator reads the file (`code-would-change`), as with the interceptors of the SDK for ASP.NET Core, and accept an interceptor whose hash alone changes.
+  - Have another model make an [adversarial pass](docs/adversarial-pass.md), and attack them in the [corpus](docs/corpus.md).
+- Answer hazard H-21, comments that something reads, for the other refactorings in [hazards](docs/hazards.md); only Change Comment and Remove Comment have answers.
 - Replace Condition with Known Value: accept an assignment in another branch of the outer `if`, or after the repeat outside a loop.
   Then a variable that keeps its value in a lambda, and a condition that an `&&`, a `?:` or a loop around the repeat decided.
   `UnchangedVariable`, which it shares with Chain Exclusive Ifs, also refuses a variable that is the condition of a loop, and an object of the program whose inherited method is called, which can't change the variable.

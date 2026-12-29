@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.CodeAnalysis.Text;
+using RiktigRefactor.CSharp.ChangeComment;
 using RiktigRefactor.CSharp.RemoveUnusedReturnedValue;
 using RiktigRefactor.CSharp.ReorderParameters;
 using RiktigRefactor.CSharp.Verification;
@@ -120,6 +121,16 @@ public static class CommitDescriptions
     {
         var variable = await SymbolAtAsync(document, text, arguments.At, cancellationToken).ConfigureAwait(false);
         return new("split-variable", $"Split Variable `{arguments.NewName}` from `{Qualified(NamedMemberAround(variable.ContainingSymbol, arguments.At))}.{variable.Name}`", arguments.At);
+    }
+
+    /// <summary>Names the declaration right below the comment, or else the innermost one around it, or else the file.</summary>
+    /// <param name="words">The refactoring's name, such as <c>Remove Comment</c>.</param>
+    public static async Task<CommitDescription> CommentAsync(string name, string words, Document document, SourceText text, CommentArguments arguments, CancellationToken cancellationToken)
+    {
+        var selection = ExtractConstantCommand.AdditionalSpan(text, Range(arguments.From, arguments.To));
+        var declaration = await CommentedDeclaration.FindAsync(document, selection, cancellationToken).ConfigureAwait(false);
+        var place = declaration is null ? Path.GetRelativePath(RefactoringCommand.WorkspaceRootOf(arguments.Workspace), document.FilePath!).Replace('\\', '/') : Qualified(declaration);
+        return new(name, $"{words} in `{place}`", Range(arguments.From, arguments.To)) { ChangesOnlyComments = true };
     }
 
     /// <summary>For a command that the specification gives no subject: <c>{words} in `Member`</c>, or in the file when no member holds the cursor.</summary>

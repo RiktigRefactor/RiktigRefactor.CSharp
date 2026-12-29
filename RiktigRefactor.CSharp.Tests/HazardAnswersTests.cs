@@ -8,6 +8,9 @@ public partial class HazardAnswersTests
 {
     const int HazardCount = 20;
 
+    /// <summary>Comments that something reads, which only the refactorings of comments have an answer for yet.</summary>
+    const int HazardOfComments = 21;
+
     public static TheoryData<string, string> Refactorings { get; } = new()
     {
         { "Rename", "Rename" },
@@ -23,13 +26,16 @@ public partial class HazardAnswersTests
         { "Introduce Empty Conditional", "IntroduceEmptyConditional" },
         { "Replace Condition with Known Value", "ReplaceConditionWithKnownValue" },
         { "Remove Unused Returned Value", "RemoveUnusedReturnedValue" },
+        { "Change Comment", "ChangeComment" },
+        { "Remove Comment", "RemoveComment" },
     };
 
     [Theory]
     [MemberData(nameof(Refactorings))]
     public void EveryHazardHasAnAnswer(string refactoring, string caseDirectory)
     {
-        for (var hazard = 1; hazard <= HazardCount; hazard++)
+        var last = refactoring.EndsWith("Comment", StringComparison.Ordinal) ? HazardOfComments : HazardCount;
+        for (var hazard = 1; hazard <= last; hazard++)
         {
             var answer = FindAnswer(hazard, refactoring);
             var kind = AnswerKind().Match(answer).Groups[1].Value;

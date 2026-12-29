@@ -35,6 +35,7 @@ public static class CaseRunner
     /// <param name="stripMarkers">Removes the markers from the input files, and returns where they were.</param>
     /// <param name="callerInfoWarnings">The calls, as <c>file:line</c>, that a successful refactoring must warn would receive different caller information.</param>
     /// <param name="refusedPlaces">For a refactoring that refuses for each place that prevents it: all the places, as <c>file:line</c>. Without it, a refusal must have one reason.</param>
+    /// <param name="checkComments">Checks the comments of a refactoring that changes them on purpose, instead of <see cref="LostCommentCheck"/>.</param>
     public static async Task RunAsync<TMarkers>(
         string name,
         IReadOnlyDictionary<string, IReadOnlyList<string>>? projects,
@@ -44,7 +45,8 @@ public static class CaseRunner
         Func<Solution, TMarkers, Task<RefactoringResult>> refactor,
         Func<Solution, TMarkers, Task<Solution>> naive,
         IReadOnlyList<string> callerInfoWarnings,
-        IReadOnlyList<string>? refusedPlaces = null)
+        IReadOnlyList<string>? refusedPlaces = null,
+        Action<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, string>, RefactoringResult>? checkComments = null)
     {
         var testCase = TestCase.Load(name);
         var (inputFiles, markers) = stripMarkers(testCase.InputFiles);
@@ -84,7 +86,7 @@ public static class CaseRunner
             }
 
             Assert.Null(ProgramRunner.Run(outputFiles, projects).Failure);
-            LostCommentCheck.AssertWarnedAbout(inputFiles, outputFiles, result);
+            (checkComments ?? LostCommentCheck.AssertWarnedAbout)(inputFiles, outputFiles, result);
             foreach (var (file, text) in outputFiles)
             {
                 // A file the refactoring creates is written by an edit at its start.

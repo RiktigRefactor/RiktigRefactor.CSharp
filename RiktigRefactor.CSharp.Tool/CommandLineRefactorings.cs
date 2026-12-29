@@ -1,4 +1,5 @@
 ﻿using System.CommandLine;
+using System.Text;
 
 namespace RiktigRefactor.CSharp.Tool;
 
@@ -75,6 +76,7 @@ public static class CommandLineRefactorings
         {
             OptionKind.Boolean => AddSwitch(command, option),
             OptionKind.Text => AddText(command, option),
+            OptionKind.LongText => AddLongText(command, option),
             OptionKind.TextList => AddTextList(command, option),
             OptionKind.Location => AddFurtherLocation(command),
             OptionKind.Names => AddNames(command, option),
@@ -101,6 +103,20 @@ public static class CommandLineRefactorings
         var flag = new Option<string>(FlagOf(option.Name)) { Description = option.Description, Required = option.IsRequired };
         command.Options.Add(flag);
         return parseResult => parseResult.GetValue(flag);
+    }
+
+    static Func<ParseResult, object?> AddLongText(Command command, RefactoringOption option)
+    {
+        var flag = new Option<string>(FlagOf(option.Name)) { Description = option.Description + " `-` reads it from stdin, as UTF-8.", Required = option.IsRequired };
+        command.Options.Add(flag);
+        return parseResult => parseResult.GetValue(flag) is not "-" ? parseResult.GetValue(flag) : ReadStandardInput();
+    }
+
+    /// <summary>Not through <see cref="Console.In"/>, whose encoding is that of the console, which is not UTF-8 on every system.</summary>
+    static string ReadStandardInput()
+    {
+        using var reader = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true));
+        return reader.ReadToEnd();
     }
 
     static Func<ParseResult, object?> AddTextList(Command command, RefactoringOption option)

@@ -29,6 +29,7 @@ A refactoring changes how code is written, not what it does.
 | Untangle conditions | `split-and-condition`, `join-nested-ifs`, `chain-exclusive-ifs`, `return-from-each-branch` |
 | Test a condition once that nested code tests again and again | `introduce-empty-conditional`, then `move-statement-into-branches`; in each branch `replace-condition-with-known-value` and `simplify-constant-condition` |
 | Specialize code for one case, then simplify it | `inline-function`, `unroll-loop`, then `split-variable`, `inline-variable` and `simplify-constant-condition` |
+| Correct a comment, or remove one that says what the code says | `change-comment`, `remove-comment` |
 | Remove a needless layer | `inline-function` |
 
 ## Refactorings
@@ -59,6 +60,8 @@ Review the diff and run the tests after using one.
 | `inline-function [--new-local-name OLD=NEW] [--inline-all]` | cursor on the call | Replaces a call of a static method with its body, when its only `return` is at the end; `--inline-all` does so for every call and deletes the method. |
 | `remove-dead-assignment` | cursor on the variable | Deletes an assignment to a local that is never read. |
 | `remove-unused-using` | cursor on the `using` | Deletes a `using` directive that nothing needs. |
+| `change-comment --new-text TEXT` | range on the whole comment | Replaces a comment with another one; `--new-text -` reads it from stdin. All `//` comments on consecutive lines that start in the same column are one. |
+| `remove-comment` | range on the whole comment | Deletes a comment, with the blank space that it leaves behind. |
 | `introduce-guard-clause` | cursor on `if` | Un-nests an `if` by leaving early, also before a `return` or another jump, and removes an `else` after a branch that leaves. |
 | `split-variable --new-name NAME` | cursor on the variable in `name = value;` | Gives that assignment, and the reads that only it reaches, a new variable. |
 | `introduce-empty-conditional --condition CONDITION` | cursor on the statement | Puts an `if` with an `else`, both empty, before the statement; the first step of lifting a condition out of nested code. |

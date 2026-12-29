@@ -21,6 +21,7 @@ public class CommitMessagesTests
     [InlineData("replace-condition-with-known-value", "Replace Condition with Known Value")]
     [InlineData("introduce-empty-conditional", "Introduce Empty Conditional")]
     [InlineData("remove-unused-returned-value", "Remove Unused Returned Value")]
+    [InlineData("change-comment", "Change Comment")]
     public void TheBodyNamesTheRefactoringInTitleCase(string commandName, string title)
     {
         var message = CommitMessages.Build(new CommitDescription(commandName, "Subject", "1:1"), NoOptions, "Order.cs", 1, []);
@@ -35,6 +36,28 @@ public class CommitMessagesTests
 
         Assert.Equal("! r Make Static `Order.Total`", message.Subject);
         Assert.Equal("Make Method Static in 2 files.\nBehavior may change: relied on allowCallerInfoChanges.", message.Body);
+    }
+
+    [Fact]
+    public void AChangeOfCommentsOnlyHasTheIntentionC()
+    {
+        var description = new CommitDescription("remove-comment", "Remove Comment in `Order.Total`", "1:1-1:9") { ChangesOnlyComments = true };
+
+        var proven = CommitMessages.Build(description, NoOptions, "Order.cs", 1, Warnings(WarningCodes.ToolMayReadComment, WarningCodes.ToolMayReadComment));
+        var allowed = CommitMessages.Build(description, NoOptions, "Order.cs", 1, Warnings(WarningCodes.CallerInfoChanged));
+
+        Assert.Equal((". c Remove Comment in `Order.Total`", "Behavior-preserving Remove Comment in 1 file.\nOther tools may be affected: warned tool-may-read-comment."), (proven.Subject, proven.Body));
+        Assert.Equal(("! c Remove Comment in `Order.Total`", "Remove Comment in 1 file.\nBehavior may change: relied on allowCallerInfoChanges."), (allowed.Subject, allowed.Body));
+    }
+
+    [Fact]
+    public void ABatchThatAlsoChangesCodeHasTheIntentionR()
+    {
+        AppliedRefactoring comment = new(new CommitDescription("remove-comment", "Remove Comment in `Order`", "1:1-1:9") { ChangesOnlyComments = true }, NoOptions, "Order.cs", []);
+        AppliedRefactoring rename = new(new CommitDescription("rename", "Rename `Order.Totl` -> `Order.Total`", "3:3"), NoOptions, "Order.cs", []);
+
+        Assert.StartsWith(". c ", CommitMessages.Build([comment, comment], 1).Subject, StringComparison.Ordinal);
+        Assert.StartsWith(". r ", CommitMessages.Build([comment, rename], 1).Subject, StringComparison.Ordinal);
     }
 
     [Fact]

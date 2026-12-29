@@ -6,8 +6,8 @@ namespace RiktigRefactor.CSharp.Tool;
 /// <summary>Builds the commit message that the specification describes in commit-message-generation.md.</summary>
 public static class CommitMessages
 {
-    const string ProvenPrefix = ". r ";
-    const string PrefixWhenBehaviorMayChange = "! r ";
+    const string Proven = ".";
+    const string BehaviorMayChange = "!";
 
     /// <param name="requestOptions">The options of the request, as <see cref="RefactoringRequest.Options"/> holds them.</param>
     /// <param name="relativeFile">The file that the command was given, relative to the workspace's directory, using <c>/</c>.</param>
@@ -27,10 +27,12 @@ public static class CommitMessages
         var onlyOutsideMayBreak = options.Count == 0 && codes is [WarningCodes.VisibleOutsideWorkspace];
         var isProven = onlyOutsideMayBreak || options.Count + codes.Count == 0;
         var titles = string.Join(", ", applied.Select(refactoring => TitleOf(refactoring.Description.Name)).Distinct());
-        var subject = (isProven ? ProvenPrefix : PrefixWhenBehaviorMayChange) + (applied is [var only] ? only.Description.Subject : $"{applied.Count} refactorings: {titles}");
+        var prefix = $"{(isProven ? Proven : BehaviorMayChange)} {(applied.All(refactoring => refactoring.Description.ChangesOnlyComments) ? "c" : "r")} ";
+        var subject = prefix + (applied is [var only] ? only.Description.Subject : $"{applied.Count} refactorings: {titles}");
         var summary = $"{titles} in {editedFileCount} {(editedFileCount == 1 ? "file" : "files")}.";
         var body = isProven ? $"Behavior-preserving {summary}" : $"{summary}\nBehavior may change: {WhyBehaviorMayChange(options, codes)}.";
         body += onlyOutsideMayBreak ? $"\nCode outside the workspace may be affected: warned {WarningCodes.VisibleOutsideWorkspace}." : string.Empty;
+        body += kinds.Any(kind => kind.Code == WarningCodes.ToolMayReadComment) ? $"\nOther tools may be affected: warned {WarningCodes.ToolMayReadComment}." : string.Empty;
         return new CommitMessage(subject, body, $"{string.Concat(applied.Select(refactoring => TrailerOf(refactoring) + "\n"))}Refactor-Tool: riktig-cs {Version()}");
     }
 

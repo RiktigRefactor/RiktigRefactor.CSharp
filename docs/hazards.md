@@ -1,6 +1,6 @@
 # Hazards
 
-How the core refactorings, the five that restructure `if` statements, Introduce Parameter, Remove Unused Returned Value, Introduce Empty Conditional and Replace Condition with Known Value answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
+How the core refactorings, the five that restructure `if` statements, Introduce Parameter, Remove Unused Returned Value, Introduce Empty Conditional, Replace Condition with Known Value, Change Comment and Remove Comment answer every entry of the [hazard catalogue](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md); the other experimental refactorings have no answers here.
 
 - **Cannot arise**, **Refused**, **Preserved** and **Limitation** are the kinds of answer the catalogue defines.
 - Test cases are directories under `RiktigRefactor.CSharp.Tests/Cases`, in the directory of the refactoring; those of Consolidate Duplicate Conditional Fragments are in `ConsolidateConditionalFragments`.
@@ -65,6 +65,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/variable-declared-later`, `refuse/unknown-name`.
 - Replace Condition with Known Value: **Cannot arise** because the change writes no name, and an operand that declares a variable is not taken away.
   `RewriteVerifier` re-binds every name in the solution anyway.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-2](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-2-choices-made-without-a-name): Choices made without a name
 
@@ -104,6 +106,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Replace Condition with Known Value: **Refused** by `VariableTest`, which reads only tests by built-in operators and patterns for `null`; an operand that never runs can have any operator.
   `ReplacedConditionVerifier` refuses when the constant leads the compiler to another choice in the code around it.
   Cases: `refuse/operator-of-the-program`, `refuse/operator-that-takes-a-constant`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-3](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-3-relationships-that-no-reference-names): Relationships that no reference names
 
@@ -128,6 +132,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/virtual`.
 - Introduce Empty Conditional: **Cannot arise** because the refactoring changes no declaration.
 - Replace Condition with Known Value: **Cannot arise** because no declaration changes.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-4](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention): Names the language or runtime looks up by convention
 
@@ -151,6 +157,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/async`.
 - Introduce Empty Conditional: **Cannot arise** because the refactoring changes no declaration, and calls nothing.
 - Replace Condition with Known Value: **Cannot arise** because no declaration changes, and the change calls nothing.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-5](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-5-binding-at-run-time): Binding at run time
 
@@ -187,6 +195,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/dynamic`.
 - Replace Condition with Known Value: **Refused** by `HarmlessCondition` for a `dynamic` variable, and by `RunTimeBinding` when the value goes to a dynamic operation, which would see a constant.
   Cases: `refuse/value-in-a-dynamic-call`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-6](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-6-names-in-strings): Names in strings
 
@@ -218,6 +228,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/name-in-reflection`.
 - Introduce Empty Conditional: **Cannot arise** because no name changes.
 - Replace Condition with Known Value: **Cannot arise** because no name changes.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-7](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-7-order-and-count): Order and count
 
@@ -262,6 +274,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/property`, `refuse/call`, `refuse/assignment`.
 - Replace Condition with Known Value: **Refused** by `KnownConditions` unless everything that no longer runs did nothing, and by `UnchangedVariable` when anything in the outer `if` could assign a variable that the answer relies on.
   Cases: `refuse/operand-with-an-effect-before-it`, `refuse/assigned-in-between`, `refuse/assigned-later-in-a-loop`, `refuse/assigned-by-the-outer-condition`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-8](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-8-arguments-that-are-not-always-evaluated): Arguments that are not always evaluated
 
@@ -291,6 +305,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Cannot arise** because no expression moves.
 - Replace Condition with Known Value: **Preserved** because an operand after the one that decides never ran.
   Cases: `known/false-operand-first`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-9](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-9-constants): Constants
 
@@ -320,6 +336,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Replace Condition with Known Value: **Refused** when a constant of the program could have another value in another configuration; two constants are compared by the value that the comparison gives them, and the result has the same type and value.
   A constant condition changes what the compiler finds reachable, which it refuses if the code no longer compiles.
   Cases: `refuse/constant-of-another-configuration`, `known/another-constant`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-10](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-10-arithmetic-context): Arithmetic context
 
@@ -341,6 +359,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Remove Unused Returned Value: **Cannot arise** because no arithmetic moves: every value that is left stays in its statement.
 - Introduce Empty Conditional: **Cannot arise** because the condition has no arithmetic.
 - Replace Condition with Known Value: **Cannot arise** because the conditions have no arithmetic, and the constants of a comparison are converted without loss.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-11](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-11-copies-of-values): Copies of values
 
@@ -398,6 +418,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/reference`.
 - Replace Condition with Known Value: **Refused** by `UnchangedVariable` for a reference, and where a reference to the variable is taken.
   Cases: `refuse/assigned-by-the-outer-condition`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-12](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-12-identity-of-objects-and-functions): Identity of objects and functions
 
@@ -438,6 +460,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/tuple-as-a-whole`.
 - Introduce Empty Conditional: **Cannot arise** because the condition creates no object and captures nothing.
 - Replace Condition with Known Value: **Cannot arise** because the selection creates nothing, and a function in an operand that never runs is not taken away.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-13](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-13-lifetime): Lifetime
 
@@ -465,6 +489,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/object-that-may-do-something-when-freed`, `refuse/variable-that-may-hold-another-object`.
 - Introduce Empty Conditional: **Cannot arise** because the condition holds nothing, and the `if` has no variable; the compiler can keep the object that a variable refers to until the condition has read it, as it can for any later use.
 - Replace Condition with Known Value: **Cannot arise** because a variable is only read less, which can let go of an object earlier, as the compiler can at any time after its last use.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-14](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-14-initialization-of-the-types-or-modules-involved): Initialization of the types or modules involved
 
@@ -494,6 +520,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/field`.
 - Replace Condition with Known Value: **Refused** for a static member, whose reading could start its type.
   Cases: `refuse/field`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-15](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-15-failure): Failure
 
@@ -523,6 +551,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Refused** by `HarmlessCondition` for everything that can throw, and by the compiler for a variable that may be unassigned.
   Cases: `refuse/reference`, `refuse/maybe-unassigned`.
 - Replace Condition with Known Value: **Cannot arise** because evaluating the condition can't fail, and an operand that could was never evaluated.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-16](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-16-suspension-and-concurrency): Suspension and concurrency
 
@@ -564,6 +594,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `basic/captured-variable`.
 - Replace Condition with Known Value: **Refused** by `UnchangedVariable` when a lambda or a local function assigns the variable, and by `KnownConditions` when the selection is in one, which can run later.
   Cases: `refuse/assigned-in-a-lambda`, `refuse/in-a-lambda`.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-17](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-17-access-linkage-and-scope-of-the-new-place): Access, linkage and scope of the new place
 
@@ -594,6 +626,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Refused** by the compiler where a member of an enumeration can't be used; all else that the condition names is a variable of the function.
   Cases: `refuse/unknown-name`.
 - Replace Condition with Known Value: **Cannot arise** because the change names nothing.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-18](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration): Attributes and markers tied to a declaration
 
@@ -620,6 +654,8 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/attribute-of-the-program`.
 - Introduce Empty Conditional: **Cannot arise** because no declaration changes or moves.
 - Replace Condition with Known Value: **Cannot arise** because no declaration changes or moves.
+- Change Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
+- Remove Comment: **Cannot arise** because the compiler reads the same tokens and the same syntax tree before and after, which `CodeOutsideComments` compares.
 
 ## [H-19](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): Code the tool does not see in this configuration
 
@@ -697,6 +733,14 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/other-configuration`.
 - Replace Condition with Known Value: **Refused** when code that a configuration leaves out mentions the variable, and by `OtherConfigurations` when the statements are other ones in some configuration.
   Cases: `refuse/other-configuration`, `refuse/else-of-another-configuration`, `refuse/directive-in-the-selection`.
+- Change Comment: **Refused** when every loaded project leaves the comment out, and by `ConditionalRegions` when the old or the new comment has a line that a configuration without the code around it reads as a directive, or when a comment or string of the file goes on past a line that a configuration can read as a directive.
+  All else reads the same in every configuration, since the code between two directives is either read as it is here or not at all.
+  Where several projects compile the file, the code is compared in each.
+  Cases: `refuse/line-with-number-sign-between-if-and-endif`, `refuse/unfinished-comment-in-another-configuration`, `refuse/directive-in-a-string-of-another-configuration`, `success/between-if-and-endif`.
+  Tests: `ChangeCommentTests.ADirectiveInANewCommentThatOnlyAnotherConfigurationWouldReadIsRefused`, `ChangeCommentTests.ACommentThatOneTargetFrameworkIncludesIsChangedInBoth`, `EveryCommentTests.RemovingOrReplacingItKeepsTheCode`.
+- Remove Comment: **Refused** as in Change Comment.
+  Cases: `refuse/code-that-is-left-out`, `refuse/directive-that-is-left-out`, `refuse/line-with-number-sign-between-if-and-endif`.
+  Tests: `ChangeCommentTests.ACommentWithADirectiveThatOnlyAnotherConfigurationReadsIsNotRemoved`.
 
 ## [H-20](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside): Where code runs, seen from inside
 
@@ -741,6 +785,21 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
 - Introduce Empty Conditional: **Limitation** see [line numbers](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
 - Replace Condition with Known Value: **Refused** when the text of the condition is caller information, unless `allowCallerInfoChanges` is given.
   Cases: `refuse/text-of-the-condition`.
+- Change Comment: **Refused** when the comment is in the text of an argument that is caller information, unless `allowCallerInfoChanges` is given, and by `InterceptorLocations` when a file of the workspace names a place by `[InterceptsLocation]`; an interceptor that a source generator writes again has a hash of the file, so it is refused too.
+  Only the loaded configurations show the caller information.
+  Line numbers are a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#line-numbers-change).
+  Cases: `refuse/text-of-an-argument`, `refuse/place-of-an-interceptor`.
+  Tests: `ChangeCommentTests.ASourceGeneratorThatReadsTheFileIsAReasonToRefuse`.
+- Remove Comment: **Refused** as in Change Comment.
+  Cases: `refuse/text-of-an-argument`, `success/beside-the-text-of-an-argument`.
+
+## [H-21](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/behavior-change-hazards.md#h-21-comments-that-something-reads): Comments that something reads
+
+- Change Comment: **Refused** when the old or the new comment marks the file as generated, by the rule of Roslyn's `GeneratedCodeUtilities`, and when the new text would not be one whole comment, or would change the code around it.
+  The other comments keep their place before or after the first code of the file, so none starts or stops to be such a mark.
+  Cases: `refuse/mark-of-a-generated-file`, `refuse/new-mark-of-a-generated-file`, `refuse/new-text-that-ends-early`, `refuse/line-comment-before-code`, `success/mark-of-a-generated-file-after-code`.
+- Remove Comment: **Refused** when the comment marks the file as generated; a space stays where the comment separates two tokens.
+  Cases: `refuse/mark-of-a-generated-file`, `refuse/mark-of-a-generated-file-in-another-configuration`, `success/between-words`, `success/between-operators`.
 
 ## Adversarial passes
 
