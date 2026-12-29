@@ -243,11 +243,7 @@ public static class ExtractObjectFromArgumentsRefactoring
                 continue;
             }
 
-            var isWrite = name.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(name.Span))
-                || name.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression or (int)SyntaxKind.AddressOfExpression }
-                    or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
-                    or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
-                    or RefExpressionSyntax;
+            var isWrite = IsWritten(name);
             if (isWrite)
             {
                 return (RefusalCodes.ParameterAssigned, "The body assigns, passes by reference, or takes the address of a grouped parameter.");
@@ -276,6 +272,12 @@ public static class ExtractObjectFromArgumentsRefactoring
 
         return null;
     }
+
+    private static bool IsWritten(IdentifierNameSyntax name) => name.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(name.Span))
+                || name.Parent is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression or (int)SyntaxKind.PreDecrementExpression or (int)SyntaxKind.AddressOfExpression }
+                    or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression or (int)SyntaxKind.PostDecrementExpression }
+                    or ArgumentSyntax { RefKindKeyword.RawKind: not (int)SyntaxKind.None }
+                    or RefExpressionSyntax;
 
     static SourceEdit InsertRecord(SourceText text, DocumentId documentId, Plan plan, string typeName, List<ParameterSyntax> parameterSyntaxes, Func<IParameterSymbol, string> memberAnchor)
     {
