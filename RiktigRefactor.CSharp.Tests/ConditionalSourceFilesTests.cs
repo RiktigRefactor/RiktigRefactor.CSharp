@@ -152,6 +152,22 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
     }
 
+    [Fact]
+    public void RefusesWhenTheFileOfCentralPackageVersionsHasTheCondition()
+    {
+        File.WriteAllText(Path.Combine(this._directory, "Directory.Packages.props"), """<Project><ItemGroup><Compile Include="../Release.cs" Condition="'$(Configuration)' == 'Release'" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    [Fact]
+    public void AcceptsCentralPackageVersions()
+    {
+        File.WriteAllText(Path.Combine(this._directory, "Directory.Packages.props"), """<Project><PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup><ItemGroup><PackageVersion Include="Humanizer.Core" Version="2.14.1" /></ItemGroup></Project>""");
+
+        Assert.Null(FindProblemInProject("""<ItemGroup><PackageReference Include="Humanizer.Core" /></ItemGroup>"""));
+    }
+
     [Theory]
     [InlineData("Files.props")]
     [InlineData("*.props")]

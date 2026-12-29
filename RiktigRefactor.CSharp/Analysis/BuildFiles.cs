@@ -5,12 +5,12 @@ using System.Xml.Linq;
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files above it, and what they import.
+/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files and `Directory.Packages.props` above it, and what they import.
 /// Files of the SDK and of packages are not read.
 /// </summary>
 public static class BuildFiles
 {
-    static readonly string[] NamesAbove = ["Directory.Build.props", "Directory.Build.targets"];
+    static readonly string[] NamesAbove = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props"];
 
     static readonly Regex InstalledFile = new(@"^\$\((MSBuildExtensionsPath\w*|MSBuildToolsPath\w*|MSBuildBinPath|MSBuildSDKsPath|VSToolsPath|MicrosoftNET\w*|NuGetPackageRoot|Pkg\w+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
