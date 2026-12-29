@@ -381,7 +381,6 @@ public class RefusalIntroduceParameterCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A keyword is no name.
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task NewNameIsKeyword()
