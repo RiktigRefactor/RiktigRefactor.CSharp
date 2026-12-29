@@ -37,7 +37,6 @@
   - `Link` on an `EmbeddedResource` changes the name of the resource, which `ResourceNames` ignores.
   - `NewFileBuildInclusion` compares `Compile` with case, and has its own, shorter list of properties that import files.
   - Properties that name only a directory or a part of a path are not followed, such as `MSBuildUserExtensionsPath`, `RoslynTargetsPath` and `_DirectoryBuildPropsFile`.
-  - `BuildFiles` ignores a build file that isn't valid XML, instead of treating what it says as unknown.
   - `MissingPackages` doesn't look at `GlobalPackageReference`.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.

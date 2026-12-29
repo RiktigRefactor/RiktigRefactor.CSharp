@@ -105,7 +105,7 @@ That leaves what reads the text of the file, or names a place in it, so these ar
   The compiler of Razor files is one too, so a project for ASP.NET Core with such files is refused.
 - The project allows interceptors in a namespace besides those of the SDK's own source generators, since a file that is not loaded could have an `[InterceptsLocation]`.
   Without such a namespace, the compiler does not accept one.
-- The build files may give the compiler a source generator, a response file, a code page or features that are not loaded, or import a file that the tool can't find.
+- The build files may give the compiler a source generator, a response file, a code page or features that are not loaded, or import a file that the tool can't find or read.
   In another code page, the bytes of a comment can be a line break.
 
 What a package or the SDK adds only in another configuration is not accounted for, as in [the other refactorings](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#other-build-configurations).

@@ -64,7 +64,7 @@ public static class BuildFiles
             .Any(name.IsMatch);
     }
 
-    /// <summary>Whether the element imports files that this class can't find, so that what they say is unknown.</summary>
+    /// <summary>Whether the element imports files that this class can't find or read, so that what they say is unknown.</summary>
     public static bool IsUnknownImport(XElement element) => element.Annotation<UnknownFiles>() is not null;
 
     /// <summary>Whether the element is one of these properties, items, tasks or metadata, in whose names MSBuild ignores case. It doesn't in those of its own elements, such as `ItemGroup`.</summary>
@@ -75,12 +75,29 @@ public static class BuildFiles
         => item.Attributes().Where(attribute => attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(attribute => attribute.Value)
             .Concat(item.Elements().Where(child => IsNamed(child, name)).Select(child => child.Value));
 
+    /// <summary>Reads the text as MSBuild does, which ignores the encoding that the XML names, and replaces what is not valid in UTF-8.</summary>
+    /// <returns>The root element, or null if the file can't be read, though MSBuild may read it: it accepts some characters that are not valid in XML.</returns>
+    public static XElement? ReadXml(string path)
+    {
+        try
+        {
+            using var reader = new StreamReader(path);
+            // Not the root of an `XDocument`, which adding it to an `Import` would copy without its annotations.
+            return XElement.Load(reader);
+        }
+        catch (Exception exception) when (exception is XmlException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>An item outside of a target names the files that the build reads, and its other attributes are metadata, which can name what it writes, such as `LastGenOutput`.</summary>
     static IEnumerable<XAttribute> AttributesThatMayNameOutput(XElement element)
         => IsNamed(element, "Compile", "None", "Content", "EmbeddedResource", "AdditionalFiles") && !ConditionalSourceFiles.IsInTarget(element)
             ? element.Attributes().Where(attribute => !AttributesOfReadItems.Contains(attribute.Name.LocalName, StringComparer.OrdinalIgnoreCase))
             : element.Attributes();
 
+    /// <returns>The root element, or one with an unknown import if the file can't be read; null if there is nothing to read.</returns>
     static XElement? Load(string path, string projectDirectory, string[] importedBy)
     {
         if (!File.Exists(path) || importedBy.Contains(path, StringComparer.OrdinalIgnoreCase))
@@ -88,33 +105,31 @@ public static class BuildFiles
             return null;
         }
 
-        try
+        if (ReadXml(path) is not { } root)
         {
-            // Not the root of an `XDocument`, which `Add` below would copy without its annotations.
-            var root = XElement.Load(path);
-            foreach (var import in root.Descendants().ToList())
-            {
-                if (ImportedFiles(import) is not { } imported)
-                {
-                    continue;
-                }
+            var unread = new XElement("Import", new XAttribute("Project", path));
+            unread.AddAnnotation(new UnknownFiles());
+            return new XElement("Project", unread);
+        }
 
-                if (ImportedPaths(path, projectDirectory, imported) is { } importedPaths)
-                {
-                    import.Add(importedPaths.Select(importedPath => Load(importedPath, projectDirectory, [.. importedBy, path])));
-                }
-                else
-                {
-                    import.AddAnnotation(new UnknownFiles());
-                }
+        foreach (var import in root.Descendants().ToList())
+        {
+            if (ImportedFiles(import) is not { } imported)
+            {
+                continue;
             }
 
-            return root;
+            if (ImportedPaths(path, projectDirectory, imported) is { } importedPaths)
+            {
+                import.Add(importedPaths.Select(importedPath => Load(importedPath, projectDirectory, [.. importedBy, path])));
+            }
+            else
+            {
+                import.AddAnnotation(new UnknownFiles());
+            }
         }
-        catch (XmlException)
-        {
-            return null;
-        }
+
+        return root;
     }
 
     /// <summary>What the element says to import, itself or by a property that the SDK reads. MSBuild imports files before it runs a target.</summary>

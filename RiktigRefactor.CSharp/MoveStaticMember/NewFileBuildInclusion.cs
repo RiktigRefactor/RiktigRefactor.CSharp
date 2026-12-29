@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
-using System.Xml;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Protocol;
 
 namespace RiktigRefactor.CSharp.MoveStaticMember;
@@ -354,17 +354,7 @@ public static class NewFileBuildInclusion
     static string ExpandEnvironmentProperties(string text)
         => Regex.Replace(text, @"\$\(([A-Za-z_][A-Za-z0-9_]*)\)", match => Environment.GetEnvironmentVariable(match.Groups[1].Value) ?? match.Value, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    static List<XElement>? Load(string path)
-    {
-        try
-        {
-            return [.. XDocument.Load(path).Descendants()];
-        }
-        catch (XmlException)
-        {
-            return null;
-        }
-    }
+    static List<XElement>? Load(string path) => BuildFiles.ReadXml(path) is { } root ? [.. root.DescendantsAndSelf()] : null;
 
     static string? Describe(string path, XElement? customization)
         => customization is null ? null : $"`{Path.GetFileName(path)}` has `<{customization.Name.LocalName}>`, which can change which files are compiled.";

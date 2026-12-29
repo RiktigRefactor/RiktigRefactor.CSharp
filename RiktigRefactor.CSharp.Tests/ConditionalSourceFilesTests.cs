@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Text;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.ChainExclusiveIfs;
@@ -212,12 +213,47 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Null(FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>"));
     }
 
+    [Theory]
+    [InlineData("<Project><ItemGroup></Project>")]
+    [InlineData("<Project><PropertyGroup><Separator>&#x1;</Separator></PropertyGroup></Project>")]
+    public void RefusesWhenABuildFileIsNotValidXml(string content)
+    {
+        WriteNextToProject("Files.props", content);
+
+        Assert.Contains("Files.props", FindProblemInProject("""<Import Project="Files.props" Condition="'$(Configuration)' == 'Release'" />""")?.Message, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void RefusesWhenAnImportedFileImportsAFileThatCannotBeFound()
     {
         WriteNextToProject("Files.props", """<Project><Import Project="$(BuildDirectory)common.targets" /></Project>""");
 
         Assert.Equal("conditional-source-file", FindProblemInProject("""<Import Project="Files.props" />""")?.Code);
+    }
+
+    [Fact]
+    public void RefusesWhenABuildFileCannotBeRead()
+    {
+        WriteNextToProject("App.csproj.user", "<Project />");
+        using var locked = new FileStream(Path.Combine(this._directory, "App", "App.csproj.user"), FileMode.Open, FileAccess.Read, FileShare.None);
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    // MSBuild ignores the encoding that the file names, and replaces what is not valid in UTF-8.
+    [Theory]
+    [InlineData("<Project><!-- caf\u00e9 -->")]
+    [InlineData("<?xml version=\"1.0\" encoding=\"windows-1252\"?><Project><!-- caf\u00e9 -->")]
+    public void ReadsABuildFileInAnotherEncoding(string start)
+    {
+        Assert.Null(FindProblemWith("<PropertyGroup><Optimize>true</Optimize></PropertyGroup>"));
+        Assert.Equal("conditional-source-file", FindProblemWith("<ItemGroup><Compile Include=\"../$(Configuration).cs\" /></ItemGroup>")?.Code);
+
+        RefusalReason? FindProblemWith(string content)
+        {
+            File.WriteAllText(Path.Combine(this._directory, "Directory.Build.props"), $"{start}{content}</Project>", Encoding.Latin1);
+            return FindProblemInProject(string.Empty);
+        }
     }
 
     [Fact]
