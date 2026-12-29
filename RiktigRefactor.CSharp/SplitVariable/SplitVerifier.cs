@@ -22,11 +22,11 @@ public class SplitVerifier(CursorContext context, ISymbol variable, ExpressionSt
         var newVariable = newDeclaration.Declaration.Variables[0];
         var declarations = new[] { rewrite.MapOld(document, variable.Locations[0].SourceSpan.Start)!.Value.Start, newVariable.SpanStart };
 
-        var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, operation => SymbolEqualityComparer.Default.Equals(VariableOf(operation), variable) ? "the variable" : null);
+        var before = new OperationDescriber(rewrite.OldSolution, rewrite.MapOld, operation => SymbolEqualityComparer.Default.Equals(Analysis.VariableUses.ReferencedVariable(operation), variable) ? "the variable" : null);
         var after = new OperationDescriber(
             rewrite.NewSolution,
             (changed, start) => (changed, start),
-            operation => VariableOf(operation) is { Locations: [var location] } && location.SourceTree == newRoot.SyntaxTree && declarations.Contains(location.SourceSpan.Start) ? "the variable" : null);
+            operation => Analysis.VariableUses.ReferencedVariable(operation) is { Locations: [var location] } && location.SourceTree == newRoot.SyntaxTree && declarations.Contains(location.SourceSpan.Start) ? "the variable" : null);
         var difference = OperationVerifier.FindFirstDifference(
             OperationsOutside(context.Model, statement, value, cancellationToken),
             OperationsOutside(newModel, newDeclaration, newVariable.Initializer!.Value, cancellationToken),
@@ -36,13 +36,6 @@ public class SplitVerifier(CursorContext context, ISymbol variable, ExpressionSt
             ? await GeneratedFiles.FindEditedAsync(rewrite.OldSolution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
             : OperationVerifier.Changed(difference);
     }
-
-    static ISymbol? VariableOf(IOperation operation) => operation switch
-    {
-        ILocalReferenceOperation local => local.Local,
-        IParameterReferenceOperation parameter => parameter.Parameter,
-        _ => null,
-    };
 
     /// <summary>The operations of the member, without those of <paramref name="changed"/> that are not part of <paramref name="value"/>.</summary>
     static IEnumerable<IOperation> OperationsOutside(SemanticModel model, StatementSyntax changed, ExpressionSyntax value, CancellationToken cancellationToken)
