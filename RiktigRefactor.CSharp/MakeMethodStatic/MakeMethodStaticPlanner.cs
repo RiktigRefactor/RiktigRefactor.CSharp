@@ -183,7 +183,7 @@ public class MakeMethodStaticPlanner
         }
 
         // Outer calls first, so that a call's prefix goes before the prefix of a call in its receiver.
-        foreach (var (name, model, documentId) in references.OrderBy(reference => reference.Document.Id).ThenBy(reference => CallOf(reference.Name)?.SpanStart ?? reference.Name.SpanStart).ThenByDescending(reference => CallOf(reference.Name)?.Span.Length ?? 0))
+        foreach (var (name, model, documentId) in references.OrderBy(reference => reference.Document.Id).ThenBy(reference => MethodTargets.CallOf(reference.Name)?.SpanStart ?? reference.Name.SpanStart).ThenByDescending(reference => MethodTargets.CallOf(reference.Name)?.Span.Length ?? 0))
         {
             var problem = PlanReference(name, model, documentId);
             if (problem is not null)
@@ -194,13 +194,6 @@ public class MakeMethodStaticPlanner
 
         return null;
     }
-
-    static InvocationExpressionSyntax? CallOf(SimpleNameSyntax name) => name.Parent switch
-    {
-        InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
-        MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
-        _ => null,
-    };
 
     /// <summary>A name in <c>nameof</c> or a cref still names the method once it is static.</summary>
     bool IsLeftAsWritten(SimpleNameSyntax name, SemanticModel model)
@@ -225,7 +218,7 @@ public class MakeMethodStaticPlanner
                 : null;
         }
 
-        if (CallOf(name) is not { } call)
+        if (MethodTargets.CallOf(name) is not { } call)
         {
             return this._checkPreconditions
                 ? Refuse(RefusalCodes.MethodGroupReference, $"`{this._method.Name}` is used as a method group, which binds the receiver; a lambda would change when the receiver is evaluated.", name.GetLocation(), "Write the delegate as a lambda that calls the method first.")

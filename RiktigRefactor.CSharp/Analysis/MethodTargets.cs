@@ -126,4 +126,11 @@ public static class MethodTargets
         => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
             invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
             && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
+
+    internal static InvocationExpressionSyntax? CallOf(SimpleNameSyntax name) => name.Parent switch
+    {
+        InvocationExpressionSyntax invocation when invocation.Expression == name => invocation,
+        MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax invocation } memberAccess when memberAccess.Name == name && invocation.Expression == memberAccess => invocation,
+        _ => null,
+    };
 }
