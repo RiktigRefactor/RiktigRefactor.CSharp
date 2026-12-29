@@ -206,8 +206,7 @@ public static class ReplaceParameterWithValueRefactoring
             }
 
             var expression = argumentSyntax.Expression;
-            var isLiteral = expression is LiteralExpressionSyntax { RawKind: not (int)SyntaxKind.DefaultLiteralExpression }
-                or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NumericLiteralExpression } };
+            var isLiteral = IsLiteral(expression);
             if (!isLiteral || model.GetConstantValue(expression, cancellationToken) is not { HasValue: true } constant)
             {
                 return Refused(RefusalCodes.ArgumentNotLiteral, "An argument is not a literal number, string, character, boolean or null.");
@@ -235,6 +234,9 @@ public static class ReplaceParameterWithValueRefactoring
             ? Refused(RefusalCodes.ArgumentsDiffer, "The method has no calls, so there is no value to move.")
             : new Calls(null, arguments, literalText);
     }
+
+    private static bool IsLiteral(ExpressionSyntax expression) => expression is LiteralExpressionSyntax { RawKind: not (int)SyntaxKind.DefaultLiteralExpression }
+                or PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.UnaryMinusExpression or (int)SyntaxKind.UnaryPlusExpression, Operand: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NumericLiteralExpression } };
 
     /// <summary>`0.0` equals `-0.0`, and `1.0m` equals `1.00m`, but a program can tell them apart, such as by their text.</summary>
     static bool IsSameValue(object? first, object? second) => (first, second) switch
