@@ -32,6 +32,11 @@ public static class BuildFiles
 
     static readonly Regex InstalledFile = new(@"^\$\((MSBuildExtensionsPath\w*|MSBuildToolsPath\w*|MSBuildBinPath|MSBuildSDKsPath|VSToolsPath|MicrosoftNET\w*|NuGetPackageRoot|Pkg\w+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
+    /// <summary>Metadata that says where an IDE shows the file, or where it goes in the output directory, and never names a source file that the build writes.</summary>
+    static readonly string[] MetadataAboutPlace = ["DependentUpon", "Link"];
+
+    static readonly string[] AttributesOfReadItems = ["Include", "Exclude", "Remove", "Update", "Condition", .. MetadataAboutPlace];
+
     /// <returns>All elements of the files. The contents of an imported file are inside its `Import` element, or that of the property that names it, so the conditions around an element are those of its ancestors.</returns>
     public static List<XElement> Elements(string? projectPath)
     {
@@ -54,8 +59,8 @@ public static class BuildFiles
     public static bool MayWrite(List<XElement> elements, string fileName)
     {
         var name = new Regex($@"(?<![\w.-]){Regex.Escape(fileName)}(?![\w.-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
-        return elements.Where(element => !OnlyReadsFiles(element))
-            .SelectMany(element => element.Attributes().Select(attribute => attribute.Value).Concat(element.Nodes().OfType<XText>().Select(text => text.Value)))
+        return elements.Where(element => !IsNamed(element, MetadataAboutPlace))
+            .SelectMany(element => AttributesThatMayNameOutput(element).Select(attribute => attribute.Value).Concat(element.Nodes().OfType<XText>().Select(text => text.Value)))
             .Any(name.IsMatch);
     }
 
@@ -70,10 +75,11 @@ public static class BuildFiles
         => item.Attributes().Where(attribute => attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(attribute => attribute.Value)
             .Concat(item.Elements().Where(child => IsNamed(child, name)).Select(child => child.Value));
 
-    static bool OnlyReadsFiles(XElement element)
-        => IsNamed(element, "DependentUpon")
-            || (IsNamed(element, "Compile", "None", "Content", "EmbeddedResource", "AdditionalFiles")
-                && !element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "Target"));
+    /// <summary>An item outside of a target names the files that the build reads, and its other attributes are metadata, which can name what it writes, such as `LastGenOutput`.</summary>
+    static IEnumerable<XAttribute> AttributesThatMayNameOutput(XElement element)
+        => IsNamed(element, "Compile", "None", "Content", "EmbeddedResource", "AdditionalFiles") && !ConditionalSourceFiles.IsInTarget(element)
+            ? element.Attributes().Where(attribute => !AttributesOfReadItems.Contains(attribute.Name.LocalName, StringComparer.OrdinalIgnoreCase))
+            : element.Attributes();
 
     static XElement? Load(string path, string projectDirectory, string[] importedBy)
     {
