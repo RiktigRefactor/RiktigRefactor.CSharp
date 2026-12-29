@@ -8,7 +8,7 @@ public class ExtractObjectFromArgumentsCaseCoverageTests
     [Fact]
     public void EveryExtractObjectFromArgumentsCaseDirectoryHasATest()
     {
-        var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*ExtractObjectFromArgumentsCaseTests.cs").Select(File.ReadAllText));
+        var testSource = string.Concat(Directory.EnumerateFiles(CaseRunner.TestsDirectory(), "*ExtractObjectFromArgumentsCaseTests.cs").Select(File.ReadAllText));
 
         var untested = TestCase.FindDirectories("ExtractObjectFromArguments")
             .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\",", StringComparison.Ordinal))
@@ -16,6 +16,4 @@ public class ExtractObjectFromArgumentsCaseCoverageTests
 
         Assert.Empty(untested);
     }
-
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
 }
