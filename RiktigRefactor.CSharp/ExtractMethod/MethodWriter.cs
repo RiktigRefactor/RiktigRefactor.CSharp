@@ -16,7 +16,7 @@ public static class MethodWriter
         string Display(ITypeSymbol type) => type.ToMinimalDisplayString(model, position, ExtractedCodeText.TypeFormat);
 
         var variableNames = plan.VariablesPassedIn.Select(variable => ExtractedCodeText.Escape(variable.Name)).ToList();
-        var typeArguments = home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
+        var typeArguments = TypeArgumentList(home);
         var beforeCall = selection.IsExpression ? string.Empty : ExtractedCodeText.BeforeCall(plan, Display);
         var (awaitCall, afterCall) = ExtractedCodeText.AroundCall(plan);
         var call = $"{beforeCall}{awaitCall}{name}{typeArguments}({string.Join(", ", variableNames)}){afterCall}{(selection.IsExpression ? string.Empty : ";" + ExtractedCodeText.AfterCall(text, plan))}";
@@ -82,6 +82,8 @@ public static class MethodWriter
             DeclarationsRepeatedInFunction = repeated,
         };
     }
+
+    static string TypeArgumentList(MethodHome home) => home.TypeParameters.Count == 0 ? string.Empty : $"<{string.Join(", ", home.TypeParameters.Select(parameter => ExtractedCodeText.Escape(parameter.Name)))}>";
 
     static string Modifiers(MethodHome home)
     {

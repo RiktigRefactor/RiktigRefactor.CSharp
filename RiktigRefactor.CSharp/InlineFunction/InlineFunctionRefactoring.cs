@@ -142,11 +142,13 @@ public static class InlineFunctionRefactoring
         }
 
         var result = await RewriteAndVerify.RunAsync(solution, edits, (name, _) => name.SyntaxTree == tree && removed.Any(span => span.Contains(name.Identifier.Span)), RefusalCodesForErrors, allowCallerInfoChanges, new InlinedCallVerifier(model, call, statement, method, names).Checks, cancellationToken).ConfigureAwait(false);
-        return result with
-        {
-            Reasons = [.. result.Reasons.Select(reason => reason.Code is RefusalCodes.NameCollision or RefusalCodes.BindingWouldChange && reason.Suggestion is null ? reason with { Suggestion = "If a new variable has a name that the caller uses, give it another one (`--new-local-name`)." } : reason)],
-        };
+        return SuggestNewLocalNameForConflicts(result);
     }
+
+    static RefactoringResult SuggestNewLocalNameForConflicts(RefactoringResult result) => result with
+    {
+        Reasons = [.. result.Reasons.Select(reason => reason.Code is RefusalCodes.NameCollision or RefusalCodes.BindingWouldChange && reason.Suggestion is null ? reason with { Suggestion = "If a new variable has a name that the caller uses, give it another one (`--new-local-name`)." } : reason)],
+    };
 
     internal static InvocationExpressionSyntax? FindCall(SyntaxNode root, int position)
     {
