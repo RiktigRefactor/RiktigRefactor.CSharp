@@ -1,7 +1,7 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.CodeAnalysis;
 using RiktigRefactor.CSharp.Protocol;
 using RiktigRefactor.CSharp.Verification;
-using System.Runtime.CompilerServices;
 
 namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 
