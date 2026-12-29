@@ -32,7 +32,6 @@
   `Imports` leaves out an import whose condition is false in the loaded configuration, so those still have to be found.
 - The checks of the build files still miss some of what MSBuild reads, so the tool may accept a change that it should refuse.
   The first three were seen in MSBuild; that the tool misses them, and the rest, is from reading the code, so start each with a failing test.
-  - `BuildFiles` doesn't read an `obj/<project file>.*.props` or `.targets` that is written by hand.
   - `<PublishProfile>P</PublishProfile>` imports `Properties/PublishProfiles/P.pubxml` in every build.
   - `Link` on an `EmbeddedResource` changes the name of the resource, which `ResourceNames` ignores.
   - Properties that name only a directory or a part of a path are not followed, such as `MSBuildUserExtensionsPath`, `RoslynTargetsPath` and `_DirectoryBuildPropsFile`.

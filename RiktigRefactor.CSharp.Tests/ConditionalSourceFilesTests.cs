@@ -256,6 +256,53 @@ public class ConditionalSourceFilesTests : IDisposable
         }
     }
 
+    // MSBuild imports `obj/<project file>.*.props` and `.targets`, which NuGet and other tools write, or a person.
+    [Theory]
+    [InlineData("App.csproj.mine.props")]
+    [InlineData("App.csproj.mine.targets")]
+    public void RefusesWhenAFileInTheObjDirectoryHasTheCondition(string fileName)
+    {
+        WriteNextToProject(Path.Combine("obj", fileName), """<Project><ItemGroup><Compile Remove="Debug.cs" Condition="'$(Configuration)' != 'Debug'" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    [Theory]
+    [InlineData("App.csproj.nuget.g.props", """<Import Project="/fallback/humanizer.core/build/Humanizer.Core.props" /><Import Project="$(OtherRoot)more.props" />""")]
+    [InlineData("App.csproj.nuget.g.targets", """<Import Project="$(OtherRoot)more.targets" />""")]
+    [InlineData("App.csproj.EntityFrameworkCore.targets", """<Target Name="GetEFProjectMetadata"><ItemGroup><EFProjectMetadata Include="AssemblyName: $(AssemblyName)" /></ItemGroup><WriteLinesToFile File="$(EFProjectMetadataFile)" Lines="@(EFProjectMetadata)" /></Target>""")]
+    [InlineData("Other.csproj.mine.props", """<ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup>""")]
+    public void AcceptsWhatToolsWriteInTheObjDirectory(string fileName, string content)
+    {
+        WriteNextToProject(Path.Combine("obj", fileName), $"<Project>{content}</Project>");
+
+        Assert.Null(FindProblemInProject(string.Empty));
+    }
+
+    [Theory]
+    [InlineData("""<ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup>""", true)]
+    [InlineData("<ItemGroup />", false)]
+    public void FindsTheObjDirectoryInAnotherPlaceThroughTheGeneratedSources(string content, bool isRefused)
+    {
+        var solution = CreateSolution("<PropertyGroup><UseArtifactsOutput>true</UseArtifactsOutput></PropertyGroup>", "class Program;", Path.Combine(this._directory, "artifacts", "obj", "App", "debug", "App.AssemblyInfo.cs"));
+        WriteNextToProject("../artifacts/obj/App/project.assets.json", "{}");
+        WriteNextToProject("../artifacts/obj/App/App.csproj.mine.props", $"<Project>{content}</Project>");
+
+        Assert.Equal(isRefused, ConditionalSourceFiles.FindProblem(solution) is not null);
+    }
+
+    [Fact]
+    public void RefusesWhenTheObjDirectoryIsInAPlaceThatCannotBeFound()
+        => Assert.Equal("conditional-source-file", FindProblemInProject("<PropertyGroup><BaseIntermediateOutputPath>$(Elsewhere)</BaseIntermediateOutputPath></PropertyGroup>")?.Code);
+
+    [Fact]
+    public void AcceptsAPropertyThatLeavesTheObjDirectoryWhereItIs()
+    {
+        WriteNextToProject("obj/project.assets.json", "{}");
+
+        Assert.Null(FindProblemInProject("<PropertyGroup><BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/obj/</BaseIntermediateOutputPath></PropertyGroup>"));
+    }
+
     [Fact]
     public async Task EveryProvenRefactoringRefuses()
     {
@@ -300,13 +347,18 @@ public class ConditionalSourceFilesTests : IDisposable
     RefusalReason? FindProblemInProject(string content) => ConditionalSourceFiles.FindProblem(CreateSolution(content, "class Program;"));
 
     void WriteNextToProject(string fileName, string content)
-        => File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(this._directory, "App")).FullName, fileName), content);
+    {
+        var path = Path.Combine(this._directory, "App", fileName);
+        Directory.CreateDirectory(Path.Combine(this._directory, "App"));
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content);
+    }
 
-    Solution CreateSolution(string projectContent, string code)
+    Solution CreateSolution(string projectContent, string code, string fileName = "Program.cs")
     {
         var projectPath = Path.Combine(Directory.CreateDirectory(Path.Combine(this._directory, "App")).FullName, "App.csproj");
         File.WriteAllText(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk">{projectContent}</Project>""");
-        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = code });
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [fileName] = code });
         return solution.WithProjectFilePath(solution.ProjectIds[0], projectPath);
     }
 }

@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis;
 namespace RiktigRefactor.CSharp.Analysis;
 
 /// <summary>
-/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files and `Directory.Packages.props` above it, and what they import or make the SDK import by a property.
+/// Reads the build files of a project: the project file, its user file, the `Directory.Build` files and `Directory.Packages.props` above it, those for the project in `obj` that NuGet doesn't write, and what they import or make the SDK import by a property.
 /// Files of the SDK and of packages are not read.
 /// </summary>
 public static class BuildFiles
@@ -53,7 +53,15 @@ public static class BuildFiles
             paths.AddRange(NamesAbove.Select(name => Path.Combine(directory.FullName, name)));
         }
 
-        return [.. paths.Select(path => Load(path, Path.GetDirectoryName(fullPath)!, [])).OfType<XElement>().SelectMany(root => root.Descendants())];
+        var elements = Read(paths);
+        if (RestoreOutput.FindAssetsFile(project) is null)
+        {
+            elements.FindAll(RestoreOutput.IsMovedBy).ForEach(property => property.AddAnnotation(new UnknownFiles()));
+        }
+
+        return [.. elements, .. Read(RestoreOutput.FindImportedFiles(project))];
+
+        List<XElement> Read(IEnumerable<string> files) => [.. files.Select(path => Load(path, Path.GetDirectoryName(fullPath)!, [])).OfType<XElement>().SelectMany(root => root.Descendants())];
     }
 
     /// <summary>Whether an element that can make the build write files names this file. Elements that only say what to compile or to show don't count.</summary>
@@ -65,7 +73,7 @@ public static class BuildFiles
             .Any(name.IsMatch);
     }
 
-    /// <summary>Whether the element imports files that this class can't find or read, so that what they say is unknown.</summary>
+    /// <summary>Whether the element imports files that this class can't find or read, or moves the `obj` directory to where it can't be found, so that what they say is unknown.</summary>
     public static bool IsUnknownImport(XElement element) => element.Annotation<UnknownFiles>() is not null;
 
     /// <summary>Whether the element is one of these properties, items, tasks or metadata, in whose names MSBuild ignores case. It doesn't in those of its own elements, such as `ItemGroup`.</summary>

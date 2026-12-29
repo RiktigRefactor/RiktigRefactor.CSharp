@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-/// <summary>Finds what a restore writes next to the project's other intermediate files.</summary>
+/// <summary>Finds what a restore writes next to the project's other intermediate files, and what else MSBuild imports from there.</summary>
 public static class RestoreOutput
 {
     const string AssetsFile = "project.assets.json";
@@ -14,6 +14,16 @@ public static class RestoreOutput
     public static bool IsMovedBy(XElement element) => BuildFiles.IsNamed(element, PropertiesThatMoveIt);
 
     public static string? FindAssetsFile(Project project) => Directories(project).Select(directory => Path.Combine(directory, AssetsFile)).FirstOrDefault(File.Exists);
+
+    /// <summary>The files that MSBuild imports because of their place and name, without those of NuGet, which import only files of packages.</summary>
+    public static IEnumerable<string> FindImportedFiles(Project project)
+    {
+        var projectFile = Path.GetFileName(project.FilePath!);
+        string[] writtenByNuGet = [projectFile + ".nuget.g.props", projectFile + ".nuget.g.targets"];
+        return Directories(project).Distinct(StringComparer.Ordinal).Where(Directory.Exists)
+            .SelectMany(directory => Directory.EnumerateFiles(directory, projectFile + ".*.props").Concat(Directory.EnumerateFiles(directory, projectFile + ".*.targets")))
+            .Where(path => !writtenByNuGet.Contains(Path.GetFileName(path), StringComparer.OrdinalIgnoreCase));
+    }
 
     /// <summary>Where it can be: in `obj`, or, where a property gives the intermediate files another place, above the source files that the build writes there.</summary>
     static List<string> Directories(Project project)
