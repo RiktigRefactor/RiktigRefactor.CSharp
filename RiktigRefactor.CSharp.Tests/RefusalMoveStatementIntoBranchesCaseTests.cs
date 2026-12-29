@@ -118,7 +118,6 @@ public class RefusalMoveStatementIntoBranchesCaseTests
             .ExpectRefusal("declaration-escapes")
             .RunAsync();
 
-    // The statement is a local function.
     [Fact]
     [Spec("C# spec §13.6.4 Local function declarations")]
     public Task LocalFunction()

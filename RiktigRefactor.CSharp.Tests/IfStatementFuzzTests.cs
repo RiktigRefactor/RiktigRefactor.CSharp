@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using RiktigRefactor.CSharp.ChainExclusiveIfs;
@@ -39,8 +38,8 @@ public class IfStatementFuzzTests
     public static TheoryData<string> Directories { get; } =
     [
         .. new[] { "Cases", "Corpus" }
-            .SelectMany(name => Directory.EnumerateDirectories(Path.Combine(TestsDirectory(), name)))
-            .Select(path => Path.GetRelativePath(TestsDirectory(), path).Replace('\\', '/'))
+            .SelectMany(name => Directory.EnumerateDirectories(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), name)))
+            .Select(path => Path.GetRelativePath(Infrastructure.CaseRunner.TestsDirectory(), path).Replace('\\', '/'))
             .Order(StringComparer.Ordinal),
     ];
 
@@ -51,12 +50,12 @@ public class IfStatementFuzzTests
         Assert.SkipUnless(IsEnabled, "Set RIKTIG_FUZZ_IF_STATEMENTS=1 to run it.");
         var problems = new List<string>();
         var accepted = new List<string>();
-        var paths = Directory.EnumerateFiles(Path.Combine(TestsDirectory(), directory), "*.cs", SearchOption.AllDirectories)
+        var paths = Directory.EnumerateFiles(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), directory), "*.cs", SearchOption.AllDirectories)
             .Where(path => !ProgramsWithValuesTheLanguageDoesNotAllow.Any(program => path.Contains(program, StringComparison.Ordinal)))
             .Order(StringComparer.Ordinal);
         foreach (var path in paths)
         {
-            await CheckAsync(Path.GetRelativePath(TestsDirectory(), path), await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken), problems, accepted);
+            await CheckAsync(Path.GetRelativePath(Infrastructure.CaseRunner.TestsDirectory(), path), await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken), problems, accepted);
         }
 
         var counts = accepted.CountBy(refactoring => refactoring, StringComparer.Ordinal).Select(pair => $"{pair.Key} {pair.Value}");
@@ -111,6 +110,4 @@ public class IfStatementFuzzTests
 
     static bool IsAfterIf(StatementSyntax statement)
         => statement.Parent?.ChildNodes().OfType<StatementSyntax>().TakeWhile(other => other != statement).LastOrDefault() is IfStatementSyntax;
-
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
 }

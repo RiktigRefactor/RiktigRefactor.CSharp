@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -212,7 +211,7 @@ public partial class ChangeCommentTests
     [Fact]
     public void TheDocumentationListsTheCommentsOfToolsAsTheyAreRecognized()
     {
-        var listed = RowOfTool().Matches(File.ReadAllText(Path.Combine(TestsDirectory(), "..", "docs", "change-comment.md")));
+        var listed = RowOfTool().Matches(File.ReadAllText(Path.Combine(CaseRunner.TestsDirectory(), "..", "docs", "change-comment.md")));
 
         Assert.All(listed, row => Assert.Equal(row.Groups["tool"].Value, CommentsOfTools.ToolThatReads(row.Groups["comment"].Value)));
         Assert.Equal(CommentsOfTools.Tools, listed.Select(row => row.Groups["tool"].Value).Distinct());
@@ -226,8 +225,6 @@ public partial class ChangeCommentTests
     [InlineData("// lint-free, see https://example.com//list")]
     public void AnOrdinaryCommentIsForNoTool(string comment)
         => Assert.Null(CommentsOfTools.ToolThatReads(comment));
-
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
 
     [GeneratedRegex(@"^\| `(?<comment>//[^`]+)` \| (?<tool>[^|]+) \|", RegexOptions.Multiline)]
     private static partial Regex RowOfTool();

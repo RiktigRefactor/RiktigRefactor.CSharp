@@ -200,7 +200,6 @@ public class RefusalExtractVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A keyword can't name a variable.
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task KeywordName()

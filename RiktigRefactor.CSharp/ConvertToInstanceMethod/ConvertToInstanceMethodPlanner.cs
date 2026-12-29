@@ -56,7 +56,7 @@ public class ConvertToInstanceMethodPlanner
         var method = await MethodTargets.FindMethodAtAsync(document, position, cancellationToken).ConfigureAwait(false);
         if (method is null)
         {
-            return (null, Refuse(RefusalCodes.NoSymbol, "There is no method at the cursor.", null, "Put the cursor on the method's name."));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NoSymbol, "There is no method at the cursor.", null, "Put the cursor on the method's name."));
         }
 
         if (FindUnsupportedMethod(method, cancellationToken) is { } unsupported)
@@ -67,7 +67,7 @@ public class ConvertToInstanceMethodPlanner
         var receiver = method.Parameters.FirstOrDefault(parameter => parameter.Name == (receiverName.StartsWith('@') ? receiverName[1..] : receiverName));
         if (receiver is null)
         {
-            return (null, Refuse(RefusalCodes.NoSuchParameter, $"`{method.Name}` has no parameter named `{receiverName}`.", method.Locations[0], null));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.NoSuchParameter, $"`{method.Name}` has no parameter named `{receiverName}`.", method.Locations[0], null));
         }
 
         var targetDeclaration = await FindTargetDeclarationAsync(solution, document.Project, receiver, cancellationToken).ConfigureAwait(false);
@@ -78,7 +78,7 @@ public class ConvertToInstanceMethodPlanner
 
         if (targetDeclaration is null)
         {
-            return (null, Refuse(RefusalCodes.InvalidReceiver, $"The type of `{receiver.Name}` is not a class declared in this project.", receiver.Locations[0], null));
+            return (null, RefactoringResult.ReasonAt(RefusalCodes.InvalidReceiver, $"The type of `{receiver.Name}` is not a class declared in this project.", receiver.Locations[0], null));
         }
 
         var declaration = (MethodDeclarationSyntax)method.DeclaringSyntaxReferences[0].GetSyntax(cancellationToken);
@@ -95,11 +95,11 @@ public class ConvertToInstanceMethodPlanner
             && (declaration.Body is not null || declaration.ExpressionBody is not null);
         if (!isSupported)
         {
-            return Refuse(RefusalCodes.NotStaticMethod, $"`{method.Name}` is not a non-generic static method with a body, declared once in a type of the workspace (extension methods are not supported).", method.Locations.FirstOrDefault(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.NotStaticMethod, $"`{method.Name}` is not a non-generic static method with a body, declared once in a type of the workspace (extension methods are not supported).", method.Locations.FirstOrDefault(), null);
         }
 
         return MoveGenerics.IsGenericOrInGeneric(method.ContainingType)
-            ? Refuse(RefusalCodes.GenericType, "The method's type is generic, or nested in a generic type.", method.Locations[0], null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.GenericType, "The method's type is generic, or nested in a generic type.", method.Locations[0], null)
             : null;
     }
 
@@ -128,21 +128,21 @@ public class ConvertToInstanceMethodPlanner
         var location = receiver.Locations[0];
         if (receiver.RefKind != RefKind.None || receiver.IsParams || receiver.HasExplicitDefaultValue || receiver.ScopedKind != ScopedKind.None)
         {
-            return Refuse(RefusalCodes.InvalidReceiver, $"`{receiver.Name}` is `ref`, `out`, `in`, `params`, `scoped` or optional, so it can't become the receiver.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidReceiver, $"`{receiver.Name}` is `ref`, `out`, `in`, `params`, `scoped` or optional, so it can't become the receiver.", location, null);
         }
 
         if (receiver.Type is INamedTypeSymbol { TypeKind: TypeKind.Struct })
         {
-            return Refuse(RefusalCodes.UnsupportedReceiver, $"`{receiver.Name}` is a struct, which `this` would alias instead of copy.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.UnsupportedReceiver, $"`{receiver.Name}` is a struct, which `this` would alias instead of copy.", location, null);
         }
 
         if (receiver.Type is not INamedTypeSymbol { TypeKind: TypeKind.Class, IsStatic: false } type || targetDeclaration is null)
         {
-            return Refuse(RefusalCodes.InvalidReceiver, $"The type of `{receiver.Name}` is not a class declared in this project.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidReceiver, $"The type of `{receiver.Name}` is not a class declared in this project.", location, null);
         }
 
         return MoveGenerics.IsGenericOrInGeneric(type)
-            ? Refuse(RefusalCodes.GenericType, $"The type of `{receiver.Name}` is generic, or nested in a generic type.", location, null)
+            ? RefactoringResult.ReasonAt(RefusalCodes.GenericType, $"The type of `{receiver.Name}` is generic, or nested in a generic type.", location, null)
             : null;
     }
 
@@ -185,24 +185,24 @@ public class ConvertToInstanceMethodPlanner
 
         if (await FindMemberWithSameNameInHierarchyAsync().ConfigureAwait(false) is { } existing)
         {
-            return Refuse(RefusalCodes.NameCollision, $"`{existing.ContainingType.Name}` in the hierarchy of `{this._receiverType.Name}` already has a member named `{this._method.Name}`, which the new method would hide, override, or collide with.", location, "Rename the method first.");
+            return RefactoringResult.ReasonAt(RefusalCodes.NameCollision, $"`{existing.ContainingType.Name}` in the hierarchy of `{this._receiverType.Name}` already has a member named `{this._method.Name}`, which the new method would hide, override, or collide with.", location, "Rename the method first.");
         }
 
         var model = (await this._solution.GetDocument(this._declarationDocument)!.GetSemanticModelAsync(this._cancellationToken).ConfigureAwait(false))!;
         if (SynchronizedFunctions.AreIn(model, this._declaration, this._cancellationToken))
         {
-            return Refuse(RefusalCodes.LockOnType, $"`{this._method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks its type, and an instance method would lock the object it is called on.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.LockOnType, $"`{this._method.Name}`, or a function in it, is `[MethodImpl(MethodImplOptions.Synchronized)]`, so it locks its type, and an instance method would lock the object it is called on.", location, null);
         }
 
         if (!SymbolEqualityComparer.Default.Equals(this._method.ContainingType, this._receiverType)
             && new[] { this._method.ContainingType, this._receiverType }.FirstOrDefault(type => StaticInitialization.FindStaticConstructor(type) is not null) is { } initialized)
         {
-            return Refuse(RefusalCodes.InitializationOrder, $"`{initialized.Name}` has a static constructor, which would run at a different time, because the calls would use `{this._receiverType.Name}` instead of `{this._method.ContainingType.Name}`.", location, null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InitializationOrder, $"`{initialized.Name}` has a static constructor, which would run at a different time, because the calls would use `{this._receiverType.Name}` instead of `{this._method.ContainingType.Name}`.", location, null);
         }
 
         if (LostCaptures.FindDelegateCapturingOnly(model, this._declaration, this._receiver, this._cancellationToken) is { } identified)
         {
-            return Refuse(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are different, because they capture the parameter, and those that capture only `this` would be equal.", identified.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.MethodIdentityObservable, $"The delegates of `{identified}` that different calls make are different, because they capture the parameter, and those that capture only `this` would be equal.", identified.GetLocation(), null);
         }
 
         if (!SymbolEqualityComparer.Default.Equals(this._method.ContainingType, this._receiverType)
@@ -243,7 +243,7 @@ public class ConvertToInstanceMethodPlanner
 
             if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && MethodTargets.IsInsideNameof(model, name, this._cancellationToken))))
             {
-                return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or takes its own name with `nameof`, which `this` can't be.", name.GetLocation(), null);
+                return RefactoringResult.ReasonAt(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or takes its own name with `nameof`, which `this` can't be.", name.GetLocation(), null);
             }
 
             this._deletedSpans.Add((this._declarationDocument, name.Span));
@@ -276,7 +276,7 @@ public class ConvertToInstanceMethodPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.ImplicitReference, $"`{this._method.Name}` is used implicitly here, and the use can't be rewritten.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"`{this._method.Name}` is used implicitly here, and the use can't be rewritten.", location, null);
                 }
 
                 continue;
@@ -286,7 +286,7 @@ public class ConvertToInstanceMethodPlanner
             {
                 if (this._checkPreconditions)
                 {
-                    return Refuse(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
+                    return RefactoringResult.ReasonAt(RefusalCodes.ImplicitReference, $"Source-generated code ({generated.HintName}) refers to `{this._method.Name}`, and generated code can't be edited.", location, null);
                 }
 
                 continue;
@@ -312,21 +312,21 @@ public class ConvertToInstanceMethodPlanner
 
         if (this._checkPreconditions && ExpressionTrees.IsInsideExpressionTreeOrQuery(model, name, this._cancellationToken))
         {
-            return Refuse(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.ExpressionTreeOrQuery, $"`{this._method.Name}` is called inside an expression tree or a query expression, whose shape would change.", name.GetLocation(), null);
         }
 
         var call = MethodTargets.CallOf(name);
         if (call is null)
         {
             return this._checkPreconditions
-                ? Refuse(RefusalCodes.MethodGroupReference, $"`{this._method.Name}` is used as a method group; there is no method group for an instance method that takes its receiver as an argument.", name.GetLocation(), "Write the delegate as a lambda that calls the method first.")
+                ? RefactoringResult.ReasonAt(RefusalCodes.MethodGroupReference, $"`{this._method.Name}` is used as a method group; there is no method group for an instance method that takes its receiver as an argument.", name.GetLocation(), "Write the delegate as a lambda that calls the method first.")
                 : null;
         }
 
         if ((model.GetOperation(call, this._cancellationToken) as IInvocationOperation)?.Arguments
             .FirstOrDefault(argument => argument.Parameter?.Ordinal == this._receiver.Ordinal)?.Syntax is not ArgumentSyntax receiverArgument)
         {
-            return Refuse(RefusalCodes.InvalidReceiver, "The call does not pass the receiver as an argument of its own.", call.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.InvalidReceiver, "The call does not pass the receiver as an argument of its own.", call.GetLocation(), null);
         }
 
         if (this._checkPreconditions && FindCallProblem(model, call, receiverArgument) is { } callProblem)
@@ -368,14 +368,14 @@ public class ConvertToInstanceMethodPlanner
         var receiverType = model.GetTypeInfo(receiver, this._cancellationToken).Type;
         if (!IsSameOrDerivedClass(receiverType, this._receiverType))
         {
-            return Refuse(RefusalCodes.UnsupportedReceiver, $"The receiver `{receiver}` has type `{receiverType}`, so passing it needed a conversion that a receiver would not do.", receiver.GetLocation(), null);
+            return RefactoringResult.ReasonAt(RefusalCodes.UnsupportedReceiver, $"The receiver `{receiver}` has type `{receiverType}`, so passing it needed a conversion that a receiver would not do.", receiver.GetLocation(), null);
         }
 
         var isTheReceiverParameterInsideTheMethod = receiver is IdentifierNameSyntax
             && SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(receiver, this._cancellationToken).Symbol, this._receiver);
         if (!isTheReceiverParameterInsideTheMethod && !NonNullExpressions.IsProvablyNonNull(model, receiver, this._cancellationToken))
         {
-            return Refuse(RefusalCodes.ReceiverMayBeNull, $"The receiver `{receiver}` might be null. The static method runs its body with a null argument, but an instance call would throw first.", receiver.GetLocation(), "Make it an extension method instead, which keeps the null behavior.");
+            return RefactoringResult.ReasonAt(RefusalCodes.ReceiverMayBeNull, $"The receiver `{receiver}` might be null. The static method runs its body with a null argument, but an instance call would throw first.", receiver.GetLocation(), "Make it an extension method instead, which keeps the null behavior.");
         }
 
         var independence = new ArgumentIndependence(model, this._cancellationToken);
@@ -385,7 +385,7 @@ public class ConvertToInstanceMethodPlanner
                 || model.GetOperation(receiverArgument, this._cancellationToken) is not IArgumentOperation receiverOperation
                 || !independence.AreIndependent(earlierOperation, receiverOperation))
             {
-                return Refuse(RefusalCodes.EvaluationOrder, $"`{earlier.Expression}` is evaluated before the receiver `{receiver}` today, and would be evaluated after it.", earlier.GetLocation(), "Put the value in a local first.");
+                return RefactoringResult.ReasonAt(RefusalCodes.EvaluationOrder, $"`{earlier.Expression}` is evaluated before the receiver `{receiver}` today, and would be evaluated after it.", earlier.GetLocation(), "Put the value in a local first.");
             }
         }
 
@@ -455,7 +455,4 @@ public class ConvertToInstanceMethodPlanner
         this._deletedSpans.Add((documentId, qualifier.Span));
         this._edits.Add(SourceEdit.Replace(documentId, qualifier.Span, type));
     }
-
-    static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
-        => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
 }

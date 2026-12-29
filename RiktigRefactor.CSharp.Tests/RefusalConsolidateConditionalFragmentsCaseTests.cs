@@ -133,7 +133,6 @@ public class RefusalConsolidateConditionalFragmentsCaseTests
             .ExpectRefusal("declaration-escapes")
             .RunAsync();
 
-    // The duplicate is a local function.
     [Fact]
     [Spec("C# spec §13.6.4 Local function declarations")]
     public Task LocalFunction()

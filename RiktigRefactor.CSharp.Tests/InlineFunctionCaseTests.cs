@@ -389,7 +389,6 @@ public class InlineFunctionCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The new name of the parameter is no name.
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task NewNameIsKeyword()

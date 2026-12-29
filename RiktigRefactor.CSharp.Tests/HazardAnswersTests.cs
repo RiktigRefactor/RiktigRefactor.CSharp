@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace RiktigRefactor.CSharp.Tests;
 
@@ -44,7 +43,7 @@ public partial class HazardAnswersTests
             Assert.True(kind.Length > 0, $"H-{hazard} has no answer for {refactoring}.");
             Assert.True(kind is not ("Refused" or "Preserved") || cases.Count > 0, $"H-{hazard} for {refactoring} names no test case.");
             Assert.True(kind != "Limitation" || answer.Contains("limitations.md#", StringComparison.Ordinal), $"H-{hazard} for {refactoring} links no limitation.");
-            Assert.All(cases, name => Assert.True(Directory.Exists(Path.Combine(TestsDirectory(), "Cases", caseDirectory, name, "input")), $"H-{hazard}: {caseDirectory}/{name} does not exist."));
+            Assert.All(cases, name => Assert.True(Directory.Exists(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), "Cases", caseDirectory, name, "input")), $"H-{hazard}: {caseDirectory}/{name} does not exist."));
         }
     }
 
@@ -53,7 +52,7 @@ public partial class HazardAnswersTests
     {
         foreach (Match named in TestName().Matches(ReadDocument()))
         {
-            var source = File.ReadAllText(Path.Combine(TestsDirectory(), named.Groups[1].Value + ".cs"));
+            var source = File.ReadAllText(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), named.Groups[1].Value + ".cs"));
             Assert.Contains($" {named.Groups[2].Value}(", source);
         }
     }
@@ -64,9 +63,7 @@ public partial class HazardAnswersTests
         return section.Split("\n- ").Single(part => part.StartsWith(refactoring + ": ", StringComparison.Ordinal));
     }
 
-    static string ReadDocument() => File.ReadAllText(Path.Combine(TestsDirectory(), "..", "docs", "hazards.md")).ReplaceLineEndings("\n");
-
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+    static string ReadDocument() => File.ReadAllText(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), "..", "docs", "hazards.md")).ReplaceLineEndings("\n");
 
     [GeneratedRegex(@"\*\*(Cannot arise|Refused|Preserved|Limitation)\*\*")]
     private static partial Regex AnswerKind();

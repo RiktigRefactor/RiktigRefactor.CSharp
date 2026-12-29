@@ -1025,7 +1025,6 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // A local variable is not a member.
     [Fact]
     [Spec("C# spec §13.6.2 Local variable declarations")]
     public Task NoSymbolCursorOnLocal()

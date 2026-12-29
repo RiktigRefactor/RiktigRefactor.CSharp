@@ -292,7 +292,6 @@ public class RefusalSplitVariableCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
-    // A keyword is no name.
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task NewNameIsKeyword()

@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using Microsoft.CodeAnalysis;
+using RiktigRefactor.CSharp.Verification;
 
 namespace RiktigRefactor.CSharp.Protocol;
 
@@ -50,4 +51,10 @@ public record RefactoringResult(
 
     public static RefactoringResult Refuse(string code, string message, FileRange? location = null, string? suggestion = null)
         => Refuse(new RefusalReason(code, message, location, suggestion));
+
+    internal static RefusalReason ReasonAt(string code, string message, Location? location, string? suggestion)
+        => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);
+
+    internal static RefusalReason InternalFailureAt(SyntaxNode? node, string message)
+        => new(RefusalCodes.InternalVerificationFailed, message, node is null ? null : Ranges.FromSpan(node.SyntaxTree, node.Span), "Please report this as a bug.");
 }

@@ -10,7 +10,7 @@ public class NpmNewerVersionTests : IDisposable
 {
     const string UnreachableRegistry = "http://127.0.0.1:1/";
 
-    static readonly string Repository = FindRepository();
+    static readonly string Repository = NpmLauncherTests.FindRepository();
 
     readonly string _cacheDirectory = Directory.CreateTempSubdirectory("riktig-cs-cache-").FullName;
 
@@ -109,16 +109,5 @@ public class NpmNewerVersionTests : IDisposable
         Assert.Equal(0, process.ExitCode);
         Assert.Equal("", await output);
         return await error;
-    }
-
-    static string FindRepository()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!File.Exists(Path.Combine(directory.FullName, "package.json")))
-        {
-            directory = directory.Parent!;
-        }
-
-        return directory.FullName;
     }
 }

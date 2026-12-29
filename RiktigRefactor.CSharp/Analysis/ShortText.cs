@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-/// <summary>Code as a message quotes it: on one line, and not longer than a reader needs to find it.</summary>
+/// <summary>Code as a message quotes it: not longer than a reader needs to find it.</summary>
 public static class ShortText
 {
     const int Longest = 60;
@@ -16,5 +16,11 @@ public static class ShortText
     {
         var text = WhiteSpace.Replace(code.Trim(), " ");
         return text.Length <= Longest ? text : text[..Longest] + "...";
+    }
+
+    internal static string CutKeepingLineBreaks(SyntaxNode node)
+    {
+        var text = node.ToString().Trim();
+        return text.Length <= 60 ? text : text[..60] + "...";
     }
 }

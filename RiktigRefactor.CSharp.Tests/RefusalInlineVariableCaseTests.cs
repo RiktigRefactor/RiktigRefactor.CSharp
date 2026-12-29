@@ -13,7 +13,6 @@ public class RefusalInlineVariableCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
-    // The cursor is on a method, not a local.
     [Fact]
     [Spec("C# spec §12.8.4 Simple names")]
     public Task CursorOnMethod()

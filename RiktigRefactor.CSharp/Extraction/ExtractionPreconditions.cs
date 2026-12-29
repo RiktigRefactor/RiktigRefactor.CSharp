@@ -48,7 +48,7 @@ public static class ExtractionPreconditions
             .FirstOrDefault(function => function is not null);
         return lambda is null
             ? null
-            : Refuse(RefusalCodes.CapturedVariable, $"`{Truncate(lambda.Syntax)}` captures `this`, and delegates made from it would no longer be equal to each other.", lambda.Syntax, null);
+            : Refuse(RefusalCodes.CapturedVariable, $"`{ShortText.CutKeepingLineBreaks(lambda.Syntax)}` captures `this`, and delegates made from it would no longer be equal to each other.", lambda.Syntax, null);
     }
 
     static IOperation? FindFunctionWithIdentity(IInstanceReferenceOperation reference)
@@ -72,7 +72,7 @@ public static class ExtractionPreconditions
         var unmovable = meaningless ?? MovableOperations.FindUnmovable(ExtractionPlanner.Operations(model, plan.Selection, cancellationToken))?.Syntax;
         return unmovable is null
             ? null
-            : Refuse(RefusalCodes.UnsupportedConstruct, $"`{Truncate(unmovable)}` may mean something else in a {form.Noun}.", unmovable, null);
+            : Refuse(RefusalCodes.UnsupportedConstruct, $"`{ShortText.CutKeepingLineBreaks(unmovable)}` may mean something else in a {form.Noun}.", unmovable, null);
     }
 
     static RefusalReason? FindSyntaxProblem(SelectedCode selection, ExtractionForm form)
@@ -98,14 +98,14 @@ public static class ExtractionPreconditions
 
         if (nodes.FirstOrDefault(IsUnsafeOrRefOnly) is { } unsafeNode)
         {
-            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection uses `{Truncate(unsafeNode)}`, which can't move into a {form.Noun} safely.", unsafeNode, null);
+            return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"The selection uses `{ShortText.CutKeepingLineBreaks(unsafeNode)}`, which can't move into a {form.Noun} safely.", unsafeNode, null);
         }
 
         var outsideNestedFunctions = selection.TopLevelNodes.SelectMany(node => node.DescendantNodesAndSelf(descendIntoChildren: child => !IsFunction(child) || child == node)).ToList();
         var jump = outsideNestedFunctions.FirstOrDefault(node => node is YieldStatementSyntax or LabeledStatementSyntax || node.IsKind(SyntaxKind.GotoStatement));
         if (jump is not null)
         {
-            return Refuse(RefusalCodes.NonLocalControlFlow, $"The selection contains `{Truncate(jump)}`, which can't move into a {form.Noun}.", jump, null);
+            return Refuse(RefusalCodes.NonLocalControlFlow, $"The selection contains `{ShortText.CutKeepingLineBreaks(jump)}`, which can't move into a {form.Noun}.", jump, null);
         }
 
         return null;
@@ -139,7 +139,7 @@ public static class ExtractionPreconditions
 
             if (!CanHoldCall(ancestor))
             {
-                return Refuse(RefusalCodes.UnsupportedConstruct, $"The selection is part of `{Truncate(ancestor)}`, which may not allow a {form.Noun} call, or treat it differently.", ancestor, null);
+                return Refuse(RefusalCodes.UnsupportedConstruct, $"The selection is part of `{ShortText.CutKeepingLineBreaks(ancestor)}`, which may not allow a {form.Noun} call, or treat it differently.", ancestor, null);
             }
         }
 
@@ -176,7 +176,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.NonLocalControlFlow,
-                $"`{Truncate(exit)}` leaves the selection, which it could not do from inside a {form.Noun}.",
+                $"`{ShortText.CutKeepingLineBreaks(exit)}` leaves the selection, which it could not do from inside a {form.Noun}.",
                 exit,
                 exit is ReturnStatementSyntax
                     ? "Extend the selection so that every path through it returns, or shrink it to exclude the `return`."
@@ -254,7 +254,7 @@ public static class ExtractionPreconditions
             .FirstOrDefault(clause => clause.Filter is not null);
         return filter is null
             ? null
-            : Refuse(RefusalCodes.ContainsAwait, $"An exception in the selection runs the filter `{Truncate(filter.Filter!)}` before the `finally` clauses inside it, and an async {form.Noun} would run them first.", awaits.First, null);
+            : Refuse(RefusalCodes.ContainsAwait, $"An exception in the selection runs the filter `{ShortText.CutKeepingLineBreaks(filter.Filter!)}` before the `finally` clauses inside it, and an async {form.Noun} would run them first.", awaits.First, null);
     }
 
     static RefusalReason? FindThisProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form)
@@ -266,7 +266,7 @@ public static class ExtractionPreconditions
 
         if (plan.UnrewritableThisUses is [var unrewritable, ..])
         {
-            return Refuse(RefusalCodes.ThisNotRewritable, $"`{Truncate(unrewritable)}` uses `this` in a way that can't be passed to a static lambda.", unrewritable, null);
+            return Refuse(RefusalCodes.ThisNotRewritable, $"`{ShortText.CutKeepingLineBreaks(unrewritable)}` uses `this` in a way that can't be passed to a static lambda.", unrewritable, null);
         }
 
         if (plan.InstanceType is { IsReferenceType: false })
@@ -302,7 +302,7 @@ public static class ExtractionPreconditions
 
         if (IsNotAValue(model, expression, cancellationToken))
         {
-            return Refuse(RefusalCodes.InvalidSelection, $"`{Truncate(expression)}` is not a value that a {form.Noun} could return.", expression, null);
+            return Refuse(RefusalCodes.InvalidSelection, $"`{ShortText.CutKeepingLineBreaks(expression)}` is not a value that a {form.Noun} could return.", expression, null);
         }
 
         var operation = model.GetOperation(expression, cancellationToken);
@@ -310,7 +310,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.SelectionIsVariable,
-                $"`{Truncate(expression)}` denotes a variable; a {form.Noun} would return a copy of its value instead.",
+                $"`{ShortText.CutKeepingLineBreaks(expression)}` denotes a variable; a {form.Noun} would return a copy of its value instead.",
                 expression,
                 "Select a larger expression.");
         }
@@ -319,7 +319,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
-                $"The compiler turns `{Truncate(expression)}` into arguments for `Slice`; as a value that a {form.Noun} returns, it would also have to read the length.",
+                $"The compiler turns `{ShortText.CutKeepingLineBreaks(expression)}` into arguments for `Slice`; as a value that a {form.Noun} returns, it would also have to read the length.",
                 expression,
                 "Select a larger expression.");
         }
@@ -328,7 +328,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
-                $"`{Truncate(expression)}` is a constant, which converts and combines in ways that the value a {form.Noun} returns doesn't.",
+                $"`{ShortText.CutKeepingLineBreaks(expression)}` is a constant, which converts and combines in ways that the value a {form.Noun} returns doesn't.",
                 expression,
                 "Select a larger expression.");
         }
@@ -353,7 +353,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.TargetTypedExpression,
-                $"The meaning of `{Truncate(expression)}` depends on where it is used, so returning it from a {form.Noun} could change it.",
+                $"The meaning of `{ShortText.CutKeepingLineBreaks(expression)}` depends on where it is used, so returning it from a {form.Noun} could change it.",
                 expression,
                 "Select a larger expression.");
         }
@@ -363,7 +363,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.NameSpelledByCode,
-                $"The tuple or anonymous object around `{Truncate(expression)}` gets the member name `{inferredName}` from it, and would get another one, or none, from a call of a {form.Noun}.",
+                $"The tuple or anonymous object around `{ShortText.CutKeepingLineBreaks(expression)}` gets the member name `{inferredName}` from it, and would get another one, or none, from a call of a {form.Noun}.",
                 expression,
                 "Write the member's name, or select the whole tuple or object.");
         }
@@ -526,7 +526,7 @@ public static class ExtractionPreconditions
         {
             return Refuse(
                 RefusalCodes.StructMutationPossible,
-                $"`{Truncate(mutation)}` may change a struct that the {form.Noun} would only have a copy of.",
+                $"`{ShortText.CutKeepingLineBreaks(mutation)}` may change a struct that the {form.Noun} would only have a copy of.",
                 mutation,
                 null);
         }
@@ -592,7 +592,7 @@ public static class ExtractionPreconditions
             ? null
             : Refuse(
                 RefusalCodes.CapturedVariable,
-                $"`{Truncate(jumpBack)}` can run the selection again without entering the scope of `{captured.Name}` again, so the lambdas or local functions that capture it would share it; in the {form.Noun} each run would have its own.",
+                $"`{ShortText.CutKeepingLineBreaks(jumpBack)}` can run the selection again without entering the scope of `{captured.Name}` again, so the lambdas or local functions that capture it would share it; in the {form.Noun} each run would have its own.",
                 first,
                 null);
     }
@@ -711,7 +711,7 @@ public static class ExtractionPreconditions
             {
                 return Refuse(
                     RefusalCodes.ConditionalCall,
-                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it may change `{VariableUses.ReferencedVariable(written)!.Name}`, which the {form.Noun} would change only in its copy.",
+                    $"`{ShortText.CutKeepingLineBreaks(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it may change `{VariableUses.ReferencedVariable(written)!.Name}`, which the {form.Noun} would change only in its copy.",
                     call.Syntax,
                     null);
             }
@@ -731,7 +731,7 @@ public static class ExtractionPreconditions
             {
                 return Refuse(
                     RefusalCodes.ConditionalCall,
-                    $"`{Truncate(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it uses `{read.Name}`, which the selection assigns, so the {form.Noun} may have to return it.",
+                    $"`{ShortText.CutKeepingLineBreaks(call.Syntax)}` calls a `[Conditional]` method, which another configuration may compile where this one leaves it out, and it uses `{read.Name}`, which the selection assigns, so the {form.Noun} may have to return it.",
                     call.Syntax,
                     null);
             }
@@ -852,12 +852,6 @@ public static class ExtractionPreconditions
             || node.IsKind(SyntaxKind.ArgListExpression);
 
     public static bool IsFunction(SyntaxNode node) => node is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or MemberDeclarationSyntax or AccessorDeclarationSyntax;
-
-    static string Truncate(SyntaxNode node)
-    {
-        var text = node.ToString().Trim();
-        return text.Length <= 60 ? text : text[..60] + "...";
-    }
 
     static RefusalReason Refuse(string code, string message, SyntaxNode at, string? suggestion)
         => new(code, message, Ranges.FromSpan(at.SyntaxTree, at.Span), suggestion);
