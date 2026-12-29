@@ -269,4 +269,6 @@ public class VariableUses
             ? TakesValues(conversion.MethodSymbol)
             : conversion.IsNumeric || conversion.IsReference || conversion.IsBoxing || conversion.IsUnboxing || conversion.IsNullable || conversion.IsEnumeration;
     }
+
+    internal static ITypeSymbol TypeOf(ISymbol variable) => variable is ILocalSymbol local ? local.Type : ((IParameterSymbol)variable).Type;
 }
