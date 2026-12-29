@@ -103,7 +103,7 @@ public class SuccessExtractVariableCaseTests
     [Fact]
     public void EveryExtractVariableCaseDirectoryHasATest()
     {
-        var testSource = string.Concat(Directory.EnumerateFiles(TestsDirectory(), "*ExtractVariableCaseTests.cs").Select(File.ReadAllText));
+        var testSource = string.Concat(Directory.EnumerateFiles(CaseRunner.TestsDirectory(), "*ExtractVariableCaseTests.cs").Select(File.ReadAllText));
 
         var untested = TestCase.FindDirectories("ExtractVariable")
             .Where(directory => !testSource.Contains($"InDirectory(\"{directory}\")", StringComparison.Ordinal))
@@ -111,8 +111,6 @@ public class SuccessExtractVariableCaseTests
 
         Assert.Empty(untested);
     }
-
-    static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
 
     // A `var` local takes the flow state of its value, so the new local is known not to be null, as the expression was.
     [Fact]
