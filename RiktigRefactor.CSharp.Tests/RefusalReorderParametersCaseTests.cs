@@ -370,7 +370,6 @@ public class RefusalReorderParametersCaseTests
             .ExpectRefusal("invalid-order")
             .RunAsync();
 
-    // A name is not that of a parameter.
     [Fact]
     [Spec("C# spec §15.6.2 Method parameters")]
     public Task UnknownName()
