@@ -241,7 +241,7 @@ public class ConvertToInstanceMethodPlanner
                 continue;
             }
 
-            if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && IsInsideNameof(model, name, this._cancellationToken))))
+            if (this._checkPreconditions && (IsWrittenPosition(name) || (name.Parent is ArgumentSyntax && MethodTargets.IsInsideNameof(model, name, this._cancellationToken))))
             {
                 return Refuse(RefusalCodes.ReceiverWritten, $"The body assigns `{this._receiver.Name}`, passes it by reference, or takes its own name with `nameof`, which `this` can't be.", name.GetLocation(), null);
             }
@@ -304,7 +304,7 @@ public class ConvertToInstanceMethodPlanner
 
     RefusalReason? PlanReference(DocumentId documentId, SemanticModel model, SimpleNameSyntax name)
     {
-        if (name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || IsInsideNameof(model, name, this._cancellationToken))
+        if (name.Ancestors().Any(ancestor => ancestor is CrefSyntax) || MethodTargets.IsInsideNameof(model, name, this._cancellationToken))
         {
             PlanRequalifiedName(documentId, model, name);
             return null;
@@ -466,11 +466,6 @@ public class ConvertToInstanceMethodPlanner
         this._deletedSpans.Add((documentId, qualifier.Span));
         this._edits.Add(SourceEdit.Replace(documentId, qualifier.Span, type));
     }
-
-    static bool IsInsideNameof(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
-        => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
-            invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
-            && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
 
     static RefusalReason Refuse(string code, string message, Location? location, string? suggestion)
         => new(code, message, location is null ? null : Ranges.FromLocation(location), suggestion);

@@ -2,6 +2,8 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.FindSymbols;
 using RiktigRefactor.CSharp.Verification;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
@@ -119,4 +121,9 @@ public static class MethodTargets
             yield return nested;
         }
     }
+
+    internal static bool IsInsideNameof(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
+        => node.Ancestors().OfType<InvocationExpressionSyntax>().Any(invocation =>
+            invocation.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" }
+            && model.GetOperation(invocation, cancellationToken) is INameOfOperation);
 }
