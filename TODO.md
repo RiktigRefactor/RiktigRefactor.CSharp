@@ -26,19 +26,16 @@
   Move Static Member with `--create-target` refuses in every project with several target frameworks (`binding-would-change`), because the command line would write the new file once for each; `EveryCopy` could accept it when the file is created in all of them.
   Target frameworks that a project has only on another platform, such as `net462` on Windows, are not loaded.
   A project that targets Windows cannot be loaded as a solution on Linux (Radarr's `Radarr.csproj`), so the performance benchmark loads Radarr's core project alone.
-- `BuildFiles` makes projects refuse that need not be: it reads a `Directory.Build` file that MSBuild doesn't import, because a nearer one doesn't import it, and it can't find an import through a property that the build files define, such as `$(MyDir)`.
+- `BuildFiles` makes projects refuse that need not be: it reads a `Directory.Build` file that MSBuild doesn't import, because a nearer one doesn't import it, and it can't find an import through a property that the build files define, such as `$(MyDir)`, or that adds to itself, such as `$(CustomAfterMicrosoftCommonTargets);more.targets`.
 - Move `BuildFiles` to MSBuild's `ProjectRootElement`, together with `Project.Imports`, which also ends those refusals.
   This needs MSBuild loaded from the repo's SDK, on a runtime at least as new (`RollForward=LatestMajor`).
   `Imports` leaves out an import whose condition is false in the loaded configuration, so those still have to be found.
 - The checks of the build files still miss some of what MSBuild reads, so the tool may accept a change that it should refuse.
-  The first three were seen in MSBuild; that the tool misses them, and the rest, is from reading the code, so start each with a failing test.
-  - `BuildFiles` doesn't read an `obj/<project file>.*.props` or `.targets` that is written by hand.
-  - `<PublishProfile>P</PublishProfile>` imports `Properties/PublishProfiles/P.pubxml` in every build.
-  - `Link` on an `EmbeddedResource` changes the name of the resource, which `ResourceNames` ignores.
-  - `NewFileBuildInclusion` compares `Compile` with case, and has its own, shorter list of properties that import files.
-  - Properties that name only a directory or a part of a path are not followed, such as `MSBuildUserExtensionsPath`, `RoslynTargetsPath` and `_DirectoryBuildPropsFile`.
-  - `BuildFiles` ignores a build file that isn't valid XML, instead of treating what it says as unknown.
-  - `MissingPackages` doesn't look at `GlobalPackageReference`.
+  MSBuild does each of these; that the tool misses them is from reading the code, so start each with a failing test.
+  - `BuildFiles` takes an import through `$(VSToolsPath)`, `$(Pkg...)` or `$(MicrosoftNET...)` for one of an installed file, also when the build files give the property a value of their own.
+  - `ResourceNames` doesn't look at the metadata `ManifestResourceName`, and compares a `LogicalName` with a property or metadata, such as `$(RootNamespace).Texts.%(Filename)`, as it is written.
+  - The build changes the directories in the name of a resource into identifiers, such as `my-texts` into `my_texts`, and `ResourceNames` doesn't.
+  - `ResourceLinks` doesn't find the `Link` of a file that comes from another item, as in `Include="@(None)"`, a `LinkBase` in an `ItemDefinitionGroup`, or the files outside the project of a pattern with a property, such as `$(Shared)/*.resx`.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.
 - Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; they are recorded as they were found, and most are there because another check refuses the same.

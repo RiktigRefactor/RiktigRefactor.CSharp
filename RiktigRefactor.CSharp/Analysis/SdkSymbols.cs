@@ -62,7 +62,7 @@ public class SdkSymbols
 
     static SdkSymbols Read(Project project)
     {
-        var elements = BuildFiles.Elements(project.FilePath);
+        var elements = BuildFiles.Elements(project);
         var definitions = Named(elements, DefineConstants).Select(element => element.Value).ToList();
         var targetFrameworks = project.Solution.Projects.Where(other => other.Id == project.Id || (project.FilePath is not null && other.FilePath == project.FilePath));
         return new SdkSymbols(

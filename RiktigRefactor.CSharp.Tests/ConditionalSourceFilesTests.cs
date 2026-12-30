@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Text;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.ChainExclusiveIfs;
@@ -212,6 +213,150 @@ public class ConditionalSourceFilesTests : IDisposable
         Assert.Null(FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>"));
     }
 
+    [Theory]
+    [InlineData("<Project><ItemGroup></Project>")]
+    [InlineData("<Project><PropertyGroup><Separator>&#x1;</Separator></PropertyGroup></Project>")]
+    public void RefusesWhenABuildFileIsNotValidXml(string content)
+    {
+        WriteNextToProject("Files.props", content);
+
+        Assert.Contains("Files.props", FindProblemInProject("""<Import Project="Files.props" Condition="'$(Configuration)' == 'Release'" />""")?.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RefusesWhenAnImportedFileImportsAFileThatCannotBeFound()
+    {
+        WriteNextToProject("Files.props", """<Project><Import Project="$(BuildDirectory)common.targets" /></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject("""<Import Project="Files.props" />""")?.Code);
+    }
+
+    [Fact]
+    public void RefusesWhenABuildFileCannotBeRead()
+    {
+        WriteNextToProject("App.csproj.user", "<Project />");
+        using var locked = new FileStream(Path.Combine(this._directory, "App", "App.csproj.user"), FileMode.Open, FileAccess.Read, FileShare.None);
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    // MSBuild ignores the encoding that the file names, and replaces what is not valid in UTF-8.
+    [Theory]
+    [InlineData("<Project><!-- caf\u00e9 -->")]
+    [InlineData("<?xml version=\"1.0\" encoding=\"windows-1252\"?><Project><!-- caf\u00e9 -->")]
+    public void ReadsABuildFileInAnotherEncoding(string start)
+    {
+        Assert.Null(FindProblemWith("<PropertyGroup><Optimize>true</Optimize></PropertyGroup>"));
+        Assert.Equal("conditional-source-file", FindProblemWith("<ItemGroup><Compile Include=\"../$(Configuration).cs\" /></ItemGroup>")?.Code);
+
+        RefusalReason? FindProblemWith(string content)
+        {
+            File.WriteAllText(Path.Combine(this._directory, "Directory.Build.props"), $"{start}{content}</Project>", Encoding.Latin1);
+            return FindProblemInProject(string.Empty);
+        }
+    }
+
+    // MSBuild imports `obj/<project file>.*.props` and `.targets`, which NuGet and other tools write, or a person.
+    [Theory]
+    [InlineData("App.csproj.mine.props")]
+    [InlineData("App.csproj.mine.targets")]
+    public void RefusesWhenAFileInTheObjDirectoryHasTheCondition(string fileName)
+    {
+        WriteNextToProject(Path.Combine("obj", fileName), """<Project><ItemGroup><Compile Remove="Debug.cs" Condition="'$(Configuration)' != 'Debug'" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject(string.Empty)?.Code);
+    }
+
+    [Theory]
+    [InlineData("App.csproj.nuget.g.props", """<Import Project="/fallback/humanizer.core/build/Humanizer.Core.props" /><Import Project="$(OtherRoot)more.props" />""")]
+    [InlineData("App.csproj.nuget.g.targets", """<Import Project="$(OtherRoot)more.targets" />""")]
+    [InlineData("App.csproj.EntityFrameworkCore.targets", """<Target Name="GetEFProjectMetadata"><ItemGroup><EFProjectMetadata Include="AssemblyName: $(AssemblyName)" /></ItemGroup><WriteLinesToFile File="$(EFProjectMetadataFile)" Lines="@(EFProjectMetadata)" /></Target>""")]
+    [InlineData("Other.csproj.mine.props", """<ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup>""")]
+    public void AcceptsWhatToolsWriteInTheObjDirectory(string fileName, string content)
+    {
+        WriteNextToProject(Path.Combine("obj", fileName), $"<Project>{content}</Project>");
+
+        Assert.Null(FindProblemInProject(string.Empty));
+    }
+
+    [Theory]
+    [InlineData("""<ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup>""", true)]
+    [InlineData("<ItemGroup />", false)]
+    public void FindsTheObjDirectoryInAnotherPlaceThroughTheGeneratedSources(string content, bool isRefused)
+    {
+        var solution = CreateSolution("<PropertyGroup><UseArtifactsOutput>true</UseArtifactsOutput></PropertyGroup>", "class Program;", Path.Combine(this._directory, "artifacts", "obj", "App", "debug", "App.AssemblyInfo.cs"));
+        WriteNextToProject("../artifacts/obj/App/project.assets.json", "{}");
+        WriteNextToProject("../artifacts/obj/App/App.csproj.mine.props", $"<Project>{content}</Project>");
+
+        Assert.Equal(isRefused, ConditionalSourceFiles.FindProblem(solution) is not null);
+    }
+
+    [Fact]
+    public void RefusesWhenTheObjDirectoryIsInAPlaceThatCannotBeFound()
+        => Assert.Equal("conditional-source-file", FindProblemInProject("<PropertyGroup><BaseIntermediateOutputPath>$(Elsewhere)</BaseIntermediateOutputPath></PropertyGroup>")?.Code);
+
+    [Fact]
+    public void AcceptsAPropertyThatLeavesTheObjDirectoryWhereItIs()
+    {
+        WriteNextToProject("obj/project.assets.json", "{}");
+
+        Assert.Null(FindProblemInProject("<PropertyGroup><BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/obj/</BaseIntermediateOutputPath></PropertyGroup>"));
+    }
+
+    // The SDK imports the profile in every build, not only when it publishes.
+    [Theory]
+    [InlineData("<PublishProfile>Folder</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<publishProfile>Folder.pubxml</publishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("""<PublishProfile>Properties\PublishProfiles\Folder.pubxml</PublishProfile>""", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfileName>To.Folder</PublishProfileName>", "Properties/PublishProfiles/To.Folder.pubxml")]
+    [InlineData("<PublishProfile>Folder</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml.user")]
+    [InlineData("<PublishProfileFullPath>$(MSBuildProjectDirectory)/Folder.pubxml</PublishProfileFullPath>", "Folder.pubxml.user")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><AppDesignerFolder>Mine</AppDesignerFolder>", "Mine/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfile>$(Profile)</PublishProfile>", "Properties/PublishProfiles/Folder.pubxml")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><_PublishProfileRootFolder>$(MSBuildProjectDirectory)/Mine/</_PublishProfileRootFolder>", "Mine/Folder.pubxml")]
+    public void RefusesWhenAPublishProfileMayHaveTheCondition(string properties, string profile)
+    {
+        WriteNextToProject(profile, """<Project><ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup></Project>""");
+
+        Assert.Equal("conditional-source-file", FindProblemInProject($"<PropertyGroup>{properties}</PropertyGroup>")?.Code);
+    }
+
+    [Theory]
+    [InlineData("<PublishProfile>Folder</PublishProfile>")]
+    [InlineData("<PublishProfile>DefaultContainer</PublishProfile>")]
+    [InlineData("<PublishProfile />")]
+    [InlineData("<PublishProfile>Folder</PublishProfile><AppDesignerFolder>Properties</AppDesignerFolder>")]
+    public void AcceptsAnOrdinaryPublishProfile(string properties)
+    {
+        WriteNextToProject("Properties/PublishProfiles/Folder.pubxml", "<Project><PropertyGroup><Configuration>Release</Configuration><PublishDir>bin/publish/</PublishDir></PropertyGroup></Project>");
+        WriteNextToProject("Properties/PublishProfiles/Other.pubxml", """<Project><ItemGroup><Compile Include="../$(Configuration).cs" /></ItemGroup></Project>""");
+
+        Assert.Null(FindProblemInProject($"<PropertyGroup>{properties}</PropertyGroup>"));
+    }
+
+    // The SDK imports files from these directories, or with these names.
+    [Theory]
+    [InlineData("MSBuildUserExtensionsPath", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("msbuildUserExtensionsPath", "../extensions")]
+    [InlineData("MSBuildExtensionsPath", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("MSBuildExtensionsPath32", "$(MSBuildProjectDirectory)/extensions")]
+    [InlineData("RoslynTargetsPath", "$(MSBuildProjectDirectory)/roslyn")]
+    [InlineData("_DirectoryBuildPropsFile", "Other.props")]
+    [InlineData("_DirectoryBuildTargetsBasePath", "$(MSBuildProjectDirectory)/build")]
+    [InlineData("_DirectoryPackagesPropsFile", "Other.props")]
+    [InlineData("_PublishTargetsDir", "$(MSBuildProjectDirectory)/publish/")]
+    public void RefusesWhenAPropertyGivesTheFilesThatTheSdkImportsAnotherPlace(string property, string value)
+        => Assert.Equal("conditional-source-file", FindProblemInProject($"<PropertyGroup><{property}>{value}</{property}></PropertyGroup>")?.Code);
+
+    [Theory]
+    [InlineData("<RoslynTargetsPath />")]
+    [InlineData("""<RoslynTargetsPath>$(MSBuildToolsPath)\Roslyn</RoslynTargetsPath>""")]
+    [InlineData("""<RoslynTargetsPath>$(PkgMicrosoft_Net_Compilers_Toolset)\tasks\netcore</RoslynTargetsPath>""")]
+    [InlineData("""<VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>""")]
+    [InlineData("""<VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>""")]
+    public void AcceptsAPropertyThatNamesAPlaceOfTheSdkOrOfAPackage(string property)
+        => Assert.Null(FindProblemInProject($"<PropertyGroup>{property}</PropertyGroup>"));
+
     [Fact]
     public async Task EveryProvenRefactoringRefuses()
     {
@@ -256,13 +401,18 @@ public class ConditionalSourceFilesTests : IDisposable
     RefusalReason? FindProblemInProject(string content) => ConditionalSourceFiles.FindProblem(CreateSolution(content, "class Program;"));
 
     void WriteNextToProject(string fileName, string content)
-        => File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(this._directory, "App")).FullName, fileName), content);
+    {
+        var path = Path.Combine(this._directory, "App", fileName);
+        Directory.CreateDirectory(Path.Combine(this._directory, "App"));
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content);
+    }
 
-    Solution CreateSolution(string projectContent, string code)
+    Solution CreateSolution(string projectContent, string code, string fileName = "Program.cs")
     {
         var projectPath = Path.Combine(Directory.CreateDirectory(Path.Combine(this._directory, "App")).FullName, "App.csproj");
         File.WriteAllText(projectPath, $"""<Project Sdk="Microsoft.NET.Sdk">{projectContent}</Project>""");
-        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { ["Program.cs"] = code });
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string> { [fileName] = code });
         return solution.WithProjectFilePath(solution.ProjectIds[0], projectPath);
     }
 }

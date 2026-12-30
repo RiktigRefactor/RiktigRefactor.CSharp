@@ -52,7 +52,7 @@ public static class ConditionalSourceFiles
     {
         foreach (var projects in solution.Projects.Where(project => project.FilePath is not null).GroupBy(project => project.FilePath!, StringComparer.OrdinalIgnoreCase))
         {
-            var elements = BuildFiles.Elements(projects.Key);
+            var elements = BuildFiles.Elements(projects.First());
             if (FindProblemIn(projects, elements) is { } problem)
             {
                 yield return ([.. projects], elements, problem);
