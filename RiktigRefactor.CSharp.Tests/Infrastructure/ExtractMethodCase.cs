@@ -54,7 +54,7 @@ public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracte
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
         Assert.Equal(CallerInfoWarnings ?? [], CaseRunner.CallerInfoWarnings(result));
         var outputFiles = await TestWorkspace.ReadFilesAsync(result.NewSolution!);
-        ExtractIifeCase.AssertExpectedOutput(name, outputFiles, testCase, inputFiles, result);
+        CaseRunner.AssertExpectedOutput(name, outputFiles, testCase, inputFiles, result);
 
         await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
     }

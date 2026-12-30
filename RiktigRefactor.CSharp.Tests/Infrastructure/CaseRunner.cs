@@ -117,4 +117,22 @@ public static class CaseRunner
     }
 
     internal static string TestsDirectory([CallerFilePath] string thisFile = "") => Path.GetDirectoryName(thisFile)!;
+
+    internal static void AssertExpectedOutput(string name, Dictionary<string, string> outputFiles, TestCase testCase, IReadOnlyDictionary<string, string> inputFiles, RefactoringResult result)
+    {
+        CaseFiles.WriteExpectedIfRequested(name, outputFiles);
+
+        var expectedFiles = testCase.ExpectedFiles ?? throw new InvalidOperationException($"{name}: expected directory is missing.");
+        Assert.Equal(expectedFiles.Keys.Order(StringComparer.Ordinal), outputFiles.Keys.Order(StringComparer.Ordinal));
+        foreach (var (file, expectedText) in expectedFiles)
+        {
+            Assert.Equal(expectedText, outputFiles[file]);
+        }
+
+        Assert.Null(ProgramRunner.Run(outputFiles).Failure);
+        foreach (var (file, text) in outputFiles)
+        {
+            Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
+        }
+    }
 }

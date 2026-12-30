@@ -51,27 +51,9 @@ public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, 
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
         Assert.Equal(CallerInfoWarnings ?? [], CaseRunner.CallerInfoWarnings(result));
         var outputFiles = await TestWorkspace.ReadFilesAsync(result.NewSolution!);
-        AssertExpectedOutput(name, outputFiles, testCase, inputFiles, result);
+        CaseRunner.AssertExpectedOutput(name, outputFiles, testCase, inputFiles, result);
 
         await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
-    }
-
-    internal static void AssertExpectedOutput(string name, Dictionary<string, string> outputFiles, TestCase testCase, IReadOnlyDictionary<string, string> inputFiles, RefactoringResult result)
-    {
-        CaseFiles.WriteExpectedIfRequested(name, outputFiles);
-
-        var expectedFiles = testCase.ExpectedFiles ?? throw new InvalidOperationException($"{name}: expected directory is missing.");
-        Assert.Equal(expectedFiles.Keys.Order(StringComparer.Ordinal), outputFiles.Keys.Order(StringComparer.Ordinal));
-        foreach (var (file, expectedText) in expectedFiles)
-        {
-            Assert.Equal(expectedText, outputFiles[file]);
-        }
-
-        Assert.Null(ProgramRunner.Run(outputFiles).Failure);
-        foreach (var (file, text) in outputFiles)
-        {
-            Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
-        }
     }
 
     async Task AssertNaiveFailsIfRequiredAsync(Solution solution, DocumentId documentId, TextSpan span)
