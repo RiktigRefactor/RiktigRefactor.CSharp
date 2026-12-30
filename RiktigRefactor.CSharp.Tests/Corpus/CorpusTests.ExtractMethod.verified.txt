@@ -1281,7 +1281,7 @@ hazards-2026-12-26-overl a: accepted
 hazards-2026-12-26-overl b: refused, type-not-nameable
 hazards-2026-12-26-overl c: accepted
 hazards-2026-12-26-overl d: accepted
-hazards-2026-12-26-overl e: refused, selection-is-variable
+hazards-2026-12-26-overl e: accepted
 hazards-2026-12-26-overl f: accepted
 hazards-2026-12-26-overl g: accepted
 hazards-2026-12-26-overl h: accepted
@@ -1942,7 +1942,7 @@ method-2026-12-22b-gen-collections g201: accepted
 method-2026-12-22b-gen-collections g202: accepted
 method-2026-12-22b-gen-collections g203: refused, selection-is-variable
 method-2026-12-22b-gen-collections g204: accepted
-method-2026-12-22b-gen-collections g205: refused, selection-is-variable
+method-2026-12-22b-gen-collections g205: accepted
 method-2026-12-22b-gen-collections g206: refused, selection-is-variable
 method-2026-12-22b-gen-collections g207: accepted
 method-2026-12-22b-gen-collections g208: accepted
@@ -1979,7 +1979,7 @@ method-2026-12-22b-gen-collections g235: accepted
 method-2026-12-22b-gen-collections g236: refused, invalid-selection
 method-2026-12-22b-gen-collections g237: refused, would-introduce-errors
 method-2026-12-22b-gen-collections g238: refused, selection-is-variable
-method-2026-12-22b-gen-collections g239: refused, selection-is-variable
+method-2026-12-22b-gen-collections g239: accepted
 method-2026-12-22b-gen-collections g23: refused, selection-is-variable
 method-2026-12-22b-gen-collections g240: refused, selection-is-variable
 method-2026-12-22b-gen-collections g241: accepted
@@ -2087,7 +2087,7 @@ method-2026-12-22b-gen-collections g332: refused, selection-is-variable
 method-2026-12-22b-gen-collections g333: refused, selection-is-variable
 method-2026-12-22b-gen-collections g334: accepted
 method-2026-12-22b-gen-collections g335: accepted
-method-2026-12-22b-gen-collections g336: refused, selection-is-variable
+method-2026-12-22b-gen-collections g336: refused, type-not-nameable
 method-2026-12-22b-gen-collections g337: refused, type-not-nameable
 method-2026-12-22b-gen-collections g338: refused, invalid-selection
 method-2026-12-22b-gen-collections g339: refused, selection-is-variable
@@ -3582,7 +3582,7 @@ method-2026-12-22b-gen-generics g38: accepted
 method-2026-12-22b-gen-generics g390: accepted
 method-2026-12-22b-gen-generics g391: refused, selection-is-variable
 method-2026-12-22b-gen-generics g392: refused, selection-is-variable
-method-2026-12-22b-gen-generics g39: refused, selection-is-variable
+method-2026-12-22b-gen-generics g39: accepted
 method-2026-12-22b-gen-generics g3: refused, unsupported-place
 method-2026-12-22b-gen-generics g40: refused, selection-is-variable
 method-2026-12-22b-gen-generics g41: accepted
@@ -5125,10 +5125,10 @@ method-2026-12-22b-gen-strings g22: refused, invalid-selection
 method-2026-12-22b-gen-strings g230: accepted
 method-2026-12-22b-gen-strings g231: refused, invalid-selection
 method-2026-12-22b-gen-strings g232: refused, selection-is-variable
-method-2026-12-22b-gen-strings g233: refused, selection-is-variable
+method-2026-12-22b-gen-strings g233: accepted
 method-2026-12-22b-gen-strings g234: refused, selection-is-variable
 method-2026-12-22b-gen-strings g235: accepted
-method-2026-12-22b-gen-strings g236: refused, selection-is-variable
+method-2026-12-22b-gen-strings g236: accepted
 method-2026-12-22b-gen-strings g237: refused, selection-is-variable
 method-2026-12-22b-gen-strings g238: refused, target-typed-expression
 method-2026-12-22b-gen-strings g239: accepted
@@ -5663,7 +5663,7 @@ method-2026-12-22b-gen-structs g418: refused, selection-is-variable
 method-2026-12-22b-gen-structs g419: refused, selection-is-variable
 method-2026-12-22b-gen-structs g41: accepted
 method-2026-12-22b-gen-structs g420: accepted
-method-2026-12-22b-gen-structs g421: refused, selection-is-variable
+method-2026-12-22b-gen-structs g421: accepted
 method-2026-12-22b-gen-structs g422: refused, selection-is-variable
 method-2026-12-22b-gen-structs g423: refused, selection-is-variable
 method-2026-12-22b-gen-structs g424: refused, selection-is-variable

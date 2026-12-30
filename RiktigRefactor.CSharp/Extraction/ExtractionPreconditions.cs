@@ -799,13 +799,27 @@ public static class ExtractionPreconditions
 
     static bool IsVariable(IOperation? operation) => operation switch
     {
-        ILocalReferenceOperation or IParameterReferenceOperation or IFieldReferenceOperation or IArrayElementReferenceOperation => true,
-        IInstanceReferenceOperation or IEventReferenceOperation or IInlineArrayAccessOperation or IImplicitIndexerReferenceOperation => true,
-        IPropertyReferenceOperation property => property.Property.ReturnsByRef || property.Property.ReturnsByRefReadonly,
-        IInvocationOperation invocation => invocation.TargetMethod.ReturnsByRef || invocation.TargetMethod.ReturnsByRefReadonly,
+        IArrayElementReferenceOperation element => !IsNewArrayOfRange(element),
+        ILocalReferenceOperation or IParameterReferenceOperation or IFieldReferenceOperation => true,
+        IInstanceReferenceOperation or IEventReferenceOperation or IInlineArrayAccessOperation => true,
+        IImplicitIndexerReferenceOperation indexing => ReturnsReference(indexing.IndexerSymbol),
+        IPropertyReferenceOperation property => ReturnsReference(property.Property),
+        IInvocationOperation invocation => ReturnsReference(invocation.TargetMethod),
         IConditionalOperation conditional => conditional.IsRef,
         IDeclarationExpressionOperation or IDiscardOperation => true,
         _ => false,
+    };
+
+    /// <summary>A range of an array is copied to a new array; any other index gives the element itself.</summary>
+    static bool IsNewArrayOfRange(IArrayElementReferenceOperation element)
+        => element.Indices is [{ Type: { } index }] && index.ToDisplayString() == "System.Range";
+
+    /// <param name="member">What gives the value: a method such as <c>Substring</c> or <c>Slice</c>, or an indexer.</param>
+    static bool ReturnsReference(ISymbol member) => member switch
+    {
+        IMethodSymbol method => method.ReturnsByRef || method.ReturnsByRefReadonly,
+        IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly,
+        _ => true,
     };
 
     static bool IsWrittenTo(ExpressionSyntax expression) => expression.Parent switch
