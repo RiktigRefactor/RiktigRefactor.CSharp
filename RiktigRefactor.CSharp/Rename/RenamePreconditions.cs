@@ -266,7 +266,7 @@ public static class RenamePreconditions
 
     static IEnumerable<ISymbol> RelatedMembers(ISymbol symbol)
     {
-        for (var overridden = OverriddenOf(symbol); overridden is not null; overridden = OverriddenOf(overridden))
+        for (var overridden = MethodTargets.OverriddenBy(symbol); overridden is not null; overridden = MethodTargets.OverriddenBy(overridden))
         {
             yield return overridden;
         }
@@ -287,14 +287,6 @@ public static class RenamePreconditions
             }
         }
     }
-
-    static ISymbol? OverriddenOf(ISymbol symbol) => symbol switch
-    {
-        IMethodSymbol method => method.OverriddenMethod,
-        IPropertySymbol property => property.OverriddenProperty,
-        IEventSymbol @event => @event.OverriddenEvent,
-        _ => null,
-    };
 
     static IEnumerable<ISymbol> ExplicitImplementationsOf(ISymbol symbol) => symbol switch
     {
