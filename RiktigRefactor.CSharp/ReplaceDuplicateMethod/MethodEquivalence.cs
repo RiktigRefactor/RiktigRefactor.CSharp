@@ -206,13 +206,19 @@ public class MethodEquivalence
 
     static bool IsInvokedName(SimpleNameSyntax name)
     {
+        ExpressionSyntax invoked = InvokedExpressionOf(name);
+        return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked;
+    }
+
+    private static ExpressionSyntax InvokedExpressionOf(SimpleNameSyntax name)
+    {
         ExpressionSyntax invoked = name.Parent switch
         {
             MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess,
             MemberBindingExpressionSyntax binding => binding,
             _ => name,
         };
-        return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked;
+        return invoked;
     }
 
     List<ISymbol> SymbolsOf(SemanticModel model, SyntaxToken token)
