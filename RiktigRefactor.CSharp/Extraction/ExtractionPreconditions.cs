@@ -509,8 +509,7 @@ public static class ExtractionPreconditions
 
             if (UnnameableTypePart(ExtractionPlan.TypeOf(variable)) is { } unnameable)
             {
-                var code = CodeForUnnameable(unnameable);
-                return Refuse(code, $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a {form.Noun}.", at, null);
+                return Refuse(CodeForUnnameable(unnameable), $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a {form.Noun}.", at, null);
             }
         }
 
