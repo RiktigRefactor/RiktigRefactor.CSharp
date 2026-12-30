@@ -142,7 +142,7 @@ public static class RefactoringCommand
             => prepared.Marked is { } marked ? await marked.ForFilesWithMarkersAsync(found, cancellationToken).ConfigureAwait(false) : found;
     }
 
-    private static string RelativeTo(string workspaceRoot, Document document) => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
+    internal static string RelativeTo(string workspaceRoot, Document document) => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
 
     /// <summary>The result as JSON, with paths relative to the workspace's directory.</summary>
     public static string ToJson(RefactoringResult result) => JsonSerializer.Serialize(result, JsonOptions);

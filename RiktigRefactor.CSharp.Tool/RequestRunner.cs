@@ -107,7 +107,7 @@ public static class RequestRunner
                 }
 
                 resolved.Add(otherLocation!);
-                written.Add(other.File is null ? other : other with { File = RelativeTo(workspaceRoot, otherDocument) });
+                written.Add(other.File is null ? other : other with { File = RefactoringCommand.RelativeTo(workspaceRoot, otherDocument) });
             }
 
             further[option.Name] = resolved;
@@ -117,7 +117,4 @@ public static class RequestRunner
         var resolvedRequest = new ResolvedRequest(request.Workspace, location!, request.Options, further);
         return new Prepared(document, definition.Prepare(resolvedRequest), null) { Resolved = resolvedRequest, TrailerOptions = trailerOptions, Marked = marked };
     }
-
-    static string RelativeTo(string workspaceRoot, Document document)
-        => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
 }
