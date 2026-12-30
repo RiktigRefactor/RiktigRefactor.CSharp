@@ -56,7 +56,7 @@ public record ExtractIifeCase(string CaseDirectory, string? RefusalCode = null, 
         await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
     }
 
-    private static void AssertExpectedOutput(string name, Dictionary<string, string> outputFiles, TestCase testCase, IReadOnlyDictionary<string, string> inputFiles, RefactoringResult result)
+    internal static void AssertExpectedOutput(string name, Dictionary<string, string> outputFiles, TestCase testCase, IReadOnlyDictionary<string, string> inputFiles, RefactoringResult result)
     {
         CaseFiles.WriteExpectedIfRequested(name, outputFiles);
 
