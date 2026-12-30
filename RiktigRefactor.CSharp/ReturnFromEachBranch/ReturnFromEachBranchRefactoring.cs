@@ -98,8 +98,6 @@ public static class ReturnFromEachBranchRefactoring
         return $"{string.Join(' ', branches)} then {(statement.Parent as BlockSyntax)?.Statements.SkipWhile(other => other != statement).ElementAtOrDefault(1)?.SpanStart}";
     }
 
-    static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
-
     static Shape? FindShape(SyntaxNode root, int position)
     {
         var token = root.FindToken(position);
@@ -181,7 +179,7 @@ public static class ReturnFromEachBranchRefactoring
         }
 
         var value = assignment.Right;
-        if (HasDirective(target.GetTrailingTrivia()) || HasDirective(assignment.OperatorToken.LeadingTrivia) || HasDirective(assignment.OperatorToken.TrailingTrivia) || HasDirective(value.GetLeadingTrivia()))
+        if (Directives.HasDirective(target.GetTrailingTrivia()) || Directives.HasDirective(assignment.OperatorToken.LeadingTrivia) || Directives.HasDirective(assignment.OperatorToken.TrailingTrivia) || Directives.HasDirective(value.GetLeadingTrivia()))
         {
             return null;
         }
