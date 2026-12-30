@@ -8,7 +8,7 @@ public class ReportIssueCommandTests
     [Fact]
     public async Task TheDraftAsksForWhatAReportNeeds()
     {
-        var draft = ReportIssueCommand.Draft("0.1.1", "Windows 10.0.26300", ".NET 10.0.1");
+        var draft = ReportIssueCommand.Draft("0.1.1", "Windows 10.0.26300", ".NET 11.0.1");
 
         await Verify(draft);
     }

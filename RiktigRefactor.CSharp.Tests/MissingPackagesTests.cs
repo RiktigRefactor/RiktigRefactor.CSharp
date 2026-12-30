@@ -144,7 +144,7 @@ public class MissingPackagesTests : IDisposable
     void WriteAssets(string directory, string package)
     {
         Directory.CreateDirectory(Path.Combine(this._directory, directory));
-        var assets = "{ \"project\": { \"frameworks\": { \"net10.0\": { \"dependencies\": { \"PACKAGE\": { \"target\": \"Package\" } } } } } }";
+        var assets = "{ \"project\": { \"frameworks\": { \"net11.0\": { \"dependencies\": { \"PACKAGE\": { \"target\": \"Package\" } } } } } }";
         File.WriteAllText(Path.Combine(this._directory, directory, "project.assets.json"), assets.Replace("PACKAGE", package, StringComparison.Ordinal));
     }
 }

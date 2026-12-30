@@ -16,7 +16,7 @@ public class SdkSymbols
 
     static readonly Regex FrameworkSymbol = new(@"^(NETFRAMEWORK|NET(\d+(_\d+)*(_OR_GREATER)?)?|(NETCOREAPP|NETSTANDARD)(\d+(_\d+)*(_OR_GREATER)?)?)$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-    /// <summary>The platforms are those that a target framework can name, as <c>net10.0-ios</c>: each <c>SdkSupportedTargetPlatformIdentifier</c>, and `browser` and `wasi`, which the WebAssembly workloads support.</summary>
+    /// <summary>The platforms are those that a target framework can name, as <c>net11.0-ios</c>: each <c>SdkSupportedTargetPlatformIdentifier</c>, and `browser` and `wasi`, which the WebAssembly workloads support.</summary>
     static readonly Regex PlatformSymbol = new(@"^(?<platform>WINDOWS|ANDROID|IOS|MACCATALYST|MACOS|TVOS|BROWSER|WASI)(\d+(_\d+)*(_OR_GREATER)?)?$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     /// <summary>A property or an item other than the constants defined so far.</summary>

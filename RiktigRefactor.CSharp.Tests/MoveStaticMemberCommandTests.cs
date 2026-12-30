@@ -11,7 +11,7 @@ public class MoveStaticMemberCommandTests : IDisposable
         <Project Sdk="Microsoft.NET.Sdk">
           <PropertyGroup>
             <OutputType>Exe</OutputType>
-            <TargetFramework>net10.0</TargetFramework>
+            <TargetFramework>net11.0</TargetFramework>
           </PropertyGroup>
         </Project>
         """;
