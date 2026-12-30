@@ -2,8 +2,12 @@
 
 ## Remaining work
 
+- Rename refuses every name in the solution (`binding-would-change`) when a program with top-level statements names its own `Program`, as in `typeof(Program)`, without declaring a `partial class Program`.
+  `BindingVerifier` looks for a token `Program` where that class is declared, but it has the location of the top-level statements.
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
+- `mise run corpus` fails at random on `attack-csharp-57-pass-context` (seen in Extract Method and Extract Non-capturing Lambda / IIFE): its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
+  It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in the same two refactorings, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
 - C# lacks these things that Python has, the most useful for the effort first; the issues have the details and counts:
   1. [Simplify Constant Condition on partly constant conditions](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/75)
   1. [Collapse Else-If](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/76)
