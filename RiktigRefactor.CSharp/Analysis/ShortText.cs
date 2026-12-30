@@ -21,10 +21,8 @@ public static class ShortText
     internal static string CutKeepingLineBreaks(SyntaxNode node)
     {
         var text = node.ToString().Trim();
-        return CutAtSixty(text);
+        return Truncate(text);
     }
-
-    private static string CutAtSixty(string text) => text.Length <= 60 ? text : text[..60] + "...";
 
     internal static string Truncate(string text) => text.Length <= 60 ? text : text[..60] + "...";
 }
