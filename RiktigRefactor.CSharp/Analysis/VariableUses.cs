@@ -278,4 +278,8 @@ public class VariableUses
         IParameterReferenceOperation parameter => parameter.Parameter,
         _ => null,
     };
+
+    /// <summary>`nameof` makes a string of the name, and uses nothing that has it.</summary>
+    internal static bool IsOnlyNamed(SyntaxNode node)
+        => node.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax).Any(ancestor => ancestor is InvocationExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.ValueText: "nameof" } });
 }
