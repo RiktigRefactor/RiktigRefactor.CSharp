@@ -158,7 +158,7 @@ public static class IntroduceGuardClauseRefactoring
     static TextSpan? BodyLines(SourceText text, IfStatementSyntax ifStatement)
     {
         var tokensBetween = ifStatement.DescendantTokens().Where(token => token.SpanStart < ifStatement.Statement.SpanStart).ToList();
-        if (tokensBetween.Any(token => HasDirective(token.LeadingTrivia) || HasDirective(token.TrailingTrivia)) || ifStatement.Statement is not BlockSyntax body || body.Statements.Count == 0)
+        if (tokensBetween.Any(token => Directives.HasDirective(token.LeadingTrivia) || Directives.HasDirective(token.TrailingTrivia)) || ifStatement.Statement is not BlockSyntax body || body.Statements.Count == 0)
         {
             return null;
         }
@@ -168,7 +168,7 @@ public static class IntroduceGuardClauseRefactoring
         var ifLine = text.Lines.GetLineFromPosition(ifStatement.SpanStart);
         var braceAloneOnOpenLine = text.ToString(TextSpan.FromBounds(openLine.Start, body.OpenBraceToken.SpanStart)).Trim().Length == 0 && body.OpenBraceToken.GetNextToken().SpanStart > openLine.End && body.OpenBraceToken.TrailingTrivia.All(trivia => trivia.Span.End <= openLine.EndIncludingLineBreak);
         var braceAloneOnCloseLine = text.ToString(TextSpan.FromBounds(closeLine.Start, body.CloseBraceToken.SpanStart)).Trim().Length == 0;
-        if (!braceAloneOnOpenLine || !braceAloneOnCloseLine || openLine.LineNumber == ifLine.LineNumber || HasDirective(body.OpenBraceToken.LeadingTrivia) || HasDirective(body.CloseBraceToken.TrailingTrivia))
+        if (!braceAloneOnOpenLine || !braceAloneOnCloseLine || openLine.LineNumber == ifLine.LineNumber || Directives.HasDirective(body.OpenBraceToken.LeadingTrivia) || Directives.HasDirective(body.CloseBraceToken.TrailingTrivia))
         {
             return null;
         }
@@ -177,8 +177,6 @@ public static class IntroduceGuardClauseRefactoring
         var last = text.Lines[closeLine.LineNumber - 1];
         return last.LineNumber < first.LineNumber ? null : TextSpan.FromBounds(first.Start, last.End);
     }
-
-    static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 
     /// <summary>Copies each line of the body without one level of indentation, except lines that start inside a multi-line token or comment, whose text is not ours to change.</summary>
     static IEnumerable<SourcePiece> Dedented(DocumentId documentId, SourceText text, SyntaxNode root, TextSpan region, string ifIndentation)
