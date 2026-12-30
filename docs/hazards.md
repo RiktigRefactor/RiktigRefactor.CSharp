@@ -733,7 +733,7 @@ The [checks after the change](https://github.com/RiktigRefactor/riktigrefactor.s
   Cases: `refuse/other-configuration`.
 - Replace Condition with Known Value: **Refused** when code that a configuration leaves out mentions the variable, and by `OtherConfigurations` when the statements are other ones in some configuration.
   Cases: `refuse/other-configuration`, `refuse/else-of-another-configuration`, `refuse/directive-in-the-selection`.
-- Change Comment: **Refused** when every loaded project leaves the comment out, and by `ConditionalRegions` when the old or the new comment has a line that a configuration without the code around it reads as a directive, or when a comment or string of the file goes on past a line that a configuration can read as a directive.
+- Change Comment: **Refused** when every loaded project leaves the comment out, and by `CommentsInEveryConfiguration` when the old or the new comment has a line that a configuration without the code around it reads as a directive, or when a comment or string of the file goes on past a line that a configuration can read as a directive.
   All else reads the same in every configuration, since the code between two directives is either read as it is here or not at all.
   Where several projects compile the file, the code is compared in each.
   In a project that may compile files that are not loaded, `UnloadedCode` refuses what could read the text of the file there: a call that receives an expression with the comment as text, a source generator, an interceptor, or options of the compiler that are not loaded; [the page](change-comment.md#files-that-are-not-loaded) says why nothing else can.
