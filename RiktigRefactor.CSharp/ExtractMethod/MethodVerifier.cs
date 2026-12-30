@@ -25,7 +25,7 @@ public static class MethodVerifier
         var call = ExtractedOperationVerifier.FindFunction(newRoot, text)?.Call;
         if (declaration is null || call is null || newModel.GetDeclaredSymbol(declaration, cancellationToken) is not IMethodSymbol method)
         {
-            return Failed("The new method could not be found after the change.");
+            return RefactoringResult.InternalFailure("The new method could not be found after the change.");
         }
 
         var problem = FindDeclarationProblem(plan, home, method)
@@ -33,7 +33,7 @@ public static class MethodVerifier
             ?? await FindOtherReferenceAsync(newDocument.Project.Solution, method, call, cancellationToken).ConfigureAwait(false);
         if (problem is not null)
         {
-            return Failed(problem);
+            return RefactoringResult.InternalFailure(problem);
         }
 
         (DocumentId Document, int Start)? Map(DocumentId document, int start) => (document, document == oldDocument.Id ? text.MapOffset(start) : start);
@@ -101,6 +101,4 @@ public static class MethodVerifier
         var isOnlyTheCall = locations is [{ IsImplicit: false } only] && only.Location.SourceTree == call.SyntaxTree && call.Expression.Span.Contains(only.Location.SourceSpan);
         return isOnlyTheCall ? null : "Something other than the new call would refer to the new method.";
     }
-
-    static RefusalReason Failed(string message) => new(RefusalCodes.InternalVerificationFailed, message, null, "Please report this as a bug.");
 }
