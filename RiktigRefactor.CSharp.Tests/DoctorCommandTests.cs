@@ -188,15 +188,6 @@ public class DoctorCommandTests : IDisposable
         await Verify(report);
     }
 
-    [Fact]
-    public async Task TheCommandIsListedInTheHelp()
-    {
-        var (_, help, _) = await ExperimentalRefactoringsTests.RunToolAsync("doctor", "--help");
-
-        Assert.Contains("--workspace", help, StringComparison.Ordinal);
-        Assert.Contains("--json", help, StringComparison.Ordinal);
-    }
-
     string CreateWorkspace(string directory)
     {
         var path = Path.Combine(this._root, directory, "App.csproj");

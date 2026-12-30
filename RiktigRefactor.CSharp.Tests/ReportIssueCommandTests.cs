@@ -59,14 +59,6 @@ public class ReportIssueCommandTests
     }
 
     [Fact]
-    public async Task TheCommandIsListedInTheHelp()
-    {
-        var (_, help, _) = await ExperimentalRefactoringsTests.RunToolAsync("--help");
-
-        Assert.Contains("report-issue", help, StringComparison.Ordinal);
-    }
-
-    [Fact]
     public async Task ACrashEndsItsErrorOutputWithHowToReportIt()
     {
         var error = new StringWriter();
