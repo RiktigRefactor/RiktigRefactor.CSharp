@@ -149,4 +149,15 @@ public static class MethodTargets
         IEventSymbol @event => @event.OverriddenEvent,
         _ => null,
     };
+
+    internal static ExpressionSyntax InvokedExpressionOf(SimpleNameSyntax name)
+    {
+        ExpressionSyntax invoked = name.Parent switch
+        {
+            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess,
+            MemberBindingExpressionSyntax binding => binding,
+            _ => name,
+        };
+        return invoked;
+    }
 }
