@@ -472,7 +472,7 @@ hazards-2026-12-26-privateimpl c: accepted
 hazards-2026-12-26-recordmembers a: refused, invalid-identifier
 hazards-2026-12-26-recordmembers b: refused, binding-would-change
 hazards-2026-12-26-recordmembers c: refused, binding-would-change
-hazards-2026-12-26-recordmembers d: refused, binding-would-change
+hazards-2026-12-26-recordmembers d: accepted
 hazards-2026-12-26-recordmembers e: refused, binding-would-change
 hazards-2026-12-26-recordmembers f: refused, binding-would-change
 hazards-2026-12-26-statvirt a: refused, binding-would-change

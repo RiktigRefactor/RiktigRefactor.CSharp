@@ -138,9 +138,9 @@ public class BindingVerifier
         }
 
         var oldId = SymbolIdentity.Describe(this._oldSolution, oldSymbol);
-        if (definition is IParameterSymbol { IsImplicitlyDeclared: true } or INamedTypeSymbol { IsAnonymousType: true, TypeKind: TypeKind.Delegate } || IsNamedByMemberAccess(definition, sourceLocation))
+        if (definition is IParameterSymbol { IsImplicitlyDeclared: true } or INamedTypeSymbol { IsAnonymousType: true, TypeKind: TypeKind.Delegate } || IsNamedByMemberAccess(definition, sourceLocation) || SymbolIdentity.IsSynthesizedAtTypeName(definition))
         {
-            // `value` is declared by no token of that name, but has the location of its accessor or property; the delegate type of a lambda has that of the lambda, and the `Name` of `(person.Name, 1)` that of the expression.
+            // `value` is declared by no token of that name, but has the location of its accessor or property; the delegate type of a lambda has that of the lambda, the `Name` of `(person.Name, 1)` that of the expression, and the `ToString` of a record that of the record's name.
             var implicitMap = await GetChangeMapAsync(oldDocumentId, cancellationToken).ConfigureAwait(false);
             return implicitMap.FindNewStart(sourceLocation.SourceSpan.Start) is { } start
                 ? SymbolIdentity.SourceId(definition, oldDocumentId, start)

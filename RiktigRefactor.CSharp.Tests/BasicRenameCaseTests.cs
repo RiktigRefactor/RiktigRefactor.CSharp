@@ -213,4 +213,28 @@ public class BasicRenameCaseTests
             .RenameTo("Title")
             .ExpectRefusal("would-introduce-errors")
             .RunAsync();
+
+    // The compiler declares the called members at the record's name, where no token has their names.
+    [Fact]
+    [Spec("C# spec §15.16 Record classes")]
+    public Task UnrelatedToCalledRecordMembers()
+        => RenameCase.InDirectory("basic/unrelated-to-called-record-members")
+            .RenameTo("Total")
+            .RunAsync();
+
+    // The called members have the location of the record's name, which changes.
+    [Fact]
+    [Spec("C# spec §15.16 Record classes")]
+    public Task RecordWhoseSynthesizedMembersAreCalled()
+        => RenameCase.InDirectory("basic/record-whose-synthesized-members-are-called")
+            .RenameTo("Parcel")
+            .RunAsync();
+
+    // The compiler declares `Invoke` at the name of the delegate.
+    [Fact]
+    [Spec("C# spec §21.2 Delegate declarations")]
+    public Task DelegateCalledWithInvoke()
+        => RenameCase.InDirectory("basic/delegate-called-with-invoke")
+            .RenameTo("Operation")
+            .RunAsync();
 }

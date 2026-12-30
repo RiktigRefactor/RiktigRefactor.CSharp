@@ -68,9 +68,10 @@ public static class SymbolIdentity
     /// <summary>
     /// Identifies a declaration by its position. Anonymous types also include their member names,
     /// since a different member name makes a different type at the same position.
+    /// Members that the compiler declares at the name of their type include their signature, since they share that position.
     /// </summary>
     public static string SourceId(ISymbol definition, DocumentId documentId, int start)
-        => $"source:{definition.Kind}:{documentId.Id}:{start}{AnonymousTypeMemberNames(definition)}";
+        => $"source:{definition.Kind}:{documentId.Id}:{start}{AnonymousTypeMemberNames(definition)}{SynthesizedSignature(definition)}";
 
     /// <summary>
     /// The name its declaring token has.
@@ -83,6 +84,30 @@ public static class SymbolIdentity
         IMethodSymbol { MethodKind: MethodKind.Constructor or MethodKind.StaticConstructor or MethodKind.Destructor } constructor => constructor.ContainingType.Name,
         _ => definition.Name,
     };
+
+    /// <summary>True for a member that the compiler declares at the name of its type, such as a record's <c>ToString</c> or a delegate's <c>Invoke</c>, and for its parameters there.</summary>
+    public static bool IsSynthesizedAtTypeName(ISymbol definition)
+        => definition is { IsImplicitlyDeclared: true } or IParameterSymbol { ContainingSymbol.IsImplicitlyDeclared: true }
+            && definition.ContainingType is { } type
+            && definition.Locations.Any(type.Locations.Contains);
+
+    /// <summary>
+    /// Tells apart the members that the compiler declares at the name of one type, and their parameters.
+    /// Of the parameter types, only what a change of names keeps is described: that is enough for a record's <c>Equals</c>, which takes an <c>object</c>, the record or its base record.
+    /// </summary>
+    static string SynthesizedSignature(ISymbol definition)
+    {
+        if (!IsSynthesizedAtTypeName(definition))
+        {
+            return string.Empty;
+        }
+
+        var parameters = definition is IMethodSymbol method ? method.Parameters.Select(parameter => DescribeParameterType(parameter.Type, method.ContainingType)) : [];
+        return $":{definition.MetadataName}({string.Join(",", parameters)})";
+    }
+
+    static string DescribeParameterType(ITypeSymbol type, INamedTypeSymbol containingType)
+        => SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, containingType) ? "containing type" : type.SpecialType.ToString();
 
     static string AnonymousTypeMemberNames(ISymbol definition)
     {
