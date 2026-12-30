@@ -66,7 +66,7 @@ public static class IntroduceParameterRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{request.NewName}` is not a valid identifier, or is a keyword.", location);
         }
 
-        if (ExpressionAt(root, request.Selection) is not { } selected)
+        if (ExtractVariable.ExtractVariableRefactoring.ExpressionAt(root, request.Selection) is not { } selected)
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one expression.", location, "Select a complete expression.");
         }
@@ -121,9 +121,6 @@ public static class IntroduceParameterRefactoring
             .WithWarnings(FrameworkUse.FindWarnings(expression.Function))
             .WithWarnings(OutsideVisibility.FindWarnings([expression.Function], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
-
-    static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
-        => root.FullSpan.Contains(span) ? root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span) : null;
 
     static SourceEdit? WriteParameter(DocumentId document, IntroducedExpression expression, Request request)
     {

@@ -153,7 +153,7 @@ public static class ExtractVariableRefactoring
         return $"To replace only some occurrences, give `--from {start.Line}:{start.Column} --to {end.Line}:{end.Column}{also}` (`additionalOccurrences`) instead of `--all` (`allOccurrences`); the others then stay as they are.";
     }
 
-    static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
+    internal static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
         => root.FullSpan.Contains(span) ? root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span) : null;
 
     /// <summary>Finds the statement that the variable can be declared before, unless the expression can't be evaluated there.</summary>
