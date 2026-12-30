@@ -53,12 +53,12 @@ public class ConfigurationDependentCodeTests
 
     [Theory]
     [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
-    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net10.0'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
+    [InlineData("TASKS", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net11.0'\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup Condition=\"$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))\"><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>$(DefineConstants);CHECKS</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("DEBUG", "<PropertyGroup><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
-    [InlineData("TASKS", "<Choose><When Condition=\"'$(TargetFramework)' == 'net10.0'\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></When></Choose>")]
+    [InlineData("TASKS", "<Choose><When Condition=\"'$(TargetFramework)' == 'net11.0'\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></When></Choose>")]
     [InlineData("TASKS", "<PropertyGroup><Platforms>AnyCPU;x64</Platforms></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|x64'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|x64'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup><Platforms>AnyCPU;x64</Platforms></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
     public async Task TheProjectDefinesTheSymbolInEveryConfiguration(string symbol, string projectContent)
@@ -73,7 +73,7 @@ public class ConfigurationDependentCodeTests
     [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Release|AnyCPU'\"><DefineConstants>TRACE</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup Condition=\"'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'\"><DefineConstants>DEBUG;TASKS</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<PropertyGroup><Configurations>Debug;Release;Profile</Configurations></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Debug'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup><PropertyGroup Condition=\"'$(Configuration)' == 'Release'\"><DefineConstants>TASKS</DefineConstants></PropertyGroup>")]
-    [InlineData("DEBUG", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net10.0'\"><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
+    [InlineData("DEBUG", "<PropertyGroup Condition=\"'$(TargetFramework)' == 'net11.0'\"><DefineConstants>$(DefineConstants);DEBUG</DefineConstants></PropertyGroup>")]
     [InlineData("TASKS", "<Target Name=\"Add\" BeforeTargets=\"CoreCompile\"><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></Target>")]
     [InlineData("TASKS", "<PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup><Import Project=\"$(Shared)/Shared.props\" />")]
     [InlineData("TASKS", "<Choose><When Condition=\"'$(Configuration)' == 'Debug'\" /><Otherwise><PropertyGroup><DefineConstants>$(DefineConstants);TASKS</DefineConstants></PropertyGroup></Otherwise></Choose>")]

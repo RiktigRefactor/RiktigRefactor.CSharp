@@ -151,7 +151,7 @@ public class RenameCommandTests : IDisposable
         var directory = Path.GetDirectoryName(PathOf("Calculator.cs"))!;
         var projectFile = Directory.EnumerateFiles(directory, "*.csproj").Single();
         Directory.CreateDirectory(Path.Combine(directory, "Basic"));
-        File.WriteAllText(Path.Combine(directory, "Basic", "Basic.vbproj"), """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>""");
+        File.WriteAllText(Path.Combine(directory, "Basic", "Basic.vbproj"), """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup></Project>""");
         File.WriteAllText(Path.Combine(directory, "Basic", "Module1.vb"), "Module Module1\nEnd Module\n");
         File.WriteAllText(Path.Combine(directory, "All.slnx"), $"""<Solution><Project Path="{Path.GetFileName(projectFile)}" /><Project Path="Basic/Basic.vbproj" /></Solution>""");
 

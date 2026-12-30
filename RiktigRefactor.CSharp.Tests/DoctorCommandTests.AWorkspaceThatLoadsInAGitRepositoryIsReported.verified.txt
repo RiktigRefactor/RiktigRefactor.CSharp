@@ -1,13 +1,13 @@
 ﻿Tool
   riktig-cs 0.1.1
   TestOS 1.0
-  .NET 10.0.1
+  .NET 11.0.1
 
 Newer version
   no newer version on npm
 
 Workspace
-  loaded <root>/project/App.csproj with .NET SDK 10.0.100
+  loaded <root>/project/App.csproj with .NET SDK 11.0.100
 
 Refactorings
   rename

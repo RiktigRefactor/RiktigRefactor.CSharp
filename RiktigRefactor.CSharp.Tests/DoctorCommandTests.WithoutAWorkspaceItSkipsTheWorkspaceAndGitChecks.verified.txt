@@ -1,7 +1,7 @@
 ﻿Tool
   riktig-cs 0.1.1
   TestOS 1.0
-  .NET 10.0.1
+  .NET 11.0.1
 
 Newer version
   no newer version on npm

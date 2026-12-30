@@ -14,7 +14,7 @@ public class DoctorCommandTests : IDisposable
 
     Func<CancellationToken, Task<IReadOnlyDictionary<string, string>>> _fetchDistTags = _ => Task.FromResult<IReadOnlyDictionary<string, string>>(new Dictionary<string, string> { ["latest"] = "0.1.1" });
 
-    Func<string, CancellationToken, Task<string>> _loadWorkspace = (_, _) => Task.FromResult(".NET SDK 10.0.100");
+    Func<string, CancellationToken, Task<string>> _loadWorkspace = (_, _) => Task.FromResult(".NET SDK 11.0.100");
 
     public void Dispose()
     {
@@ -218,7 +218,7 @@ public class DoctorCommandTests : IDisposable
         var environment = new DoctorCommand.Environment(
             "0.1.1",
             "TestOS 1.0",
-            ".NET 10.0.1",
+            ".NET 11.0.1",
             Path.Combine(this._root, currentDirectory),
             Path.Combine(this._root, "home"),
             name => this._variables.GetValueOrDefault(name),
