@@ -351,12 +351,7 @@ public class ReplaceDuplicateMethodPlanner
 
     static InvocationExpressionSyntax? InvocationOf(SimpleNameSyntax name)
     {
-        ExpressionSyntax invoked = name.Parent switch
-        {
-            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess,
-            MemberBindingExpressionSyntax binding => binding,
-            _ => name,
-        };
+        var invoked = MethodTargets.InvokedExpressionOf(name);
         return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked ? invocation : null;
     }
 

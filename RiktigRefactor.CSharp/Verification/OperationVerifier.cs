@@ -103,7 +103,7 @@ public static class OperationVerifier
     public static RefusalReason Changed(IOperation operation)
     {
         var text = operation.Syntax.ToString().Trim();
-        var shown = text.Length <= 60 ? text : text[..60] + "...";
+        var shown = Analysis.ShortText.Truncate(text);
         return new RefusalReason(
             RefusalCodes.BindingWouldChange,
             $"The compiler would choose a different constructor, operator, conversion, constant or member for `{shown}`.",

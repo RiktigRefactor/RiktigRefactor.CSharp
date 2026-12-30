@@ -141,4 +141,23 @@ public static class MethodTargets
         NameMemberCrefSyntax { Parent: QualifiedCrefSyntax qualifiedCref } => qualifiedCref.Container,
         _ => null,
     };
+
+    internal static ISymbol? OverriddenBy(ISymbol member) => member switch
+    {
+        IMethodSymbol method => method.OverriddenMethod,
+        IPropertySymbol property => property.OverriddenProperty,
+        IEventSymbol @event => @event.OverriddenEvent,
+        _ => null,
+    };
+
+    internal static ExpressionSyntax InvokedExpressionOf(SimpleNameSyntax name)
+    {
+        ExpressionSyntax invoked = name.Parent switch
+        {
+            MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess,
+            MemberBindingExpressionSyntax binding => binding,
+            _ => name,
+        };
+        return invoked;
+    }
 }

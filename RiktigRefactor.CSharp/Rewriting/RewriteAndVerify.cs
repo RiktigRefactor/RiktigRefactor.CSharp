@@ -136,11 +136,7 @@ public static class RewriteAndVerify
         var newErrors = await CompileErrors.FindNewAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false);
         if (newErrors.Count > 0)
         {
-            var code = newErrors.Select(error => refusalCodesForErrors.GetValueOrDefault(error.Id)).FirstOrDefault(found => found is not null);
-            return RefactoringResult.Refuse(
-                code ?? RefusalCodes.WouldIntroduceErrors,
-                $"The change would not compile: {string.Join("; ", newErrors.Select(error => $"{error.Id}: {error.GetMessage(System.Globalization.CultureInfo.InvariantCulture)}"))}",
-                Ranges.FromLocation(newErrors[0].Location));
+            return RefuseNewErrors(newErrors, refusalCodesForErrors);
         }
         var problem = await GeneratedSources.FindChangeAsync(solution, rewrite.NewSolution, cancellationToken).ConfigureAwait(false)
             ?? await RewriteVerifier.FindProblemAsync(rewrite, (name, model) => mayDisappear(name, model) || LostComments.Contain(rewrite, name), reboundSymbols, cancellationToken).ConfigureAwait(false)
@@ -163,5 +159,14 @@ public static class RewriteAndVerify
         ];
         var result = new RefactoringResult(RefactoringStatus.Success, rewrite.FileEdits, await LostComments.FindAsync(rewrite, cancellationToken).ConfigureAwait(false), []) { NewSolution = rewrite.NewSolution };
         return CallerInfoChanges.Apply(result, [.. callerInfoChangesTheEditsHide, .. callerInfoChanges], allowCallerInfoChanges);
+    }
+
+    static RefactoringResult RefuseNewErrors(List<Diagnostic> newErrors, IReadOnlyDictionary<string, string> refusalCodesForErrors)
+    {
+        var code = newErrors.Select(error => refusalCodesForErrors.GetValueOrDefault(error.Id)).FirstOrDefault(found => found is not null);
+        return RefactoringResult.Refuse(
+            code ?? RefusalCodes.WouldIntroduceErrors,
+            $"The change would not compile: {string.Join("; ", newErrors.Select(error => $"{error.Id}: {error.GetMessage(System.Globalization.CultureInfo.InvariantCulture)}"))}",
+            Ranges.FromLocation(newErrors[0].Location));
     }
 }

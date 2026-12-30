@@ -120,7 +120,7 @@ public class TargetCreation
             pieces.Add(new LiteralPiece(Newline));
         }
 
-        var (header, footer) = Layout(NamespaceName(createdType.ContainingNamespace), new DeclarationPiece(this._typeName, Anchor));
+        var (header, footer) = Layout(ImportsForMovedDeclaration.NamespaceName(createdType.ContainingNamespace), new DeclarationPiece(this._typeName, Anchor));
         pieces.AddRange([.. header, .. moved, .. footer]);
         return new CreatedDocument(DocumentId, this._name, this._folders, this._filePath, this._encoding, pieces);
     }
@@ -266,7 +266,4 @@ public class TargetCreation
             [new LiteralPiece("namespace "), .. namespaceName, new LiteralPiece($"{newline}{{{newline}"), .. ClassHeader(this._indentUnit)],
             [new LiteralPiece($"{this._indentUnit}}}{newline}}}{newline}")]);
     }
-
-    static List<SourcePiece> NamespaceName(INamespaceSymbol createdNamespace)
-        => ImportsForMovedDeclaration.NamespaceName(createdNamespace);
 }

@@ -10,7 +10,7 @@ namespace RiktigRefactor.CSharp.ChangeComment;
 /// Between two directives, another configuration reads either the same code or none, unless a comment or a string goes on past a line that is a directive where that text is left out.
 /// Where it reads none, it still looks for lines that start with <c>#</c>.
 /// </summary>
-public static class ConditionalRegions
+public static class CommentsInEveryConfiguration
 {
     public static bool HaveDirectiveLineIn(SyntaxNode root, WholeComment comment)
         => comment.IsBlock && IsBetweenIfAndEndIf(root, comment.Span.Start) && HasLineWithNumberSign(root.SyntaxTree.GetText().ToString(comment.Span));

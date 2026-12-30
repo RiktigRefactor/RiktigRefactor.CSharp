@@ -56,7 +56,7 @@ public class DelegatesOfThis
     Capture? CaptureIn(IdentifierNameSyntax name)
     {
         var function = name.Ancestors().FirstOrDefault(ancestor => ancestor is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax || IsClauseThatBecomesLambda(ancestor, name));
-        var symbol = function is null || IsInNameof(name) ? null : this._model.GetSymbolInfo(name, this._cancellationToken).Symbol;
+        var symbol = function is null || VariableUses.IsOnlyNamed(name) ? null : this._model.GetSymbolInfo(name, this._cancellationToken).Symbol;
         if (symbol is not (ILocalSymbol { IsConst: false } or IParameterSymbol))
         {
             return null;
@@ -97,9 +97,6 @@ public class DelegatesOfThis
         QueryClauseSyntax or SelectOrGroupClauseSyntax => true,
         _ => false,
     };
-
-    static bool IsInNameof(SyntaxNode node)
-        => node.Ancestors().TakeWhile(ancestor => ancestor is not StatementSyntax).Any(ancestor => ancestor is InvocationExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.ValueText: "nameof" } });
 
     /// <param name="IsMoved">Whether the function that captures the variable moves.</param>
     /// <param name="IsOfMember">Whether the variable is certainly a parameter or an outermost local of the member.</param>

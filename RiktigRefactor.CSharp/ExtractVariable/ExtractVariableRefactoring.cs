@@ -153,7 +153,7 @@ public static class ExtractVariableRefactoring
         return $"To replace only some occurrences, give `--from {start.Line}:{start.Column} --to {end.Line}:{end.Column}{also}` (`additionalOccurrences`) instead of `--all` (`allOccurrences`); the others then stay as they are.";
     }
 
-    static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
+    internal static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
         => root.FullSpan.Contains(span) ? root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span) : null;
 
     /// <summary>Finds the statement that the variable can be declared before, unless the expression can't be evaluated there.</summary>
@@ -200,8 +200,8 @@ public static class ExtractVariableRefactoring
         var use = new NamePiece(request.NewName, new BindsToDeclaration(Anchor));
         SourcePiece[] UseAt(TextSpan span)
         {
-            var before = span.Start > 0 && IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
-            var after = span.End < text.Length && IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
+            var before = span.Start > 0 && IdentifierText.IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
+            var after = span.End < text.Length && IdentifierText.IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
             return [new LiteralPiece(before), use, new LiteralPiece(after)];
         }
 
@@ -232,8 +232,6 @@ public static class ExtractVariableRefactoring
         var type = model.GetTypeInfo(expression, cancellationToken).Type!;
         return type.IsReferenceType && model.GetNullableContext(expression.SpanStart).AnnotationsEnabled() ? type.WithNullableAnnotation(NullableAnnotation.Annotated) : type;
     }
-
-    static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
 
     /// <summary>True for a variable, an element or what a pointer refers to, also in parentheses, so that a member called on it can change it.</summary>
     static bool IsVariable(ExpressionSyntax expression, ISymbol? symbol)

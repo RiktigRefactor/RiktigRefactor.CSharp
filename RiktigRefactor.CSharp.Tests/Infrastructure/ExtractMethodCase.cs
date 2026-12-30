@@ -54,20 +54,7 @@ public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracte
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
         Assert.Equal(CallerInfoWarnings ?? [], CaseRunner.CallerInfoWarnings(result));
         var outputFiles = await TestWorkspace.ReadFilesAsync(result.NewSolution!);
-        CaseFiles.WriteExpectedIfRequested(name, outputFiles);
-
-        var expectedFiles = testCase.ExpectedFiles ?? throw new InvalidOperationException($"{name}: expected directory is missing.");
-        Assert.Equal(expectedFiles.Keys.Order(StringComparer.Ordinal), outputFiles.Keys.Order(StringComparer.Ordinal));
-        foreach (var (file, expectedText) in expectedFiles)
-        {
-            Assert.Equal(expectedText, outputFiles[file]);
-        }
-
-        Assert.Null(ProgramRunner.Run(outputFiles).Failure);
-        foreach (var (file, text) in outputFiles)
-        {
-            Assert.Equal(text, CaseFiles.ApplyEdits(inputFiles[file], result.Edits.Where(edit => edit.File == file)));
-        }
+        CaseRunner.AssertExpectedOutput(name, outputFiles, testCase, inputFiles, result);
 
         await AssertNaiveFailsIfRequiredAsync(solution, documentId, span);
     }

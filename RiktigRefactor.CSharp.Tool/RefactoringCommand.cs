@@ -115,7 +115,7 @@ public static class RefactoringCommand
                 trailerOptions = committedMarkers.InFile(trailerOptions, document.FilePath!, workspaceRoot);
             }
 
-            var relativeFile = Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
+            var relativeFile = RelativeTo(workspaceRoot, document);
             result = result with { Commit = CommitMessages.Build(description, trailerOptions, relativeFile, editedFiles.Count, result.Warnings) };
         }
 
@@ -141,6 +141,8 @@ public static class RefactoringCommand
         async Task<RefactoringResult> WithMarkersAsync(RefactoringResult found)
             => prepared.Marked is { } marked ? await marked.ForFilesWithMarkersAsync(found, cancellationToken).ConfigureAwait(false) : found;
     }
+
+    internal static string RelativeTo(string workspaceRoot, Document document) => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
 
     /// <summary>The result as JSON, with paths relative to the workspace's directory.</summary>
     public static string ToJson(RefactoringResult result) => JsonSerializer.Serialize(result, JsonOptions);

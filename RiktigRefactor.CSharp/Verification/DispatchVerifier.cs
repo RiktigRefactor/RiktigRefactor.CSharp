@@ -85,7 +85,7 @@ public static class DispatchVerifier
 
         foreach (var member in type.GetMembers().Where(IsMemberWithSlot))
         {
-            var overridden = OverriddenBy(member);
+            var overridden = MethodTargets.OverriddenBy(member);
             if (overridden is not null)
             {
                 yield return ($"override {describer.Describe(member)}", describer.Describe(overridden), overridden.ToDisplayString());
@@ -173,14 +173,6 @@ public static class DispatchVerifier
     }
 
     static bool IsMemberWithSlot(ISymbol member) => member is IMethodSymbol { AssociatedSymbol: null } or IPropertySymbol or IEventSymbol;
-
-    static ISymbol? OverriddenBy(ISymbol member) => member switch
-    {
-        IMethodSymbol method => method.OverriddenMethod,
-        IPropertySymbol property => property.OverriddenProperty,
-        IEventSymbol @event => @event.OverriddenEvent,
-        _ => null,
-    };
 
     static RefusalReason Changed(INamedTypeSymbol type, string slot)
         => new(

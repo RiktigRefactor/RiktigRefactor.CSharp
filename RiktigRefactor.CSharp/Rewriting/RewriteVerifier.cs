@@ -34,12 +34,6 @@ public class RewriteVerifier
     }
 
     /// <param name="mayDisappear">True for an original name (with the original document's model) that the refactoring deletes on purpose.</param>
-    public static Task<RefusalReason?> FindProblemAsync(
-        RewrittenSolution rewrite,
-        Func<SimpleNameSyntax, SemanticModel, bool> mayDisappear,
-        CancellationToken cancellationToken)
-        => FindProblemAsync(rewrite, mayDisappear, [], cancellationToken);
-
     /// <param name="reboundSymbols">Original symbols whose references must bind to the new declaration with the anchor, such as a parameter that becomes a local.</param>
     public static async Task<RefusalReason?> FindProblemAsync(
         RewrittenSolution rewrite,

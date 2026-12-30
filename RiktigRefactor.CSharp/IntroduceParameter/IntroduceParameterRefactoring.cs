@@ -1,5 +1,4 @@
 ﻿using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.Analysis;
 using RiktigRefactor.CSharp.Extraction;
@@ -66,7 +65,7 @@ public static class IntroduceParameterRefactoring
             return RefactoringResult.Refuse(RefusalCodes.InvalidIdentifier, $"`{request.NewName}` is not a valid identifier, or is a keyword.", location);
         }
 
-        if (ExpressionAt(root, request.Selection) is not { } selected)
+        if (ExtractVariable.ExtractVariableRefactoring.ExpressionAt(root, request.Selection) is not { } selected)
         {
             return RefactoringResult.Refuse(RefusalCodes.InvalidSelection, "The selection is not exactly one expression.", location, "Select a complete expression.");
         }
@@ -122,9 +121,6 @@ public static class IntroduceParameterRefactoring
             .WithWarnings(OutsideVisibility.FindWarnings([expression.Function], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
     }
 
-    static ExpressionSyntax? ExpressionAt(SyntaxNode root, TextSpan span)
-        => root.FullSpan.Contains(span) ? root.DescendantNodesAndSelf(node => node.Span.Contains(span)).OfType<ExpressionSyntax>().FirstOrDefault(node => node.Span == span) : null;
-
     static SourceEdit? WriteParameter(DocumentId document, IntroducedExpression expression, Request request)
     {
         var list = expression.ParameterList;
@@ -155,8 +151,8 @@ public static class IntroduceParameterRefactoring
         if (expression.ReplacedDeclaration is not { } declaration)
         {
             var span = expression.Selected.Span;
-            var before = span.Start > 0 && IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
-            var after = span.End < text.Length && IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
+            var before = span.Start > 0 && IdentifierText.IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
+            var after = span.End < text.Length && IdentifierText.IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
             return SourceEdit.Replace(document, span, new LiteralPiece(before), new NamePiece(newName, new BindsToDeclaration(Anchor)), new LiteralPiece(after));
         }
 
@@ -166,8 +162,6 @@ public static class IntroduceParameterRefactoring
             && !declaration.ContainsDirectives;
         return isAlone ? SourceEdit.Delete(document, TextSpan.FromBounds(first.Start, last.EndIncludingLineBreak)) : null;
     }
-
-    static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
 
     record Request(TextSpan Selection, string NewName, bool UseDefaultValue, bool AllowCallerInfoChanges);
 }

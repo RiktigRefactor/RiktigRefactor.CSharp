@@ -49,7 +49,7 @@ public class BindingVerifier
             var newDocument = this._newSolution.GetDocument(oldDocument.Id);
             if (newDocument is null)
             {
-                return InternalFailure($"Document {oldDocument.FilePath ?? oldDocument.Name} disappeared.");
+                return RefactoringResult.InternalFailure($"Document {oldDocument.FilePath ?? oldDocument.Name} disappeared.");
             }
 
             var oldModel = await oldDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
@@ -65,7 +65,7 @@ public class BindingVerifier
             {
                 return new RefusalReason(
                     RefusalCodes.BindingWouldChange,
-                    $"Renaming would require rewriting `{Truncate(unexpected.ToString().Trim())}`, beyond changing and qualifying names, which can't be verified.",
+                    $"Renaming would require rewriting `{Analysis.ShortText.Truncate(unexpected.ToString().Trim())}`, beyond changing and qualifying names, which can't be verified.",
                     Ranges.FromSpan(unexpected.SyntaxTree!, unexpected.Span),
                     null);
             }
@@ -219,11 +219,6 @@ public class BindingVerifier
         return map;
     }
 
-    static string Truncate(string text) => text.Length <= 60 ? text : text[..60] + "...";
-
     static RefusalReason BindingChanged(SimpleNameSyntax oldName, string message)
         => new(RefusalCodes.BindingWouldChange, message, Ranges.FromSpan(oldName.SyntaxTree, oldName.Identifier.Span), null);
-
-    static RefusalReason InternalFailure(string message)
-        => new(RefusalCodes.InternalVerificationFailed, message, null, "Please report this as a bug.");
 }

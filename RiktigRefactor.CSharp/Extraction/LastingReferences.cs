@@ -122,7 +122,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
             && member switch
             {
                 IMethodSymbol method => CanKeepReference(method) || MayRunUnsafeCode(method),
-                IPropertySymbol property => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && (CanKeepReference(accessor) || MayRunUnsafeCode(accessor))),
+                IPropertySymbol property => AccessorsCanKeepReferences(property),
                 _ => false,
             };
 
