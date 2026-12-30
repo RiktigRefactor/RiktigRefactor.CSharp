@@ -124,14 +124,7 @@ public static class ReplaceParameterWithValueRefactoring
             [],
             RewriteAndVerify.DispatchChecks,
             cancellationToken).ConfigureAwait(false);
-        return WithUnseenCallerWarnings(result, method);
-    }
-
-    private static RefactoringResult WithUnseenCallerWarnings(RefactoringResult result, IMethodSymbol method)
-    {
-        return result
-            .WithWarnings(FrameworkUse.FindWarnings(method))
-            .WithWarnings(OutsideVisibility.FindWarnings([method], "where its calls are not updated, and would no longer compile or, in a compiled assembly, find it"));
+        return OutsideVisibility.WithUnseenCallerWarnings(result, method);
     }
 
     static bool HasDirective(SyntaxNode node) => node.DescendantTrivia().Any(trivia => trivia.IsDirective);
