@@ -11,16 +11,18 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// the operands of <c>&amp;</c>, <c>ref</c> and <c>__makeref</c>, the variables passed by reference to something that can keep the reference after the call, also as the operand of a conversion or the receiver of an indexer,
 /// the variables a <c>fixed</c> statement pins, and the variables whose fixed-size buffers are read as pointers.
 /// </summary>
-public class LastingReferences(SemanticModel model, CancellationToken cancellationToken)
+public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
 {
-    readonly UnsafeCodeReach _unsafeCodeReach = new(model.Compilation, cancellationToken);
+    public LastingReferences(SemanticModel model, CancellationToken cancellationToken)
+        : this(model, new UnsafeCodeReach(model.Compilation, cancellationToken), cancellationToken)
+    {
+    }
 
     public HashSet<ISymbol> FindVariables(SyntaxNode code)
         => code.DescendantNodes()
             .SelectMany(FindReferencedExpressions)
             .Select(FindVariable)
-            .Where(variable => variable is not null)
-            .Select(variable => variable!)
+            .OfType<ISymbol>()
             .ToHashSet(SymbolEqualityComparer.Default);
 
     IEnumerable<ExpressionSyntax> FindReferencedExpressions(SyntaxNode node) => node switch
@@ -94,8 +96,8 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     /// </summary>
     bool MayRunUnsafeCode(IMethodSymbol method)
         => method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
-            || this._unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
-            || (HasImplementationChosenAtRunTime(method) && this._unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly));
+            || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
+            || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly));
 
     static bool HasImplementationChosenAtRunTime(IMethodSymbol method)
         => method.MethodKind is MethodKind.DelegateInvoke or MethodKind.FunctionPointerSignature
@@ -150,7 +152,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
 
     bool MembersMayRunUnsafeCode(ITypeSymbol type) => type switch
     {
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => this._unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || named.TypeArguments.Any(MembersMayRunUnsafeCode),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || named.TypeArguments.Any(MembersMayRunUnsafeCode),
         _ => false,
     };
 
@@ -195,7 +197,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     bool IsSpreadByExtension(IOperation operation)
         => operation is { Parent: ISpreadOperation, Type: { IsReferenceType: false } type }
             && !type.GetMembers(WellKnownMemberNames.GetEnumeratorMethodName).Any()
-            && this._unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly);
+            && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly);
 
     bool IsInlineArrayUsedAsSpan(ExpressionSyntax expression)
     {
