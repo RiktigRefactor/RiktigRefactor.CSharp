@@ -30,4 +30,6 @@ public static class IdentifierText
         var code = int.Parse(match.Groups[1].Value + match.Groups[2].Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         return code is >= 0 and <= 0x10FFFF and not (>= 0xD800 and <= 0xDFFF) ? char.ConvertFromUtf32(code) : match.Value;
     }
+
+    internal static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
 }
