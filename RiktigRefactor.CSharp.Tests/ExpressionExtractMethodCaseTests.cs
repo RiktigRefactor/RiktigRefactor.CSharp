@@ -101,4 +101,22 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §12.22.6.3 Instantiation of local variables")]
     public Task CapturedByLinqLambda()
         => ExtractMethodCase.InDirectory("expression/captured-by-linq-lambda").RunAsync();
+
+    // The indexer of a string gives a value.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    public Task IndexFromEndOfString()
+        => ExtractMethodCase.InDirectory("expression/index-from-end-of-string").RunAsync();
+
+    // A range of an array is a new array, unlike an element, which is a variable.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    public Task RangeOfArray()
+        => ExtractMethodCase.InDirectory("expression/range-of-array").RunAsync();
+
+    // The compiler calls `Substring`, which gives a value.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    public Task RangeOfString()
+        => ExtractMethodCase.InDirectory("expression/range-of-string").RunAsync();
 }

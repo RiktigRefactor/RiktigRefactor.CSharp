@@ -1033,4 +1033,22 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("method-identity-observable")
             .NaiveShouldFail()
             .RunAsync();
+
+    // An element of an array is a variable, also when it is counted from the end.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    public Task IndexFromEndOfArray()
+        => ExtractMethodCase.InDirectory("refuse/index-from-end-of-array")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // This `Slice` returns a reference, so the range is a variable.
+    [Fact]
+    [Spec("C# spec §12.8.12 Element access")]
+    public Task RangeThatGivesReference()
+        => ExtractMethodCase.InDirectory("refuse/range-that-gives-reference")
+            .ExpectRefusal("selection-is-variable")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -6,7 +6,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// <summary>
 /// Answers whether the code of an assembly, or of any assembly it references, may turn a reference into a pointer that outlives the call it was passed to:
 /// through <c>unsafe</c> code, <c>extern</c> (native) methods, or the methods of <c>Unsafe</c> and <c>MemoryMarshal</c>.
-/// The .NET libraries are trusted not to, except <c>Unsafe</c> and <c>MemoryMarshal</c>, which callers check by name; other compiled assemblies can't be read, so they may.
+/// The .NET libraries and the C# compiler's are trusted not to, except <c>Unsafe</c> and <c>MemoryMarshal</c>, which callers check by name; other compiled assemblies can't be read, so they may.
 /// </summary>
 public class UnsafeCodeReach(Compilation compilation, CancellationToken cancellationToken)
 {
@@ -21,7 +21,7 @@ public class UnsafeCodeReach(Compilation compilation, CancellationToken cancella
             return true;
         }
 
-        if (IsDotNetLibrary(assembly))
+        if (IsTrusted(assembly))
         {
             return false;
         }
@@ -53,9 +53,10 @@ public class UnsafeCodeReach(Compilation compilation, CancellationToken cancella
     bool UsesUnsafeCode(Compilation source)
         => source.SyntaxTrees.Any(tree => UnsafeCode.IsIn(tree.GetRoot(cancellationToken)));
 
-    static bool IsDotNetLibrary(IAssemblySymbol assembly)
-        => assembly.Name is "mscorlib" or "netstandard" or "System" or "Microsoft.CSharp" or "Microsoft.VisualBasic" or "Microsoft.VisualBasic.Core" or "WindowsBase"
+    static bool IsTrusted(IAssemblySymbol assembly)
+        => assembly.Name is "mscorlib" or "netstandard" or "System" or "Microsoft.CSharp" or "Microsoft.VisualBasic" or "Microsoft.VisualBasic.Core" or "WindowsBase" or "Microsoft.CodeAnalysis"
             || assembly.Name.StartsWith("System.", StringComparison.Ordinal)
             || assembly.Name.StartsWith("Microsoft.Win32.", StringComparison.Ordinal)
-            || assembly.Name.StartsWith("Microsoft.Extensions.", StringComparison.Ordinal);
+            || assembly.Name.StartsWith("Microsoft.Extensions.", StringComparison.Ordinal)
+            || assembly.Name.StartsWith("Microsoft.CodeAnalysis.", StringComparison.Ordinal);
 }

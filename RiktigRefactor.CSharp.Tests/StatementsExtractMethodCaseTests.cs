@@ -196,4 +196,16 @@ public class StatementsExtractMethodCaseTests
     public Task ConditionalStatementInAnotherMember()
         => ExtractMethodCase.InDirectory("statements/conditional-statement-in-another-member")
             .RunAsync();
+
+    // The end of the new method disposes the inner resource where the end of the block did, before the outer one, and after the total is read.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingDeclarationToEndOfBlock()
+        => ExtractMethodCase.InDirectory("statements/using-declaration-to-end-of-block").RunAsync();
+
+    // The end of the new method disposes the resource where the end of the method did.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingDeclarationToEndOfMethod()
+        => ExtractMethodCase.InDirectory("statements/using-declaration-to-end-of-method").RunAsync();
 }

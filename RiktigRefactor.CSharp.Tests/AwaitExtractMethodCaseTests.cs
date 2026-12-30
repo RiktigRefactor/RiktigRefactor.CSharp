@@ -225,4 +225,10 @@ public class AwaitExtractMethodCaseTests
     public Task BesideUnreachableAmbientValue()
         => ExtractMethodCase.InDirectory("await/beside-unreachable-ambient-value")
             .RunAsync();
+
+    // The resources are disposed before the task of the new method completes, and so before the caller goes on.
+    [Fact]
+    [Spec("C# spec §13.14 The using statement")]
+    public Task UsingDeclarationToEndOfMethod()
+        => ExtractMethodCase.InDirectory("await/using-declaration-to-end-of-method").RunAsync();
 }

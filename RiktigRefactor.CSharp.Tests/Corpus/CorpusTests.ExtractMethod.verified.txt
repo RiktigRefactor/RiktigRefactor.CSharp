@@ -96,7 +96,7 @@ author-await-aw2-fuzz-2-0001 a20: refused, unsupported-construct
 author-await-aw2-fuzz-2-0001 a3: accepted
 author-await-aw2-fuzz-2-0001 a5: accepted
 author-await-aw2-fuzz-2-0002 a4: accepted
-author-await-aw2-fuzz-2-0002 a6: refused, disposal-would-move
+author-await-aw2-fuzz-2-0002 a6: accepted
 author-await-aw2-fuzz-2-0003 a10: accepted
 author-await-aw2-fuzz-2-0003 a11: accepted
 author-await-aw2-fuzz-2-0003 a12: accepted
@@ -154,7 +154,7 @@ author-await-ctx1-fuzz-1-0000 a22: accepted
 author-await-ctx1-fuzz-1-0000 a24: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0000 a26: accepted
 author-await-ctx1-fuzz-1-0000 a28: accepted
-author-await-ctx1-fuzz-1-0000 a31: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0000 a31: accepted
 author-await-ctx1-fuzz-1-0000 a33: accepted
 author-await-ctx1-fuzz-1-0000 a34: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0000 a36: refused, method-identity-observable
@@ -191,7 +191,7 @@ author-await-ctx1-fuzz-1-0005 a12: accepted
 author-await-ctx1-fuzz-1-0005 a14: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0005 a2: accepted
 author-await-ctx1-fuzz-1-0005 a4: refused, contains-await
-author-await-ctx1-fuzz-1-0005 a8: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0005 a8: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0006 a15: accepted
 author-await-ctx1-fuzz-1-0006 a17: refused, writes-lost-on-exception
 author-await-ctx1-fuzz-1-0006 a21: accepted
@@ -203,7 +203,7 @@ author-await-ctx1-fuzz-1-0006 a4: accepted
 author-await-ctx1-fuzz-1-0006 a6: refused, disposal-would-move
 author-await-ctx1-fuzz-1-0006 a9: refused, writes-lost-on-exception
 author-await-ctx1-fuzz-1-0007 a12: refused, contains-await
-author-await-ctx1-fuzz-1-0007 a16: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0007 a16: accepted
 author-await-ctx1-fuzz-1-0007 a19: accepted
 author-await-ctx1-fuzz-1-0007 a20: refused, contains-await
 author-await-ctx1-fuzz-1-0007 a7: accepted
@@ -1281,7 +1281,7 @@ hazards-2026-12-26-overl a: accepted
 hazards-2026-12-26-overl b: refused, type-not-nameable
 hazards-2026-12-26-overl c: accepted
 hazards-2026-12-26-overl d: accepted
-hazards-2026-12-26-overl e: refused, selection-is-variable
+hazards-2026-12-26-overl e: accepted
 hazards-2026-12-26-overl f: accepted
 hazards-2026-12-26-overl g: accepted
 hazards-2026-12-26-overl h: accepted
@@ -1942,7 +1942,7 @@ method-2026-12-22b-gen-collections g201: accepted
 method-2026-12-22b-gen-collections g202: accepted
 method-2026-12-22b-gen-collections g203: refused, selection-is-variable
 method-2026-12-22b-gen-collections g204: accepted
-method-2026-12-22b-gen-collections g205: refused, selection-is-variable
+method-2026-12-22b-gen-collections g205: accepted
 method-2026-12-22b-gen-collections g206: refused, selection-is-variable
 method-2026-12-22b-gen-collections g207: accepted
 method-2026-12-22b-gen-collections g208: accepted
@@ -1979,7 +1979,7 @@ method-2026-12-22b-gen-collections g235: accepted
 method-2026-12-22b-gen-collections g236: refused, invalid-selection
 method-2026-12-22b-gen-collections g237: refused, would-introduce-errors
 method-2026-12-22b-gen-collections g238: refused, selection-is-variable
-method-2026-12-22b-gen-collections g239: refused, selection-is-variable
+method-2026-12-22b-gen-collections g239: accepted
 method-2026-12-22b-gen-collections g23: refused, selection-is-variable
 method-2026-12-22b-gen-collections g240: refused, selection-is-variable
 method-2026-12-22b-gen-collections g241: accepted
@@ -2087,7 +2087,7 @@ method-2026-12-22b-gen-collections g332: refused, selection-is-variable
 method-2026-12-22b-gen-collections g333: refused, selection-is-variable
 method-2026-12-22b-gen-collections g334: accepted
 method-2026-12-22b-gen-collections g335: accepted
-method-2026-12-22b-gen-collections g336: refused, selection-is-variable
+method-2026-12-22b-gen-collections g336: refused, type-not-nameable
 method-2026-12-22b-gen-collections g337: refused, type-not-nameable
 method-2026-12-22b-gen-collections g338: refused, invalid-selection
 method-2026-12-22b-gen-collections g339: refused, selection-is-variable
@@ -3582,7 +3582,7 @@ method-2026-12-22b-gen-generics g38: accepted
 method-2026-12-22b-gen-generics g390: accepted
 method-2026-12-22b-gen-generics g391: refused, selection-is-variable
 method-2026-12-22b-gen-generics g392: refused, selection-is-variable
-method-2026-12-22b-gen-generics g39: refused, selection-is-variable
+method-2026-12-22b-gen-generics g39: accepted
 method-2026-12-22b-gen-generics g3: refused, unsupported-place
 method-2026-12-22b-gen-generics g40: refused, selection-is-variable
 method-2026-12-22b-gen-generics g41: accepted
@@ -5125,10 +5125,10 @@ method-2026-12-22b-gen-strings g22: refused, invalid-selection
 method-2026-12-22b-gen-strings g230: accepted
 method-2026-12-22b-gen-strings g231: refused, invalid-selection
 method-2026-12-22b-gen-strings g232: refused, selection-is-variable
-method-2026-12-22b-gen-strings g233: refused, selection-is-variable
+method-2026-12-22b-gen-strings g233: accepted
 method-2026-12-22b-gen-strings g234: refused, selection-is-variable
 method-2026-12-22b-gen-strings g235: accepted
-method-2026-12-22b-gen-strings g236: refused, selection-is-variable
+method-2026-12-22b-gen-strings g236: accepted
 method-2026-12-22b-gen-strings g237: refused, selection-is-variable
 method-2026-12-22b-gen-strings g238: refused, target-typed-expression
 method-2026-12-22b-gen-strings g239: accepted
@@ -5663,7 +5663,7 @@ method-2026-12-22b-gen-structs g418: refused, selection-is-variable
 method-2026-12-22b-gen-structs g419: refused, selection-is-variable
 method-2026-12-22b-gen-structs g41: accepted
 method-2026-12-22b-gen-structs g420: accepted
-method-2026-12-22b-gen-structs g421: refused, selection-is-variable
+method-2026-12-22b-gen-structs g421: accepted
 method-2026-12-22b-gen-structs g422: refused, selection-is-variable
 method-2026-12-22b-gen-structs g423: refused, selection-is-variable
 method-2026-12-22b-gen-structs g424: refused, selection-is-variable
@@ -7531,7 +7531,7 @@ method-2026-12-22b-using-decl a: refused, disposal-would-move
 method-2026-12-22b-using-decl b: refused, disposal-would-move
 method-2026-12-22b-using-decl c: accepted
 method-2026-12-22b-using-decl d: accepted
-method-2026-12-22b-using-decl e: refused, disposal-would-move
+method-2026-12-22b-using-decl e: accepted
 method-2026-12-22b-using-struct a: refused, struct-mutation-possible
 method-2026-12-22b-using-struct b: refused, struct-mutation-possible
 method-2026-12-22b-using-struct c: refused, struct-mutation-possible
