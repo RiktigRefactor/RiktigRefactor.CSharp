@@ -427,7 +427,7 @@ public static class UnrollLoopRefactoring
             }
 
             var header = loop.DescendantTokens().TakeWhile(token => token != body.GetFirstToken()).ToList();
-            if (header.Select((token, index) => (token, index)).Any(pair => (pair.index > 0 && HasDirective(pair.token.LeadingTrivia)) || HasDirective(pair.token.TrailingTrivia)))
+            if (header.Select((token, index) => (token, index)).Any(pair => (pair.index > 0 && Directives.HasDirective(pair.token.LeadingTrivia)) || Directives.HasDirective(pair.token.TrailingTrivia)))
             {
                 return Refused(RefusalCodes.PreprocessorRegion, "The loop header has a directive.");
             }
@@ -446,8 +446,6 @@ public static class UnrollLoopRefactoring
 
         static bool ReadsUnassignedStorage(SyntaxNode node)
             => node is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.AddressOfExpression } or IdentifierNameSyntax { Identifier.ValueText: "SkipInit" };
-
-        static bool HasDirective(SyntaxTriviaList trivia) => trivia.Any(item => item.IsDirective);
 
         static bool TargetsLoop(SyntaxNode node, StatementSyntax body)
         {
