@@ -49,7 +49,7 @@ public class BindingVerifier
             var newDocument = this._newSolution.GetDocument(oldDocument.Id);
             if (newDocument is null)
             {
-                return InternalFailure($"Document {oldDocument.FilePath ?? oldDocument.Name} disappeared.");
+                return RefactoringResult.InternalFailure($"Document {oldDocument.FilePath ?? oldDocument.Name} disappeared.");
             }
 
             var oldModel = await oldDocument.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
@@ -221,7 +221,4 @@ public class BindingVerifier
 
     static RefusalReason BindingChanged(SimpleNameSyntax oldName, string message)
         => new(RefusalCodes.BindingWouldChange, message, Ranges.FromSpan(oldName.SyntaxTree, oldName.Identifier.Span), null);
-
-    static RefusalReason InternalFailure(string message)
-        => new(RefusalCodes.InternalVerificationFailed, message, null, "Please report this as a bug.");
 }
