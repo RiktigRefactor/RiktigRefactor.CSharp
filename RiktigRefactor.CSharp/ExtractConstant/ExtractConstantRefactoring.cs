@@ -64,10 +64,10 @@ public static class ExtractConstantRefactoring
         }
 
         var type = model.GetTypeInfo(occurrences[0], cancellationToken).Type!;
-        var sameAsSelection = occurrences.Skip(1).FirstOrDefault(other => other.ToString() != occurrences[0].ToString() || !SymbolEqualityComparer.Default.Equals(model.GetTypeInfo(other, cancellationToken).Type, type));
-        if (sameAsSelection is not null)
+        var differing = occurrences.Skip(1).FirstOrDefault(other => other.ToString() != occurrences[0].ToString() || !SymbolEqualityComparer.Default.Equals(model.GetTypeInfo(other, cancellationToken).Type, type));
+        if (differing is not null)
         {
-            return RefactoringResult.Refuse(RefusalCodes.OccurrenceDiffers, "An additional occurrence is not written the same as the selection, or has another type.", Where(sameAsSelection.Span));
+            return RefactoringResult.Refuse(RefusalCodes.OccurrenceDiffers, "An additional occurrence is not written the same as the selection, or has another type.", Where(differing.Span));
         }
 
         if (spans.Distinct().Count() != spans.Count)
