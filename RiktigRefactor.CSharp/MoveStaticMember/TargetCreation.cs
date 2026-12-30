@@ -120,8 +120,7 @@ public class TargetCreation
             pieces.Add(new LiteralPiece(Newline));
         }
 
-        INamespaceSymbol createdNamespace = createdType.ContainingNamespace;
-        var (header, footer) = Layout(ImportsForMovedDeclaration.NamespaceName(createdNamespace), new DeclarationPiece(this._typeName, Anchor));
+        var (header, footer) = Layout(ImportsForMovedDeclaration.NamespaceName(createdType.ContainingNamespace), new DeclarationPiece(this._typeName, Anchor));
         pieces.AddRange([.. header, .. moved, .. footer]);
         return new CreatedDocument(DocumentId, this._name, this._folders, this._filePath, this._encoding, pieces);
     }
