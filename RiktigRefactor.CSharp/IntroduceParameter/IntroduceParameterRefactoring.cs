@@ -155,8 +155,8 @@ public static class IntroduceParameterRefactoring
         if (expression.ReplacedDeclaration is not { } declaration)
         {
             var span = expression.Selected.Span;
-            var before = span.Start > 0 && IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
-            var after = span.End < text.Length && IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
+            var before = span.Start > 0 && IdentifierText.IsIdentifierCharacter(text[span.Start - 1]) ? " " : string.Empty;
+            var after = span.End < text.Length && IdentifierText.IsIdentifierCharacter(text[span.End]) ? " " : string.Empty;
             return SourceEdit.Replace(document, span, new LiteralPiece(before), new NamePiece(newName, new BindsToDeclaration(Anchor)), new LiteralPiece(after));
         }
 
@@ -166,8 +166,6 @@ public static class IntroduceParameterRefactoring
             && !declaration.ContainsDirectives;
         return isAlone ? SourceEdit.Delete(document, TextSpan.FromBounds(first.Start, last.EndIncludingLineBreak)) : null;
     }
-
-    static bool IsIdentifierCharacter(char character) => char.IsLetterOrDigit(character) || character == '_';
 
     record Request(TextSpan Selection, string NewName, bool UseDefaultValue, bool AllowCallerInfoChanges);
 }
