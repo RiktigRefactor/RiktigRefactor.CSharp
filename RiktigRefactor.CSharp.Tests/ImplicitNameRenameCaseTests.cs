@@ -279,4 +279,15 @@ public class ImplicitNameRenameCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The record's synthesized Deconstruct implements the interface member by its name, and no name shows that it no longer would.
+    [Fact]
+    [Spec("C# spec §15.16 Record classes")]
+    [Spec("C# spec §19.6.5 Interface mapping")]
+    public Task RecordImplementsRenamedInterfaceMember()
+        => RenameCase.InDirectory("implicit-name/record-implements-renamed-interface-member")
+            .RenameTo("Split")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

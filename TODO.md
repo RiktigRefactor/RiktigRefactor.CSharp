@@ -2,9 +2,6 @@
 
 ## Remaining work
 
-- Rename refuses every name in the solution (`binding-would-change`) when the program calls a record's synthesized `ToString`, `Equals`, `GetHashCode` or `Deconstruct` by name, even if the renamed symbol has nothing to do with the record.
-  `BindingVerifier` looks for a token with the member's name where the member is declared, but a synthesized member has the location of the record's name; `SymbolIdentity.DeclaringTokenText` should give that name, as it does for constructors.
-  In this repo, [one call](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/blob/3d2cb26a8470c2c0726fa49cb3bcb6b067fc1642/RiktigRefactor.CSharp.Attacks/AttackRunner.cs#L86) blocks every rename in the whole solution.
 - A source generator of the workspace that was edited but not built again still generates what the last build of it did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - C# lacks these things that Python has, the most useful for the effort first; the issues have the details and counts:
