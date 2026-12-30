@@ -65,7 +65,7 @@ public class BindingVerifier
             {
                 return new RefusalReason(
                     RefusalCodes.BindingWouldChange,
-                    $"Renaming would require rewriting `{Truncate(unexpected.ToString().Trim())}`, beyond changing and qualifying names, which can't be verified.",
+                    $"Renaming would require rewriting `{Analysis.ShortText.Truncate(unexpected.ToString().Trim())}`, beyond changing and qualifying names, which can't be verified.",
                     Ranges.FromSpan(unexpected.SyntaxTree!, unexpected.Span),
                     null);
             }
@@ -218,8 +218,6 @@ public class BindingVerifier
         this._changeMaps[documentId] = map;
         return map;
     }
-
-    static string Truncate(string text) => text.Length <= 60 ? text : text[..60] + "...";
 
     static RefusalReason BindingChanged(SimpleNameSyntax oldName, string message)
         => new(RefusalCodes.BindingWouldChange, message, Ranges.FromSpan(oldName.SyntaxTree, oldName.Identifier.Span), null);

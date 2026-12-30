@@ -23,4 +23,6 @@ public static class ShortText
         var text = node.ToString().Trim();
         return text.Length <= 60 ? text : text[..60] + "...";
     }
+
+    internal static string Truncate(string text) => text.Length <= 60 ? text : text[..60] + "...";
 }
