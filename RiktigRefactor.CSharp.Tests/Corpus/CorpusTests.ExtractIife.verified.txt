@@ -152,12 +152,12 @@ author-await-ctx2-fuzz-2-0001 a3: accepted
 author-await-ctx2-fuzz-2-0001 a5: accepted
 author-await-ctx2-fuzz-2-0002 a4: refused, contains-await
 author-await-ctx2-fuzz-2-0002 a6: refused, contains-await
-author-await-ctx2-fuzz-2-0002 a9: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0002 a9: refused, captured-variable
 author-await-ctx2-fuzz-2-0003 a4: accepted
 author-await-ctx2-fuzz-2-0003 a5: accepted
 author-await-ctx2-fuzz-2-0003 a8: refused, contains-await
 author-await-ctx2-fuzz-2-0003 a9: accepted
-author-await-ctx2-fuzz-2-0004 a10: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0004 a10: accepted
 author-await-ctx2-fuzz-2-0004 a11: refused, non-local-control-flow
 author-await-ctx2-fuzz-2-0004 a13: accepted
 author-await-ctx2-fuzz-2-0004 a14: refused, method-identity-observable
@@ -180,7 +180,7 @@ author-await-ctx2-fuzz-2-0006 a7: accepted
 author-await-ctx2-fuzz-2-0006 a9: refused, invalid-selection
 author-await-ctx2-fuzz-2-0007 a10: accepted
 author-await-ctx2-fuzz-2-0007 a4: accepted
-author-await-ctx2-fuzz-2-0007 a6: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0007 a6: refused, contains-await
 author-await-ctx2-fuzz-2-0008 a11: refused, contains-await
 author-await-ctx2-fuzz-2-0008 a14: accepted
 author-await-ctx2-fuzz-2-0008 a15: refused, invalid-selection
@@ -837,15 +837,15 @@ b3-strings_trivia f: accepted
 b3-strings_trivia g: accepted
 b3-strings_trivia h: accepted
 b3-using_disp a: refused, disposal-would-move
-b3-using_disp b: refused, disposal-would-move
+b3-using_disp b: accepted
 b3-using_disp c: accepted
 b3-using_disp d: accepted
 b3-using_disp e: refused, struct-mutation-possible
 b3-using_disp f: refused, struct-mutation-possible
 b3-using_disp g: refused, would-introduce-errors
-b3-using_disp h: refused, disposal-would-move
+b3-using_disp h: accepted
 b3-using_disp i: accepted
-b3-using_disp j: refused, disposal-would-move
+b3-using_disp j: accepted
 b3x-keywords_names a: accepted
 b3x-keywords_names b: refused, this-not-rewritable
 b3x-keywords_names c: refused, would-introduce-errors
@@ -7612,7 +7612,7 @@ iife-2026-12-22b-using-decl a: refused, disposal-would-move
 iife-2026-12-22b-using-decl b: refused, disposal-would-move
 iife-2026-12-22b-using-decl c: accepted
 iife-2026-12-22b-using-decl d: accepted
-iife-2026-12-22b-using-decl e: refused, disposal-would-move
+iife-2026-12-22b-using-decl e: accepted
 iife-2026-12-22b-using-struct a: refused, struct-mutation-possible
 iife-2026-12-22b-using-struct b: refused, struct-mutation-possible
 iife-2026-12-22b-using-struct c: refused, struct-mutation-possible

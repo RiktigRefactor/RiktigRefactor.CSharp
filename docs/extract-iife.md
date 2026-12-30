@@ -28,6 +28,7 @@ It accepts only kinds of code that are known to mean the same in a lambda, and r
 - code that assigns or changes a variable that something else can see before the lambda returns (captured variables that anything may assign after their declaration, `ref` variables, variables whose address is taken or that are passed by reference to code that may use pointers, or any assignment inside a `try` that is read outside the selection);
 - a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`: it would stop existing when the lambda returns;
 - a variable of a struct type from a compiled library, or from a project that uses one, because a member of the struct may use pointers; the libraries of .NET and of its compiler (`Microsoft.CodeAnalysis`) are trusted not to keep one;
+- a `using` declaration, unless the selection goes on to the end of its block or its `return` leaves the function, because its resource would be disposed at another time;
 - a local that `Unsafe.SkipInit` leaves without a value, which keeps what was in its place before;
 - `return` out of a selection that another path goes on after, and in top-level statements;
 - a selection with a `return` in a function that returns a reference, a `ref struct`, a pointer or a type without a name, or of an async function whose type is not `void`, `Task` or `ValueTask`;

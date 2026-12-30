@@ -385,9 +385,9 @@ public static class ExtractionPreconditions
             return null;
         }
 
-        // A selection that ends the function around it also ends the block, and nothing runs between the two.
+        // A selection that ends its block or the function around it leaves nothing that runs between its end and the end of the block.
         var usingDeclaration = selection.Statements.OfType<LocalDeclarationStatementSyntax>().FirstOrDefault(declaration => declaration.UsingKeyword != default);
-        if (usingDeclaration is not null && plan.ReturnOfFunction is null)
+        if (usingDeclaration is not null && plan.ReturnOfFunction is null && !EndsBlock(selection.Statements[^1]))
         {
             return Refuse(
                 RefusalCodes.DisposalWouldMove,
@@ -425,6 +425,8 @@ public static class ExtractionPreconditions
 
         return null;
     }
+
+    static bool EndsBlock(StatementSyntax statement) => statement.Parent is BlockSyntax block && block.Statements[^1] == statement;
 
     /// <summary>A block can use its local functions before it declares them, and without the declaration a name may find a method instead.</summary>
     static RefusalReason? FindLocalFunctionUsedOutside(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)

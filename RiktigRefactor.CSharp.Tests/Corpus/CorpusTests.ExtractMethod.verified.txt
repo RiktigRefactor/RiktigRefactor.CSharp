@@ -96,7 +96,7 @@ author-await-aw2-fuzz-2-0001 a20: refused, unsupported-construct
 author-await-aw2-fuzz-2-0001 a3: accepted
 author-await-aw2-fuzz-2-0001 a5: accepted
 author-await-aw2-fuzz-2-0002 a4: accepted
-author-await-aw2-fuzz-2-0002 a6: refused, disposal-would-move
+author-await-aw2-fuzz-2-0002 a6: accepted
 author-await-aw2-fuzz-2-0003 a10: accepted
 author-await-aw2-fuzz-2-0003 a11: accepted
 author-await-aw2-fuzz-2-0003 a12: accepted
@@ -154,7 +154,7 @@ author-await-ctx1-fuzz-1-0000 a22: accepted
 author-await-ctx1-fuzz-1-0000 a24: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0000 a26: accepted
 author-await-ctx1-fuzz-1-0000 a28: accepted
-author-await-ctx1-fuzz-1-0000 a31: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0000 a31: accepted
 author-await-ctx1-fuzz-1-0000 a33: accepted
 author-await-ctx1-fuzz-1-0000 a34: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0000 a36: refused, method-identity-observable
@@ -191,7 +191,7 @@ author-await-ctx1-fuzz-1-0005 a12: accepted
 author-await-ctx1-fuzz-1-0005 a14: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0005 a2: accepted
 author-await-ctx1-fuzz-1-0005 a4: refused, contains-await
-author-await-ctx1-fuzz-1-0005 a8: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0005 a8: refused, method-identity-observable
 author-await-ctx1-fuzz-1-0006 a15: accepted
 author-await-ctx1-fuzz-1-0006 a17: refused, writes-lost-on-exception
 author-await-ctx1-fuzz-1-0006 a21: accepted
@@ -203,7 +203,7 @@ author-await-ctx1-fuzz-1-0006 a4: accepted
 author-await-ctx1-fuzz-1-0006 a6: refused, disposal-would-move
 author-await-ctx1-fuzz-1-0006 a9: refused, writes-lost-on-exception
 author-await-ctx1-fuzz-1-0007 a12: refused, contains-await
-author-await-ctx1-fuzz-1-0007 a16: refused, disposal-would-move
+author-await-ctx1-fuzz-1-0007 a16: accepted
 author-await-ctx1-fuzz-1-0007 a19: accepted
 author-await-ctx1-fuzz-1-0007 a20: refused, contains-await
 author-await-ctx1-fuzz-1-0007 a7: accepted
@@ -7531,7 +7531,7 @@ method-2026-12-22b-using-decl a: refused, disposal-would-move
 method-2026-12-22b-using-decl b: refused, disposal-would-move
 method-2026-12-22b-using-decl c: accepted
 method-2026-12-22b-using-decl d: accepted
-method-2026-12-22b-using-decl e: refused, disposal-would-move
+method-2026-12-22b-using-decl e: accepted
 method-2026-12-22b-using-struct a: refused, struct-mutation-possible
 method-2026-12-22b-using-struct b: refused, struct-mutation-possible
 method-2026-12-22b-using-struct c: refused, struct-mutation-possible
