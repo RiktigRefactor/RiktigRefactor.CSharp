@@ -13,6 +13,8 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// </summary>
 public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
 {
+    readonly StructsWithoutCode _structsWithoutCode = new(unsafeCodeReach, cancellationToken);
+
     public LastingReferences(SemanticModel model, CancellationToken cancellationToken)
         : this(model, new UnsafeCodeReach(model.Compilation, cancellationToken), cancellationToken)
     {
@@ -22,6 +24,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         => code.DescendantNodes()
             .SelectMany(FindReferencedExpressions)
             .Select(FindVariable)
+            .Concat(code.DescendantNodes().OfType<SingleVariableDesignationSyntax>().Select(FindVariableThatItsAssignerMayKeep))
             .OfType<ISymbol>()
             .ToHashSet(SymbolEqualityComparer.Default);
 
@@ -95,9 +98,10 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     /// An implementation chosen at run time, such as an override or the target of a delegate, is taken to be in the code that calls it or in the assemblies that code references.
     /// </summary>
     bool MayRunUnsafeCode(IMethodSymbol method)
-        => method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
-            || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
-            || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly));
+        => !this._structsWithoutCode.Contains(method.ContainingType)
+            && (method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
+                || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
+                || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly)));
 
     static bool HasImplementationChosenAtRunTime(IMethodSymbol method)
         => method.MethodKind is MethodKind.DelegateInvoke or MethodKind.FunctionPointerSignature
@@ -140,21 +144,36 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
 
     /// <summary>
     /// Members of a struct get a reference to the variable they are called on, often without any syntax at the call, as in <c>foreach</c>, <c>using</c> or deconstruction;
-    /// a struct from code that may use pointers may keep it.
+    /// a struct from code that may use pointers may keep it, unless none of its members was written by hand and this use of the variable passes it to nothing else.
     /// </summary>
     bool HasTypeWhoseMembersCanKeepReferences(IdentifierNameSyntax name)
-        => model.GetSymbolInfo(name, cancellationToken).Symbol switch
-        {
-            ILocalSymbol local => MembersMayRunUnsafeCode(local.Type),
-            IParameterSymbol parameter => MembersMayRunUnsafeCode(parameter.Type),
-            _ => false,
-        };
+        => TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol) is { } type
+            && IsFromCodeThatMayUsePointers(type)
+            && (MembersMayRunUnsafeCode(type) || model.GetOperation(name, cancellationToken) is not { } use || !new CopiedValues(MayRunUnsafeCode).IsCopied(use));
 
-    bool MembersMayRunUnsafeCode(ITypeSymbol type) => type switch
+    static ITypeSymbol? TypeOfVariable(ISymbol? symbol) => symbol switch
     {
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || named.TypeArguments.Any(MembersMayRunUnsafeCode),
-        _ => false,
+        ILocalSymbol local => local.Type,
+        IParameterSymbol parameter => parameter.Type,
+        _ => null,
     };
+
+    /// <summary>The variable of a struct type that an <c>out</c> argument or a positional pattern declares, when the method that assigns it may keep a reference to it.</summary>
+    ISymbol? FindVariableThatItsAssignerMayKeep(SingleVariableDesignationSyntax designation)
+        => model.GetDeclaredSymbol(designation, cancellationToken) is ILocalSymbol local && IsFromCodeThatMayUsePointers(local.Type) && IsAssignedThroughReference(designation) ? local : null;
+
+    bool IsAssignedThroughReference(SingleVariableDesignationSyntax designation)
+        => designation.Parent is DeclarationExpressionSyntax { Parent: ArgumentSyntax { Parent: BaseArgumentListSyntax } argument }
+            ? model.GetOperation(argument, cancellationToken) is not IArgumentOperation || IsKeptByCall(argument)
+            : designation.Ancestors().TakeWhile(ancestor => ancestor is PatternSyntax or SubpatternSyntax or PropertyPatternClauseSyntax or PositionalPatternClauseSyntax or VariableDesignationSyntax)
+                .Any(ancestor => ancestor is PositionalPatternClauseSyntax or VarPatternSyntax { Designation: ParenthesizedVariableDesignationSyntax });
+
+    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) && !this._structsWithoutCode.Contains(named));
+
+    bool IsFromCodeThatMayUsePointers(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly));
+
+    static bool IsOrHoldsStruct(ITypeSymbol type, Predicate<INamedTypeSymbol> condition)
+        => type is INamedTypeSymbol { TypeKind: TypeKind.Struct } named && (condition(named) || named.TypeArguments.Any(argument => IsOrHoldsStruct(argument, condition)));
 
     /// <summary>A user-defined operator can take its operands by <c>in</c> or <c>ref</c>.</summary>
     bool IsOperandOfOperatorThatCanKeepReferences(ExpressionSyntax expression)

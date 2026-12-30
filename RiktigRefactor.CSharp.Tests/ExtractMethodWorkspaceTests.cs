@@ -197,6 +197,23 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
+    // The project uses a library whose code can't be read, but none of these structs has code of its own that could keep a pointer to it.
+    [Theory]
+    [InlineData("readonly record struct Point(int X);")]
+    [InlineData("struct Point { public int X; }")]
+    [InlineData("struct Point { public int X; public int Y { get; set; } public static int Count = 1; public const int Most = 2; }")]
+    [InlineData("struct Point { public int X { get; } public string Name { get; init; } public System.DateTime? Time; public System.DayOfWeek Day; }")]
+    [InlineData("struct Point { public int X; public Size Size; } record struct Size(int Width) { public int Height { get; set; } = 1; }")]
+    [InlineData("struct Point { public int X; public class Reader { public int Read(Point point) => point.X; } }")]
+    [InlineData("struct Point { public int X; public System.Collections.Immutable.ImmutableArray<Point> Next; }")]
+    [InlineData("partial struct Point { public int X; } partial struct Point { public int Y; }")]
+    public async Task ExtractsAReadOfAStructWithoutCodeBesideAnUnknownLibrary(string declaration)
+    {
+        var result = await ExtractReadOfPointAsync(declaration);
+
+        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
+    }
+
     // Each of these structs has code that could keep a pointer to it, or a field of a type that may have such code.
     [Theory]
     [InlineData("struct Point { public int X; public void Show() { } }")]
