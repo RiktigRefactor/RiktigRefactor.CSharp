@@ -351,13 +351,19 @@ public class ReplaceDuplicateMethodPlanner
 
     static InvocationExpressionSyntax? InvocationOf(SimpleNameSyntax name)
     {
+        ExpressionSyntax invoked = InvokedExpressionOf(name);
+        return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked ? invocation : null;
+    }
+
+    private static ExpressionSyntax InvokedExpressionOf(SimpleNameSyntax name)
+    {
         ExpressionSyntax invoked = name.Parent switch
         {
             MemberAccessExpressionSyntax memberAccess when memberAccess.Name == name => memberAccess,
             MemberBindingExpressionSyntax binding => binding,
             _ => name,
         };
-        return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked ? invocation : null;
+        return invoked;
     }
 
     RefusalReason? FindReferenceProblem(SemanticModel model, SimpleNameSyntax name, ReferenceKind kind)
