@@ -56,12 +56,10 @@ public static class BatchRunner
             var prepared = run.PreparedAlone(index);
             var document = prepared.Document!;
             var description = await prepared.Runnable!.Describe(document, await document.GetTextAsync(cancellationToken).ConfigureAwait(false), cancellationToken).ConfigureAwait(false);
-            var file = RelativeTo(workspaceRoot, document);
+            var file = RefactoringCommand.RelativeTo(workspaceRoot, document);
             applied.Add(new AppliedRefactoring(description, prepared.TrailerOptions, file, results[index].Result.Warnings));
         }
 
         return CommitMessages.Build(applied, run.Edits.Select(edit => edit.File).Distinct().Count());
     }
-
-    private static string RelativeTo(string workspaceRoot, Document document) => Path.GetRelativePath(workspaceRoot, document.FilePath!).Replace('\\', '/');
 }
