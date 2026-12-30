@@ -12,7 +12,7 @@ namespace RiktigRefactor.CSharp.ChangeComment;
 
 /// <summary>
 /// What the edit of a comment could change where a project compiles files that are not loaded (<see cref="ConditionalSourceFiles"/>).
-/// The code of the edited file stays the same in every configuration (<see cref="ConditionalRegions"/>), so it can matter only to what reads the text of the file or names a place in it.
+/// The code of the edited file stays the same in every configuration (<see cref="CommentsInEveryConfiguration"/>), so it can matter only to what reads the text of the file or names a place in it.
 /// </summary>
 public static class UnloadedCode
 {
