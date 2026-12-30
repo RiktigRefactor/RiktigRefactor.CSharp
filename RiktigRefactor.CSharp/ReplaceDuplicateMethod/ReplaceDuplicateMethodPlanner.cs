@@ -351,7 +351,7 @@ public class ReplaceDuplicateMethodPlanner
 
     static InvocationExpressionSyntax? InvocationOf(SimpleNameSyntax name)
     {
-        ExpressionSyntax invoked = MethodTargets.InvokedExpressionOf(name);
+        var invoked = MethodTargets.InvokedExpressionOf(name);
         return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked ? invocation : null;
     }
 

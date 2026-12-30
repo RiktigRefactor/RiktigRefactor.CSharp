@@ -227,7 +227,7 @@ public static class ExtractionPreconditions
         return Refuse(CodeForUnnameable(unnameable), $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
     }
 
-    private static string CodeForUnnameable(ITypeSymbol unnameable) => IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
+    static string CodeForUnnameable(ITypeSymbol unnameable) => IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
 
     /// <summary>An async function that is awaited goes on as the selection did, but it catches the exceptions of its code, and puts back the ambient values that its code changes, when it returns.</summary>
     static RefusalReason? FindAwaitProblem(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)

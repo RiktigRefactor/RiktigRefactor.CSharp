@@ -194,7 +194,7 @@ public class FunctionReferences
 
     static (SyntaxNode? Call, BaseArgumentListSyntax? Arguments) InvocationOf(SimpleNameSyntax name)
     {
-        ExpressionSyntax callee = MethodTargets.InvokedExpressionOf(name);
+        var callee = MethodTargets.InvokedExpressionOf(name);
         return callee.Parent is InvocationExpressionSyntax invocation && invocation.Expression == callee ? (invocation, invocation.ArgumentList) : (null, null);
     }
 

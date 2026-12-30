@@ -206,7 +206,7 @@ public class MethodEquivalence
 
     static bool IsInvokedName(SimpleNameSyntax name)
     {
-        ExpressionSyntax invoked = MethodTargets.InvokedExpressionOf(name);
+        var invoked = MethodTargets.InvokedExpressionOf(name);
         return invoked.Parent is InvocationExpressionSyntax invocation && invocation.Expression == invoked;
     }
 

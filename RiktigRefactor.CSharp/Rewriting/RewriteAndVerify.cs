@@ -161,7 +161,7 @@ public static class RewriteAndVerify
         return CallerInfoChanges.Apply(result, [.. callerInfoChangesTheEditsHide, .. callerInfoChanges], allowCallerInfoChanges);
     }
 
-    private static RefactoringResult RefuseNewErrors(List<Diagnostic> newErrors, IReadOnlyDictionary<string, string> refusalCodesForErrors)
+    static RefactoringResult RefuseNewErrors(List<Diagnostic> newErrors, IReadOnlyDictionary<string, string> refusalCodesForErrors)
     {
         var code = newErrors.Select(error => refusalCodesForErrors.GetValueOrDefault(error.Id)).FirstOrDefault(found => found is not null);
         return RefactoringResult.Refuse(
