@@ -71,6 +71,18 @@ public class ReplaceDuplicateMethodCommandTests : IDisposable
         Assert.Equal(source, File.ReadAllText(PathOf("Program.cs")));
     }
 
+    [Fact]
+    public async Task CommitSubjectSaysThatTheReplacedMethodIsADuplicate()
+    {
+        WriteProject(ProgramSource);
+        await RestoreAsync();
+
+        var (exitCode, output, error) = await RunAsync(at: "5:23", keepFile: null, keepAt: "3:23", apply: false, json: false, commit: CommitRequest.MessageOnly);
+
+        Assert.True(exitCode == RefactoringCommand.ExitSuccess, error);
+        Assert.Contains(". r Replace Duplicate `Order.Sum` with `Order.Total`\n", output, StringComparison.Ordinal);
+    }
+
     string PathOf(string name) => Path.Combine(this._directory, name);
 
     void WriteProject(string source)
@@ -93,11 +105,11 @@ public class ReplaceDuplicateMethodCommandTests : IDisposable
         Assert.True(restore.ExitCode == 0, output);
     }
 
-    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? keepFile, string keepAt, bool apply, bool json)
+    async Task<(int ExitCode, string Output, string Error)> RunAsync(string at, string? keepFile, string keepAt, bool apply, bool json, CommitRequest commit = CommitRequest.None)
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var arguments = new ReplaceDuplicateMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, keepFile, keepAt, apply, json);
+        var arguments = new ReplaceDuplicateMethodArguments(PathOf("Sample.csproj"), PathOf("Program.cs"), at, keepFile, keepAt, apply, json, Commit: commit);
         var exitCode = await ReplaceDuplicateMethodCommand.RunAsync(arguments, output, error, TestContext.Current.CancellationToken);
         return (exitCode, output.ToString(), error.ToString());
     }

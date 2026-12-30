@@ -91,7 +91,7 @@ public static class CommitDescriptions
         var keepDocument = arguments.KeepFile is null ? document : RefactoringCommand.FindDocument(document.Project.Solution, arguments.KeepFile);
         var keepText = await keepDocument.GetTextAsync(cancellationToken).ConfigureAwait(false);
         var kept = await SymbolAtAsync(keepDocument, keepText, arguments.KeepAt, cancellationToken).ConfigureAwait(false);
-        return new("replace-duplicate-method", $"Replace `{Qualified(duplicate)}` with `{Qualified(kept)}`", arguments.At);
+        return new("replace-duplicate-method", $"Replace Duplicate `{Qualified(duplicate)}` with `{Qualified(kept)}`", arguments.At);
     }
 
     /// <summary>The commands that take a cursor and nothing else.</summary>
