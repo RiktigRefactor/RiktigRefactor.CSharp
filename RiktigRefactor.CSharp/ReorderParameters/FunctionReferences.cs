@@ -194,19 +194,8 @@ public class FunctionReferences
 
     static (SyntaxNode? Call, BaseArgumentListSyntax? Arguments) InvocationOf(SimpleNameSyntax name)
     {
-        ExpressionSyntax callee = InvokedExpressionOf(name);
+        ExpressionSyntax callee = MethodTargets.InvokedExpressionOf(name);
         return callee.Parent is InvocationExpressionSyntax invocation && invocation.Expression == callee ? (invocation, invocation.ArgumentList) : (null, null);
-    }
-
-    private static ExpressionSyntax InvokedExpressionOf(SimpleNameSyntax name)
-    {
-        ExpressionSyntax callee = name.Parent switch
-        {
-            MemberAccessExpressionSyntax access when access.Name == name => access,
-            MemberBindingExpressionSyntax binding => binding,
-            _ => name,
-        };
-        return callee;
     }
 
     static ArgumentListSyntax? ArgumentsOf(SyntaxNode call) => call switch
