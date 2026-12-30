@@ -13,7 +13,7 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     /// <summary>More types than this in the fields of one struct are not looked at, because the fields of a generic struct can have ever longer types.</summary>
     const int MostTypes = 100;
 
-    readonly Dictionary<ITypeSymbol, bool> _answers = new(SymbolEqualityComparer.Default);
+    readonly Dictionary<ITypeSymbol, bool> _answers = [with(SymbolEqualityComparer.Default)];
 
     public bool Contains(ITypeSymbol? type)
     {
