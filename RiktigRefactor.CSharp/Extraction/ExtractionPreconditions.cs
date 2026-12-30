@@ -510,7 +510,7 @@ public static class ExtractionPreconditions
 
             if (UnnameableTypePart(ExtractionPlan.TypeOf(variable)) is { } unnameable)
             {
-                var code = CodeForUnnameableVariable(unnameable);
+                var code = CodeForUnnameable(unnameable);
                 return Refuse(code, $"`{variable.Name}` has type `{unnameable.ToDisplayString()}`, which can't be passed to a {form.Noun}.", at, null);
             }
         }
@@ -541,8 +541,6 @@ public static class ExtractionPreconditions
 
         return null;
     }
-
-    private static string CodeForUnnameableVariable(ITypeSymbol unnameable) => IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
 
     /// <summary>`Unsafe.SkipInit(out x)` makes the compiler take a variable for assigned that has only what its storage happens to hold.</summary>
     static ISymbol? FindVariableWithSkippedInitialization(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)
