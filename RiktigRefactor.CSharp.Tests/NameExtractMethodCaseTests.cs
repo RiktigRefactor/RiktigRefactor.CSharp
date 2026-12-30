@@ -13,6 +13,14 @@ public class NameExtractMethodCaseTests
             .ExpectRefusal("name-collision")
             .RunAsync();
 
+    // `method` is a keyword only in front of an attribute, where no name of a method can stand.
+    [Fact]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task AttributeTarget()
+        => ExtractMethodCase.InDirectory("name/attribute-target")
+            .Named("method")
+            .RunAsync();
+
     // In the configuration that compiles the region, `Scale(1)` could mean the new method.
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]
@@ -22,7 +30,7 @@ public class NameExtractMethodCaseTests
             .ExpectRefusal("preprocessor-region")
             .RunAsync();
 
-    // A contextual keyword is a keyword in some places, so the tool takes none as a name.
+    // `await` is a keyword in an async function, where the name could stand.
     [Fact]
     [Spec("C# spec §6.4.4 Keywords")]
     public Task ContextualKeyword()

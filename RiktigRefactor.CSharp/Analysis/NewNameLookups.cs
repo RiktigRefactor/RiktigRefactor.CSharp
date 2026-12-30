@@ -13,11 +13,17 @@ public static class NewNameLookups
     /// <summary>Words that mean something to the compiler where a name can stand, and that Roslyn does not list as contextual keywords.</summary>
     static readonly HashSet<string> WordsWithMeaning = [with(StringComparer.Ordinal), "dynamic", "nint", "nuint", "notnull", "unmanaged", "field", "extension", "allows", "var", "nameof", "_"];
 
-    /// <summary>True for an identifier that means nothing to the compiler anywhere, and that is written as the compiler reads it.</summary>
+    /// <summary>
+    /// Contextual keywords that mean something only between the bracket and the colon of `[method: Obsolete]`, where no name of a declaration can stand.
+    /// `field` is one too, but it also means the field of a property.
+    /// </summary>
+    static readonly HashSet<string> AttributeTargets = [with(StringComparer.Ordinal), "assembly", "method", "module", "param", "property", "type", "typevar"];
+
+    /// <summary>True for an identifier that means nothing to the compiler where a name can stand, and that is written as the compiler reads it.</summary>
     public static bool IsPlainIdentifier(string name)
         => SyntaxFacts.IsValidIdentifier(name)
             && SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None
-            && SyntaxFacts.GetContextualKeywordKind(name) == SyntaxKind.None
+            && (SyntaxFacts.GetContextualKeywordKind(name) == SyntaxKind.None || AttributeTargets.Contains(name))
             && !WordsWithMeaning.Contains(name)
             && name.All(character => char.GetUnicodeCategory(character) != UnicodeCategory.Format)
             && name.IsNormalized();

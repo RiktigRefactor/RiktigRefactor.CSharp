@@ -104,6 +104,15 @@ public class OccurrencesExtractVariableCaseTests
             .ReplacingAll(2)
             .RunAsync();
 
+    // `method` is a keyword only between `[` and `:`, where no expression can stand.
+    [Fact]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task NameThatIsAttributeTarget()
+        => ExtractVariableCase.InDirectory("success/name-that-is-attribute-target")
+            .Named("method")
+            .ReplacingAll(7)
+            .RunAsync();
+
     // The caller names them, and the others stay.
     [Fact]
     [Spec("C# spec §13.6.2 Local variable declarations")]
