@@ -63,6 +63,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
 ## Contents
 
 * [Install](#install)
+  * [Which .NET SDK your project can use](#which-net-sdk-your-project-can-use)
 * [What it can do](#what-it-can-do)
   * [Rename](#rename)
   * [Extract Non-capturing Lambda / IIFE](#extract-non-capturing-lambda--iife)
@@ -104,6 +105,7 @@ The latest adversarial pass over the ✅ refactorings, by Fable (189 tries, 97 a
 ## Install
 
 It needs Node.js 22 or later, to install it, and the .NET SDK 11 or later, to run it.
+Your project can use an [older SDK](#which-net-sdk-your-project-can-use).
 
 ```shell
 npm install -g riktig-cs
@@ -119,7 +121,14 @@ When npm has a newer version, `riktig-cs` says so on stderr after it runs; it ch
 Set `RIKTIG_NO_UPDATE_CHECK=1` to turn that off.
 
 `riktig-cs` runs with `dotnet` on the `PATH`, or `RIKTIG_DOTNET` if it is set.
-It loads your solution with that SDK's MSBuild, so use one that builds your project.
+
+### Which .NET SDK your project can use
+
+The .NET SDK 11 is only what `riktig-cs` itself runs on.
+It loads your solution with the SDK that `dotnet build` would use there: the one that your `global.json` asks for, or else the newest one installed.
+That can be the .NET SDK 8 or later, next to SDK 11 on the same machine; your `global.json` and target frameworks stay as they are.
+When the SDK that `global.json` asks for is not installed, `riktig-cs` says which one is missing.
+`riktig-cs doctor` shows the SDK that it loaded your solution with.
 
 ## What it can do
 
