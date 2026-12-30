@@ -487,6 +487,87 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The first read of `p.X`, before the selection, calls the getter, which keeps a pointer to `p`, and `Poke` writes through it between the reads in the selection.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByStructGetter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-struct-getter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variable that the `out` argument declares is assigned through a reference, which the method keeps, although the struct has no code.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.4 Output parameters")]
+    public Task AddressKeptByOutArgument()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-out-argument")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern passes `start` itself to `Deconstruct`, which keeps a pointer to it, although the struct has no code.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task AddressKeptByPositionalPattern()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-positional-pattern")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A tuple calls the `ToString` of its elements in place, so a type argument counts like the type of a field.
+    [Fact]
+    [Spec("C# spec §8.3.11 Tuple types")]
+    public Task AddressKeptByToStringOfTupleField()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-to-string-of-tuple-field")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The part of the struct that is declared first has no code, and the other one has.
+    [Fact]
+    [Spec("C# spec §15.2.7 Partial type declarations")]
+    public Task AddressKeptByOtherPartOfStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-other-part-of-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The property has a `set;` like an automatic one, but its getter passes the `field` by reference.
+    [Fact]
+    [Spec("C# feature: field-backed properties")]
+    public Task AddressKeptByAccessorWithFieldKeyword()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-accessor-with-field-keyword")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The struct has no code, but a method that gets it by `in`, without any syntax at the call, keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressOfStructWithoutCodeKeptByCallee()
+        => ExtractMethodCase.InDirectory("refuse/address-of-struct-without-code-kept-by-callee")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The struct has no code, but the extension that `foreach` calls gets it by `in` and keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task AddressOfStructWithoutCodeKeptByForeach()
+        => ExtractMethodCase.InDirectory("refuse/address-of-struct-without-code-kept-by-foreach")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The struct has no code, but a method that is chosen at run time gets its field by `ref` and keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task AddressOfStructWithoutCodeKeptByDynamicCall()
+        => ExtractMethodCase.InDirectory("refuse/address-of-struct-without-code-kept-by-dynamic-call")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A user-defined operator takes the variable by `in` and keeps a pointer to it.
     [Fact]
     [Spec("C# spec §15.10 Operators")]

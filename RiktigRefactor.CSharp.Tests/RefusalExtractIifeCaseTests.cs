@@ -476,6 +476,15 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The first read of `p.X`, before the selection, calls the getter, which keeps a pointer to `p`, and `Poke` writes through it between the reads in the selection.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByStructGetter()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-struct-getter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A user-defined operator takes the variable by `in` and keeps a pointer to it.
     [Fact]
     [Spec("C# spec §15.10 Operators")]

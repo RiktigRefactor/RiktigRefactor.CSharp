@@ -189,6 +189,74 @@ public class ExtractMethodWorkspaceTests
     public async Task RefusesAReadOfAStructOfAnUnknownLibrary()
     {
         const string Program = "class Program { static int End(Range range) { return range.Start + range.Length; } static void Main() { if (End(new Range(1, 2)) != 3) throw new System.Exception(); } }";
+        var solution = ProjectWithUnknownLibrary(Program);
+
+        var result = await ExtractAsync(solution, "Program.cs", "range.Start + range.Length", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // Each of these structs has code that could keep a pointer to it, or a field of a type that may have such code.
+    [Theory]
+    [InlineData("struct Point { public int X; public void Show() { } }")]
+    [InlineData("struct Point { public int X; public static void Show() { } }")]
+    [InlineData("struct Point { public int X; public Point(int x) { X = x; } }")]
+    [InlineData("struct Point { public readonly int X { get { return 1; } } }")]
+    [InlineData("struct Point { public readonly int X => 1; }")]
+    [InlineData("struct Point { public int X; public int this[int index] => index; }")]
+    [InlineData("struct Point { public int X; public event System.Action Changed; }")]
+    [InlineData("struct Point { public int X; public event System.Action Changed { add { } remove { } } }")]
+    [InlineData("struct Point { public int X; public static Point operator -(Point point) => point; }")]
+    [InlineData("struct Point { public int X; public static implicit operator int(Point point) => 1; }")]
+    [InlineData("record struct Point(int X) { private bool PrintMembers(System.Text.StringBuilder builder) => false; }")]
+    [InlineData("struct Point { public int X { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] get; } }")]
+    [InlineData("partial struct Point { public readonly partial int X { get; } } partial struct Point { public readonly partial int X { get => 1; } }")]
+    [InlineData("struct Point { public int X;\n#if NATIVE\n public void Show() { }\n#endif\n }")]
+    [InlineData("[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit)] struct Point { [System.Runtime.InteropServices.FieldOffset(0)] public int X; }")]
+    [InlineData("unsafe struct Point { public int X; public int* Next; }")]
+    [InlineData("unsafe struct Point { public int X; public fixed int Numbers[2]; }")]
+    [InlineData("struct Point { public int X; public Range Range; }")]
+    [InlineData("struct Point { public int X; public Range? Range; }")]
+    [InlineData("struct Point { public int X; public Size Size; } struct Size { public Range Range; }")]
+    public async Task RefusesAReadOfAStructThatMayHaveCodeBesideAnUnknownLibrary(string declaration)
+    {
+        var result = await ExtractReadOfPointAsync(declaration);
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // The value of the field can be a struct of any project, whose `ToString` the one of the record calls in place.
+    [Fact]
+    public async Task RefusesAReadOfAStructWithAFieldOfATypeParameter()
+    {
+        var solution = ProjectWithUnknownLibrary("record struct Point<T>(int X, T Label); class Program { static int Next<T>(Point<T> point) { return point.X + 1; } static void Main() { Next(new Point<int>(1, 2)); } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // The fields of `Point<int>` have types without end, so they can't all be looked at.
+    [Fact]
+    public async Task RefusesAReadOfAStructWhoseFieldsHaveEverLongerTypes()
+    {
+        var solution = ProjectWithUnknownLibrary("struct Point<T> { public int X; public System.Collections.Immutable.ImmutableArray<Point<Point<T>>> Next; } class Program { static int Next(Point<int> point) { return point.X + 1; } static void Main() { } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    static Task<RefactoringResult> ExtractReadOfPointAsync(string declaration)
+        => ExtractAsync(ProjectWithUnknownLibrary(declaration + "\nclass Program { static int Next(Point point) { return point.X + 1; } static void Main() { } }"), "Program.cs", "point.X + 1", "Sum");
+
+    /// <summary>A project with a reference to a compiled library that declares a struct <c>Range</c>.</summary>
+    static Solution ProjectWithUnknownLibrary(string program)
+    {
         var library = CSharpCompilation.Create(
             "Library",
             [CSharpSyntaxTree.ParseText("public readonly struct Range(int start, int length) { public int Start => start; public int Length => length; }", ProgramRunner.ParseOptions, cancellationToken: TestContext.Current.CancellationToken)],
@@ -196,13 +264,8 @@ public class ExtractMethodWorkspaceTests
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var image = new MemoryStream();
         Assert.True(library.Emit(image, cancellationToken: TestContext.Current.CancellationToken).Success);
-        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = Program });
-        solution = solution.AddMetadataReference(solution.ProjectIds.Single(), MetadataReference.CreateFromImage(image.ToArray()));
-
-        var result = await ExtractAsync(solution, "Program.cs", "range.Start + range.Length", "Sum");
-
-        Assert.Equal(RefactoringStatus.Refused, result.Status);
-        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = program });
+        return solution.AddMetadataReference(solution.ProjectIds.Single(), MetadataReference.CreateFromImage(image.ToArray()));
     }
 
     static Solution WarningsAsErrors(string program)
