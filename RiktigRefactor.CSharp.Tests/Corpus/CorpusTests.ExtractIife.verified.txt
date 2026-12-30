@@ -152,12 +152,12 @@ author-await-ctx2-fuzz-2-0001 a3: accepted
 author-await-ctx2-fuzz-2-0001 a5: accepted
 author-await-ctx2-fuzz-2-0002 a4: refused, contains-await
 author-await-ctx2-fuzz-2-0002 a6: refused, contains-await
-author-await-ctx2-fuzz-2-0002 a9: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0002 a9: refused, captured-variable
 author-await-ctx2-fuzz-2-0003 a4: accepted
 author-await-ctx2-fuzz-2-0003 a5: accepted
 author-await-ctx2-fuzz-2-0003 a8: refused, contains-await
 author-await-ctx2-fuzz-2-0003 a9: accepted
-author-await-ctx2-fuzz-2-0004 a10: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0004 a10: accepted
 author-await-ctx2-fuzz-2-0004 a11: refused, non-local-control-flow
 author-await-ctx2-fuzz-2-0004 a13: accepted
 author-await-ctx2-fuzz-2-0004 a14: refused, method-identity-observable
@@ -180,7 +180,7 @@ author-await-ctx2-fuzz-2-0006 a7: accepted
 author-await-ctx2-fuzz-2-0006 a9: refused, invalid-selection
 author-await-ctx2-fuzz-2-0007 a10: accepted
 author-await-ctx2-fuzz-2-0007 a4: accepted
-author-await-ctx2-fuzz-2-0007 a6: refused, disposal-would-move
+author-await-ctx2-fuzz-2-0007 a6: refused, contains-await
 author-await-ctx2-fuzz-2-0008 a11: refused, contains-await
 author-await-ctx2-fuzz-2-0008 a14: accepted
 author-await-ctx2-fuzz-2-0008 a15: refused, invalid-selection
@@ -837,15 +837,15 @@ b3-strings_trivia f: accepted
 b3-strings_trivia g: accepted
 b3-strings_trivia h: accepted
 b3-using_disp a: refused, disposal-would-move
-b3-using_disp b: refused, disposal-would-move
+b3-using_disp b: accepted
 b3-using_disp c: accepted
 b3-using_disp d: accepted
 b3-using_disp e: refused, struct-mutation-possible
 b3-using_disp f: refused, struct-mutation-possible
 b3-using_disp g: refused, would-introduce-errors
-b3-using_disp h: refused, disposal-would-move
+b3-using_disp h: accepted
 b3-using_disp i: accepted
-b3-using_disp j: refused, disposal-would-move
+b3-using_disp j: accepted
 b3x-keywords_names a: accepted
 b3x-keywords_names b: refused, this-not-rewritable
 b3x-keywords_names c: refused, would-introduce-errors
@@ -947,7 +947,7 @@ b4-inline_arr k: refused, ref-or-pointer-across-boundary
 b4-inline_arr l: refused, ref-or-pointer-across-boundary
 b4-inline_arr m: accepted
 b4-inline_arr n: refused, ref-or-pointer-across-boundary
-b4-inline_arr o: refused, selection-is-variable
+b4-inline_arr o: refused, type-not-nameable
 b4-inline_arr p: refused, ref-or-pointer-across-boundary
 b4-inline_arr q: accepted
 b4-inline_arr r: refused, ref-or-pointer-across-boundary
@@ -1130,8 +1130,8 @@ b7-implicit_struct_calls a: refused, captured-variable
 b7-implicit_struct_calls b: refused, captured-variable
 b7-implicit_struct_calls c: refused, captured-variable
 b7-implicit_struct_calls d: refused, captured-variable
-b7-implicit_struct_calls e: refused, selection-is-variable
-b7-implicit_struct_calls f: refused, selection-is-variable
+b7-implicit_struct_calls e: refused, captured-variable
+b7-implicit_struct_calls f: refused, captured-variable
 b7-implicit_struct_calls g: refused, captured-variable
 b7-implicit_struct_calls h: refused, captured-variable
 b7-implicit_struct_calls i: refused, captured-variable
@@ -1198,8 +1198,8 @@ b7x-implicit_struct_calls a: refused, struct-mutation-possible
 b7x-implicit_struct_calls b: refused, struct-mutation-possible
 b7x-implicit_struct_calls c: refused, struct-mutation-possible
 b7x-implicit_struct_calls d: accepted
-b7x-implicit_struct_calls e: refused, selection-is-variable
-b7x-implicit_struct_calls f: refused, selection-is-variable
+b7x-implicit_struct_calls e: refused, struct-mutation-possible
+b7x-implicit_struct_calls f: refused, struct-mutation-possible
 b7x-implicit_struct_calls g: refused, struct-mutation-possible
 b7x-implicit_struct_calls h: accepted
 b7x-implicit_struct_calls i: accepted
@@ -1249,7 +1249,7 @@ b8-ctor_readonly2 r: refused, struct-mutation-possible
 b8-ctor_readonly2 s: refused, struct-mutation-possible
 b8-ctor_readonly2 t: accepted
 b8-ctor_readonly2 u: refused, struct-mutation-possible
-b8-ctor_readonly2 v: refused, selection-is-variable
+b8-ctor_readonly2 v: refused, struct-mutation-possible
 b8-ctor_readonly2 w: accepted
 b8-ctor_readonly2 x: refused, struct-mutation-possible
 b8-ctor_readonly2 y: refused, struct-mutation-possible
@@ -1365,7 +1365,7 @@ hazards-2026-12-26-overl a: accepted
 hazards-2026-12-26-overl b: refused, type-not-nameable
 hazards-2026-12-26-overl c: accepted
 hazards-2026-12-26-overl d: accepted
-hazards-2026-12-26-overl e: refused, selection-is-variable
+hazards-2026-12-26-overl e: accepted
 hazards-2026-12-26-overl f: accepted
 hazards-2026-12-26-overl g: accepted
 hazards-2026-12-26-overl h: accepted
@@ -2025,7 +2025,7 @@ iife-2026-12-22b-gen-collections g201: accepted
 iife-2026-12-22b-gen-collections g202: accepted
 iife-2026-12-22b-gen-collections g203: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g204: accepted
-iife-2026-12-22b-gen-collections g205: refused, selection-is-variable
+iife-2026-12-22b-gen-collections g205: accepted
 iife-2026-12-22b-gen-collections g206: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g207: accepted
 iife-2026-12-22b-gen-collections g208: accepted
@@ -2062,7 +2062,7 @@ iife-2026-12-22b-gen-collections g235: accepted
 iife-2026-12-22b-gen-collections g236: refused, invalid-selection
 iife-2026-12-22b-gen-collections g237: refused, would-introduce-errors
 iife-2026-12-22b-gen-collections g238: refused, selection-is-variable
-iife-2026-12-22b-gen-collections g239: refused, selection-is-variable
+iife-2026-12-22b-gen-collections g239: accepted
 iife-2026-12-22b-gen-collections g23: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g240: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g241: accepted
@@ -2170,7 +2170,7 @@ iife-2026-12-22b-gen-collections g332: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g333: refused, selection-is-variable
 iife-2026-12-22b-gen-collections g334: accepted
 iife-2026-12-22b-gen-collections g335: accepted
-iife-2026-12-22b-gen-collections g336: refused, selection-is-variable
+iife-2026-12-22b-gen-collections g336: refused, type-not-nameable
 iife-2026-12-22b-gen-collections g337: refused, type-not-nameable
 iife-2026-12-22b-gen-collections g338: refused, invalid-selection
 iife-2026-12-22b-gen-collections g339: refused, selection-is-variable
@@ -3665,7 +3665,7 @@ iife-2026-12-22b-gen-generics g38: accepted
 iife-2026-12-22b-gen-generics g390: accepted
 iife-2026-12-22b-gen-generics g391: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g392: refused, selection-is-variable
-iife-2026-12-22b-gen-generics g39: refused, selection-is-variable
+iife-2026-12-22b-gen-generics g39: accepted
 iife-2026-12-22b-gen-generics g3: refused, invalid-selection
 iife-2026-12-22b-gen-generics g40: refused, selection-is-variable
 iife-2026-12-22b-gen-generics g41: accepted
@@ -5208,10 +5208,10 @@ iife-2026-12-22b-gen-strings g22: refused, invalid-selection
 iife-2026-12-22b-gen-strings g230: accepted
 iife-2026-12-22b-gen-strings g231: refused, invalid-selection
 iife-2026-12-22b-gen-strings g232: refused, selection-is-variable
-iife-2026-12-22b-gen-strings g233: refused, selection-is-variable
+iife-2026-12-22b-gen-strings g233: accepted
 iife-2026-12-22b-gen-strings g234: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g235: accepted
-iife-2026-12-22b-gen-strings g236: refused, selection-is-variable
+iife-2026-12-22b-gen-strings g236: accepted
 iife-2026-12-22b-gen-strings g237: refused, selection-is-variable
 iife-2026-12-22b-gen-strings g238: refused, target-typed-expression
 iife-2026-12-22b-gen-strings g239: accepted
@@ -5746,7 +5746,7 @@ iife-2026-12-22b-gen-structs g418: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g419: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g41: accepted
 iife-2026-12-22b-gen-structs g420: accepted
-iife-2026-12-22b-gen-structs g421: refused, selection-is-variable
+iife-2026-12-22b-gen-structs g421: accepted
 iife-2026-12-22b-gen-structs g422: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g423: refused, selection-is-variable
 iife-2026-12-22b-gen-structs g424: refused, selection-is-variable
@@ -7612,7 +7612,7 @@ iife-2026-12-22b-using-decl a: refused, disposal-would-move
 iife-2026-12-22b-using-decl b: refused, disposal-would-move
 iife-2026-12-22b-using-decl c: accepted
 iife-2026-12-22b-using-decl d: accepted
-iife-2026-12-22b-using-decl e: refused, disposal-would-move
+iife-2026-12-22b-using-decl e: accepted
 iife-2026-12-22b-using-struct a: refused, struct-mutation-possible
 iife-2026-12-22b-using-struct b: refused, struct-mutation-possible
 iife-2026-12-22b-using-struct c: refused, struct-mutation-possible

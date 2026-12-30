@@ -385,9 +385,9 @@ public static class ExtractionPreconditions
             return null;
         }
 
-        // A selection that ends the function around it also ends the block, and nothing runs between the two.
+        // A selection that ends its block or the function around it leaves nothing that runs between its end and the end of the block.
         var usingDeclaration = selection.Statements.OfType<LocalDeclarationStatementSyntax>().FirstOrDefault(declaration => declaration.UsingKeyword != default);
-        if (usingDeclaration is not null && plan.ReturnOfFunction is null)
+        if (usingDeclaration is not null && plan.ReturnOfFunction is null && !EndsBlock(selection.Statements[^1]))
         {
             return Refuse(
                 RefusalCodes.DisposalWouldMove,
@@ -425,6 +425,8 @@ public static class ExtractionPreconditions
 
         return null;
     }
+
+    static bool EndsBlock(StatementSyntax statement) => statement.Parent is BlockSyntax block && block.Statements[^1] == statement;
 
     /// <summary>A block can use its local functions before it declares them, and without the declaration a name may find a method instead.</summary>
     static RefusalReason? FindLocalFunctionUsedOutside(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
@@ -799,13 +801,27 @@ public static class ExtractionPreconditions
 
     static bool IsVariable(IOperation? operation) => operation switch
     {
-        ILocalReferenceOperation or IParameterReferenceOperation or IFieldReferenceOperation or IArrayElementReferenceOperation => true,
-        IInstanceReferenceOperation or IEventReferenceOperation or IInlineArrayAccessOperation or IImplicitIndexerReferenceOperation => true,
-        IPropertyReferenceOperation property => property.Property.ReturnsByRef || property.Property.ReturnsByRefReadonly,
-        IInvocationOperation invocation => invocation.TargetMethod.ReturnsByRef || invocation.TargetMethod.ReturnsByRefReadonly,
+        IArrayElementReferenceOperation element => !IsNewArrayOfRange(element),
+        ILocalReferenceOperation or IParameterReferenceOperation or IFieldReferenceOperation => true,
+        IInstanceReferenceOperation or IEventReferenceOperation or IInlineArrayAccessOperation => true,
+        IImplicitIndexerReferenceOperation indexing => ReturnsReference(indexing.IndexerSymbol),
+        IPropertyReferenceOperation property => ReturnsReference(property.Property),
+        IInvocationOperation invocation => ReturnsReference(invocation.TargetMethod),
         IConditionalOperation conditional => conditional.IsRef,
         IDeclarationExpressionOperation or IDiscardOperation => true,
         _ => false,
+    };
+
+    /// <summary>A range of an array is copied to a new array; any other index gives the element itself.</summary>
+    static bool IsNewArrayOfRange(IArrayElementReferenceOperation element)
+        => element.Indices is [{ Type: { } index }] && index.ToDisplayString() == "System.Range";
+
+    /// <param name="member">What gives the value: a method such as <c>Substring</c> or <c>Slice</c>, or an indexer.</param>
+    static bool ReturnsReference(ISymbol member) => member switch
+    {
+        IMethodSymbol method => method.ReturnsByRef || method.ReturnsByRefReadonly,
+        IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly,
+        _ => true,
     };
 
     static bool IsWrittenTo(ExpressionSyntax expression) => expression.Parent switch

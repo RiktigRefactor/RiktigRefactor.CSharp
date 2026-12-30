@@ -34,7 +34,7 @@ public static class ExtractionPlanner
         var returnOfFunction = ReturnOfFunction.Find(model, selection, cancellationToken);
         var usedAfter = dataFlow.ReadOutside.Concat(dataFlow.WrittenOutside).ToHashSet(SymbolEqualityComparer.Default);
         var flowsOut = dataFlow.DataFlowsOut.ToHashSet(SymbolEqualityComparer.Default);
-        var declaredAndReturned = declaredInside.Where(variable => returnOfFunction is null && usedAfter.Contains(variable)).ToHashSet(SymbolEqualityComparer.Default);
+        var declaredAndReturned = declaredInside.Where(variable => returnOfFunction is null && usedAfter.Contains(variable) && !IsOnlyDisposedAfter(variable)).ToHashSet(SymbolEqualityComparer.Default);
         var returned = fromOutside.Where(variable => returnOfFunction is null && flowsOut.Contains(variable))
             .Concat(declaredAndReturned)
             .OrderBy(OrderOfUse)
@@ -64,6 +64,9 @@ public static class ExtractionPlanner
             .Select(node => model.GetOperation(node, cancellationToken))
             .Where(operation => operation is not null)
             .SelectMany(operation => operation!.DescendantsAndSelf());
+
+    /// <summary>Data-flow analysis counts the `Dispose` at the end of the block as a use after the selection, but the declaration moves together with it.</summary>
+    static bool IsOnlyDisposedAfter(ISymbol variable) => variable is ILocalSymbol { IsUsing: true };
 
     /// <summary>A static lambda can use a constant of the method around it, and a parameter in its place would not be a constant.</summary>
     static bool IsConstant(ISymbol variable) => variable is ILocalSymbol { IsConst: true };

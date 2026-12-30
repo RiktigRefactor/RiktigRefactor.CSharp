@@ -171,6 +171,40 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.PreprocessorRegion, Assert.Single(result.Reasons).Code);
     }
 
+    // Roslyn is trusted not to keep a pointer to a struct that one of its members is called on.
+    [Fact]
+    public async Task ExtractsAReadOfAStructOfTheCompiler()
+    {
+        const string Program = "using Microsoft.CodeAnalysis.Text; class Program { static int End(TextSpan span) { return span.Start + span.Length; } static void Main() { if (End(new TextSpan(1, 2)) != 3) throw new System.Exception(); } }";
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = Program });
+        solution = solution.AddMetadataReference(solution.ProjectIds.Single(), MetadataReference.CreateFromFile(typeof(TextSpan).Assembly.Location));
+
+        var result = await ExtractAsync(solution, "Program.cs", "span.Start + span.Length", "Sum");
+
+        Assert.Equal(RefactoringStatus.Success, result.Status);
+    }
+
+    // The code of a compiled library can't be read, so its members may keep a pointer to the struct that they are called on.
+    [Fact]
+    public async Task RefusesAReadOfAStructOfAnUnknownLibrary()
+    {
+        const string Program = "class Program { static int End(Range range) { return range.Start + range.Length; } static void Main() { if (End(new Range(1, 2)) != 3) throw new System.Exception(); } }";
+        var library = CSharpCompilation.Create(
+            "Library",
+            [CSharpSyntaxTree.ParseText("public readonly struct Range(int start, int length) { public int Start => start; public int Length => length; }", ProgramRunner.ParseOptions, cancellationToken: TestContext.Current.CancellationToken)],
+            ProgramRunner.References,
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        var image = new MemoryStream();
+        Assert.True(library.Emit(image, cancellationToken: TestContext.Current.CancellationToken).Success);
+        var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = Program });
+        solution = solution.AddMetadataReference(solution.ProjectIds.Single(), MetadataReference.CreateFromImage(image.ToArray()));
+
+        var result = await ExtractAsync(solution, "Program.cs", "range.Start + range.Length", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
     static Solution WarningsAsErrors(string program)
     {
         var solution = TestWorkspace.CreateSolution(new Dictionary<string, string>(StringComparer.Ordinal) { ["Program.cs"] = program });
