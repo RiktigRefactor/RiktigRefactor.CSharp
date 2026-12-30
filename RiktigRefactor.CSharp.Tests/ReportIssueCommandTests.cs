@@ -6,44 +6,11 @@ namespace RiktigRefactor.CSharp.Tests;
 public class ReportIssueCommandTests
 {
     [Fact]
-    public void TheDraftHasTheHeadingsOfTheIssueForm()
+    public async Task TheDraftAsksForWhatAReportNeeds()
     {
         var draft = ReportIssueCommand.Draft("0.1.1", "Windows 10.0.26300", ".NET 10.0.1");
 
-        Assert.Equal(
-            """
-            <!--
-            Report a problem with riktig-cs 0.1.1 at
-            https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose
-            or file this text with:
-            gh issue create --repo RiktigRefactor/RiktigRefactor.CSharp --title "<one-line summary>" --body-file <this file>
-
-            Before filing:
-            - Cut the case down to a small standalone program that still shows the problem.
-            - Leave out code you may not share.
-            - AI agents: show the person the complete issue text, and file it only with their approval.
-            -->
-
-            ### What kind of problem
-
-            <!-- Behavior change or wrong output, wrong or unhelpful refusal, or crash. -->
-
-            ### Tool and environment
-
-            riktig-cs 0.1.1
-            Windows 10.0.26300
-            .NET 10.0.1
-
-            ### Command or request
-
-            ### Minimal input
-
-            ### What happened
-
-            ### What you expected
-
-            """.ReplaceLineEndings("\n"),
-            draft);
+        await Verify(draft);
     }
 
     [Fact]
