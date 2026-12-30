@@ -105,12 +105,7 @@ public class GitRepository
         try
         {
             using var process = Process.Start(start)!;
-            if (standardInput is not null)
-            {
-                await process.StandardInput.WriteAsync(standardInput).ConfigureAwait(false);
-            }
-
-            process.StandardInput.Close();
+            await GiveInputAsync(process, standardInput ?? string.Empty).ConfigureAwait(false);
 
             var output = process.StandardOutput.ReadToEndAsync();
             var error = process.StandardError.ReadToEndAsync();
@@ -120,6 +115,19 @@ public class GitRepository
         catch (Win32Exception exception)
         {
             return (-1, $"Could not run git: {exception.Message}");
+        }
+    }
+
+    static async Task GiveInputAsync(Process process, string standardInput)
+    {
+        try
+        {
+            await process.StandardInput.WriteAsync(standardInput).ConfigureAwait(false);
+            process.StandardInput.Close();
+        }
+        catch (IOException)
+        {
+            // Git exited without reading it all, such as when a hook failed first; its exit code and output say why.
         }
     }
 }

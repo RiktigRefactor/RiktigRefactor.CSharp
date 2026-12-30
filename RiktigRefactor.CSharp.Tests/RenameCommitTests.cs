@@ -254,13 +254,7 @@ public partial class RenameCommitTests : IDisposable
     {
         await CreateRepositoryWithProjectAsync();
         var headBefore = await GitAsync("rev-parse", "HEAD");
-        Directory.CreateDirectory(PathOf(".git/hooks"));
-        var hook = PathOf(".git/hooks/pre-commit");
-        File.WriteAllText(hook, "#!/bin/sh\necho hook says no >&2\nexit 1\n");
-        if (!OperatingSystem.IsWindows())
-        {
-            File.SetUnixFileMode(hook, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        }
+        AddFailingHook();
 
         var (exitCode, output, _) = await RunAsync(CommitRequest.Commit, json: true);
 
@@ -272,6 +266,20 @@ public partial class RenameCommitTests : IDisposable
         Assert.Contains("hook says no", warning.GetProperty("message").GetString());
         Assert.Equal(CalculatorSource.Replace("Double", "Twice", StringComparison.Ordinal), File.ReadAllText(PathOf("Calculator.cs")));
         Assert.Equal(headBefore, await GitAsync("rev-parse", "HEAD"));
+    }
+
+    /// <summary>Git runs the hook before it reads the message, so it exits while a message longer than the buffer of the pipe is still being written.</summary>
+    [Fact]
+    public async Task HookThatFailsBeforeGitReadsTheMessageIsAFailedCommit()
+    {
+        await CreateRepositoryWithProjectAsync();
+        AddFailingHook();
+        File.AppendAllText(PathOf("Notes.txt"), "changed\n");
+        var repository = await GitRepository.FindAsync(this._directory);
+
+        var failure = await repository!.CommitAsync([PathOf("Notes.txt")], new string('x', 1_000_000));
+
+        Assert.Equal("hook says no", failure);
     }
 
     [GeneratedRegex("riktig-cs .*")]
@@ -289,6 +297,17 @@ public partial class RenameCommitTests : IDisposable
         File.WriteAllText(PathOf("Other.cs"), "class Other { }\n");
         File.WriteAllText(PathOf("Notes.txt"), "committed\n");
         File.WriteAllText(PathOf(".gitignore"), "obj/\nbin/\n");
+    }
+
+    void AddFailingHook()
+    {
+        Directory.CreateDirectory(PathOf(".git/hooks"));
+        var hook = PathOf(".git/hooks/pre-commit");
+        File.WriteAllText(hook, "#!/bin/sh\necho hook says no >&2\nexit 1\n");
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(hook, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
     }
 
     /// <param name="gitDirectory">The root of the repository, if it is not the directory of the project.</param>
