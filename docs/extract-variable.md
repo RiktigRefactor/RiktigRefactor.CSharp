@@ -70,6 +70,7 @@ if (subtotal > limit)
   It accepts only what it knows to be harmless: assignments of local variables, computations with the types of the language, reads, and `if`, `switch`, `for`, `while`, `try`, and `foreach` over an array or a string.
   Any call is refused, and so is any assignment of a member or element, `await`, `yield`, `using`, `lock`, and a hole that is made into text.
 - Code that leaves the function, such as a block that ends with `return` or `throw`, is not in between.
+  Neither is code in one branch of a `?:` or `if` when every occurrence that is written after it is in the other branch, unless a loop or `goto` can run the other branch afterwards.
 - An expression that can run code, or that makes an object, also a string, each time is refused.
   `--allow-fewer-evaluations` (protocol option `allowFewerEvaluations`) accepts it, with a `fewer-evaluations` warning; the program can behave differently then.
   With `--all`, what may change the value in between is still refused, and so is any read of a `volatile` field, or with `Volatile` or `Interlocked`, which another thread changes; with `--also`, only an assignment of a variable in the expression is.

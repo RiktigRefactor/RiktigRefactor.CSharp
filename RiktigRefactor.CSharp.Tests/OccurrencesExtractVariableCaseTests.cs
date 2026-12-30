@@ -80,6 +80,46 @@ public class OccurrencesExtractVariableCaseTests
             .ReplacingAll(2)
             .RunAsync();
 
+    // Only one of the branches runs, so the call runs after every occurrence that does.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallInOtherBranchOfConditional()
+        => ExtractVariableCase.InDirectory("success/call-in-other-branch-of-conditional")
+            .ReplacingAll(2)
+            .RunAsync();
+
+    // The call is in a branch of both, and an occurrence in the other of each.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallInInnerBranchOfNestedConditional()
+        => ExtractVariableCase.InDirectory("success/call-in-inner-branch-of-nested-conditional")
+            .ReplacingAll(3)
+            .RunAsync();
+
+    // Each call runs after its own argument, and the other argument is not evaluated.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallsWithOccurrencesInBothBranches()
+        => ExtractVariableCase.InDirectory("success/calls-with-occurrences-in-both-branches")
+            .ReplacingAll(3)
+            .RunAsync();
+
+    // The change is in the branch without an occurrence.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task VariableChangedInOtherBranchOfConditional()
+        => ExtractVariableCase.InDirectory("success/variable-changed-in-other-branch-of-conditional")
+            .ReplacingAll(2)
+            .RunAsync();
+
+    // The condition of an `else if` is in the other branch too.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task CallInOtherBranchOfIf()
+        => ExtractVariableCase.InDirectory("success/call-in-other-branch-of-if")
+            .ReplacingAll(3)
+            .RunAsync();
+
     // Nothing ever assigns the variable again, so when the lambda runs makes no difference.
     [Fact]
     [Spec("C# spec §12.21.6 Outer variables")]
@@ -102,6 +142,15 @@ public class OccurrencesExtractVariableCaseTests
     public Task ParenthesesNextToKeyword()
         => ExtractVariableCase.InDirectory("success/parentheses-next-to-keyword")
             .ReplacingAll(2)
+            .RunAsync();
+
+    // `method` is a keyword only between `[` and `:`, where no expression can stand.
+    [Fact]
+    [Spec("C# spec §23.3 Attribute specification")]
+    public Task NameThatIsAttributeTarget()
+        => ExtractVariableCase.InDirectory("success/name-that-is-attribute-target")
+            .Named("method")
+            .ReplacingAll(7)
             .RunAsync();
 
     // The caller names them, and the others stay.
@@ -144,6 +193,15 @@ public class OccurrencesExtractVariableCaseTests
             .ReplacingAll()
             .ExpectRefusalAt("variable-may-change", "Program.cs:10")
             .ExpectSuggestion("--also 9:15-9:23`")
+            .RunAsync();
+
+    // The index is evaluated, and changes the variable, before the value on the right.
+    [Fact]
+    [Spec("C# spec §12.21.2 Simple assignment")]
+    public Task VariableChangedInIndexOfTarget()
+        => ExtractVariableCase.InDirectory("refuse/variable-changed-in-index-of-target")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:10")
             .RunAsync();
 
     // The change runs before the occurrence of the next iteration.
@@ -273,6 +331,60 @@ public class OccurrencesExtractVariableCaseTests
         => ExtractVariableCase.InDirectory("refuse/element-changed-between")
             .ReplacingAll()
             .ExpectRefusalAt("variable-may-change", "Program.cs:10")
+            .RunAsync();
+
+    // The branch that has the call has an occurrence after it.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallBeforeOccurrenceInSameBranch()
+        => ExtractVariableCase.InDirectory("refuse/call-before-occurrence-in-same-branch")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:13")
+            .RunAsync();
+
+    // The last occurrence is evaluated after either branch.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallInBranchBeforeOccurrenceAfterConditional()
+        => ExtractVariableCase.InDirectory("refuse/call-in-branch-before-occurrence-after-conditional")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:13")
+            .RunAsync();
+
+    // The condition runs before both branches.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallInConditionBeforeOccurrenceInBranch()
+        => ExtractVariableCase.InDirectory("refuse/call-in-condition-before-occurrence-in-branch")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:13")
+            .RunAsync();
+
+    // The next iteration takes the other branch.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task CallInOtherBranchInLoop()
+        => ExtractVariableCase.InDirectory("refuse/call-in-other-branch-in-loop")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:16")
+            .RunAsync();
+
+    // The jump goes back to the conditional, which then takes the other branch.
+    [Fact]
+    [Spec("C# spec §12.18 Conditional operator")]
+    public Task VariableChangedInOtherBranchBeforeJumpBack()
+        => ExtractVariableCase.InDirectory("refuse/variable-changed-in-other-branch-before-jump-back")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:12")
+            .RunAsync();
+
+    // The last occurrence runs after either branch.
+    [Fact]
+    [Spec("C# spec §13.8.2 The if statement")]
+    public Task CallInBranchOfIfBeforeLaterOccurrence()
+        => ExtractVariableCase.InDirectory("refuse/call-in-branch-of-if-before-later-occurrence")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:15")
             .RunAsync();
 
     // The program declares the operator.
