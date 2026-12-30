@@ -224,8 +224,7 @@ public static class ExtractionPreconditions
             return null;
         }
 
-        var code = CodeForUnnameable(unnameable);
-        return Refuse(code, $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
+        return Refuse(CodeForUnnameable(unnameable), $"The selection returns a value of type `{valueType.ToDisplayString()}`, which a {form.Noun} can't return.", at, null);
     }
 
     private static string CodeForUnnameable(ITypeSymbol unnameable) => IsRefOrPointer(unnameable) ? RefusalCodes.RefOrPointerAcrossBoundary : RefusalCodes.TypeNotNameable;
