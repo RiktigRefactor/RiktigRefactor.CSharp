@@ -39,7 +39,7 @@ public class CodeInTheMiddle
         => write.SpanStart >= this._start
             && write.SpanStart < this._end
             && !Leaves(write)
-            && !(this._last is not null && write.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => assignment.Left.Span.Contains(write.Span) && assignment.Right.Span.Contains(this._last.Span)));
+            && !(this._last is not null && write.Ancestors().OfType<AssignmentExpressionSyntax>().Any(assignment => IsTargetOf(assignment, write) && assignment.Right.Span.Contains(this._last.Span)));
 
     /// <summary>The operations that run in the middle, except those of the occurrences, which are replaced.</summary>
     public IEnumerable<IOperation> OperationsOf(SemanticModel model, CancellationToken cancellationToken)
@@ -59,6 +59,14 @@ public class CodeInTheMiddle
         var isAfterLast = this._last is not null && span.Contains(this._last.Span) && ActsAfterOperands(operation, this._last);
         return isAfterLast ? inside : inside.Prepend(operation);
     }
+
+    /// <summary>
+    /// True if it is the assignment that writes the variable, or a part of it, which it does after everything else.
+    /// Another write in the target, such as in the index of `items[count++] = value`, runs before the value is evaluated.
+    /// </summary>
+    static bool IsTargetOf(AssignmentExpressionSyntax assignment, SyntaxNode variable)
+        => assignment.Left.Span.Contains(variable.Span)
+            && variable.Ancestors().TakeWhile(ancestor => ancestor != assignment).All(ancestor => ancestor is MemberAccessExpressionSyntax or ElementAccessExpressionSyntax or ParenthesizedExpressionSyntax or TupleExpressionSyntax or ArgumentSyntax { Parent: TupleExpressionSyntax });
 
     /// <summary>The collection of a `foreach` is evaluated once.</summary>
     static bool IsRepeatedBy(SyntaxNode ancestor, ExpressionSyntax occurrence)

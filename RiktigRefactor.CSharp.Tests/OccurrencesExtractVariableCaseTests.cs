@@ -155,6 +155,15 @@ public class OccurrencesExtractVariableCaseTests
             .ExpectSuggestion("--also 9:15-9:23`")
             .RunAsync();
 
+    // The index is evaluated, and changes the variable, before the value on the right.
+    [Fact]
+    [Spec("C# spec §12.21.2 Simple assignment")]
+    public Task VariableChangedInIndexOfTarget()
+        => ExtractVariableCase.InDirectory("refuse/variable-changed-in-index-of-target")
+            .ReplacingAll()
+            .ExpectRefusalAt("variable-may-change", "Program.cs:10")
+            .RunAsync();
+
     // The change runs before the occurrence of the next iteration.
     [Fact]
     [Spec("C# spec §13.9.4 The for statement")]
