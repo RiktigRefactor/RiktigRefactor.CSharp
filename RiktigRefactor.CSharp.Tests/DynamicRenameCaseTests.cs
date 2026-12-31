@@ -225,4 +225,24 @@ public class DynamicRenameCaseTests
         => RenameCase.InDirectory("dynamic/name-that-is-only-shown")
             .RenameTo("Sum")
             .RunAsync();
+
+    // `TypeDescriptor` looks for `ShouldSerializeTotal` next to the property `Total`, and no string has that name.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.PropertyDescriptor.ShouldSerializeValue")]
+    public Task NameMadeFromProperty()
+        => RenameCase.InDirectory("dynamic/name-made-from-property")
+            .RenameTo("ShouldSerializeTotal")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `TypeDescriptor` takes the event `TotalChanged` for that of the property `Total`.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.PropertyDescriptor.AddValueChanged")]
+    public Task PropertyWithNameMadeFromIt()
+        => RenameCase.InDirectory("dynamic/property-with-name-made-from-it")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

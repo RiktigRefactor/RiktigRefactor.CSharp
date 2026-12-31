@@ -245,7 +245,7 @@ public static class RenameRefactoring
         var ofNameAlone = await NamesAsTexts.FindAsync(solution, [oldName, newName], target, cancellationToken).ConfigureAwait(false);
         var lookups = ofOldName.Concat(ofNewName).ToList();
         var texts = ofFullName.Concat(ofMember).Concat(ofNameAlone).DistinctBy(text => text.Location).Where(text => !lookups.Any(lookup => lookup.Location!.Contains(text.Location!)));
-        return [.. bound, .. lookups.Concat(texts).Select(lookup => lookup with { AllowedBy = AllowReflection })];
+        return [.. bound, .. lookups.Concat(texts).Concat(NamesMadeFromOtherNames.Find(target, oldName, newName)).Select(lookup => lookup with { AllowedBy = AllowReflection })];
     }
 
     /// <summary>
