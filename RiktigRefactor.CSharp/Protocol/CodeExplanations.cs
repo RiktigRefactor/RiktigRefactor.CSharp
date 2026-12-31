@@ -2,7 +2,7 @@
 
 /// <summary>
 /// The explanation of every code in <see cref="RefusalCodes"/> and <see cref="WarningCodes"/>.
-/// refusal-codes.md says which refactoring refuses with a code for what.
+/// refusal-codes.md and the page of a refactoring in docs say which refactoring refuses with a code for what.
 /// </summary>
 public static class CodeExplanations
 {

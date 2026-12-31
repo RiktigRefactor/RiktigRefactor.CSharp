@@ -9,29 +9,20 @@ See the [specification's page](https://github.com/RiktigRefactor/RiktigRefactor.
 ## Before
 
 ```csharp
-static string Widest(string[] rows)
-{
-    // get the rows
-    // and sort them
-
-    // sort rows by length
-    Array.Sort(rows, (a, b) => a.Length - b.Length);
-    return rows[^1]; // last one
-}
+// get the rows
+// and sort them
+Array.Sort(rows, (a, b) => a.Length - b.Length);
+return rows[^1]; // last one
 ```
 
 ## After
 
-Change Comment of the first comment to `// Ties can come in any order.`, and Remove Comment of the other two:
+Change Comment of the first comment, and Remove Comment of the other:
 
 ```csharp
-static string Widest(string[] rows)
-{
-    // Ties can come in any order.
-
-    Array.Sort(rows, (a, b) => a.Length - b.Length);
-    return rows[^1];
-}
+// Ties can come in any order.
+Array.Sort(rows, (a, b) => a.Length - b.Length);
+return rows[^1];
 ```
 
 ## One whole comment
@@ -51,18 +42,15 @@ In a file that several target frameworks or projects compile, it is enough when 
 
 ## Layout
 
-Change Comment puts the new text where the old comment was.
-Its further lines lose the indentation that they have in common, and start in the column of the comment; those of a block comment get one more space where they all start with `*`.
+The further lines of a new text lose the indentation that they have in common, and start in the column of the comment; those of a block comment get one more space where they all start with `*`.
 Line breaks become those of the file.
 
 Remove Comment deletes what the comment leaves behind:
 
 - A comment alone on its lines goes with those lines.
   Of the blank lines before and after it, only the larger group stays, and none at the start or the end of the file.
-- A comment after code goes with the whitespace before it.
-- A comment before the code of its line goes with the whitespace after it.
-- A comment inside code goes with the whitespace on both sides after `(` or `[` and before `)`, `]`, `;` or `,`.
-  Elsewhere it goes with the whitespace before it where there is whitespace on both sides, and alone where there is whitespace on one side only, which stays.
+- A comment after code goes with the whitespace before it, and one before the code of its line with the whitespace after it.
+- A comment inside code goes with the whitespace on both sides after `(` or `[` and before `)`, `]`, `;` or `,`, and elsewhere leaves the whitespace of one side.
   One space stays where the code would otherwise be other code, as in `return/* the count */total;`.
 
 ## Why it preserves behavior
@@ -70,29 +58,24 @@ Remove Comment deletes what the comment leaves behind:
 - The compiler reads the same tokens, the same syntax tree, the same directives and the same excluded code before and after, in every target framework and project that compiles the file.
 - A configuration that is not loaded reads the same too.
   A block comment between `#if` and `#endif` with a line that starts with `#` is refused, as the old and as the new one: a configuration that leaves the code out would read that line as a directive.
-  So is any comment in a file that has an `#if`, and a comment or string that goes on past a line such as `#else`, since another configuration can read such a line as a directive.
-- The mark of a generated file stays as it is.
-- What the program gets as [caller information](command-line.md), the output of the source generators and the places that interceptors name stay the same.
+  So is any comment in a file that has an `#if`, and a comment or string that goes on past a line such as `#else`.
+- The mark of a generated file, [caller information](command-line.md), the output of the source generators and the places that interceptors name stay the same.
 
-A program that reads its own source, or depends on [line numbers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#line-numbers-change), can notice the edit.
-So can one that reads the XML documentation file at run time.
+A program that reads its own source or its XML documentation file, or depends on [line numbers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#line-numbers-change), can notice the edit.
 Caller information is compared only in the configurations that are loaded, except in a project that may compile [files that are not loaded](#files-that-are-not-loaded).
 
 Without its documentation comment, a public member can get the warning CS1591, and a wrong one can give others, such as CS1570.
-A warning is no reason to refuse, also where the project makes it an error with `TreatWarningsAsErrors`, so such a build can fail.
+A warning is no reason to refuse, so a build with `TreatWarningsAsErrors` can fail.
 
 ## Files that are not loaded
 
-A project can compile other files in another configuration or on another platform, or because of a target, and only those of one are loaded.
-The other refactorings [refuse such a project](../refusal-codes.md), because code that they can't see could use what they change.
-These two go on, because the code of the edited file stays the same for whatever compiles it:
+A project can compile other files in another configuration or on another platform, or because of a target.
+The other refactorings [refuse such a project](../refusal-codes.md); these two go on, because the code of the edited file stays the same for whatever compiles it:
 
-- The symbols make no difference, by the rules for lines that start with `#`.
-  These look at the lines of the file, and not at which code the loaded configuration includes.
+- The symbols make no difference, by the rules for lines that start with `#`, which look at the lines of the file, and not at which code the loaded configuration includes.
 - The language version makes no difference.
   The compiler finds the ends of comments and strings in the same way in every version, and reports what is too new as an error; so it is refused to write a line break into a string interpolation, an error before C# 11 (`conditional-source-file`).
 - A mark of a generated file is refused wherever another configuration could look for it.
-- So it does not matter whether the edited file itself is compiled in only some configurations, or also by another project in some.
 
 That leaves what reads the text of the file, or names a place in it, so these are refused with `conditional-source-file`:
 
@@ -101,27 +84,22 @@ That leaves what reads the text of the file, or names a place in it, so these ar
   It counts too when an `#if` can put the comment into one, and when the file tests more than 8 symbols, which are too many to try.
   With `--allow-caller-info-changes`, the refactoring goes on, with one warning `caller-info-changed`, since it can't name the calls.
 - The project has a source generator besides those that come with .NET itself, which don't read comments.
-  With other files, it could write other code because of the comment.
   The compiler of Razor files is one too, so a project for ASP.NET Core with such files is refused.
 - The project allows interceptors in a namespace besides those of the SDK's own source generators, since a file that is not loaded could have an `[InterceptsLocation]`.
-  Without such a namespace, the compiler does not accept one.
-- The build files may give the compiler a source generator, a response file, a code page or features that are not loaded, or import a file that the tool can't find or read.
-  In another code page, the bytes of a comment can be a line break.
+- The build files may give the compiler a source generator, a response file, a code page (in which the bytes of a comment can be a line break) or features that are not loaded, or import a file that the tool can't find or read.
 
 What a package or the SDK adds only in another configuration is not accounted for, as in [the other refactorings](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/limitations.md#other-build-configurations).
 
 ## Comments that the compiler reads
 
 `<auto-generated>` or `<autogenerated>`, in a comment before the first code of the file, marks the file as generated, which [turns its nullable context off](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language#nullable).
-Changing, removing or writing such a comment is refused.
-In a file with an `#if`, the mark counts anywhere, since the first code can be another in another configuration.
+Changing, removing or writing such a comment is refused; in a file with an `#if`, anywhere, since the first code can be another in another configuration.
 The other comments of a generated file are refused with `generated-code`.
 
 ## Comments that other tools read
 
-The program is the same without them, so the refactoring goes on, with the warning `tool-may-read-comment` when the old or the new comment looks like one of these.
-They are found anywhere in a comment, as in `// why // NOSONAR`.
-The tool does not know every such comment, so having no warning proves nothing.
+The program is the same without them, so the refactoring goes on, with the warning `tool-may-read-comment` when the old or the new comment looks like one of these, also inside a comment, as in `// why // NOSONAR`.
+The tool does not know every such comment, such as `TODO`, so having no warning proves nothing.
 
 | Comment | Read by | Source |
 | --- | --- | --- |
@@ -155,9 +133,9 @@ The tool does not know every such comment, so having no warning proves nothing.
 | `// vim: set ts=4:` | an editor | [Vim](https://vimhelp.org/options.txt.html) |
 | `// -*- mode: csharp -*-` | an editor | [Emacs](https://github.com/emacs-mirror/emacs/blob/master/doc/emacs/custom.texi) |
 
-`TODO` and the like, which editors list, are not recognized.
-
 ## What is refused
+
+Besides the codes for [every refactoring](../refusal-codes.md):
 
 | Code | Reason |
 | --- | --- |
@@ -168,15 +146,9 @@ The tool does not know every such comment, so having no warning proves nothing.
 | `preprocessor-region` | The comment is in code that every loaded configuration leaves out, or another configuration could read it as something else. |
 | `code-would-change` | The compiler would read other code, a source generator would write other code because it reads the file, or the encoding of the file can't hold the new text. |
 | `would-introduce-errors` | A comment on several lines is in a string interpolation, which is an error before C# 11. |
-| `caller-info` | The comment is inside an argument whose text a call receives by `[CallerArgumentExpression]`, unless `--allow-caller-info-changes` is given. |
 | `unsupported-construct` | A file has an `[InterceptsLocation]`, which names a place that the edit could move. |
-| `generated-code` | The file is generated, or may be. |
-| `conditional-source-file` | A project may compile files that are not loaded, and the comment could matter to [what reads the text of the file there](#files-that-are-not-loaded). |
 
-## Commit message
-
-The [suggested message](command-line.md) starts with `. c`, for a change of comments only.
-It names the member or type directly below the comment, or else the innermost one around it, or else the file.
+The [suggested commit message](command-line.md) starts with `. c`, and names the member or type directly below the comment, or else the innermost one around it, or else the file.
 
 ## Command
 
@@ -186,5 +158,3 @@ riktig-cs remove-comment --workspace App.sln --file src/Rows.cs --selection-patt
 ```
 
 `--new-text -` reads the new comment from stdin, as UTF-8, since not every shell can give an argument of several lines.
-
-See [the command line](command-line.md) for the options every command accepts.

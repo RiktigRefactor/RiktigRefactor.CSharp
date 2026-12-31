@@ -1,9 +1,9 @@
 # Replace Parameter with Value
 
-This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
+[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
 
 Replace Parameter with Value moves the literal that every call passes for a parameter into the method.
-The parameter becomes a local variable with the same type and name, which is the first statement of the body, and every call drops the argument.
+The parameter becomes a local variable with the same type and name, which is the first statement of the body, and every call in the workspace drops the argument.
 
 ## Before
 
@@ -19,26 +19,17 @@ static string RunningScore(Game game) { string result = ""; result += "-"; retur
 var score = RunningScore(game);
 ```
 
-The tool does not substitute the value for the uses, so a body that assigns the parameter still works.
-Follow it with inlining the variable to remove the local.
-The local has the parameter's declared type, so the literal converts exactly as it did as an argument.
-Calls in other files and projects of the workspace, calls with named arguments, and recursive calls are all updated.
+The tool does not substitute the value for the uses, so a body that assigns the parameter still works; follow it with inlining the variable.
+The literal converts exactly as it did as an argument, and the other arguments keep their order.
 
-The local is inserted right after the opening brace of the body, on the same line when the body is written on one line.
-The other arguments stay in their written order, so their evaluation order does not change.
-After rewriting, it checks that the result compiles and that every name binds as before.
-
-Public methods can have callers outside the workspace, such as other assemblies, which the tool can't see.
-Check that nothing else calls the method before changing a public one.
-
-## Input
+Public methods can have callers outside the workspace, which the tool can't see: check that nothing else calls the method.
 
 The cursor is on the parameter in its declaration, or on a use of it in the body.
 The method is an ordinary method or local function with a block body.
 
 ## What is refused
 
-It refuses when it can't prove that moving the value keeps behavior.
+Besides the codes for [every refactoring](../refusal-codes.md):
 
 | Code | Reason |
 | --- | --- |
@@ -46,27 +37,18 @@ It refuses when it can't prove that moving the value keeps behavior.
 | `not-ordinary-parameter` | The parameter is `ref`, `out`, `in`, `params`, `this`, `scoped`, optional, or has a caller-information attribute. |
 | `not-instance-method` | The method is `partial`, `extern`, has an expression body or no body, or is not an ordinary method or local function. |
 | `dynamic-dispatch` | The method is virtual, abstract, an override, or implements an interface member, so not every call can be found. |
-| `implicit-reference` | The method has a name the compiler looks up by pattern, such as `GetEnumerator`, or the runtime calls it, such as `Main`. Also a name that the standard library looks up, such as `ShouldSerializeTotal` beside a property `Total`. |
 | `method-group-reference` | The method is used other than by calling it: as a delegate, a method group, or in `nameof`. |
-| `call-does-not-bind` | A call does not pass the parameter, or can't be bound exactly, such as a call the runtime binds. |
-| `argument-not-literal` | An argument is not a number, string, character, boolean or null literal, such as a constant or an expression. |
+| `call-does-not-bind` | A call does not pass the parameter, or can't be bound exactly. |
+| `argument-not-literal` | An argument is not a number, string, character, boolean or null literal. |
 | `arguments-differ` | The calls do not all pass the same literal with the same type (`1`, `1L` and `true` differ), or there are no calls. |
 | `evaluation-order` | A user-defined conversion converts the literal to the parameter's type, and would run in the body, after the later arguments. |
-| `preprocessor-region` | A directive is in the parameter list or next to an argument. Also when code that is conditionally compiled out mentions the method. |
-| `binding-would-change` | After removing the parameter, a call binds to a different method, such as a different overload. |
-| `would-introduce-errors` | The result doesn't compile, such as when the new signature collides with another overload. |
-| `caller-info` | A call's caller information would change, unless `--allow-caller-info-changes` is given. |
-| `dynamic-access-possible` | A dynamically bound call uses the name of the method. |
-| `string-names-symbol` | Reflection is given the name of the method as a string, such as `GetMethod("Total")`, or an `[UnsafeAccessor]` names it. |
-| `expression-tree-or-query` | A call is inside an expression tree or a query, whose shape would change. |
-| `unsupported-attribute-or-modifier` | The method or a parameter has an attribute, declared in the workspace or acted on by the compiler, the runtime or the standard library, that may make something else call the method, or depend on its parameters. |
+| `preprocessor-region` | A directive is in the parameter list or next to an argument, or conditional code that is left out mentions the method. |
+| `binding-would-change` | Also when the method with its new signature would implement an interface member. |
+| `expression-tree-or-query` | A call is inside an expression tree or a query. |
+| `implicit-reference`, `string-names-symbol`, `dynamic-access-possible`, `unsupported-attribute-or-modifier` | Something other than its written calls may call the method, such as by the name `Main` or `GetEnumerator`, reflection, a dynamically bound call or an attribute, or depend on its parameters. |
 
 ## Command
-
-Preview the change with the cursor on the parameter at line 3, column 37:
 
 ```shell
 riktig-cs replace-parameter-with-value --workspace App.sln --file src/Foo.cs --at 3:37 --experimental
 ```
-
-See [the command line](command-line.md) for the options every command accepts.

@@ -1,9 +1,8 @@
 # Remove Unused Using
 
-This refactoring is [experimental](command-line.md): it may change behavior of your program, and it needs `--experimental`.
+[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
 
-Remove Unused Using deletes a `using` directive that the compiler reports as unnecessary.
-It works on namespace directives, alias directives and `using static` directives.
+Remove Unused Using deletes a `using` directive (a namespace, an alias, or `using static`) that the compiler reports as unnecessary, with its whole line.
 
 ## Before
 
@@ -18,28 +17,21 @@ using System.Globalization;
 using System.Globalization;
 ```
 
-A `using` directive runs no code, so only name binding can change.
-After deleting, it checks that every name still binds to the same symbol and that no new compile errors appear.
-That catches what the directive supplied without being named in the text, such as an extension method or an overload.
-It deletes the directive's whole line.
+A `using` directive runs no code, so only name binding can change; checking it afterwards also catches what the directive supplied without being named, such as an extension method.
 
 ## Refusals
+
+Besides the codes for [every refactoring](../refusal-codes.md):
 
 | Code | When |
 | --- | --- |
 | `no-symbol` | The cursor is not on a `using` directive, or the directive is `global`, which affects other files. |
-| `name-is-used` | The compiler does not report the directive as unnecessary, because something uses it, or a documentation comment mentions its name. |
-| `preprocessor-region` | The file has a preprocessor directive, because code in a configuration that is not compiled might use the `using`. |
+| `name-is-used` | The compiler does not report the directive as unnecessary, or a documentation comment mentions its name. |
+| `preprocessor-region` | The file has a preprocessor directive, so code in another configuration might use the `using`. |
 | `unsupported-layout` | The directive shares its line with other code. |
-| `binding-would-change` | A name in the file would bind to another symbol without the directive. |
-| `would-introduce-errors` | The result has a compile error that the original did not. |
 
 ## Command
-
-Remove the `using` directive at line 3, column 1:
 
 ```shell
 riktig-cs remove-unused-using --workspace App.sln --file src/Foo.cs --at 3:1 --experimental
 ```
-
-See [the command line](command-line.md) for the options every command accepts.
