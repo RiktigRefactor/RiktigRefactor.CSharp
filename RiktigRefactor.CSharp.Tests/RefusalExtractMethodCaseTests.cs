@@ -496,6 +496,60 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `number!` is the variable itself, so `ref number!` refers to it.
+    [Fact]
+    [Spec("C# spec §12.8.9 Null-forgiving expressions")]
+    public Task AddressTakenThroughNullForgivingOperator()
+        => ExtractMethodCase.InDirectory("refuse/address-taken-through-null-forgiving-operator")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `checked(number)` and `unchecked(number)` are the variable itself, also in parentheses.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task AddressTakenThroughCheckedExpression()
+        => ExtractMethodCase.InDirectory("refuse/address-taken-through-checked-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The variable that the `out` argument declares is assigned through a reference, which the method keeps.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.4 Output parameters")]
+    public Task AddressOfNumberKeptByOutArgument()
+        => ExtractMethodCase.InDirectory("refuse/address-of-number-kept-by-out-argument")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern passes `number` itself to `Deconstruct`, which keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task AddressOfNumberKeptByPositionalPattern()
+        => ExtractMethodCase.InDirectory("refuse/address-of-number-kept-by-positional-pattern")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // So does the `var` form of the pattern.
+    [Fact]
+    [Spec("C# spec §11.2.5 Positional pattern")]
+    public Task AddressOfNumberKeptByVarPattern()
+        => ExtractMethodCase.InDirectory("refuse/address-of-number-kept-by-var-pattern")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Which method gets the `ref` argument, and keeps a pointer to it, is only known at run time.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task AddressOfNumberKeptByDynamicCall()
+        => ExtractMethodCase.InDirectory("refuse/address-of-number-kept-by-dynamic-call")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The variable that the `out` argument declares is assigned through a reference, which the method keeps, although the struct has no code.
     [Fact]
     [Spec("C# spec §15.6.2.3.4 Output parameters")]

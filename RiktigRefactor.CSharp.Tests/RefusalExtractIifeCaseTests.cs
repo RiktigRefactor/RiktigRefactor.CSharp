@@ -485,6 +485,24 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `number!` is the variable itself, so `ref number!` refers to it.
+    [Fact]
+    [Spec("C# spec §12.8.9 Null-forgiving expressions")]
+    public Task AddressTakenThroughNullForgivingOperator()
+        => ExtractIifeCase.InDirectory("refuse/address-taken-through-null-forgiving-operator")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `checked(number)` and `unchecked(number)` are the variable itself, also in parentheses.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task AddressTakenThroughCheckedExpression()
+        => ExtractIifeCase.InDirectory("refuse/address-taken-through-checked-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A user-defined operator takes the variable by `in` and keeps a pointer to it.
     [Fact]
     [Spec("C# spec §15.10 Operators")]
