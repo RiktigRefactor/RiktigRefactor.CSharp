@@ -89,9 +89,8 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     /// <summary>A type in the struct gets no reference to it, and an initializer can't use <c>this</c>.</summary>
     static bool DeclaresNoCode(MemberDeclarationSyntax member) => member switch
     {
-        FieldDeclarationSyntax field => !field.Modifiers.Any(SyntaxKind.FixedKeyword),
-        PropertyDeclarationSyntax { ExpressionBody: null, AccessorList.Accessors: var accessors } property => !property.Modifiers.Any(modifier => modifier.Kind() is SyntaxKind.ExternKeyword or SyntaxKind.PartialKeyword) && accessors.All(IsAutomatic),
-        BaseTypeDeclarationSyntax or DelegateDeclarationSyntax => true,
+        PropertyDeclarationSyntax { ExpressionBody: null, AccessorList.Accessors: var accessors } property => !property.Modifiers.Any(SyntaxKind.ExternKeyword) && accessors.All(IsAutomatic),
+        FieldDeclarationSyntax or BaseTypeDeclarationSyntax or DelegateDeclarationSyntax => true,
         _ => false,
     };
 
