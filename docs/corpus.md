@@ -54,6 +54,8 @@ Leave out:
 - Attacks that need a project file, build options, a source generator or another encoding, which the runner does not have.
   When one finds something, it gets a workspace or command test.
 - Changes of behavior that are documented [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md).
+- Changes of behavior that are not fixed yet, because they wait for work or a decision in [TODO.md](../TODO.md), which names them.
+  Their programs are kept whole in `docs/attack-ideas/deferred/<refactoring>/`, which nothing runs; when the refactoring refuses them, put them into the `corpus/<refactoring>/` of a new directory and import that.
 - Programs that repeat another one exactly.
   One that differs only in layout or line endings is another attack.
 
