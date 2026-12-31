@@ -170,6 +170,26 @@ public class DynamicRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The program makes the binder of a `dynamic` operation itself, and gives it the name.
+    [Fact]
+    [Spec(".NET API Microsoft.CSharp.RuntimeBinder.Binder.GetMember")]
+    public Task BinderMadeByHand()
+        => RenameCase.InDirectory("dynamic/binder-made-by-hand")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Such a binder is also given the names of the arguments.
+    [Fact]
+    [Spec(".NET API Microsoft.CSharp.RuntimeBinder.CSharpArgumentInfo.Create")]
+    public Task BinderNamesArgument()
+        => RenameCase.InDirectory("dynamic/binder-names-argument")
+            .RenameTo("minuend")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `Array.Find` is given a lambda, whose code is not a name that it looks for.
     [Fact]
     [Spec(".NET API System.Array.Find")]

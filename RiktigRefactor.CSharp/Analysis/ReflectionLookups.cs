@@ -13,6 +13,9 @@ public static class ReflectionLookups
     /// <summary>Its methods ignore case when they look for a name.</summary>
     const string ExpressionTreeNamespace = "System.Linq.Expressions";
 
+    /// <summary>Its binders are what the compiler makes of a `dynamic` operation, and code can make them itself.</summary>
+    const string RuntimeBinderNamespace = "Microsoft.CSharp.RuntimeBinder";
+
     static readonly string[] AccessorPrefixes = ["", "get_", "set_", "add_", "remove_"];
 
     /// <summary>The methods that find a declaration by its name, in the namespaces below.</summary>
@@ -24,10 +27,11 @@ public static class ReflectionLookups
         "GetDeclaredMethod", "GetDeclaredMethods", "GetDeclaredField", "GetDeclaredProperty", "GetDeclaredEvent", "GetDeclaredNestedType",
         "CreateInstance", "CreateInstanceFrom", "CreateInstanceAndUnwrap", "CreateDelegate",
         "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf", "Find",
+        "SetMember", "IsEvent",
     ];
 
     /// <summary>The methods that are given the names of arguments, by which they find parameters.</summary>
-    static readonly HashSet<string> MethodsThatFindParametersByName = [with(StringComparer.Ordinal), "InvokeMember"];
+    static readonly HashSet<string> MethodsThatFindParametersByName = [with(StringComparer.Ordinal), "InvokeMember", "Create"];
 
     /// <summary>Attributes with the name of a type, which the standard library loads.</summary>
     static readonly HashSet<string> AttributesThatFindTypes =
@@ -49,7 +53,7 @@ public static class ReflectionLookups
 
     static readonly HashSet<string> CollectionsOfMembers = [with(StringComparer.Ordinal), "System.ComponentModel.PropertyDescriptorCollection", "System.ComponentModel.EventDescriptorCollection"];
 
-    static readonly HashSet<string> Namespaces = [with(StringComparer.Ordinal), "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices"];
+    static readonly HashSet<string> Namespaces = [with(StringComparer.Ordinal), "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices", RuntimeBinderNamespace];
 
     /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a new declaration of any kind.</summary>
     public static async Task<RefusalReason?> FindNewAsync(Solution solution, string name, CancellationToken cancellationToken)
@@ -138,9 +142,9 @@ public static class ReflectionLookups
     static bool MayFindParameterByName(SyntaxNode node)
         => node is InvocationExpressionSyntax call && CalledName(call) is { } name && MethodsThatFindParametersByName.Contains(name);
 
-    /// <summary>Whether it is `InvokeMember` of reflection.</summary>
+    /// <summary>`InvokeMember` of reflection, or what describes an argument to a binder.</summary>
     static bool FindsParameterByName(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
-        => PossibleMembers(model, use, cancellationToken).Any(member => member.Name == "InvokeMember" && Namespaces.Contains(NamespaceOf(member)));
+        => PossibleMembers(model, use, cancellationToken).Any(member => NamespaceOf(member) == RuntimeBinderNamespace || (member.Name == "InvokeMember" && Namespaces.Contains(NamespaceOf(member))));
 
     static bool IsReflection(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
     {
