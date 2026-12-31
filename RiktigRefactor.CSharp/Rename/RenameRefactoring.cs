@@ -123,7 +123,8 @@ public static class RenameRefactoring
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
-            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await AttributePropertiesSetByName.FindHiddenAsync(newSolution, unescapedNewName, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
             return RefactoringResult.Refuse((implicitUse ?? bindingChange) with { Suggestion = "Choose a different name." });

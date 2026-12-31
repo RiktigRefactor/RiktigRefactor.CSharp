@@ -190,6 +190,26 @@ public class DynamicRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler passes over the private property and stores only the name; the runtime looks in `TitleAttribute` first, and would find the private one.
+    [Fact]
+    [Spec("C# spec §23.3.3 Compilation of an attribute")]
+    public Task AttributePropertyHiddenAtRunTime()
+        => RenameCase.InDirectory("dynamic/attribute-property-hidden-at-run-time")
+            .RenameTo("Order")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The same, when the property of the base class gets the name of the private one.
+    [Fact]
+    [Spec("C# spec §23.3.3 Compilation of an attribute")]
+    public Task AttributePropertyOfBaseRenamed()
+        => RenameCase.InDirectory("dynamic/attribute-property-of-base-renamed")
+            .RenameTo("Order")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `Array.Find` is given a lambda, whose code is not a name that it looks for.
     [Fact]
     [Spec(".NET API System.Array.Find")]
