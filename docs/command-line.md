@@ -62,4 +62,3 @@ An error counts in the project of the file, in every project that it uses or tha
 `location` is required.
 
 `riktig-cs explain-refusal CODE [--json]` says what a refusal or warning code means, and what to do about it.
-
