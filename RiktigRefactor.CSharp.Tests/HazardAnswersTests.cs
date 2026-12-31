@@ -60,7 +60,7 @@ public partial class HazardAnswersTests
     static string FindAnswer(int hazard, string refactoring)
     {
         var section = ReadDocument().Split("\n## ").Single(part => part.StartsWith($"[H-{hazard}]", StringComparison.Ordinal));
-        return section.Split("\n- ").Single(part => part.StartsWith(refactoring + ": ", StringComparison.Ordinal));
+        return section.Split("\n- ").Single(part => part.Split(": ")[0].Split(", ").Contains(refactoring, StringComparer.Ordinal));
     }
 
     static string ReadDocument() => File.ReadAllText(Path.Combine(Infrastructure.CaseRunner.TestsDirectory(), "..", "docs", "hazards.md")).ReplaceLineEndings("\n");
