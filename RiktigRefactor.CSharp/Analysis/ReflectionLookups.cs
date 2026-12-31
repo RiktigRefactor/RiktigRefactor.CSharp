@@ -13,6 +13,9 @@ public static class ReflectionLookups
     /// <summary>Its methods ignore case when they look for a name.</summary>
     const string ExpressionTreeNamespace = "System.Linq.Expressions";
 
+    /// <summary>Its binders are what the compiler makes of a `dynamic` operation, and code can make them itself.</summary>
+    const string RuntimeBinderNamespace = "Microsoft.CSharp.RuntimeBinder";
+
     static readonly string[] AccessorPrefixes = ["", "get_", "set_", "add_", "remove_"];
 
     /// <summary>The methods that find a declaration by its name, in the namespaces below.</summary>
@@ -24,7 +27,11 @@ public static class ReflectionLookups
         "GetDeclaredMethod", "GetDeclaredMethods", "GetDeclaredField", "GetDeclaredProperty", "GetDeclaredEvent", "GetDeclaredNestedType",
         "CreateInstance", "CreateInstanceFrom", "CreateInstanceAndUnwrap", "CreateDelegate",
         "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf", "Find",
+        "SetMember", "IsEvent",
     ];
+
+    /// <summary>The methods that are given the names of arguments, by which they find parameters.</summary>
+    static readonly HashSet<string> MethodsThatFindParametersByName = [with(StringComparer.Ordinal), "InvokeMember", "Create"];
 
     /// <summary>Attributes with the name of a type, which the standard library loads.</summary>
     static readonly HashSet<string> AttributesThatFindTypes =
@@ -46,7 +53,7 @@ public static class ReflectionLookups
 
     static readonly HashSet<string> CollectionsOfMembers = [with(StringComparer.Ordinal), "System.ComponentModel.PropertyDescriptorCollection", "System.ComponentModel.EventDescriptorCollection"];
 
-    static readonly HashSet<string> Namespaces = [with(StringComparer.Ordinal), "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices"];
+    static readonly HashSet<string> Namespaces = [with(StringComparer.Ordinal), "System", "System.Reflection", ExpressionTreeNamespace, "System.ComponentModel", "System.Runtime.InteropServices", RuntimeBinderNamespace];
 
     /// <summary>Refuses when reflection looks for <paramref name="name"/>, as the name of a new declaration of any kind.</summary>
     public static async Task<RefusalReason?> FindNewAsync(Solution solution, string name, CancellationToken cancellationToken)
@@ -58,7 +65,7 @@ public static class ReflectionLookups
         => Refuse(await FindAllAsync(solution, member.Name, member.ContainingType, null, cancellationToken).ConfigureAwait(false))
             ?? Refuse(await FullNamesInTexts.FindMemberAsync(solution, newContainer is null ? [member.ContainingType] : [member.ContainingType, newContainer], [member.Name], null, cancellationToken).ConfigureAwait(false));
 
-    static RefusalReason? Refuse(IReadOnlyList<Warning> lookups)
+    public static RefusalReason? Refuse(IReadOnlyList<Warning> lookups)
         => lookups is [var lookup, ..] ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null) : null;
 
     /// <summary>The names by which reflection finds a member: its own, and those of its accessors.</summary>
@@ -83,7 +90,14 @@ public static class ReflectionLookups
     /// <summary>A warning for each use that looks for <paramref name="name"/>, as the name of a type or of a member of <paramref name="container"/>, for a refactoring that the caller allows to change what it finds.</summary>
     /// <param name="container">The type that declares the member, or null for a type. A call on `typeof` of a type that has nothing to do with it finds something else.</param>
     /// <param name="renamed">A declaration that is renamed, whose `nameof` gives the new name, or null.</param>
-    public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
+    public static Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
+        => FindUsesAsync(solution, name, MayFindByName, (model, use) => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken), cancellationToken);
+
+    /// <summary>A warning for each call that is given <paramref name="name"/> where it may be the name of an argument, such as in the `namedParameters` of `InvokeMember`, and would no longer find the parameter.</summary>
+    public static Task<IReadOnlyList<Warning>> FindAllOfParameterAsync(Solution solution, string name, CancellationToken cancellationToken)
+        => FindUsesAsync(solution, name, MayFindParameterByName, (model, use) => FindsParameterByName(model, use, cancellationToken) && IsGiven(model, use, name, null, cancellationToken), cancellationToken);
+
+    static async Task<IReadOnlyList<Warning>> FindUsesAsync(Solution solution, string name, Func<SyntaxNode, bool> mayFind, Func<SemanticModel, SyntaxNode, bool> finds, CancellationToken cancellationToken)
     {
         var uses = new List<SyntaxNode>();
         foreach (var project in solution.Projects)
@@ -92,14 +106,14 @@ public static class ReflectionLookups
             foreach (var document in project.Documents.Concat(generated))
             {
                 var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
-                var candidates = root.DescendantNodes().Where(MayFindByName).ToList();
+                var candidates = root.DescendantNodes().Where(mayFind).ToList();
                 if (candidates.Count == 0)
                 {
                     continue;
                 }
 
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
-                uses.AddRange(candidates.Where(use => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken)));
+                uses.AddRange(candidates.Where(use => finds(model, use)));
             }
         }
 
@@ -109,15 +123,32 @@ public static class ReflectionLookups
             Ranges.FromSpan(use.SyntaxTree, use.Span)))];
     }
 
+    /// <summary>Whether it is a call, an indexer or an attribute that this class takes for a lookup of a member or type by its name.</summary>
+    public static bool IsLookupByName(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
+        => MayFindByName(node) && Arguments(node).Any() && IsReflection(model, node, cancellationToken);
+
     static bool MayFindByName(SyntaxNode node) => node switch
     {
-        InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax access } => MethodsThatFindByName.Contains(access.Name.Identifier.ValueText),
-        InvocationExpressionSyntax { Expression: MemberBindingExpressionSyntax binding } => MethodsThatFindByName.Contains(binding.Name.Identifier.ValueText),
-        InvocationExpressionSyntax { Expression: SimpleNameSyntax name } => MethodsThatFindByName.Contains(name.Identifier.ValueText),
+        InvocationExpressionSyntax call => CalledName(call) is { } name && MethodsThatFindByName.Contains(name),
         ElementAccessExpressionSyntax or ElementBindingExpressionSyntax => true,
         AttributeSyntax { ArgumentList: not null } => true,
         _ => false,
     };
+
+    static string? CalledName(InvocationExpressionSyntax call) => call.Expression switch
+    {
+        MemberAccessExpressionSyntax access => access.Name.Identifier.ValueText,
+        MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText,
+        SimpleNameSyntax name => name.Identifier.ValueText,
+        _ => null,
+    };
+
+    static bool MayFindParameterByName(SyntaxNode node)
+        => node is InvocationExpressionSyntax call && CalledName(call) is { } name && MethodsThatFindParametersByName.Contains(name);
+
+    /// <summary>`InvokeMember` of reflection, or what describes an argument to a binder.</summary>
+    static bool FindsParameterByName(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
+        => PossibleMembers(model, use, cancellationToken).Any(member => NamespaceOf(member) == RuntimeBinderNamespace || (member.Name == "InvokeMember" && Namespaces.Contains(NamespaceOf(member))));
 
     static bool IsReflection(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
     {
@@ -149,11 +180,20 @@ public static class ReflectionLookups
     {
         var comparison = MayIgnoreCase(model, use, cancellationToken) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         return Arguments(use)
-            .Where(argument => renamed is null || !IsNameOf(model, argument, renamed, cancellationToken))
+            .SelectMany(argument => PartsThatMayBeTheResult(argument, part => renamed is not null && IsNameOf(model, part, renamed, cancellationToken)))
             .Select(argument => model.GetConstantValue(argument, cancellationToken).Value)
             .OfType<string>()
             .Any(text => SpellingsOf(name).Any(spelling => IdentifierText.Mentions(text, spelling, comparison)));
     }
+
+    /// <summary>
+    /// The argument and the expressions in it, because the name can be one of the results of `?:`, `??` or `switch`, or an element of an array.
+    /// Not the code of a lambda, which the method does not get as a name.
+    /// </summary>
+    static IEnumerable<ExpressionSyntax> PartsThatMayBeTheResult(ExpressionSyntax argument, Func<ExpressionSyntax, bool> isLeftOut)
+        => argument.DescendantNodesAndSelf(node => node is not AnonymousFunctionExpressionSyntax && !(node is ExpressionSyntax part && isLeftOut(part)))
+            .OfType<ExpressionSyntax>()
+            .Where(part => !isLeftOut(part));
 
     static bool MayIgnoreCase(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
         => use is InvocationExpressionSyntax call

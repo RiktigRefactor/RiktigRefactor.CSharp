@@ -1,5 +1,43 @@
 ﻿# To do
 
+## Open decisions
+
+From the [adversarial passes](docs/hazards.md#adversarial-passes) of 2026-12-30.
+
+- The passes made Rename and Move Static Member refuse a string that is the name and nothing else, wherever it is, unless it is only shown or compared (`NamesAsTexts`), where the page said that the simple name in a string [is no reason to refuse](docs/rename.md#full-names-in-strings).
+  It was done without numbers from real projects: of the 1501 attacks that the two passes had accepted without a change, it refuses 5 now, and all the new rules together refuse 8 of the 396 attacks on Rename and 9 of the 976 on Move Static Member that the earlier corpus had accepted.
+  - ⭐ O1: Keep it, and count on three real projects how many renames and moves it refuses; if too many, widen `TextsForPeople` and what counts as only compared, not the rule.
+  - ❌ O2: Go back to the lists of lookups and a warning: the passes got around the lists in 12 ways (a `?:`, a variable, an array, a default value, a helper, eight attributes, a constructor).
+  - ❌ O3: Refuse only in the arguments of calls and attributes of .NET's own libraries: a name that is kept first, in a variable or a field, gets through again.
+- The other refactorings that ask `MemberLookups` or `ReflectionLookups.FindMemberAsync` (Reorder Parameters, Make Method Static, Convert Static Method to Instance Method, Replace Duplicate Method with Call, Replace Parameter with Value, Extract Object from Arguments, Inline Function, Introduce Parameter, Remove Unused Returned Value) still go by the lists, and warn at most about a string that is the name.
+  The same rule there changed the outcome of 14 of their tests, so it was left out.
+  - ⭐ O4: Give them the rule too, each with its own cases, after O1 has numbers.
+  - ❌ O5: Leave them: they are experimental, but they share the hole that the passes found.
+- A constructor parameter that `System.Text.Json` matches with a property by its name: renaming `b` in `public D(int b) => B = b;` makes `Deserialize<D>` throw (`rt-json-ctor`, `rt-json-ctor2` of the Rename pass).
+  - ⭐ O6: Keep it a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access), as serialization by member name: refusing it would refuse a parameter or property of nearly every class with a constructor.
+  - ❌ O7: Refuse when the workspace uses `System.Text.Json` on the type: only a type that is named in a call can be seen.
+
+## Design that the passes of 2026-12-30 ask for
+
+Each item says what the code assumed, what was done about it, and what is still to build.
+
+- *A name is looked up only where a list says so.*
+  `ReflectionLookups` listed methods and attributes, and read a constant written directly as their argument; `RecognizedNames` listed names with a role.
+  `NamesAsTexts` now starts from the strings instead, as `FullNamesInTexts` and `NewNameLookups` already did, and lists only what is harmless.
+  Still lists: `TextsForPeople`; the lookups in which a longer text counts; `NamesMadeFromOtherNames`, which has `ShouldSerialize…`, `Reset…`, `…Specified`, `…Changed` and `EventSource` because a pass found them; and the names of arguments, for which only `InvokeMember` and `CSharpArgumentInfo.Create` are known.
+  Wished: a catalog of every construct where the text of a name affects behavior, made from the sources of .NET and not by hand: every place in `dotnet/runtime` that gives reflection a name that is put together (`"ShouldSerialize" + name`) or the name of a parameter, and every place where Roslyn's lowering and emit read `Symbol.Name`.
+  Each entry gets a case, and Rename refuses what a declaration matches in it.
+  This is also where [generated text](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/refactorings/rename.md#generated-text) belongs, below.
+- *What the compiler binds is what runs.*
+  The verifiers compare the compiler's bindings before and after, but the runtime resolves some names again, by other rules: the property of an attribute's named argument, which it looks for in the attribute's class first, whatever the place may access.
+  `AttributePropertiesSetByName` refuses any property of that name in a nearer class.
+  Wished: for every name that metadata keeps as text (named arguments of attributes, the binders of `dynamic` calls, `[DllImport]`, `[UnsafeAccessor]`), a model of the runtime's lookup that is run before and after, as `DispatchVerifier` does for slots; start from where Roslyn's emit writes a name as a string.
+- *The compiler's API answers for every name.*
+  It says nothing about a member in the size of a `fixed` buffer, so references were not found, and "nothing" before equalled "nothing" after.
+  `NamesWithoutMeaning` refuses when a name of the change is written at such a place, in Rename, Move Static Member and what uses `MemberLookups` or `NewNameLookups`.
+  Wished: `RewriteVerifier` and `BindingVerifier` treat a name without a symbol, a candidate, a reason or an error as not known, for every name and not only those of the change; and a second witness that does not ask the same API, which is the comparison of compiled code that Rename has (`CompiledCodeVerifier`), for every refactoring.
+  Find out first why `CompiledCodeVerifier` did not catch the size of the buffer in Rename, which is in the metadata.
+
 ## Remaining work
 
 - Rename refuses every name in the solution (`binding-would-change`) when a program with top-level statements names its own `Program`, as in `typeof(Program)`, without declaring a `partial class Program`.
@@ -47,7 +85,18 @@
   - the checks of names of Replace Duplicate Method with Call;
   - in Move Static Member, the check of preprocessor directives in the declaration, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, has a `Directory.Build.rsp`, or gets a file outside its directory or next to a `.resx`.
 - A new type can be found by its full name in a string that is kept first, such as `"App.OrderArguments"` in an array: Extract Object from Arguments and Move Static Member with `--create-target` compare only the simple name, or none.
-- Rename needs a new [adversarial pass](docs/adversarial-pass.md) to keep its ✅, because it now refuses full names in any string (`FullNamesInTexts`); Move Static Member shares that check for members.
+- Rename and Move Static Member need another [adversarial pass](docs/adversarial-pass.md) each to keep their ✅: those of 2026-12-30 were not clean.
+  Make Rename's after the generated text below is refused; both should try the new rules, and full names in any string (`FullNamesInTexts`).
+- Rename does not refuse where [generated text](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/refactorings/rename.md#generated-text) that has the name is visibly used, which the specification's to-do list has for every language, C# first.
+  With `record Point(int X);` and `Console.WriteLine(new Point(1));`, renaming `X` to `Y` prints `Point { Y = 1 }` instead of `Point { X = 1 }`, with no refusal and no warning.
+  The 60 attacks of the pass of 2026-12-30 that show it are in [`docs/attack-ideas/deferred/Rename`](docs/attack-ideas/deferred/Rename): a member and the type of a record, a record struct and a record in another type, printed by `Console.WriteLine`, `$"{p}"`, `+`, `ToString()`, `string.Join`, a `TextWriter` and `string.Format`, through a member of another record, a derived record and `Point?`; and the name of a class or struct that has no `ToString` of its own.
+  Import them into the [corpus](docs/corpus.md) when they are refused.
+- Refusals that the passes of 2026-12-30 added, and that refuse more than they must:
+  - `AttributePropertiesSetByName`: any property of the name in a class nearer to the attribute's, though the runtime is only misled by one that is private, not static and of the same type (`attr-hidden-named-prot`, `attr2-static-prop`, `attr2-type-differs`, `attr2-generic`, `mix-attr-data` of the Rename pass, in the corpus).
+  - `ReflectionLookups` takes every constant in an argument for a name, so `Array.Find(new[] { "Total" }, …)` refuses, in every refactoring that asks it.
+  - `NamesMadeFromOtherNames`: `ResetTotal` or `TotalChanged` next to `Total` in a type that no `TypeDescriptor` or `XmlSerializer` ever gets, and every member of an `EventSource`.
+  - `NamesWithoutMeaning`: the size of a `fixed` buffer that names another declaration of the same name.
+  - Rename, for a string that is the name: a `nameof` of another declaration with the same name. No case covers it.
 - Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
   The [specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#files-that-are-not-source) asks each repo to list the files it looks in.
 - Inline Variable, Remove Dead Assignment, Replace Parameter with Value and the other 🟡 refactorings that remove a use of a variable from a lambda: when it was the last captured parameter or outermost local of the member, the delegates of another lambda that uses only `this` get another `Target`, and can become equal.

@@ -15,6 +15,9 @@ It refuses (exit code 1) when:
 - a dynamically bound member access, call or named argument uses the old or new name, or a call of the reflection API is given one of them as a string, or a string [has the full name](#full-names-in-strings) of the type or namespace, or of the member's type, unless [an option](#uses-by-name-when-the-program-runs) allows it;
 - a string that `nameof`, `[CallerMemberName]` or `[CallerArgumentExpression]` makes of a name would change and [may be data](#names-that-may-become-data), unless `--allow-name-text-changes` is given;
 - an `[UnsafeAccessor]` method finds a member with the old or new name;
+- the old or new name is one that .NET makes from the name of a property of the type and looks for (`ShouldSerializeTotal`, `ResetTotal`, `TotalSpecified`, `TotalChanged`), or the declaration is in an `EventSource`, which names its events, tasks and keywords after its members; `--allow-reflection-access` allows it;
+- the old or new name is written where the compiler tells nothing about what a name means, which is the size of a `fixed` buffer, as in `fixed byte Data[Limits.Size]`;
+- an attribute sets a property of a base class by its name, as in `[Title(Order = 3)]`, and a class nearer to the attribute's would have a property of that name, which the runtime finds first, also when the place may not access it;
 - the symbol is a tuple element;
 - a conditionally compiled (`#if`) region mentions the old or new name; for a local, a label, a query variable, or a parameter of a lambda or local function, only a region in the member that declares it counts;
 - the old or new name of a member is one that the compiler looks up by itself, such as `GetEnumerator` or `Add`, and a conditionally compiled region has a construct that may look it up, such as a `foreach` or a collection initializer.
@@ -34,7 +37,7 @@ So Rename refuses with `dynamic-access-possible`, unless an option allows that k
 | Option | Allows |
 | --- | --- |
 | `--allow-dynamic-binding-access` | a member access, call or named argument on a `dynamic` value, or in a call with a `dynamic` argument, that uses the old or new name |
-| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")`, also in an attribute of the standard library that looks it up, such as `[TypeConverter("Shop.PriceConverter")]`; and a [full name in a string](#full-names-in-strings) |
+| `--allow-reflection-access` | a call of the reflection API that is given the old or new name as a string, such as `GetMethod("Total")` or `GetMethod(byTotal ? "Total" : "Count")`, also when it names an argument for `InvokeMember`, when it goes to a binder of `Microsoft.CSharp.RuntimeBinder`, and in an attribute of the standard library that looks it up, such as `[TypeConverter("Shop.PriceConverter")]`; and a [full name in a string](#full-names-in-strings) |
 | `--allow-dynamic-access` | both |
 
 Each such use gets a `dynamic-access` warning, because the program can behave differently there.
@@ -54,7 +57,9 @@ For a member, one string has the full name of its type, or of a type that inheri
 Excepted is a string that is written directly in a call that only prints it, logs it or puts it in the message of an exception, such as `Console.WriteLine`, `Debug.WriteLine`, `logger.LogInformation` and `new ArgumentException`, or in an attribute with text for people, such as `[Obsolete]`; [`TextsForPeople`](../RiktigRefactor.CSharp/Analysis/TextsForPeople.cs) lists them, one by one.
 Comparing is not excepted, because the text can be compared with `Type.FullName`.
 
-The simple name of a type or member in a string is no reason to refuse by itself, and gets a warning when it is the whole string.
+A string that is the old or new name of a type or member and nothing else, or the name of an accessor such as `get_Total`, refuses too, wherever it is: in a variable, an array, a default value or an attribute, from where reflection, a serializer or an attribute of the standard library such as `[CustomValidation(typeof(Limits), "Check")]` can get it.
+Excepted are a string that is only shown, as above; one that is only compared, with `==`, `!=` or a pattern, which gets a warning; and one that is given to a lookup that is known to look in another type.
+The simple name inside a longer string, such as `"Total and tax"`, is no reason to refuse.
 
 A name that is put together at run time is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#reflection-and-dynamic-access): no string in the code has it.
 Rename accepts renaming `Order` here, and `GetType` then gives `null`:

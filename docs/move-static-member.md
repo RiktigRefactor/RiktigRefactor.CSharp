@@ -17,7 +17,8 @@ It refuses when it can't prove that the move keeps behavior, for example when:
 - an attribute is given the member's `nameof`, as test data attributes are, because they look for it in the type around them;
 - the compiler would choose a different overload, constructor, operator or conversion anywhere, such as when a private constructor is no longer accessible.
 
-It warns when a string literal equals the member's name.
+It refuses when a string is the member's name and nothing else, anywhere in the workspace, also as a `nameof` outside an attribute, unless a call only shows it or it is only compared, which gets a warning: an attribute of the standard library such as `[Display(Name = "Title", ResourceType = typeof(Texts))]`, or reflection that gets the name from a variable, would no longer find the member.
+It also refuses a member in an `EventSource`, such as a constant of its nested class `Keywords`, and a member whose name, or that of a member it makes more accessible, is written in the size of a `fixed` buffer, where the compiler tells nothing about what a name means.
 Attributes on the moved member whose meaning depends on the type that contains it are moved with it and are not checked.
 Test framework lifecycle attributes are the main case, such as MSTest's `[ClassInitialize]`, `[ClassCleanup]`, `[AssemblyInitialize]` and `[AssemblyCleanup]` (found only in a `[TestClass]`), as is any attribute that a framework finds by scanning the members of a type.
 After such a move the framework may silently stop running the method, so the caller must check these attributes.

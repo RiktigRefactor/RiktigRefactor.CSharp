@@ -149,4 +149,130 @@ public class DynamicRenameCaseTests
         => RenameCase.InDirectory("dynamic/reflection-on-unrelated-type")
             .RenameTo("Double")
             .RunAsync();
+
+    // The name is one of the two results of `?:`, so the argument is not a constant.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionNameIsOneResult()
+        => RenameCase.InDirectory("dynamic/reflection-name-is-one-result")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `InvokeMember` finds the parameters by the names in `namedParameters`.
+    [Fact]
+    [Spec(".NET API System.Type.InvokeMember")]
+    public Task ReflectionNamesArgument()
+        => RenameCase.InDirectory("dynamic/reflection-names-argument")
+            .RenameTo("minuend")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The program makes the binder of a `dynamic` operation itself, and gives it the name.
+    [Fact]
+    [Spec(".NET API Microsoft.CSharp.RuntimeBinder.Binder.GetMember")]
+    public Task BinderMadeByHand()
+        => RenameCase.InDirectory("dynamic/binder-made-by-hand")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Such a binder is also given the names of the arguments.
+    [Fact]
+    [Spec(".NET API Microsoft.CSharp.RuntimeBinder.CSharpArgumentInfo.Create")]
+    public Task BinderNamesArgument()
+        => RenameCase.InDirectory("dynamic/binder-names-argument")
+            .RenameTo("minuend")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler passes over the private property and stores only the name; the runtime looks in `TitleAttribute` first, and would find the private one.
+    [Fact]
+    [Spec("C# spec §23.3.3 Compilation of an attribute")]
+    public Task AttributePropertyHiddenAtRunTime()
+        => RenameCase.InDirectory("dynamic/attribute-property-hidden-at-run-time")
+            .RenameTo("Order")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The same, when the property of the base class gets the name of the private one.
+    [Fact]
+    [Spec("C# spec §23.3.3 Compilation of an attribute")]
+    public Task AttributePropertyOfBaseRenamed()
+        => RenameCase.InDirectory("dynamic/attribute-property-of-base-renamed")
+            .RenameTo("Order")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Array.Find` is given a lambda, whose code is not a name that it looks for.
+    [Fact]
+    [Spec(".NET API System.Array.Find")]
+    public Task NameComparedInLambda()
+        => RenameCase.InDirectory("dynamic/name-compared-in-lambda")
+            .RenameTo("Sum")
+            .RunAsync();
+
+    // The name is kept in an array, and reflection gets it later: no call that looks for a name is given the string itself.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameKeptBeforeLookup()
+        => RenameCase.InDirectory("dynamic/name-kept-before-lookup")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The standard library looks for the method that the attribute names, and no list here has the attribute.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.DataAnnotations.CustomValidationAttribute")]
+    public Task NameInAttributeOfLibrary()
+        => RenameCase.InDirectory("dynamic/name-in-attribute-of-library")
+            .RenameTo("Validate")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Console.WriteLine` only shows the text.
+    [Fact]
+    [Spec(".NET API System.Console.WriteLine")]
+    public Task NameThatIsOnlyShown()
+        => RenameCase.InDirectory("dynamic/name-that-is-only-shown")
+            .RenameTo("Sum")
+            .RunAsync();
+
+    // `TypeDescriptor` looks for `ShouldSerializeTotal` next to the property `Total`, and no string has that name.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.PropertyDescriptor.ShouldSerializeValue")]
+    public Task NameMadeFromProperty()
+        => RenameCase.InDirectory("dynamic/name-made-from-property")
+            .RenameTo("ShouldSerializeTotal")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `TypeDescriptor` takes the event `TotalChanged` for that of the property `Total`.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.PropertyDescriptor.AddValueChanged")]
+    public Task PropertyWithNameMadeFromIt()
+        => RenameCase.InDirectory("dynamic/property-with-name-made-from-it")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An `EventSource` names its events after its methods, and pairs `RequestStart` with `RequestStop`.
+    [Fact]
+    [Spec(".NET API System.Diagnostics.Tracing.EventSource")]
+    public Task MethodOfEventSource()
+        => RenameCase.InDirectory("dynamic/method-of-event-source")
+            .RenameTo("RequestBegin")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

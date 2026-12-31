@@ -77,6 +77,2508 @@ c02_targets h_6: refused, invalid-target
 c02_targets h_7: refused, invalid-target
 c02_targets h_8: refused, invalid-target
 c02_targets h_9: refused, invalid-target
+cs-move-2026-12-30-b1-await-ext b: refused, binding-would-change
+cs-move-2026-12-30-b1-await-foreach-ext a: refused, invalid-target
+cs-move-2026-12-30-b1-await-foreach-ext b: refused, binding-would-change
+cs-move-2026-12-30-b1-beforefieldinit-order a: refused, inaccessible
+cs-move-2026-12-30-b1-beforefieldinit-order b: accepted
+cs-move-2026-12-30-b1-beforefieldinit-order c: refused, initialization-order
+cs-move-2026-12-30-b1-cctor a: refused, initialization-order
+cs-move-2026-12-30-b1-cctor b: accepted
+cs-move-2026-12-30-b1-cctor-generic a: refused, invalid-target
+cs-move-2026-12-30-b1-cctor-generic b: refused, generic-type
+cs-move-2026-12-30-b1-cctor-nested a: accepted
+cs-move-2026-12-30-b1-collection-add-ext a: refused, invalid-target
+cs-move-2026-12-30-b1-collection-add-ext b: accepted
+cs-move-2026-12-30-b1-collection-builder a: refused, string-names-symbol
+cs-move-2026-12-30-b1-conditional-attr a: refused, preprocessor-region
+cs-move-2026-12-30-b1-conditional-body a: refused, preprocessor-region
+cs-move-2026-12-30-b1-conditional-body2 a: refused, preprocessor-region
+cs-move-2026-12-30-b1-conditional-method a: refused, preprocessor-region
+cs-move-2026-12-30-b1-event-field-attr a: refused, would-introduce-errors
+cs-move-2026-12-30-b1-event-field-attr b: accepted
+cs-move-2026-12-30-b1-formattable-factory a: refused, inaccessible
+cs-move-2026-12-30-b1-handler a: accepted
+cs-move-2026-12-30-b1-handler2 a: accepted
+cs-move-2026-12-30-b1-lambda-attr a: refused, unsupported-construct
+cs-move-2026-12-30-b1-lambda-attr2 a: refused, would-introduce-errors
+cs-move-2026-12-30-b1-localfn-attr a: refused, would-introduce-errors
+cs-move-2026-12-30-b1-method-group-target a: refused, method-identity-observable
+cs-move-2026-12-30-b1-method-group-target2 a: refused, method-identity-observable
+cs-move-2026-12-30-b1-query-delegate-cache a: refused, method-identity-observable
+cs-move-2026-12-30-b1-query-target-share-q a: refused, method-identity-observable
+cs-move-2026-12-30-b1-return-attr a: accepted
+cs-move-2026-12-30-b1-skiplocals-class a: refused, invalid-target
+cs-move-2026-12-30-b1-skiplocals-class b: refused, invalid-target
+cs-move-2026-12-30-b1-skiplocals-target a: refused, invalid-target
+cs-move-2026-12-30-b2-caller-argexpr a: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr b: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr c: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr d: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr e: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr-indent a: refused, caller-info
+cs-move-2026-12-30-b2-caller-argexpr-indent b: refused, caller-info
+cs-move-2026-12-30-b2-caller-attr a: refused, caller-info
+cs-move-2026-12-30-b2-caller-attr-param a: refused, caller-info
+cs-move-2026-12-30-b2-caller-attr-prop a: refused, caller-info
+cs-move-2026-12-30-b2-caller-attr-prop b: refused, caller-info
+cs-move-2026-12-30-b2-caller-attr-prop c: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit add: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit afe: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit coll: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit ctor: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit del: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit disp: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit enu: accepted
+cs-move-2026-12-30-b2-caller-implicit han2: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit han: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit idx: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit lam: refused, method-identity-observable
+cs-move-2026-12-30-b2-caller-implicit loc: refused, would-introduce-errors
+cs-move-2026-12-30-b2-caller-implicit newt: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit pin: refused, caller-info
+cs-move-2026-12-30-b2-caller-implicit query: refused, method-identity-observable
+cs-move-2026-12-30-b2-generic-main a: refused, generic-type
+cs-move-2026-12-30-b2-generic-main2 a: refused, generic-type
+cs-move-2026-12-30-b2-line-directive a: accepted
+cs-move-2026-12-30-b2-line-directive b: refused, preprocessor-region
+cs-move-2026-12-30-b2-line-directive c: refused, preprocessor-region
+cs-move-2026-12-30-b2-strings-indent a: accepted
+cs-move-2026-12-30-b2-strings-indent b: accepted
+cs-move-2026-12-30-b2-strings-indent c: accepted
+cs-move-2026-12-30-b2-strings-indent d: accepted
+cs-move-2026-12-30-b2-strings-indent e: accepted
+cs-move-2026-12-30-b2-sync-accessor a: refused, lock-on-type
+cs-move-2026-12-30-b2-sync-accessor b: refused, lock-on-type
+cs-move-2026-12-30-b2-sync-accessor c: refused, lock-on-type
+cs-move-2026-12-30-b2-sync-lambda a: refused, lock-on-type
+cs-move-2026-12-30-b2-sync-localfn a: refused, lock-on-type
+cs-move-2026-12-30-b2-threadstatic-autoprop a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-derived-attr a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-init-moved a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-init-other-in a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-init-other-out a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-prop-other-in a: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-prop-other-in b: refused, initialization-order
+cs-move-2026-12-30-b2-threadstatic-prop-other-in c: refused, initialization-order
+cs-move-2026-12-30-b2-toplevel-main a: refused, generic-type
+cs-move-2026-12-30-b2-toplevel-program a: accepted
+cs-move-2026-12-30-b2-toplevel-program b: accepted
+cs-move-2026-12-30-b3-dynamic-arg a: refused, dynamic-access-possible
+cs-move-2026-12-30-b3-dynamic-delegateinvoke a: refused, dynamic-access-possible
+cs-move-2026-12-30-b3-dynamic-static a: refused, dynamic-access-possible
+cs-move-2026-12-30-b3-dynamic-static2 a: refused, dynamic-access-possible
+cs-move-2026-12-30-b3-sv-default a: refused, binding-would-change
+cs-move-2026-12-30-b3-sv-default-derived a: refused, binding-would-change
+cs-move-2026-12-30-b3-sv-default-source-derived a: refused, binding-would-change
+cs-move-2026-12-30-b3-sv-event a: refused, binding-would-change
+cs-move-2026-12-30-b3-sv-prop-generic a: accepted
+cs-move-2026-12-30-b3-unsafeaccessor a: refused, string-names-symbol
+cs-move-2026-12-30-b3-unsafeaccessor b: refused, string-names-symbol
+cs-move-2026-12-30-b3-unsafeaccessor c: refused, string-names-symbol
+cs-move-2026-12-30-b3-unsafeaccessor-in a: refused, string-names-symbol
+cs-move-2026-12-30-b3-unsafeaccessor-inherit a: refused, name-collision
+cs-move-2026-12-30-b3-unsafeaccessor-move a: refused, not-movable
+cs-move-2026-12-30-b3-wk-createspan a: refused, not-movable
+cs-move-2026-12-30-b3-wk-ensurestack a: refused, not-movable
+cs-move-2026-12-30-b3-wk-ensurestack-out a: refused, not-movable
+cs-move-2026-12-30-b3-wk-getsubarray a: refused, not-movable
+cs-move-2026-12-30-b3-wk-monitor a: refused, not-movable
+cs-move-2026-12-30-b3-wk-monitor-out a: refused, not-movable
+cs-move-2026-12-30-b3-wk-setcount a: refused, not-movable
+cs-move-2026-12-30-b3-wk-setcount b: refused, not-movable
+cs-move-2026-12-30-b3-wk-setcount-out a: refused, not-movable
+cs-move-2026-12-30-b3-wk-setcount2 a: refused, not-movable
+cs-move-2026-12-30-b3-wk-switchexpr a: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr b: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr c: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr d: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr e: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr f: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr g: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr h: refused, not-movable
+cs-move-2026-12-30-b3-wk-switchexpr i: refused, invalid-target
+cs-move-2026-12-30-b3-wk-switchexpr j: refused, invalid-target
+cs-move-2026-12-30-b4-alias a: refused, would-introduce-errors
+cs-move-2026-12-30-b4-alias b: refused, would-introduce-errors
+cs-move-2026-12-30-b4-discard-base a: refused, would-introduce-errors
+cs-move-2026-12-30-b4-discard-in a: refused, binding-would-change
+cs-move-2026-12-30-b4-discard-in b: refused, binding-would-change
+cs-move-2026-12-30-b4-event a: accepted
+cs-move-2026-12-30-b4-event b: accepted
+cs-move-2026-12-30-b4-ext-closer a: refused, binding-would-change
+cs-move-2026-12-30-b4-ext-closer b: refused, binding-would-change
+cs-move-2026-12-30-b4-ext-closer c: refused, binding-would-change
+cs-move-2026-12-30-b4-ext-move a: accepted
+cs-move-2026-12-30-b4-ext-move b: accepted
+cs-move-2026-12-30-b4-ext-move c: accepted
+cs-move-2026-12-30-b4-ext-move d: accepted
+cs-move-2026-12-30-b4-ext-prefer a: refused, binding-would-change
+cs-move-2026-12-30-b4-field-keyword a: accepted
+cs-move-2026-12-30-b4-field-keyword b: accepted
+cs-move-2026-12-30-b4-field-keyword c: accepted
+cs-move-2026-12-30-b4-funcptr a: accepted
+cs-move-2026-12-30-b4-hide-object a: refused, name-collision
+cs-move-2026-12-30-b4-hide-object b: refused, name-collision
+cs-move-2026-12-30-b4-hide-object c: refused, name-collision
+cs-move-2026-12-30-b4-hide-object d: refused, name-collision
+cs-move-2026-12-30-b4-interp-global a: refused, binding-would-change
+cs-move-2026-12-30-b4-interp-global b: refused, binding-would-change
+cs-move-2026-12-30-b4-local-named-target a: refused, binding-would-change
+cs-move-2026-12-30-b4-local-named-target b: refused, binding-would-change
+cs-move-2026-12-30-b4-local-named-target c: refused, binding-would-change
+cs-move-2026-12-30-b4-local-named-target d: refused, binding-would-change
+cs-move-2026-12-30-b4-member-named-source a: refused, would-introduce-errors
+cs-move-2026-12-30-b4-member-named-source b: refused, would-introduce-errors
+cs-move-2026-12-30-b4-member-named-source c: refused, unsupported-construct
+cs-move-2026-12-30-b4-namespace-shadow a: refused, would-introduce-errors
+cs-move-2026-12-30-b4-namespace-shadow b: refused, would-introduce-errors
+cs-move-2026-12-30-b4-namespace-type-same a: refused, would-introduce-errors
+cs-move-2026-12-30-b4-namespace-type-same b: refused, binding-would-change
+cs-move-2026-12-30-b4-nested-shadow a: accepted
+cs-move-2026-12-30-b4-nested-shadow b: accepted
+cs-move-2026-12-30-b4-overload-derived a: refused, name-collision
+cs-move-2026-12-30-b4-overload-in a: refused, binding-would-change
+cs-move-2026-12-30-b4-overload-in b: refused, binding-would-change
+cs-move-2026-12-30-b4-overload-in c: refused, binding-would-change
+cs-move-2026-12-30-b4-overload-in d: refused, binding-would-change
+cs-move-2026-12-30-b4-overload-instance a: refused, name-collision
+cs-move-2026-12-30-b4-prim-ctor-base a: refused, binding-would-change
+cs-move-2026-12-30-b4-prim-ctor-base2 a: accepted
+cs-move-2026-12-30-b4-prim-ctor-param a: refused, binding-would-change
+cs-move-2026-12-30-b4-prim-ctor-param b: refused, binding-would-change
+cs-move-2026-12-30-b4-protected a: refused, name-collision
+cs-move-2026-12-30-b4-protected b: refused, name-collision
+cs-move-2026-12-30-b4-protected c: refused, name-collision
+cs-move-2026-12-30-b4-record-base-out a: accepted
+cs-move-2026-12-30-b4-record-base-positional a: refused, invalid-target
+cs-move-2026-12-30-b4-record-base-prop-out a: accepted
+cs-move-2026-12-30-b4-record-positional a: refused, invalid-target
+cs-move-2026-12-30-b4-record-positional b: refused, invalid-target
+cs-move-2026-12-30-b4-record-positional c: refused, invalid-target
+cs-move-2026-12-30-b4-record-positional d: refused, invalid-target
+cs-move-2026-12-30-b4-unsafe-ctx a: refused, unsupported-construct
+cs-move-2026-12-30-b4-unsafe-ctx b: refused, would-introduce-errors
+cs-move-2026-12-30-b4-unsafe-ctx c: refused, would-introduce-errors
+cs-move-2026-12-30-b4-using-static a: refused, binding-would-change
+cs-move-2026-12-30-b4-using-static b: refused, would-introduce-errors
+cs-move-2026-12-30-b4-using-static-ref a: accepted
+cs-move-2026-12-30-b4-using-static-ref b: accepted
+cs-move-2026-12-30-b4-using-static-ref c: accepted
+cs-move-2026-12-30-b5-in-anon a: refused, initialization-order
+cs-move-2026-12-30-b5-in-anon b: refused, initialization-order
+cs-move-2026-12-30-b5-in-arr a: refused, initialization-order
+cs-move-2026-12-30-b5-in-arr b: refused, initialization-order
+cs-move-2026-12-30-b5-in-arr2 a: refused, initialization-order
+cs-move-2026-12-30-b5-in-arr2 b: refused, initialization-order
+cs-move-2026-12-30-b5-in-arrdef a: accepted
+cs-move-2026-12-30-b5-in-arrdef b: accepted
+cs-move-2026-12-30-b5-in-arrneg a: refused, initialization-order
+cs-move-2026-12-30-b5-in-arrneg b: refused, initialization-order
+cs-move-2026-12-30-b5-in-bigarr a: refused, initialization-order
+cs-move-2026-12-30-b5-in-bigarr b: refused, initialization-order
+cs-move-2026-12-30-b5-in-boxed a: accepted
+cs-move-2026-12-30-b5-in-boxed b: accepted
+cs-move-2026-12-30-b5-in-cast a: refused, initialization-order
+cs-move-2026-12-30-b5-in-cast b: refused, initialization-order
+cs-move-2026-12-30-b5-in-cat a: refused, initialization-order
+cs-move-2026-12-30-b5-in-cat b: refused, initialization-order
+cs-move-2026-12-30-b5-in-charr a: refused, initialization-order
+cs-move-2026-12-30-b5-in-charr b: refused, initialization-order
+cs-move-2026-12-30-b5-in-coll a: refused, initialization-order
+cs-move-2026-12-30-b5-in-coll b: refused, initialization-order
+cs-move-2026-12-30-b5-in-cond a: refused, initialization-order
+cs-move-2026-12-30-b5-in-cond b: refused, initialization-order
+cs-move-2026-12-30-b5-in-conv a: refused, initialization-order
+cs-move-2026-12-30-b5-in-conv b: refused, initialization-order
+cs-move-2026-12-30-b5-in-date a: accepted
+cs-move-2026-12-30-b5-in-date b: accepted
+cs-move-2026-12-30-b5-in-dbl a: accepted
+cs-move-2026-12-30-b5-in-dbl b: accepted
+cs-move-2026-12-30-b5-in-dec a: accepted
+cs-move-2026-12-30-b5-in-dec b: accepted
+cs-move-2026-12-30-b5-in-def a: accepted
+cs-move-2026-12-30-b5-in-def b: accepted
+cs-move-2026-12-30-b5-in-div a: refused, initialization-order
+cs-move-2026-12-30-b5-in-div b: refused, initialization-order
+cs-move-2026-12-30-b5-in-enm a: accepted
+cs-move-2026-12-30-b5-in-enm b: accepted
+cs-move-2026-12-30-b5-in-env a: refused, initialization-order
+cs-move-2026-12-30-b5-in-env b: refused, initialization-order
+cs-move-2026-12-30-b5-in-fs a: refused, initialization-order
+cs-move-2026-12-30-b5-in-fs b: refused, initialization-order
+cs-move-2026-12-30-b5-in-half a: refused, initialization-order
+cs-move-2026-12-30-b5-in-half b: refused, initialization-order
+cs-move-2026-12-30-b5-in-i128 a: refused, initialization-order
+cs-move-2026-12-30-b5-in-i128 b: refused, initialization-order
+cs-move-2026-12-30-b5-in-idx a: refused, initialization-order
+cs-move-2026-12-30-b5-in-idx b: refused, initialization-order
+cs-move-2026-12-30-b5-in-ifm a: refused, initialization-order
+cs-move-2026-12-30-b5-in-ifm b: refused, initialization-order
+cs-move-2026-12-30-b5-in-interp a: refused, initialization-order
+cs-move-2026-12-30-b5-in-interp b: refused, initialization-order
+cs-move-2026-12-30-b5-in-jag a: refused, initialization-order
+cs-move-2026-12-30-b5-in-jag b: refused, initialization-order
+cs-move-2026-12-30-b5-in-lam a: refused, initialization-order
+cs-move-2026-12-30-b5-in-lam b: refused, initialization-order
+cs-move-2026-12-30-b5-in-list a: refused, initialization-order
+cs-move-2026-12-30-b5-in-list b: refused, initialization-order
+cs-move-2026-12-30-b5-in-mg a: refused, initialization-order
+cs-move-2026-12-30-b5-in-mg b: refused, initialization-order
+cs-move-2026-12-30-b5-in-mulda a: refused, initialization-order
+cs-move-2026-12-30-b5-in-mulda b: refused, initialization-order
+cs-move-2026-12-30-b5-in-nameof a: accepted
+cs-move-2026-12-30-b5-in-nameof b: accepted
+cs-move-2026-12-30-b5-in-news a: refused, initialization-order
+cs-move-2026-12-30-b5-in-news b: refused, initialization-order
+cs-move-2026-12-30-b5-in-news2 a: refused, initialization-order
+cs-move-2026-12-30-b5-in-news2 b: refused, initialization-order
+cs-move-2026-12-30-b5-in-nint a: accepted
+cs-move-2026-12-30-b5-in-nint b: accepted
+cs-move-2026-12-30-b5-in-nullable a: accepted
+cs-move-2026-12-30-b5-in-nullable b: accepted
+cs-move-2026-12-30-b5-in-obj a: refused, initialization-order
+cs-move-2026-12-30-b5-in-obj b: refused, initialization-order
+cs-move-2026-12-30-b5-in-ovf a: accepted
+cs-move-2026-12-30-b5-in-ovf b: accepted
+cs-move-2026-12-30-b5-in-readother a: refused, initialization-order
+cs-move-2026-12-30-b5-in-readother b: refused, initialization-order
+cs-move-2026-12-30-b5-in-readprop a: refused, initialization-order
+cs-move-2026-12-30-b5-in-readprop b: refused, initialization-order
+cs-move-2026-12-30-b5-in-self a: refused, initialization-order
+cs-move-2026-12-30-b5-in-self b: refused, initialization-order
+cs-move-2026-12-30-b5-in-size a: accepted
+cs-move-2026-12-30-b5-in-size b: accepted
+cs-move-2026-12-30-b5-in-span a: refused, initialization-order
+cs-move-2026-12-30-b5-in-span b: refused, initialization-order
+cs-move-2026-12-30-b5-in-str a: accepted
+cs-move-2026-12-30-b5-in-str b: accepted
+cs-move-2026-12-30-b5-in-tup a: refused, initialization-order
+cs-move-2026-12-30-b5-in-tup b: refused, initialization-order
+cs-move-2026-12-30-b5-in-tup2 a: refused, initialization-order
+cs-move-2026-12-30-b5-in-tup2 b: refused, initialization-order
+cs-move-2026-12-30-b5-in-typ a: refused, initialization-order
+cs-move-2026-12-30-b5-in-typ b: refused, initialization-order
+cs-move-2026-12-30-b5-in-u8 a: accepted
+cs-move-2026-12-30-b5-in-u8 b: accepted
+cs-move-2026-12-30-b5-out-anon a: refused, initialization-order
+cs-move-2026-12-30-b5-out-arr a: refused, initialization-order
+cs-move-2026-12-30-b5-out-arr2 a: refused, initialization-order
+cs-move-2026-12-30-b5-out-arrdef a: accepted
+cs-move-2026-12-30-b5-out-arrneg a: refused, initialization-order
+cs-move-2026-12-30-b5-out-bigarr a: refused, initialization-order
+cs-move-2026-12-30-b5-out-boxed a: accepted
+cs-move-2026-12-30-b5-out-cast a: refused, initialization-order
+cs-move-2026-12-30-b5-out-cat a: refused, initialization-order
+cs-move-2026-12-30-b5-out-charr a: refused, initialization-order
+cs-move-2026-12-30-b5-out-coll a: refused, initialization-order
+cs-move-2026-12-30-b5-out-cond a: refused, initialization-order
+cs-move-2026-12-30-b5-out-conv a: refused, initialization-order
+cs-move-2026-12-30-b5-out-date a: accepted
+cs-move-2026-12-30-b5-out-dbl a: accepted
+cs-move-2026-12-30-b5-out-dec a: accepted
+cs-move-2026-12-30-b5-out-def a: accepted
+cs-move-2026-12-30-b5-out-div a: refused, initialization-order
+cs-move-2026-12-30-b5-out-enm a: accepted
+cs-move-2026-12-30-b5-out-env a: refused, initialization-order
+cs-move-2026-12-30-b5-out-fs a: refused, initialization-order
+cs-move-2026-12-30-b5-out-half a: refused, initialization-order
+cs-move-2026-12-30-b5-out-i128 a: refused, initialization-order
+cs-move-2026-12-30-b5-out-idx a: refused, initialization-order
+cs-move-2026-12-30-b5-out-ifm a: refused, initialization-order
+cs-move-2026-12-30-b5-out-interp a: refused, initialization-order
+cs-move-2026-12-30-b5-out-jag a: refused, initialization-order
+cs-move-2026-12-30-b5-out-lam a: refused, initialization-order
+cs-move-2026-12-30-b5-out-list a: refused, initialization-order
+cs-move-2026-12-30-b5-out-mg a: refused, initialization-order
+cs-move-2026-12-30-b5-out-mulda a: refused, initialization-order
+cs-move-2026-12-30-b5-out-nameof a: accepted
+cs-move-2026-12-30-b5-out-news a: refused, initialization-order
+cs-move-2026-12-30-b5-out-news2 a: refused, initialization-order
+cs-move-2026-12-30-b5-out-nint a: accepted
+cs-move-2026-12-30-b5-out-nullable a: accepted
+cs-move-2026-12-30-b5-out-obj a: refused, initialization-order
+cs-move-2026-12-30-b5-out-ovf a: accepted
+cs-move-2026-12-30-b5-out-readother a: refused, initialization-order
+cs-move-2026-12-30-b5-out-readprop a: refused, initialization-order
+cs-move-2026-12-30-b5-out-self a: refused, initialization-order
+cs-move-2026-12-30-b5-out-size a: accepted
+cs-move-2026-12-30-b5-out-span a: refused, initialization-order
+cs-move-2026-12-30-b5-out-str a: accepted
+cs-move-2026-12-30-b5-out-tup a: refused, initialization-order
+cs-move-2026-12-30-b5-out-tup2 a: refused, initialization-order
+cs-move-2026-12-30-b5-out-typ a: refused, initialization-order
+cs-move-2026-12-30-b5-out-u8 a: accepted
+cs-move-2026-12-30-b5-self-anon a: refused, initialization-order
+cs-move-2026-12-30-b5-self-arr a: refused, initialization-order
+cs-move-2026-12-30-b5-self-arr2 a: refused, initialization-order
+cs-move-2026-12-30-b5-self-arrdef a: refused, binding-would-change
+cs-move-2026-12-30-b5-self-arrneg a: refused, initialization-order
+cs-move-2026-12-30-b5-self-bigarr a: refused, initialization-order
+cs-move-2026-12-30-b5-self-boxed a: accepted
+cs-move-2026-12-30-b5-self-cast a: refused, initialization-order
+cs-move-2026-12-30-b5-self-cat a: refused, initialization-order
+cs-move-2026-12-30-b5-self-charr a: refused, initialization-order
+cs-move-2026-12-30-b5-self-coll a: refused, initialization-order
+cs-move-2026-12-30-b5-self-cond a: refused, initialization-order
+cs-move-2026-12-30-b5-self-conv a: refused, initialization-order
+cs-move-2026-12-30-b5-self-date a: refused, binding-would-change
+cs-move-2026-12-30-b5-self-dbl a: accepted
+cs-move-2026-12-30-b5-self-dec a: accepted
+cs-move-2026-12-30-b5-self-def a: refused, binding-would-change
+cs-move-2026-12-30-b5-self-div a: refused, initialization-order
+cs-move-2026-12-30-b5-self-enm a: accepted
+cs-move-2026-12-30-b5-self-env a: refused, initialization-order
+cs-move-2026-12-30-b5-self-fs a: refused, initialization-order
+cs-move-2026-12-30-b5-self-half a: refused, initialization-order
+cs-move-2026-12-30-b5-self-i128 a: refused, initialization-order
+cs-move-2026-12-30-b5-self-idx a: refused, initialization-order
+cs-move-2026-12-30-b5-self-ifm a: refused, initialization-order
+cs-move-2026-12-30-b5-self-interp a: refused, initialization-order
+cs-move-2026-12-30-b5-self-jag a: refused, initialization-order
+cs-move-2026-12-30-b5-self-lam a: refused, initialization-order
+cs-move-2026-12-30-b5-self-list a: refused, initialization-order
+cs-move-2026-12-30-b5-self-mg a: refused, initialization-order
+cs-move-2026-12-30-b5-self-mulda a: refused, initialization-order
+cs-move-2026-12-30-b5-self-nameof a: accepted
+cs-move-2026-12-30-b5-self-news a: refused, initialization-order
+cs-move-2026-12-30-b5-self-news2 a: refused, initialization-order
+cs-move-2026-12-30-b5-self-nint a: accepted
+cs-move-2026-12-30-b5-self-nullable a: accepted
+cs-move-2026-12-30-b5-self-obj a: refused, initialization-order
+cs-move-2026-12-30-b5-self-ovf a: accepted
+cs-move-2026-12-30-b5-self-readother a: refused, initialization-order
+cs-move-2026-12-30-b5-self-readprop a: refused, initialization-order
+cs-move-2026-12-30-b5-self-self a: refused, initialization-order
+cs-move-2026-12-30-b5-self-size a: accepted
+cs-move-2026-12-30-b5-self-span a: refused, initialization-order
+cs-move-2026-12-30-b5-self-str a: accepted
+cs-move-2026-12-30-b5-self-tup a: refused, initialization-order
+cs-move-2026-12-30-b5-self-tup2 a: refused, initialization-order
+cs-move-2026-12-30-b5-self-typ a: refused, initialization-order
+cs-move-2026-12-30-b5-self-u8 a: refused, binding-would-change
+cs-move-2026-12-30-b6-async a: accepted
+cs-move-2026-12-30-b6-async b: accepted
+cs-move-2026-12-30-b6-async c: accepted
+cs-move-2026-12-30-b6-bfi-struct a: accepted
+cs-move-2026-12-30-b6-bfi-struct b: accepted
+cs-move-2026-12-30-b6-bfi-throw a: accepted
+cs-move-2026-12-30-b6-bfi-throw b: accepted
+cs-move-2026-12-30-b6-bfi-timing a: accepted
+cs-move-2026-12-30-b6-bfi-timing b: accepted
+cs-move-2026-12-30-b6-bfi-timing c: accepted
+cs-move-2026-12-30-b6-body-lambdas a: accepted
+cs-move-2026-12-30-b6-body-lambdas b: accepted
+cs-move-2026-12-30-b6-body-lambdas c: accepted
+cs-move-2026-12-30-b6-body-lambdas d: accepted
+cs-move-2026-12-30-b6-body-local-named a: refused, would-introduce-errors
+cs-move-2026-12-30-b6-body-local-named b: accepted
+cs-move-2026-12-30-b6-color a: accepted
+cs-move-2026-12-30-b6-color b: accepted
+cs-move-2026-12-30-b6-color2 a: accepted
+cs-move-2026-12-30-b6-color2 b: accepted
+cs-move-2026-12-30-b6-generic-methods a: accepted
+cs-move-2026-12-30-b6-generic-methods b: accepted
+cs-move-2026-12-30-b6-generic-methods c: accepted
+cs-move-2026-12-30-b6-multi-declarator a: refused, not-movable
+cs-move-2026-12-30-b6-multi-declarator b: refused, not-movable
+cs-move-2026-12-30-b6-multi-declarator c: refused, not-movable
+cs-move-2026-12-30-b6-multi-declarator d: refused, not-movable
+cs-move-2026-12-30-b6-multi-declarator e: refused, not-movable
+cs-move-2026-12-30-b6-readonly-struct-field a: refused, binding-would-change
+cs-move-2026-12-30-b6-readonly-struct-field b: refused, binding-would-change
+cs-move-2026-12-30-b6-ref-contexts-const a: refused, binding-would-change
+cs-move-2026-12-30-b6-ref-contexts-const b: refused, not-movable
+cs-move-2026-12-30-b6-ref-spellings a: accepted
+cs-move-2026-12-30-b6-source-interface a: refused, not-movable
+cs-move-2026-12-30-b6-source-interface b: refused, not-movable
+cs-move-2026-12-30-b6-source-interface c: refused, not-movable
+cs-move-2026-12-30-b6-source-interface d: refused, not-movable
+cs-move-2026-12-30-b6-source-struct a: accepted
+cs-move-2026-12-30-b6-source-struct b: refused, inaccessible
+cs-move-2026-12-30-b6-source-struct c: accepted
+cs-move-2026-12-30-b6-target-field-shapes a: accepted
+cs-move-2026-12-30-b6-target-field-shapes b: accepted
+cs-move-2026-12-30-b6-target-field-shapes c: accepted
+cs-move-2026-12-30-b6-target-field-shapes d: refused, invalid-target
+cs-move-2026-12-30-b6-target-field-shapes e: refused, invalid-target
+cs-move-2026-12-30-b6-target-field-shapes f: refused, invalid-target
+cs-move-2026-12-30-b6-target-shapes a: refused, invalid-target
+cs-move-2026-12-30-b6-target-shapes b: refused, invalid-target
+cs-move-2026-12-30-b6-target-shapes c: accepted
+cs-move-2026-12-30-b6-target-shapes d: accepted
+cs-move-2026-12-30-b6-target-shapes e: accepted
+cs-move-2026-12-30-b6-target-shapes f: refused, invalid-target
+cs-move-2026-12-30-b6-target-shapes g: accepted
+cs-move-2026-12-30-b6-target-shapes h: accepted
+cs-move-2026-12-30-b6-target-shapes i: accepted
+cs-move-2026-12-30-b6-target-shapes j: accepted
+cs-move-2026-12-30-b6-target-shapes k: accepted
+cs-move-2026-12-30-b7-aggr-clo a: accepted
+cs-move-2026-12-30-b7-aggr-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-aggr-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-aggr-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-append-clo a: accepted
+cs-move-2026-12-30-b7-append-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-append-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-append-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-arr-clo a: accepted
+cs-move-2026-12-30-b7-arr-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-arr-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-arr-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-assign-clo a: accepted
+cs-move-2026-12-30-b7-assign-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-assign-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-assign-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-box-clo a: accepted
+cs-move-2026-12-30-b7-box-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-box-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-box-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-coalesce-clo a: accepted
+cs-move-2026-12-30-b7-coalesce-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-coalesce-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-coalesce-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-collexpr-clo a: accepted
+cs-move-2026-12-30-b7-collexpr-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-collexpr-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-collexpr-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-combine-clo a: accepted
+cs-move-2026-12-30-b7-combine-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-combine-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-combine-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-comparer-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-comparer-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-comparer-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-comparer-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-defaultifempty-clo a: accepted
+cs-move-2026-12-30-b7-defaultifempty-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-defaultifempty-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-defaultifempty-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-dictget-clo a: accepted
+cs-move-2026-12-30-b7-dictget-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-dictget-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-dictget-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-evt-clo a: accepted
+cs-move-2026-12-30-b7-evt-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-evt-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-evt-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-exprconst-clo a: accepted
+cs-move-2026-12-30-b7-exprconst-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-exprconst-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-exprconst-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-funcptr-clo a: accepted
+cs-move-2026-12-30-b7-funcptr-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-funcptr-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-funcptr-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-getinv-clo a: accepted
+cs-move-2026-12-30-b7-getinv-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-getinv-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-getinv-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-immut-clo a: accepted
+cs-move-2026-12-30-b7-immut-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-immut-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-immut-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-interlocked-clo a: accepted
+cs-move-2026-12-30-b7-interlocked-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-interlocked-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-interlocked-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-lazy-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-lazy-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-lazy-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-lazy-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-libevt-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-libevt-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-libevt-mg a: accepted
+cs-move-2026-12-30-b7-libevt-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listadd-clo a: accepted
+cs-move-2026-12-30-b7-listadd-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listadd-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listadd-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listinit-clo a: accepted
+cs-move-2026-12-30-b7-listinit-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listinit-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-listinit-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-local-clo a: accepted
+cs-move-2026-12-30-b7-local-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-local-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-local-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-min-clo a: accepted
+cs-move-2026-12-30-b7-min-lam a: accepted
+cs-move-2026-12-30-b7-min-mg a: accepted
+cs-move-2026-12-30-b7-min-sl a: accepted
+cs-move-2026-12-30-b7-orderby-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-orderby-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-orderby-mg a: accepted
+cs-move-2026-12-30-b7-orderby-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-record-clo a: accepted
+cs-move-2026-12-30-b7-record-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-record-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-record-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-repeat-clo a: accepted
+cs-move-2026-12-30-b7-repeat-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-repeat-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-repeat-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-ret-clo a: accepted
+cs-move-2026-12-30-b7-ret-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-ret-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-ret-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-select-clo a: accepted
+cs-move-2026-12-30-b7-select-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-select-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-select-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-synctx-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-synctx-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-synctx-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-synctx-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-taskstate-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-taskstate-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-taskstate-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-taskstate-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tcs-clo a: accepted
+cs-move-2026-12-30-b7-tcs-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tcs-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tcs-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-thread-clo a: refused, method-identity-observable
+cs-move-2026-12-30-b7-thread-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-thread-mg a: accepted
+cs-move-2026-12-30-b7-thread-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-throw-clo a: accepted
+cs-move-2026-12-30-b7-throw-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-throw-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-throw-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tuple-clo a: accepted
+cs-move-2026-12-30-b7-tuple-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tuple-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-tuple-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-volatile-clo a: accepted
+cs-move-2026-12-30-b7-volatile-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-volatile-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-volatile-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-vtuple-clo a: accepted
+cs-move-2026-12-30-b7-vtuple-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-vtuple-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-vtuple-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b7-weak-clo a: accepted
+cs-move-2026-12-30-b7-weak-lam a: refused, method-identity-observable
+cs-move-2026-12-30-b7-weak-mg a: refused, method-identity-observable
+cs-move-2026-12-30-b7-weak-sl a: refused, method-identity-observable
+cs-move-2026-12-30-b8-attr-base a: accepted
+cs-move-2026-12-30-b8-attr-plain a: accepted
+cs-move-2026-12-30-b8-attracc-base a: accepted
+cs-move-2026-12-30-b8-attracc-plain a: accepted
+cs-move-2026-12-30-b8-attrasm-base a: accepted
+cs-move-2026-12-30-b8-attrasm-plain a: accepted
+cs-move-2026-12-30-b8-attrdel-base a: accepted
+cs-move-2026-12-30-b8-attrdel-plain a: accepted
+cs-move-2026-12-30-b8-attrenum-base a: accepted
+cs-move-2026-12-30-b8-attrenum-plain a: accepted
+cs-move-2026-12-30-b8-attrev-base a: accepted
+cs-move-2026-12-30-b8-attrev-plain a: accepted
+cs-move-2026-12-30-b8-attrfield-base a: accepted
+cs-move-2026-12-30-b8-attrfield-plain a: accepted
+cs-move-2026-12-30-b8-attrlam-base a: accepted
+cs-move-2026-12-30-b8-attrlam-plain a: accepted
+cs-move-2026-12-30-b8-attrlamp-base a: accepted
+cs-move-2026-12-30-b8-attrlamp-plain a: accepted
+cs-move-2026-12-30-b8-attrlocal-base a: accepted
+cs-move-2026-12-30-b8-attrlocal-plain a: accepted
+cs-move-2026-12-30-b8-attrmod-base a: accepted
+cs-move-2026-12-30-b8-attrmod-plain a: accepted
+cs-move-2026-12-30-b8-attrnamed-base a: accepted
+cs-move-2026-12-30-b8-attrnamed-plain a: accepted
+cs-move-2026-12-30-b8-attrparam-base a: accepted
+cs-move-2026-12-30-b8-attrparam-plain a: accepted
+cs-move-2026-12-30-b8-attrpctor-base a: accepted
+cs-move-2026-12-30-b8-attrpctor-plain a: accepted
+cs-move-2026-12-30-b8-attrrecprop-base a: accepted
+cs-move-2026-12-30-b8-attrrecprop-plain a: accepted
+cs-move-2026-12-30-b8-attrret-base a: accepted
+cs-move-2026-12-30-b8-attrret-plain a: accepted
+cs-move-2026-12-30-b8-attrtp-base a: accepted
+cs-move-2026-12-30-b8-attrtp-plain a: accepted
+cs-move-2026-12-30-b8-basecall-base a: accepted
+cs-move-2026-12-30-b8-basecall-plain a: accepted
+cs-move-2026-12-30-b8-const-base a: accepted
+cs-move-2026-12-30-b8-const-plain a: accepted
+cs-move-2026-12-30-b8-cref-base a: accepted
+cs-move-2026-12-30-b8-cref-plain a: accepted
+cs-move-2026-12-30-b8-deldef-base a: accepted
+cs-move-2026-12-30-b8-deldef-plain a: accepted
+cs-move-2026-12-30-b8-dtor-base a: accepted
+cs-move-2026-12-30-b8-dtor-plain a: accepted
+cs-move-2026-12-30-b8-enum-base a: accepted
+cs-move-2026-12-30-b8-enum-plain a: accepted
+cs-move-2026-12-30-b8-extattr-base a: accepted
+cs-move-2026-12-30-b8-extattr-plain a: accepted
+cs-move-2026-12-30-b8-extblk-base a: accepted
+cs-move-2026-12-30-b8-extblk-plain a: accepted
+cs-move-2026-12-30-b8-fieldinit-base a: accepted
+cs-move-2026-12-30-b8-fieldinit-plain a: accepted
+cs-move-2026-12-30-b8-fixed-base a: refused, binding-would-change
+cs-move-2026-12-30-b8-fixed-plain a: refused, binding-would-change
+cs-move-2026-12-30-b8-gotocase-base a: accepted
+cs-move-2026-12-30-b8-gotocase-plain a: accepted
+cs-move-2026-12-30-b8-idxdef-base a: accepted
+cs-move-2026-12-30-b8-idxdef-plain a: accepted
+cs-move-2026-12-30-b8-indexinit-base a: accepted
+cs-move-2026-12-30-b8-indexinit-plain a: accepted
+cs-move-2026-12-30-b8-inline-base a: accepted
+cs-move-2026-12-30-b8-inline-plain a: accepted
+cs-move-2026-12-30-b8-interpf-base a: accepted
+cs-move-2026-12-30-b8-interpf-plain a: accepted
+cs-move-2026-12-30-b8-lamdef-base a: accepted
+cs-move-2026-12-30-b8-lamdef-plain a: accepted
+cs-move-2026-12-30-b8-localconst-base a: accepted
+cs-move-2026-12-30-b8-localconst-plain a: accepted
+cs-move-2026-12-30-b8-locdef-base a: accepted
+cs-move-2026-12-30-b8-locdef-plain a: accepted
+cs-move-2026-12-30-b8-methdef-base a: accepted
+cs-move-2026-12-30-b8-methdef-plain a: accepted
+cs-move-2026-12-30-b8-nameof-base a: accepted
+cs-move-2026-12-30-b8-nameof-plain a: accepted
+cs-move-2026-12-30-b8-objinit-base a: accepted
+cs-move-2026-12-30-b8-objinit-plain a: accepted
+cs-move-2026-12-30-b8-optnull-base a: accepted
+cs-move-2026-12-30-b8-optnull-plain a: accepted
+cs-move-2026-12-30-b8-pat-base a: accepted
+cs-move-2026-12-30-b8-pat-plain a: accepted
+cs-move-2026-12-30-b8-pctorbase-base a: accepted
+cs-move-2026-12-30-b8-pctorbase-plain a: accepted
+cs-move-2026-12-30-b8-pctordef-base a: accepted
+cs-move-2026-12-30-b8-pctordef-plain a: accepted
+cs-move-2026-12-30-b8-query-base a: accepted
+cs-move-2026-12-30-b8-query-plain a: accepted
+cs-move-2026-12-30-b8-stack-base a: accepted
+cs-move-2026-12-30-b8-stack-plain a: accepted
+cs-move-2026-12-30-b8-thisctor-base a: accepted
+cs-move-2026-12-30-b8-thisctor-plain a: accepted
+cs-move-2026-12-30-b8-usingstat-base a: accepted
+cs-move-2026-12-30-b8-usingstat-plain a: accepted
+cs-move-2026-12-30-b8-with-base a: accepted
+cs-move-2026-12-30-b8-with-plain a: accepted
+cs-move-2026-12-30-b9-accparam-base a: accepted
+cs-move-2026-12-30-b9-accparam-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-accparam-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-arglist-base a: accepted
+cs-move-2026-12-30-b9-arglist-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-arglist-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attracc-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attracc-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrdel-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrdel-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrenum-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrenum-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrev-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrev-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrfield-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrfield-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlam-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlam-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlamp-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlamp-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlocal-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrlocal-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrnamed-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrnamed-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrparam-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrparam-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrpctor-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrpctor-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrrecprop-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrrecprop-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrret-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrret-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrtp-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-attrtp-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-basecall-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-basecall-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-catchwhen-base a: accepted
+cs-move-2026-12-30-b9-catchwhen-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-catchwhen-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-const-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-const-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-ctordef-base a: accepted
+cs-move-2026-12-30-b9-ctordef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-ctordef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-deldef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-deldef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-dimpl-base a: accepted
+cs-move-2026-12-30-b9-dimpl-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-dimpl-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-dtor-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-dtor-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-enum-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-enum-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-evacc-base a: accepted
+cs-move-2026-12-30-b9-evacc-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-evacc-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-evfield-base a: accepted
+cs-move-2026-12-30-b9-evfield-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-evfield-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-evmethod-base a: accepted
+cs-move-2026-12-30-b9-evmethod-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-evmethod-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldinit-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldinit-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldlam-base a: accepted
+cs-move-2026-12-30-b9-fieldlam-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldlam-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldoff-base a: accepted
+cs-move-2026-12-30-b9-fieldoff-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-fieldoff-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-fixed-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-fixed-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-fixedexpr-base a: refused, binding-would-change
+cs-move-2026-12-30-b9-fixedexpr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-fixedexpr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-gotocase-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-gotocase-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-idxattr-base a: accepted
+cs-move-2026-12-30-b9-idxattr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-idxattr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-idxdef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-idxdef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-indexinit-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-indexinit-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-inline-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-inline-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-interpf-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-interpf-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-lamdef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-lamdef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-lamret-base a: accepted
+cs-move-2026-12-30-b9-lamret-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-lamret-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-localconst-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-localconst-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-locdef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-locdef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-loctp-base a: accepted
+cs-move-2026-12-30-b9-loctp-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-loctp-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-makeref-base a: accepted
+cs-move-2026-12-30-b9-makeref-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-makeref-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-marshal-base a: accepted
+cs-move-2026-12-30-b9-marshal-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-marshal-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-marshalas-base a: accepted
+cs-move-2026-12-30-b9-marshalas-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-marshalas-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-methdef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-methdef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-nameof-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-nameof-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-objinit-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-objinit-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-opattr-base a: accepted
+cs-move-2026-12-30-b9-opattr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-opattr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-optattr-base a: accepted
+cs-move-2026-12-30-b9-optattr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-optattr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-optnull-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-optnull-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-orderpri-base a: accepted
+cs-move-2026-12-30-b9-orderpri-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-orderpri-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialboth-base a: accepted
+cs-move-2026-12-30-b9-partialboth-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialboth-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialctor-base a: accepted
+cs-move-2026-12-30-b9-partialctor-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialctor-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialdef-base a: accepted
+cs-move-2026-12-30-b9-partialdef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialdef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialevent-base a: accepted
+cs-move-2026-12-30-b9-partialevent-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialevent-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialimplattr-base a: accepted
+cs-move-2026-12-30-b9-partialimplattr-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-partialimplattr-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-pat-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-pat-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctorbase-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctorbase-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctordef-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctordef-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctorfield-base a: accepted
+cs-move-2026-12-30-b9-pctorfield-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-pctorfield-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-query2-base a: accepted
+cs-move-2026-12-30-b9-query2-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-query2-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-recfield-base a: accepted
+cs-move-2026-12-30-b9-recfield-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-recfield-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-recmeth-base a: accepted
+cs-move-2026-12-30-b9-recmeth-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-recmeth-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-recmeth2-base a: accepted
+cs-move-2026-12-30-b9-recmeth2-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-recmeth2-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-sizeof-base a: accepted
+cs-move-2026-12-30-b9-sizeof-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-sizeof-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-stack-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-stack-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-stackinit-base a: accepted
+cs-move-2026-12-30-b9-thisctor-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-thisctor-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-usingstat-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-usingstat-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-b9-with-capture a: refused, binding-would-change
+cs-move-2026-12-30-b9-with-capture2 a: refused, binding-would-change
+cs-move-2026-12-30-c1-add-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-add-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-add-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-addcoll-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-addcoll-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-addcoll-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-addspread-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-addspread-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-addspread-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-await-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-await-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-await-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-deco-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-deco-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-deco-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-decofor-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-decofor-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-decofor-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-decopat-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-decopat-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-decopat-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-extcompound-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-extcompound-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-extcompound-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-extinc-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-extinc-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-extinc-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-extop-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-extop-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-extop-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-extopcast-body a: accepted
+cs-move-2026-12-30-c1-extopcast-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-extopcast-in a: accepted
+cs-move-2026-12-30-c1-extprop-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-extprop-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-extprop-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-exttrue-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-exttrue-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-exttrue-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-getenum-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-getenum-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-getenum-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-getenumspread-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-getenumspread-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-getenumspread-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-idx-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-idx-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-idx-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-objinit-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-objinit-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-objinit-in a: refused, binding-would-change
+cs-move-2026-12-30-c1-pin-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-pin-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-pin-in a: refused, unsupported-construct
+cs-move-2026-12-30-c1-query-body a: refused, binding-would-change
+cs-move-2026-12-30-c1-query-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-query-in a: refused, method-identity-observable
+cs-move-2026-12-30-c1-tupeq-body a: accepted
+cs-move-2026-12-30-c1-tupeq-call a: refused, would-introduce-errors
+cs-move-2026-12-30-c1-tupeq-in a: accepted
+cs-move-2026-12-30-c2-alias-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-alias-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-attr-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-attr-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-attr-FooAttribute a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-attr-Object a: accepted
+cs-move-2026-12-30-c2-attr-System a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-attrarg-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-attrarg-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-basel-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-basel-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-catch-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-catch-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-const-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-const-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-constraint-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-constraint-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-cref-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-cref-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-default-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-default-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-deleg-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-deleg-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-discard-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-discard-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-dyn-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-dyn-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-explicitif-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-explicitif-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-explicitif-IFoo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-field-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-field-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-fixedk-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-fixedk-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-isn-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-isn-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-nameof-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-nameof-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-new-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-new-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-new-Object a: accepted
+cs-move-2026-12-30-c2-new-System a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-param-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-param-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-patconst-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-patconst-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-pattype-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-pattype-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-tupn-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-tupn-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-typeof-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-typeof-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-typeofg-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-typeofg-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-typeofg-Lst a: accepted
+cs-move-2026-12-30-c2-unused-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-unused-Foo a: refused, binding-would-change
+cs-move-2026-12-30-c2-usingst-Console a: refused, would-introduce-errors
+cs-move-2026-12-30-c2-usingst-Foo a: refused, would-introduce-errors
+cs-move-2026-12-30-c3-duck-add a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-await a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-conv a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-count a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-deco a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-dispose a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-enum a: refused, inaccessible
+cs-move-2026-12-30-c3-duck-enum-iface a: refused, inaccessible
+cs-move-2026-12-30-c3-dyn-ctor a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-dyn-op a: refused, binding-would-change
+cs-move-2026-12-30-c3-dyn-overload a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-dyn-prop a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-dyn-static a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-moved-dyn a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-widen-derived a: refused, binding-would-change
+cs-move-2026-12-30-c3-widen-derived-record a: accepted
+cs-move-2026-12-30-c3-widen-dyn-derived a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-widen-dyn-typeargs a: refused, dynamic-access-possible
+cs-move-2026-12-30-c3-widen-ext a: refused, binding-would-change
+cs-move-2026-12-30-c3-widen-fixed a: refused, binding-would-change
+cs-move-2026-12-30-c3-widen-nestedtype a: refused, inaccessible
+cs-move-2026-12-30-c3-widen-nestedtype b: refused, inaccessible
+cs-move-2026-12-30-c3-widen-setter a: refused, inaccessible
+cs-move-2026-12-30-c3-widen-setter b: refused, inaccessible
+cs-move-2026-12-30-c3-widen-usingstatic a: refused, binding-would-change
+cs-move-2026-12-30-d1-attr-types a: accepted
+cs-move-2026-12-30-d1-attr-types b: accepted
+cs-move-2026-12-30-d1-attr-types c: accepted
+cs-move-2026-12-30-d1-attr-types d: accepted
+cs-move-2026-12-30-d1-comments a: accepted
+cs-move-2026-12-30-d1-comments b: accepted
+cs-move-2026-12-30-d1-comments c: refused, preprocessor-region
+cs-move-2026-12-30-d1-comments d: refused, preprocessor-region
+cs-move-2026-12-30-d1-doc a: accepted
+cs-move-2026-12-30-d1-doc b: accepted
+cs-move-2026-12-30-d1-escaped a: accepted
+cs-move-2026-12-30-d1-escaped b: refused, invalid-target
+cs-move-2026-12-30-d1-extern-dll a: refused, not-movable
+cs-move-2026-12-30-d1-extern-dll b: refused, not-movable
+cs-move-2026-12-30-d1-extop-struct a: refused, binding-would-change
+cs-move-2026-12-30-d1-extop-struct-in a: refused, binding-would-change
+cs-move-2026-12-30-d1-if-inactive a: accepted
+cs-move-2026-12-30-d1-if-inactive b: accepted
+cs-move-2026-12-30-d1-if-inactive2 a: refused, preprocessor-region
+cs-move-2026-12-30-d1-ls-target a: accepted
+cs-move-2026-12-30-d1-mixed-eol a: accepted
+cs-move-2026-12-30-d1-mixed-eol b: accepted
+cs-move-2026-12-30-d1-mixed-eol c: accepted
+cs-move-2026-12-30-d1-nel-target a: accepted
+cs-move-2026-12-30-d1-raw-ws a: accepted
+cs-move-2026-12-30-d1-regions-target a: accepted
+cs-move-2026-12-30-d1-regions-target b: accepted
+cs-move-2026-12-30-d1-unicode a: accepted
+cs-move-2026-12-30-d1-unicode b: accepted
+cs-move-2026-12-30-d1-verb-ls a: accepted
+cs-move-2026-12-30-d1-verb-ls b: accepted
+cs-move-2026-12-30-e1-arr-cls a: accepted
+cs-move-2026-12-30-e1-arr-empty a: accepted
+cs-move-2026-12-30-e1-arr-expl a: accepted
+cs-move-2026-12-30-e1-arr-iface a: accepted
+cs-move-2026-12-30-e1-arr-ifaceself a: accepted
+cs-move-2026-12-30-e1-arr-inl a: accepted
+cs-move-2026-12-30-e1-arr-plain a: accepted
+cs-move-2026-12-30-e1-arr-rec a: accepted
+cs-move-2026-12-30-e1-arr-ref a: accepted
+cs-move-2026-12-30-e1-arr-ro a: accepted
+cs-move-2026-12-30-e1-cw-cls a: accepted
+cs-move-2026-12-30-e1-cw-empty a: accepted
+cs-move-2026-12-30-e1-cw-expl a: accepted
+cs-move-2026-12-30-e1-cw-iface a: accepted
+cs-move-2026-12-30-e1-cw-ifaceself a: accepted
+cs-move-2026-12-30-e1-cw-inl a: accepted
+cs-move-2026-12-30-e1-cw-plain a: accepted
+cs-move-2026-12-30-e1-cw-rec a: accepted
+cs-move-2026-12-30-e1-cw-ref a: accepted
+cs-move-2026-12-30-e1-cw-ro a: accepted
+cs-move-2026-12-30-e1-ia-cls a: accepted
+cs-move-2026-12-30-e1-ia-empty a: accepted
+cs-move-2026-12-30-e1-ia-expl a: accepted
+cs-move-2026-12-30-e1-ia-iface a: accepted
+cs-move-2026-12-30-e1-ia-ifaceself a: accepted
+cs-move-2026-12-30-e1-ia-inl a: accepted
+cs-move-2026-12-30-e1-ia-plain a: accepted
+cs-move-2026-12-30-e1-ia-rec a: accepted
+cs-move-2026-12-30-e1-ia-ref a: accepted
+cs-move-2026-12-30-e1-ia-ro a: accepted
+cs-move-2026-12-30-e1-ian-cls a: accepted
+cs-move-2026-12-30-e1-ian-empty a: accepted
+cs-move-2026-12-30-e1-ian-expl a: accepted
+cs-move-2026-12-30-e1-ian-iface a: accepted
+cs-move-2026-12-30-e1-ian-ifaceself a: accepted
+cs-move-2026-12-30-e1-ian-inl a: accepted
+cs-move-2026-12-30-e1-ian-plain a: accepted
+cs-move-2026-12-30-e1-ian-rec a: accepted
+cs-move-2026-12-30-e1-ian-ref a: accepted
+cs-move-2026-12-30-e1-ian-ro a: accepted
+cs-move-2026-12-30-e1-imm-cls a: accepted
+cs-move-2026-12-30-e1-imm-empty a: accepted
+cs-move-2026-12-30-e1-imm-expl a: accepted
+cs-move-2026-12-30-e1-imm-iface a: accepted
+cs-move-2026-12-30-e1-imm-ifaceself a: accepted
+cs-move-2026-12-30-e1-imm-inl a: accepted
+cs-move-2026-12-30-e1-imm-plain a: accepted
+cs-move-2026-12-30-e1-imm-rec a: accepted
+cs-move-2026-12-30-e1-imm-ref a: accepted
+cs-move-2026-12-30-e1-imm-ro a: accepted
+cs-move-2026-12-30-e1-kvp-cls a: accepted
+cs-move-2026-12-30-e1-kvp-empty a: accepted
+cs-move-2026-12-30-e1-kvp-expl a: accepted
+cs-move-2026-12-30-e1-kvp-iface a: accepted
+cs-move-2026-12-30-e1-kvp-ifaceself a: accepted
+cs-move-2026-12-30-e1-kvp-inl a: accepted
+cs-move-2026-12-30-e1-kvp-plain a: accepted
+cs-move-2026-12-30-e1-kvp-rec a: accepted
+cs-move-2026-12-30-e1-kvp-ref a: accepted
+cs-move-2026-12-30-e1-kvp-ro a: accepted
+cs-move-2026-12-30-e1-mem-cls a: accepted
+cs-move-2026-12-30-e1-mem-empty a: accepted
+cs-move-2026-12-30-e1-mem-expl a: accepted
+cs-move-2026-12-30-e1-mem-iface a: accepted
+cs-move-2026-12-30-e1-mem-ifaceself a: accepted
+cs-move-2026-12-30-e1-mem-inl a: accepted
+cs-move-2026-12-30-e1-mem-plain a: accepted
+cs-move-2026-12-30-e1-mem-rec a: accepted
+cs-move-2026-12-30-e1-mem-ref a: accepted
+cs-move-2026-12-30-e1-mem-ro a: accepted
+cs-move-2026-12-30-e1-nul-cls a: accepted
+cs-move-2026-12-30-e1-nul-empty a: accepted
+cs-move-2026-12-30-e1-nul-expl a: accepted
+cs-move-2026-12-30-e1-nul-iface a: accepted
+cs-move-2026-12-30-e1-nul-ifaceself a: accepted
+cs-move-2026-12-30-e1-nul-inl a: accepted
+cs-move-2026-12-30-e1-nul-plain a: accepted
+cs-move-2026-12-30-e1-nul-rec a: accepted
+cs-move-2026-12-30-e1-nul-ref a: accepted
+cs-move-2026-12-30-e1-nul-ro a: accepted
+cs-move-2026-12-30-e1-ptr-cls a: accepted
+cs-move-2026-12-30-e1-ptr-empty a: accepted
+cs-move-2026-12-30-e1-ptr-expl a: accepted
+cs-move-2026-12-30-e1-ptr-iface a: accepted
+cs-move-2026-12-30-e1-ptr-ifaceself a: accepted
+cs-move-2026-12-30-e1-ptr-inl a: accepted
+cs-move-2026-12-30-e1-ptr-plain a: accepted
+cs-move-2026-12-30-e1-ptr-rec a: accepted
+cs-move-2026-12-30-e1-ptr-ref a: accepted
+cs-move-2026-12-30-e1-ptr-ro a: accepted
+cs-move-2026-12-30-e1-self-cls a: accepted
+cs-move-2026-12-30-e1-self-empty a: accepted
+cs-move-2026-12-30-e1-self-expl a: accepted
+cs-move-2026-12-30-e1-self-iface a: accepted
+cs-move-2026-12-30-e1-self-ifaceself a: accepted
+cs-move-2026-12-30-e1-self-inl a: accepted
+cs-move-2026-12-30-e1-self-plain a: accepted
+cs-move-2026-12-30-e1-self-rec a: accepted
+cs-move-2026-12-30-e1-self-ref a: accepted
+cs-move-2026-12-30-e1-self-ro a: accepted
+cs-move-2026-12-30-e1-tup-cls a: accepted
+cs-move-2026-12-30-e1-tup-empty a: accepted
+cs-move-2026-12-30-e1-tup-expl a: accepted
+cs-move-2026-12-30-e1-tup-iface a: accepted
+cs-move-2026-12-30-e1-tup-ifaceself a: accepted
+cs-move-2026-12-30-e1-tup-inl a: accepted
+cs-move-2026-12-30-e1-tup-plain a: accepted
+cs-move-2026-12-30-e1-tup-rec a: accepted
+cs-move-2026-12-30-e1-tup-ref a: accepted
+cs-move-2026-12-30-e1-tup-ro a: accepted
+cs-move-2026-12-30-e1-two-cls a: accepted
+cs-move-2026-12-30-e1-two-empty a: accepted
+cs-move-2026-12-30-e1-two-expl a: accepted
+cs-move-2026-12-30-e1-two-iface a: accepted
+cs-move-2026-12-30-e1-two-ifaceself a: accepted
+cs-move-2026-12-30-e1-two-inl a: accepted
+cs-move-2026-12-30-e1-two-plain a: accepted
+cs-move-2026-12-30-e1-two-rec a: accepted
+cs-move-2026-12-30-e1-two-ref a: accepted
+cs-move-2026-12-30-e1-two-ro a: accepted
+cs-move-2026-12-30-e1-twon-cls a: accepted
+cs-move-2026-12-30-e1-twon-empty a: accepted
+cs-move-2026-12-30-e1-twon-expl a: accepted
+cs-move-2026-12-30-e1-twon-iface a: accepted
+cs-move-2026-12-30-e1-twon-ifaceself a: accepted
+cs-move-2026-12-30-e1-twon-inl a: accepted
+cs-move-2026-12-30-e1-twon-plain a: accepted
+cs-move-2026-12-30-e1-twon-rec a: accepted
+cs-move-2026-12-30-e1-twon-ref a: accepted
+cs-move-2026-12-30-e1-twon-ro a: accepted
+cs-move-2026-12-30-e1-twow-cls a: accepted
+cs-move-2026-12-30-e1-twow-empty a: accepted
+cs-move-2026-12-30-e1-twow-expl a: accepted
+cs-move-2026-12-30-e1-twow-iface a: accepted
+cs-move-2026-12-30-e1-twow-ifaceself a: accepted
+cs-move-2026-12-30-e1-twow-inl a: accepted
+cs-move-2026-12-30-e1-twow-plain a: accepted
+cs-move-2026-12-30-e1-twow-rec a: accepted
+cs-move-2026-12-30-e1-twow-ref a: accepted
+cs-move-2026-12-30-e1-twow-ro a: accepted
+cs-move-2026-12-30-e1-vec-cls a: accepted
+cs-move-2026-12-30-e1-vec-empty a: accepted
+cs-move-2026-12-30-e1-vec-expl a: accepted
+cs-move-2026-12-30-e1-vec-iface a: accepted
+cs-move-2026-12-30-e1-vec-ifaceself a: accepted
+cs-move-2026-12-30-e1-vec-inl a: accepted
+cs-move-2026-12-30-e1-vec-plain a: accepted
+cs-move-2026-12-30-e1-vec-rec a: accepted
+cs-move-2026-12-30-e1-vec-ref a: accepted
+cs-move-2026-12-30-e1-vec-ro a: accepted
+cs-move-2026-12-30-e1-vtnul-cls a: accepted
+cs-move-2026-12-30-e1-vtnul-empty a: accepted
+cs-move-2026-12-30-e1-vtnul-expl a: accepted
+cs-move-2026-12-30-e1-vtnul-iface a: accepted
+cs-move-2026-12-30-e1-vtnul-ifaceself a: accepted
+cs-move-2026-12-30-e1-vtnul-inl a: accepted
+cs-move-2026-12-30-e1-vtnul-plain a: accepted
+cs-move-2026-12-30-e1-vtnul-rec a: accepted
+cs-move-2026-12-30-e1-vtnul-ref a: accepted
+cs-move-2026-12-30-e1-vtnul-ro a: accepted
+cs-move-2026-12-30-e1-w-cls a: accepted
+cs-move-2026-12-30-e1-w-empty a: accepted
+cs-move-2026-12-30-e1-w-expl a: accepted
+cs-move-2026-12-30-e1-w-iface a: accepted
+cs-move-2026-12-30-e1-w-ifaceself a: accepted
+cs-move-2026-12-30-e1-w-inl a: accepted
+cs-move-2026-12-30-e1-w-plain a: accepted
+cs-move-2026-12-30-e1-w-rec a: accepted
+cs-move-2026-12-30-e1-w-ref a: accepted
+cs-move-2026-12-30-e1-w-ro a: accepted
+cs-move-2026-12-30-e1-wn-cls a: accepted
+cs-move-2026-12-30-e1-wn-empty a: accepted
+cs-move-2026-12-30-e1-wn-expl a: accepted
+cs-move-2026-12-30-e1-wn-iface a: accepted
+cs-move-2026-12-30-e1-wn-ifaceself a: accepted
+cs-move-2026-12-30-e1-wn-inl a: accepted
+cs-move-2026-12-30-e1-wn-plain a: accepted
+cs-move-2026-12-30-e1-wn-rec a: accepted
+cs-move-2026-12-30-e1-wn-ref a: accepted
+cs-move-2026-12-30-e1-wn-ro a: accepted
+cs-move-2026-12-30-e1-ww-cls a: accepted
+cs-move-2026-12-30-e1-ww-empty a: accepted
+cs-move-2026-12-30-e1-ww-expl a: accepted
+cs-move-2026-12-30-e1-ww-iface a: accepted
+cs-move-2026-12-30-e1-ww-ifaceself a: accepted
+cs-move-2026-12-30-e1-ww-inl a: accepted
+cs-move-2026-12-30-e1-ww-plain a: accepted
+cs-move-2026-12-30-e1-ww-rec a: accepted
+cs-move-2026-12-30-e1-ww-ref a: accepted
+cs-move-2026-12-30-e1-ww-ro a: accepted
+cs-move-2026-12-30-f1-attr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-attr-qbase a: accepted
+cs-move-2026-12-30-f1-attr-qown a: accepted
+cs-move-2026-12-30-f1-attrname-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-attrname-qbase a: refused, binding-would-change
+cs-move-2026-12-30-f1-attrname-qown a: refused, binding-would-change
+cs-move-2026-12-30-f1-attrnameof-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-attrnameof-qbase a: accepted
+cs-move-2026-12-30-f1-attrnameof-qown a: accepted
+cs-move-2026-12-30-f1-attrtype-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-attrtype-qbase a: accepted
+cs-move-2026-12-30-f1-attrtype-qown a: accepted
+cs-move-2026-12-30-f1-body-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-body-qbase a: accepted
+cs-move-2026-12-30-f1-body-qown a: accepted
+cs-move-2026-12-30-f1-catch-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-catch-qbase a: accepted
+cs-move-2026-12-30-f1-catch-qown a: accepted
+cs-move-2026-12-30-f1-constfield-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-constfield-qbase a: accepted
+cs-move-2026-12-30-f1-constfield-qown a: accepted
+cs-move-2026-12-30-f1-constraint-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-constraint-qbase a: accepted
+cs-move-2026-12-30-f1-constraint-qown a: accepted
+cs-move-2026-12-30-f1-conststr-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-conststr-qbase a: accepted
+cs-move-2026-12-30-f1-conststr-qown a: accepted
+cs-move-2026-12-30-f1-ext-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-ext-qbase a: accepted
+cs-move-2026-12-30-f1-ext-qown a: accepted
+cs-move-2026-12-30-f1-fieldconst-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-fieldconst-qbase a: accepted
+cs-move-2026-12-30-f1-fieldconst-qown a: accepted
+cs-move-2026-12-30-f1-goto-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-goto-qbase a: accepted
+cs-move-2026-12-30-f1-goto-qown a: accepted
+cs-move-2026-12-30-f1-lamdef-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-lamdef-qbase a: accepted
+cs-move-2026-12-30-f1-lamdef-qown a: accepted
+cs-move-2026-12-30-f1-localattr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-localattr-qbase a: accepted
+cs-move-2026-12-30-f1-localattr-qown a: accepted
+cs-move-2026-12-30-f1-localdef-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-localdef-qbase a: accepted
+cs-move-2026-12-30-f1-localdef-qown a: accepted
+cs-move-2026-12-30-f1-marshal-ns a: refused, unsupported-construct
+cs-move-2026-12-30-f1-marshal-qbase a: refused, unsupported-construct
+cs-move-2026-12-30-f1-marshal-qown a: refused, unsupported-construct
+cs-move-2026-12-30-f1-paramattr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-paramattr-qbase a: accepted
+cs-move-2026-12-30-f1-paramattr-qown a: accepted
+cs-move-2026-12-30-f1-paramdef-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-paramdef-qbase a: accepted
+cs-move-2026-12-30-f1-paramdef-qown a: accepted
+cs-move-2026-12-30-f1-pat-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-pat-qbase a: accepted
+cs-move-2026-12-30-f1-pat-qown a: accepted
+cs-move-2026-12-30-f1-propattr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-propattr-qbase a: accepted
+cs-move-2026-12-30-f1-propattr-qown a: accepted
+cs-move-2026-12-30-f1-retattr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-retattr-qbase a: accepted
+cs-move-2026-12-30-f1-retattr-qown a: accepted
+cs-move-2026-12-30-f1-tpattr-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-tpattr-qbase a: accepted
+cs-move-2026-12-30-f1-tpattr-qown a: accepted
+cs-move-2026-12-30-f1-tupsig-ns a: refused, binding-would-change
+cs-move-2026-12-30-f1-tupsig-qbase a: accepted
+cs-move-2026-12-30-f1-tupsig-qown a: accepted
+cs-move-2026-12-30-f1-unused-ns a: refused, would-introduce-errors
+cs-move-2026-12-30-f1-unused-qbase a: accepted
+cs-move-2026-12-30-f1-unused-qown a: accepted
+cs-move-2026-12-30-g1-builder a: refused, would-introduce-errors
+cs-move-2026-12-30-g1-checked-user a: accepted
+cs-move-2026-12-30-g1-checked-user b: accepted
+cs-move-2026-12-30-g1-collargs a: accepted
+cs-move-2026-12-30-g1-eventsource a: refused, string-names-symbol
+cs-move-2026-12-30-g1-ext-static-shadow a: refused, binding-would-change
+cs-move-2026-12-30-g1-ext-static-shadow b: refused, binding-would-change
+cs-move-2026-12-30-g1-extblock a: refused, not-movable
+cs-move-2026-12-30-g1-extblock b: refused, not-movable
+cs-move-2026-12-30-g1-extblock c: refused, not-movable
+cs-move-2026-12-30-g1-extblock d: accepted
+cs-move-2026-12-30-g1-extblock e: accepted
+cs-move-2026-12-30-g1-extblock-implname a: accepted
+cs-move-2026-12-30-g1-extblock-implname b: refused, binding-would-change
+cs-move-2026-12-30-g1-init-cycle a: accepted
+cs-move-2026-12-30-g1-init-generic-nested a: accepted
+cs-move-2026-12-30-g1-init-generic-nested b: accepted
+cs-move-2026-12-30-g1-init-generic-nested c: accepted
+cs-move-2026-12-30-g1-init-generic-nested d: accepted
+cs-move-2026-12-30-g1-init-thread a: accepted
+cs-move-2026-12-30-g1-init-thread b: accepted
+cs-move-2026-12-30-g1-knowntype-const a: refused, string-names-symbol
+cs-move-2026-12-30-g1-knowntype-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-g1-knowntype-otherattr a: refused, string-names-symbol
+cs-move-2026-12-30-g1-knowntype-string a: refused, string-names-symbol
+cs-move-2026-12-30-g1-modinit a: refused, not-movable
+cs-move-2026-12-30-g1-modinit b: accepted
+cs-move-2026-12-30-g1-reflect-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-g1-reflect-nameof b: refused, string-names-symbol
+cs-move-2026-12-30-g1-reflect-nameof c: refused, string-names-symbol
+cs-move-2026-12-30-g1-union a: accepted
+cs-move-2026-12-30-g1-union b: accepted
+cs-move-2026-12-30-g1-union-body a: accepted
+cs-move-2026-12-30-g1-union-body b: accepted
+cs-move-2026-12-30-h1-createdel a: refused, string-names-symbol
+cs-move-2026-12-30-h1-customval-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-customval-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-h1-debugtype a: accepted
+cs-move-2026-12-30-h1-disp-kinds a: refused, string-names-symbol
+cs-move-2026-12-30-h1-disp-kinds b: accepted
+cs-move-2026-12-30-h1-disp-kinds c: refused, string-names-symbol
+cs-move-2026-12-30-h1-display-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-display-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-h1-displaycol a: refused, string-names-symbol
+cs-move-2026-12-30-h1-dyncast a: refused, string-names-symbol
+cs-move-2026-12-30-h1-errres-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-errres-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-h1-exprcall a: refused, string-names-symbol
+cs-move-2026-12-30-h1-exprprop a: refused, string-names-symbol
+cs-move-2026-12-30-h1-genknown a: refused, string-names-symbol
+cs-move-2026-12-30-h1-knowntype-derived a: refused, string-names-symbol
+cs-move-2026-12-30-h1-knowntype-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-propchanged a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-dict a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-field-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-invoke a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-litvar a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-namelitvar a: refused, string-names-symbol
+cs-move-2026-12-30-h1-refl-namevar a: refused, string-names-symbol
+cs-move-2026-12-30-h1-typedesc a: refused, string-names-symbol
+cs-move-2026-12-30-h1-xmlschema-lit a: refused, string-names-symbol
+cs-move-2026-12-30-h1-xmlschema-nameof a: refused, string-names-symbol
+cs-move-2026-12-30-k1-allowcaller a: accepted
+cs-move-2026-12-30-k1-allowcaller b: accepted
+cs-move-2026-12-30-k1-const-types a: accepted
+cs-move-2026-12-30-k1-const-types b: accepted
+cs-move-2026-12-30-k1-const-types c: accepted
+cs-move-2026-12-30-k1-const-types d: accepted
+cs-move-2026-12-30-k1-events a: accepted
+cs-move-2026-12-30-k1-events b: accepted
+cs-move-2026-12-30-k1-file-target a: accepted
+cs-move-2026-12-30-k1-file-target b: accepted
+cs-move-2026-12-30-k1-file-types a: refused, binding-would-change
+cs-move-2026-12-30-k1-file-types b: accepted
+cs-move-2026-12-30-k1-generic-infer a: accepted
+cs-move-2026-12-30-k1-generic-infer b: accepted
+cs-move-2026-12-30-k1-goto-locals a: accepted
+cs-move-2026-12-30-k1-iface-target-struct a: accepted
+cs-move-2026-12-30-k1-inherit-static-call a: accepted
+cs-move-2026-12-30-k1-inherit-static-call b: refused, name-collision
+cs-move-2026-12-30-k1-lambda-overload a: accepted
+cs-move-2026-12-30-k1-natural-type a: accepted
+cs-move-2026-12-30-k1-nested-private a: refused, inaccessible
+cs-move-2026-12-30-k1-nested-private b: accepted
+cs-move-2026-12-30-k1-nested-private c: accepted
+cs-move-2026-12-30-k1-nested-private d: refused, inaccessible
+cs-move-2026-12-30-k1-obsolete-ctx a: refused, would-introduce-errors
+cs-move-2026-12-30-k1-partial a: accepted
+cs-move-2026-12-30-k1-partial b: accepted
+cs-move-2026-12-30-k1-readonly-in a: accepted
+cs-move-2026-12-30-k1-readonly-in b: accepted
+cs-move-2026-12-30-k1-ref-returns a: accepted
+cs-move-2026-12-30-k1-ref-returns b: accepted
+cs-move-2026-12-30-k1-ref-returns c: accepted
+cs-move-2026-12-30-k1-string-switch a: accepted
+cs-move-2026-12-30-k1-target-static-many a: accepted
+cs-move-2026-12-30-k1-target-static-many b: accepted
+cs-move-2026-12-30-k1-warp-async-ctx a: accepted
+cs-move-2026-12-30-k1-warp-async-ctx b: accepted
+cs-move-2026-12-30-r1-0 x10: accepted
+cs-move-2026-12-30-r1-0 x1: accepted
+cs-move-2026-12-30-r1-0 x2: accepted
+cs-move-2026-12-30-r1-0 x3: accepted
+cs-move-2026-12-30-r1-0 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-0 x5: accepted
+cs-move-2026-12-30-r1-0 x6: refused, name-collision
+cs-move-2026-12-30-r1-0 x7: accepted
+cs-move-2026-12-30-r1-0 x8: accepted
+cs-move-2026-12-30-r1-0 x9: refused, name-collision
+cs-move-2026-12-30-r1-1 x1: refused, name-collision
+cs-move-2026-12-30-r1-1 x2: accepted
+cs-move-2026-12-30-r1-1 x3: refused, name-collision
+cs-move-2026-12-30-r1-1 x4: accepted
+cs-move-2026-12-30-r1-1 x5: accepted
+cs-move-2026-12-30-r1-1 x6: accepted
+cs-move-2026-12-30-r1-1 x7: refused, name-collision
+cs-move-2026-12-30-r1-10 x1: accepted
+cs-move-2026-12-30-r1-10 x2: refused, name-collision
+cs-move-2026-12-30-r1-10 x3: accepted
+cs-move-2026-12-30-r1-10 x4: refused, name-collision
+cs-move-2026-12-30-r1-10 x5: refused, name-collision
+cs-move-2026-12-30-r1-10 x6: accepted
+cs-move-2026-12-30-r1-10 x7: accepted
+cs-move-2026-12-30-r1-10 x8: refused, inaccessible
+cs-move-2026-12-30-r1-10 x9: refused, name-collision
+cs-move-2026-12-30-r1-100 x1: accepted
+cs-move-2026-12-30-r1-100 x2: accepted
+cs-move-2026-12-30-r1-100 x3: accepted
+cs-move-2026-12-30-r1-100 x4: accepted
+cs-move-2026-12-30-r1-100 x5: accepted
+cs-move-2026-12-30-r1-100 x6: accepted
+cs-move-2026-12-30-r1-100 x7: accepted
+cs-move-2026-12-30-r1-100 x8: accepted
+cs-move-2026-12-30-r1-100 x9: accepted
+cs-move-2026-12-30-r1-101 x10: accepted
+cs-move-2026-12-30-r1-101 x1: accepted
+cs-move-2026-12-30-r1-101 x2: refused, name-collision
+cs-move-2026-12-30-r1-101 x3: accepted
+cs-move-2026-12-30-r1-101 x4: accepted
+cs-move-2026-12-30-r1-101 x5: accepted
+cs-move-2026-12-30-r1-101 x6: accepted
+cs-move-2026-12-30-r1-101 x7: refused, name-collision
+cs-move-2026-12-30-r1-101 x8: accepted
+cs-move-2026-12-30-r1-101 x9: accepted
+cs-move-2026-12-30-r1-102 x1: accepted
+cs-move-2026-12-30-r1-102 x2: accepted
+cs-move-2026-12-30-r1-102 x3: refused, name-collision
+cs-move-2026-12-30-r1-102 x4: accepted
+cs-move-2026-12-30-r1-102 x5: accepted
+cs-move-2026-12-30-r1-102 x6: accepted
+cs-move-2026-12-30-r1-102 x7: accepted
+cs-move-2026-12-30-r1-102 x8: accepted
+cs-move-2026-12-30-r1-103 x1: refused, name-collision
+cs-move-2026-12-30-r1-103 x2: refused, name-collision
+cs-move-2026-12-30-r1-103 x3: accepted
+cs-move-2026-12-30-r1-103 x4: accepted
+cs-move-2026-12-30-r1-103 x5: accepted
+cs-move-2026-12-30-r1-103 x6: accepted
+cs-move-2026-12-30-r1-104 x1: accepted
+cs-move-2026-12-30-r1-104 x2: refused, inaccessible
+cs-move-2026-12-30-r1-104 x3: accepted
+cs-move-2026-12-30-r1-104 x4: accepted
+cs-move-2026-12-30-r1-104 x5: accepted
+cs-move-2026-12-30-r1-104 x6: accepted
+cs-move-2026-12-30-r1-104 x7: accepted
+cs-move-2026-12-30-r1-105 x10: refused, name-collision
+cs-move-2026-12-30-r1-105 x11: accepted
+cs-move-2026-12-30-r1-105 x12: accepted
+cs-move-2026-12-30-r1-105 x1: refused, name-collision
+cs-move-2026-12-30-r1-105 x2: refused, name-collision
+cs-move-2026-12-30-r1-105 x3: refused, name-collision
+cs-move-2026-12-30-r1-105 x4: refused, name-collision
+cs-move-2026-12-30-r1-105 x5: refused, name-collision
+cs-move-2026-12-30-r1-105 x6: accepted
+cs-move-2026-12-30-r1-105 x7: refused, name-collision
+cs-move-2026-12-30-r1-105 x8: refused, name-collision
+cs-move-2026-12-30-r1-105 x9: accepted
+cs-move-2026-12-30-r1-106 x10: accepted
+cs-move-2026-12-30-r1-106 x11: accepted
+cs-move-2026-12-30-r1-106 x1: accepted
+cs-move-2026-12-30-r1-106 x2: refused, name-collision
+cs-move-2026-12-30-r1-106 x3: refused, name-collision
+cs-move-2026-12-30-r1-106 x4: accepted
+cs-move-2026-12-30-r1-106 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-106 x6: refused, name-collision
+cs-move-2026-12-30-r1-106 x7: refused, name-collision
+cs-move-2026-12-30-r1-106 x8: accepted
+cs-move-2026-12-30-r1-106 x9: accepted
+cs-move-2026-12-30-r1-107 x10: accepted
+cs-move-2026-12-30-r1-107 x1: refused, name-collision
+cs-move-2026-12-30-r1-107 x2: accepted
+cs-move-2026-12-30-r1-107 x3: accepted
+cs-move-2026-12-30-r1-107 x4: refused, name-collision
+cs-move-2026-12-30-r1-107 x5: accepted
+cs-move-2026-12-30-r1-107 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-107 x7: accepted
+cs-move-2026-12-30-r1-107 x8: accepted
+cs-move-2026-12-30-r1-107 x9: refused, name-collision
+cs-move-2026-12-30-r1-108 x1: refused, name-collision
+cs-move-2026-12-30-r1-108 x2: refused, name-collision
+cs-move-2026-12-30-r1-108 x3: accepted
+cs-move-2026-12-30-r1-108 x4: accepted
+cs-move-2026-12-30-r1-108 x5: refused, inaccessible
+cs-move-2026-12-30-r1-108 x6: accepted
+cs-move-2026-12-30-r1-108 x7: accepted
+cs-move-2026-12-30-r1-108 x8: accepted
+cs-move-2026-12-30-r1-109 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-109 x2: refused, name-collision
+cs-move-2026-12-30-r1-109 x3: refused, name-collision
+cs-move-2026-12-30-r1-109 x4: refused, name-collision
+cs-move-2026-12-30-r1-109 x5: accepted
+cs-move-2026-12-30-r1-109 x6: accepted
+cs-move-2026-12-30-r1-109 x7: refused, binding-would-change
+cs-move-2026-12-30-r1-109 x8: refused, binding-would-change
+cs-move-2026-12-30-r1-11 x1: refused, name-collision
+cs-move-2026-12-30-r1-11 x2: accepted
+cs-move-2026-12-30-r1-11 x3: accepted
+cs-move-2026-12-30-r1-11 x4: accepted
+cs-move-2026-12-30-r1-11 x5: accepted
+cs-move-2026-12-30-r1-11 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-11 x7: accepted
+cs-move-2026-12-30-r1-11 x8: accepted
+cs-move-2026-12-30-r1-110 x10: accepted
+cs-move-2026-12-30-r1-110 x11: accepted
+cs-move-2026-12-30-r1-110 x12: refused, name-collision
+cs-move-2026-12-30-r1-110 x13: refused, inaccessible
+cs-move-2026-12-30-r1-110 x14: refused, name-collision
+cs-move-2026-12-30-r1-110 x15: refused, conflicting-declaration
+cs-move-2026-12-30-r1-110 x16: accepted
+cs-move-2026-12-30-r1-110 x1: refused, name-collision
+cs-move-2026-12-30-r1-110 x2: accepted
+cs-move-2026-12-30-r1-110 x3: refused, name-collision
+cs-move-2026-12-30-r1-110 x4: refused, name-collision
+cs-move-2026-12-30-r1-110 x5: refused, inaccessible
+cs-move-2026-12-30-r1-110 x6: accepted
+cs-move-2026-12-30-r1-110 x7: accepted
+cs-move-2026-12-30-r1-110 x8: accepted
+cs-move-2026-12-30-r1-110 x9: refused, name-collision
+cs-move-2026-12-30-r1-111 x1: accepted
+cs-move-2026-12-30-r1-111 x2: refused, name-collision
+cs-move-2026-12-30-r1-111 x3: accepted
+cs-move-2026-12-30-r1-111 x4: accepted
+cs-move-2026-12-30-r1-111 x5: accepted
+cs-move-2026-12-30-r1-111 x6: refused, name-collision
+cs-move-2026-12-30-r1-111 x7: accepted
+cs-move-2026-12-30-r1-112 x1: refused, name-collision
+cs-move-2026-12-30-r1-112 x2: refused, name-collision
+cs-move-2026-12-30-r1-112 x3: refused, name-collision
+cs-move-2026-12-30-r1-112 x4: accepted
+cs-move-2026-12-30-r1-112 x5: accepted
+cs-move-2026-12-30-r1-112 x6: refused, name-collision
+cs-move-2026-12-30-r1-112 x7: refused, name-collision
+cs-move-2026-12-30-r1-112 x8: accepted
+cs-move-2026-12-30-r1-112 x9: accepted
+cs-move-2026-12-30-r1-113 x10: refused, name-collision
+cs-move-2026-12-30-r1-113 x11: refused, name-collision
+cs-move-2026-12-30-r1-113 x12: refused, name-collision
+cs-move-2026-12-30-r1-113 x1: accepted
+cs-move-2026-12-30-r1-113 x2: accepted
+cs-move-2026-12-30-r1-113 x3: accepted
+cs-move-2026-12-30-r1-113 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-113 x5: accepted
+cs-move-2026-12-30-r1-113 x6: accepted
+cs-move-2026-12-30-r1-113 x7: accepted
+cs-move-2026-12-30-r1-113 x8: refused, name-collision
+cs-move-2026-12-30-r1-113 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-114 x1: accepted
+cs-move-2026-12-30-r1-114 x2: refused, name-collision
+cs-move-2026-12-30-r1-114 x3: accepted
+cs-move-2026-12-30-r1-114 x4: accepted
+cs-move-2026-12-30-r1-114 x5: accepted
+cs-move-2026-12-30-r1-114 x6: accepted
+cs-move-2026-12-30-r1-114 x7: accepted
+cs-move-2026-12-30-r1-114 x8: accepted
+cs-move-2026-12-30-r1-115 x10: accepted
+cs-move-2026-12-30-r1-115 x11: accepted
+cs-move-2026-12-30-r1-115 x1: accepted
+cs-move-2026-12-30-r1-115 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-115 x3: accepted
+cs-move-2026-12-30-r1-115 x4: accepted
+cs-move-2026-12-30-r1-115 x5: accepted
+cs-move-2026-12-30-r1-115 x6: refused, inaccessible
+cs-move-2026-12-30-r1-115 x7: refused, name-collision
+cs-move-2026-12-30-r1-115 x8: refused, inaccessible
+cs-move-2026-12-30-r1-115 x9: accepted
+cs-move-2026-12-30-r1-116 x10: refused, name-collision
+cs-move-2026-12-30-r1-116 x11: refused, conflicting-declaration
+cs-move-2026-12-30-r1-116 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-116 x2: refused, name-collision
+cs-move-2026-12-30-r1-116 x3: accepted
+cs-move-2026-12-30-r1-116 x4: refused, name-collision
+cs-move-2026-12-30-r1-116 x5: accepted
+cs-move-2026-12-30-r1-116 x6: accepted
+cs-move-2026-12-30-r1-116 x7: refused, name-collision
+cs-move-2026-12-30-r1-116 x8: refused, name-collision
+cs-move-2026-12-30-r1-116 x9: accepted
+cs-move-2026-12-30-r1-117 x1: accepted
+cs-move-2026-12-30-r1-117 x2: accepted
+cs-move-2026-12-30-r1-117 x3: accepted
+cs-move-2026-12-30-r1-117 x4: accepted
+cs-move-2026-12-30-r1-117 x5: accepted
+cs-move-2026-12-30-r1-117 x6: accepted
+cs-move-2026-12-30-r1-117 x7: refused, name-collision
+cs-move-2026-12-30-r1-118 x10: accepted
+cs-move-2026-12-30-r1-118 x1: refused, name-collision
+cs-move-2026-12-30-r1-118 x2: accepted
+cs-move-2026-12-30-r1-118 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-118 x4: refused, name-collision
+cs-move-2026-12-30-r1-118 x5: accepted
+cs-move-2026-12-30-r1-118 x6: refused, binding-would-change
+cs-move-2026-12-30-r1-118 x7: accepted
+cs-move-2026-12-30-r1-118 x8: refused, name-collision
+cs-move-2026-12-30-r1-118 x9: accepted
+cs-move-2026-12-30-r1-119 x1: accepted
+cs-move-2026-12-30-r1-119 x2: accepted
+cs-move-2026-12-30-r1-119 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-119 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-119 x5: accepted
+cs-move-2026-12-30-r1-119 x6: accepted
+cs-move-2026-12-30-r1-119 x7: accepted
+cs-move-2026-12-30-r1-119 x8: accepted
+cs-move-2026-12-30-r1-12 x10: accepted
+cs-move-2026-12-30-r1-12 x1: accepted
+cs-move-2026-12-30-r1-12 x2: refused, name-collision
+cs-move-2026-12-30-r1-12 x3: accepted
+cs-move-2026-12-30-r1-12 x4: accepted
+cs-move-2026-12-30-r1-12 x5: accepted
+cs-move-2026-12-30-r1-12 x6: accepted
+cs-move-2026-12-30-r1-12 x7: refused, conflicting-declaration
+cs-move-2026-12-30-r1-12 x8: refused, name-collision
+cs-move-2026-12-30-r1-12 x9: accepted
+cs-move-2026-12-30-r1-13 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-13 x2: accepted
+cs-move-2026-12-30-r1-13 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-13 x4: accepted
+cs-move-2026-12-30-r1-13 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-13 x6: accepted
+cs-move-2026-12-30-r1-13 x7: accepted
+cs-move-2026-12-30-r1-13 x8: accepted
+cs-move-2026-12-30-r1-14 x10: refused, conflicting-declaration
+cs-move-2026-12-30-r1-14 x11: accepted
+cs-move-2026-12-30-r1-14 x1: refused, name-collision
+cs-move-2026-12-30-r1-14 x2: accepted
+cs-move-2026-12-30-r1-14 x3: refused, name-collision
+cs-move-2026-12-30-r1-14 x4: refused, name-collision
+cs-move-2026-12-30-r1-14 x5: accepted
+cs-move-2026-12-30-r1-14 x6: refused, name-collision
+cs-move-2026-12-30-r1-14 x7: refused, name-collision
+cs-move-2026-12-30-r1-14 x8: accepted
+cs-move-2026-12-30-r1-14 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-15 x10: accepted
+cs-move-2026-12-30-r1-15 x1: accepted
+cs-move-2026-12-30-r1-15 x2: refused, name-collision
+cs-move-2026-12-30-r1-15 x3: refused, name-collision
+cs-move-2026-12-30-r1-15 x4: accepted
+cs-move-2026-12-30-r1-15 x5: refused, name-collision
+cs-move-2026-12-30-r1-15 x6: refused, name-collision
+cs-move-2026-12-30-r1-15 x7: refused, name-collision
+cs-move-2026-12-30-r1-15 x8: refused, name-collision
+cs-move-2026-12-30-r1-15 x9: accepted
+cs-move-2026-12-30-r1-16 x10: refused, name-collision
+cs-move-2026-12-30-r1-16 x11: accepted
+cs-move-2026-12-30-r1-16 x1: refused, name-collision
+cs-move-2026-12-30-r1-16 x2: refused, name-collision
+cs-move-2026-12-30-r1-16 x3: accepted
+cs-move-2026-12-30-r1-16 x4: accepted
+cs-move-2026-12-30-r1-16 x5: accepted
+cs-move-2026-12-30-r1-16 x6: accepted
+cs-move-2026-12-30-r1-16 x7: accepted
+cs-move-2026-12-30-r1-16 x8: accepted
+cs-move-2026-12-30-r1-16 x9: accepted
+cs-move-2026-12-30-r1-17 x1: accepted
+cs-move-2026-12-30-r1-17 x2: accepted
+cs-move-2026-12-30-r1-17 x3: accepted
+cs-move-2026-12-30-r1-17 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-17 x5: accepted
+cs-move-2026-12-30-r1-17 x6: refused, name-collision
+cs-move-2026-12-30-r1-17 x7: accepted
+cs-move-2026-12-30-r1-17 x8: accepted
+cs-move-2026-12-30-r1-17 x9: accepted
+cs-move-2026-12-30-r1-18 x10: accepted
+cs-move-2026-12-30-r1-18 x1: accepted
+cs-move-2026-12-30-r1-18 x2: accepted
+cs-move-2026-12-30-r1-18 x3: accepted
+cs-move-2026-12-30-r1-18 x4: accepted
+cs-move-2026-12-30-r1-18 x5: accepted
+cs-move-2026-12-30-r1-18 x6: accepted
+cs-move-2026-12-30-r1-18 x7: refused, conflicting-declaration
+cs-move-2026-12-30-r1-18 x8: accepted
+cs-move-2026-12-30-r1-18 x9: accepted
+cs-move-2026-12-30-r1-19 x10: accepted
+cs-move-2026-12-30-r1-19 x11: refused, name-collision
+cs-move-2026-12-30-r1-19 x1: refused, name-collision
+cs-move-2026-12-30-r1-19 x2: refused, name-collision
+cs-move-2026-12-30-r1-19 x3: refused, name-collision
+cs-move-2026-12-30-r1-19 x4: accepted
+cs-move-2026-12-30-r1-19 x5: refused, name-collision
+cs-move-2026-12-30-r1-19 x6: accepted
+cs-move-2026-12-30-r1-19 x7: refused, name-collision
+cs-move-2026-12-30-r1-19 x8: accepted
+cs-move-2026-12-30-r1-19 x9: accepted
+cs-move-2026-12-30-r1-2 x10: accepted
+cs-move-2026-12-30-r1-2 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-2 x2: accepted
+cs-move-2026-12-30-r1-2 x3: accepted
+cs-move-2026-12-30-r1-2 x4: accepted
+cs-move-2026-12-30-r1-2 x5: accepted
+cs-move-2026-12-30-r1-2 x6: accepted
+cs-move-2026-12-30-r1-2 x7: accepted
+cs-move-2026-12-30-r1-2 x8: accepted
+cs-move-2026-12-30-r1-2 x9: accepted
+cs-move-2026-12-30-r1-20 x10: accepted
+cs-move-2026-12-30-r1-20 x1: accepted
+cs-move-2026-12-30-r1-20 x2: refused, name-collision
+cs-move-2026-12-30-r1-20 x3: accepted
+cs-move-2026-12-30-r1-20 x4: refused, name-collision
+cs-move-2026-12-30-r1-20 x5: refused, name-collision
+cs-move-2026-12-30-r1-20 x6: refused, inaccessible
+cs-move-2026-12-30-r1-20 x7: refused, inaccessible
+cs-move-2026-12-30-r1-20 x8: refused, name-collision
+cs-move-2026-12-30-r1-20 x9: accepted
+cs-move-2026-12-30-r1-21 x10: accepted
+cs-move-2026-12-30-r1-21 x11: accepted
+cs-move-2026-12-30-r1-21 x1: accepted
+cs-move-2026-12-30-r1-21 x2: accepted
+cs-move-2026-12-30-r1-21 x3: accepted
+cs-move-2026-12-30-r1-21 x4: refused, name-collision
+cs-move-2026-12-30-r1-21 x5: accepted
+cs-move-2026-12-30-r1-21 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-21 x7: accepted
+cs-move-2026-12-30-r1-21 x8: accepted
+cs-move-2026-12-30-r1-21 x9: accepted
+cs-move-2026-12-30-r1-22 x1: accepted
+cs-move-2026-12-30-r1-22 x2: accepted
+cs-move-2026-12-30-r1-22 x3: accepted
+cs-move-2026-12-30-r1-22 x4: accepted
+cs-move-2026-12-30-r1-22 x5: accepted
+cs-move-2026-12-30-r1-22 x6: accepted
+cs-move-2026-12-30-r1-22 x7: accepted
+cs-move-2026-12-30-r1-22 x8: refused, inaccessible
+cs-move-2026-12-30-r1-22 x9: accepted
+cs-move-2026-12-30-r1-23 x10: accepted
+cs-move-2026-12-30-r1-23 x11: accepted
+cs-move-2026-12-30-r1-23 x1: refused, name-collision
+cs-move-2026-12-30-r1-23 x2: refused, name-collision
+cs-move-2026-12-30-r1-23 x3: refused, name-collision
+cs-move-2026-12-30-r1-23 x4: accepted
+cs-move-2026-12-30-r1-23 x5: refused, name-collision
+cs-move-2026-12-30-r1-23 x6: accepted
+cs-move-2026-12-30-r1-23 x7: accepted
+cs-move-2026-12-30-r1-23 x8: accepted
+cs-move-2026-12-30-r1-23 x9: accepted
+cs-move-2026-12-30-r1-24 x10: refused, conflicting-declaration
+cs-move-2026-12-30-r1-24 x11: accepted
+cs-move-2026-12-30-r1-24 x1: accepted
+cs-move-2026-12-30-r1-24 x2: refused, name-collision
+cs-move-2026-12-30-r1-24 x3: accepted
+cs-move-2026-12-30-r1-24 x4: accepted
+cs-move-2026-12-30-r1-24 x5: accepted
+cs-move-2026-12-30-r1-24 x6: accepted
+cs-move-2026-12-30-r1-24 x7: accepted
+cs-move-2026-12-30-r1-24 x8: accepted
+cs-move-2026-12-30-r1-24 x9: accepted
+cs-move-2026-12-30-r1-25 x1: accepted
+cs-move-2026-12-30-r1-25 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-25 x3: refused, inaccessible
+cs-move-2026-12-30-r1-25 x4: accepted
+cs-move-2026-12-30-r1-25 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-25 x6: accepted
+cs-move-2026-12-30-r1-25 x7: refused, conflicting-declaration
+cs-move-2026-12-30-r1-25 x8: accepted
+cs-move-2026-12-30-r1-26 x1: accepted
+cs-move-2026-12-30-r1-26 x2: refused, name-collision
+cs-move-2026-12-30-r1-26 x3: refused, name-collision
+cs-move-2026-12-30-r1-26 x4: accepted
+cs-move-2026-12-30-r1-26 x5: accepted
+cs-move-2026-12-30-r1-26 x6: refused, name-collision
+cs-move-2026-12-30-r1-26 x7: accepted
+cs-move-2026-12-30-r1-26 x8: accepted
+cs-move-2026-12-30-r1-26 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-27 x1: accepted
+cs-move-2026-12-30-r1-27 x2: accepted
+cs-move-2026-12-30-r1-27 x3: accepted
+cs-move-2026-12-30-r1-27 x4: refused, name-collision
+cs-move-2026-12-30-r1-27 x5: accepted
+cs-move-2026-12-30-r1-27 x6: accepted
+cs-move-2026-12-30-r1-27 x7: accepted
+cs-move-2026-12-30-r1-27 x8: refused, inaccessible
+cs-move-2026-12-30-r1-28 x1: accepted
+cs-move-2026-12-30-r1-28 x2: accepted
+cs-move-2026-12-30-r1-28 x3: refused, name-collision
+cs-move-2026-12-30-r1-28 x4: refused, name-collision
+cs-move-2026-12-30-r1-28 x5: accepted
+cs-move-2026-12-30-r1-28 x6: accepted
+cs-move-2026-12-30-r1-29 x10: refused, name-collision
+cs-move-2026-12-30-r1-29 x1: refused, name-collision
+cs-move-2026-12-30-r1-29 x2: accepted
+cs-move-2026-12-30-r1-29 x3: refused, name-collision
+cs-move-2026-12-30-r1-29 x4: refused, name-collision
+cs-move-2026-12-30-r1-29 x5: accepted
+cs-move-2026-12-30-r1-29 x6: accepted
+cs-move-2026-12-30-r1-29 x7: refused, name-collision
+cs-move-2026-12-30-r1-29 x8: accepted
+cs-move-2026-12-30-r1-29 x9: accepted
+cs-move-2026-12-30-r1-3 x10: refused, name-collision
+cs-move-2026-12-30-r1-3 x1: refused, name-collision
+cs-move-2026-12-30-r1-3 x2: accepted
+cs-move-2026-12-30-r1-3 x3: refused, name-collision
+cs-move-2026-12-30-r1-3 x4: accepted
+cs-move-2026-12-30-r1-3 x5: accepted
+cs-move-2026-12-30-r1-3 x6: accepted
+cs-move-2026-12-30-r1-3 x7: accepted
+cs-move-2026-12-30-r1-3 x8: accepted
+cs-move-2026-12-30-r1-3 x9: refused, name-collision
+cs-move-2026-12-30-r1-30 x1: accepted
+cs-move-2026-12-30-r1-30 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-30 x3: accepted
+cs-move-2026-12-30-r1-30 x4: accepted
+cs-move-2026-12-30-r1-30 x5: accepted
+cs-move-2026-12-30-r1-30 x6: accepted
+cs-move-2026-12-30-r1-30 x7: accepted
+cs-move-2026-12-30-r1-30 x8: accepted
+cs-move-2026-12-30-r1-30 x9: accepted
+cs-move-2026-12-30-r1-31 x1: accepted
+cs-move-2026-12-30-r1-31 x2: accepted
+cs-move-2026-12-30-r1-31 x3: accepted
+cs-move-2026-12-30-r1-31 x4: accepted
+cs-move-2026-12-30-r1-31 x5: accepted
+cs-move-2026-12-30-r1-31 x6: accepted
+cs-move-2026-12-30-r1-31 x7: accepted
+cs-move-2026-12-30-r1-31 x8: accepted
+cs-move-2026-12-30-r1-31 x9: accepted
+cs-move-2026-12-30-r1-32 x1: accepted
+cs-move-2026-12-30-r1-32 x2: accepted
+cs-move-2026-12-30-r1-32 x3: accepted
+cs-move-2026-12-30-r1-32 x4: accepted
+cs-move-2026-12-30-r1-32 x5: accepted
+cs-move-2026-12-30-r1-32 x6: accepted
+cs-move-2026-12-30-r1-32 x7: accepted
+cs-move-2026-12-30-r1-33 x1: accepted
+cs-move-2026-12-30-r1-33 x2: accepted
+cs-move-2026-12-30-r1-33 x3: refused, name-collision
+cs-move-2026-12-30-r1-33 x4: accepted
+cs-move-2026-12-30-r1-33 x5: accepted
+cs-move-2026-12-30-r1-33 x6: accepted
+cs-move-2026-12-30-r1-33 x7: accepted
+cs-move-2026-12-30-r1-34 x1: accepted
+cs-move-2026-12-30-r1-34 x2: accepted
+cs-move-2026-12-30-r1-34 x3: accepted
+cs-move-2026-12-30-r1-34 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-34 x5: accepted
+cs-move-2026-12-30-r1-34 x6: accepted
+cs-move-2026-12-30-r1-34 x7: accepted
+cs-move-2026-12-30-r1-35 x1: accepted
+cs-move-2026-12-30-r1-35 x2: accepted
+cs-move-2026-12-30-r1-35 x3: accepted
+cs-move-2026-12-30-r1-35 x4: accepted
+cs-move-2026-12-30-r1-35 x5: accepted
+cs-move-2026-12-30-r1-35 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-35 x7: accepted
+cs-move-2026-12-30-r1-35 x8: refused, conflicting-declaration
+cs-move-2026-12-30-r1-35 x9: accepted
+cs-move-2026-12-30-r1-36 x10: accepted
+cs-move-2026-12-30-r1-36 x1: accepted
+cs-move-2026-12-30-r1-36 x2: accepted
+cs-move-2026-12-30-r1-36 x3: refused, name-collision
+cs-move-2026-12-30-r1-36 x4: refused, name-collision
+cs-move-2026-12-30-r1-36 x5: accepted
+cs-move-2026-12-30-r1-36 x6: accepted
+cs-move-2026-12-30-r1-36 x7: refused, name-collision
+cs-move-2026-12-30-r1-36 x8: refused, name-collision
+cs-move-2026-12-30-r1-36 x9: refused, name-collision
+cs-move-2026-12-30-r1-37 x1: accepted
+cs-move-2026-12-30-r1-37 x2: accepted
+cs-move-2026-12-30-r1-37 x3: refused, name-collision
+cs-move-2026-12-30-r1-37 x4: accepted
+cs-move-2026-12-30-r1-37 x5: accepted
+cs-move-2026-12-30-r1-37 x6: accepted
+cs-move-2026-12-30-r1-37 x7: accepted
+cs-move-2026-12-30-r1-37 x8: refused, inaccessible
+cs-move-2026-12-30-r1-37 x9: refused, name-collision
+cs-move-2026-12-30-r1-38 x10: accepted
+cs-move-2026-12-30-r1-38 x11: accepted
+cs-move-2026-12-30-r1-38 x12: refused, name-collision
+cs-move-2026-12-30-r1-38 x1: refused, name-collision
+cs-move-2026-12-30-r1-38 x2: refused, name-collision
+cs-move-2026-12-30-r1-38 x3: accepted
+cs-move-2026-12-30-r1-38 x4: accepted
+cs-move-2026-12-30-r1-38 x5: accepted
+cs-move-2026-12-30-r1-38 x6: refused, name-collision
+cs-move-2026-12-30-r1-38 x7: accepted
+cs-move-2026-12-30-r1-38 x8: refused, name-collision
+cs-move-2026-12-30-r1-38 x9: accepted
+cs-move-2026-12-30-r1-39 x1: refused, name-collision
+cs-move-2026-12-30-r1-39 x2: accepted
+cs-move-2026-12-30-r1-39 x3: refused, name-collision
+cs-move-2026-12-30-r1-39 x4: accepted
+cs-move-2026-12-30-r1-39 x5: accepted
+cs-move-2026-12-30-r1-39 x6: accepted
+cs-move-2026-12-30-r1-39 x7: refused, name-collision
+cs-move-2026-12-30-r1-39 x8: accepted
+cs-move-2026-12-30-r1-39 x9: accepted
+cs-move-2026-12-30-r1-4 x10: accepted
+cs-move-2026-12-30-r1-4 x1: accepted
+cs-move-2026-12-30-r1-4 x2: refused, name-collision
+cs-move-2026-12-30-r1-4 x3: refused, name-collision
+cs-move-2026-12-30-r1-4 x4: accepted
+cs-move-2026-12-30-r1-4 x5: refused, name-collision
+cs-move-2026-12-30-r1-4 x6: accepted
+cs-move-2026-12-30-r1-4 x7: accepted
+cs-move-2026-12-30-r1-4 x8: accepted
+cs-move-2026-12-30-r1-4 x9: accepted
+cs-move-2026-12-30-r1-40 x1: refused, name-collision
+cs-move-2026-12-30-r1-40 x2: accepted
+cs-move-2026-12-30-r1-40 x3: accepted
+cs-move-2026-12-30-r1-40 x4: accepted
+cs-move-2026-12-30-r1-40 x5: accepted
+cs-move-2026-12-30-r1-40 x6: accepted
+cs-move-2026-12-30-r1-40 x7: refused, name-collision
+cs-move-2026-12-30-r1-40 x8: accepted
+cs-move-2026-12-30-r1-40 x9: refused, name-collision
+cs-move-2026-12-30-r1-41 x10: accepted
+cs-move-2026-12-30-r1-41 x11: refused, conflicting-declaration
+cs-move-2026-12-30-r1-41 x12: refused, name-collision
+cs-move-2026-12-30-r1-41 x13: accepted
+cs-move-2026-12-30-r1-41 x1: refused, name-collision
+cs-move-2026-12-30-r1-41 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-41 x3: accepted
+cs-move-2026-12-30-r1-41 x4: refused, name-collision
+cs-move-2026-12-30-r1-41 x5: refused, name-collision
+cs-move-2026-12-30-r1-41 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-41 x7: refused, name-collision
+cs-move-2026-12-30-r1-41 x8: refused, name-collision
+cs-move-2026-12-30-r1-41 x9: accepted
+cs-move-2026-12-30-r1-42 x1: accepted
+cs-move-2026-12-30-r1-42 x2: accepted
+cs-move-2026-12-30-r1-42 x3: accepted
+cs-move-2026-12-30-r1-42 x4: accepted
+cs-move-2026-12-30-r1-42 x5: accepted
+cs-move-2026-12-30-r1-42 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-42 x7: refused, name-collision
+cs-move-2026-12-30-r1-43 x1: accepted
+cs-move-2026-12-30-r1-43 x2: accepted
+cs-move-2026-12-30-r1-43 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-43 x4: accepted
+cs-move-2026-12-30-r1-43 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-43 x6: accepted
+cs-move-2026-12-30-r1-43 x7: accepted
+cs-move-2026-12-30-r1-43 x8: refused, name-collision
+cs-move-2026-12-30-r1-43 x9: accepted
+cs-move-2026-12-30-r1-44 x1: accepted
+cs-move-2026-12-30-r1-44 x2: accepted
+cs-move-2026-12-30-r1-44 x3: accepted
+cs-move-2026-12-30-r1-44 x4: accepted
+cs-move-2026-12-30-r1-44 x5: accepted
+cs-move-2026-12-30-r1-44 x6: accepted
+cs-move-2026-12-30-r1-44 x7: accepted
+cs-move-2026-12-30-r1-45 x1: refused, name-collision
+cs-move-2026-12-30-r1-45 x2: accepted
+cs-move-2026-12-30-r1-45 x3: accepted
+cs-move-2026-12-30-r1-45 x4: accepted
+cs-move-2026-12-30-r1-45 x5: accepted
+cs-move-2026-12-30-r1-46 x1: accepted
+cs-move-2026-12-30-r1-46 x2: accepted
+cs-move-2026-12-30-r1-46 x3: accepted
+cs-move-2026-12-30-r1-46 x4: accepted
+cs-move-2026-12-30-r1-46 x5: accepted
+cs-move-2026-12-30-r1-46 x6: accepted
+cs-move-2026-12-30-r1-46 x7: accepted
+cs-move-2026-12-30-r1-46 x8: accepted
+cs-move-2026-12-30-r1-46 x9: accepted
+cs-move-2026-12-30-r1-47 x10: refused, inaccessible
+cs-move-2026-12-30-r1-47 x11: refused, name-collision
+cs-move-2026-12-30-r1-47 x12: refused, name-collision
+cs-move-2026-12-30-r1-47 x13: accepted
+cs-move-2026-12-30-r1-47 x1: accepted
+cs-move-2026-12-30-r1-47 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-47 x3: refused, name-collision
+cs-move-2026-12-30-r1-47 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-47 x5: refused, inaccessible
+cs-move-2026-12-30-r1-47 x6: refused, inaccessible
+cs-move-2026-12-30-r1-47 x7: accepted
+cs-move-2026-12-30-r1-47 x8: accepted
+cs-move-2026-12-30-r1-47 x9: accepted
+cs-move-2026-12-30-r1-48 x10: accepted
+cs-move-2026-12-30-r1-48 x1: accepted
+cs-move-2026-12-30-r1-48 x2: accepted
+cs-move-2026-12-30-r1-48 x3: accepted
+cs-move-2026-12-30-r1-48 x4: accepted
+cs-move-2026-12-30-r1-48 x5: accepted
+cs-move-2026-12-30-r1-48 x6: accepted
+cs-move-2026-12-30-r1-48 x7: accepted
+cs-move-2026-12-30-r1-48 x8: accepted
+cs-move-2026-12-30-r1-48 x9: accepted
+cs-move-2026-12-30-r1-49 x10: accepted
+cs-move-2026-12-30-r1-49 x11: accepted
+cs-move-2026-12-30-r1-49 x12: accepted
+cs-move-2026-12-30-r1-49 x13: accepted
+cs-move-2026-12-30-r1-49 x1: accepted
+cs-move-2026-12-30-r1-49 x2: accepted
+cs-move-2026-12-30-r1-49 x3: accepted
+cs-move-2026-12-30-r1-49 x4: accepted
+cs-move-2026-12-30-r1-49 x5: accepted
+cs-move-2026-12-30-r1-49 x6: accepted
+cs-move-2026-12-30-r1-49 x7: accepted
+cs-move-2026-12-30-r1-49 x8: accepted
+cs-move-2026-12-30-r1-49 x9: accepted
+cs-move-2026-12-30-r1-5 x1: accepted
+cs-move-2026-12-30-r1-5 x2: accepted
+cs-move-2026-12-30-r1-5 x3: refused, name-collision
+cs-move-2026-12-30-r1-5 x4: accepted
+cs-move-2026-12-30-r1-5 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-5 x6: refused, name-collision
+cs-move-2026-12-30-r1-50 x10: accepted
+cs-move-2026-12-30-r1-50 x11: refused, inaccessible
+cs-move-2026-12-30-r1-50 x12: accepted
+cs-move-2026-12-30-r1-50 x13: accepted
+cs-move-2026-12-30-r1-50 x1: accepted
+cs-move-2026-12-30-r1-50 x2: accepted
+cs-move-2026-12-30-r1-50 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-50 x4: accepted
+cs-move-2026-12-30-r1-50 x5: accepted
+cs-move-2026-12-30-r1-50 x6: accepted
+cs-move-2026-12-30-r1-50 x7: refused, name-collision
+cs-move-2026-12-30-r1-50 x8: accepted
+cs-move-2026-12-30-r1-50 x9: accepted
+cs-move-2026-12-30-r1-51 x10: accepted
+cs-move-2026-12-30-r1-51 x1: refused, name-collision
+cs-move-2026-12-30-r1-51 x2: refused, name-collision
+cs-move-2026-12-30-r1-51 x3: refused, name-collision
+cs-move-2026-12-30-r1-51 x4: accepted
+cs-move-2026-12-30-r1-51 x5: accepted
+cs-move-2026-12-30-r1-51 x6: refused, name-collision
+cs-move-2026-12-30-r1-51 x7: accepted
+cs-move-2026-12-30-r1-51 x8: accepted
+cs-move-2026-12-30-r1-51 x9: accepted
+cs-move-2026-12-30-r1-52 x10: accepted
+cs-move-2026-12-30-r1-52 x11: accepted
+cs-move-2026-12-30-r1-52 x12: accepted
+cs-move-2026-12-30-r1-52 x1: refused, name-collision
+cs-move-2026-12-30-r1-52 x2: refused, name-collision
+cs-move-2026-12-30-r1-52 x3: refused, name-collision
+cs-move-2026-12-30-r1-52 x4: accepted
+cs-move-2026-12-30-r1-52 x5: accepted
+cs-move-2026-12-30-r1-52 x6: accepted
+cs-move-2026-12-30-r1-52 x7: refused, name-collision
+cs-move-2026-12-30-r1-52 x8: refused, conflicting-declaration
+cs-move-2026-12-30-r1-52 x9: accepted
+cs-move-2026-12-30-r1-53 x10: accepted
+cs-move-2026-12-30-r1-53 x1: accepted
+cs-move-2026-12-30-r1-53 x2: accepted
+cs-move-2026-12-30-r1-53 x3: accepted
+cs-move-2026-12-30-r1-53 x4: accepted
+cs-move-2026-12-30-r1-53 x5: accepted
+cs-move-2026-12-30-r1-53 x6: accepted
+cs-move-2026-12-30-r1-53 x7: accepted
+cs-move-2026-12-30-r1-53 x8: accepted
+cs-move-2026-12-30-r1-53 x9: accepted
+cs-move-2026-12-30-r1-54 x10: refused, name-collision
+cs-move-2026-12-30-r1-54 x1: refused, name-collision
+cs-move-2026-12-30-r1-54 x2: refused, name-collision
+cs-move-2026-12-30-r1-54 x3: accepted
+cs-move-2026-12-30-r1-54 x4: refused, name-collision
+cs-move-2026-12-30-r1-54 x5: refused, name-collision
+cs-move-2026-12-30-r1-54 x6: accepted
+cs-move-2026-12-30-r1-54 x7: accepted
+cs-move-2026-12-30-r1-54 x8: accepted
+cs-move-2026-12-30-r1-54 x9: accepted
+cs-move-2026-12-30-r1-55 x10: refused, binding-would-change
+cs-move-2026-12-30-r1-55 x11: refused, name-collision
+cs-move-2026-12-30-r1-55 x12: refused, inaccessible
+cs-move-2026-12-30-r1-55 x1: refused, name-collision
+cs-move-2026-12-30-r1-55 x2: accepted
+cs-move-2026-12-30-r1-55 x3: refused, name-collision
+cs-move-2026-12-30-r1-55 x4: refused, inaccessible
+cs-move-2026-12-30-r1-55 x5: refused, name-collision
+cs-move-2026-12-30-r1-55 x6: accepted
+cs-move-2026-12-30-r1-55 x7: refused, name-collision
+cs-move-2026-12-30-r1-55 x8: accepted
+cs-move-2026-12-30-r1-55 x9: accepted
+cs-move-2026-12-30-r1-56 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-56 x2: refused, inaccessible
+cs-move-2026-12-30-r1-56 x3: accepted
+cs-move-2026-12-30-r1-56 x4: accepted
+cs-move-2026-12-30-r1-56 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-56 x6: accepted
+cs-move-2026-12-30-r1-56 x7: accepted
+cs-move-2026-12-30-r1-56 x8: accepted
+cs-move-2026-12-30-r1-56 x9: accepted
+cs-move-2026-12-30-r1-57 x10: refused, name-collision
+cs-move-2026-12-30-r1-57 x11: accepted
+cs-move-2026-12-30-r1-57 x12: refused, name-collision
+cs-move-2026-12-30-r1-57 x13: refused, name-collision
+cs-move-2026-12-30-r1-57 x1: refused, name-collision
+cs-move-2026-12-30-r1-57 x2: refused, name-collision
+cs-move-2026-12-30-r1-57 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-57 x4: refused, name-collision
+cs-move-2026-12-30-r1-57 x5: accepted
+cs-move-2026-12-30-r1-57 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-57 x7: accepted
+cs-move-2026-12-30-r1-57 x8: refused, name-collision
+cs-move-2026-12-30-r1-57 x9: refused, name-collision
+cs-move-2026-12-30-r1-58 x10: accepted
+cs-move-2026-12-30-r1-58 x11: accepted
+cs-move-2026-12-30-r1-58 x12: accepted
+cs-move-2026-12-30-r1-58 x13: accepted
+cs-move-2026-12-30-r1-58 x1: accepted
+cs-move-2026-12-30-r1-58 x2: accepted
+cs-move-2026-12-30-r1-58 x3: accepted
+cs-move-2026-12-30-r1-58 x4: accepted
+cs-move-2026-12-30-r1-58 x5: accepted
+cs-move-2026-12-30-r1-58 x6: refused, inaccessible
+cs-move-2026-12-30-r1-58 x7: refused, name-collision
+cs-move-2026-12-30-r1-58 x8: refused, conflicting-declaration
+cs-move-2026-12-30-r1-58 x9: accepted
+cs-move-2026-12-30-r1-59 x1: refused, name-collision
+cs-move-2026-12-30-r1-59 x2: refused, binding-would-change
+cs-move-2026-12-30-r1-59 x3: accepted
+cs-move-2026-12-30-r1-59 x4: accepted
+cs-move-2026-12-30-r1-59 x5: accepted
+cs-move-2026-12-30-r1-59 x6: accepted
+cs-move-2026-12-30-r1-6 x1: accepted
+cs-move-2026-12-30-r1-6 x2: accepted
+cs-move-2026-12-30-r1-6 x3: accepted
+cs-move-2026-12-30-r1-6 x4: accepted
+cs-move-2026-12-30-r1-6 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-6 x6: accepted
+cs-move-2026-12-30-r1-6 x7: accepted
+cs-move-2026-12-30-r1-6 x8: accepted
+cs-move-2026-12-30-r1-6 x9: accepted
+cs-move-2026-12-30-r1-60 x1: accepted
+cs-move-2026-12-30-r1-60 x2: accepted
+cs-move-2026-12-30-r1-60 x3: refused, binding-would-change
+cs-move-2026-12-30-r1-60 x4: accepted
+cs-move-2026-12-30-r1-60 x5: accepted
+cs-move-2026-12-30-r1-60 x6: accepted
+cs-move-2026-12-30-r1-61 x1: refused, name-collision
+cs-move-2026-12-30-r1-61 x2: refused, name-collision
+cs-move-2026-12-30-r1-61 x3: accepted
+cs-move-2026-12-30-r1-61 x4: accepted
+cs-move-2026-12-30-r1-61 x5: accepted
+cs-move-2026-12-30-r1-62 x1: refused, name-collision
+cs-move-2026-12-30-r1-62 x2: accepted
+cs-move-2026-12-30-r1-62 x3: accepted
+cs-move-2026-12-30-r1-62 x4: accepted
+cs-move-2026-12-30-r1-62 x5: accepted
+cs-move-2026-12-30-r1-62 x6: accepted
+cs-move-2026-12-30-r1-63 x1: accepted
+cs-move-2026-12-30-r1-63 x2: refused, name-collision
+cs-move-2026-12-30-r1-63 x3: accepted
+cs-move-2026-12-30-r1-63 x4: refused, name-collision
+cs-move-2026-12-30-r1-63 x5: accepted
+cs-move-2026-12-30-r1-63 x6: accepted
+cs-move-2026-12-30-r1-63 x7: accepted
+cs-move-2026-12-30-r1-63 x8: accepted
+cs-move-2026-12-30-r1-64 x1: refused, name-collision
+cs-move-2026-12-30-r1-64 x2: accepted
+cs-move-2026-12-30-r1-64 x3: accepted
+cs-move-2026-12-30-r1-64 x4: refused, binding-would-change
+cs-move-2026-12-30-r1-64 x5: accepted
+cs-move-2026-12-30-r1-65 x1: refused, name-collision
+cs-move-2026-12-30-r1-65 x2: accepted
+cs-move-2026-12-30-r1-65 x3: accepted
+cs-move-2026-12-30-r1-65 x4: refused, name-collision
+cs-move-2026-12-30-r1-65 x5: accepted
+cs-move-2026-12-30-r1-65 x6: accepted
+cs-move-2026-12-30-r1-65 x7: accepted
+cs-move-2026-12-30-r1-65 x8: refused, name-collision
+cs-move-2026-12-30-r1-65 x9: accepted
+cs-move-2026-12-30-r1-66 x1: refused, name-collision
+cs-move-2026-12-30-r1-66 x2: refused, name-collision
+cs-move-2026-12-30-r1-66 x3: refused, name-collision
+cs-move-2026-12-30-r1-66 x4: refused, name-collision
+cs-move-2026-12-30-r1-66 x5: refused, name-collision
+cs-move-2026-12-30-r1-66 x6: refused, name-collision
+cs-move-2026-12-30-r1-66 x7: refused, conflicting-declaration
+cs-move-2026-12-30-r1-67 x1: refused, name-collision
+cs-move-2026-12-30-r1-67 x2: accepted
+cs-move-2026-12-30-r1-67 x3: accepted
+cs-move-2026-12-30-r1-67 x4: accepted
+cs-move-2026-12-30-r1-67 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-67 x6: refused, name-collision
+cs-move-2026-12-30-r1-67 x7: accepted
+cs-move-2026-12-30-r1-67 x8: refused, name-collision
+cs-move-2026-12-30-r1-68 x1: accepted
+cs-move-2026-12-30-r1-68 x2: accepted
+cs-move-2026-12-30-r1-68 x3: accepted
+cs-move-2026-12-30-r1-68 x4: accepted
+cs-move-2026-12-30-r1-68 x5: accepted
+cs-move-2026-12-30-r1-68 x6: accepted
+cs-move-2026-12-30-r1-68 x7: accepted
+cs-move-2026-12-30-r1-68 x8: accepted
+cs-move-2026-12-30-r1-69 x1: refused, name-collision
+cs-move-2026-12-30-r1-69 x2: refused, name-collision
+cs-move-2026-12-30-r1-69 x3: refused, name-collision
+cs-move-2026-12-30-r1-69 x4: refused, name-collision
+cs-move-2026-12-30-r1-69 x5: accepted
+cs-move-2026-12-30-r1-69 x6: refused, name-collision
+cs-move-2026-12-30-r1-69 x7: refused, name-collision
+cs-move-2026-12-30-r1-7 x1: accepted
+cs-move-2026-12-30-r1-7 x2: refused, name-collision
+cs-move-2026-12-30-r1-7 x3: accepted
+cs-move-2026-12-30-r1-7 x4: refused, name-collision
+cs-move-2026-12-30-r1-7 x5: accepted
+cs-move-2026-12-30-r1-7 x6: accepted
+cs-move-2026-12-30-r1-70 x1: refused, name-collision
+cs-move-2026-12-30-r1-70 x2: refused, name-collision
+cs-move-2026-12-30-r1-70 x3: refused, name-collision
+cs-move-2026-12-30-r1-70 x4: accepted
+cs-move-2026-12-30-r1-70 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-70 x6: accepted
+cs-move-2026-12-30-r1-70 x7: accepted
+cs-move-2026-12-30-r1-70 x8: refused, name-collision
+cs-move-2026-12-30-r1-70 x9: accepted
+cs-move-2026-12-30-r1-71 x1: refused, inaccessible
+cs-move-2026-12-30-r1-71 x2: accepted
+cs-move-2026-12-30-r1-71 x3: accepted
+cs-move-2026-12-30-r1-71 x4: accepted
+cs-move-2026-12-30-r1-71 x5: accepted
+cs-move-2026-12-30-r1-71 x6: accepted
+cs-move-2026-12-30-r1-71 x7: accepted
+cs-move-2026-12-30-r1-71 x8: accepted
+cs-move-2026-12-30-r1-71 x9: accepted
+cs-move-2026-12-30-r1-72 x1: refused, name-collision
+cs-move-2026-12-30-r1-72 x2: refused, name-collision
+cs-move-2026-12-30-r1-72 x3: accepted
+cs-move-2026-12-30-r1-72 x4: refused, name-collision
+cs-move-2026-12-30-r1-72 x5: accepted
+cs-move-2026-12-30-r1-73 x1: refused, name-collision
+cs-move-2026-12-30-r1-73 x2: accepted
+cs-move-2026-12-30-r1-73 x3: refused, name-collision
+cs-move-2026-12-30-r1-73 x4: refused, name-collision
+cs-move-2026-12-30-r1-73 x5: refused, name-collision
+cs-move-2026-12-30-r1-73 x6: accepted
+cs-move-2026-12-30-r1-73 x7: refused, name-collision
+cs-move-2026-12-30-r1-73 x8: refused, name-collision
+cs-move-2026-12-30-r1-74 x10: refused, conflicting-declaration
+cs-move-2026-12-30-r1-74 x1: refused, name-collision
+cs-move-2026-12-30-r1-74 x2: refused, name-collision
+cs-move-2026-12-30-r1-74 x3: accepted
+cs-move-2026-12-30-r1-74 x4: refused, name-collision
+cs-move-2026-12-30-r1-74 x5: accepted
+cs-move-2026-12-30-r1-74 x6: accepted
+cs-move-2026-12-30-r1-74 x7: accepted
+cs-move-2026-12-30-r1-74 x8: refused, name-collision
+cs-move-2026-12-30-r1-74 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-75 x10: accepted
+cs-move-2026-12-30-r1-75 x11: accepted
+cs-move-2026-12-30-r1-75 x1: accepted
+cs-move-2026-12-30-r1-75 x2: accepted
+cs-move-2026-12-30-r1-75 x3: accepted
+cs-move-2026-12-30-r1-75 x4: accepted
+cs-move-2026-12-30-r1-75 x5: accepted
+cs-move-2026-12-30-r1-75 x6: accepted
+cs-move-2026-12-30-r1-75 x7: accepted
+cs-move-2026-12-30-r1-75 x8: accepted
+cs-move-2026-12-30-r1-75 x9: accepted
+cs-move-2026-12-30-r1-76 x10: refused, name-collision
+cs-move-2026-12-30-r1-76 x11: accepted
+cs-move-2026-12-30-r1-76 x12: accepted
+cs-move-2026-12-30-r1-76 x1: accepted
+cs-move-2026-12-30-r1-76 x2: accepted
+cs-move-2026-12-30-r1-76 x3: accepted
+cs-move-2026-12-30-r1-76 x4: refused, name-collision
+cs-move-2026-12-30-r1-76 x5: accepted
+cs-move-2026-12-30-r1-76 x6: refused, name-collision
+cs-move-2026-12-30-r1-76 x7: refused, name-collision
+cs-move-2026-12-30-r1-76 x8: accepted
+cs-move-2026-12-30-r1-76 x9: accepted
+cs-move-2026-12-30-r1-77 x10: refused, inaccessible
+cs-move-2026-12-30-r1-77 x11: accepted
+cs-move-2026-12-30-r1-77 x1: accepted
+cs-move-2026-12-30-r1-77 x2: accepted
+cs-move-2026-12-30-r1-77 x3: refused, name-collision
+cs-move-2026-12-30-r1-77 x4: accepted
+cs-move-2026-12-30-r1-77 x5: accepted
+cs-move-2026-12-30-r1-77 x6: accepted
+cs-move-2026-12-30-r1-77 x7: accepted
+cs-move-2026-12-30-r1-77 x8: accepted
+cs-move-2026-12-30-r1-77 x9: refused, inaccessible
+cs-move-2026-12-30-r1-78 x1: accepted
+cs-move-2026-12-30-r1-78 x2: accepted
+cs-move-2026-12-30-r1-78 x3: accepted
+cs-move-2026-12-30-r1-78 x4: accepted
+cs-move-2026-12-30-r1-78 x5: accepted
+cs-move-2026-12-30-r1-78 x6: refused, inaccessible
+cs-move-2026-12-30-r1-78 x7: accepted
+cs-move-2026-12-30-r1-79 x10: accepted
+cs-move-2026-12-30-r1-79 x1: refused, inaccessible
+cs-move-2026-12-30-r1-79 x2: accepted
+cs-move-2026-12-30-r1-79 x3: refused, name-collision
+cs-move-2026-12-30-r1-79 x4: refused, name-collision
+cs-move-2026-12-30-r1-79 x5: accepted
+cs-move-2026-12-30-r1-79 x6: refused, name-collision
+cs-move-2026-12-30-r1-79 x7: accepted
+cs-move-2026-12-30-r1-79 x8: accepted
+cs-move-2026-12-30-r1-79 x9: refused, name-collision
+cs-move-2026-12-30-r1-8 x1: refused, name-collision
+cs-move-2026-12-30-r1-8 x2: refused, name-collision
+cs-move-2026-12-30-r1-8 x3: accepted
+cs-move-2026-12-30-r1-8 x4: accepted
+cs-move-2026-12-30-r1-8 x5: accepted
+cs-move-2026-12-30-r1-8 x6: refused, name-collision
+cs-move-2026-12-30-r1-8 x7: accepted
+cs-move-2026-12-30-r1-8 x8: refused, inaccessible
+cs-move-2026-12-30-r1-8 x9: refused, name-collision
+cs-move-2026-12-30-r1-80 x10: accepted
+cs-move-2026-12-30-r1-80 x11: refused, name-collision
+cs-move-2026-12-30-r1-80 x1: refused, inaccessible
+cs-move-2026-12-30-r1-80 x2: accepted
+cs-move-2026-12-30-r1-80 x3: refused, name-collision
+cs-move-2026-12-30-r1-80 x4: accepted
+cs-move-2026-12-30-r1-80 x5: refused, name-collision
+cs-move-2026-12-30-r1-80 x6: accepted
+cs-move-2026-12-30-r1-80 x7: accepted
+cs-move-2026-12-30-r1-80 x8: accepted
+cs-move-2026-12-30-r1-80 x9: accepted
+cs-move-2026-12-30-r1-81 x10: refused, binding-would-change
+cs-move-2026-12-30-r1-81 x1: refused, name-collision
+cs-move-2026-12-30-r1-81 x2: accepted
+cs-move-2026-12-30-r1-81 x3: refused, name-collision
+cs-move-2026-12-30-r1-81 x4: accepted
+cs-move-2026-12-30-r1-81 x5: refused, name-collision
+cs-move-2026-12-30-r1-81 x6: accepted
+cs-move-2026-12-30-r1-81 x7: accepted
+cs-move-2026-12-30-r1-81 x8: accepted
+cs-move-2026-12-30-r1-81 x9: refused, name-collision
+cs-move-2026-12-30-r1-82 x10: accepted
+cs-move-2026-12-30-r1-82 x11: accepted
+cs-move-2026-12-30-r1-82 x12: accepted
+cs-move-2026-12-30-r1-82 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-82 x2: accepted
+cs-move-2026-12-30-r1-82 x3: accepted
+cs-move-2026-12-30-r1-82 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-82 x5: accepted
+cs-move-2026-12-30-r1-82 x6: refused, inaccessible
+cs-move-2026-12-30-r1-82 x7: accepted
+cs-move-2026-12-30-r1-82 x8: refused, conflicting-declaration
+cs-move-2026-12-30-r1-82 x9: accepted
+cs-move-2026-12-30-r1-83 x10: accepted
+cs-move-2026-12-30-r1-83 x1: refused, conflicting-declaration
+cs-move-2026-12-30-r1-83 x2: refused, name-collision
+cs-move-2026-12-30-r1-83 x3: accepted
+cs-move-2026-12-30-r1-83 x4: refused, name-collision
+cs-move-2026-12-30-r1-83 x5: accepted
+cs-move-2026-12-30-r1-83 x6: refused, name-collision
+cs-move-2026-12-30-r1-83 x7: refused, inaccessible
+cs-move-2026-12-30-r1-83 x8: refused, name-collision
+cs-move-2026-12-30-r1-83 x9: accepted
+cs-move-2026-12-30-r1-84 x1: refused, name-collision
+cs-move-2026-12-30-r1-84 x2: refused, name-collision
+cs-move-2026-12-30-r1-84 x3: refused, name-collision
+cs-move-2026-12-30-r1-84 x4: refused, name-collision
+cs-move-2026-12-30-r1-84 x5: accepted
+cs-move-2026-12-30-r1-84 x6: refused, name-collision
+cs-move-2026-12-30-r1-84 x7: accepted
+cs-move-2026-12-30-r1-84 x8: accepted
+cs-move-2026-12-30-r1-84 x9: refused, name-collision
+cs-move-2026-12-30-r1-85 x1: accepted
+cs-move-2026-12-30-r1-85 x2: refused, name-collision
+cs-move-2026-12-30-r1-85 x3: refused, name-collision
+cs-move-2026-12-30-r1-85 x4: accepted
+cs-move-2026-12-30-r1-85 x5: refused, name-collision
+cs-move-2026-12-30-r1-85 x6: refused, name-collision
+cs-move-2026-12-30-r1-85 x7: accepted
+cs-move-2026-12-30-r1-85 x8: accepted
+cs-move-2026-12-30-r1-85 x9: refused, name-collision
+cs-move-2026-12-30-r1-86 x10: accepted
+cs-move-2026-12-30-r1-86 x11: accepted
+cs-move-2026-12-30-r1-86 x1: refused, name-collision
+cs-move-2026-12-30-r1-86 x2: accepted
+cs-move-2026-12-30-r1-86 x3: accepted
+cs-move-2026-12-30-r1-86 x4: accepted
+cs-move-2026-12-30-r1-86 x5: accepted
+cs-move-2026-12-30-r1-86 x6: accepted
+cs-move-2026-12-30-r1-86 x7: accepted
+cs-move-2026-12-30-r1-86 x8: accepted
+cs-move-2026-12-30-r1-86 x9: accepted
+cs-move-2026-12-30-r1-87 x1: accepted
+cs-move-2026-12-30-r1-87 x2: refused, name-collision
+cs-move-2026-12-30-r1-87 x3: refused, conflicting-declaration
+cs-move-2026-12-30-r1-87 x4: accepted
+cs-move-2026-12-30-r1-87 x5: accepted
+cs-move-2026-12-30-r1-87 x6: accepted
+cs-move-2026-12-30-r1-87 x7: refused, name-collision
+cs-move-2026-12-30-r1-88 x10: accepted
+cs-move-2026-12-30-r1-88 x11: refused, name-collision
+cs-move-2026-12-30-r1-88 x1: refused, name-collision
+cs-move-2026-12-30-r1-88 x2: accepted
+cs-move-2026-12-30-r1-88 x3: accepted
+cs-move-2026-12-30-r1-88 x4: refused, name-collision
+cs-move-2026-12-30-r1-88 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-88 x6: refused, name-collision
+cs-move-2026-12-30-r1-88 x7: accepted
+cs-move-2026-12-30-r1-88 x8: accepted
+cs-move-2026-12-30-r1-88 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-89 x10: refused, name-collision
+cs-move-2026-12-30-r1-89 x1: refused, inaccessible
+cs-move-2026-12-30-r1-89 x2: refused, name-collision
+cs-move-2026-12-30-r1-89 x3: refused, name-collision
+cs-move-2026-12-30-r1-89 x4: accepted
+cs-move-2026-12-30-r1-89 x5: refused, name-collision
+cs-move-2026-12-30-r1-89 x6: accepted
+cs-move-2026-12-30-r1-89 x7: refused, name-collision
+cs-move-2026-12-30-r1-89 x8: refused, conflicting-declaration
+cs-move-2026-12-30-r1-89 x9: refused, inaccessible
+cs-move-2026-12-30-r1-9 x1: accepted
+cs-move-2026-12-30-r1-9 x2: accepted
+cs-move-2026-12-30-r1-9 x3: refused, name-collision
+cs-move-2026-12-30-r1-9 x4: accepted
+cs-move-2026-12-30-r1-9 x5: refused, binding-would-change
+cs-move-2026-12-30-r1-9 x6: accepted
+cs-move-2026-12-30-r1-9 x7: accepted
+cs-move-2026-12-30-r1-9 x8: accepted
+cs-move-2026-12-30-r1-9 x9: accepted
+cs-move-2026-12-30-r1-90 x1: accepted
+cs-move-2026-12-30-r1-90 x2: accepted
+cs-move-2026-12-30-r1-90 x3: accepted
+cs-move-2026-12-30-r1-90 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-90 x5: accepted
+cs-move-2026-12-30-r1-90 x6: accepted
+cs-move-2026-12-30-r1-90 x7: accepted
+cs-move-2026-12-30-r1-90 x8: accepted
+cs-move-2026-12-30-r1-90 x9: accepted
+cs-move-2026-12-30-r1-91 x10: accepted
+cs-move-2026-12-30-r1-91 x1: refused, name-collision
+cs-move-2026-12-30-r1-91 x2: accepted
+cs-move-2026-12-30-r1-91 x3: refused, name-collision
+cs-move-2026-12-30-r1-91 x4: accepted
+cs-move-2026-12-30-r1-91 x5: accepted
+cs-move-2026-12-30-r1-91 x6: refused, name-collision
+cs-move-2026-12-30-r1-91 x7: accepted
+cs-move-2026-12-30-r1-91 x8: accepted
+cs-move-2026-12-30-r1-91 x9: accepted
+cs-move-2026-12-30-r1-92 x1: accepted
+cs-move-2026-12-30-r1-92 x2: accepted
+cs-move-2026-12-30-r1-92 x3: accepted
+cs-move-2026-12-30-r1-92 x4: accepted
+cs-move-2026-12-30-r1-92 x5: accepted
+cs-move-2026-12-30-r1-92 x6: accepted
+cs-move-2026-12-30-r1-92 x7: refused, inaccessible
+cs-move-2026-12-30-r1-92 x8: accepted
+cs-move-2026-12-30-r1-93 x10: accepted
+cs-move-2026-12-30-r1-93 x1: accepted
+cs-move-2026-12-30-r1-93 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-93 x3: accepted
+cs-move-2026-12-30-r1-93 x4: accepted
+cs-move-2026-12-30-r1-93 x5: accepted
+cs-move-2026-12-30-r1-93 x6: accepted
+cs-move-2026-12-30-r1-93 x7: accepted
+cs-move-2026-12-30-r1-93 x8: refused, inaccessible
+cs-move-2026-12-30-r1-93 x9: accepted
+cs-move-2026-12-30-r1-94 x10: accepted
+cs-move-2026-12-30-r1-94 x11: refused, name-collision
+cs-move-2026-12-30-r1-94 x12: accepted
+cs-move-2026-12-30-r1-94 x13: accepted
+cs-move-2026-12-30-r1-94 x1: accepted
+cs-move-2026-12-30-r1-94 x2: refused, name-collision
+cs-move-2026-12-30-r1-94 x3: refused, name-collision
+cs-move-2026-12-30-r1-94 x4: refused, name-collision
+cs-move-2026-12-30-r1-94 x5: accepted
+cs-move-2026-12-30-r1-94 x6: refused, name-collision
+cs-move-2026-12-30-r1-94 x7: refused, name-collision
+cs-move-2026-12-30-r1-94 x8: refused, name-collision
+cs-move-2026-12-30-r1-94 x9: accepted
+cs-move-2026-12-30-r1-95 x1: accepted
+cs-move-2026-12-30-r1-95 x2: accepted
+cs-move-2026-12-30-r1-95 x3: accepted
+cs-move-2026-12-30-r1-95 x4: accepted
+cs-move-2026-12-30-r1-96 x1: accepted
+cs-move-2026-12-30-r1-96 x2: accepted
+cs-move-2026-12-30-r1-96 x3: accepted
+cs-move-2026-12-30-r1-96 x4: refused, conflicting-declaration
+cs-move-2026-12-30-r1-96 x5: accepted
+cs-move-2026-12-30-r1-96 x6: refused, conflicting-declaration
+cs-move-2026-12-30-r1-96 x7: accepted
+cs-move-2026-12-30-r1-96 x8: accepted
+cs-move-2026-12-30-r1-96 x9: refused, name-collision
+cs-move-2026-12-30-r1-97 x1: accepted
+cs-move-2026-12-30-r1-97 x2: accepted
+cs-move-2026-12-30-r1-97 x3: accepted
+cs-move-2026-12-30-r1-97 x4: refused, inaccessible
+cs-move-2026-12-30-r1-97 x5: refused, name-collision
+cs-move-2026-12-30-r1-97 x6: accepted
+cs-move-2026-12-30-r1-97 x7: accepted
+cs-move-2026-12-30-r1-97 x8: accepted
+cs-move-2026-12-30-r1-97 x9: refused, conflicting-declaration
+cs-move-2026-12-30-r1-98 x10: refused, name-collision
+cs-move-2026-12-30-r1-98 x11: refused, name-collision
+cs-move-2026-12-30-r1-98 x1: refused, name-collision
+cs-move-2026-12-30-r1-98 x2: refused, name-collision
+cs-move-2026-12-30-r1-98 x3: refused, name-collision
+cs-move-2026-12-30-r1-98 x4: refused, name-collision
+cs-move-2026-12-30-r1-98 x5: refused, conflicting-declaration
+cs-move-2026-12-30-r1-98 x6: accepted
+cs-move-2026-12-30-r1-98 x7: refused, conflicting-declaration
+cs-move-2026-12-30-r1-98 x8: refused, binding-would-change
+cs-move-2026-12-30-r1-98 x9: refused, name-collision
+cs-move-2026-12-30-r1-99 x1: accepted
+cs-move-2026-12-30-r1-99 x2: refused, conflicting-declaration
+cs-move-2026-12-30-r1-99 x3: accepted
+cs-move-2026-12-30-r1-99 x4: refused, inaccessible
+cs-move-2026-12-30-r1-99 x5: refused, inaccessible
+cs-move-2026-12-30-r1-99 x6: accepted
+cs-move-2026-12-30-r1-99 x7: accepted
+cs-move-2026-12-30-r1-99 x8: accepted
+cs-move-2026-12-30-z1-attr-string-min a: refused, string-names-symbol
+cs-move-2026-12-30-z1-fixed-capture-min a: refused, binding-would-change
+cs-move-2026-12-30-z1-fixed-min a: refused, binding-would-change
 e01_multiline_strings 1: accepted
 e01_multiline_strings 2: accepted
 e01_multiline_strings 3: accepted
@@ -154,12 +2656,12 @@ h06_caller_arg 8: refused, caller-info
 h07_skiplocals 1: refused, invalid-target
 h07_skiplocals 2: refused, invalid-target
 h07_skiplocals 3: refused, invalid-target
-h08_string_names 1: refused, implicit-reference
+h08_string_names 1: refused, string-names-symbol
 h08_string_names 2: refused, string-names-symbol
 h08_string_names 3: refused, string-names-symbol
 h08_string_names 4: refused, string-names-symbol
-h08_string_names 5: accepted
-h08_string_names 6: refused, would-introduce-errors
+h08_string_names 5: refused, string-names-symbol
+h08_string_names 6: refused, string-names-symbol
 h10_lambda_target 1: refused, method-identity-observable
 h10_lambda_target 2: refused, method-identity-observable
 h10_lambda_target 3: accepted
@@ -632,14 +3134,14 @@ k12_attr_callerinfo 1_2: accepted
 k12_attr_callerinfo 2: refused, caller-info
 k12_attr_callerinfo 3: refused, caller-info
 k12_attr_callerinfo 4: refused, caller-info
-m01_toplevel 1: accepted
+m01_toplevel 1: refused, string-names-symbol
 m01_toplevel 2: accepted
 m01_toplevel 3: accepted
 m01_toplevel 4: accepted
-m02_global_usings 1: accepted
-m02_global_usings 2: accepted
-m02_global_usings 3: refused, would-introduce-errors
-m02_global_usings 4: accepted
+m02_global_usings 1: refused, string-names-symbol
+m02_global_usings 2: refused, string-names-symbol
+m02_global_usings 3: refused, string-names-symbol
+m02_global_usings 4: refused, string-names-symbol
 m03_file_local 1: accepted
 m03_file_local 2: refused, would-introduce-errors
 m03_file_local 3: refused, binding-would-change
@@ -683,7 +3185,7 @@ move-2026-12-22b-alias-same-name-target d: refused, binding-would-change
 move-2026-12-22b-alias-same-name-target e: refused, binding-would-change
 move-2026-12-22b-alias-same-name-target f: refused, binding-would-change
 move-2026-12-22b-body-qualify-all a: refused, unsupported-construct
-move-2026-12-22b-body-qualify-all b: refused, would-introduce-errors
+move-2026-12-22b-body-qualify-all b: refused, string-names-symbol
 move-2026-12-22b-body-qualify-all c: refused, would-introduce-errors
 move-2026-12-22b-caller-expr-implicit a: refused, caller-info
 move-2026-12-22b-caller-expr-implicit b: refused, caller-info
@@ -2356,20 +4858,20 @@ move-2026-12-22b-toplevel-implicit-program c: refused, invalid-target
 move-2026-12-22b-toplevel-target a: refused, binding-would-change
 move-2026-12-22b-toplevel-target b: accepted
 move-2026-12-22b-toplevel-target c: accepted
-move-2026-12-22b-toplevel-target d: accepted
+move-2026-12-22b-toplevel-target d: refused, string-names-symbol
 move-2026-12-22b-trivia-comments a: accepted
 move-2026-12-22b-trivia-comments b: accepted
 move-2026-12-22b-trivia-comments c: accepted
 move-2026-12-22b-trivia-comments d: accepted
 move-2026-12-22b-trivia-comments e: accepted
-move-2026-12-22b-trivia-directives a: refused, preprocessor-region
-move-2026-12-22b-trivia-directives b: refused, preprocessor-region
-move-2026-12-22b-trivia-directives c: refused, preprocessor-region
+move-2026-12-22b-trivia-directives a: refused, string-names-symbol
+move-2026-12-22b-trivia-directives b: refused, string-names-symbol
+move-2026-12-22b-trivia-directives c: refused, string-names-symbol
 move-2026-12-22b-trivia-directives d: refused, preprocessor-region
 move-2026-12-22b-trivia-directives e: refused, preprocessor-region
-move-2026-12-22b-trivia-directives f: refused, preprocessor-region
-move-2026-12-22b-trivia-directives g: refused, preprocessor-region
-move-2026-12-22b-trivia-line-target a: accepted
+move-2026-12-22b-trivia-directives f: refused, string-names-symbol
+move-2026-12-22b-trivia-directives g: refused, string-names-symbol
+move-2026-12-22b-trivia-line-target a: refused, string-names-symbol
 move-2026-12-22b-trivia-line-target b: refused, caller-info
 move-2026-12-22b-trivia-line-target c: accepted
 move-2026-12-22b-trivia-line-target d: accepted
@@ -2415,7 +4917,7 @@ n01_target_name_hidden 7: accepted
 n02_body_names 10: refused, binding-would-change
 n02_body_names 11: refused, would-introduce-errors
 n02_body_names 1: refused, would-introduce-errors
-n02_body_names 2: refused, binding-would-change
+n02_body_names 2: refused, string-names-symbol
 n02_body_names 3: refused, would-introduce-errors
 n02_body_names 4: refused, would-introduce-errors
 n02_body_names 5: refused, unsupported-construct
@@ -2423,7 +4925,7 @@ n02_body_names 6: refused, binding-would-change
 n02_body_names 7: accepted
 n02_body_names 8: refused, would-introduce-errors
 n02_body_names 9: refused, binding-would-change
-n03_callers 1: refused, binding-would-change
+n03_callers 1: refused, string-names-symbol
 n03_callers 2: accepted
 n03_callers 3: accepted
 n03_callers 4: accepted
@@ -2462,7 +4964,7 @@ n06_weird_targets 1_6: refused, invalid-target
 n06_weird_targets 1_7: accepted
 n06_weird_targets 1_8: refused, invalid-target
 n06_weird_targets 1_9: refused, invalid-target
-n06_weird_targets 2: accepted
+n06_weird_targets 2: refused, string-names-symbol
 p05b_create_target 1: accepted
 p05b_create_target 1_10: accepted
 p05b_create_target 1_11: refused, invalid-target
@@ -2478,8 +4980,8 @@ p05b_create_target 1_6: refused, target-file-exists
 p05b_create_target 1_7: refused, invalid-target
 p05b_create_target 1_8: refused, conflicting-declaration
 p05b_create_target 1_9: refused, invalid-target
-p05b_create_target 2: accepted
-p05b_create_target 2_2: refused, would-introduce-errors
+p05b_create_target 2: refused, string-names-symbol
+p05b_create_target 2_2: refused, string-names-symbol
 p05b_create_target 3: refused, would-introduce-errors
 p05b_create_target 4: refused, would-introduce-errors
 p05b_create_target 5: accepted
@@ -2510,7 +5012,7 @@ x01_extension_blocks 5: accepted
 x01_extension_blocks 6: accepted
 x01_extension_blocks 7: accepted
 x01_extension_blocks 8: accepted
-x01_extension_blocks 9: refused, conflicting-declaration
+x01_extension_blocks 9: refused, string-names-symbol
 x02_misc_csharp14 1: accepted
 x02_misc_csharp14 2: refused, inaccessible
 x02_misc_csharp14 3: accepted

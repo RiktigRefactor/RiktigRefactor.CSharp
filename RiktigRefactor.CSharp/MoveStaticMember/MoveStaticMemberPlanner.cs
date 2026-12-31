@@ -227,7 +227,8 @@ public class MoveStaticMemberPlanner
         if (refusal is null && this._checkPreconditions)
         {
             // Run-time binding finds only accessible members, so it would start to find the widened ones.
-            refusal = await DynamicAccess.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false);
+            refusal = await DynamicAccess.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false)
+                ?? await NamesWithoutMeaning.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false);
         }
 
         return refusal;
@@ -412,7 +413,10 @@ public class MoveStaticMemberPlanner
     async Task<RefusalReason?> FindLookupByNameAsync()
         => await DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false)
             ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
-            ?? await ReflectionLookups.FindMemberAsync(this._solution, this._member, this._target, this._cancellationToken).ConfigureAwait(false);
+            ?? await ReflectionLookups.FindMemberAsync(this._solution, this._member, this._target, this._cancellationToken).ConfigureAwait(false)
+            ?? ReflectionLookups.Refuse(await NamesAsTexts.FindAsync(this._solution, [this._member.Name], null, this._cancellationToken).ConfigureAwait(false))
+            ?? ReflectionLookups.Refuse([.. NamesMadeFromOtherNames.Find(this._member, this._member.Name, this._member.Name)])
+            ?? await NamesWithoutMeaning.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false);
 
     /// <summary>
     /// When a type's static state is initialized is observable, so the member's own initializer must be a constant,

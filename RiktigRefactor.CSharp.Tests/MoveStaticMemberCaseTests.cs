@@ -1005,6 +1005,67 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The name is one of the two results of `?:`, so the argument is not a constant.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameInReflectionIsOneResult()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-reflection-is-one-result")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler's API tells nothing about a member in the size of a `fixed` buffer, so `Limits.Size` would stay, and mean the inherited constant.
+    [Fact]
+    [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
+    public Task NameInSizeOfFixedBuffer()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-size-of-fixed-buffer")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The standard library looks for the property that the attribute names in `Texts`, and no list here has the attribute.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.DataAnnotations.DisplayAttribute.ResourceType")]
+    public Task NameInAttributeOfStandardLibrary()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-attribute-of-standard-library")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `nameof` gives the name to a variable, and reflection gets it from there.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameKeptByNameof()
+        => MoveStaticMemberCase.InDirectory("refuse/name-kept-by-nameof")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An `EventSource` finds its keywords as the constants of its nested class `Keywords`.
+    [Fact]
+    [Spec(".NET API System.Diagnostics.Tracing.EventSource")]
+    public Task KeywordOfEventSource()
+        => MoveStaticMemberCase.InDirectory("refuse/keyword-of-event-source")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Made visible to `Inner`, the constant would be what `Size` means in the size of the buffer, about which the compiler's API tells nothing.
+    [Fact]
+    [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
+    public Task WidenedNameInSizeOfFixedBuffer()
+        => MoveStaticMemberCase.InDirectory("refuse/widened-name-in-size-of-fixed-buffer")
+            .MoveTo("Target")
+            .Widening()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // With `BindingFlags.IgnoreCase`, reflection finds the member by its name in another case.
     [Fact]
     [Spec("C# spec §23.1 General (attributes and reflection)")]

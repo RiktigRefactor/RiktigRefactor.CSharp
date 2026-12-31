@@ -1,4 +1,4 @@
-# Ideas for attacks on Move Static Member
+﻿# Ideas for attacks on Move Static Member
 
 Fixed last, so try variants:
 
@@ -18,5 +18,8 @@ Tried least so far:
 - Attributes and context of the source type that the member loses: `[SkipLocalsInit]`, `[Obsolete]`, `unsafe`, nullable context, `checked` context.
 - `[ThreadStatic]`, `volatile`, `const` against `static readonly`, constants in other assemblies.
 - Operators, extension blocks, partial members, static abstract members, records, interfaces and structs as source or target.
-- `--create-target`, `--widen-accessibility` and `--commit`, the last with submodules, worktrees, sparse checkouts, `assume-unchanged` files, line-ending filters, or build files with unusual names.
+- `--create-target`, `--widen-accessibility` and `--commit`, the last with files that a task or target of the build reads, and line endings that a filter changes.
+- Places where the compiler's API tells nothing about a name, beyond the size of a `fixed` buffer: go through every place that takes a constant expression, with the member's name and with a name that the move brings into scope.
+- The member's name in a string, or made by a library from another name, by every way that is not a literal argument of reflection (see the ideas for Rename).
+- NativeAOT and trimming, F# and Visual Basic projects, ASP.NET and WPF, interceptors, analyzers as errors, several target frameworks, Windows, MCP and `request`, and races between threads.
 - Mixing several of these.

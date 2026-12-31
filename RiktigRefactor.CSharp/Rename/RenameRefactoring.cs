@@ -123,7 +123,8 @@ public static class RenameRefactoring
 
         var renamedSymbols = await FindRenamedSymbolsAsync(solution, target, unescapedNewName, cancellationToken).ConfigureAwait(false);
         var bindingChange = await BindingVerifier.FindFirstBindingChangeAsync(solution, newSolution, renamedSymbols, cancellationToken).ConfigureAwait(false)
-            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false);
+            ?? await FindUnnamedChangeAsync(solution, newSolution, cancellationToken).ConfigureAwait(false)
+            ?? await AttributePropertiesSetByName.FindHiddenAsync(newSolution, unescapedNewName, cancellationToken).ConfigureAwait(false);
         if (bindingChange is not null)
         {
             return RefactoringResult.Refuse((implicitUse ?? bindingChange) with { Suggestion = "Choose a different name." });
@@ -213,6 +214,7 @@ public static class RenameRefactoring
             ?? RenamePreconditions.FindAccessorNamed(target, newName)
             ?? ResourceNames.FindNamedAfter(solution, target)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await NamesWithoutMeaning.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
             ?? await FindPreprocessorConflictAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindImplicitUseInDisabledCodeAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindUseThatComparingCodeMissesAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
@@ -223,6 +225,13 @@ public static class RenameRefactoring
     {
         var bound = (await DynamicAccess.FindAllAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)).Select(use => use with { AllowedBy = AllowDynamicBinding }).ToList();
         var canBeReflected = target is (INamespaceOrTypeSymbol and not ITypeParameterSymbol) or IFieldSymbol or IPropertySymbol or IEventSymbol or IMethodSymbol { MethodKind: not MethodKind.LocalFunction };
+        if (target is IParameterSymbol { ContainingSymbol: not IMethodSymbol { MethodKind: MethodKind.LocalFunction or MethodKind.AnonymousFunction } })
+        {
+            var ofParameter = await ReflectionLookups.FindAllOfParameterAsync(solution, oldName, cancellationToken).ConfigureAwait(false);
+            var ofNewParameter = await ReflectionLookups.FindAllOfParameterAsync(solution, newName, cancellationToken).ConfigureAwait(false);
+            return [.. bound, .. ofParameter.Concat(ofNewParameter).Select(lookup => lookup with { AllowedBy = AllowReflection })];
+        }
+
         if (!canBeReflected)
         {
             return bound;
@@ -234,9 +243,10 @@ public static class RenameRefactoring
         var ofMember = target is INamespaceSymbol or INamedTypeSymbol { ContainingType: null }
             ? []
             : await FullNamesInTexts.FindMemberAsync(solution, [.. (await FindRenamedSymbolsAsync(solution, target, newName, cancellationToken).ConfigureAwait(false)).Keys.Select(symbol => symbol.ContainingType).OfType<INamedTypeSymbol>()], [oldName, newName], target, cancellationToken).ConfigureAwait(false);
+        var ofNameAlone = await NamesAsTexts.FindAsync(solution, [oldName, newName], target, cancellationToken).ConfigureAwait(false);
         var lookups = ofOldName.Concat(ofNewName).ToList();
-        var texts = ofFullName.Concat(ofMember).DistinctBy(text => text.Location).Where(text => !lookups.Any(lookup => lookup.Location!.Contains(text.Location!)));
-        return [.. bound, .. lookups.Concat(texts).Select(lookup => lookup with { AllowedBy = AllowReflection })];
+        var texts = ofFullName.Concat(ofMember).Concat(ofNameAlone).DistinctBy(text => text.Location).Where(text => !lookups.Any(lookup => lookup.Location!.Contains(text.Location!)));
+        return [.. bound, .. lookups.Concat(texts).Concat(NamesMadeFromOtherNames.Find(target, oldName, newName)).Select(lookup => lookup with { AllowedBy = AllowReflection })];
     }
 
     /// <summary>

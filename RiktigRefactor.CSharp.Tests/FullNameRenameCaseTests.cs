@@ -263,7 +263,7 @@ public class FullNameRenameCaseTests
             .RenameTo("Purchase")
             .RunAsync();
 
-    // The name of the member is a string, but no string has the full name of its type.
+    // The name of the member is in a longer string, and no string has the full name of its type.
     [Fact]
     [Spec(".NET API System.Type.GetType")]
     public Task MemberWithoutItsType()

@@ -11,6 +11,7 @@ public static class MemberLookups
         => await DynamicAccess.FindAsync(solution, [member.Name], cancellationToken).ConfigureAwait(false)
             ?? await UnsafeAccessors.FindAsync(solution, member.Name, member.Name, cancellationToken).ConfigureAwait(false)
             ?? (member is IMethodSymbol { MethodKind: MethodKind.LocalFunction } ? null : await ReflectionLookups.FindMemberAsync(solution, member, null, cancellationToken).ConfigureAwait(false))
+            ?? await NamesWithoutMeaning.FindAsync(solution, [member.Name], cancellationToken).ConfigureAwait(false)
             ?? await FindInOtherConfigurationsAsync(solution, member.Name, cancellationToken).ConfigureAwait(false);
 
     static async Task<RefusalReason?> FindInOtherConfigurationsAsync(Solution solution, string name, CancellationToken cancellationToken)
