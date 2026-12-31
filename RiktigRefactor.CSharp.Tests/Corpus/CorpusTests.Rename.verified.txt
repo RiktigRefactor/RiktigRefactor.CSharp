@@ -136,7 +136,7 @@ c14-cae_partial b: refused, string-names-symbol
 c14-cae_primary a: refused, string-names-symbol
 c14-cae_primary b: refused, string-names-symbol
 c14-ish_extblock a: refused, would-introduce-errors
-c14-nameof_other_symbol a: refused, binding-would-change
+c14-nameof_other_symbol a: refused, dynamic-access-possible
 c14-nameof_other_symbol b: refused, string-names-symbol
 c15-sc_alias a: accepted
 c15-sc_alias b: refused, would-introduce-errors
@@ -216,7 +216,7 @@ c2-anon_inferred2 a: accepted
 c2-anon_inferred2 b: accepted
 c2-anon_inferred2 c: accepted
 c2-attr_strings a: accepted
-c2-attr_strings b: refused, would-introduce-errors
+c2-attr_strings b: refused, dynamic-access-possible
 c2-attr_strings c: accepted
 c2-cs1956 a: accepted
 c2-cs1956 b: accepted
@@ -228,8 +228,8 @@ c2-generic_static_qual a: accepted
 c2-generic_static_qual b: accepted
 c2-pp_active a: refused, preprocessor-region
 c2-pp_conditional_attr a: accepted
-c2-pp_conditional_attr b: accepted
-c2-pp_conditional_attr c: refused, string-names-symbol
+c2-pp_conditional_attr b: refused, dynamic-access-possible
+c2-pp_conditional_attr c: refused, dynamic-access-possible
 c2-pp_inactive_new a: refused, conflicting-declaration
 c2-pp_inactive_new_otherfile a: accepted
 c2-pp_inactive_old a: accepted
@@ -390,6 +390,496 @@ c8-h2_spread_count c: accepted
 c8-h2_using a: refused, binding-would-change
 c8-h2_using b: refused, binding-would-change
 c8-h2_using c: refused, binding-would-change
+cs-rename-2026-12-30-astr-activator-named a: accepted
+cs-rename-2026-12-30-astr-coalesce a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-compare a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-concat-nonconst a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-config a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-converter-convention a: accepted
+cs-rename-2026-12-30-astr-customvalidation a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-default-param a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-defaultmember a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-defaultmember-new a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-defaultprop a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-defaultvalue-type a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-display a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-errres a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-escape a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-eventinfo a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-extmethod a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-genericmethod a: accepted
+cs-rename-2026-12-30-astr-genericmethod b: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-inpc a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-knowntype a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-linq-methodgroup a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-local a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-param-named a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-readonly a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-switch a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-ternary a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-u8 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-xchanged a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-xchanged b: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-xmlchoice a: refused, dynamic-access-possible
+cs-rename-2026-12-30-astr-xmlschema a: refused, dynamic-access-possible
+cs-rename-2026-12-30-attr-default a: refused, dynamic-access-possible
+cs-rename-2026-12-30-attr-hidden-named a: refused, binding-would-change
+cs-rename-2026-12-30-attr-hidden-named-field a: accepted
+cs-rename-2026-12-30-attr-hidden-named-prot a: refused, binding-would-change
+cs-rename-2026-12-30-attr-typeconv a: refused, dynamic-access-possible
+cs-rename-2026-12-30-attr-typeconv-asm a: refused, dynamic-access-possible
+cs-rename-2026-12-30-attr-typeconv-asm b: refused, dynamic-access-possible
+cs-rename-2026-12-30-attr2-base-renamed a: refused, binding-would-change
+cs-rename-2026-12-30-attr2-enum-arg a: accepted
+cs-rename-2026-12-30-attr2-enum-arg b: accepted
+cs-rename-2026-12-30-attr2-field-prop a: accepted
+cs-rename-2026-12-30-attr2-generic a: refused, binding-would-change
+cs-rename-2026-12-30-attr2-lib-base a: accepted
+cs-rename-2026-12-30-attr2-method a: accepted
+cs-rename-2026-12-30-attr2-name-suffix a: accepted
+cs-rename-2026-12-30-attr2-name-suffix b: accepted
+cs-rename-2026-12-30-attr2-override-get a: refused, conflicting-declaration
+cs-rename-2026-12-30-attr2-private-nested a: accepted
+cs-rename-2026-12-30-attr2-static-prop a: refused, binding-would-change
+cs-rename-2026-12-30-attr2-type-differs a: refused, binding-would-change
+cs-rename-2026-12-30-attr2-typearg b: accepted
+cs-rename-2026-12-30-attr2-usage a: accepted
+cs-rename-2026-12-30-attr2-usage b: accepted
+cs-rename-2026-12-30-conv-add a: refused, binding-would-change
+cs-rename-2026-12-30-conv-add b: accepted
+cs-rename-2026-12-30-conv-await a: refused, binding-would-change
+cs-rename-2026-12-30-conv-await b: accepted
+cs-rename-2026-12-30-conv-await c: accepted
+cs-rename-2026-12-30-conv-base-lib a: refused, binding-would-change
+cs-rename-2026-12-30-conv-base-lib b: refused, binding-would-change
+cs-rename-2026-12-30-conv-base-lib c: accepted
+cs-rename-2026-12-30-conv-base-lib d: accepted
+cs-rename-2026-12-30-conv-builder a: refused, would-introduce-errors
+cs-rename-2026-12-30-conv-builder b: accepted
+cs-rename-2026-12-30-conv-callerexpr a: refused, string-names-symbol
+cs-rename-2026-12-30-conv-callerexpr b: refused, string-names-symbol
+cs-rename-2026-12-30-conv-callerexpr-args a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callerexpr-args b: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callerexpr-coll a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callerexpr-ctor a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callerexpr-ext a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callerexpr-primary a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callername a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callername-arg a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callername-arg b: refused, name-may-be-data
+cs-rename-2026-12-30-conv-callername-attr a: refused, name-may-be-data
+cs-rename-2026-12-30-conv-conditional a: accepted
+cs-rename-2026-12-30-conv-debugassert a: accepted
+cs-rename-2026-12-30-conv-deconstruct a: refused, binding-would-change
+cs-rename-2026-12-30-conv-deconstruct b: refused, binding-would-change
+cs-rename-2026-12-30-conv-dispose a: accepted
+cs-rename-2026-12-30-conv-dispose b: refused, binding-would-change
+cs-rename-2026-12-30-conv-dispose c: refused, binding-would-change
+cs-rename-2026-12-30-conv-dispose-class c: accepted
+cs-rename-2026-12-30-conv-exc-lib a: accepted
+cs-rename-2026-12-30-conv-exc-lib b: accepted
+cs-rename-2026-12-30-conv-exc-lib c: accepted
+cs-rename-2026-12-30-conv-ext-lib a: refused, binding-would-change
+cs-rename-2026-12-30-conv-ext-lib b: refused, binding-would-change
+cs-rename-2026-12-30-conv-ext-lib c: accepted
+cs-rename-2026-12-30-conv-ext-ns a: refused, binding-would-change
+cs-rename-2026-12-30-conv-foreach a: refused, binding-would-change
+cs-rename-2026-12-30-conv-foreach b: accepted
+cs-rename-2026-12-30-conv-handler a: refused, binding-would-change
+cs-rename-2026-12-30-conv-handler b: refused, would-introduce-errors
+cs-rename-2026-12-30-conv-handler c: refused, binding-would-change
+cs-rename-2026-12-30-conv-hidden-static a: accepted
+cs-rename-2026-12-30-conv-hide-derived a: refused, binding-would-change
+cs-rename-2026-12-30-conv-hide-derived b: accepted
+cs-rename-2026-12-30-conv-indexrange a: accepted
+cs-rename-2026-12-30-conv-indexrange b: accepted
+cs-rename-2026-12-30-conv-indexrange c: refused, binding-would-change
+cs-rename-2026-12-30-conv-namedargs-order a: accepted
+cs-rename-2026-12-30-conv-namedargs-order b: refused, binding-would-change
+cs-rename-2026-12-30-conv-pin a: refused, binding-would-change
+cs-rename-2026-12-30-conv-primary-base a: refused, binding-would-change
+cs-rename-2026-12-30-conv-primary-capture a: refused, binding-would-change
+cs-rename-2026-12-30-conv-primary-capture b: refused, binding-would-change
+cs-rename-2026-12-30-conv-query a: refused, binding-would-change
+cs-rename-2026-12-30-conv-query b: refused, binding-would-change
+cs-rename-2026-12-30-conv-query c: accepted
+cs-rename-2026-12-30-conv-record-body a: refused, binding-would-change
+cs-rename-2026-12-30-conv-record-body b: refused, binding-would-change
+cs-rename-2026-12-30-conv-record-field a: refused, binding-would-change
+cs-rename-2026-12-30-conv-record-field b: refused, binding-would-change
+cs-rename-2026-12-30-conv-record-inherit a: refused, binding-would-change
+cs-rename-2026-12-30-conv-record-inherit b: accepted
+cs-rename-2026-12-30-conv-tuple-ext a: refused, would-introduce-errors
+cs-rename-2026-12-30-conv-tuple-names a: refused, would-introduce-errors
+cs-rename-2026-12-30-conv-tuple-names b: refused, would-introduce-errors
+cs-rename-2026-12-30-conv-tuple-names c: refused, would-introduce-errors
+cs-rename-2026-12-30-dyn-anon a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-anon b: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-anon-cond a: accepted
+cs-rename-2026-12-30-dyn-anon-nested a: accepted
+cs-rename-2026-12-30-dyn-anon-other-type a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-anon-other-type2 a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-anon-paren a: accepted
+cs-rename-2026-12-30-dyn-anon-paren b: refused, would-introduce-errors
+cs-rename-2026-12-30-dyn-anon-prop a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-anon-type-member a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-arg-derived-hides a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-arg-derived-private a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-arg-overload a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-await a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-await-base a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-await2 a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-await2 b: refused, binding-would-change
+cs-rename-2026-12-30-dyn-await2 c: refused, binding-would-change
+cs-rename-2026-12-30-dyn-await2 e: refused, not-renameable
+cs-rename-2026-12-30-dyn-binder-names a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-deconstruct a: accepted
+cs-rename-2026-12-30-dyn-derived-static a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-event a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-expando a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-field-vs-method a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-foreach a: refused, binding-would-change
+cs-rename-2026-12-30-dyn-indexer-const a: accepted
+cs-rename-2026-12-30-dyn-indexer-nameof a: refused, string-names-symbol
+cs-rename-2026-12-30-dyn-indexername a: accepted
+cs-rename-2026-12-30-dyn-inplace-op a: accepted
+cs-rename-2026-12-30-dyn-inplace-op b: accepted
+cs-rename-2026-12-30-dyn-list a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-local-in-lambda a: accepted
+cs-rename-2026-12-30-dyn-named-base-ctor a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-ctor a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-ctor-overload a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-delegate a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-delegate2 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-indexer a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-method a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-method-overload a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-method2 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-swap a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-named-virtual a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-nested-type a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-objinit a: accepted
+cs-rename-2026-12-30-dyn-op a: refused, not-renameable
+cs-rename-2026-12-30-dyn-op b: refused, not-renameable
+cs-rename-2026-12-30-dyn-op-derived a: refused, not-renameable
+cs-rename-2026-12-30-dyn-optional-overload a: refused, dynamic-access-possible
+cs-rename-2026-12-30-dyn-query-into a: accepted
+cs-rename-2026-12-30-dyn-query-range a: accepted
+cs-rename-2026-12-30-dyn-query-range b: accepted
+cs-rename-2026-12-30-dyn-tuple a: refused, not-renameable
+cs-rename-2026-12-30-dyn-typearg a: accepted
+cs-rename-2026-12-30-gentext-derived-member a: refused, binding-would-change
+cs-rename-2026-12-30-gentext-tostring-override-elsewhere b: accepted
+cs-rename-2026-12-30-gentext-union a: refused, binding-would-change
+cs-rename-2026-12-30-gentext-uses a: accepted
+cs-rename-2026-12-30-gentext-uses b: accepted
+cs-rename-2026-12-30-kw-adjacent a: accepted
+cs-rename-2026-12-30-kw-adjacent b: accepted
+cs-rename-2026-12-30-kw-adjacent c: accepted
+cs-rename-2026-12-30-kw-calls a: accepted
+cs-rename-2026-12-30-kw-calls b: accepted
+cs-rename-2026-12-30-kw-calls c: accepted
+cs-rename-2026-12-30-kw-calls d: accepted
+cs-rename-2026-12-30-kw-calls e: accepted
+cs-rename-2026-12-30-kw-doc a: accepted
+cs-rename-2026-12-30-kw-doc b: accepted
+cs-rename-2026-12-30-kw-global a: accepted
+cs-rename-2026-12-30-kw-global b: accepted
+cs-rename-2026-12-30-kw-global c: accepted
+cs-rename-2026-12-30-kw-ifdef a: refused, preprocessor-region
+cs-rename-2026-12-30-kw-interp a: refused, invalid-identifier
+cs-rename-2026-12-30-kw-interp b: accepted
+cs-rename-2026-12-30-kw-interp c: refused, name-may-be-data
+cs-rename-2026-12-30-kw-nameof a: refused, binding-would-change
+cs-rename-2026-12-30-kw-nameof b: refused, binding-would-change
+cs-rename-2026-12-30-kw-nameof2 a: refused, binding-would-change
+cs-rename-2026-12-30-kw-query a: accepted
+cs-rename-2026-12-30-kw-query b: accepted
+cs-rename-2026-12-30-kw-query c: accepted
+cs-rename-2026-12-30-kw-query d: accepted
+cs-rename-2026-12-30-kw-query e: accepted
+cs-rename-2026-12-30-kw-region a: accepted
+cs-rename-2026-12-30-kw-region b: accepted
+cs-rename-2026-12-30-mix-attr-data a: refused, binding-would-change
+cs-rename-2026-12-30-mix-attr-enumprop a: refused, binding-would-change
+cs-rename-2026-12-30-mix-attr-field a: accepted
+cs-rename-2026-12-30-mix-attr-get-only a: refused, binding-would-change
+cs-rename-2026-12-30-mix-attr-inherit-level a: accepted
+cs-rename-2026-12-30-mix-attr-lib-prop a: refused, binding-would-change
+cs-rename-2026-12-30-mix-attr-unhide a: accepted
+cs-rename-2026-12-30-mix-catch-using a: accepted
+cs-rename-2026-12-30-mix-catch-using b: accepted
+cs-rename-2026-12-30-mix-closure a: accepted
+cs-rename-2026-12-30-mix-closure b: refused, conflicting-declaration
+cs-rename-2026-12-30-mix-dim-diamond a: accepted
+cs-rename-2026-12-30-mix-dynamic-args a: accepted
+cs-rename-2026-12-30-mix-dynamic-args b: accepted
+cs-rename-2026-12-30-mix-dynamic-elsewhere a: refused, dynamic-access-possible
+cs-rename-2026-12-30-mix-dynamic-elsewhere b: accepted
+cs-rename-2026-12-30-mix-enum-toString a: accepted
+cs-rename-2026-12-30-mix-explicit-op a: refused, not-renameable
+cs-rename-2026-12-30-mix-explicit-op b: refused, not-renameable
+cs-rename-2026-12-30-mix-file-type a: refused, binding-would-change
+cs-rename-2026-12-30-mix-generic-record a: accepted
+cs-rename-2026-12-30-mix-generic-record b: accepted
+cs-rename-2026-12-30-mix-global-using a: refused, would-introduce-errors
+cs-rename-2026-12-30-mix-global-using b: accepted
+cs-rename-2026-12-30-mix-iasync a: refused, binding-would-change
+cs-rename-2026-12-30-mix-iasync b: refused, binding-would-change
+cs-rename-2026-12-30-mix-iface-prop-explicit a: accepted
+cs-rename-2026-12-30-mix-iface-prop-explicit b: accepted
+cs-rename-2026-12-30-mix-inherit-ctor-param a: accepted
+cs-rename-2026-12-30-mix-inherit-ctor-param b: accepted
+cs-rename-2026-12-30-mix-lambda-discard a: accepted
+cs-rename-2026-12-30-mix-local-func a: accepted
+cs-rename-2026-12-30-mix-local-func b: accepted
+cs-rename-2026-12-30-mix-nested-shadow a: refused, conflicting-declaration
+cs-rename-2026-12-30-mix-objinit-shadow a: accepted
+cs-rename-2026-12-30-mix-query-dynamic a: accepted
+cs-rename-2026-12-30-mix-query-dynamic b: accepted
+cs-rename-2026-12-30-mix-record-iface a: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-iface2 a: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials a: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials b: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials c: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials d: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials2 a: refused, binding-would-change
+cs-rename-2026-12-30-mix-record-specials2 b: refused, not-renameable
+cs-rename-2026-12-30-mix-static-order a: accepted
+cs-rename-2026-12-30-mix-static-order b: accepted
+cs-rename-2026-12-30-mix-struct-equals a: accepted
+cs-rename-2026-12-30-mix-struct-equals b: refused, not-renameable
+cs-rename-2026-12-30-mix-switch-expr-nameof a: accepted
+cs-rename-2026-12-30-mix-true-op a: refused, not-renameable
+cs-rename-2026-12-30-mix-true-op b: refused, not-renameable
+cs-rename-2026-12-30-mix-two-files a: accepted
+cs-rename-2026-12-30-mix-two-files b: accepted
+cs-rename-2026-12-30-mix-typeparam-shadow a: accepted
+cs-rename-2026-12-30-mix-using-ext a: refused, conflicting-declaration
+cs-rename-2026-12-30-new-alias a: refused, binding-would-change
+cs-rename-2026-12-30-new-alias b: accepted
+cs-rename-2026-12-30-new-await a: accepted
+cs-rename-2026-12-30-new-await b: accepted
+cs-rename-2026-12-30-new-await c: accepted
+cs-rename-2026-12-30-new-colorcolor a: accepted
+cs-rename-2026-12-30-new-colorcolor2 a: accepted
+cs-rename-2026-12-30-new-colorcolor3 a: refused, binding-would-change
+cs-rename-2026-12-30-new-compound-op a: accepted
+cs-rename-2026-12-30-new-discard a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-discard b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-discard c: refused, would-introduce-errors
+cs-rename-2026-12-30-new-discard-lambda a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-discard-lambda b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-ext-op a: refused, not-renameable
+cs-rename-2026-12-30-new-ext-op b: refused, binding-would-change
+cs-rename-2026-12-30-new-extension-block a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-extension-block b: refused, binding-would-change
+cs-rename-2026-12-30-new-extension-block c: refused, binding-would-change
+cs-rename-2026-12-30-new-extension-block d: refused, binding-would-change
+cs-rename-2026-12-30-new-extension-block2 a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-extension-block2 b: accepted
+cs-rename-2026-12-30-new-extension-block3 a: accepted
+cs-rename-2026-12-30-new-extension-block3 b: refused, binding-would-change
+cs-rename-2026-12-30-new-field a: refused, binding-would-change
+cs-rename-2026-12-30-new-field b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-field2 a: accepted
+cs-rename-2026-12-30-new-field3 a: accepted
+cs-rename-2026-12-30-new-field3 b: refused, conflicting-declaration
+cs-rename-2026-12-30-new-goto-label a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-label-shadow a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-lambda-params a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-lambda-params b: accepted
+cs-rename-2026-12-30-new-nameof-unbound a: refused, conflicting-declaration
+cs-rename-2026-12-30-new-names1 a: refused, binding-would-change
+cs-rename-2026-12-30-new-names1 b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-names1 c: refused, would-introduce-errors
+cs-rename-2026-12-30-new-names1 d: refused, would-introduce-errors
+cs-rename-2026-12-30-new-names1 e: accepted
+cs-rename-2026-12-30-new-ns-merge a: accepted
+cs-rename-2026-12-30-new-ns-merge b: refused, not-renameable
+cs-rename-2026-12-30-new-ns-shadow a: accepted
+cs-rename-2026-12-30-new-ns-shadow b: accepted
+cs-rename-2026-12-30-new-nullcond-assign a: accepted
+cs-rename-2026-12-30-new-partial-ctor a: refused, binding-would-change
+cs-rename-2026-12-30-new-partial-ctor b: refused, binding-would-change
+cs-rename-2026-12-30-new-pattern-const a: refused, conflicting-declaration
+cs-rename-2026-12-30-new-pattern-const b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-pattern-const c: accepted
+cs-rename-2026-12-30-new-pattern-type-vs-const a: refused, conflicting-declaration
+cs-rename-2026-12-30-new-union a: accepted
+cs-rename-2026-12-30-new-union b: accepted
+cs-rename-2026-12-30-new-union c: accepted
+cs-rename-2026-12-30-new-union-manual a: refused, conflicting-declaration
+cs-rename-2026-12-30-new-union-manual b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-union-manual c: accepted
+cs-rename-2026-12-30-new-union-manual d: refused, binding-would-change
+cs-rename-2026-12-30-new-union-names c: refused, conflicting-declaration
+cs-rename-2026-12-30-new-union-names d: accepted
+cs-rename-2026-12-30-new-union-names e: refused, binding-would-change
+cs-rename-2026-12-30-new-usingstatic a: accepted
+cs-rename-2026-12-30-new-usingstatic2 a: refused, binding-would-change
+cs-rename-2026-12-30-new-with-args a: accepted
+cs-rename-2026-12-30-new-with-args b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-with-args2 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-new-with-args2 b: refused, dynamic-access-possible
+cs-rename-2026-12-30-new-with-collection a: refused, binding-would-change
+cs-rename-2026-12-30-new-with-collection2 a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-with-collection3 a: refused, binding-would-change
+cs-rename-2026-12-30-new-with-type a: refused, would-introduce-errors
+cs-rename-2026-12-30-new-with-type b: refused, would-introduce-errors
+cs-rename-2026-12-30-new-with-type c: refused, would-introduce-errors
+cs-rename-2026-12-30-new-with-type d: refused, would-introduce-errors
+cs-rename-2026-12-30-ref-accessors a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-accessors b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-activator b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-activator2 b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-ambiguous a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-ambiguous-base a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-backing a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-backing b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-const a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-createdelegate a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-enum-parse a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-explicit a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-explicit b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-expr a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-expr b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-expr c: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-expr-bind a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-ext a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-ext b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-helper a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-iface a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-interp a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-invokemember a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-invokemember-named a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-localvar a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-nested a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-offsetof a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-offsetof2 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-typedesc a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-typedesc-find a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types a: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types c: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types d: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types-array b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types-generic b: refused, dynamic-access-possible
+cs-rename-2026-12-30-ref-types-ignorecase b: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-async-main a: refused, binding-would-change
+cs-rename-2026-12-30-rt-async-main2 a: refused, binding-would-change
+cs-rename-2026-12-30-rt-dllimport a: accepted
+cs-rename-2026-12-30-rt-dllimport b: accepted
+cs-rename-2026-12-30-rt-dllimport-alias a: accepted
+cs-rename-2026-12-30-rt-dllimport-const a: accepted
+cs-rename-2026-12-30-rt-dllimport-emptyentry a: accepted
+cs-rename-2026-12-30-rt-dllimport-exact a: accepted
+cs-rename-2026-12-30-rt-dllimport-local a: accepted
+cs-rename-2026-12-30-rt-dllimport-multi a: accepted
+cs-rename-2026-12-30-rt-dllimport-newname a: accepted
+cs-rename-2026-12-30-rt-dllimport-nullentry a: accepted
+cs-rename-2026-12-30-rt-dllimport-overload a: accepted
+cs-rename-2026-12-30-rt-dllimport-partial a: accepted
+cs-rename-2026-12-30-rt-dllimport-prop a: accepted
+cs-rename-2026-12-30-rt-dllimport-prop2 a: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-dllimport-unicode a: accepted
+cs-rename-2026-12-30-rt-dllimport-verbatim a: accepted
+cs-rename-2026-12-30-rt-eventsource a: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-eventsource-startstop a: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-eventsource-startstop b: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-eventsource-startstop c: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-ignoresaccess a: refused, not-renameable
+cs-rename-2026-12-30-rt-inlinearray a: refused, not-renameable
+cs-rename-2026-12-30-rt-inlinearray b: accepted
+cs-rename-2026-12-30-rt-main a: accepted
+cs-rename-2026-12-30-rt-main2 a: accepted
+cs-rename-2026-12-30-rt-main3 a: accepted
+cs-rename-2026-12-30-rt-main3 b: accepted
+cs-rename-2026-12-30-rt-marshaler a: refused, not-renameable
+cs-rename-2026-12-30-rt-marshaler b: accepted
+cs-rename-2026-12-30-rt-marshaler-base a: refused, not-renameable
+cs-rename-2026-12-30-rt-marshaler-string b: refused, string-names-symbol
+cs-rename-2026-12-30-rt-specialname a: refused, invalid-identifier
+cs-rename-2026-12-30-rt-specialname b: refused, would-introduce-errors
+cs-rename-2026-12-30-rt-specialname c: accepted
+cs-rename-2026-12-30-rt-startup a: accepted
+cs-rename-2026-12-30-rt-startup b: accepted
+cs-rename-2026-12-30-rt-toplevel-args a: refused, conflicting-declaration
+cs-rename-2026-12-30-rt-toplevel-args b: accepted
+cs-rename-2026-12-30-rt-toplevel-args2 a: accepted
+cs-rename-2026-12-30-rt-toplevel-program a: refused, binding-would-change
+cs-rename-2026-12-30-rt-toplevel-program2 a: refused, would-introduce-errors
+cs-rename-2026-12-30-rt-typedesc-reset a: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-unmanagedcallers a: accepted
+cs-rename-2026-12-30-rt-unsafeaccessor a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor b: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor c: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-add a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-const a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-lib a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-local a: accepted
+cs-rename-2026-12-30-rt-unsafeaccessor-local b: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-modopt a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-prop a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-static a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-type a: refused, string-names-symbol
+cs-rename-2026-12-30-rt-unsafeaccessor-type b: refused, string-names-symbol
+cs-rename-2026-12-30-rt-xml a: refused, dynamic-access-possible
+cs-rename-2026-12-30-rt-xml b: refused, dynamic-access-possible
+cs-rename-2026-12-30-slot-covariant a: accepted
+cs-rename-2026-12-30-slot-covariant2 a: accepted
+cs-rename-2026-12-30-slot-dim-event-method a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-event-method b: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-imethod-rename a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-indexer-method a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-internal a: accepted
+cs-rename-2026-12-30-slot-dim-iprop-rename a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-out a: refused, binding-would-change
+cs-rename-2026-12-30-slot-dim-out-base a: refused, binding-would-change
+cs-rename-2026-12-30-slot-dim-prop a: refused, binding-would-change
+cs-rename-2026-12-30-slot-dim-prop-method a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-dim-protected a: accepted
+cs-rename-2026-12-30-slot-dim-public a: refused, binding-would-change
+cs-rename-2026-12-30-slot-dim-return a: accepted
+cs-rename-2026-12-30-slot-explicit-and-derived a: refused, binding-would-change
+cs-rename-2026-12-30-slot-explicit-and-virtual a: refused, binding-would-change
+cs-rename-2026-12-30-slot-finalize a: refused, not-renameable
+cs-rename-2026-12-30-slot-fnptr a: accepted
+cs-rename-2026-12-30-slot-fnptr2 a: refused, binding-would-change
+cs-rename-2026-12-30-slot-generic-dim a: accepted
+cs-rename-2026-12-30-slot-generic-dim2 a: accepted
+cs-rename-2026-12-30-slot-generic-method a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-generic-method-ref a: refused, binding-would-change
+cs-rename-2026-12-30-slot-iface-lib a: accepted
+cs-rename-2026-12-30-slot-iface-lib b: accepted
+cs-rename-2026-12-30-slot-iface-lib c: accepted
+cs-rename-2026-12-30-slot-iface-lib d: accepted
+cs-rename-2026-12-30-slot-iface-lib-dim a: accepted
+cs-rename-2026-12-30-slot-iface-lib-dim b: accepted
+cs-rename-2026-12-30-slot-iface-lib-dim c: accepted
+cs-rename-2026-12-30-slot-iface-lib-dim d: accepted
+cs-rename-2026-12-30-slot-iface-newbase a: refused, binding-would-change
+cs-rename-2026-12-30-slot-iface-newbase2 a: accepted
+cs-rename-2026-12-30-slot-iface-static-vs-inst a: accepted
+cs-rename-2026-12-30-slot-lib-dim-async a: accepted
+cs-rename-2026-12-30-slot-lib-dim-async b: accepted
+cs-rename-2026-12-30-slot-nint a: refused, binding-would-change
+cs-rename-2026-12-30-slot-override-generic a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-override-generic2 a: refused, binding-would-change
+cs-rename-2026-12-30-slot-override-generic3 a: accepted
+cs-rename-2026-12-30-slot-private-between a: accepted
+cs-rename-2026-12-30-slot-private-static-between a: accepted
+cs-rename-2026-12-30-slot-prop-accessor-override a: accepted
+cs-rename-2026-12-30-slot-prop-accessor-override2 a: accepted
+cs-rename-2026-12-30-slot-reabstract a: refused, binding-would-change
+cs-rename-2026-12-30-slot-ref-override a: accepted
+cs-rename-2026-12-30-slot-ref-override2 a: refused, would-introduce-errors
+cs-rename-2026-12-30-slot-static-virtual a: accepted
+cs-rename-2026-12-30-slot-static-virtual-instance a: accepted
+cs-rename-2026-12-30-slot-static-virtual-op a: refused, not-renameable
+cs-rename-2026-12-30-slot-static-virtual2 a: refused, binding-would-change
+cs-rename-2026-12-30-slot-struct-iface a: refused, binding-would-change
+cs-rename-2026-12-30-slot-struct-iface b: accepted
 full-names-2026-12-26-kept array: refused, dynamic-access-possible
 full-names-2026-12-26-kept dict: refused, dynamic-access-possible
 full-names-2026-12-26-kept field: refused, dynamic-access-possible
@@ -406,8 +896,8 @@ hazards-2026-12-26-attrstrings c: refused, dynamic-access-possible
 hazards-2026-12-26-attrstrings d: refused, dynamic-access-possible
 hazards-2026-12-26-attrstrings e: refused, dynamic-access-possible
 hazards-2026-12-26-attrstrings f: refused, dynamic-access-possible
-hazards-2026-12-26-collbuild a: refused, would-introduce-errors
-hazards-2026-12-26-collbuild b: accepted
+hazards-2026-12-26-collbuild a: refused, dynamic-access-possible
+hazards-2026-12-26-collbuild b: refused, dynamic-access-possible
 hazards-2026-12-26-compoundop a: accepted
 hazards-2026-12-26-compoundop b: refused, binding-would-change
 hazards-2026-12-26-compoundop c: refused, not-renameable
@@ -477,7 +967,7 @@ hazards-2026-12-26-recordmembers e: refused, binding-would-change
 hazards-2026-12-26-recordmembers f: refused, binding-would-change
 hazards-2026-12-26-statvirt a: refused, binding-would-change
 hazards-2026-12-26-statvirt b: refused, binding-would-change
-hazards-2026-12-26-switchnameof a: refused, name-may-be-data
+hazards-2026-12-26-switchnameof a: refused, dynamic-access-possible
 hazards-2026-12-26-switchnameof b: accepted
 hazards-2026-12-26-threadlocalstat a: accepted
 hazards-2026-12-26-threadlocalstat b: refused, binding-would-change
@@ -526,8 +1016,8 @@ independent-2026-12-24-recordgen g: refused, binding-would-change
 independent-2026-12-24-varname a: refused, dynamic-access-possible
 independent-2026-12-24-varname b: refused, dynamic-access-possible
 independent-2026-12-24-varname c: refused, dynamic-access-possible
-independent-2026-12-24-varname d: refused, dynamic-access-possible
-independent-2026-12-24-varname e: refused, dynamic-access-possible
+independent-2026-12-24-varname d: refused, binding-would-change
+independent-2026-12-24-varname e: refused, binding-would-change
 independent-2026-12-24-varname f: refused, dynamic-access-possible
 independent-2026-12-24-varname g: refused, dynamic-access-possible
 independent-2026-12-24-varname h: refused, dynamic-access-possible
@@ -594,7 +1084,7 @@ names-2026-12-24-default-prop-derived a: refused, name-may-be-data
 names-2026-12-24-default-prop-elsewhere a: refused, name-may-be-data
 names-2026-12-24-delegate-invoke a: refused, name-may-be-data
 names-2026-12-24-depprop a: refused, name-may-be-data
-names-2026-12-24-dictionary-lookup a: refused, name-may-be-data
+names-2026-12-24-dictionary-lookup a: refused, dynamic-access-possible
 names-2026-12-24-ef-column a: refused, name-may-be-data
 names-2026-12-24-enum-nameof a: refused, name-may-be-data
 names-2026-12-24-event-accessor a: refused, name-may-be-data
@@ -628,7 +1118,7 @@ names-2026-12-24-getprop-wrong-type a: refused, name-may-be-data
 names-2026-12-24-getter-prefix-coll a: refused, name-may-be-data
 names-2026-12-24-getter-type-param a: refused, name-may-be-data
 names-2026-12-24-gettype-derived a: refused, name-may-be-data
-names-2026-12-24-goto-case a: refused, name-may-be-data
+names-2026-12-24-goto-case a: refused, dynamic-access-possible
 names-2026-12-24-handler a: refused, name-may-be-data
 names-2026-12-24-handler-expr a: refused, name-may-be-data
 names-2026-12-24-iface-default a: refused, name-may-be-data
@@ -639,7 +1129,7 @@ names-2026-12-24-inpc-nameof a: refused, name-may-be-data
 names-2026-12-24-inpc-setfield a: refused, name-may-be-data
 names-2026-12-24-interpolation a: refused, name-may-be-data
 names-2026-12-24-invoke-member a: refused, name-may-be-data
-names-2026-12-24-is-pattern-list a: refused, name-may-be-data
+names-2026-12-24-is-pattern-list a: refused, dynamic-access-possible
 names-2026-12-24-json-attr a: refused, name-may-be-data
 names-2026-12-24-json-node a: refused, name-may-be-data
 names-2026-12-24-lambda-default a: refused, name-may-be-data
@@ -671,7 +1161,7 @@ names-2026-12-24-rename-expr-param a: accepted
 names-2026-12-24-rename-type-in-expr a: refused, name-may-be-data
 names-2026-12-24-span-conv a: refused, name-may-be-data
 names-2026-12-24-static-lambda-caller a: refused, name-may-be-data
-names-2026-12-24-switch-case a: refused, name-may-be-data
+names-2026-12-24-switch-case a: refused, dynamic-access-possible
 names-2026-12-24-ternary-exception a: refused, name-may-be-data
 names-2026-12-24-throw-lib a: accepted
 names-2026-12-24-top-level a: refused, name-may-be-data
@@ -681,7 +1171,7 @@ names-2026-12-24-type-nameof-key a: refused, name-may-be-data
 names-2026-12-24-type-param-name a: refused, name-may-be-data
 names-2026-12-24-user-nameof a: accepted
 names-2026-12-24-using-dispose a: refused, name-may-be-data
-names-2026-12-24-utf8 a: refused, name-may-be-data
+names-2026-12-24-utf8 a: refused, dynamic-access-possible
 names-2026-12-24-validation-result a: refused, name-may-be-data
 names-2026-12-24-verbatim a: refused, name-may-be-data
 names-2026-12-24-wrap-nameof a: refused, name-may-be-data
@@ -759,9 +1249,9 @@ rename-2026-12-22b-bcl-reimpl h: refused, binding-would-change
 rename-2026-12-22b-bcl-reimpl i: refused, binding-would-change
 rename-2026-12-22b-bcl-reimpl j: refused, conflicting-declaration
 rename-2026-12-22b-bcl-reimpl k: refused, binding-would-change
-rename-2026-12-22b-builder a: refused, would-introduce-errors
-rename-2026-12-22b-builder b: refused, conflicting-declaration
-rename-2026-12-22b-builder c: accepted
+rename-2026-12-22b-builder a: refused, dynamic-access-possible
+rename-2026-12-22b-builder b: refused, dynamic-access-possible
+rename-2026-12-22b-builder c: refused, dynamic-access-possible
 rename-2026-12-22b-builder d: accepted
 rename-2026-12-22b-callerarg a: refused, string-names-symbol
 rename-2026-12-22b-callerarg b: accepted
@@ -956,9 +1446,9 @@ rename-2026-12-22b-implicit-tuple e: accepted
 rename-2026-12-22b-implicit-tuple f: accepted
 rename-2026-12-22b-implicit-tuple g: refused, not-renameable
 rename-2026-12-22b-kw-await a: accepted
-rename-2026-12-22b-kw-await b: refused, would-introduce-errors
+rename-2026-12-22b-kw-await b: refused, binding-would-change
 rename-2026-12-22b-kw-await c: accepted
-rename-2026-12-22b-kw-await d: refused, would-introduce-errors
+rename-2026-12-22b-kw-await d: refused, binding-would-change
 rename-2026-12-22b-kw-await e: refused, would-introduce-errors
 rename-2026-12-22b-kw-discard a: refused, binding-would-change
 rename-2026-12-22b-kw-discard b: refused, would-introduce-errors
@@ -1042,13 +1532,13 @@ rename-2026-12-22b-ns-merge-query d: accepted
 rename-2026-12-22b-pinnable a: refused, binding-would-change
 rename-2026-12-22b-pinnable b: refused, binding-would-change
 rename-2026-12-22b-pinnable c: refused, binding-would-change
-rename-2026-12-22b-pinvoke a: accepted
-rename-2026-12-22b-pinvoke b: accepted
-rename-2026-12-22b-pinvoke c: accepted
-rename-2026-12-22b-pinvoke d: refused, string-names-symbol
-rename-2026-12-22b-pinvoke e: refused, string-names-symbol
-rename-2026-12-22b-pinvoke f: refused, string-names-symbol
-rename-2026-12-22b-pinvoke g: refused, string-names-symbol
+rename-2026-12-22b-pinvoke a: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke b: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke c: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke d: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke e: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke f: refused, dynamic-access-possible
+rename-2026-12-22b-pinvoke g: refused, dynamic-access-possible
 rename-2026-12-22b-pinvoke i: accepted
 rename-2026-12-22b-pinvoke k: accepted
 rename-2026-12-22b-pinvoke-accessor a: refused, not-renameable
@@ -1144,8 +1634,8 @@ rename-2026-12-22b-slot-refout f: refused, binding-would-change
 rename-2026-12-22b-slot-refout g: refused, binding-would-change
 rename-2026-12-22b-strings-qualified a: refused, string-names-symbol
 rename-2026-12-22b-strings-qualified b: refused, string-names-symbol
-rename-2026-12-22b-strings-qualified e: accepted
-rename-2026-12-22b-strings-qualified f: accepted
+rename-2026-12-22b-strings-qualified e: refused, dynamic-access-possible
+rename-2026-12-22b-strings-qualified f: refused, dynamic-access-possible
 rename-2026-12-22b-syntax-zoo a: accepted
 rename-2026-12-22b-syntax-zoo c: accepted
 rename-2026-12-22b-syntax-zoo d: accepted
