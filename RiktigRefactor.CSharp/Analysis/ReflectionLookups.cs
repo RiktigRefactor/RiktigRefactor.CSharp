@@ -158,11 +158,20 @@ public static class ReflectionLookups
     {
         var comparison = MayIgnoreCase(model, use, cancellationToken) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         return Arguments(use)
-            .Where(argument => renamed is null || !IsNameOf(model, argument, renamed, cancellationToken))
+            .SelectMany(argument => PartsThatMayBeTheResult(argument, part => renamed is not null && IsNameOf(model, part, renamed, cancellationToken)))
             .Select(argument => model.GetConstantValue(argument, cancellationToken).Value)
             .OfType<string>()
             .Any(text => SpellingsOf(name).Any(spelling => IdentifierText.Mentions(text, spelling, comparison)));
     }
+
+    /// <summary>
+    /// The argument and the expressions in it, because the name can be one of the results of `?:`, `??` or `switch`, or an element of an array.
+    /// Not the code of a lambda, which the method does not get as a name.
+    /// </summary>
+    static IEnumerable<ExpressionSyntax> PartsThatMayBeTheResult(ExpressionSyntax argument, Func<ExpressionSyntax, bool> isLeftOut)
+        => argument.DescendantNodesAndSelf(node => node is not AnonymousFunctionExpressionSyntax && !(node is ExpressionSyntax part && isLeftOut(part)))
+            .OfType<ExpressionSyntax>()
+            .Where(part => !isLeftOut(part));
 
     static bool MayIgnoreCase(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
         => use is InvocationExpressionSyntax call

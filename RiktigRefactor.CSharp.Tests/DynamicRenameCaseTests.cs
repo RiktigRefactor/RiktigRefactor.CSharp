@@ -149,4 +149,22 @@ public class DynamicRenameCaseTests
         => RenameCase.InDirectory("dynamic/reflection-on-unrelated-type")
             .RenameTo("Double")
             .RunAsync();
+
+    // The name is one of the two results of `?:`, so the argument is not a constant.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task ReflectionNameIsOneResult()
+        => RenameCase.InDirectory("dynamic/reflection-name-is-one-result")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Array.Find` is given a lambda, whose code is not a name that it looks for.
+    [Fact]
+    [Spec(".NET API System.Array.Find")]
+    public Task NameComparedInLambda()
+        => RenameCase.InDirectory("dynamic/name-compared-in-lambda")
+            .RenameTo("Sum")
+            .RunAsync();
 }
