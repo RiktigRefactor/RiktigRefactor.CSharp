@@ -227,7 +227,8 @@ public class MoveStaticMemberPlanner
         if (refusal is null && this._checkPreconditions)
         {
             // Run-time binding finds only accessible members, so it would start to find the widened ones.
-            refusal = await DynamicAccess.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false);
+            refusal = await DynamicAccess.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false)
+                ?? await NamesWithoutMeaning.FindAsync(this._solution, widening.WidenedNames, this._cancellationToken).ConfigureAwait(false);
         }
 
         return refusal;

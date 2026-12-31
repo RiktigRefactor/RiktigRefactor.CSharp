@@ -1015,6 +1015,17 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // Made visible to `Inner`, the constant would be what `Size` means in the size of the buffer, about which the compiler's API tells nothing.
+    [Fact]
+    [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
+    public Task WidenedNameInSizeOfFixedBuffer()
+        => MoveStaticMemberCase.InDirectory("refuse/widened-name-in-size-of-fixed-buffer")
+            .MoveTo("Target")
+            .Widening()
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // With `BindingFlags.IgnoreCase`, reflection finds the member by its name in another case.
     [Fact]
     [Spec("C# spec §23.1 General (attributes and reflection)")]
