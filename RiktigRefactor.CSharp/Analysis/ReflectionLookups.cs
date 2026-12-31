@@ -26,6 +26,9 @@ public static class ReflectionLookups
         "Call", "Field", "Property", "PropertyOrField", "CreateEvent", "CreateProperty", "OffsetOf", "Find",
     ];
 
+    /// <summary>The methods that are given the names of arguments, by which they find parameters.</summary>
+    static readonly HashSet<string> MethodsThatFindParametersByName = [with(StringComparer.Ordinal), "InvokeMember"];
+
     /// <summary>Attributes with the name of a type, which the standard library loads.</summary>
     static readonly HashSet<string> AttributesThatFindTypes =
     [
@@ -86,6 +89,10 @@ public static class ReflectionLookups
     public static Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
         => FindUsesAsync(solution, name, MayFindByName, (model, use) => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken), cancellationToken);
 
+    /// <summary>A warning for each call that is given <paramref name="name"/> where it may be the name of an argument, such as in the `namedParameters` of `InvokeMember`, and would no longer find the parameter.</summary>
+    public static Task<IReadOnlyList<Warning>> FindAllOfParameterAsync(Solution solution, string name, CancellationToken cancellationToken)
+        => FindUsesAsync(solution, name, MayFindParameterByName, (model, use) => FindsParameterByName(model, use, cancellationToken) && IsGiven(model, use, name, null, cancellationToken), cancellationToken);
+
     static async Task<IReadOnlyList<Warning>> FindUsesAsync(Solution solution, string name, Func<SyntaxNode, bool> mayFind, Func<SemanticModel, SyntaxNode, bool> finds, CancellationToken cancellationToken)
     {
         var uses = new List<SyntaxNode>();
@@ -127,6 +134,13 @@ public static class ReflectionLookups
         SimpleNameSyntax name => name.Identifier.ValueText,
         _ => null,
     };
+
+    static bool MayFindParameterByName(SyntaxNode node)
+        => node is InvocationExpressionSyntax call && CalledName(call) is { } name && MethodsThatFindParametersByName.Contains(name);
+
+    /// <summary>Whether it is `InvokeMember` of reflection.</summary>
+    static bool FindsParameterByName(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken)
+        => PossibleMembers(model, use, cancellationToken).Any(member => member.Name == "InvokeMember" && Namespaces.Contains(NamespaceOf(member)));
 
     static bool IsReflection(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
     {

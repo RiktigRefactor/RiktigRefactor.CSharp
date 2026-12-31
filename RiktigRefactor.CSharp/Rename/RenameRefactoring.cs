@@ -224,6 +224,13 @@ public static class RenameRefactoring
     {
         var bound = (await DynamicAccess.FindAllAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)).Select(use => use with { AllowedBy = AllowDynamicBinding }).ToList();
         var canBeReflected = target is (INamespaceOrTypeSymbol and not ITypeParameterSymbol) or IFieldSymbol or IPropertySymbol or IEventSymbol or IMethodSymbol { MethodKind: not MethodKind.LocalFunction };
+        if (target is IParameterSymbol { ContainingSymbol: not IMethodSymbol { MethodKind: MethodKind.LocalFunction or MethodKind.AnonymousFunction } })
+        {
+            var ofParameter = await ReflectionLookups.FindAllOfParameterAsync(solution, oldName, cancellationToken).ConfigureAwait(false);
+            var ofNewParameter = await ReflectionLookups.FindAllOfParameterAsync(solution, newName, cancellationToken).ConfigureAwait(false);
+            return [.. bound, .. ofParameter.Concat(ofNewParameter).Select(lookup => lookup with { AllowedBy = AllowReflection })];
+        }
+
         if (!canBeReflected)
         {
             return bound;

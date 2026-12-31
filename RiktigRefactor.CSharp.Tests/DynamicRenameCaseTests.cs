@@ -160,6 +160,16 @@ public class DynamicRenameCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `InvokeMember` finds the parameters by the names in `namedParameters`.
+    [Fact]
+    [Spec(".NET API System.Type.InvokeMember")]
+    public Task ReflectionNamesArgument()
+        => RenameCase.InDirectory("dynamic/reflection-names-argument")
+            .RenameTo("minuend")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `Array.Find` is given a lambda, whose code is not a name that it looks for.
     [Fact]
     [Spec(".NET API System.Array.Find")]
