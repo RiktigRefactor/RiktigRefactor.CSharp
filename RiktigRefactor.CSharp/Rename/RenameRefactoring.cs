@@ -242,8 +242,9 @@ public static class RenameRefactoring
         var ofMember = target is INamespaceSymbol or INamedTypeSymbol { ContainingType: null }
             ? []
             : await FullNamesInTexts.FindMemberAsync(solution, [.. (await FindRenamedSymbolsAsync(solution, target, newName, cancellationToken).ConfigureAwait(false)).Keys.Select(symbol => symbol.ContainingType).OfType<INamedTypeSymbol>()], [oldName, newName], target, cancellationToken).ConfigureAwait(false);
+        var ofNameAlone = await NamesAsTexts.FindAsync(solution, [oldName, newName], target, cancellationToken).ConfigureAwait(false);
         var lookups = ofOldName.Concat(ofNewName).ToList();
-        var texts = ofFullName.Concat(ofMember).DistinctBy(text => text.Location).Where(text => !lookups.Any(lookup => lookup.Location!.Contains(text.Location!)));
+        var texts = ofFullName.Concat(ofMember).Concat(ofNameAlone).DistinctBy(text => text.Location).Where(text => !lookups.Any(lookup => lookup.Location!.Contains(text.Location!)));
         return [.. bound, .. lookups.Concat(texts).Select(lookup => lookup with { AllowedBy = AllowReflection })];
     }
 

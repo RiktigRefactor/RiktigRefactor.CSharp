@@ -197,4 +197,32 @@ public class DynamicRenameCaseTests
         => RenameCase.InDirectory("dynamic/name-compared-in-lambda")
             .RenameTo("Sum")
             .RunAsync();
+
+    // The name is kept in an array, and reflection gets it later: no call that looks for a name is given the string itself.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameKeptBeforeLookup()
+        => RenameCase.InDirectory("dynamic/name-kept-before-lookup")
+            .RenameTo("Sum")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The standard library looks for the method that the attribute names, and no list here has the attribute.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.DataAnnotations.CustomValidationAttribute")]
+    public Task NameInAttributeOfLibrary()
+        => RenameCase.InDirectory("dynamic/name-in-attribute-of-library")
+            .RenameTo("Validate")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Console.WriteLine` only shows the text.
+    [Fact]
+    [Spec(".NET API System.Console.WriteLine")]
+    public Task NameThatIsOnlyShown()
+        => RenameCase.InDirectory("dynamic/name-that-is-only-shown")
+            .RenameTo("Sum")
+            .RunAsync();
 }

@@ -41,7 +41,7 @@ public static class AttributeStrings
     static IEnumerable<AttributeSyntax> Attributes(SemanticModel model, CancellationToken cancellationToken)
         => model.SyntaxTree.GetRoot(cancellationToken).DescendantNodes().OfType<AttributeSyntax>();
 
-    static bool IsActing(SemanticModel model, AttributeSyntax attribute, CancellationToken cancellationToken)
+    public static bool IsActing(SemanticModel model, AttributeSyntax attribute, CancellationToken cancellationToken)
     {
         // The methods that `[CollectionBuilder]` leads to are compared where collections are created.
         var type = model.GetSymbolInfo(attribute, cancellationToken).Symbol?.ContainingType;

@@ -123,6 +123,10 @@ public static class ReflectionLookups
             Ranges.FromSpan(use.SyntaxTree, use.Span)))];
     }
 
+    /// <summary>Whether it is a call, an indexer or an attribute that this class takes for a lookup of a member or type by its name.</summary>
+    public static bool IsLookupByName(SemanticModel model, SyntaxNode node, CancellationToken cancellationToken)
+        => MayFindByName(node) && Arguments(node).Any() && IsReflection(model, node, cancellationToken);
+
     static bool MayFindByName(SyntaxNode node) => node switch
     {
         InvocationExpressionSyntax call => CalledName(call) is { } name && MethodsThatFindByName.Contains(name),
