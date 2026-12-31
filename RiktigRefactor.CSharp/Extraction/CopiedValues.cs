@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace RiktigRefactor.CSharp.Extraction;
@@ -12,13 +13,13 @@ namespace RiktigRefactor.CSharp.Extraction;
 public class CopiedValues(Func<IMethodSymbol, bool> mayKeepReceiver)
 {
     /// <param name="value">A reference to a variable, or to a field of one.</param>
-    public bool IsCopied(IOperation value) => value.Parent switch
+    public bool IsCopied(IOperation value) => !IsReferenced(value) && value.Parent switch
     {
         IFieldReferenceOperation field => IsObject(value) || (!field.Field.IsFixedSizeBuffer && IsCopied(field)),
         IPropertyReferenceOperation property => IsObject(value) || (property.Instance == value && !property.Property.ReturnsByRef && !property.Property.ReturnsByRefReadonly && KeepNoReceiver(property.Property.GetMethod, property.Property.SetMethod)),
         IInvocationOperation invocation => IsObject(value) || (invocation.Instance == value && !invocation.TargetMethod.ReturnsByRef && !invocation.TargetMethod.ReturnsByRefReadonly && KeepNoReceiver(invocation.TargetMethod)),
         IArgumentOperation argument => argument.Parameter is { RefKind: RefKind.None },
-        IConversionOperation conversion => conversion.GetConversion().IsIdentity ? IsCopied(conversion) : TakesValues(conversion.OperatorMethod),
+        IConversionOperation conversion => conversion.GetConversion().IsIdentity ? IsCopied(conversion) : conversion.Type is { IsRefLikeType: false } && TakesValues(conversion.OperatorMethod),
         ITupleOperation tuple => IsCopied(tuple),
         IBinaryOperation { OperatorKind: BinaryOperatorKind.ConditionalAnd or BinaryOperatorKind.ConditionalOr } binary => binary.OperatorMethod is null,
         IBinaryOperation binary => TakesValues(binary.OperatorMethod),
@@ -38,9 +39,16 @@ public class CopiedValues(Func<IMethodSymbol, bool> mayKeepReceiver)
         _ => false,
     };
 
+    /// <summary>True for the operand of a <c>ref</c>, which initializers, assignments, conditional expressions and <c>return</c> can have where they otherwise copy a value.</summary>
+    static bool IsReferenced(IOperation value)
+        => value.Syntax.Ancestors().TakeWhile(ancestor => ancestor is ExpressionSyntax && ancestor != value.Parent?.Syntax).Any(ancestor => ancestor is RefExpressionSyntax)
+            || value.Parent?.Syntax is RefExpressionSyntax;
+
     static bool IsObject(IOperation value) => value.Type is { IsReferenceType: true };
 
-    bool KeepNoReceiver(params IMethodSymbol?[] methods) => !methods.OfType<IMethodSymbol>().Any(mayKeepReceiver);
+    /// <summary>A member of an `extension(in Point point)` block gets a reference to its receiver, but is not one of the struct's own.</summary>
+    bool KeepNoReceiver(params IMethodSymbol?[] methods)
+        => methods.OfType<IMethodSymbol>().All(method => method.ContainingType is { ExtensionParameter: null } && !mayKeepReceiver(method));
 
     static bool TakesValues(IMethodSymbol? operatorMethod) => operatorMethod is null || operatorMethod.Parameters.All(parameter => parameter.RefKind == RefKind.None);
 

@@ -550,6 +550,15 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The struct has no code, but the `ref` local refers to its field.
+    [Fact]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
+    public Task AddressOfStructWithoutCodeTakenByRefLocal()
+        => ExtractMethodCase.InDirectory("refuse/address-of-struct-without-code-taken-by-ref-local")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The variable that the `out` argument declares is assigned through a reference, which the method keeps, although the struct has no code.
     [Fact]
     [Spec("C# spec §15.6.2.3.4 Output parameters")]
