@@ -1,6 +1,6 @@
 # Move Statement into Branches
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 Move Statement into Branches copies the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, and removes it after the chain.
 [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
@@ -44,7 +44,6 @@ else
 ```
 
 A branch whose end the compiler finds unreachable gets no copy, such as one that ends with `return`, `goto`, or a `while (true)` without a `break`.
-Each copy has the comments right above the statement, and is indented like its branch, except lines that begin inside a string or a comment.
 
 The innermost statement at the cursor moves.
 It comes right after the chain in the same block or `switch` section; the chain has an `else`, and every branch that gets a copy has braces.
@@ -55,11 +54,10 @@ Besides the codes for [every refactoring](../refusal-codes.md):
 
 | Code | Reason |
 | --- | --- |
-| `no-symbol` | The statement at the cursor does not come right after an `if`. |
 | `unsupported-if` | The chain has no `else`, a branch that would get a copy has no braces, or no branch can reach the statement. |
 | `declaration-escapes` | The statement declares a variable or a local function into its block, such as `var x = ...`, `Get(out var x)`, or an `if` with `is T x`. |
-| `method-identity-observable` | The statement has a lambda, query or local function, and more than one branch would get a copy: the delegates of two copies are not equal, and those of one are. |
-| `disposal-would-move` | A branch that would get a copy has a `using` declaration, which disposes when the branch ends. |
+| `method-identity-observable` | The statement has a lambda, query or local function, and more than one branch would get a copy. |
+| `disposal-would-move` | A branch that would get a copy has a `using` declaration. |
 | `unsupported-layout` | The statement shares a line with other code, or the closing brace of a branch that would get a copy is not at the start of a line of its own. |
 | `unsupported-construct` | The statement has a label, or a construct that can't be checked in a second copy, such as a member of an anonymous type. |
 | `preprocessor-region` | A directive is inside the chain or the statement, or between them, or one of them or the code around them differs in another configuration, such as by an `else` after it or a loop around it. |

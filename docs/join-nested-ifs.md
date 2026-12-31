@@ -1,6 +1,6 @@
 # Join Nested Ifs
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 Join Nested Ifs turns an `if` whose body is only another `if` into one `if` with both conditions.
 [Split And-Condition](split-and-condition.md) is the opposite.
@@ -25,10 +25,6 @@ if (order != null && (order.IsLate || order.Total > limit))
     Review(order);
 }
 ```
-
-A condition gets parentheses when it is an `||`, `??`, `?:`, an assignment or a query expression; the operands of an `&&` join the chain.
-Lines that begin inside a string or a comment keep their indentation.
-A comment after the inner header goes with the joined header, and one inside a condition, or next to it in the parentheses, stays; others between the headers, and those after the inner `if`, are dropped, with the warning `comment-lost`.
 
 The cursor is on the outer `if`, in its keyword or header; it may be the `if` of an `else if`, when no `else` follows.
 

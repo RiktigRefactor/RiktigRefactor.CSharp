@@ -1,9 +1,8 @@
 # Introduce Parameter
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 Introduce Parameter turns an expression in a method's body into a parameter, and passes the expression at every call, across the whole workspace.
-It makes a hidden choice visible to the callers, such as a rate, or the clock that a test wants to replace.
 
 ## Before
 
@@ -20,20 +19,16 @@ static decimal Bill(decimal price) => Total(price, 2, 1.25m);
 ```
 
 The selection is one expression in the body of a method or a local function; the parameter belongs to the innermost one around it.
-Other occurrences stay.
 `--use-default-value` makes a literal the default value of the parameter (`decimal tax = 1.25m`), and leaves every call as it is.
 
 ## What it writes
 
-- The parameter and its argument come last, but before optional parameters and `params`, since every call passes it; a default value comes after them.
-- In a call that names its arguments, the new one is named too.
 - An expression that reads the method's parameters is written with the call's arguments in their place: with `price * count` selected, `Total(cost, 2)` becomes `Total(cost, 2, cost * 2)`.
-- A number gets the type that it is converted to; everything else keeps its own type.
 - When the selection is the value of the first statement of the body, and that declares a local with the new name, the parameter takes the place of the local, the inverse of [Replace Parameter with Value](replace-parameter-with-value.md).
 
 ## The expression
 
-A **constant** can stand anywhere in the method, but not in a lambda, which would capture the parameter.
+A **constant** can stand anywhere in the method, but not in a lambda.
 
 **Any other** expression must be what the method evaluates first in each call, once: in a statement directly in the body, with only declarations of constants before it.
 It can be made of names, members, calls, object creations without initializer, elements of arrays, operators, conversions, `?:`, `??`, `?.` and tuples.

@@ -1,6 +1,6 @@
 # Replace Condition with Known Value
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 In a branch where an `if` already decided a condition, this replaces a repeat of the condition with `true` or `false`.
 [Simplify Constant Condition](simplify-constant-condition.md) can then remove the code that never runs.

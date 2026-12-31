@@ -1,6 +1,6 @@
 # Convert Static Method to Instance Method
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 This is the inverse of [Make Method Static](make-method-static.md): a parameter of a class type becomes the receiver, the method moves into that class, and every call passes the argument as the receiver.
 

@@ -1,6 +1,6 @@
 # Consolidate Duplicate Conditional Fragments
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 When every branch of an `if`/`else if`/`else` chain ends with the same statement, this refactoring removes it from the branches and puts one copy right after the chain.
 [Move Statement into Branches](move-statement-into-branches.md) is the opposite.
@@ -34,9 +34,6 @@ else
 Record(cost);
 ```
 
-The kept copy is the one of the last branch, with the comments right above it; a comment that only another copy has is dropped, with the warning `comment-lost`.
-Lines that begin inside a string or a comment keep their indentation.
-A branch that had only the statement keeps an empty block.
 The statement may be a jump, such as `return result;`, and the copies may differ in white space.
 
 The cursor is on the first `if` of the chain, in its keyword or header.
@@ -48,12 +45,11 @@ Besides the codes for [every refactoring](../refusal-codes.md):
 
 | Code | Reason |
 | --- | --- |
-| `no-symbol` | The cursor is not on the first `if` of a chain. |
 | `unsupported-if` | The chain has no `else`, or there is no place right after it: it is the body of another statement, has a label, is a top-level statement, or shares its last line with other code. |
 | `branches-end-differently` | A branch has no braces or no statement, or ends with another statement than the last branch, or with one in which a name means something else. |
 | `declaration-escapes` | The statement declares a variable or a local function into its block, such as `var x = ...`, `Get(out var x)`, or an `if` with `is T x`. |
-| `method-identity-observable` | The statement has a lambda, query or local function: the delegates of two copies are not equal, and those of one are. |
-| `disposal-would-move` | A branch has a `using` declaration, which disposes when the branch ends. |
+| `method-identity-observable` | The statement has a lambda, query or local function. |
+| `disposal-would-move` | A branch has a `using` declaration. |
 | `unsupported-layout` | A copy shares a line with other code. |
 | `unsupported-construct` | The statement has a label, or its meaning can't be compared. |
 | `preprocessor-region` | A directive is inside the chain, or the statement or the code around it differs in another configuration, such as by an `else` after it or a loop around it. |

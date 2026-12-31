@@ -1,6 +1,6 @@
 # Extract Object from Arguments
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 Extract Object from Arguments (also called Introduce Parameter Object) groups some of a method's parameters into a new record, and passes the record instead.
 
@@ -21,12 +21,6 @@ public record QuoteLine(decimal Price, int Qty);
 ```
 
 Put the cursor on the method's name, or on a call of it, and name the parameters to group and the new type.
-The record is declared right after the method's containing type; its members are the parameters' names, capitalized, in the order of the signature.
-The new parameter takes the first grouped parameter's place and, unless you name it, is the type name in camel case.
-
-Every call passes the same argument expressions in the same order, so evaluation order is kept.
-Named arguments keep their names, as the record's member names: `Quote("a", qty: 2, price: 5m)` becomes `Quote("a", new QuoteLine(Qty: 2, Price: 5m))`.
-A lambda or local function in the body can use a grouped parameter, because the record is immutable and the parameter is never assigned.
 
 ## What is refused
 
@@ -45,7 +39,7 @@ Besides the codes for [every refactoring](../refusal-codes.md):
 | `struct-mutation-possible` | The body calls a member of a struct in a grouped parameter that may change it, and would change a copy of the record's property. Also when the project has unsafe code and a grouped parameter is passed by reference, such as to an `in` parameter, through which that code could change it. |
 | `name-spelled-by-code` | The body uses `nameof` on a grouped parameter, or an anonymous object or tuple takes a member name from one. |
 | `name-collision` | The type already exists, the new parameter clashes with a name in the body, or two members would have the same name. |
-| `string-names-symbol` | Reflection or an `[UnsafeAccessor]` is given the name of the method, or a string constant equals the name of the new type, which reflection would then find. |
+| `string-names-symbol` | Reflection or an `[UnsafeAccessor]` is given the name of the method, or a string constant equals the name of the new type. |
 | `preprocessor-region` | Conditional code that is left out mentions the method or the name of the new type. |
 | `expression-tree-or-query` | A call is inside an expression tree or a query. |
 | `implicit-reference`, `dynamic-access-possible`, `unsupported-attribute-or-modifier` | Something other than its written calls may call the method, such as by the name `Main` or `Add`, a dynamically bound call or an attribute, or depend on its parameters. |
@@ -56,4 +50,4 @@ Besides the codes for [every refactoring](../refusal-codes.md):
 riktig-cs extract-object-from-arguments --workspace App.sln --file src/Foo.cs --at 12:16 --parameters x y --type-name Point --experimental
 ```
 
-`--parameter-name` names the new parameter.
+`--parameter-name` names the new parameter, by default the type name in camel case.

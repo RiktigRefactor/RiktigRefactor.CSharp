@@ -25,12 +25,10 @@ riktig-cs install
 ```
 
 `riktig-cs install` prints instructions to give your AI agent, for a `riktig-cs` skill that uses the tool.
-The skill runs `riktig-cs skill`, which prints the instructions (`SKILL.md`) that match the installed version.
 
 To try the latest prerelease, run `npm install -g riktig-cs@next`.
 
-When npm has a newer version, `riktig-cs` says so on stderr after it runs; it checks at most once a day.
-Set `RIKTIG_NO_UPDATE_CHECK=1` to turn that off.
+Set `RIKTIG_NO_UPDATE_CHECK=1` to turn off the daily check for a newer version on npm.
 
 `riktig-cs` runs with `dotnet` on the `PATH`, or `RIKTIG_DOTNET` if it is set.
 
@@ -38,7 +36,6 @@ Set `RIKTIG_NO_UPDATE_CHECK=1` to turn that off.
 
 `riktig-cs` loads your solution with the SDK that `dotnet build` would use there: the one that your `global.json` asks for, or else the newest one installed.
 That can be the .NET SDK 8 or later, next to SDK 11 on the same machine; your `global.json` and target frameworks stay as they are.
-`riktig-cs doctor` shows which one it used.
 
 ## What it can do
 
@@ -81,7 +78,7 @@ That can be the .NET SDK 8 or later, next to SDK 11 on the same machine; your `g
 
 ✅ available · 🚧 in development · 🟡 experimental: may change behavior of your program, and needs `--experimental`
 
-The latest adversarial pass over all four ✅ refactorings found no change of behavior that is not documented; later ones over Rename and Move Static Member did, and [hazards](docs/hazards.md#adversarial-passes) says what is not fixed yet.
+The latest [adversarial passes](docs/hazards.md#adversarial-passes) over Rename and Move Static Member found changes of behavior, not all of them fixed yet.
 
 For example, Extract Method turns
 
@@ -128,17 +125,14 @@ Or, for clients that take JSON:
 { "mcpServers": { "riktig-cs": { "command": "riktig-cs", "args": ["mcp"] } } }
 ```
 
-It has a tool for each refactoring, such as `extract_method`, plus `explain_refusal` and `list_refactorings`.
 A call writes nothing unless it has `apply: true`.
 But every call that loads the workspace, also a preview, may run part of its MSBuild build, and so code that the repository and its packages choose: use it only where you would build.
 
 ## Reporting issues
 
-Report a problem at <https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose>, or run `riktig-cs report-issue` to print a draft issue to fill in and file.
-The command only prints; you decide what leaves your machine.
+Report a problem at <https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose>, or run `riktig-cs report-issue` to print a draft issue to file.
 
-Run `riktig-cs doctor --workspace App.sln` to check that the tool can work in a workspace, and why not.
-It changes nothing, and asks the npm registry whether a newer version exists.
+Run `riktig-cs doctor --workspace App.sln` to check whether the tool can work in a workspace.
 
 ## Building and testing
 

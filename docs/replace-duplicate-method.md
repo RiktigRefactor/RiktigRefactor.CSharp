@@ -1,6 +1,6 @@
 # Replace Duplicate Method with Call
 
-[Experimental](command-line.md): it may change behavior of your program, and needs `--experimental`.
+[Experimental](command-line.md): needs `--experimental`.
 
 Replace Duplicate Method with Call takes two methods that are identical after binding, retargets every reference to the duplicate to the method to keep, and deletes the duplicate.
 
@@ -23,13 +23,9 @@ The methods must be both static (in any class, struct or record of the same proj
 They may differ only in whitespace, comments, accessibility, their own names, and the names of their parameters, type parameters and locals, renamed consistently.
 Every other name must bind to the same declaration in both.
 
-A reference is qualified with the kept method's type when that differs.
-A named argument keeps its name, so it must match the kept method's parameter in the same position.
-
 [Refusal codes](../refusal-codes.md) say what is refused.
-Caller information (`caller-info`) can change by a call in the duplicate's body, or a call whose argument text includes a retargeted reference.
 
-With `--widen-accessibility`, the kept method is widened to the least accessibility that the retargeted references need, with an `accessibility-widened` warning; without it, such a change is refused.
+With `--widen-accessibility`, the kept method is widened to the least accessibility that the retargeted references need; without it, such a change is refused.
 
 ## Command
 
