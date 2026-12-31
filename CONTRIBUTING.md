@@ -1,6 +1,6 @@
 # Contributing
 
-See [building and testing](docs/building-and-testing.md) for the toolchain, the test cases, and how they cite the C++ standard.
+See [building and testing](docs/building-and-testing.md) for the toolchain, the test cases, and how they cite the C# specification.
 
 ## Commit messages
 

@@ -1,22 +1,13 @@
 # Building and testing
 
-Install [Git](https://git-scm.com/) and [Mise](https://mise.jdx.dev/).
-Mise provides the .NET SDK pinned in `global.json` so nothing else needs to be installed:
-
-```shell
-./build-and-test
-```
-
-`build-and-test` builds and runs every test case; `build-and-test.cmd` does the same on Windows through Git for Windows' Bash.
-Run `./tidy-code` to format the code.
-CI formats the code and updates the Markdown snippets in separate workflows.
+Install [Git](https://git-scm.com/) and [Mise](https://mise.jdx.dev/), which provides the .NET SDK pinned in `global.json`, and run `./build-and-test` (on Windows, `build-and-test.cmd`, which needs Git for Windows).
+Run `./tidy-code` to format the code and update the Markdown snippets, as CI does in a workflow of its own.
 
 Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined by the specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/test-case-format.md).
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
+[AGENTS.md](../AGENTS.md#test-cases) says where they are, and which fuzz tests to run after which change.
 
-`mise run corpus` repeats the attacks of earlier adversarial passes; see [the attack corpus](corpus.md).
-`RIKTIG_FUZZ_IF_STATEMENTS=1 ./build-and-test --filter-class "*IfStatementFuzzTests"` tries the refactorings of `if` statements at every `if` of those programs and of the test cases, and checks that the results print the same; run it after changing one of them.
-`mise run attack` prepares a new pass, tries its attacks, and adds them to the corpus; see [adversarial passes](adversarial-pass.md).
+`mise run corpus` repeats the attacks of earlier [adversarial passes](adversarial-pass.md); see [the attack corpus](corpus.md).
 
 ## Code smells
 
@@ -27,31 +18,17 @@ On Windows it needs the Visual C++ runtime; without it, the `jscpd` sensor fails
 ## Publishing
 
 Every push to `main` builds the NuGet and npm packages and uploads them as workflow artifacts, but publishes nothing.
-`./release` publishes what `main` on `origin` holds, not your local commits.
-To publish a prerelease such as `0.1.1-ci.9`:
+`./release` publishes what `main` on `origin` holds, not your local commits; it needs a GitHub login, by `mise exec -- gh auth login` once.
 
-```shell
-./release prerelease
-```
-
-It runs the workflows `prerelease.yml`, which publishes to nuget.org, and `npm-publish.yml`, which publishes to npm, as `0.1.1-main.9`.
-Starting them needs a GitHub login: run `mise exec -- gh auth login` once.
-To release to both, give the version:
-
-```shell
-./release 0.2.0
-```
-
-It pushes the tag `v0.2.0`, which starts the release, and fails if the tag exists.
+- `./release prerelease` runs the workflows `prerelease.yml` (nuget.org, as `0.1.1-ci.9`) and `npm-publish.yml` (npm, as `0.1.1-main.9`).
+- `./release 0.2.0` releases to both: it pushes the tag `v0.2.0`, and fails if the tag exists.
 
 [MinVer](https://github.com/adamralph/minver) computes the version from the tags.
-For nuget.org, both cases use `.github/workflows/_publish.yml`.
-
-Publishing uses [NuGet trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing), so there is no stored API key.
+For nuget.org, both use `.github/workflows/_publish.yml`, with [NuGet trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) instead of a stored API key.
 It needs a trusted publishing policy on nuget.org, and a `NUGET_USER` repository variable naming the nuget.org profile that owns the policy.
 
 ### Citing the C# specification
 
-Every test case lists the language-specification sections it covers in its `spec` field, written as `C# spec §<number> <title>`, for example `C# spec §12.6.4 Overload resolution`.
-The numbers and titles follow the C# standard draft published at [learn.microsoft.com](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/), which comes from the [csharpstandard](https://github.com/dotnet/csharpstandard) repository, at its `alpha-v13` branch, which is the one learn.microsoft.com currently renders from (see the `original_content_git_url` metadata on those pages).
+Every test case lists the sections it covers in its `spec` field, written as `C# spec §<number> <title>`, for example `C# spec §12.6.4 Overload resolution`.
+The numbers and titles follow the draft published at [learn.microsoft.com](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/), which is the `alpha-v13` branch of [csharpstandard](https://github.com/dotnet/csharpstandard).
 Features that are not in the standard yet are cited as `C# feature: <name>`.
