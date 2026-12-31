@@ -13,7 +13,7 @@ public static class CommandLineRefactorings
             new Option<bool>("--apply") { Description = "Write the changes to disk instead of only previewing them." },
             new Option<bool>("--json") { Description = "Print the result as JSON, using the shared protocol." },
             new Option<bool>("--commit-message") { Description = "Include the generated commit message: printed after the diff, and as `commit` in the JSON result." },
-            new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository or an edited file, or another source or build file, has uncommitted changes or is not tracked." });
+            new Option<bool>("--commit") { Description = "Apply the change, then commit just the edited files with the generated commit message. Refuses when the workspace is not in a git repository, or anything in the repository is not committed, untracked files too." });
 
     public static Command CommandOf(RefactoringDefinition definition, ResultOptions resultOptions, TextWriter standardOutput, TextWriter standardError)
     {

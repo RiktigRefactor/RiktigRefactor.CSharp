@@ -115,7 +115,7 @@ The rows below name Extract Method only where it differs or adds a reason.
 | `file-outside-workspace` | Every refactoring: the change would edit a file outside the directory of the workspace, such as a file that a project links from elsewhere, which projects that are not loaded may compile too. |
 | `several-file-names` | Every refactoring: the change would edit a file with several names on disk (hard links), and the tool can't tell where the others are. |
 | `not-a-git-repository` | `--commit`: the workspace is not in a git repository, or git can't tell whether a file the refactoring edits is in it. |
-| `uncommitted-changes` | `--commit`: a file the refactoring would edit has staged or unstaged changes, or is not tracked, which would mix them into the commit; or another source or build file of the workspace does, so that the commit would not compile what was checked. |
+| `uncommitted-changes` | `--commit`: something in the repository is not committed, so the commit would not be exactly what was checked. |
 | `internal-verification-failed` | The tool's own check of its result failed. This is a bug in the tool; please report it. |
 | `not-one-whole-comment` | Change Comment, Remove Comment: the range is not exactly one whole comment, such as one line of several, two comments, or a comment and code. |
 | `new-text-not-one-comment` | Change Comment: the new text is empty, or would not be one whole comment in the file, for example because it has a line that is no comment, ends early, or joins a comment beside it. |
