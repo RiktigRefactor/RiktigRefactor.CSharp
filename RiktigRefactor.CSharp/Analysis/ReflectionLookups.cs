@@ -83,7 +83,10 @@ public static class ReflectionLookups
     /// <summary>A warning for each use that looks for <paramref name="name"/>, as the name of a type or of a member of <paramref name="container"/>, for a refactoring that the caller allows to change what it finds.</summary>
     /// <param name="container">The type that declares the member, or null for a type. A call on `typeof` of a type that has nothing to do with it finds something else.</param>
     /// <param name="renamed">A declaration that is renamed, whose `nameof` gives the new name, or null.</param>
-    public static async Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
+    public static Task<IReadOnlyList<Warning>> FindAllAsync(Solution solution, string name, INamedTypeSymbol? container, ISymbol? renamed, CancellationToken cancellationToken)
+        => FindUsesAsync(solution, name, MayFindByName, (model, use) => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken), cancellationToken);
+
+    static async Task<IReadOnlyList<Warning>> FindUsesAsync(Solution solution, string name, Func<SyntaxNode, bool> mayFind, Func<SemanticModel, SyntaxNode, bool> finds, CancellationToken cancellationToken)
     {
         var uses = new List<SyntaxNode>();
         foreach (var project in solution.Projects)
@@ -92,14 +95,14 @@ public static class ReflectionLookups
             foreach (var document in project.Documents.Concat(generated))
             {
                 var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
-                var candidates = root.DescendantNodes().Where(MayFindByName).ToList();
+                var candidates = root.DescendantNodes().Where(mayFind).ToList();
                 if (candidates.Count == 0)
                 {
                     continue;
                 }
 
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
-                uses.AddRange(candidates.Where(use => IsReflection(model, use, cancellationToken) && IsGiven(model, use, name, renamed, cancellationToken) && MayFindMemberOf(model, use, container, cancellationToken)));
+                uses.AddRange(candidates.Where(use => finds(model, use)));
             }
         }
 
@@ -111,12 +114,18 @@ public static class ReflectionLookups
 
     static bool MayFindByName(SyntaxNode node) => node switch
     {
-        InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax access } => MethodsThatFindByName.Contains(access.Name.Identifier.ValueText),
-        InvocationExpressionSyntax { Expression: MemberBindingExpressionSyntax binding } => MethodsThatFindByName.Contains(binding.Name.Identifier.ValueText),
-        InvocationExpressionSyntax { Expression: SimpleNameSyntax name } => MethodsThatFindByName.Contains(name.Identifier.ValueText),
+        InvocationExpressionSyntax call => CalledName(call) is { } name && MethodsThatFindByName.Contains(name),
         ElementAccessExpressionSyntax or ElementBindingExpressionSyntax => true,
         AttributeSyntax { ArgumentList: not null } => true,
         _ => false,
+    };
+
+    static string? CalledName(InvocationExpressionSyntax call) => call.Expression switch
+    {
+        MemberAccessExpressionSyntax access => access.Name.Identifier.ValueText,
+        MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText,
+        SimpleNameSyntax name => name.Identifier.ValueText,
+        _ => null,
     };
 
     static bool IsReflection(SemanticModel model, SyntaxNode use, CancellationToken cancellationToken) => use switch
