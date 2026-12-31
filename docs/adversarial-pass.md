@@ -14,7 +14,7 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 
    This freezes the tool, copies the pages of the specification that the attacker may read, and writes `brief.md`, with what held in earlier passes and the ideas in [attack-ideas](attack-ideas); add ideas there first if you have any.
    The name of the directory becomes the prefix of the programs in the corpus.
-1. Give the brief to a fresh agent on another model than the one that wrote the checks, with no other context.
+1. Give the brief to a fresh agent on another model than the one that wrote the checks (Fable so far), with no other context.
    To attack several refactorings at once, prepare a directory and start an agent for each.
 1. Reproduce each finding, and before fixing it, write down what the code assumed that is not true, and which other findings and refactorings share that assumption.
    Fix the assumption where that fits in the pass, and otherwise refuse everything that relies on it, with a case, and put the design that is missing into [TODO.md](../TODO.md).
@@ -34,6 +34,8 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 1. Run `mise run corpus`, compare the new verdicts with `verdicts.*.txt` in the directory of the pass, and approve them.
 1. Complete the row that `import` printed, and add it to [hazards.md](hazards.md#adversarial-passes).
    Keep it short, and keep its form, because the next brief is made from it: `on <refactoring> only` in the second column, or leave that out for a pass on all of them, and `What held:` followed by what was tried and held, up to the end of the row.
+
+A pass is not finished until its attacks are in the corpus.
 
 ## Checking attacks
 
