@@ -245,6 +245,53 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
+    // In another configuration, a part of the struct in another file has code that this one leaves out.
+    [Fact]
+    public async Task RefusesAReadOfAStructWithAPartThatThisConfigurationLeavesOut()
+    {
+        var solution = AddDocument(ProjectWithUnknownLibrary(ReadOfPoint("partial struct Point { public int X; }")), "Native.cs", "#if NATIVE\npartial struct Point { public void Show() { } }\n#endif");
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.PreprocessorRegion, Assert.Single(result.Reasons).Code);
+    }
+
+    // The part with the code is not in any file the user sees.
+    [Fact]
+    public async Task RefusesAReadOfAStructWithAGeneratedPartThatHasCode()
+    {
+        var solution = ProjectWithGenerator("Generated.txt", "partial struct Point { public unsafe void Show() { } }");
+        solution = AddDocument(solution, "Program.cs", ReadOfPoint("partial struct Point { public int X; }"));
+        solution = solution.WithProjectCompilationOptions(solution.ProjectIds.Single(), new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: true));
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    [Theory]
+    [InlineData("public struct Point { public int X; }", RefactoringStatus.Success)]
+    [InlineData("public struct Point { public int X; public void Show() { } }", RefactoringStatus.Refused)]
+    public async Task LooksAtTheCodeOfAStructOfAnotherProject(string declaration, RefactoringStatus expected)
+    {
+        var solution = TestWorkspace.CreateSolution(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Lib/Point.cs"] = declaration + " unsafe class Pointers { }",
+                ["App/Program.cs"] = ReadOfPoint(string.Empty),
+            },
+            new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal) { ["Lib"] = [], ["App"] = ["Lib"] });
+        var document = solution.Projects.Single(project => project.Name == "App").Documents.Single();
+        var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
+        var selected = "point.X + 1";
+
+        var result = await ExtractMethodRefactoring.ExtractAsync(solution, document.Id, new TextSpan(text.IndexOf(selected, StringComparison.Ordinal), selected.Length), "Sum", cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, result.Status);
+    }
+
     // The value of the field can be a struct of any project, whose `ToString` the one of the record calls in place.
     [Fact]
     public async Task RefusesAReadOfAStructWithAFieldOfATypeParameter()
@@ -270,7 +317,9 @@ public class ExtractMethodWorkspaceTests
     }
 
     static Task<RefactoringResult> ExtractReadOfPointAsync(string declaration)
-        => ExtractAsync(ProjectWithUnknownLibrary(declaration + "\nclass Program { static int Next(Point point) { return point.X + 1; } static void Main() { } }"), "Program.cs", "point.X + 1", "Sum");
+        => ExtractAsync(ProjectWithUnknownLibrary(ReadOfPoint(declaration)), "Program.cs", "point.X + 1", "Sum");
+
+    static string ReadOfPoint(string declaration) => declaration + "\nclass Program { static int Next(Point point) { return point.X + 1; } static void Main() { } }";
 
     /// <summary>A project with a reference to a compiled library that declares a struct <c>Range</c>.</summary>
     static Solution ProjectWithUnknownLibrary(string program)

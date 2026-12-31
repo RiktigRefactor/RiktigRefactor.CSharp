@@ -80,7 +80,10 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     static bool ChangesHowTheRuntimeUsesTheType(AttributeData attribute)
         => attribute.AttributeClass?.ContainingNamespace.ToDisplayString() is null or "System.Runtime.CompilerServices" or "System.Runtime.InteropServices";
 
-    /// <summary>Another configuration may compile what an <c>#if</c> leaves out here.</summary>
+    /// <summary>
+    /// Another configuration may compile what an <c>#if</c> in this part leaves out, such as the body of an accessor.
+    /// This does not see a whole part that is left out elsewhere: it gives the project other declarations, which <see cref="Analysis.ConfigurationDependentCode"/> refuses.
+    /// </summary>
     static bool DeclaresNoCode(TypeDeclarationSyntax declaration)
         => declaration.Kind() is SyntaxKind.StructDeclaration or SyntaxKind.RecordStructDeclaration
             && declaration.Members.All(DeclaresNoCode)
