@@ -221,6 +221,7 @@ public class ExtractMethodWorkspaceTests
     [InlineData("struct Point { public int X; public Point(int x) { X = x; } }")]
     [InlineData("struct Point { public readonly int X { get { return 1; } } }")]
     [InlineData("struct Point { public readonly int X => 1; }")]
+    [InlineData("struct Point { public readonly extern int X { get; } }")]
     [InlineData("struct Point { public int X; public int this[int index] => index; }")]
     [InlineData("struct Point { public int X; public event System.Action Changed; }")]
     [InlineData("struct Point { public int X; public event System.Action Changed { add { } remove { } } }")]
