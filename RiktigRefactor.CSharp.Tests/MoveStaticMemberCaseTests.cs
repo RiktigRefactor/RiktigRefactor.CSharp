@@ -1045,6 +1045,16 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // An `EventSource` finds its keywords as the constants of its nested class `Keywords`.
+    [Fact]
+    [Spec(".NET API System.Diagnostics.Tracing.EventSource")]
+    public Task KeywordOfEventSource()
+        => MoveStaticMemberCase.InDirectory("refuse/keyword-of-event-source")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Made visible to `Inner`, the constant would be what `Size` means in the size of the buffer, about which the compiler's API tells nothing.
     [Fact]
     [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]

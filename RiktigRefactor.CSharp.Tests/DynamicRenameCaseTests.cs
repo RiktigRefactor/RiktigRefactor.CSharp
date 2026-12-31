@@ -245,4 +245,14 @@ public class DynamicRenameCaseTests
             .ExpectRefusal("dynamic-access-possible")
             .NaiveShouldFail()
             .RunAsync();
+
+    // An `EventSource` names its events after its methods, and pairs `RequestStart` with `RequestStop`.
+    [Fact]
+    [Spec(".NET API System.Diagnostics.Tracing.EventSource")]
+    public Task MethodOfEventSource()
+        => RenameCase.InDirectory("dynamic/method-of-event-source")
+            .RenameTo("RequestBegin")
+            .ExpectRefusal("dynamic-access-possible")
+            .NaiveShouldFail()
+            .RunAsync();
 }

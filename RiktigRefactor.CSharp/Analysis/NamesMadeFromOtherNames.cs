@@ -10,6 +10,8 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// </summary>
 public static class NamesMadeFromOtherNames
 {
+    const string EventSource = "System.Diagnostics.Tracing.EventSource";
+
     /// <summary>What is put before and after the name of a property, to find a member of the same type.</summary>
     static readonly (string Before, string After, string Reader)[] Forms =
     [
@@ -19,10 +21,15 @@ public static class NamesMadeFromOtherNames
         ("", "Changed", "`TypeDescriptor` takes it for the event that says the property changed"),
     ];
 
-    /// <summary>A warning for each role that <paramref name="declaration"/> has by its name next to another member, or would have or give as <paramref name="newName"/>.</summary>
+    /// <summary>A warning for each role that <paramref name="declaration"/> has by its name next to another member, or would have or give as <paramref name="newName"/>, and for a declaration in an `EventSource`, whose names are those of its events, tasks and keywords.</summary>
     public static IEnumerable<Warning> Find(ISymbol declaration, string oldName, string newName)
     {
         var location = declaration.Locations.FirstOrDefault(place => place.IsInSource) is { } place ? Ranges.FromLocation(place) : null;
+        if (TypesAround(declaration).FirstOrDefault(IsEventSource) is { } source)
+        {
+            yield return new Warning(WarningCodes.DynamicAccess, $"`{source.Name}` is an `EventSource`, which makes the names of its events, tasks, opcodes and keywords from the names of its members, and pairs methods named `…Start` and `…Stop`.", location);
+        }
+
         if (declaration.ContainingType is not { } type || declaration is INamedTypeSymbol)
         {
             yield break;
@@ -43,6 +50,14 @@ public static class NamesMadeFromOtherNames
         }
     }
 
+    static IEnumerable<INamedTypeSymbol> TypesAround(ISymbol declaration)
+    {
+        for (var type = declaration as INamedTypeSymbol ?? declaration.ContainingType; type is not null; type = type.ContainingType)
+        {
+            yield return type;
+        }
+    }
+
     static IEnumerable<INamedTypeSymbol> TypeAndBases(INamedTypeSymbol type)
     {
         for (var current = type; current is not null; current = current.BaseType)
@@ -50,4 +65,6 @@ public static class NamesMadeFromOtherNames
             yield return current;
         }
     }
+
+    static bool IsEventSource(INamedTypeSymbol type) => TypeAndBases(type).Skip(1).Any(parent => parent.ToDisplayString() == EventSource);
 }
