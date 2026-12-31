@@ -1005,6 +1005,16 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler's API tells nothing about a member in the size of a `fixed` buffer, so `Limits.Size` would stay, and mean the inherited constant.
+    [Fact]
+    [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
+    public Task NameInSizeOfFixedBuffer()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-size-of-fixed-buffer")
+            .MoveTo("Target")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // With `BindingFlags.IgnoreCase`, reflection finds the member by its name in another case.
     [Fact]
     [Spec("C# spec §23.1 General (attributes and reflection)")]

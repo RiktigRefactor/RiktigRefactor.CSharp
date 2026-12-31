@@ -213,6 +213,7 @@ public static class RenameRefactoring
             ?? RenamePreconditions.FindAccessorNamed(target, newName)
             ?? ResourceNames.FindNamedAfter(solution, target)
             ?? await UnsafeAccessors.FindAsync(solution, oldName, newName, cancellationToken).ConfigureAwait(false)
+            ?? await NamesWithoutMeaning.FindAsync(solution, [oldName, newName], cancellationToken).ConfigureAwait(false)
             ?? await FindPreprocessorConflictAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindImplicitUseInDisabledCodeAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)
             ?? await RenamePreconditions.FindUseThatComparingCodeMissesAsync(solution, target, oldName, newName, cancellationToken).ConfigureAwait(false)

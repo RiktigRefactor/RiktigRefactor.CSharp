@@ -201,4 +201,14 @@ public class CaptureRenameCaseTests
             .ExpectRefusal("binding-would-change")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The compiler's API tells nothing about a member in the size of a `fixed` buffer, so `Limits.Size` would stay, and mean the inherited constant.
+    [Fact]
+    [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
+    public Task SizeOfFixedBuffer()
+        => RenameCase.InDirectory("capture/size-of-fixed-buffer")
+            .RenameTo("Length")
+            .ExpectRefusal("binding-would-change")
+            .NaiveShouldFail()
+            .RunAsync();
 }

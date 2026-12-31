@@ -412,7 +412,8 @@ public class MoveStaticMemberPlanner
     async Task<RefusalReason?> FindLookupByNameAsync()
         => await DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false)
             ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
-            ?? await ReflectionLookups.FindMemberAsync(this._solution, this._member, this._target, this._cancellationToken).ConfigureAwait(false);
+            ?? await ReflectionLookups.FindMemberAsync(this._solution, this._member, this._target, this._cancellationToken).ConfigureAwait(false)
+            ?? await NamesWithoutMeaning.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false);
 
     /// <summary>
     /// When a type's static state is initialized is observable, so the member's own initializer must be a constant,
