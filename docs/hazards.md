@@ -503,6 +503,7 @@ Every refactoring below, except as said for the comments, refuses:
 - a change that would differ between the projects or target frameworks that compile the file (`SharedThroughLinksTests.AChangeThatDiffersBetweenTheProjectsIsRefused`, `SharedFileTests.ARefusalInEitherProjectIsOne`); a file that projects share through links counts as one;
 - a project where what chooses its files depends on anything but the target framework and values that are the same in every configuration, or whose targets may give the compiler files or options that are not loaded (`ConditionalSourceFilesTests.EveryProvenRefactoringRefuses`, `ConditionalSourceFilesTests.EveryOtherRefactoringRefuses`, `ConditionalSourceFilesTests.Refuses`).
 
+Inline Variable and Inline Function do not look for generated code yet.
 What else depends on the configuration, such as the method that a call means, is a [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#other-build-configurations).
 
 A *symbol that matters* is one other than those that only the SDK defines, for the target framework, those that the build files define in the same way for every configuration (`ConfigurationDependentCodeTests.AConfigurationCanDefineTheSymbol`), and those its file defines.
