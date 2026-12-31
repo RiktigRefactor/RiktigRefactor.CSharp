@@ -7,21 +7,19 @@ Test cases live in `RiktigRefactor.CSharp.Tests/Cases`, in the [format defined b
 Every input and expected program is compiled and run, and edge cases must fail under a deliberately naive rename.
 [AGENTS.md](../AGENTS.md#test-cases) says where they are, and which fuzz tests to run after which change.
 
-`mise run corpus` repeats the attacks of earlier [adversarial passes](adversarial-pass.md); see [the attack corpus](corpus.md).
-
 ## Code smells
 
 `mise run habit-hooks` reports code smells with [Habit Hooks](https://github.com/habit-hooks/habit-hooks), configured in `.habit-hooks/config.toml`.
 Pass options after `--`, for example `mise run habit-hooks -- --branch main` for only the files that changed since `main`.
-On Windows it needs the Visual C++ runtime; without it, the `jscpd` sensor fails and the run is reported as incomplete.
+On Windows it needs the Visual C++ runtime.
 
 ## Publishing
 
 Every push to `main` builds the NuGet and npm packages and uploads them as workflow artifacts, but publishes nothing.
-`./release` publishes what `main` on `origin` holds, not your local commits; it needs a GitHub login, by `mise exec -- gh auth login` once.
+`./release` publishes what `main` on `origin` holds, not your local commits.
 
 - `./release prerelease` runs the workflows `prerelease.yml` (nuget.org, as `0.1.1-ci.9`) and `npm-publish.yml` (npm, as `0.1.1-main.9`).
-- `./release 0.2.0` releases to both: it pushes the tag `v0.2.0`, and fails if the tag exists.
+- `./release 0.2.0` releases to both, by pushing the tag `v0.2.0`.
 
 [MinVer](https://github.com/adamralph/minver) computes the version from the tags.
 For nuget.org, both use `.github/workflows/_publish.yml`, with [NuGet trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) instead of a stored API key.

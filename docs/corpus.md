@@ -1,6 +1,6 @@
 # The attack corpus
 
-The corpus keeps the programs that [adversarial passes](adversarial-pass.md) wrote to break the refactorings, including the ones that failed to, because what a refactoring handles today can break when a rule is relaxed or a check is rewritten.
+The corpus keeps the programs that [adversarial passes](adversarial-pass.md) wrote to break the refactorings, including the ones that failed to.
 
 ## Running it
 
@@ -52,7 +52,6 @@ Leave out:
 - Changes of behavior that are documented [limitations](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md).
 - Changes of behavior that are not fixed yet, because they wait for work or a decision that [TODO.md](../TODO.md) names.
   Their programs are kept whole in `docs/attack-ideas/deferred/<refactoring>/`, which nothing runs; when the refactoring refuses them, put them into the `corpus/<refactoring>/` of a new directory and import that.
-- Programs that repeat another one exactly.
-  One that differs only in layout or line endings is another attack.
+- Programs that repeat another one exactly, layout and line endings included.
 
 Every behavior change that a pass finds also gets a test case of its own, which explains the hazard and runs on every build.

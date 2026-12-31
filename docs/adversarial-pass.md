@@ -6,7 +6,7 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
 
 ## Running a pass
 
-1. Prepare it, for any refactoring but Remove Unused Using (a wrong name lists them all), in a new directory outside the repo:
+1. Prepare it, for any refactoring but Remove Unused Using, in a new directory outside the repo:
 
    ```shell
    mise run attack -- start ExtractMethod ../passes/method-2026-12-22
@@ -26,10 +26,8 @@ Each pass is recorded in [hazards.md](hazards.md#adversarial-passes).
    mise run attack -- import ../passes/method-2026-12-22
    ```
 
-   This tries every attack again with the fixes, and adds nothing while one still changes behavior.
    Pass `--limitation PROGRAM/ID` for each that shows a documented [limitation](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md), or only changes what its option allows, such as caller information.
    Pass it too for one that is not fixed in this pass, but only after its program is copied to `docs/attack-ideas/deferred/` and [TODO.md](../TODO.md) names it, as the [corpus](corpus.md#format) says; the pass is then not clean.
-   Programs that do not compile, do something else each time, or are in the corpus already are left out.
    Attacks in `special/`, which need a project of their own, are not imported; one that found something gets a workspace or command test.
 1. Run `mise run corpus`, compare the new verdicts with `verdicts.*.txt` in the directory of the pass, and approve them.
 1. Complete the row that `import` printed, and add it to [hazards.md](hazards.md#adversarial-passes).
@@ -39,5 +37,4 @@ A pass is not finished until its attacks are in the corpus.
 
 ## Checking attacks
 
-The attacker runs `check` from its frozen copy; in the repo, `mise run attack -- check DIRECTORY` tries the same attacks on the current code, about a thousand a minute.
-The verdicts are those of the [corpus](corpus.md), and `details/` has the output before and after and the changed program of each attack that changes behavior.
+The attacker runs `check` from its frozen copy; in the repo, `mise run attack -- check DIRECTORY` tries the same attacks on the current code.

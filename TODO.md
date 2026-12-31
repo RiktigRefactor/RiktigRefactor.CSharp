@@ -5,12 +5,11 @@
 From the [adversarial passes](docs/hazards.md#adversarial-passes) of 2026-12-30.
 
 - Rename and Move Static Member now refuse a string that is the name and nothing else, wherever it is, unless it is only shown or compared (`NamesAsTexts`; see [full names in strings](docs/rename.md#full-names-in-strings)).
-  There are no numbers from real projects: it refuses 5 of the 1501 attacks that the two passes had accepted without a change, and all the new rules together refuse 8 of 396 on Rename and 9 of 976 on Move Static Member that the earlier corpus had accepted.
+  There are no numbers from real projects.
   - ⭐ O1: Keep it, and count on three real projects how many renames and moves it refuses; if too many, widen `TextsForPeople` and what counts as only compared, not the rule.
   - ❌ O2: Go back to the lists of lookups and a warning: the passes got around the lists in 12 ways.
   - ❌ O3: Refuse only in the arguments of calls and attributes of .NET's own libraries: a name that is kept first, in a variable or a field, gets through again.
 - The other refactorings that ask `MemberLookups` or `ReflectionLookups.FindMemberAsync` (Reorder Parameters, Make Method Static, Convert Static Method to Instance Method, Replace Duplicate Method with Call, Replace Parameter with Value, Extract Object from Arguments, Inline Function, Introduce Parameter, Remove Unused Returned Value) still go by the lists, and warn at most about a string that is the name.
-  The same rule there changed the outcome of 14 of their tests.
   - ⭐ O4: Give them the rule too, each with its own cases, after O1 has numbers.
   - ❌ O5: Leave them: they are experimental, but they share the hole that the passes found.
 - A constructor parameter that `System.Text.Json` matches with a property by its name: renaming `b` in `public D(int b) => B = b;` makes `Deserialize<D>` throw (`rt-json-ctor`, `rt-json-ctor2` of the Rename pass).
@@ -39,23 +38,22 @@ From the [adversarial passes](docs/hazards.md#adversarial-passes) of 2026-12-30.
 - A source generator of the workspace that was edited but not built again still generates what its last build did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - The checks of the build files still miss some of what MSBuild reads, so the tool may accept a change that it should refuse.
-  That the tool misses these is from reading the code, so start each with a failing test.
+  Start each with a failing test.
   - `BuildFiles` takes an import through `$(VSToolsPath)`, `$(Pkg...)` or `$(MicrosoftNET...)` for one of an installed file, also when the build files give the property a value of their own.
   - `ResourceNames` doesn't look at the metadata `ManifestResourceName`, and compares a `LogicalName` with a property or metadata, such as `$(RootNamespace).Texts.%(Filename)`, as it is written.
   - The build changes the directories in the name of a resource into identifiers, such as `my-texts` into `my_texts`, and `ResourceNames` doesn't.
   - `ResourceLinks` doesn't find the `Link` of a file that comes from another item, as in `Include="@(None)"`, a `LinkBase` in an `ItemDefinitionGroup`, or the files outside the project of a pattern with a property, such as `$(Shared)/*.resx`.
 - Check the 🟡 refactorings for unions that a pattern changes, and for a reference that unsafe code keeps from an `in` parameter: only Extract Object from Arguments looks for unsafe code.
   Also for code that another configuration compiles and that does not name what changes, such as a static constructor, which only the core refactorings, Inline Variable and Inline Function look for.
-- Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`; most are there because another check refuses the same.
-  For these that is not shown, so add a case or remove the check:
+- Go through the reasons to refuse that no test needs, in `RiktigRefactor.CSharp.Tests/Mutations`.
+  Add a case or remove the check for:
   - what checks the result: `OperationVerifier` in Rename and Reorder Parameters, `FindCallProblem` and `FindOtherReferenceAsync` of `MethodVerifier`, and the new compile errors in `ExtractionSteps`;
   - the checks of names of Replace Duplicate Method with Call;
   - in Move Static Member, the check of preprocessor directives in the declaration, and in `NewFileBuildInclusion` those of a project that is not restored, has no SDK, has a `Directory.Build.rsp`, or gets a file outside its directory or next to a `.resx`.
 - A new type can be found by its full name in a string that is kept first, such as `"App.OrderArguments"` in an array: Extract Object from Arguments and Move Static Member with `--create-target` compare only the simple name, or none.
 - Rename does not refuse where [generated text](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/refactorings/rename.md#generated-text) that has the name is visibly used, which the specification's to-do list has for every language, C# first.
   With `record Point(int X);` and `Console.WriteLine(new Point(1));`, renaming `X` to `Y` prints `Point { Y = 1 }` instead of `Point { X = 1 }`, with no refusal and no warning.
-  The 60 attacks that show it are in [`docs/attack-ideas/deferred/Rename`](docs/attack-ideas/deferred/Rename): a member and the type of a record, a record struct and a record in another type, printed in many ways, also through a member of another record, a derived record and `Point?`; and the name of a class or struct that has no `ToString` of its own.
-  Import them into the [corpus](docs/corpus.md) when they are refused.
+  The 60 attacks that show it are in [`docs/attack-ideas/deferred/Rename`](docs/attack-ideas/deferred/Rename); import them into the [corpus](docs/corpus.md) when they are refused.
 - Rename does not look in files that are not source for the name of a type or member: a linker descriptor (`TrimmerRootDescriptor`, `ILLink.Descriptors.xml`) or XAML that names it no longer finds it.
   The [specification](https://github.com/RiktigRefactor/riktigrefactor.spec/blob/main/limitations.md#files-that-are-not-source) asks each repo to list the files it looks in.
 - Inline Variable, Remove Dead Assignment, Replace Parameter with Value and the other 🟡 refactorings that remove a use of a variable from a lambda: when it was the last captured parameter or outermost local of the member, the delegates of another lambda that uses only `this` get another `Target`, and can become equal.
@@ -78,7 +76,7 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
   - the other experimental refactorings: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
     They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`; Replace Parameter with Value, Extract Object from Arguments and Replace Duplicate Method with Call had only the pass whose author saw the source.
 - Have another model make a pass over Simplify Constant Condition and Split Variable; over Replace Condition with Known Value, which had none, before it can get its ✅; and over Change Comment and Remove Comment, whose attacks also belong in the [corpus](docs/corpus.md).
-- Fuzz Move Static Member in a fifth project: on `b866a1ef` it was applied 139 times in four, without a breakage, which is one project short of the release threshold.
+- Fuzz Move Static Member in a fifth project, which the release threshold needs.
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
 - `mise run corpus` fails at random on `attack-csharp-57-pass-context` in both extractions: its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
   It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in both, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
@@ -114,7 +112,7 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
 
   Two smaller ones have no issue: Move Statement into Branches replacing an empty statement (no use found in four real projects), and whether Split Variable before a `return` is covered (untested).
 - Reorder Parameters: change overrides, interface implementations and partial methods together, which are refused now; and answer the hazards and repeat the adversarial pass until it finds nothing, before it can be more than experimental.
-  The first pass, by Claude Sonnet, did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
+  The first pass did not try linked files, several target frameworks, source generators, interceptors, `[UnsafeAccessor]`, interpolated string handlers, or C# 15 features other than `with(...)`.
 - Introduce Guard Clause: refuse an `if` without an `else` whose body already leaves, since it is a guard clause already.
   At the end of a loop, `if (problem is not null) { return problem; }` now becomes `if (!(problem is not null)) continue; return problem;`.
 - Introduce Guard Clause: write the exact opposite of the condition where there is one, instead of `!(...)`: always for `is` and `is not`, for `==` and `!=` with predefined operators, and for `<`, `>`, `<=` and `>=` with operands that can't be `NaN` or null.

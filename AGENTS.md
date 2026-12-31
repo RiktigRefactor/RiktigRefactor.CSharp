@@ -14,7 +14,7 @@ For a quick run while working, pass it a filter for `dotnet test`: `--filter-cla
 ## Test cases
 
 Cases are directories under `RiktigRefactor.CSharp.Tests/Cases/<Refactoring>/`, holding `input/` (and `expected/` unless a refusal is expected) as real `.cs` files.
-Each case has one `[Fact]` in the matching `*<Refactoring>CaseTests.cs` class, which supplies the options, spec citations and expectations through a record such as `RenameCase`, `CursorCase` or `CommentCase`; there is no `case.json`.
+Each case has one `[Fact]` in the matching `*<Refactoring>CaseTests.cs` class, which supplies the options, spec citations and expectations through a record such as `RenameCase`, `CursorCase` or `CommentCase`.
 Comments mark the location: `/*[*/` and `/*]*/` the selection, `/*|*/` the cursor, and `/*keep:|*/` the method that Replace Duplicate Method with Call keeps.
 
 - Consolidate Duplicate Conditional Fragments has its cases under `ConsolidateConditionalFragments`.
@@ -39,7 +39,7 @@ These are skipped unless their variable is `1`; the *Fuzz* workflow runs them ev
 It compares the reasons that no test needs with the approved ones in `Mutations/`; add a case for each new one, and approve it only when another check refuses the same or it guards against a bug of the tool.
 
 `mise run corpus` repeats the attacks of earlier adversarial passes; run it before you push a change to what a refactoring accepts or how it edits.
-After an adversarial pass, add its attacks to the corpus; see [docs/adversarial-pass.md](docs/adversarial-pass.md) and [docs/corpus.md](docs/corpus.md).
+See [docs/adversarial-pass.md](docs/adversarial-pass.md) and [docs/corpus.md](docs/corpus.md).
 
 ## Adding a refactoring
 
@@ -75,7 +75,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
 
 ## Cloud sessions
 
-- `gh pr create` is blocked in cloud sessions (it uses GraphQL).
+- `gh pr create` is blocked in cloud sessions.
   Open pull requests with `gh api repos/OWNER/REPO/pulls -f title=... -f head=... -f base=main -f body=...`.
 - Cloud sessions reach the network only through an allowlisting proxy.
   Hosts needed: NuGet (`api.nuget.org`, `*.nuget.org`), PyPI (`pypi.org`, `files.pythonhosted.org`), and LLVM (`apt.llvm.org`, `github.com` for LLVM release downloads).
