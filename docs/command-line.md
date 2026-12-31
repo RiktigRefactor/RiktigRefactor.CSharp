@@ -22,7 +22,6 @@ When there are several, or the current directory has a solution filter (`.slnf`)
 - `--commit-message` adds the generated commit message, in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation), to the result: after the diff, or as `commit` (`subject`, `body` and `trailer`) in the JSON.
   The subject starts with `. r` (`. c` for a change of comments only), or with `! r` when the change relies on an `--allow-…` option or has a warning `framework-may-use`, `dynamic-access` or `string-matches-old-name`, which the body then names; `visible-outside-workspace` alone keeps `. r`.
   The `Refactor:` and `Refactor-Tool:` trailers say what was done and by which version, as the specification's [Body and trailers](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/main/commit-message-generation.md#body-and-trailers) says.
-  Where the specification has no subject, for Inline Variable, Remove Dead Assignment, Remove Unused Using and Introduce Guard Clause, it is ``{refactoring} in `Member` ``.
 - `--commit` applies the change, and commits only the files the refactoring edited with that message; it never amends, pushes or skips hooks.
   It refuses, before changing anything, with `not-a-git-repository`, and with `uncommitted-changes` when anything in the repository is not committed (a staged or unstaged change, or an untracked file, of any kind), when git was told not to look at a file, with `git update-index --assume-unchanged` or `--skip-worktree`, or when git ignores a file to edit; other ignored files do not count.
   The change was checked with the files on disk, so only then is the commit exactly what was checked.
@@ -45,13 +44,11 @@ These warnings are never a reason to refuse:
 
 - `visible-outside-workspace`: code outside the workspace, which is not updated, could use a declaration that the change renames, moves, removes or gives another signature: one that is `public`, `protected` in a type that is not sealed, or `internal` in an assembly with `[InternalsVisibleTo]`.
 - `framework-may-use`: a framework or library may look up the name or attribute of a changed method, as far as the tool can tell cheaply, such as an attribute of a test framework; others are not accounted for.
-- `string-matches-old-name`: a string has the old name of what was renamed, moved or deleted, and is not changed.
 - `comment-lost`: the change has no place for a comment, and drops it.
 
 ## Reporting a problem
 
 `riktig-cs report-issue` prints a draft issue to stdout, for a person or an AI agent to fill in and file; it never sends anything itself.
-When the tool crashes, it ends its error output with how to run it.
 
 `riktig-cs doctor [--workspace App.sln] [--json]` reports whether the tool can refactor in a workspace: the tool, OS and runtime, whether npm has a newer version, whether the workspace loads, the refactorings, git, and, under Claude Code, whether the skill can be found.
 It changes nothing, and exits 2 only when the workspace does not load.
