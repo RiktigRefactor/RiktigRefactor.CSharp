@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace RiktigRefactor.CSharp.Analysis;
 
-/// <summary>Collects the texts that the code of a file spells: literals, and constants that `+` or an interpolated string joins, with each other or with values that are not known.</summary>
+/// <summary>Collects the texts that the code of a file spells: literals, what `nameof` gives, and constants that `+` or an interpolated string joins, with each other or with values that are not known.</summary>
 /// <param name="renamed">A declaration whose `nameof` follows a rename, so what it gives is not spelled, or null.</param>
 public class SpelledTexts(SemanticModel model, ISymbol? renamed, CancellationToken cancellationToken) : CSharpSyntaxWalker
 {
@@ -35,6 +35,21 @@ public class SpelledTexts(SemanticModel model, ISymbol? renamed, CancellationTok
         if (IsString(node))
         {
             Collect(node);
+        }
+    }
+
+    public override void VisitInvocationExpression(InvocationExpressionSyntax node)
+    {
+        var isNameOf = node.Expression is IdentifierNameSyntax { Identifier.ValueText: "nameof" } && model.GetConstantValue(node, cancellationToken).Value is string;
+        if (isNameOf && ConstantOrVisited(node) is { } name)
+        {
+            this._texts.Add(new SpelledText(name, node, TextsForPeople.Has(model, node, cancellationToken)));
+            return;
+        }
+
+        if (!isNameOf)
+        {
+            base.VisitInvocationExpression(node);
         }
     }
 

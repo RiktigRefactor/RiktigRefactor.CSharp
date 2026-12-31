@@ -1035,6 +1035,16 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `nameof` gives the name to a variable, and reflection gets it from there.
+    [Fact]
+    [Spec("C# spec §23.1 General (attributes and reflection)")]
+    public Task NameKeptByNameof()
+        => MoveStaticMemberCase.InDirectory("refuse/name-kept-by-nameof")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Made visible to `Inner`, the constant would be what `Size` means in the size of the buffer, about which the compiler's API tells nothing.
     [Fact]
     [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]

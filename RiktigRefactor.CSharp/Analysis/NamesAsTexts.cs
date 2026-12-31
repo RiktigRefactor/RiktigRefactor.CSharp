@@ -47,14 +47,17 @@ public static class NamesAsTexts
             || (written.Parent is BinaryExpressionSyntax comparison && comparison.Kind() is SyntaxKind.EqualsExpression or SyntaxKind.NotEqualsExpression);
     }
 
-    /// <summary>The texts that are not in the arguments of a lookup that is given a name, which may be in a type that has nothing to do with the declaration, or of an attribute that the compiler or the runtime acts on.</summary>
+    /// <summary>
+    /// The texts that are not in the arguments of a lookup that is given a name, which may be in a type that has nothing to do with the declaration, or of an attribute that the compiler or the runtime acts on.
+    /// A `nameof` in any attribute is left out too: each refactoring has rules for the attributes that name a member of the source, and a framework's attribute is a limitation.
+    /// </summary>
     static async Task<List<SpelledText>> NotJudgedElsewhereAsync(Solution solution, List<SpelledText> texts, CancellationToken cancellationToken)
     {
         var left = new List<SpelledText>();
         foreach (var text in texts)
         {
             var model = solution.GetDocument(text.Place.SyntaxTree) is { } document ? await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false) : null;
-            if (model is null || !text.Place.Ancestors().Any(use => ReflectionLookups.IsLookupByName(model, use, cancellationToken) || (use is AttributeSyntax attribute && AttributeStrings.IsActing(model, attribute, cancellationToken))))
+            if (model is null || !text.Place.Ancestors().Any(use => ReflectionLookups.IsLookupByName(model, use, cancellationToken) || (use is AttributeSyntax attribute && (text.Place is InvocationExpressionSyntax || AttributeStrings.IsActing(model, attribute, cancellationToken)))))
             {
                 left.Add(text);
             }
