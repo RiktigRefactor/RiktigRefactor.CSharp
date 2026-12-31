@@ -65,7 +65,7 @@ public static class ReflectionLookups
         => Refuse(await FindAllAsync(solution, member.Name, member.ContainingType, null, cancellationToken).ConfigureAwait(false))
             ?? Refuse(await FullNamesInTexts.FindMemberAsync(solution, newContainer is null ? [member.ContainingType] : [member.ContainingType, newContainer], [member.Name], null, cancellationToken).ConfigureAwait(false));
 
-    static RefusalReason? Refuse(IReadOnlyList<Warning> lookups)
+    public static RefusalReason? Refuse(IReadOnlyList<Warning> lookups)
         => lookups is [var lookup, ..] ? new RefusalReason(RefusalCodes.StringNamesSymbol, lookup.Message, lookup.Location, null) : null;
 
     /// <summary>The names by which reflection finds a member: its own, and those of its accessors.</summary>

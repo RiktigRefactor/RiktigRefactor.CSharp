@@ -414,6 +414,7 @@ public class MoveStaticMemberPlanner
         => await DynamicAccess.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false)
             ?? await UnsafeAccessors.FindAsync(this._solution, this._member.Name, this._member.Name, this._cancellationToken).ConfigureAwait(false)
             ?? await ReflectionLookups.FindMemberAsync(this._solution, this._member, this._target, this._cancellationToken).ConfigureAwait(false)
+            ?? ReflectionLookups.Refuse(await NamesAsTexts.FindAsync(this._solution, [this._member.Name], null, this._cancellationToken).ConfigureAwait(false))
             ?? await NamesWithoutMeaning.FindAsync(this._solution, [this._member.Name], this._cancellationToken).ConfigureAwait(false);
 
     /// <summary>

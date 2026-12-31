@@ -1025,6 +1025,16 @@ public class MoveStaticMemberCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The standard library looks for the property that the attribute names in `Texts`, and no list here has the attribute.
+    [Fact]
+    [Spec(".NET API System.ComponentModel.DataAnnotations.DisplayAttribute.ResourceType")]
+    public Task NameInAttributeOfStandardLibrary()
+        => MoveStaticMemberCase.InDirectory("refuse/name-in-attribute-of-standard-library")
+            .MoveTo("Target")
+            .ExpectRefusal("string-names-symbol")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // Made visible to `Inner`, the constant would be what `Size` means in the size of the buffer, about which the compiler's API tells nothing.
     [Fact]
     [Spec("C# spec §24.8.2 Fixed-size buffer declarations")]
