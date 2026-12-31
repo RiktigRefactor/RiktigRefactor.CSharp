@@ -28,40 +28,32 @@ public class GitRepository
         return exitCode == 0;
     }
 
-    /// <summary>Returns the files of <paramref name="files"/> that have staged or unstaged changes, or that git does not track, or throws <see cref="IOException"/> if git can't tell, such as for a file outside the repository.</summary>
-    public async Task<IReadOnlyList<string>> FilesWithUncommittedChangesAsync(IReadOnlyList<string> files)
-    {
-        var existing = files.Where(File.Exists).Select(RelativePath).ToList();
-        if (existing.Count == 0)
-        {
-            return [];
-        }
+    /// <summary>Returns every file of the repository that differs from the last commit, staged or not, or is untracked, but not the ignored ones, or throws <see cref="IOException"/> if git can't tell.</summary>
+    public async Task<IReadOnlyList<string>> UncommittedFilesAsync()
+        => [.. (await ListAsync("status", "--porcelain", "-z", "--untracked-files=all", "--no-renames", "--ignore-submodules=none").ConfigureAwait(false)).Select(entry => entry[3..])];
 
-        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "--untracked-files=all", "--ignored", "--", .. existing], standardInput: null).ConfigureAwait(false);
-        return exitCode == 0
-            ? [.. output.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => line[3..])]
-            : throw new IOException($"`git status` failed: {output.Trim()}");
+    /// <summary>Returns the files that git was told not to look at, so that <see cref="UncommittedFilesAsync"/> misses changes in them.</summary>
+    public async Task<IReadOnlyList<string>> FilesThatGitDoesNotLookAtAsync()
+    {
+        const char SkipWorktree = 'S';
+        var root = Path.Combine(this._directory, (await OutputAsync("rev-parse", "--show-cdup").ConfigureAwait(false)).TrimEnd('\r', '\n'));
+        var entries = await ListAsync("ls-files", "-v", "-z", "--full-name", ":/").ConfigureAwait(false);
+
+        // A lowercase letter means `assume-unchanged`. A sparse checkout skips files too, but leaves them out of the working tree.
+        return [.. entries.Where(entry => char.IsLower(entry[0]) || (entry[0] == SkipWorktree && File.Exists(Path.Combine(root, entry[2..])))).Select(entry => entry[2..])];
     }
 
-    /// <summary>Returns every file of the repository that differs from the last commit or is untracked, but not the ignored ones, or throws <see cref="IOException"/> if git can't tell.</summary>
-    public async Task<IReadOnlyList<UncommittedChange>> UncommittedChangesAsync()
+    /// <summary>Returns the files of <paramref name="files"/> that git ignores, so that it would not commit them.</summary>
+    public async Task<IReadOnlyList<string>> IgnoredFilesAsync(IReadOnlyList<string> files)
     {
-        // `--show-toplevel` would resolve symbolic links, so its paths could differ from those of the loaded files.
-        var (rootExitCode, pathToRoot) = await RunAsync(this._directory, ["rev-parse", "--show-cdup"], standardInput: null).ConfigureAwait(false);
-        var (exitCode, output) = await RunAsync(this._directory, ["status", "--porcelain", "-z", "--untracked-files=all", "--no-renames", "--ignore-submodules=none"], standardInput: null).ConfigureAwait(false);
-        if (rootExitCode != 0 || exitCode != 0)
+        const int NoneIsIgnored = 1;
+        var (exitCode, output) = await RunAsync(this._directory, ["check-ignore", "-z", "--stdin"], string.Join('\0', files.Select(RelativePath))).ConfigureAwait(false);
+        return exitCode switch
         {
-            throw new IOException($"`git status` failed: {(rootExitCode != 0 ? pathToRoot : output).Trim()}");
-        }
-
-        var root = Path.Combine(this._directory, pathToRoot.TrimEnd('\r', '\n'));
-
-        // Whatever follows the last terminator is a message of git, not a file.
-        return [.. output.Split('\0')[..^1].Select(entry => new UncommittedChange(
-            Path.GetFullPath(Path.Combine(root, entry[3..])),
-            entry[3..],
-            IsDeleted: entry[..2].Contains('D', StringComparison.Ordinal),
-            IsUntracked: entry[..2] == "??"))];
+            0 => Entries(output),
+            NoneIsIgnored => [],
+            _ => throw new IOException($"`git check-ignore` failed: {output.Trim()}"),
+        };
     }
 
     /// <summary>Stages <paramref name="files"/> and commits just them, with hooks. Returns git's output when it fails, otherwise null.</summary>
@@ -78,6 +70,17 @@ public class GitRepository
         var (commitExitCode, commitOutput) = await RunAsync(this._directory, ["commit", "--file", "-", "--", .. relative], message).ConfigureAwait(false);
         return commitExitCode == 0 ? null : commitOutput.Trim();
     }
+
+    async Task<IReadOnlyList<string>> ListAsync(params string[] arguments) => Entries(await OutputAsync(arguments).ConfigureAwait(false));
+
+    async Task<string> OutputAsync(params string[] arguments)
+    {
+        var (exitCode, output) = await RunAsync(this._directory, arguments, standardInput: null).ConfigureAwait(false);
+        return exitCode == 0 ? output : throw new IOException($"`git {arguments[0]}` failed: {output.Trim()}");
+    }
+
+    /// <summary>Whatever follows the last terminator is a message of git, not an entry.</summary>
+    static IReadOnlyList<string> Entries(string output) => output.Split('\0')[..^1];
 
     string RelativePath(string file) => Path.GetRelativePath(this._directory, file).Replace('\\', '/');
 

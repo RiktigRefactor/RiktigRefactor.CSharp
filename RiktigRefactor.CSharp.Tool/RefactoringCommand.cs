@@ -121,7 +121,7 @@ public static class RefactoringCommand
 
         if (result.Status == RefactoringStatus.Success && commit == CommitRequest.Commit)
         {
-            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles, new BuildInputs(solution, workspace)).ConfigureAwait(false);
+            (repository, result) = await CheckCanCommitAsync(result, workspaceRoot, editedFiles).ConfigureAwait(false);
         }
 
         var commitFailed = false;
@@ -168,8 +168,11 @@ public static class RefactoringCommand
         return commitFailed ? ExitCommitFailed : ExitSuccess;
     }
 
-    /// <summary>Decides, before anything is applied, whether the edited files can be committed alone, and whether the commit would then compile what was checked.</summary>
-    static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles, BuildInputs buildInputs)
+    /// <summary>
+    /// Decides, before anything is applied, whether the commit would have exactly what was checked.
+    /// Any uncommitted change is an obstacle, because nothing tells for certain which files a build reads.
+    /// </summary>
+    static async Task<(GitRepository? Repository, RefactoringResult Result)> CheckCanCommitAsync(RefactoringResult result, string workspaceRoot, IReadOnlyList<string> editedFiles)
     {
         var repository = await GitRepository.FindAsync(workspaceRoot).ConfigureAwait(false);
         if (repository is null)
@@ -177,30 +180,26 @@ public static class RefactoringCommand
             return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, "`--commit` needs the workspace to be in a git repository."));
         }
 
-        IReadOnlyList<string> changed;
-        IReadOnlyList<string> otherChanged;
         try
         {
-            changed = await repository.FilesWithUncommittedChangesAsync(editedFiles).ConfigureAwait(false);
-            otherChanged = [.. (await repository.UncommittedChangesAsync().ConfigureAwait(false)).Where(buildInputs.MayInclude).Select(change => change.RelativePath)];
+            var refusal = RefuseIfAny("The repository has uncommitted changes or untracked files, which the commit would not have", await repository.UncommittedFilesAsync().ConfigureAwait(false))
+                ?? RefuseIfAny("Git was told not to look at files, with `git update-index`, so it can't tell whether they have uncommitted changes", await repository.FilesThatGitDoesNotLookAtAsync().ConfigureAwait(false))
+                ?? RefuseIfAny("The refactoring would edit files that git ignores", await repository.IgnoredFilesAsync(editedFiles).ConfigureAwait(false));
+            return refusal is null ? (repository, result) : (null, refusal);
         }
         catch (IOException exception)
         {
-            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, $"Git can't tell whether the files of the workspace are committed: {exception.Message}"));
+            return (null, RefactoringResult.Refuse(RefusalCodes.NotAGitRepository, $"Git can't tell whether the files of the repository are committed: {exception.Message}"));
         }
-
-        if (changed.Count > 0)
-        {
-            return (null, RefuseUncommitted("The refactoring would edit files that have uncommitted changes or are not tracked by git, which a commit would mix with it", changed));
-        }
-
-        return otherChanged.Count == 0
-            ? (repository, result)
-            : (null, RefuseUncommitted("The refactoring was checked with uncommitted changes in other source or build files, which the commit would not have, so the commit could change behavior", otherChanged));
     }
 
-    static RefactoringResult RefuseUncommitted(string why, IReadOnlyList<string> files)
+    static RefactoringResult? RefuseIfAny(string why, IReadOnlyList<string> files)
     {
+        if (files.Count == 0)
+        {
+            return null;
+        }
+
         const int MostFilesToName = 5;
         var more = files.Count > MostFilesToName ? $" and {files.Count - MostFilesToName} more" : string.Empty;
         return RefactoringResult.Refuse(

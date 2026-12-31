@@ -83,15 +83,13 @@ public partial class RenameCommitTests : IDisposable
     public async Task CommitContainsOnlyTheEditedFilesAndTheMessage()
     {
         await CreateRepositoryWithProjectAsync();
-        File.WriteAllText(PathOf("Notes.txt"), "changed, and unrelated\n");
-        File.WriteAllText(PathOf("Scratch.txt"), "untracked\n");
 
         var (exitCode, _, _) = await RunAsync(CommitRequest.Commit, json: false);
 
         Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
         Assert.Equal(ExpectedMessage, WithoutVersion(await GitAsync("log", "-1", "--format=%B")).TrimEnd());
         Assert.Equal("Calculator.cs\nProgram.cs\n", await GitAsync("show", "--name-only", "--format="));
-        Assert.Equal(" M Notes.txt\n?? Scratch.txt\n", await GitAsync("status", "--porcelain"));
+        Assert.Equal(string.Empty, await GitAsync("status", "--porcelain"));
         Assert.Equal(CalculatorSource.Replace("Double", "Twice", StringComparison.Ordinal), File.ReadAllText(PathOf("Calculator.cs")));
     }
 
@@ -165,14 +163,17 @@ public partial class RenameCommitTests : IDisposable
         Assert.Equal(CalculatorSource, File.ReadAllText(PathOf("Calculator.cs")));
     }
 
-    // The commit would not have the changes that the rename was checked with, so it could change behavior.
+    // The commit would not have the changes that the rename was checked with, and nothing tells for certain which files a build reads.
     [Theory]
     [InlineData("Other.cs", "class Other { int changed; }\n")]
     [InlineData("Sample.csproj", ProjectFile + "\n")]
     [InlineData("New.cs", "class New { }\n")]
     [InlineData("Größe.cs", "class New { }\n")]
     [InlineData("Directory.Build.props", "<Project />\n")]
-    public async Task UncommittedChangeInAnotherBuildInputIsRefusedAndNothingIsTouched(string file, string content)
+    [InlineData("Excluded.cs", "class Excluded { }\n")]
+    [InlineData("Notes.txt", "changed\n")]
+    [InlineData("Scratch.txt", "untracked\n")]
+    public async Task AnyUncommittedChangeIsRefusedAndNothingIsTouched(string file, string content)
     {
         await CreateRepositoryWithProjectAsync();
         File.WriteAllText(PathOf(file), content);
@@ -209,26 +210,25 @@ public partial class RenameCommitTests : IDisposable
         await AssertRefusedForAsync("Directory.Build.props");
     }
 
-    [Fact]
-    public async Task ChangedSourceFileThatTheWorkspaceDoesNotCompileIsNoObstacle()
+    // Git reports no change in such a file, in `git status` and everywhere else.
+    [Theory]
+    [InlineData("--assume-unchanged", "Other.cs")]
+    [InlineData("--skip-worktree", "Other.cs")]
+    [InlineData("--assume-unchanged", "Calculator.cs")]
+    public async Task FileThatGitWasToldNotToLookAtIsRefused(string option, string file)
     {
         await CreateRepositoryWithProjectAsync();
-        File.WriteAllText(PathOf("Excluded.cs"), "class Excluded { }\n");
+        await GitAsync("update-index", option, file);
 
-        var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
-
-        Assert.Equal(string.Empty, error);
-        Assert.Equal(RefactoringCommand.ExitSuccess, exitCode);
+        await AssertRefusedForAsync(file);
     }
 
     [Fact]
-    public async Task GeneratedFilesThatGitDoesNotIgnoreAreNoObstacle()
+    public async Task FileThatASparseCheckoutLeavesOutIsNoObstacle()
     {
         await CreateRepositoryWithProjectAsync();
-        File.WriteAllText(PathOf(".gitignore"), "bin/\n");
-        await GitAsync("commit", "--all", "--message", "Do not ignore obj");
-        Directory.CreateDirectory(PathOf("obj"));
-        File.WriteAllText(PathOf("obj/Sample.csproj.nuget.g.props"), "<Project />\n");
+        await GitAsync("update-index", "--skip-worktree", "Notes.txt");
+        File.Delete(PathOf("Notes.txt"));
 
         var (exitCode, _, error) = await RunAsync(CommitRequest.Commit, json: false);
 

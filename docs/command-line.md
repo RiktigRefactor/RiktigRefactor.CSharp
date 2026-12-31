@@ -31,9 +31,10 @@ When there are several, or the current directory has a solution filter (`.slnf`)
   The specification has subjects for the refactorings it lists; for Inline Variable, Remove Dead Assignment, Remove Unused Using and Introduce Guard Clause the subject is `{refactoring} in`Member``.
 - `--commit` applies the change, as `--apply` does, and then commits it with the message that `--commit-message` shows.
   It stages and commits only the files the refactoring edited, and never amends, pushes or skips hooks.
-  It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when a file the refactoring would edit has staged or unstaged changes or is not tracked.
-  It also refuses with `uncommitted-changes` when another source or build file of the workspace has such changes or is deleted, because the change was checked with them and the commit would not have them.
-  Build files, such as `Directory.Build.props`, `.editorconfig` and `.resx` files, count anywhere in the repository; ignored files, and other files such as documents, do not.
+  It refuses, before changing anything, with `not-a-git-repository` when the workspace is not in a git repository, and with `uncommitted-changes` when anything in the repository is not committed: a staged or unstaged change, or an untracked file, of any kind.
+  The change was checked with the files on disk, so only then is the commit exactly what was checked.
+  It also refuses with `uncommitted-changes` when git was told not to look at a file, with `git update-index --assume-unchanged` or `--skip-worktree`, or ignores a file that the refactoring would edit.
+  Other ignored files do not count.
   If the change is applied but git does not commit it, such as when a hook fails, the edits stay and the result has a `commit-failed` warning holding git's output; the exit code is then 3.
 - `--experimental` is needed to run any refactoring other than `rename`, `extract-iife`, `extract-method` and `move-static-member`.
   The others are experimental: they have tests, but have not been shown to keep behavior in every case they accept.
