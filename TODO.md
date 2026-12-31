@@ -5,11 +5,12 @@
 From the [adversarial passes](docs/hazards.md#adversarial-passes) of 2026-12-30.
 
 - Rename and Move Static Member now refuse a string that is the name and nothing else, wherever it is, unless it is only shown or compared (`NamesAsTexts`; see [full names in strings](docs/rename.md#full-names-in-strings)).
-  There are no numbers from real projects.
+  There are no numbers from real projects: it refuses 5 of the 1501 attacks that the two passes had accepted without a change, and all the new rules together refuse 8 of 396 on Rename and 9 of 976 on Move Static Member that the earlier corpus had accepted.
   - ⭐ O1: Keep it, and count on three real projects how many renames and moves it refuses; if too many, widen `TextsForPeople` and what counts as only compared, not the rule.
   - ❌ O2: Go back to the lists of lookups and a warning: the passes got around the lists in 12 ways.
   - ❌ O3: Refuse only in the arguments of calls and attributes of .NET's own libraries: a name that is kept first, in a variable or a field, gets through again.
 - The other refactorings that ask `MemberLookups` or `ReflectionLookups.FindMemberAsync` (Reorder Parameters, Make Method Static, Convert Static Method to Instance Method, Replace Duplicate Method with Call, Replace Parameter with Value, Extract Object from Arguments, Inline Function, Introduce Parameter, Remove Unused Returned Value) still go by the lists, and warn at most about a string that is the name.
+  The same rule there changed the outcome of 14 of their tests.
   - ⭐ O4: Give them the rule too, each with its own cases, after O1 has numbers.
   - ❌ O5: Leave them: they are experimental, but they share the hole that the passes found.
 - A constructor parameter that `System.Text.Json` matches with a property by its name: renaming `b` in `public D(int b) => B = b;` makes `Deserialize<D>` throw (`rt-json-ctor`, `rt-json-ctor2` of the Rename pass).
@@ -38,7 +39,7 @@ From the [adversarial passes](docs/hazards.md#adversarial-passes) of 2026-12-30.
 - A source generator of the workspace that was edited but not built again still generates what its last build did, so a rename can break what the next build generates.
   Compare the generator with its sources, such as by building it, or by its time, and refuse when it is older.
 - The checks of the build files still miss some of what MSBuild reads, so the tool may accept a change that it should refuse.
-  Start each with a failing test.
+  These come from reading the code, so start each with a failing test.
   - `BuildFiles` takes an import through `$(VSToolsPath)`, `$(Pkg...)` or `$(MicrosoftNET...)` for one of an installed file, also when the build files give the property a value of their own.
   - `ResourceNames` doesn't look at the metadata `ManifestResourceName`, and compares a `LogicalName` with a property or metadata, such as `$(RootNamespace).Texts.%(Filename)`, as it is written.
   - The build changes the directories in the name of a resource into identifiers, such as `my-texts` into `my_texts`, and `ResourceNames` doesn't.
@@ -76,7 +77,7 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
   - the other experimental refactorings: Extract Variable, Inline Variable, Extract Constant, Remove Dead Assignment, Introduce Guard Clause, Unroll Loop, Return from Each Branch, Inline Function, Replace Parameter with Value, Extract Object from Arguments, Make Method Static, Convert Static Method to Instance Method and Replace Duplicate Method with Call.
     They have no answers in [hazards](docs/hazards.md) yet, and no ideas in `docs/attack-ideas`; Replace Parameter with Value, Extract Object from Arguments and Replace Duplicate Method with Call had only the pass whose author saw the source.
 - Have another model make a pass over Simplify Constant Condition and Split Variable; over Replace Condition with Known Value, which had none, before it can get its ✅; and over Change Comment and Remove Comment, whose attacks also belong in the [corpus](docs/corpus.md).
-- Fuzz Move Static Member in a fifth project, which the release threshold needs.
+- Fuzz Move Static Member in a fifth project, which the release threshold needs: on `b866a1ef` it was applied 139 times in four, without a breakage.
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
 - `mise run corpus` fails at random on `attack-csharp-57-pass-context` in both extractions: its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
   It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in both, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
