@@ -15,15 +15,13 @@ public static class BuildLeftovers
     public static async Task<Solution> RemoveAsync(Solution solution, DateTime start, CancellationToken cancellationToken)
     {
         var directories = solution.Projects.SelectMany(project => NewDirectoriesOf(project, start)).Distinct(StringComparer.Ordinal).ToList();
-        foreach (var project in solution.Projects)
+        var removed = solution.Projects
+            .SelectMany(project => project.Documents.Concat(project.AdditionalDocuments).Concat(project.AnalyzerConfigDocuments))
+            .Where(document => document.FilePath is { } path && directories.Any(directory => RealPath.IsInside(directory, path)))
+            .ToList();
+        foreach (var document in removed)
         {
-            foreach (var document in project.Documents.Concat(project.AdditionalDocuments).Concat(project.AnalyzerConfigDocuments))
-            {
-                if (document.FilePath is { } path && directories.Any(directory => RealPath.IsInside(directory, path)))
-                {
-                    solution = WithTextInMemory(solution, document, await document.GetTextAsync(cancellationToken).ConfigureAwait(false));
-                }
-            }
+            solution = WithTextInMemory(solution, document, await document.GetTextAsync(cancellationToken).ConfigureAwait(false));
         }
 
         foreach (var directory in directories)
