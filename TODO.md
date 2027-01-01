@@ -82,6 +82,10 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
 - `mise run corpus` fails at random on `attack-csharp-57-pass-context` in both extractions: its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
   It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in both, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
 
+### Habit-hooks findings
+
+- `swallowed-exception` in `BuildLeftovers.Remove`: it catches only two exception types and says why it ignores them; decide whether to report them, which changes behavior, or to snooze it.
+
 ### Loading projects
 
 - Every refactoring but Change Comment and Remove Comment refuses a project with `<Analyzer Remove=...>` or `<PackageReference Remove=...>` in a target (`conditional-source-file`: OpenRA, NServiceBus).
