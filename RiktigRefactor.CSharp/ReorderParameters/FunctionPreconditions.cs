@@ -85,7 +85,7 @@ public class FunctionPreconditions(Solution solution, IMethodSymbol function, Ca
 
         foreach (var project in solution.Projects)
         {
-            foreach (var document in project.Documents.Concat(await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false)))
+            foreach (var document in await project.GetDocumentsWithGeneratedAsync(cancellationToken).ConfigureAwait(false))
             {
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
                 var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);

@@ -17,8 +17,7 @@ public static class NamesWithoutMeaning
     {
         foreach (var project in solution.Projects)
         {
-            var generated = await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var document in project.Documents.Concat(generated))
+            foreach (var document in await project.GetDocumentsWithGeneratedAsync(cancellationToken).ConfigureAwait(false))
             {
                 var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
                 var written = root.DescendantNodes().OfType<SimpleNameSyntax>().Where(name => names.Contains(name.Identifier.ValueText) && name.Parent is not (NameColonSyntax or NameEqualsSyntax)).ToList();

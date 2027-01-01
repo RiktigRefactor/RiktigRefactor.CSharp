@@ -17,8 +17,7 @@ public class SpelledTexts(SemanticModel model, ISymbol? renamed, CancellationTok
         var texts = new List<SpelledText>();
         foreach (var project in solution.Projects)
         {
-            var generated = await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false);
-            foreach (var document in project.Documents.Concat(generated))
+            foreach (var document in await project.GetDocumentsWithGeneratedAsync(cancellationToken).ConfigureAwait(false))
             {
                 var model = (await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false))!;
                 var collector = new SpelledTexts(model, renamed, cancellationToken);
