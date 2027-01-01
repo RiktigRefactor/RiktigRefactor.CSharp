@@ -6,16 +6,7 @@ namespace RiktigRefactor.CSharp.Tests;
 /// <summary>Runs the built command-line tool with the refactorings that restructure `if` statements against a small project in a temporary git repository.</summary>
 public class IfStatementCommandTests : IDisposable
 {
-    const string ProjectFile = """
-        <Project Sdk="Microsoft.NET.Sdk">
-          <PropertyGroup>
-            <OutputType>Exe</OutputType>
-            <TargetFramework>net11.0</TargetFramework>
-          </PropertyGroup>
-        </Project>
-        """;
-
-    readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
+    SampleProject? _project;
 
     public static TheoryData<string, string, string, string, string> Changes { get; } = new()
     {
@@ -65,12 +56,7 @@ public class IfStatementCommandTests : IDisposable
 
     public void Dispose()
     {
-        foreach (var file in Directory.EnumerateFiles(this._directory, "*", SearchOption.AllDirectories))
-        {
-            File.SetAttributes(file, FileAttributes.Normal);
-        }
-
-        Directory.Delete(this._directory, recursive: true);
+        this._project?.Dispose();
         GC.SuppressFinalize(this);
     }
 
@@ -78,10 +64,8 @@ public class IfStatementCommandTests : IDisposable
     [MemberData(nameof(Changes))]
     public async Task PreviewWritesNothingAndCommitAppliesAndCommits(string command, string at, string before, string after, string subject)
     {
-        await File.WriteAllTextAsync(PathOf("Sample.csproj"), ProjectFile, TestContext.Current.CancellationToken);
+        this._project = new SampleProject(ProgramWith(before));
         await File.WriteAllTextAsync(PathOf(".gitignore"), "bin/\nobj/\n", TestContext.Current.CancellationToken);
-        await File.WriteAllTextAsync(PathOf("Program.cs"), ProgramWith(before), TestContext.Current.CancellationToken);
-        await RunProcessAsync("dotnet", "restore", PathOf("Sample.csproj"));
         await CommitEverythingAsync();
         string[] arguments = [command, "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", at, "--experimental"];
 
@@ -105,7 +89,7 @@ public class IfStatementCommandTests : IDisposable
             + statements.Replace("\n", "\n        ", StringComparison.Ordinal)
             + "\n    }\n\n    static void Main() => Run(true, true, 1);\n}\n";
 
-    string PathOf(string name) => Path.Combine(this._directory, name);
+    string PathOf(string name) => this._project!.PathOf(name);
 
     async Task<string> ReadProgramAsync() => (await File.ReadAllTextAsync(PathOf("Program.cs"), TestContext.Current.CancellationToken)).ReplaceLineEndings("\n");
 
@@ -120,7 +104,7 @@ public class IfStatementCommandTests : IDisposable
         await GitAsync("commit", "--quiet", "--message", "Start");
     }
 
-    Task<string> GitAsync(params string[] arguments) => RunProcessAsync("git", ["-C", this._directory, .. arguments]);
+    Task<string> GitAsync(params string[] arguments) => RunProcessAsync("git", ["-C", PathOf("."), .. arguments]);
 
     static async Task<string> RunProcessAsync(string program, params string[] arguments)
     {
