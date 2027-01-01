@@ -11,7 +11,7 @@ namespace RiktigRefactor.CSharp.Analysis;
 /// </summary>
 public class ArgumentIndependence(SemanticModel model, CancellationToken cancellationToken)
 {
-    readonly Dictionary<ISymbol, VariableUses> _uses = [with(SymbolEqualityComparer.Default)];
+    readonly VariableUsesCache _uses = new(model, cancellationToken);
 
     public bool AreIndependent(IArgumentOperation first, IArgumentOperation second)
         => !DeclaresNameUsedIn(first.Syntax, second.Syntax)
@@ -55,8 +55,8 @@ public class ArgumentIndependence(SemanticModel model, CancellationToken cancell
             ILiteralOperation or IDefaultValueOperation => true,
             IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } self => other is null || self.Type is { IsReferenceType: true },
             IConversionOperation conversion => IsConversionWithoutEffect(conversion) && HasNoEffect(conversion.Operand, other),
-            ILocalReferenceOperation { Local: { IsRef: false } local } => other is null || UsesOf(local).IsUnchangedBy(other),
-            IParameterReferenceOperation { Parameter: { RefKind: RefKind.None } parameter } => other is null || UsesOf(parameter).IsUnchangedBy(other),
+            ILocalReferenceOperation { Local: { IsRef: false } local } => other is null || this._uses.Of(local).IsUnchangedBy(other),
+            IParameterReferenceOperation { Parameter: { RefKind: RefKind.None } parameter } => other is null || this._uses.Of(parameter).IsUnchangedBy(other),
             IFieldReferenceOperation { Field: { IsStatic: false, IsVolatile: false, IsFixedSizeBuffer: false }, Instance: IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } } => other is null,
             IUnaryOperation unary => IsArithmeticThatCannotFail(unary) && HasNoEffect(unary.Operand, other),
             IBinaryOperation binary => IsArithmeticThatCannotFail(binary) && HasNoEffect(binary.LeftOperand, other) && HasNoEffect(binary.RightOperand, other),
@@ -90,15 +90,4 @@ public class ArgumentIndependence(SemanticModel model, CancellationToken cancell
             or SpecialType.System_SByte or SpecialType.System_Byte or SpecialType.System_Int16 or SpecialType.System_UInt16
             or SpecialType.System_Int32 or SpecialType.System_UInt32 or SpecialType.System_Int64 or SpecialType.System_UInt64
             or SpecialType.System_Single or SpecialType.System_Double;
-
-    VariableUses UsesOf(ISymbol variable)
-    {
-        if (!this._uses.TryGetValue(variable, out var uses))
-        {
-            uses = new VariableUses(model, variable, cancellationToken);
-            this._uses[variable] = uses;
-        }
-
-        return uses;
-    }
 }
