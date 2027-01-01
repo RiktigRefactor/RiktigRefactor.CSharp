@@ -3,6 +3,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
+using RiktigRefactor.CSharp.Analysis;
+
 namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
@@ -53,7 +55,7 @@ public static class AmbientWrites
         var hasTypesWithCommonNames = false;
         foreach (var project in solution.Projects)
         {
-            foreach (var document in project.Documents.Concat(await project.GetSourceGeneratedDocumentsAsync(cancellationToken).ConfigureAwait(false)))
+            foreach (var document in await project.GetDocumentsWithGeneratedAsync(cancellationToken).ConfigureAwait(false))
             {
                 if (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false) is not { } root)
                 {

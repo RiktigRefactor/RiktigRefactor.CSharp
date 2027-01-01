@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Text.Json;
+﻿using System.Text.Json;
 using RiktigRefactor.CSharp.Tool;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -7,15 +6,6 @@ namespace RiktigRefactor.CSharp.Tests;
 /// <summary>Runs the reorder-parameters command logic against a small restored project on disk.</summary>
 public class ReorderParametersCommandTests : IDisposable
 {
-    const string ProjectFile = """
-        <Project Sdk="Microsoft.NET.Sdk">
-          <PropertyGroup>
-            <OutputType>Exe</OutputType>
-            <TargetFramework>net11.0</TargetFramework>
-          </PropertyGroup>
-        </Project>
-        """;
-
     const string ProgramSource = """
         class Order
         {
@@ -51,18 +41,18 @@ public class ReorderParametersCommandTests : IDisposable
 
     static readonly string[] NewOrder = ["qty", "price", "extras"];
 
-    readonly string _directory = Directory.CreateTempSubdirectory("riktig-cs-").FullName;
+    SampleProject? _project;
 
     public void Dispose()
     {
-        Directory.Delete(this._directory, recursive: true);
+        this._project?.Dispose();
         GC.SuppressFinalize(this);
     }
 
     [Fact]
     public async Task ApplyReordersTheParametersAndTheArguments()
     {
-        await CreateProjectAsync(ProgramSource);
+        CreateProject(ProgramSource);
 
         var (exitCode, _, error) = await RunAsync(NewOrder, apply: true);
 
@@ -78,7 +68,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task JsonHasTheEditsAndWritesNothing()
     {
-        await CreateProjectAsync(ProgramSource);
+        CreateProject(ProgramSource);
 
         var (exitCode, output, _) = await RunAsync(NewOrder, json: true);
 
@@ -92,7 +82,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task JsonRefusalHasAReasonForEveryBlockingCall()
     {
-        await CreateProjectAsync(SourceThatNeedsTheOption);
+        CreateProject(SourceThatNeedsTheOption);
 
         var (exitCode, output, _) = await RunAsync(NewOrder, apply: true, json: true);
 
@@ -108,7 +98,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task AllowedChangeOfTheOrderIsReportedAsAWarningAtEachCallThatNeedsIt()
     {
-        await CreateProjectAsync(SourceThatNeedsTheOption);
+        CreateProject(SourceThatNeedsTheOption);
 
         var (exitCode, _, error) = await RunAsync(NewOrder, apply: true, allowEvaluationOrderChanges: true);
 
@@ -120,7 +110,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task CommitMessageIsThatOfAProvenRefactoring()
     {
-        await CreateProjectAsync(ProgramSource);
+        CreateProject(ProgramSource);
 
         var (exitCode, output, error) = await RunForCommitMessageAsync();
 
@@ -134,7 +124,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task CommitMessageKeepsTheProvenPrefixWhenTheOptionWasNotNeeded()
     {
-        await CreateProjectAsync(ProgramSource);
+        CreateProject(ProgramSource);
 
         var (_, output, _) = await RunForCommitMessageAsync("--allow-evaluation-order-changes");
 
@@ -144,7 +134,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task CommitMessageSaysThatBehaviorMayChangeWhenTheOptionWasNeeded()
     {
-        await CreateProjectAsync(SourceThatNeedsTheOption);
+        CreateProject(SourceThatNeedsTheOption);
 
         var (_, output, _) = await RunForCommitMessageAsync("--allow-evaluation-order-changes");
 
@@ -157,7 +147,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task AMissingNameIsRefused()
     {
-        await CreateProjectAsync(ProgramSource);
+        CreateProject(ProgramSource);
 
         var (exitCode, _, error) = await RunAsync(["qty", "price"], apply: true);
 
@@ -169,7 +159,7 @@ public class ReorderParametersCommandTests : IDisposable
     [Fact]
     public async Task TheBuiltToolTakesTheOptions()
     {
-        await CreateProjectAsync(SourceThatNeedsTheOption);
+        CreateProject(SourceThatNeedsTheOption);
 
         var (exitCode, output, error) = await ExperimentalRefactoringsTests.RunToolAsync(
             "reorder-parameters", "--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", "3:23", "--parameters", "qty,price", "extras", "--allow-evaluation-order-changes", "--experimental");
@@ -182,35 +172,11 @@ public class ReorderParametersCommandTests : IDisposable
     Task<(int ExitCode, string Output, string Error)> RunForCommitMessageAsync(params string[] flags)
         => CommandLineRun.RunAsync("reorder-parameters", ["--workspace", PathOf("Sample.csproj"), "--file", PathOf("Program.cs"), "--at", "3:23", "--parameters", "qty", "price", "extras", "--commit-message", .. flags]);
 
-    string ReadProgram() => File.ReadAllText(PathOf("Program.cs"));
+    string ReadProgram() => this._project!.ReadProgram();
 
-    async Task CreateProjectAsync(string source)
-    {
-        WriteProject(source);
-        await RestoreAsync();
-    }
+    void CreateProject(string source) => this._project = new SampleProject(source);
 
-    string PathOf(string name) => Path.Combine(this._directory, name);
-
-    void WriteProject(string source)
-    {
-        File.WriteAllText(PathOf("Sample.csproj"), ProjectFile);
-        File.WriteAllText(PathOf("Program.cs"), source);
-    }
-
-    async Task RestoreAsync()
-    {
-        var dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
-        var startInfo = new ProcessStartInfo(dotnet, ["restore", PathOf("Sample.csproj")])
-        {
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
-        using var restore = Process.Start(startInfo)!;
-        var output = await restore.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
-        await restore.WaitForExitAsync(TestContext.Current.CancellationToken);
-        Assert.True(restore.ExitCode == 0, output);
-    }
+    string PathOf(string name) => this._project!.PathOf(name);
 
     async Task<(int ExitCode, string Output, string Error)> RunAsync(IReadOnlyList<string> parameters, bool apply = false, bool json = false, bool allowEvaluationOrderChanges = false)
     {

@@ -22,8 +22,7 @@ public class FileChanges(IReadOnlyList<FileChange> changes)
             {
                 if (change.OldBytes is null)
                 {
-                    // Something that appeared there since the tool looked is not the tool's to write or to remove.
-                    await using var created = new FileStream(change.Path, FileMode.CreateNew, FileAccess.Write);
+                    await CreateEmptyAsync(change.Path).ConfigureAwait(false);
                 }
 
                 begun.Add(change);
@@ -34,6 +33,12 @@ public class FileChanges(IReadOnlyList<FileChange> changes)
         {
             throw new IOException($"The change can't be written: {exception.Message} {PutBack(begun)}", exception);
         }
+    }
+
+    /// <summary>Something that appeared there since the tool looked is not the tool's to write or to remove, so this fails then.</summary>
+    static async Task CreateEmptyAsync(string path)
+    {
+        await using var created = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
     }
 
     /// <summary>Opening a file for writing finds one that is read-only or locked before anything is written.</summary>
@@ -59,28 +64,31 @@ public class FileChanges(IReadOnlyList<FileChange> changes)
     /// <returns>What the files hold now.</returns>
     static string PutBack(List<FileChange> written)
     {
-        var problems = new List<string>();
-        foreach (var change in written)
-        {
-            try
-            {
-                if (change.OldBytes is { } oldBytes)
-                {
-                    File.WriteAllBytes(change.Path, oldBytes.Span);
-                }
-                else
-                {
-                    File.Delete(change.Path);
-                }
-            }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-            {
-                problems.Add($"`{change.Path}` ({exception.Message})");
-            }
-        }
-
+        var problems = written.Select(TryPutBack).OfType<string>().ToList();
         return problems.Count == 0
             ? "Every file is as it was before."
             : $"These files could not be put back as they were, so check them: {string.Join(", ", problems)}.";
+    }
+
+    /// <returns>Why the file could not be put back, or null when it was.</returns>
+    static string? TryPutBack(FileChange change)
+    {
+        try
+        {
+            if (change.OldBytes is { } oldBytes)
+            {
+                File.WriteAllBytes(change.Path, oldBytes.Span);
+            }
+            else
+            {
+                File.Delete(change.Path);
+            }
+
+            return null;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return $"`{change.Path}` ({exception.Message})";
+        }
     }
 }
