@@ -81,6 +81,8 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
 - Both extractions accept a selection that then reads an old value when a project that references this one keeps the pointer: for an `override`, a method of an interface or a delegate that gets a variable by `ref` or `in`, such as `taker.Take(ref x)`, `LastingReferences.MayRunUnsafeCode` asks only this project and what it references whether they use unsafe code.
   Ask every project of the solution that references it, and count what a refusal for code that is not loaded would cost.
+- Checks that follow a call to the code that it runs, such as `ReachableCode` and `OperationEffects`, go by the method that it names, also when a source generator intercepts the call (`SemanticModel.GetInterceptorMethod`); only `LastingReferences` and `UsesOfThis` look for the one that runs.
+  A generator that writes other code in another configuration is not noticed anywhere.
 - The compiler makes `new P(1)` where its value goes, so a constructor or setter that keeps a pointer to `this` keeps one to the variable or the argument there; the extractions refuse it (`NewStructs`), but these accept it and change the output:
   - Extract Variable, as in `P p = new P(1);`, `new P(1) is var p`, `new P(1).Read()` or `F(b: new P(1), a: Change())`;
   - Inline Function, when the function returns `new P(x)` or the call passes `new P(1)`;
