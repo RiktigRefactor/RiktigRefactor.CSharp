@@ -1204,4 +1204,13 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // The pointer is made outside the body that holds the selection.
+    [Fact]
+    [Spec("C# spec §15.11.2 Constructor initializers")]
+    public Task AddressTakenInConstructorInitializer()
+        => ExtractMethodCase.InDirectory("refuse/address-taken-in-constructor-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }
