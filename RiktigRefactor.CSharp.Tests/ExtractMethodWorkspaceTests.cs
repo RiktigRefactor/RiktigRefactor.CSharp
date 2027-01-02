@@ -420,10 +420,7 @@ public class ExtractMethodWorkspaceTests
         return await ExtractAsync(solution, "Shared.cs", "amount / 4", "Quarter");
     }
 
-    static async Task<RefactoringResult> ExtractAsync(Solution solution, string file, string selected, string newName)
-    {
-        return await ExtractAsync(solution.Projects.First().Documents.Single(document => document.Name == file), selected, newName);
-    }
+    static async Task<RefactoringResult> ExtractAsync(Solution solution, string file, string selected, string newName) => await ExtractAsync(solution.Projects.First().Documents.Single(document => document.Name == file), selected, newName);
 
     static async Task<RefactoringResult> ExtractAsync(Document document, string selected, string newName)
     {
