@@ -1244,6 +1244,62 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler makes the struct in `p`, so the constructor keeps a pointer to `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An assignment also makes the struct in `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructorOfAssignedStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor-of-assigned-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The struct waits in a temporary variable, where it was made, while the other argument changes it.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task AddressOfArgumentKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-argument-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method gets a reference to the variable in which the object initializer ran.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressOfArgumentKeptByInitAccessor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-argument-kept-by-init-accessor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern variable is where the struct was made.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructorInSwitchExpression()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor-in-switch-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Nothing names `p`, but the constructor keeps a pointer to it, and in the new method it would stop existing.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressOfSelectionLocalKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-selection-local-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The pointer is made outside the body that holds the selection.
     [Fact]
     [Spec("C# spec §15.11.2 Constructor initializers")]

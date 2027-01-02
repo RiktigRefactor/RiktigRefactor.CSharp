@@ -905,6 +905,15 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The compiler makes the struct in `p`, so the constructor keeps a pointer to `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructor()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The pointer is made outside the body that holds the selection.
     [Fact]
     [Spec("C# spec §15.11.2 Constructor initializers")]

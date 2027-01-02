@@ -119,4 +119,11 @@ public class ExpressionExtractMethodCaseTests
     [Spec("C# spec §12.8.12 Element access")]
     public Task RangeOfString()
         => ExtractMethodCase.InDirectory("expression/range-of-string").RunAsync();
+
+    // The method returns a copy, and the struct that the constructor keeps a pointer to ends with the method, as before.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task ReturnedStructWhoseConstructorKeepsAddress()
+        => ExtractMethodCase.InDirectory("expression/returned-struct-whose-constructor-keeps-address")
+            .RunAsync();
 }

@@ -27,11 +27,35 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
             .Concat(code.DescendantNodes().OfType<PatternSyntax>().SelectMany(FindVariablesAssignedByDeconstruct))
             .ToHashSet(SymbolEqualityComparer.Default);
 
-    /// <summary>The variables that may hold a struct that has kept a reference to them, because a type parameter stands for it.</summary>
+    /// <summary>The variables that may hold a struct that has kept a reference to them: one that a type parameter stands for, or one that is made in the variable.</summary>
     public HashSet<ISymbol> FindVariablesThatMayReferToThemselves(SyntaxNode code)
         => code.DescendantNodes().OfType<IdentifierNameSyntax>().Where(IsReferredToByTypeParameter)
+            .Concat(code.DescendantNodes().OfType<AssignmentExpressionSyntax>().Where(assignment => MayReferToItself(assignment.Right)).Select(assignment => assignment.Left))
             .SelectMany(FindVariables)
+            .Concat(code.DescendantNodes().SelectMany(FindVariablesDeclaredAsNewStructs))
+            .Where(variable => TypeOfVariable(variable) is { IsReferenceType: false })
             .ToHashSet(SymbolEqualityComparer.Default);
+
+    /// <summary>True if something may refer to the place that <paramref name="expression"/> gives its value to.</summary>
+    public bool IsNewStructThatMayBeReferenced(ExpressionSyntax expression)
+        => MayReferToItself(expression) && !(model.GetOperation(expression, cancellationToken) is { } value && NewStructs.IsReturnedAtOnce(value));
+
+    bool MayReferToItself(ExpressionSyntax expression) => expression switch
+    {
+        ParenthesizedExpressionSyntax parenthesized => MayReferToItself(parenthesized.Expression),
+        PostfixUnaryExpressionSyntax suppression when suppression.IsKind(SyntaxKind.SuppressNullableWarningExpression) => MayReferToItself(suppression.Operand),
+        _ => model.GetOperation(expression, cancellationToken) is { } value
+            && new NewStructs(type => MembersMayRunUnsafeCode(type) || StructTypes.IsOrHoldsTypeParameter(type)).MayReferToItself(value),
+    };
+
+    IEnumerable<ISymbol> FindVariablesDeclaredAsNewStructs(SyntaxNode node) => node switch
+    {
+        VariableDeclaratorSyntax { Initializer.Value: { } value } declarator when MayReferToItself(value) => model.GetDeclaredSymbol(declarator, cancellationToken) is { } variable ? [variable] : [],
+        IsPatternExpressionSyntax test when MayReferToItself(test.Expression) => FindVariablesDeclaredIn(test.Pattern),
+        SwitchStatementSyntax choice when MayReferToItself(choice.Expression) => choice.Sections.SelectMany(section => section.Labels).SelectMany(FindVariablesDeclaredIn),
+        SwitchExpressionSyntax choice when MayReferToItself(choice.GoverningExpression) => choice.Arms.Select(arm => arm.Pattern).SelectMany(FindVariablesDeclaredIn),
+        _ => [],
+    };
 
     /// <summary>The struct that a type parameter stands for is not known, so its members may keep a reference to the variable they are called on.</summary>
     bool IsReferredToByTypeParameter(IdentifierNameSyntax name)

@@ -540,13 +540,23 @@ public static class ExtractionPreconditions
     }
 
     /// <summary>
-    /// A struct can keep a pointer to itself in code that the selection does not show: a member of the unknown struct that a type parameter stands for.
+    /// A struct can keep a pointer to itself in code that the selection does not show: its constructor, or a member of the unknown struct that a type parameter stands for.
     /// After the other checks, whose reasons are more specific.
     /// </summary>
     static RefusalReason? FindStructThatMayReferToItself(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
     {
         var at = plan.Selection.TopLevelNodes.First();
-        var referenced = new LastingReferences(model, cancellationToken).FindVariablesThatMayReferToThemselves(OutermostFunctionAround(at));
+        var references = new LastingReferences(model, cancellationToken);
+        if (plan.Selection.Expression is { } expression && references.IsNewStructThatMayBeReferenced(expression))
+        {
+            return Refuse(
+                RefusalCodes.RefOrPointerAcrossBoundary,
+                $"`{ShortText.CutKeepingLineBreaks(expression)}` may make a struct whose constructor or setters keep a pointer to it, and the {form.Noun} would return a copy.",
+                expression,
+                null);
+        }
+
+        var referenced = references.FindVariablesThatMayReferToThemselves(OutermostFunctionAround(at));
         if (plan.VariablesFromOutside.Concat(plan.VariablesReturned).FirstOrDefault(referenced.Contains) is { } variable)
         {
             return RefuseCopyOfReferenced(variable, at, form);
