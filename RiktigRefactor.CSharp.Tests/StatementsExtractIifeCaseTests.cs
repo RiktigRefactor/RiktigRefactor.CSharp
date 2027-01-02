@@ -165,6 +165,14 @@ public class StatementsExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("statements/captured-loop-variable")
             .RunAsync();
 
+    // The project has code that keeps pointers, but the structs have only fields, automatic properties and what the compiler generates, and nothing else gets a reference to the variables.
+    [Fact]
+    [Spec("C# feature: record structs")]
+    [Spec("C# spec §15.7.4 Automatically implemented properties")]
+    public Task StructWithoutCodeBesideUnsafeCode()
+        => ExtractIifeCase.InDirectory("statements/struct-without-code-beside-unsafe-code")
+            .RunAsync();
+
     // What another method does in another configuration changes nothing that the selection binds to.
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]

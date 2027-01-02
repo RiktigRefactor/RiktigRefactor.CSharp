@@ -7556,6 +7556,115 @@ method-2026-12-22b-writes-ref i: accepted
 method-2026-12-22b-writes-ref j: refused, declaration-escapes
 method-2026-12-22b-writes-ref k: accepted
 method-2026-12-22b-writes-ref l: accepted
+method-2026-12-30-review-p1-bang-assign a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-bang-declared-inside a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-bang-local a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-bang-ternary a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-bang-tuple a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-bang-whole a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-checked-ref a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-and a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-catch a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-do a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-for a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-if a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-ternary a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-whenarm a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-whenswitch a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-optrue-while a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p1-paren-bang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-cond-block a: accepted
+method-2026-12-30-review-p2-cond-in a: accepted
+method-2026-12-30-review-p2-fixed-bang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-fixed-plain a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-handler-append a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-handler-arg a: accepted
+method-2026-12-30-review-p2-handler-block a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-handler-receiver a: accepted
+method-2026-12-30-review-p2-paren-cond-recv a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-query a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p2-tuple-conv a: accepted
+method-2026-12-30-review-p2-tuple-conv-explicit a: accepted
+method-2026-12-30-review-p3-enum-colladd a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-decon a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-deconpat a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-foreach a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-spread a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-spreadtuple a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-enum-switchpat a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ext-compound a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ext-incr a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ext-method a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ext-prop a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ext-proppattern a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-iface-default a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-implicit-in a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-andalso a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-compound a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-condand a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-eq a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-lambda a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-neg a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-op-plus a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-addr a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-addrbang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-aspointer a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-createspan a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-createspanbang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-delegate a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-dyn a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-fnptr a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-fnptrbang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-foreachspan a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-inbang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-inreflocal a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-makeref a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-refbang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-ptr-spanctor a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-autoprop a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-field a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-generic a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-kvp a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-nested a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-nullfield a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-positional a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-tuplefield a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-tostring-typeparam a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p3-unsafeaccessor a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p4-safe-int-bang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p5-safe-after a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p5-safe-checked-inside a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p5-safe-inside a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p6-int-bang a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p6-int-checked a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p7-unchecked-ref a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-ctor a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-decon-decl a: accepted
+method-2026-12-30-review-p8-decon-foreach a: accepted
+method-2026-12-30-review-p8-decon-typed a: accepted
+method-2026-12-30-review-p8-event a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-exprprop a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-fieldkw a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-fixedbuf a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-indexer a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-inline a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-ctor a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-delegate a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-dyn a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-typed a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-var a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-out-virtual a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-partialprop a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-pos-pattern a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-pos-switch a: accepted
+method-2026-12-30-review-p8-pos-typed a: refused, ref-or-pointer-across-boundary
+method-2026-12-30-review-p8-pos-var a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-in a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-in-record a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-out a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-prop-init a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-ref a: refused, ref-or-pointer-across-boundary
+method-2027-01-01-review-ctor-targettyped a: refused, ref-or-pointer-across-boundary
 round2-2026-12-24-alias inlarr2: refused, ref-or-pointer-across-boundary
 round2-2026-12-24-alias inlarr: refused, ref-or-pointer-across-boundary
 round2-2026-12-24-alias tparamcap: refused, captured-variable

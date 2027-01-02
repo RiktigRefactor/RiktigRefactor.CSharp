@@ -79,6 +79,9 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
 - Have another model make a pass over Simplify Constant Condition and Split Variable; over Replace Condition with Known Value, which had none, before it can get its ✅; and over Change Comment and Remove Comment, whose attacks also belong in the [corpus](docs/corpus.md).
 - Fuzz Move Static Member in a fifth project, which the release threshold needs: on `b866a1ef` it was applied 139 times in four, without a breakage.
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
+- Both extractions accept two selections that then read an old value, because `LastingReferences` misses a reference that unsafe code keeps:
+  - a variable whose type is a type parameter, when `foreach` calls the `GetEnumerator` of the struct in it;
+  - `new P(1)` as the selection, in `P p = new P(1);`, when the constructor keeps a pointer to `this`, because the compiler constructs `p` in place.
 - `mise run corpus` fails at random on `attack-csharp-57-pass-context` in both extractions: its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
   It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in both, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
 
@@ -143,7 +146,9 @@ Core refactorings:
   - a local whose name is also in a generated file, and any method that a generated file calls (`generated-code`); the first is on common code;
   - tuple elements.
 - Both extractions:
-  - even a read of the user's own struct, such as `readonly record struct P(int X)`, when its project uses a compiled package other than .NET's or Roslyn's (`ref-or-pointer-across-boundary`): `LastingReferences` asks whether the struct's whole project may use pointers; ask it of the struct's own members and what they call instead;
+  - a variable of the user's own struct whose members have bodies, when its project has unsafe code or uses a compiled package other than .NET's or Roslyn's (`ref-or-pointer-across-boundary`): accept it when nothing that the members do or call can keep a pointer to `this` (`StructsWithoutCode`).
+    A prototype accepted 2569 more selections of 51531 in ScottPlot, 136 of 23455 in Mapsui.Nts and 24 of 19338 in Mapsui.Rendering.Skia, where structs without code alone give 7, 105 and 24;
+  - a read of a property of a mutable struct that also has a setter, such as `public int X { get; set; }` (`struct-mutation-possible`): `StructCopies.IsReadOnly` asks about the setter too;
   - one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with the same code, such as a `DateTime` local declared in the selection, a local of a library's struct (`SymbolRenameOptions` in `RenameInCompilingCodeAsync`), `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection;
   - a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it;
   - a variable that the selection declares and a lambda captures, when a label before the selection in its block has a `goto` that can't run after the selection, or when the variable is declared in a block inside the selection, which each run enters again; and in Extract Method, any `goto case` or `goto default` in a `switch` around the selection;

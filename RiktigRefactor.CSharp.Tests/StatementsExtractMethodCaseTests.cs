@@ -197,6 +197,14 @@ public class StatementsExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("statements/conditional-statement-in-another-member")
             .RunAsync();
 
+    // The project has code that keeps pointers, but the structs have only fields, automatic properties and what the compiler generates, and nothing else gets a reference to the variables.
+    [Fact]
+    [Spec("C# feature: record structs")]
+    [Spec("C# spec §15.7.4 Automatically implemented properties")]
+    public Task StructWithoutCodeBesideUnsafeCode()
+        => ExtractMethodCase.InDirectory("statements/struct-without-code-beside-unsafe-code")
+            .RunAsync();
+
     // The end of the new method disposes the inner resource where the end of the block did, before the outer one, and after the total is read.
     [Fact]
     [Spec("C# spec §13.14 The using statement")]

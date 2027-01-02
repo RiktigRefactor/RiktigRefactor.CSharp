@@ -25,7 +25,7 @@ A variable that the selection writes and that code could still see, such as a ca
 Besides what the [refusal codes](../refusal-codes.md) tell, it refuses:
 
 - a local that the selection declares and whose address may be kept, as by `Unsafe.AsPointer`, a span over it, or a method that may use pointers and takes it by `ref` or `in`;
-- a variable of a struct type from a compiled library, or from a project that uses one; the libraries of .NET and of its compiler (`Microsoft.CodeAnalysis`) are trusted not to keep a pointer to it;
+- a variable of a struct type from a compiled library, or from a project that uses one or has unsafe code, unless the struct and the structs in its fields have only fields, automatic properties and what the compiler generates, as in `record struct Point(int X)`, and every use of the variable copies its value, unlike `ref`, `in` or a `foreach` over it; the libraries of .NET and of its compiler (`Microsoft.CodeAnalysis`) are trusted not to keep a pointer to it;
 - a `using` declaration, unless the selection goes on to the end of its block or its `return` leaves the function;
 - a local that `Unsafe.SkipInit` leaves without a value;
 - a selection with a `return` in top-level statements, or in a function that returns a type without a name;

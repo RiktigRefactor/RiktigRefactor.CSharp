@@ -476,6 +476,33 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // The first read of `p.X`, before the selection, calls the getter, which keeps a pointer to `p`, and `Poke` writes through it between the reads in the selection.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByStructGetter()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-struct-getter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `number!` is the variable itself, so `ref number!` refers to it.
+    [Fact]
+    [Spec("C# spec §12.8.9 Null-forgiving expressions")]
+    public Task AddressTakenThroughNullForgivingOperator()
+        => ExtractIifeCase.InDirectory("refuse/address-taken-through-null-forgiving-operator")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `checked(number)` and `unchecked(number)` are the variable itself, also in parentheses.
+    [Fact]
+    [Spec("C# spec §12.8.20 The checked and unchecked operators")]
+    public Task AddressTakenThroughCheckedExpression()
+        => ExtractIifeCase.InDirectory("refuse/address-taken-through-checked-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A user-defined operator takes the variable by `in` and keeps a pointer to it.
     [Fact]
     [Spec("C# spec §15.10 Operators")]
@@ -857,5 +884,14 @@ public class RefusalExtractIifeCaseTests
     public Task VariableChangedThroughFunctionPointer()
         => ExtractIifeCase.InDirectory("refuse/variable-changed-through-function-pointer")
             .ExpectRefusal("ref-or-pointer-across-boundary")
+            .RunAsync();
+
+    // The initializer of the field runs in the primary constructor, and keeps a pointer to the argument.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByInitializerOfStruct()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-initializer-of-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
             .RunAsync();
 }

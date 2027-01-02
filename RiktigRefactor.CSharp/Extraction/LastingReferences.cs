@@ -11,16 +11,20 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// the operands of <c>&amp;</c>, <c>ref</c> and <c>__makeref</c>, the variables passed by reference to something that can keep the reference after the call, also as the operand of a conversion or the receiver of an indexer,
 /// the variables a <c>fixed</c> statement pins, and the variables whose fixed-size buffers are read as pointers.
 /// </summary>
-public class LastingReferences(SemanticModel model, CancellationToken cancellationToken)
+public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
 {
-    readonly UnsafeCodeReach _unsafeCodeReach = new(model.Compilation, cancellationToken);
+    readonly StructsWithoutCode _structsWithoutCode = new(unsafeCodeReach, cancellationToken);
+
+    public LastingReferences(SemanticModel model, CancellationToken cancellationToken)
+        : this(model, new UnsafeCodeReach(model.Compilation, cancellationToken), cancellationToken)
+    {
+    }
 
     public HashSet<ISymbol> FindVariables(SyntaxNode code)
         => code.DescendantNodes()
             .SelectMany(FindReferencedExpressions)
-            .Select(FindVariable)
-            .Where(variable => variable is not null)
-            .Select(variable => variable!)
+            .SelectMany(FindVariables)
+            .Concat(code.DescendantNodes().OfType<PatternSyntax>().SelectMany(FindVariablesAssignedByDeconstruct))
             .ToHashSet(SymbolEqualityComparer.Default);
 
     IEnumerable<ExpressionSyntax> FindReferencedExpressions(SyntaxNode node) => node switch
@@ -41,26 +45,48 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
         _ => [],
     };
 
-    /// <summary>The variable that holds the value <paramref name="expression"/> denotes, if that is a local or a parameter, or a part of one.</summary>
-    ISymbol? FindVariable(ExpressionSyntax? expression) => expression switch
+    /// <summary>The locals and parameters that <paramref name="expression"/> can denote, or denote a part of. Every one in a kind of expression that is not known counts.</summary>
+    IEnumerable<ISymbol> FindVariables(ExpressionSyntax expression) => expression switch
     {
-        ParenthesizedExpressionSyntax parenthesized => FindVariable(parenthesized.Expression),
-        MemberAccessExpressionSyntax access when IsValueType(access.Expression) => FindVariable(access.Expression),
-        ElementAccessExpressionSyntax access when IsValueType(access.Expression) => FindVariable(access.Expression),
+        ParenthesizedExpressionSyntax parenthesized => FindVariables(parenthesized.Expression),
+        PostfixUnaryExpressionSyntax suppression when suppression.IsKind(SyntaxKind.SuppressNullableWarningExpression) => FindVariables(suppression.Operand),
+        CheckedExpressionSyntax check => FindVariables(check.Expression),
+        RefExpressionSyntax reference => FindVariables(reference.Expression),
+        ConditionalExpressionSyntax choice => FindVariables(choice.WhenTrue).Concat(FindVariables(choice.WhenFalse)),
+        MemberAccessExpressionSyntax access => IsValueType(access.Expression) ? FindVariables(access.Expression) : [],
+        ElementAccessExpressionSyntax access => IsValueType(access.Expression) ? FindVariables(access.Expression) : [],
+        _ when MakesValue(expression) => [],
+        _ => expression.DescendantNodesAndSelf().Select(FindVariable).OfType<ISymbol>(),
+    };
+
+    ISymbol? FindVariable(SyntaxNode node) => node switch
+    {
         IdentifierNameSyntax name => model.GetSymbolInfo(name, cancellationToken).Symbol is ISymbol symbol and (ILocalSymbol or IParameterSymbol) ? symbol : null,
+        SingleVariableDesignationSyntax designation => model.GetDeclaredSymbol(designation, cancellationToken) as ILocalSymbol,
         _ => null,
     };
 
+    /// <summary>
+    /// The compiler passes a reference to a temporary variable that holds such a value.
+    /// What a call or an object creation returns a reference to was passed to it by reference, and its arguments and receiver are looked at themselves.
+    /// </summary>
+    static bool MakesValue(ExpressionSyntax expression)
+        => expression is LiteralExpressionSyntax or InvocationExpressionSyntax or BaseObjectCreationExpressionSyntax or BinaryExpressionSyntax or PrefixUnaryExpressionSyntax or PostfixUnaryExpressionSyntax
+            or InstanceExpressionSyntax or DefaultExpressionSyntax or TypeOfExpressionSyntax or SizeOfExpressionSyntax or InterpolatedStringExpressionSyntax or IsPatternExpressionSyntax
+            or ArrayCreationExpressionSyntax or ImplicitArrayCreationExpressionSyntax or CollectionExpressionSyntax or AnonymousFunctionExpressionSyntax or TupleExpressionSyntax or AwaitExpressionSyntax or SwitchExpressionSyntax;
+
     bool IsValueType(ExpressionSyntax expression) => model.GetTypeInfo(expression, cancellationToken).Type is { IsReferenceType: false };
 
+    /// <summary>Which method a `dynamic` call passes a reference to is only known at run time.</summary>
     bool IsKeptByCall(ArgumentSyntax argument)
-        => model.GetOperation(argument, cancellationToken) is IArgumentOperation { Parameter: { RefKind: not RefKind.None, ContainingSymbol: var member } }
-            && member switch
-            {
-                IMethodSymbol method => CanKeepReference(method) || MayRunUnsafeCode(method),
-                IPropertySymbol indexer => AccessorsCanKeepReferences(indexer),
-                _ => false,
-            };
+        => (model.GetOperation(argument, cancellationToken) as IArgumentOperation)?.Parameter switch
+        {
+            null => argument.RefKindKeyword != default,
+            { RefKind: RefKind.None } => false,
+            { ContainingSymbol: IMethodSymbol method } => CanKeepReference(method) || MayRunUnsafeCode(method),
+            { ContainingSymbol: IPropertySymbol indexer } => AccessorsCanKeepReferences(indexer),
+            _ => true,
+        };
 
     bool AccessorsCanKeepReferences(IPropertySymbol property)
         => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && (CanKeepReference(accessor) || MayRunUnsafeCode(accessor)));
@@ -93,9 +119,14 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     /// An implementation chosen at run time, such as an override or the target of a delegate, is taken to be in the code that calls it or in the assemblies that code references.
     /// </summary>
     bool MayRunUnsafeCode(IMethodSymbol method)
-        => method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
-            || this._unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
-            || (HasImplementationChosenAtRunTime(method) && this._unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly));
+        => !IsHarmlessMemberOfStructWithoutCode(method)
+            && (method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
+                || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
+                || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly)));
+
+    /// <summary>The initializers of fields and properties run in the primary constructor, and can pass on a reference that it is given.</summary>
+    bool IsHarmlessMemberOfStructWithoutCode(IMethodSymbol method)
+        => method.Parameters.All(parameter => parameter.RefKind == RefKind.None) && this._structsWithoutCode.Contains(method.ContainingType);
 
     static bool HasImplementationChosenAtRunTime(IMethodSymbol method)
         => method.MethodKind is MethodKind.DelegateInvoke or MethodKind.FunctionPointerSignature
@@ -138,21 +169,39 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
 
     /// <summary>
     /// Members of a struct get a reference to the variable they are called on, often without any syntax at the call, as in <c>foreach</c>, <c>using</c> or deconstruction;
-    /// a struct from code that may use pointers may keep it.
+    /// a struct from code that may use pointers may keep it, unless it has only fields, automatic properties and what the compiler generates (<see cref="StructsWithoutCode"/>), and this use of the variable copies its value (<see cref="CopiedValues"/>).
     /// </summary>
     bool HasTypeWhoseMembersCanKeepReferences(IdentifierNameSyntax name)
-        => model.GetSymbolInfo(name, cancellationToken).Symbol switch
-        {
-            ILocalSymbol local => MembersMayRunUnsafeCode(local.Type),
-            IParameterSymbol parameter => MembersMayRunUnsafeCode(parameter.Type),
-            _ => false,
-        };
+        => TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol) is { } type
+            && IsFromCodeThatMayUsePointers(type)
+            && (MembersMayRunUnsafeCode(type) || model.GetOperation(name, cancellationToken) is not { } use || !new CopiedValues(MayRunUnsafeCode).IsCopied(use));
 
-    bool MembersMayRunUnsafeCode(ITypeSymbol type) => type switch
+    static ITypeSymbol? TypeOfVariable(ISymbol? symbol) => symbol switch
     {
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => this._unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || named.TypeArguments.Any(MembersMayRunUnsafeCode),
+        ILocalSymbol local => local.Type,
+        IParameterSymbol parameter => parameter.Type,
+        _ => null,
+    };
+
+    /// <summary>The variables that a positional pattern declares, when the <c>Deconstruct</c> that assigns them may keep a reference to them: the compiler can pass it the variables themselves.</summary>
+    IEnumerable<ISymbol> FindVariablesAssignedByDeconstruct(PatternSyntax pattern)
+        => MayKeepWhatItAssigns(pattern) ? pattern.DescendantNodes().Select(FindVariable).OfType<ISymbol>() : [];
+
+    /// <summary>The compiler does not say which <c>Deconstruct</c> a `var (a, b)` pattern calls.</summary>
+    bool MayKeepWhatItAssigns(PatternSyntax pattern) => pattern switch
+    {
+        VarPatternSyntax { Designation: ParenthesizedVariableDesignationSyntax } => unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly),
+        RecursivePatternSyntax { PositionalPatternClause: not null } => model.GetOperation(pattern, cancellationToken) is not IRecursivePatternOperation positional
+            || (positional.DeconstructSymbol is IMethodSymbol method && (CanKeepReference(method) || MayRunUnsafeCode(method))),
         _ => false,
     };
+
+    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) && !this._structsWithoutCode.Contains(named));
+
+    bool IsFromCodeThatMayUsePointers(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly));
+
+    static bool IsOrHoldsStruct(ITypeSymbol type, Predicate<INamedTypeSymbol> condition)
+        => type is INamedTypeSymbol { TypeKind: TypeKind.Struct } named && (condition(named) || named.TypeArguments.Any(argument => IsOrHoldsStruct(argument, condition)));
 
     /// <summary>A user-defined operator can take its operands by <c>in</c> or <c>ref</c>.</summary>
     bool IsOperandOfOperatorThatCanKeepReferences(ExpressionSyntax expression)
@@ -195,7 +244,7 @@ public class LastingReferences(SemanticModel model, CancellationToken cancellati
     bool IsSpreadByExtension(IOperation operation)
         => operation is { Parent: ISpreadOperation, Type: { IsReferenceType: false } type }
             && !type.GetMembers(WellKnownMemberNames.GetEnumeratorMethodName).Any()
-            && this._unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly);
+            && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly);
 
     bool IsInlineArrayUsedAsSpan(ExpressionSyntax expression)
     {

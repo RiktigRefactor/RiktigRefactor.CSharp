@@ -451,6 +451,9 @@ independent-2026-12-24-forms a9: accepted
 independent-2026-12-24-inparam a: accepted
 independent-2026-12-24-inparam b: accepted
 independent-2026-12-24-inparam c: accepted
+method-2026-12-30-review-p4-bang-caller a: refused, name-collision
+method-2026-12-30-review-p4-bang-inside a: refused, name-collision
+method-2027-01-01-review-caller-arg a: refused, name-collision
 order-3-2026-12-24-fixed dx: accepted
 order-3-2026-12-24-fixed dy: accepted
 order-3-2026-12-24-fixed lafter: accepted
