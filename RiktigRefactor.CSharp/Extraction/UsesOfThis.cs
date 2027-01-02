@@ -38,12 +38,13 @@ public class UsesOfThis(SemanticModel model, CancellationToken cancellationToken
     static IEnumerable<SyntaxNode> AccessorsWithCode(BasePropertyDeclarationSyntax property)
         => property.AccessorList?.Accessors.Where(accessor => accessor is not { Body: null, ExpressionBody: null, AttributeLists.Count: 0 }) ?? [];
 
-    /// <summary>The compiler does not say what an operation of the kind `None` does, such as a <c>fixed</c> statement, and has no operation for an automatic accessor that has an attribute.</summary>
+    /// <summary>The compiler does not say what an operation of the kind `None` does, such as a <c>fixed</c> statement, and has no operation for an automatic accessor that has an attribute. A call names another method than the one that runs when a source generator intercepts it.</summary>
     bool OnlyCopiesThis(SyntaxNode code)
         => model.GetOperation(code, cancellationToken) is { } body
             && body.DescendantsAndSelf().All(operation => operation switch
             {
                 { Kind: OperationKind.None or OperationKind.Invalid } => false,
+                IInvocationOperation { Syntax: InvocationExpressionSyntax call } when model.GetInterceptorMethod(call, cancellationToken) is not null => false,
                 ICollectionExpressionOperation collection => !NewStructs.IsFilledInPlace(collection),
                 _ => !MayBePartOfThis(operation) || Copies.IsCopied(operation),
             });

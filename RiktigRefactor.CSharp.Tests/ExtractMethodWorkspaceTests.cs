@@ -352,6 +352,18 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
+    // `Show` only calls an empty method, but a generated one that keeps a pointer to the struct runs instead.
+    [Fact]
+    public async Task RefusesAReadOfAStructWhoseMemberCallsAnInterceptedMethod()
+    {
+        var solution = ProjectWithInterceptor("Touch", "void Kept(this ref Point point) { fixed (int* kept = &point.X) { } }", ReadOfPoint("struct Point { public int X; public void Touch() { } public void Show() => Touch(); }"));
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
     // The project of the selection doesn't reference the one that declares `Size`, so the compiler has no type for the field there, though `point.X` compiles.
     [Fact]
     public async Task RefusesAReadOfAStructWithAFieldOfATypeThatTheProjectDoesNotReference()
