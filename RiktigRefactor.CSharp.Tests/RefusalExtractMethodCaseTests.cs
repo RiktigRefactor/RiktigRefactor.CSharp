@@ -631,6 +631,15 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `Dial` keeps no pointer, but the extension property that the initializer sets does.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task AddressKeptByExtensionPropertyInInitializer()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-extension-property-in-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // A user-defined operator takes the variable by `in` and keeps a pointer to it.
     [Fact]
     [Spec("C# spec §15.10 Operators")]

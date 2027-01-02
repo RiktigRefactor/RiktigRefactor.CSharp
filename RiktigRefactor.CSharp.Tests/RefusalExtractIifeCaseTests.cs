@@ -922,4 +922,13 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // `Dial` keeps no pointer, but the extension property that the initializer sets does.
+    [Fact]
+    [Spec("C# feature: extension members")]
+    public Task AddressKeptByExtensionPropertyInInitializer()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-extension-property-in-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

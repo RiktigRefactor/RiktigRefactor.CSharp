@@ -45,7 +45,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         ParenthesizedExpressionSyntax parenthesized => MayReferToItself(parenthesized.Expression),
         PostfixUnaryExpressionSyntax suppression when suppression.IsKind(SyntaxKind.SuppressNullableWarningExpression) => MayReferToItself(suppression.Operand),
         _ => model.GetOperation(expression, cancellationToken) is { } value
-            && new NewStructs(type => MembersMayRunUnsafeCode(type) || StructTypes.IsOrHoldsTypeParameter(type)).MayReferToItself(value),
+            && new NewStructs(type => MembersMayRunUnsafeCode(type) || StructTypes.IsOrHoldsTypeParameter(type), unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly), use => !IsCopied(use)).MayReferToItself(value),
     };
 
     IEnumerable<ISymbol> FindVariablesDeclaredAsNewStructs(SyntaxNode node) => node switch
@@ -212,7 +212,9 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
             && IsFromCodeThatMayUsePointers(type)
             && (MembersMayRunUnsafeCode(type) || !IsCopied(name));
 
-    bool IsCopied(IdentifierNameSyntax name) => model.GetOperation(name, cancellationToken) is { } use && new CopiedValues(MayRunUnsafeCode).IsCopied(use);
+    bool IsCopied(IdentifierNameSyntax name) => model.GetOperation(name, cancellationToken) is { } use && IsCopied(use);
+
+    bool IsCopied(IOperation use) => new CopiedValues(MayRunUnsafeCode).IsCopied(use);
 
     static ITypeSymbol? TypeOfVariable(ISymbol? symbol) => symbol switch
     {
