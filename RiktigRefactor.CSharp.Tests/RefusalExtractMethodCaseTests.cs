@@ -1205,6 +1205,45 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `GetEnumerator` is called on the variable itself, and the struct that keeps a pointer there is in a project that the generic method knows nothing of.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByEnumeratorOfTypeParameter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-enumerator-of-type-parameter")
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Slot` has no type parameter of its own, but it holds the struct that is the type argument of the type around it, and calls its `ToString` in place.
+    [Fact]
+    [Spec("C# spec §8.4 Constructed types")]
+    public Task AddressKeptByStructNestedInGenericType()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-struct-nested-in-generic-type")
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `counter?.Keep()` calls the method on the variable itself when it is a struct.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByConditionalCallOnTypeParameter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-conditional-call-on-type-parameter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `ToString` of a tuple calls that of its elements in place.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByToStringOfTypeParameterInTuple()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-to-string-of-type-parameter-in-tuple")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // The pointer is made outside the body that holds the selection.
     [Fact]
     [Spec("C# spec §15.11.2 Constructor initializers")]

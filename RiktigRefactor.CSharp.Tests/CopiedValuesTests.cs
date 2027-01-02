@@ -28,6 +28,7 @@ public class CopiedValuesTests
             public static void ByReference(this in Point point) { }
             public static void ByValue(this Point point) { }
             extension(in Point point) { public int Extra => 0; }
+            extension(Point) { public static Point operator --(Point point) => point; public static Point operator -(Point point, int number) => point; }
             extension(ref Point point) { public void operator +=(int number) { } public void operator ++() { } }
         }
         """;
@@ -70,6 +71,9 @@ public class CopiedValuesTests
     [InlineData("p.Act();")]
     [InlineData("var name = nameof(p);")]
     [InlineData("Func<Point> f = () => p;")]
+    [InlineData("p--;")]
+    [InlineData("p -= 1;")]
+    [InlineData("List<Point> all = [p];")]
     public void AUseThatCopiesTheValueIsAccepted(string statement) => Assert.True(IsCopied(statement));
 
     [Theory]
@@ -106,6 +110,8 @@ public class CopiedValuesTests
     [InlineData("foreach (ref var n in p.Pair) { }")]
     [InlineData("int[] all = [.. p];")]
     [InlineData("var bag = new Bag { p };")]
+    [InlineData("Bag bag = [p];")]
+    [InlineData("ReadOnlySpan<Point> all = [p];")]
     [InlineData("int n = (p, 1) switch { ({ X: 1 }, 1) => 1, _ => 2 };")]
     [InlineData("p.Inner.Show();")]
     public void AUseThatPassesAReferenceIsNotAccepted(string statement) => Assert.False(IsCopied(statement));

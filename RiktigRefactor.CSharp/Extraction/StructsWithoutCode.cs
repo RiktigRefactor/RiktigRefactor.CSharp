@@ -55,13 +55,10 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     /// <summary>A struct whose code can be trusted holds others only where its type arguments say so.</summary>
     IEnumerable<ITypeSymbol> PartsOf(ITypeSymbol type) => type switch
     {
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named when !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) => TypeArgumentsOf(named),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named when !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) => StructTypes.TypeArgumentsOf(named),
         INamedTypeSymbol { TypeKind: TypeKind.Struct } named => named.GetMembers().OfType<IFieldSymbol>().Where(field => !field.IsStatic).Select(field => field.Type),
         _ => [],
     };
-
-    static IEnumerable<ITypeSymbol> TypeArgumentsOf(INamedTypeSymbol type)
-        => type.ContainingType is { } outer ? type.TypeArguments.Concat(TypeArgumentsOf(outer)) : type.TypeArguments;
 
     /// <summary>An object is not part of the struct that refers to it, so its members get no reference to the struct.</summary>
     bool IsHarmless(ITypeSymbol type) => type switch

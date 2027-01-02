@@ -262,7 +262,8 @@ public static class InlineFunctionRefactoring
             return used;
         }
 
-        var reachable = flow.Captured.Concat(new LastingReferences(model, cancellationToken).FindVariables(function)).ToHashSet(SymbolEqualityComparer.Default);
+        var references = new LastingReferences(model, cancellationToken);
+        var reachable = flow.Captured.Concat(references.FindVariables(function)).Concat(references.FindVariablesThatMayReferToThemselves(function)).ToHashSet(SymbolEqualityComparer.Default);
         foreach (var (argument, parameter) in arguments)
         {
             if (argument.Expression is not IdentifierNameSyntax name

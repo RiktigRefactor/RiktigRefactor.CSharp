@@ -216,4 +216,12 @@ public class StatementsExtractMethodCaseTests
     [Spec("C# spec §13.14 The using statement")]
     public Task UsingDeclarationToEndOfMethod()
         => ExtractMethodCase.InDirectory("statements/using-declaration-to-end-of-method").RunAsync();
+
+    // A struct could be in `item`, but every use copies it; `items` holds an object.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    [Spec("C# spec §15.2.5 Type parameter constraints")]
+    public Task TypeParameterBesideUnsafeCode()
+        => ExtractMethodCase.InDirectory("statements/type-parameter-beside-unsafe-code")
+            .RunAsync();
 }
