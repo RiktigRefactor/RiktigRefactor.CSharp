@@ -1,6 +1,8 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using RiktigRefactor.CSharp.Analysis;
+using RiktigRefactor.CSharp.IfStatements;
 
 namespace RiktigRefactor.CSharp.Extraction;
 
@@ -13,6 +15,9 @@ public class StructsThatKeepNoReference(Compilation compilation, UnsafeCodeReach
 {
     /// <summary>More types than this in the fields of one struct are not looked at, because the fields of a generic struct can have ever longer types.</summary>
     const int MostTypes = 100;
+
+    /// <summary>With more symbols in a file, there are too many combinations to parse.</summary>
+    const int MostSymbols = 6;
 
     readonly Dictionary<ITypeSymbol, bool> _answers = [with(SymbolEqualityComparer.Default)];
 
@@ -92,13 +97,31 @@ public class StructsThatKeepNoReference(Compilation compilation, UnsafeCodeReach
     static bool ChangesHowTheRuntimeUsesTheType(AttributeData attribute)
         => attribute.AttributeClass?.ContainingNamespace.ToDisplayString() is null or "System.Runtime.CompilerServices" or "System.Runtime.InteropServices";
 
-    /// <summary>
-    /// Another configuration may compile what an <c>#if</c> in this part leaves out, such as the body of an accessor.
-    /// This does not see a whole part that is left out elsewhere: it gives the project other declarations, which <see cref="Analysis.ConfigurationDependentCode"/> refuses.
-    /// </summary>
     bool KeepsNoReference(TypeDeclarationSyntax declaration, Compilation source)
         => declaration.Kind() is SyntaxKind.StructDeclaration or SyntaxKind.RecordStructDeclaration
-            && !declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.GetStructure() is BranchingDirectiveTriviaSyntax)
+            && IsTheSameInEveryConfiguration(declaration)
             && source.ContainsSyntaxTree(declaration.SyntaxTree)
             && declaration.Members.All(new UsesOfThis(source.GetSemanticModel(declaration.SyntaxTree), cancellationToken).OnlyCopy);
+
+    /// <summary>
+    /// Another configuration may compile other bodies of the members, through an <c>#if</c> in the struct or around it, which can begin far before it.
+    /// <see cref="ConfigurationDependentCode"/>, which every refactoring that asks about structs checks too, refuses other declarations, such as a part in another file that this configuration leaves out, but it ignores bodies.
+    /// Every combination of the symbols of the file counts, because it is not known here which of them the build files decide.
+    /// </summary>
+    bool IsTheSameInEveryConfiguration(TypeDeclarationSyntax declaration)
+    {
+        var root = declaration.SyntaxTree.GetRoot(cancellationToken);
+        var symbols = root.ContainsDirectives ? ConditionalSymbols.Read(root).All : [];
+        if (symbols.Count > MostSymbols)
+        {
+            return false;
+        }
+
+        var name = declaration.Identifier.ValueText;
+        var here = TokensOfTypes(root, name);
+        return OtherConfigurations.OtherRoots(root, symbols, cancellationToken).All(other => TokensOfTypes(other, name).SequenceEqual(here, StringComparer.Ordinal));
+    }
+
+    static List<string> TokensOfTypes(SyntaxNode root, string name)
+        => [.. root.DescendantNodes().OfType<TypeDeclarationSyntax>().Where(type => type.Identifier.ValueText == name).SelectMany(type => type.DescendantTokens()).Select(token => token.Text)];
 }

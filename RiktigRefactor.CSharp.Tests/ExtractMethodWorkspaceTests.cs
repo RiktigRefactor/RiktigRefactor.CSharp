@@ -364,6 +364,31 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
+    // The directives belong to the type before the struct, and only what is in the body differs, which makes no other difference.
+    [Theory]
+    [InlineData("partial struct Point { public void Show() { Library.Keep(in X); } }", "partial struct Point { public void Show() { } }")]
+    [InlineData("partial struct Point { public int Y { get => Library.Keep(in X); } }", "partial struct Point { public int Y { get; } }")]
+    public async Task RefusesAReadOfAStructWhoseMembersHaveOtherCodeInAnotherConfiguration(string there, string here)
+    {
+        var solution = AddDocument(ProjectWithUnknownLibrary(ReadOfPoint("partial struct Point { public int X; }")), "Native.cs", $"#if NATIVE\nclass Marker;\n{there}\n#else\nclass Marker;\n{here}\n#endif");
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // Another member of the file differs, and the struct is the same in every configuration.
+    [Fact]
+    public async Task ExtractsAReadOfAStructInAFileWithConditionalCodeElsewhere()
+    {
+        var solution = AddDocument(ProjectWithUnknownLibrary(ReadOfPoint("partial struct Point { public int X; }")), "Native.cs", "partial struct Point { public int Show() => X; }\nclass Other { void Log() {\n#if NATIVE\n System.Console.WriteLine();\n#endif\n } }");
+
+        var result = await ExtractAsync(solution, "Program.cs", "point.X + 1", "Sum");
+
+        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
+    }
+
     // The project of the selection doesn't reference the one that declares `Size`, so the compiler has no type for the field there, though `point.X` compiles.
     [Fact]
     public async Task RefusesAReadOfAStructWithAFieldOfATypeThatTheProjectDoesNotReference()
