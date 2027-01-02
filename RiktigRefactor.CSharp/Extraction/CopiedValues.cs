@@ -34,7 +34,7 @@ public class CopiedValues(Func<IMethodSymbol, bool> mayKeepReceiver)
         IIsPatternOperation test => IsObject(value) || CallsNoMember(test.Pattern),
         ISwitchOperation choice => IsObject(value) || choice.Cases.SelectMany(section => section.Clauses).OfType<IPatternCaseClauseOperation>().All(clause => CallsNoMember(clause.Pattern)),
         ISwitchExpressionOperation choice => IsObject(value) || choice.Arms.All(arm => CallsNoMember(arm.Pattern)),
-        IVariableInitializerOperation or ISimpleAssignmentOperation or ICoalesceAssignmentOperation or IArrayInitializerOperation or IWithOperation => true,
+        IVariableInitializerOperation or IFieldInitializerOperation or IPropertyInitializerOperation or ISimpleAssignmentOperation or ICoalesceAssignmentOperation or IArrayInitializerOperation or IWithOperation => true,
         IConditionalAccessOperation => value.Type is not ITypeParameterSymbol { IsReferenceType: false },
         IReturnOperation or IConditionalOperation or ISwitchExpressionArmOperation or IInterpolationOperation => true,
         IArrayElementReferenceOperation or IRangeOperation or IIsTypeOperation or IWhileLoopOperation or IForLoopOperation or INameOfOperation => true,

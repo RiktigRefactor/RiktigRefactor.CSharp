@@ -205,6 +205,14 @@ public class StatementsExtractMethodCaseTests
         => ExtractMethodCase.InDirectory("statements/struct-without-code-beside-unsafe-code")
             .RunAsync();
 
+    // The members of the structs have code, which only copies `this` and its fields, and calls members on them that do the same.
+    [Fact]
+    [Spec("C# spec §16.4.1 General (struct and class differences)")]
+    [Spec("C# feature: primary constructors")]
+    public Task StructWithCodeBesideUnsafeCode()
+        => ExtractMethodCase.InDirectory("statements/struct-with-code-beside-unsafe-code")
+            .RunAsync();
+
     // The end of the new method disposes the inner resource where the end of the block did, before the outer one, and after the total is read.
     [Fact]
     [Spec("C# spec §13.14 The using statement")]

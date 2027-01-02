@@ -126,4 +126,11 @@ public class ExpressionExtractMethodCaseTests
     public Task ReturnedStructWhoseConstructorKeepsAddress()
         => ExtractMethodCase.InDirectory("expression/returned-struct-whose-constructor-keeps-address")
             .RunAsync();
+
+    // The constructor only assigns the fields of the new struct.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task NewStructWithCodeBesideUnsafeCode()
+        => ExtractMethodCase.InDirectory("expression/new-struct-with-code-beside-unsafe-code")
+            .RunAsync();
 }

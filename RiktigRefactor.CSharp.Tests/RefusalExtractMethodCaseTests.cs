@@ -631,11 +631,191 @@ public class RefusalExtractMethodCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `Read` passes its field by `in`, which the call doesn't show.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressKeptByInArgumentInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-in-argument-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Read` passes nothing by reference itself, but it calls a member that does.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptThroughOtherMemberOfStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-through-other-member-of-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // What assigns the field through `out` keeps a pointer to it.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.4 Output parameters")]
+    public Task AddressKeptByOutArgumentInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-out-argument-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The extension that `Read` calls on `this` takes it by `in`.
+    [Fact]
+    [Spec("C# spec §15.6.10 Extension methods")]
+    public Task AddressKeptByExtensionInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-extension-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The operator takes the field by `in`.
+    [Fact]
+    [Spec("C# spec §15.10 Operators")]
+    public Task AddressKeptByOperatorInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-operator-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The implicit conversion takes the field by `in`.
+    [Fact]
+    [Spec("C# spec §15.10.4 Conversion operators")]
+    public Task AddressKeptByConversionInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-conversion-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The handler of the string takes what is in a hole by `in`.
+    [Fact]
+    [Spec("C# feature: interpolated string handlers")]
+    public Task AddressKeptByInterpolatedStringHandlerInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-interpolated-string-handler-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Read` has no code, but the constructor of the handler in its argument gets the struct by `in`.
+    [Fact]
+    [Spec("C# feature: interpolated string handlers")]
+    public Task AddressKeptByHandlerThatGetsTheStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-handler-that-gets-the-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `Add` that the collection initializer calls takes the field by `in`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2.3 Collection initializers")]
+    public Task AddressKeptByCollectionInitializerInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-collection-initializer-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The extension that `foreach` calls takes `this` by `in`.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    public Task AddressKeptByForeachInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-foreach-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Read` passes a `ref` local that refers to the field.
+    [Fact]
+    [Spec("C# spec §13.6.2.4 Explicitly typed ref local variable declarations")]
+    public Task AddressKeptThroughRefLocalInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-through-ref-local-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Read` passes a span over the field.
+    [Fact]
+    [Spec("C# feature: ref fields")]
+    public Task AddressKeptThroughSpanInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-through-span-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The delegate that `Read` calls takes the field by `ref`.
+    [Fact]
+    [Spec("C# spec §21.6 Delegate invocation")]
+    public Task AddressKeptByDelegateInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-delegate-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Which method gets the field by `ref` is only known at run time.
+    [Fact]
+    [Spec("C# spec §12.3.3 Dynamic binding")]
+    public Task AddressKeptByDynamicCallInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-dynamic-call-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The setter passes a field by `in`.
+    [Fact]
+    [Spec("C# spec §15.7.3 Accessors")]
+    public Task AddressKeptBySetter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-setter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The indexer passes a field by `in`.
+    [Fact]
+    [Spec("C# spec §15.9 Indexers")]
+    public Task AddressKeptByIndexer()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-indexer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // A parameter of the primary constructor that `Read` uses is a field of the struct.
+    [Fact]
+    [Spec("C# feature: primary constructors")]
+    public Task AddressOfCapturedPrimaryConstructorParameterKept()
+        => ExtractMethodCase.InDirectory("refuse/address-of-captured-primary-constructor-parameter-kept")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The member is called on the captured parameter in place, and keeps a pointer to what is a field of `Meter`.
+    [Fact]
+    [Spec("C# feature: primary constructors")]
+    public Task AddressKeptByStructInCapturedParameter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-struct-in-captured-parameter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Meter` only calls a member of its field, which keeps a pointer to the field.
+    [Fact]
+    [Spec("C# spec §12.8.10.2 Method invocations")]
+    public Task AddressKeptByMemberOfFieldInStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-member-of-field-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `Dial` keeps no pointer, but the extension property that the initializer sets does.
     [Fact]
     [Spec("C# feature: extension members")]
     public Task AddressKeptByExtensionPropertyInInitializer()
         => ExtractMethodCase.InDirectory("refuse/address-kept-by-extension-property-in-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Numbers` keeps no pointer, but the extension that the collection initializer calls takes it by `ref`, and does.
+    [Fact]
+    [Spec("C# spec §12.8.17.2.3 Collection initializers")]
+    public Task AddressKeptByExtensionAddInCollectionInitializer()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-extension-add-in-collection-initializer")
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();

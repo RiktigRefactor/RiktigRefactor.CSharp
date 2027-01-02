@@ -197,7 +197,7 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
-    // The project uses a library whose code can't be read, but none of these structs has code of its own that could keep a pointer to it.
+    // The project uses a library whose code can't be read, but the library gets at most a copy of each of these structs, or of a part of it.
     [Theory]
     [InlineData("readonly record struct Point(int X);")]
     [InlineData("struct Point { public int X; }")]
@@ -207,29 +207,52 @@ public class ExtractMethodWorkspaceTests
     [InlineData("struct Point { public int X; public class Reader { public int Read(Point point) => point.X; } }")]
     [InlineData("struct Point { public int X; public System.Collections.Immutable.ImmutableArray<Point> Next; }")]
     [InlineData("partial struct Point { public int X; } partial struct Point { public int Y; }")]
-    public async Task ExtractsAReadOfAStructWithoutCodeBesideAnUnknownLibrary(string declaration)
+    [InlineData("struct Point { public int X; public void Show() { } }")]
+    [InlineData("struct Point { public int X; public int Show() => Library.Copy(X); }")]
+    [InlineData("struct Point { public int X; public static int Show(in Point point) => Library.Keep(in point.X); }")]
+    [InlineData("struct Point { public int X; public Point(int x) : this() { X = x; } }")]
+    [InlineData("struct Point(int x) { int copied = x; public readonly int X => x; }")]
+    [InlineData("struct Point { public readonly int X { get { return Library.Copy(1); } } }")]
+    [InlineData("struct Point { public int X; public int Size { get; set => field = System.Math.Abs(value); } }")]
+    [InlineData("struct Point { public int X; public int this[int index] => X + index; }")]
+    [InlineData("struct Point { public int X; public static Point operator -(Point point) => new Point { X = -point.X }; }")]
+    [InlineData("struct Point { public int X; public static implicit operator int(Point point) => point.X; }")]
+    [InlineData("readonly record struct Point(int X) { private bool PrintMembers(System.Text.StringBuilder builder) { builder.Append(X); return true; } }")]
+    [InlineData("partial struct Point { public readonly partial int X { get; } } partial struct Point { public readonly partial int X { get => 1; } }")]
+    [InlineData("struct Point { public int X; public int Count(int depth) => depth == 0 ? X : Sum(depth - 1); int Sum(int depth) => Count(depth) + X; }")]
+    [InlineData("struct Point { public int X; public Size Size; public int Show() => Size.Show(); } struct Size { int width; public int Show() => width++; }")]
+    [InlineData("struct Point : System.IEquatable<Point> { public int X; public bool Equals(Point other) => other.X == X; public override bool Equals(object other) => other is Point point && Equals(point); public override int GetHashCode() => X.GetHashCode(); }")]
+    [InlineData("struct Point : System.IFormattable { public int X; string System.IFormattable.ToString(string format, System.IFormatProvider provider) => $\"{X}\"; }")]
+    [InlineData("struct Point { public int X; public int Show() { int copied = X; return Library.Keep(in copied); } }")]
+    public async Task ExtractsAReadOfAStructThatTheUnknownLibraryGetsNoReferenceTo(string declaration)
     {
         var result = await ExtractReadOfPointAsync(declaration);
 
         Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
     }
 
-    // Each of these structs has code that could keep a pointer to it, or a field of a type that may have such code.
+    // Each of these structs has code that could give the library a pointer to it, or that is not known not to, or a field of a type that may have such code.
     [Theory]
-    [InlineData("struct Point { public int X; public void Show() { } }")]
-    [InlineData("struct Point { public int X; public static void Show() { } }")]
-    [InlineData("struct Point { public int X; public Point(int x) { X = x; } }")]
-    [InlineData("struct Point { public readonly int X { get { return 1; } } }")]
-    [InlineData("struct Point { public readonly int X => 1; }")]
+    [InlineData("struct Point { public int X; public int Show() => Library.Keep(in X); }")]
+    [InlineData("struct Point { public int X; public int Show() => Library.Keep(X); }")]
+    [InlineData("struct Point { public int X; public Point(int x) { X = x; Library.Keep(in X); } }")]
+    [InlineData("struct Point(int x) { public int X = Library.Keep(in x); public int Y => x; }")]
+    [InlineData("struct Point { public readonly int X { get { return Library.Keep(in field); } } }")]
+    [InlineData("struct Point { int x; public readonly int X => Library.Keep(in x); }")]
+    [InlineData("struct Point { public int X; public int Show() => Show(ref this); static int Show(ref Point point) => Library.Keep(in point.X); }")]
+    [InlineData("struct Point { public int X; [System.Diagnostics.CodeAnalysis.UnscopedRef] public ref Point Self => ref this; public int Show() => Library.Keep(in Self.X); }")]
+    [InlineData("struct Point { public int X; public int Show() { return Keep(); } public unsafe int Keep() => 1; }")]
     [InlineData("struct Point { public readonly extern int X { get; } }")]
-    [InlineData("struct Point { public int X; public int this[int index] => index; }")]
+    [InlineData("struct Point { public int X; public int this[int index] => Library.Keep(in X); }")]
+    [InlineData("struct Point { public int X; public int this[int index] { get { return Library.Keep(in X); } } }")]
     [InlineData("struct Point { public int X; public event System.Action Changed; }")]
     [InlineData("struct Point { public int X; public event System.Action Changed { add { } remove { } } }")]
-    [InlineData("struct Point { public int X; public static Point operator -(Point point) => point; }")]
-    [InlineData("struct Point { public int X; public static implicit operator int(Point point) => 1; }")]
-    [InlineData("record struct Point(int X) { private bool PrintMembers(System.Text.StringBuilder builder) => false; }")]
+    [InlineData("struct Point { public int X; public void operator +=(int number) { X = Library.Keep(in X); } }")]
+    [InlineData("struct Point { public int X; public int Size; private readonly bool PrintMembers(System.Text.StringBuilder builder) => Library.Keep(in Size) == 1; }")]
+    [InlineData("struct Point : System.IFormattable { public int X; string System.IFormattable.ToString(string format, System.IFormatProvider provider) => $\"{Library.Keep(in X)}\"; }")]
     [InlineData("struct Point { public int X { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] get; } }")]
-    [InlineData("partial struct Point { public readonly partial int X { get; } } partial struct Point { public readonly partial int X { get => 1; } }")]
+    [InlineData("partial struct Point { public readonly partial int X { get; } } partial struct Point { public readonly partial int X { get => Library.Keep(in field); } }")]
+    [InlineData("struct Point { public int X; public void Show() {\n#if NATIVE\n Library.Keep(in X);\n#endif\n } }")]
     [InlineData("struct Point { public int X;\n#if NATIVE\n public void Show() { }\n#endif\n }")]
     [InlineData("[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit)] struct Point { [System.Runtime.InteropServices.FieldOffset(0)] public int X; }")]
     [InlineData("unsafe struct Point { public int X; public int* Next; }")]
@@ -237,9 +260,28 @@ public class ExtractMethodWorkspaceTests
     [InlineData("struct Point { public int X; public Range Range; }")]
     [InlineData("struct Point { public int X; public Range? Range; }")]
     [InlineData("struct Point { public int X; public Size Size; } struct Size { public Range Range; }")]
-    public async Task RefusesAReadOfAStructThatMayHaveCodeBesideAnUnknownLibrary(string declaration)
+    public async Task RefusesAReadOfAStructThatTheUnknownLibraryMayGetAReferenceTo(string declaration)
     {
         var result = await ExtractReadOfPointAsync(declaration);
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // The compiler doesn't say that a collection expression calls the extension, which may keep the struct that it gets by `ref`.
+    [Theory]
+    [InlineData("static int Next() { Bag bag = [1]; return bag.X + 1; }", "bag.X + 1")]
+    [InlineData("static int Next(Holder holder) { return holder.X + 1; }", "holder.X + 1")]
+    public async Task RefusesAReadOfAStructThatACollectionExpressionMayFillInPlace(string method, string selected)
+    {
+        const string Declarations = """
+            struct Bag : System.Collections.IEnumerable { public int X; public Bag() { } public System.Collections.IEnumerator GetEnumerator() => null; }
+            struct Holder { public int X; public Bag Bag; public void Fill() => Bag = [1]; }
+            static class Extensions { public static void Add(this ref Bag bag, int number) => Library.Keep(in bag.X); }
+            """;
+        var solution = ProjectWithUnknownLibrary($"{Declarations} class Program {{ {method} static void Main() {{ }} }}");
+
+        var result = await ExtractAsync(solution, "Program.cs", selected, "Sum");
 
         Assert.Equal(RefactoringStatus.Refused, result.Status);
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
@@ -261,7 +303,7 @@ public class ExtractMethodWorkspaceTests
     [Fact]
     public async Task RefusesAReadOfAStructWithAGeneratedPartThatHasCode()
     {
-        var solution = ProjectWithGenerator("Generated.txt", "partial struct Point { public unsafe void Show() { } }");
+        var solution = ProjectWithGenerator("Generated.txt", "partial struct Point { public unsafe void Show() { fixed (int* kept = &X) { } } }");
         solution = AddDocument(solution, "Program.cs", ReadOfPoint("partial struct Point { public int X; }"));
         solution = solution.WithProjectCompilationOptions(solution.ProjectIds.Single(), new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: true));
 
@@ -273,13 +315,14 @@ public class ExtractMethodWorkspaceTests
 
     [Theory]
     [InlineData("public struct Point { public int X; }", RefactoringStatus.Success)]
-    [InlineData("public struct Point { public int X; public void Show() { } }", RefactoringStatus.Refused)]
+    [InlineData("public struct Point { public int X; public int Show() => X; }", RefactoringStatus.Success)]
+    [InlineData("public struct Point { public int X; public int Show() => Pointers.Keep(in X); }", RefactoringStatus.Refused)]
     public async Task LooksAtTheCodeOfAStructOfAnotherProject(string declaration, RefactoringStatus expected)
     {
         var solution = TestWorkspace.CreateSolution(
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                ["Lib/Point.cs"] = declaration + " unsafe class Pointers { }",
+                ["Lib/Point.cs"] = declaration + " static unsafe class Pointers { public static int Keep(in int number) => number; }",
                 ["App/Program.cs"] = ReadOfPoint(string.Empty),
             },
             new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal) { ["Lib"] = [], ["App"] = ["Lib"] });
@@ -340,12 +383,12 @@ public class ExtractMethodWorkspaceTests
 
     static string ReadOfPoint(string declaration) => declaration + "\nclass Program { static int Next(Point point) { return point.X + 1; } static void Main() { } }";
 
-    /// <summary>A project with a reference to a compiled library that declares a struct <c>Range</c>.</summary>
+    /// <summary>A project with a reference to a compiled library that declares a struct <c>Range</c>, and a class <c>Library</c> that gets a number by value or by reference.</summary>
     static Solution ProjectWithUnknownLibrary(string program)
     {
         var library = CSharpCompilation.Create(
             "Library",
-            [CSharpSyntaxTree.ParseText("public readonly struct Range(int start, int length) { public int Start => start; public int Length => length; }", ProgramRunner.ParseOptions, cancellationToken: TestContext.Current.CancellationToken)],
+            [CSharpSyntaxTree.ParseText("public readonly struct Range(int start, int length) { public int Start => start; public int Length => length; } public static class Library { public static int Copy(int number) => number; public static int Keep(in int number) => number; }", ProgramRunner.ParseOptions, cancellationToken: TestContext.Current.CancellationToken)],
             ProgramRunner.References,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var image = new MemoryStream();

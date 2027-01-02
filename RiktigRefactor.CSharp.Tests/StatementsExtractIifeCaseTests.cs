@@ -173,6 +173,14 @@ public class StatementsExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("statements/struct-without-code-beside-unsafe-code")
             .RunAsync();
 
+    // The members of the structs have code, which only copies `this` and its fields, and calls members on them that do the same.
+    [Fact]
+    [Spec("C# spec §16.4.1 General (struct and class differences)")]
+    [Spec("C# feature: primary constructors")]
+    public Task StructWithCodeBesideUnsafeCode()
+        => ExtractIifeCase.InDirectory("statements/struct-with-code-beside-unsafe-code")
+            .RunAsync();
+
     // What another method does in another configuration changes nothing that the selection binds to.
     [Fact]
     [Spec("C# spec §6.5.5 Conditional compilation directives")]

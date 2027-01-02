@@ -5,10 +5,11 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 namespace RiktigRefactor.CSharp.Extraction;
 
 /// <summary>
-/// Finds the structs that have only fields, automatic properties and what the compiler generates, such as the members of a record.
-/// None of those members keeps a pointer to the struct, whatever else its project does; but the members of a tuple or a record in it can call those of its fields in place, so the types of the fields count too.
+/// Finds the structs whose members keep no pointer or reference to the struct that they are called on, whatever else its project does:
+/// those that the compiler generates, such as automatic properties and the members of a record, and those whose code only copies <c>this</c> and its parts (<see cref="UsesOfThis"/>).
+/// The members of the struct call those of its fields in place, so the types of the fields count too.
 /// </summary>
-public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
+public class StructsThatKeepNoReference(Compilation compilation, UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
 {
     /// <summary>More types than this in the fields of one struct are not looked at, because the fields of a generic struct can have ever longer types.</summary>
     const int MostTypes = 100;
@@ -24,7 +25,7 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
 
         if (!this._answers.TryGetValue(named, out var answer))
         {
-            answer = DeclaresNoCode(named) && TypesInFields(named) is { } types && types.All(IsHarmless);
+            answer = KeepsNoReference(named) && TypesInFields(named) is { } types && types.All(IsHarmless);
             this._answers[named] = answer;
         }
 
@@ -56,23 +57,36 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     IEnumerable<ITypeSymbol> PartsOf(ITypeSymbol type) => type switch
     {
         INamedTypeSymbol { TypeKind: TypeKind.Struct } named when !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) => StructTypes.TypeArgumentsOf(named),
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => named.GetMembers().OfType<IFieldSymbol>().Where(field => !field.IsStatic).Select(field => field.Type),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => named.GetMembers().OfType<IFieldSymbol>().Where(field => !field.IsStatic).Select(field => field.Type).Concat(TypesThatMembersCanCapture(named)),
         _ => [],
     };
+
+    /// <summary>A member that uses a parameter of the primary constructor makes it a field, which has no symbol.</summary>
+    static IEnumerable<ITypeSymbol> TypesThatMembersCanCapture(INamedTypeSymbol type)
+        => type.InstanceConstructors.SelectMany(constructor => constructor.Parameters).Where(UsesOfThis.IsPrimaryConstructorParameter).Select(parameter => parameter.Type);
 
     /// <summary>An object is not part of the struct that refers to it, so its members get no reference to the struct. A type of an assembly that is not referenced is an error, which passes for a class.</summary>
     bool IsHarmless(ITypeSymbol type) => type switch
     {
         { TypeKind: TypeKind.Error } => false,
         { IsReferenceType: true } or { TypeKind: TypeKind.Enum } => true,
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || DeclaresNoCode(named),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || KeepsNoReference(named),
         _ => false,
     };
 
-    bool DeclaresNoCode(INamedTypeSymbol type)
+    /// <summary>
+    /// True if the method can get a reference besides the one to the struct that it is called on, and which it may keep:
+    /// as an argument, or through a handler of an interpolated string, whose constructor can get the struct too.
+    /// </summary>
+    public static bool GetsOtherReferences(IMethodSymbol method)
+        => method.Parameters.Any(parameter => parameter.RefKind != RefKind.None
+            || parameter.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute"));
+
+    bool KeepsNoReference(INamedTypeSymbol type)
         => type is { IsRefLikeType: false, DeclaringSyntaxReferences.IsEmpty: false }
             && !type.GetAttributes().Any(ChangesHowTheRuntimeUsesTheType)
-            && type.DeclaringSyntaxReferences.All(reference => reference.GetSyntax(cancellationToken) is TypeDeclarationSyntax declaration && DeclaresNoCode(declaration));
+            && UnsafeCodeReach.SourceCompilationOf(type.ContainingAssembly, compilation) is { } source
+            && type.DeclaringSyntaxReferences.All(reference => reference.GetSyntax(cancellationToken) is TypeDeclarationSyntax declaration && KeepsNoReference(declaration, source));
 
     /// <summary>Such as <c>[InlineArray]</c>, <c>[StructLayout]</c> and <c>[Union]</c>.</summary>
     static bool ChangesHowTheRuntimeUsesTheType(AttributeData attribute)
@@ -82,18 +96,9 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
     /// Another configuration may compile what an <c>#if</c> in this part leaves out, such as the body of an accessor.
     /// This does not see a whole part that is left out elsewhere: it gives the project other declarations, which <see cref="Analysis.ConfigurationDependentCode"/> refuses.
     /// </summary>
-    static bool DeclaresNoCode(TypeDeclarationSyntax declaration)
+    bool KeepsNoReference(TypeDeclarationSyntax declaration, Compilation source)
         => declaration.Kind() is SyntaxKind.StructDeclaration or SyntaxKind.RecordStructDeclaration
-            && declaration.Members.All(DeclaresNoCode)
-            && !declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.GetStructure() is BranchingDirectiveTriviaSyntax);
-
-    /// <summary>A type in the struct gets no reference to it, and an initializer can't use <c>this</c>.</summary>
-    static bool DeclaresNoCode(MemberDeclarationSyntax member) => member switch
-    {
-        PropertyDeclarationSyntax { ExpressionBody: null, AccessorList.Accessors: var accessors } property => !property.Modifiers.Any(SyntaxKind.ExternKeyword) && accessors.All(IsAutomatic),
-        FieldDeclarationSyntax or BaseTypeDeclarationSyntax or DelegateDeclarationSyntax => true,
-        _ => false,
-    };
-
-    static bool IsAutomatic(AccessorDeclarationSyntax accessor) => accessor is { Body: null, ExpressionBody: null, AttributeLists.Count: 0 };
+            && !declaration.DescendantTrivia(descendIntoTrivia: true).Any(trivia => trivia.GetStructure() is BranchingDirectiveTriviaSyntax)
+            && source.ContainsSyntaxTree(declaration.SyntaxTree)
+            && declaration.Members.All(new UsesOfThis(source.GetSemanticModel(declaration.SyntaxTree), cancellationToken).OnlyCopy);
 }

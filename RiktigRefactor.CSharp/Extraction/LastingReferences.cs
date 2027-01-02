@@ -13,7 +13,7 @@ namespace RiktigRefactor.CSharp.Extraction;
 /// </summary>
 public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeReach, CancellationToken cancellationToken)
 {
-    readonly StructsWithoutCode _structsWithoutCode = new(unsafeCodeReach, cancellationToken);
+    readonly StructsThatKeepNoReference _structsThatKeepNoReference = new(model.Compilation, unsafeCodeReach, cancellationToken);
 
     public LastingReferences(SemanticModel model, CancellationToken cancellationToken)
         : this(model, new UnsafeCodeReach(model.Compilation, cancellationToken), cancellationToken)
@@ -155,14 +155,13 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     /// An implementation chosen at run time, such as an override or the target of a delegate, is taken to be in the code that calls it or in the assemblies that code references.
     /// </summary>
     bool MayRunUnsafeCode(IMethodSymbol method)
-        => !IsHarmlessMemberOfStructWithoutCode(method)
+        => !KeepsNoReference(method)
             && (method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
                 || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
                 || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly)));
 
-    /// <summary>The initializers of fields and properties run in the primary constructor, and can pass on a reference that it is given.</summary>
-    bool IsHarmlessMemberOfStructWithoutCode(IMethodSymbol method)
-        => method.Parameters.All(parameter => parameter.RefKind == RefKind.None) && this._structsWithoutCode.Contains(method.ContainingType);
+    bool KeepsNoReference(IMethodSymbol method)
+        => !StructsThatKeepNoReference.GetsOtherReferences(method) && this._structsThatKeepNoReference.Contains(method.ContainingType);
 
     static bool HasImplementationChosenAtRunTime(IMethodSymbol method)
         => method.MethodKind is MethodKind.DelegateInvoke or MethodKind.FunctionPointerSignature
@@ -196,7 +195,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     bool AccessorsMayRunUnsafeCode(IPropertySymbol property)
         => new[] { property.GetMethod, property.SetMethod }.Any(accessor => accessor is not null && MayRunUnsafeCode(accessor));
 
-    static bool IsUnscoped(ISymbol member)
+    public static bool IsUnscoped(ISymbol member)
         => member.GetAttributes().Any(attribute => attribute.AttributeClass?.ToDisplayString() == "System.Diagnostics.CodeAnalysis.UnscopedRefAttribute");
 
     /// <summary>A fixed-size buffer read without an index is a pointer into the variable that holds it.</summary>
@@ -205,7 +204,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
 
     /// <summary>
     /// Members of a struct get a reference to the variable they are called on, often without any syntax at the call, as in <c>foreach</c>, <c>using</c> or deconstruction;
-    /// a struct from code that may use pointers may keep it, unless it has only fields, automatic properties and what the compiler generates (<see cref="StructsWithoutCode"/>), and this use of the variable copies its value (<see cref="CopiedValues"/>).
+    /// a struct from code that may use pointers may keep it, unless its members keep none (<see cref="StructsThatKeepNoReference"/>), and this use of the variable copies its value (<see cref="CopiedValues"/>).
     /// </summary>
     bool HasTypeWhoseMembersCanKeepReferences(IdentifierNameSyntax name)
         => TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol) is { } type
@@ -236,7 +235,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         _ => false,
     };
 
-    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) && !this._structsWithoutCode.Contains(named));
+    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) && !this._structsThatKeepNoReference.Contains(named));
 
     bool IsFromCodeThatMayUsePointers(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly));
 

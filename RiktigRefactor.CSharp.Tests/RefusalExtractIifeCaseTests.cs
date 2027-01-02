@@ -923,6 +923,15 @@ public class RefusalExtractIifeCaseTests
             .NaiveShouldFail()
             .RunAsync();
 
+    // `Read` passes its field by `in`, which the call doesn't show.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressKeptByInArgumentInStruct()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-in-argument-in-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
     // `Dial` keeps no pointer, but the extension property that the initializer sets does.
     [Fact]
     [Spec("C# feature: extension members")]

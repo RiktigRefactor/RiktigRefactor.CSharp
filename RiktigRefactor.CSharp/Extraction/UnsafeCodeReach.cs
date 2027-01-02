@@ -40,7 +40,7 @@ public class UnsafeCodeReach(Compilation compilation, CancellationToken cancella
         return answer;
     }
 
-    static Compilation? SourceCompilationOf(IAssemblySymbol assembly, Compilation referencingCompilation)
+    public static Compilation? SourceCompilationOf(IAssemblySymbol assembly, Compilation referencingCompilation)
     {
         if (SymbolEqualityComparer.Default.Equals(assembly, referencingCompilation.Assembly))
         {
