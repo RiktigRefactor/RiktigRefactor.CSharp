@@ -3350,7 +3350,7 @@ iife-2026-12-22b-gen-generics g105: accepted
 iife-2026-12-22b-gen-generics g106: refused, invalid-selection
 iife-2026-12-22b-gen-generics g107: refused, invalid-selection
 iife-2026-12-22b-gen-generics g108: refused, unsupported-construct
-iife-2026-12-22b-gen-generics g109: accepted
+iife-2026-12-22b-gen-generics g109: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-gen-generics g10: refused, struct-this
 iife-2026-12-22b-gen-generics g110: accepted
 iife-2026-12-22b-gen-generics g111: refused, struct-mutation-possible
@@ -7503,7 +7503,7 @@ iife-2026-12-22b-struct-implicit-calls b: refused, ref-or-pointer-across-boundar
 iife-2026-12-22b-struct-implicit-calls c: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls d: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls e: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-struct-implicit-calls f: accepted
+iife-2026-12-22b-struct-implicit-calls f: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls g: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-this-alias a: refused, struct-this
 iife-2026-12-22b-struct-this-alias b: refused, struct-this
