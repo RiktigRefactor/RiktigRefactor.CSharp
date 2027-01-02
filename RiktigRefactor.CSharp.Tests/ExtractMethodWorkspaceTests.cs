@@ -352,6 +352,35 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
     }
 
+    // The library has no unsafe code, but its structs give a reference to themselves to code of the caller, which has.
+    [Theory]
+    [InlineData("static int Next(Meter meter) { return meter.X + 1; }", "meter.X + 1")]
+    [InlineData("static int Next(Gauge<Keeper> gauge) { return gauge.X + 1; }", "gauge.X + 1")]
+    [InlineData("static int Next(Dial dial) { return dial.X + 1; }", "dial.X + 1")]
+    [InlineData("static int Next(Label label) { return label.X + 1; }", "label.X + 1")]
+    [InlineData("static int Next((Label Label, int X) pair) { return pair.X + 1; }", "pair.X + 1")]
+    [InlineData("struct Holder { public Meter Meter; public int X; public void Show() => Meter.Show(); } static int Next(Holder holder) { return holder.X + 1; }", "holder.X + 1")]
+    [InlineData("struct Holder { public Gauge<Keeper> Gauge; public int X; } static int Next(Holder holder) { return holder.X + 1; }", "holder.X + 1")]
+    [InlineData("struct Holder { public Meter Meter; public Holder(IKeeper keeper) { Meter = new Meter { Keeper = keeper }; Meter.Show(); } } static Holder Next(IKeeper keeper) { var holder = new Holder(keeper); return holder; }", "new Holder(keeper)")]
+    public async Task RefusesAStructOfASafeLibraryThatGivesAReferenceToItselfToCodeOfTheCaller(string members, string selected)
+    {
+        var result = await ExtractBesideSafeLibraryAsync(members, selected);
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    // The members of this one only copy it.
+    [Theory]
+    [InlineData("static int Next(Size size) { return size.X + size.Twice(); }", "size.X + size.Twice()")]
+    [InlineData("struct Holder { public Size Size; public readonly int Show() => Size.Twice(); } static int Next(Holder holder) { return holder.Show() + 1; }", "holder.Show() + 1")]
+    public async Task ExtractsAReadOfAStructOfASafeLibraryThatOnlyCopiesItself(string members, string selected)
+    {
+        var result = await ExtractBesideSafeLibraryAsync(members, selected);
+
+        Assert.True(result.Status == RefactoringStatus.Success, string.Join("\n", result.Reasons));
+    }
+
     // `Show` only calls an empty method, but a generated one that keeps a pointer to the struct runs instead.
     [Fact]
     public async Task RefusesAReadOfAStructWhoseMemberCallsAnInterceptedMethod()
@@ -441,6 +470,36 @@ public class ExtractMethodWorkspaceTests
         return solution
             .WithProjectParseOptions(project.Id, ((CSharpParseOptions)project.ParseOptions!).WithFeatures([new("InterceptorsNamespaces", "Intercepting")]))
             .WithProjectCompilationOptions(project.Id, new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: true));
+    }
+
+    /// <summary>Extracts in a class with an implementation of <c>IKeeper</c> that can keep a pointer, in a project that uses one without unsafe code.</summary>
+    static async Task<RefactoringResult> ExtractBesideSafeLibraryAsync(string members, string selected)
+    {
+        var solution = TestWorkspace.CreateSolution(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Lib/Meters.cs"] = """
+                    public interface IKeeper { void Keep(ref int number); }
+                    public interface IStaticKeeper { static abstract void Keep(ref int number); }
+                    public delegate void Keep(ref int number);
+                    public struct Meter { public int X; public IKeeper Keeper; public void Show() => Keeper.Keep(ref X); }
+                    public struct Gauge<T> where T : IStaticKeeper { public int X; public void Show() => T.Keep(ref X); }
+                    public struct Dial { public int X; public Keep Keep; public void Show() => Keep(ref X); }
+                    public struct Label { public int X; public IKeeper Keeper; public override string ToString() { Keeper.Keep(ref X); return ""; } }
+                    public struct Size { public int X; public readonly int Twice() => X * 2; }
+                    """,
+                ["App/Program.cs"] = $$"""
+                    unsafe class Keeper : IKeeper, IStaticKeeper
+                    {
+                        static int* kept;
+                        void IKeeper.Keep(ref int number) { fixed (int* address = &number) kept = address; }
+                        static void IStaticKeeper.Keep(ref int number) { fixed (int* address = &number) kept = address; }
+                    }
+                    class Program { {{members}} static void Main() { } }
+                    """,
+            },
+            new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal) { ["Lib"] = [], ["App"] = ["Lib"] });
+        return await ExtractAsync(solution.Projects.Single(project => project.Name == "App").Documents.Single(), selected, "Extracted");
     }
 
     static Task<RefactoringResult> ExtractReadOfPointAsync(string declaration)

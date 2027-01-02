@@ -173,6 +173,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         => !KeepsNoReference(method)
             && (method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
                 || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
+                || (method is { IsStatic: false, ContainingType: { TypeKind: TypeKind.Struct } type } && unsafeCodeReach.MayKeepReferenceToItself(type))
                 || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly)));
 
     bool KeepsNoReference(IMethodSymbol method)
@@ -219,11 +220,11 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
 
     /// <summary>
     /// Members of a struct get a reference to the variable they are called on, often without any syntax at the call, as in <c>foreach</c>, <c>using</c> or deconstruction;
-    /// a struct from code that may use pointers may keep it, unless its members keep none (<see cref="StructsThatKeepNoReference"/>), and this use of the variable copies its value (<see cref="CopiedValues"/>).
+    /// a struct that is not one of .NET or of the compiler may keep it where code can use pointers, unless its members keep none (<see cref="StructsThatKeepNoReference"/>), and this use of the variable copies its value (<see cref="CopiedValues"/>).
     /// </summary>
     bool HasTypeWhoseMembersCanKeepReferences(IdentifierNameSyntax name)
         => TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol) is { } type
-            && IsFromCodeThatMayUsePointers(type)
+            && IsOrHoldsStructThatMayKeepReferences(type)
             && (MembersMayRunUnsafeCode(type) || !IsCopied(name));
 
     bool IsCopied(IdentifierNameSyntax name) => model.GetOperation(name, cancellationToken) is { } use && IsCopied(use);
@@ -250,9 +251,9 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         _ => false,
     };
 
-    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) && !this._structsThatKeepNoReference.Contains(named));
+    bool MembersMayRunUnsafeCode(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayKeepReferenceToItself(named) && !this._structsThatKeepNoReference.Contains(named));
 
-    bool IsFromCodeThatMayUsePointers(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly));
+    bool IsOrHoldsStructThatMayKeepReferences(ITypeSymbol type) => IsOrHoldsStruct(type, unsafeCodeReach.MayKeepReferenceToItself);
 
     static bool IsOrHoldsStruct(ITypeSymbol type, Predicate<INamedTypeSymbol> condition)
         => type is INamedTypeSymbol { TypeKind: TypeKind.Struct } named && (condition(named) || StructTypes.TypeArgumentsOf(named).Any(argument => IsOrHoldsStruct(argument, condition)));

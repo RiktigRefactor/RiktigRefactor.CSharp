@@ -61,7 +61,7 @@ public class StructsThatKeepNoReference(Compilation compilation, UnsafeCodeReach
     /// <summary>A struct whose code can be trusted holds others only where its type arguments say so.</summary>
     IEnumerable<ITypeSymbol> PartsOf(ITypeSymbol type) => type switch
     {
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named when !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) => StructTypes.TypeArgumentsOf(named),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named when !unsafeCodeReach.MayKeepReferenceToItself(named) => StructTypes.TypeArgumentsOf(named),
         INamedTypeSymbol { TypeKind: TypeKind.Struct } named => named.GetMembers().OfType<IFieldSymbol>().Where(field => !field.IsStatic).Select(field => field.Type).Concat(TypesThatMembersCanCapture(named)),
         _ => [],
     };
@@ -75,7 +75,7 @@ public class StructsThatKeepNoReference(Compilation compilation, UnsafeCodeReach
     {
         { TypeKind: TypeKind.Error } => false,
         { IsReferenceType: true } or { TypeKind: TypeKind.Enum } => true,
-        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || KeepsNoReference(named),
+        INamedTypeSymbol { TypeKind: TypeKind.Struct } named => !unsafeCodeReach.MayKeepReferenceToItself(named) || KeepsNoReference(named),
         _ => false,
     };
 
