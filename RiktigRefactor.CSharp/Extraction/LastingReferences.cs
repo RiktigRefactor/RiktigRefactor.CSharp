@@ -119,10 +119,14 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     /// An implementation chosen at run time, such as an override or the target of a delegate, is taken to be in the code that calls it or in the assemblies that code references.
     /// </summary>
     bool MayRunUnsafeCode(IMethodSymbol method)
-        => !this._structsWithoutCode.Contains(method.ContainingType)
+        => !IsHarmlessMemberOfStructWithoutCode(method)
             && (method.ContainingType?.ToDisplayString() is "System.Runtime.CompilerServices.Unsafe" or "System.Runtime.InteropServices.MemoryMarshal"
                 || unsafeCodeReach.MayUseUnsafeCode(method.ContainingAssembly)
                 || (HasImplementationChosenAtRunTime(method) && unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly)));
+
+    /// <summary>The initializers of fields and properties run in the primary constructor, and can pass on a reference that it is given.</summary>
+    bool IsHarmlessMemberOfStructWithoutCode(IMethodSymbol method)
+        => method.Parameters.All(parameter => parameter.RefKind == RefKind.None) && this._structsWithoutCode.Contains(method.ContainingType);
 
     static bool HasImplementationChosenAtRunTime(IMethodSymbol method)
         => method.MethodKind is MethodKind.DelegateInvoke or MethodKind.FunctionPointerSignature

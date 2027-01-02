@@ -7637,6 +7637,12 @@ iife-2026-12-22b-writes-ref i: accepted
 iife-2026-12-22b-writes-ref j: refused, declaration-escapes
 iife-2026-12-22b-writes-ref k: accepted
 iife-2026-12-22b-writes-ref l: accepted
+iife-2027-01-01-review-ctor-in a: refused, ref-or-pointer-across-boundary
+iife-2027-01-01-review-ctor-in-record a: refused, ref-or-pointer-across-boundary
+iife-2027-01-01-review-ctor-out a: refused, ref-or-pointer-across-boundary
+iife-2027-01-01-review-ctor-prop-init a: refused, ref-or-pointer-across-boundary
+iife-2027-01-01-review-ctor-ref a: refused, ref-or-pointer-across-boundary
+iife-2027-01-01-review-ctor-targettyped a: refused, ref-or-pointer-across-boundary
 method-2026-12-30-review-p4-bang-local a: refused, ref-or-pointer-across-boundary
 method-2026-12-30-review-p4-safe-int-bang a: refused, ref-or-pointer-across-boundary
 round2-2026-12-24-alias inlarr2: refused, ref-or-pointer-across-boundary

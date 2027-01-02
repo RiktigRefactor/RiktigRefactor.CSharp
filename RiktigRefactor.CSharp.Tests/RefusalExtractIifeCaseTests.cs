@@ -885,4 +885,13 @@ public class RefusalExtractIifeCaseTests
         => ExtractIifeCase.InDirectory("refuse/variable-changed-through-function-pointer")
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .RunAsync();
+
+    // The initializer of the field runs in the primary constructor, and keeps a pointer to the argument.
+    [Fact]
+    [Spec("C# spec §15.6.2.3.3 Reference parameters")]
+    public Task AddressKeptByInitializerOfStruct()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-initializer-of-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }
