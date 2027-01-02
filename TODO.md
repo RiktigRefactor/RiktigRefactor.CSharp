@@ -150,8 +150,10 @@ Core refactorings:
   - a local whose name is also in a generated file, and any method that a generated file calls (`generated-code`); the first is on common code;
   - tuple elements.
 - Both extractions:
-  - a variable of the user's own struct whose members have bodies, when its project has unsafe code or uses a compiled package other than .NET's or Roslyn's (`ref-or-pointer-across-boundary`): accept it when nothing that the members do or call can keep a pointer to `this` (`StructsWithoutCode`).
-    A prototype accepted 2569 more selections of 51531 in ScottPlot, 136 of 23455 in Mapsui.Nts and 24 of 19338 in Mapsui.Rendering.Skia, where structs without code alone give 7, 105 and 24;
+  - a variable of the user's own struct, in a project that has unsafe code or uses a compiled package other than .NET's or Roslyn's (`ref-or-pointer-across-boundary`), when a member (`UsesOfThis`):
+    - passes `this` or a field by `ref`, `in` or `out` to a method of the project that could be read, as in `Contains(ref this, point)`, or to one of .NET, such as `int.TryParse`; or calls its own method that has such a parameter, as in `Intersects(other, out _)` (19 of 65 structs in MonoGame.Extended);
+    - assigns fields in a tuple, as in `(X, Y) = (x, y)` (1 of 62 in ScottPlot), or has an `#if` for a target framework only;
+    - belongs to a struct with a field of an unconstrained type parameter, or of a compiled package's struct, such as `Vector2` in 33 of those 65, whose members could be read from its IL;
   - a variable whose type is a type parameter, when a member is called on it only after the selection, outside a loop (`ref-or-pointer-across-boundary`), since nothing can have kept a reference to it before;
   - a read of a property of a mutable struct that also has a setter, such as `public int X { get; set; }` (`struct-mutation-possible`): `StructCopies.IsReadOnly` asks about the setter too;
   - one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with the same code, such as a `DateTime` local declared in the selection, a local of a library's struct (`SymbolRenameOptions` in `RenameInCompilingCodeAsync`), `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection;
