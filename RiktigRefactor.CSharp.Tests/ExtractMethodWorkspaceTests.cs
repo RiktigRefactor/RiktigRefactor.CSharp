@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using RiktigRefactor.CSharp.ExtractMethod;
 using RiktigRefactor.CSharp.Protocol;
+using RiktigRefactor.CSharp.Tests.Infrastructure;
 using static RiktigRefactor.CSharp.Tests.Infrastructure.GeneratorWorkspace;
 
 namespace RiktigRefactor.CSharp.Tests;
@@ -335,6 +336,22 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(expected, result.Status);
     }
 
+    // The call runs a generated method instead, which gets the variable by reference and keeps a pointer to it.
+    [Theory]
+    [InlineData("Point point = new Point { X = 1 }; int text = point.ToString().Length;", "point.X + 1", "ToString", "string Kept(this ref Point point) { fixed (int* kept = &point.X) return null; }")]
+    [InlineData("System.DateTime day = default; var next = day.AddDays(1);", "day.Day + 1", "AddDays", "System.DateTime Kept(this ref System.DateTime day, double days) { fixed (System.DateTime* kept = &day) return default; }")]
+    [InlineData("int number = 1; System.Threading.Interlocked.Increment(ref number);", "number + 1", "Increment", "int Kept(ref int number) { fixed (int* kept = &number) return 1; }")]
+    [InlineData("int.TryParse(\"1\", out int number);", "number + 1", "TryParse", "bool Kept(string text, out int number) { number = 1; fixed (int* kept = &number) return true; }")]
+    public async Task RefusesAVariableThatAnInterceptorGetsByReference(string before, string selected, string intercepted, string interceptor)
+    {
+        var solution = ProjectWithInterceptor(intercepted, interceptor, $"struct Point {{ public int X; }} class Program {{ static void Main() {{ {before} int sum = {selected}; System.Console.WriteLine(sum); }} }}");
+
+        var result = await ExtractAsync(solution, "Program.cs", selected, "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
     // The project of the selection doesn't reference the one that declares `Size`, so the compiler has no type for the field there, though `point.X` compiles.
     [Fact]
     public async Task RefusesAReadOfAStructWithAFieldOfATypeThatTheProjectDoesNotReference()
@@ -376,6 +393,17 @@ public class ExtractMethodWorkspaceTests
 
         Assert.Equal(RefactoringStatus.Refused, result.Status);
         Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
+    /// <summary>A project with a source generator that intercepts the calls of a method.</summary>
+    /// <param name="interceptor">The method that runs instead, without its modifiers.</param>
+    static Solution ProjectWithInterceptor(string intercepted, string interceptor, string program)
+    {
+        var solution = AddDocument(ProjectWithGenerator(intercepted + InterceptingSourceGenerator.Extension, "public static unsafe " + interceptor), "Program.cs", program);
+        var project = solution.Projects.Single();
+        return solution
+            .WithProjectParseOptions(project.Id, ((CSharpParseOptions)project.ParseOptions!).WithFeatures([new("InterceptorsNamespaces", "Intercepting")]))
+            .WithProjectCompilationOptions(project.Id, new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: true));
     }
 
     static Task<RefactoringResult> ExtractReadOfPointAsync(string declaration)

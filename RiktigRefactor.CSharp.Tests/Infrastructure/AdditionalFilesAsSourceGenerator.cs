@@ -11,6 +11,6 @@ public class AdditionalFilesAsSourceGenerator : IIncrementalGenerator
 {
     public void Initialize(IncrementalGeneratorInitializationContext context)
         => context.RegisterSourceOutput(
-            context.AdditionalTextsProvider,
+            context.AdditionalTextsProvider.Where(file => !file.Path.EndsWith(InterceptingSourceGenerator.Extension, StringComparison.Ordinal)),
             (output, file) => output.AddSource(Path.GetFileNameWithoutExtension(file.Path) + ".g.cs", file.GetText()!.ToString()));
 }

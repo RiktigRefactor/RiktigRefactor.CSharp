@@ -23,6 +23,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     public HashSet<ISymbol> FindVariables(SyntaxNode code)
         => code.DescendantNodes()
             .SelectMany(FindReferencedExpressions)
+            .Concat(code.DescendantNodes().OfType<InvocationExpressionSyntax>().SelectMany(FindExpressionsPassedToInterceptor))
             .SelectMany(FindVariables)
             .Concat(code.DescendantNodes().OfType<PatternSyntax>().SelectMany(FindVariablesAssignedByDeconstruct))
             .ToHashSet(SymbolEqualityComparer.Default);
@@ -80,6 +81,20 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
         ExpressionSyntax expression when IsKeptByMemberThatIsNotNamed(expression) => [expression],
         _ => [],
     };
+
+    /// <summary>A source generator can replace a call, also one of a method that is trusted, with one of its own method, which gets the same references.</summary>
+    IEnumerable<ExpressionSyntax> FindExpressionsPassedToInterceptor(InvocationExpressionSyntax call)
+    {
+        if (model.GetInterceptorMethod(call, cancellationToken) is null || !unsafeCodeReach.MayUseUnsafeCode(model.Compilation.Assembly))
+        {
+            return [];
+        }
+
+        var arguments = call.ArgumentList.Arguments
+            .Where(argument => model.GetOperation(argument, cancellationToken) is not IArgumentOperation { Parameter.RefKind: RefKind.None })
+            .Select(argument => argument.Expression);
+        return call.Expression is MemberAccessExpressionSyntax access && IsValueType(access.Expression) ? arguments.Append(access.Expression) : arguments;
+    }
 
     /// <summary>The locals and parameters that <paramref name="expression"/> can denote, or denote a part of. Every one in a kind of expression that is not known counts.</summary>
     IEnumerable<ISymbol> FindVariables(ExpressionSyntax expression) => expression switch
