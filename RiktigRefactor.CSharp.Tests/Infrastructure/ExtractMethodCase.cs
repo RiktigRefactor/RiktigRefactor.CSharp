@@ -13,9 +13,11 @@ namespace RiktigRefactor.CSharp.Tests.Infrastructure;
 /// <param name="NewName">The name of the new method.</param>
 /// <param name="RefusalCode">The expected refusal code, or null if the extraction should succeed.</param>
 /// <param name="NaiveMustFail">True for edge cases: the naive extraction must produce a program that fails.</param>
-public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracted", string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null)
+public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracted", string? RefusalCode = null, bool NaiveMustFail = false, bool AllowCallerInfoChanges = false, IReadOnlyList<string>? CallerInfoWarnings = null, IReadOnlyDictionary<string, IReadOnlyList<string>>? Projects = null)
 {
     public static ExtractMethodCase InDirectory(string caseDirectory) => new(caseDirectory);
+
+    public ExtractMethodCase InProjects(IReadOnlyDictionary<string, IReadOnlyList<string>> projects) => this with { Projects = projects };
 
     public ExtractMethodCase Named(string newName) => this with { NewName = newName };
 
@@ -35,10 +37,10 @@ public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracte
         var (inputFiles, selection) = SelectionMarkers.Strip(testCase.InputFiles);
         var span = TextSpan.FromBounds(selection.Start, selection.End);
 
-        var runBefore = ProgramRunner.Run(inputFiles);
+        var runBefore = ProgramRunner.Run(inputFiles, Projects);
         Assert.Null(runBefore.Failure);
 
-        var solution = TestWorkspace.CreateSolution(inputFiles);
+        var solution = TestWorkspace.CreateSolution(inputFiles, Projects);
         var documentId = TestWorkspace.FindDocument(solution, selection.File);
         var result = await ExtractMethodRefactoring.ExtractAsync(solution, documentId, span, NewName, AllowCallerInfoChanges, TestContext.Current.CancellationToken);
 
@@ -67,7 +69,7 @@ public record ExtractMethodCase(string CaseDirectory, string NewName = "Extracte
         }
 
         var naiveSolution = await NaiveExtractMethod.ExtractAsync(solution, documentId, span, NewName);
-        var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution));
+        var naiveRun = ProgramRunner.Run(await TestWorkspace.ReadFilesAsync(naiveSolution), Projects);
         Assert.True(naiveRun.Failure is not null, "The naive extraction passed this test, so the test can't detect the edge case it targets.");
     }
 }

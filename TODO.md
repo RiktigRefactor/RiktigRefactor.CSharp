@@ -79,9 +79,13 @@ How to: [adversarial pass](docs/adversarial-pass.md); what was tried: [passes so
 - Have another model make a pass over Simplify Constant Condition and Split Variable; over Replace Condition with Known Value, which had none, before it can get its ✅; and over Change Comment and Remove Comment, whose attacks also belong in the [corpus](docs/corpus.md).
 - Fuzz Move Static Member in a fifth project, which the release threshold needs: on `b866a1ef` it was applied 139 times in four, without a breakage.
   GuardClauses would do, once a move to a new class is accepted with several target frameworks: the ten `binding-would-change` refusals there that were checked by hand were all safe, and the message doesn't give the real reason.
-- Both extractions accept two selections that then read an old value, because `LastingReferences` misses a reference that unsafe code keeps:
-  - a variable whose type is a type parameter, when `foreach` calls the `GetEnumerator` of the struct in it;
-  - `new P(1)` as the selection, in `P p = new P(1);`, when the constructor keeps a pointer to `this`, because the compiler constructs `p` in place.
+- Both extractions accept a selection that then reads an old value when a project that references this one keeps the pointer: for an `override`, a method of an interface or a delegate that gets a variable by `ref` or `in`, such as `taker.Take(ref x)`, `LastingReferences.MayRunUnsafeCode` asks only this project and what it references whether they use unsafe code.
+  Ask every project of the solution that references it, and count what a refusal for code that is not loaded would cost.
+- The compiler makes `new P(1)` where its value goes, so a constructor or setter that keeps a pointer to `this` keeps one to the variable or the argument there; the extractions refuse it (`NewStructs`), but these accept it and change the output:
+  - Extract Variable, as in `P p = new P(1);`, `new P(1) is var p`, `new P(1).Read()` or `F(b: new P(1), a: Change())`;
+  - Inline Function, when the function returns `new P(x)` or the call passes `new P(1)`;
+  - Introduce Parameter, in `P p = new P(1);`;
+  - Split Variable, when code reads the old value through the pointer after the second assignment.
 - `mise run corpus` fails at random on `attack-csharp-57-pass-context` in both extractions: its attack `h` awaits `Task.Run(() => "s").ConfigureAwait(false)`, which prints `pump` or `pool` depending on whether the task has already ended.
   It also fails with SDK 11.0.101 because attack `g224` of `gen-asynclinq`, in both, is `accepted` in the approved verdicts and now `refused, binding-would-change`; find out why before approving that.
 
@@ -148,6 +152,7 @@ Core refactorings:
 - Both extractions:
   - a variable of the user's own struct whose members have bodies, when its project has unsafe code or uses a compiled package other than .NET's or Roslyn's (`ref-or-pointer-across-boundary`): accept it when nothing that the members do or call can keep a pointer to `this` (`StructsWithoutCode`).
     A prototype accepted 2569 more selections of 51531 in ScottPlot, 136 of 23455 in Mapsui.Nts and 24 of 19338 in Mapsui.Rendering.Skia, where structs without code alone give 7, 105 and 24;
+  - a variable whose type is a type parameter, when a member is called on it only after the selection, outside a loop (`ref-or-pointer-across-boundary`), since nothing can have kept a reference to it before;
   - a read of a property of a mutable struct that also has a setter, such as `public int X { get; set; }` (`struct-mutation-possible`): `StructCopies.IsReadOnly` asks about the setter too;
   - one `unsafe`, `Unsafe` or `MemoryMarshal` anywhere in the project makes unrelated selections refuse with the same code, such as a `DateTime` local declared in the selection, a local of a library's struct (`SymbolRenameOptions` in `RenameInCompilingCodeAsync`), `Swap(ref x, ref y)`, `Fill(out s)` and `v.X /= l`; and a local that the selection declares and passes by `ref` or `in` to such code is refused even when nothing uses its address after the selection;
   - a variable that never changes and that a lambda in the selection captures, when another lambda in or outside the selection captures one too; the `Target` of the delegates could show it;

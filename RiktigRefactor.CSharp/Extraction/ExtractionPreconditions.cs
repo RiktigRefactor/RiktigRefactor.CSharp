@@ -28,7 +28,8 @@ public static class ExtractionPreconditions
             ?? FindComparableDelegate(model, plan, form, cancellationToken)
             ?? DelegateCaches.FindProblem(model, plan, form, cancellationToken)
             ?? FindUnmovableOperation(model, plan, form, cancellationToken)
-            ?? FindTypeWrittenAsAnother(model, plan, form);
+            ?? FindTypeWrittenAsAnother(model, plan, form)
+            ?? FindStructThatMayReferToItself(model, plan, form, cancellationToken);
 
     /// <summary>
     /// The delegate of a lambda that uses only `this` is equal to another made by the same code, which unsubscribing an event relies on.
@@ -506,7 +507,7 @@ public static class ExtractionPreconditions
 
             if (addressTaken.Contains(variable))
             {
-                return Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the {form.Noun}'s copy.", at, null);
+                return RefuseCopyOfReferenced(variable, at, form);
             }
 
             if (UnnameableTypePart(ExtractionPlan.TypeOf(variable)) is { } unnameable)
@@ -517,11 +518,7 @@ public static class ExtractionPreconditions
 
         if (FindDeclaredInsideWhoseAddressMayBeKept(model, plan, addressTaken, cancellationToken) is { } kept)
         {
-            return Refuse(
-                RefusalCodes.RefOrPointerAcrossBoundary,
-                $"`{kept.Name}` is declared in the selection, and its address may be kept, but in the {form.Noun} it would stop existing when the {form.Noun} returns.",
-                at,
-                null);
+            return RefuseDeclarationOfReferenced(kept, at, form);
         }
 
         if (FindPossibleStructMutation(model, plan, cancellationToken) is { } mutation)
@@ -541,6 +538,52 @@ public static class ExtractionPreconditions
 
         return null;
     }
+
+    /// <summary>
+    /// A struct can keep a pointer to itself in code that the selection does not show: its constructor, or a member of the unknown struct that a type parameter stands for.
+    /// After the other checks, whose reasons are more specific.
+    /// </summary>
+    static RefusalReason? FindStructThatMayReferToItself(SemanticModel model, ExtractionPlan plan, ExtractionForm form, CancellationToken cancellationToken)
+    {
+        var at = plan.Selection.TopLevelNodes.First();
+        var references = new LastingReferences(model, cancellationToken);
+        if (plan.Selection.Expression is { } expression && references.IsNewStructThatMayBeReferenced(expression))
+        {
+            return Refuse(
+                RefusalCodes.RefOrPointerAcrossBoundary,
+                $"`{ShortText.CutKeepingLineBreaks(expression)}` may make a struct whose constructor or setters keep a pointer to it, and the {form.Noun} would return a copy.",
+                expression,
+                null);
+        }
+
+        var referenced = references.FindVariablesThatMayReferToThemselves(OutermostFunctionAround(at));
+        if (plan.VariablesFromOutside.Concat(plan.VariablesReturned).FirstOrDefault(referenced.Contains) is { } variable)
+        {
+            return RefuseCopyOfReferenced(variable, at, form);
+        }
+
+        // Refusing these too would refuse nearly every call of a member of a type parameter.
+        referenced.RemoveWhere(declared => StructTypes.IsOrHoldsTypeParameter(ExtractionPlan.TypeOf(declared)) && EndsWithSelection(plan, declared, cancellationToken));
+        return FindDeclaredInsideWhoseAddressMayBeKept(model, plan, referenced, cancellationToken) is { } kept ? RefuseDeclarationOfReferenced(kept, at, form) : null;
+    }
+
+    /// <summary>True if the scope of a variable that the selection declares ends where the selection does, or before, so that no reference to it can be used after the selection.</summary>
+    static bool EndsWithSelection(ExtractionPlan plan, ISymbol variable, CancellationToken cancellationToken)
+    {
+        if (plan.Selection.IsExpression || variable.DeclaringSyntaxReferences is not [var reference])
+        {
+            return false;
+        }
+
+        var statement = reference.GetSyntax(cancellationToken).AncestorsAndSelf().OfType<StatementSyntax>().FirstOrDefault();
+        return !plan.Selection.Statements.Contains(statement) || statement is CommonForEachStatementSyntax || EndsBlock(plan.Selection.Statements[^1]);
+    }
+
+    static RefusalReason RefuseCopyOfReferenced(ISymbol variable, SyntaxNode at, ExtractionForm form)
+        => Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` may be used through a pointer or a reference to it, which would not see the {form.Noun}'s copy.", at, null);
+
+    static RefusalReason RefuseDeclarationOfReferenced(ISymbol variable, SyntaxNode at, ExtractionForm form)
+        => Refuse(RefusalCodes.RefOrPointerAcrossBoundary, $"`{variable.Name}` is declared in the selection, and its address may be kept, but in the {form.Noun} it would stop existing when the {form.Noun} returns.", at, null);
 
     /// <summary>`Unsafe.SkipInit(out x)` makes the compiler take a variable for assigned that has only what its storage happens to hold.</summary>
     static ISymbol? FindVariableWithSkippedInitialization(SemanticModel model, ExtractionPlan plan, CancellationToken cancellationToken)

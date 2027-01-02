@@ -256,13 +256,14 @@ public static class InlineFunctionRefactoring
     {
         var used = new Dictionary<ISymbol, ISymbol>(SymbolEqualityComparer.Default);
         var body = call.Ancestors().OfType<BlockSyntax>().Last();
-        var isInFunction = body.Parent is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax;
-        if (!isInFunction || model.AnalyzeDataFlow(body) is not { Succeeded: true } flow)
+        var function = body.Parent!;
+        if (function is not (BaseMethodDeclarationSyntax or AccessorDeclarationSyntax) || model.AnalyzeDataFlow(body) is not { Succeeded: true } flow)
         {
             return used;
         }
 
-        var reachable = flow.Captured.Concat(new LastingReferences(model, cancellationToken).FindVariables(body)).ToHashSet(SymbolEqualityComparer.Default);
+        var references = new LastingReferences(model, cancellationToken);
+        var reachable = flow.Captured.Concat(references.FindVariables(function)).Concat(references.FindVariablesThatMayReferToThemselves(function)).ToHashSet(SymbolEqualityComparer.Default);
         foreach (var (argument, parameter) in arguments)
         {
             if (argument.Expression is not IdentifierNameSyntax name

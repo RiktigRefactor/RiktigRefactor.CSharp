@@ -1204,4 +1204,108 @@ public class RefusalExtractMethodCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // `GetEnumerator` is called on the variable itself, and the struct that keeps a pointer there is in a project that the generic method knows nothing of.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByEnumeratorOfTypeParameter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-enumerator-of-type-parameter")
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `Slot` has no type parameter of its own, but it holds the struct that is the type argument of the type around it, and calls its `ToString` in place.
+    [Fact]
+    [Spec("C# spec §8.4 Constructed types")]
+    public Task AddressKeptByStructNestedInGenericType()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-struct-nested-in-generic-type")
+            .InProjects(new Dictionary<string, IReadOnlyList<string>> { ["Lib"] = [], ["App"] = ["Lib"] })
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // `counter?.Keep()` calls the method on the variable itself when it is a struct.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByConditionalCallOnTypeParameter()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-conditional-call-on-type-parameter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The `ToString` of a tuple calls that of its elements in place.
+    [Fact]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByToStringOfTypeParameterInTuple()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-to-string-of-type-parameter-in-tuple")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes the struct in `p`, so the constructor keeps a pointer to `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // An assignment also makes the struct in `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructorOfAssignedStruct()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor-of-assigned-struct")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The struct waits in a temporary variable, where it was made, while the other argument changes it.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    [Spec("C# spec §12.6.2.3 Run-time evaluation of argument lists")]
+    public Task AddressOfArgumentKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-argument-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The method gets a reference to the variable in which the object initializer ran.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    [Spec("C# spec §15.6.2.3.2 Input parameters")]
+    public Task AddressOfArgumentKeptByInitAccessor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-argument-kept-by-init-accessor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pattern variable is where the struct was made.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructorInSwitchExpression()
+        => ExtractMethodCase.InDirectory("refuse/address-kept-by-constructor-in-switch-expression")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // Nothing names `p`, but the constructor keeps a pointer to it, and in the new method it would stop existing.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressOfSelectionLocalKeptByConstructor()
+        => ExtractMethodCase.InDirectory("refuse/address-of-selection-local-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pointer is made outside the body that holds the selection.
+    [Fact]
+    [Spec("C# spec §15.11.2 Constructor initializers")]
+    public Task AddressTakenInConstructorInitializer()
+        => ExtractMethodCase.InDirectory("refuse/address-taken-in-constructor-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

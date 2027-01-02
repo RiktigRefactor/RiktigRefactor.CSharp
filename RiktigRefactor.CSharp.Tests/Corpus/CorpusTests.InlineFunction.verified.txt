@@ -623,3 +623,8 @@ round3-hand-2026-12-24-recv2 flag: accepted
 round3-hand-2026-12-24-recv2 ro: accepted
 round3-hand-2026-12-24-recv2 rw: accepted
 round3-hand-2026-12-24-recv2 swapped: accepted
+struct-2027-01-02-ctor-init-addr a: refused, name-collision
+struct-2027-01-02-ctor-init-lambda a: refused, name-collision
+struct-2027-01-02-ctor-init-member a: refused, unsupported-construct
+struct-2027-01-02-ctor-init-ref a: refused, name-collision
+struct-2027-01-02-ctor-this-addr a: refused, name-collision

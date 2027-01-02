@@ -894,4 +894,32 @@ public class RefusalExtractIifeCaseTests
             .ExpectRefusal("ref-or-pointer-across-boundary")
             .NaiveShouldFail()
             .RunAsync();
+
+    // `GetEnumerator` is called on the variable itself.
+    [Fact]
+    [Spec("C# spec §13.9.5 The foreach statement")]
+    [Spec("C# spec §15.2.3 Type parameters")]
+    public Task AddressKeptByEnumeratorOfTypeParameter()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-enumerator-of-type-parameter")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The compiler makes the struct in `p`, so the constructor keeps a pointer to `p`.
+    [Fact]
+    [Spec("C# spec §12.8.17.2 Object creation expressions")]
+    public Task AddressKeptByConstructor()
+        => ExtractIifeCase.InDirectory("refuse/address-kept-by-constructor")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
+
+    // The pointer is made outside the body that holds the selection.
+    [Fact]
+    [Spec("C# spec §15.11.2 Constructor initializers")]
+    public Task AddressTakenInConstructorInitializer()
+        => ExtractIifeCase.InDirectory("refuse/address-taken-in-constructor-initializer")
+            .ExpectRefusal("ref-or-pointer-across-boundary")
+            .NaiveShouldFail()
+            .RunAsync();
 }

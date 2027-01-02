@@ -3350,7 +3350,7 @@ iife-2026-12-22b-gen-generics g105: accepted
 iife-2026-12-22b-gen-generics g106: refused, invalid-selection
 iife-2026-12-22b-gen-generics g107: refused, invalid-selection
 iife-2026-12-22b-gen-generics g108: refused, unsupported-construct
-iife-2026-12-22b-gen-generics g109: accepted
+iife-2026-12-22b-gen-generics g109: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-gen-generics g10: refused, struct-this
 iife-2026-12-22b-gen-generics g110: accepted
 iife-2026-12-22b-gen-generics g111: refused, struct-mutation-possible
@@ -7503,7 +7503,7 @@ iife-2026-12-22b-struct-implicit-calls b: refused, ref-or-pointer-across-boundar
 iife-2026-12-22b-struct-implicit-calls c: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls d: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls e: refused, ref-or-pointer-across-boundary
-iife-2026-12-22b-struct-implicit-calls f: accepted
+iife-2026-12-22b-struct-implicit-calls f: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls g: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-this-alias a: refused, struct-this
 iife-2026-12-22b-struct-this-alias b: refused, struct-this
@@ -7672,6 +7672,52 @@ round2-2026-12-24-query lf: refused, captured-variable
 round2-2026-12-24-query pc: refused, captured-variable
 round2-2026-12-24-query q2: refused, unsupported-construct
 round2-2026-12-24-query q: refused, unsupported-construct
+struct-2027-01-02-assign a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-assignparam a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-binaryswitch a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-cast a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-chain a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-coalesce a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-condaccess a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-condcall a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-condconst a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-ctor-init-addr a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-ctor-init-lambda a: refused, captured-variable
+struct-2027-01-02-ctor-init-ref a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-ctor-this-addr a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-deconstruct a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-defctor a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-foreach a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-handlersel a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-inarginit a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-init a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-initvar a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-inloop a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-intry a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-isdecl a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-isprop a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-isvar a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-newbox a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-newinitin a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-nullable a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-nullcast a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-outer a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-paren a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-pattern a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-propset a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-propset2 a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-stmtdec a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-stmtis a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-stmtunused a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-switch a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-switchex a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-tuple3 a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-tuplehash a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-usingdecl a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-usingst a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-valargnamed a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-valargswitch a: refused, ref-or-pointer-across-boundary
+struct-2027-01-02-valuetuple a: refused, ref-or-pointer-across-boundary
 t0-basic c: refused, selection-is-variable
 t0-basic s: accepted
 t0-basic sel: accepted

@@ -53,7 +53,7 @@ public class UnsafeCodeReach(Compilation compilation, CancellationToken cancella
     bool UsesUnsafeCode(Compilation source)
         => source.SyntaxTrees.Any(tree => UnsafeCode.IsIn(tree.GetRoot(cancellationToken)));
 
-    static bool IsTrusted(IAssemblySymbol assembly)
+    public static bool IsTrusted(IAssemblySymbol assembly)
         => assembly.Name is "mscorlib" or "netstandard" or "System" or "Microsoft.CSharp" or "Microsoft.VisualBasic" or "Microsoft.VisualBasic.Core" or "WindowsBase" or "Microsoft.CodeAnalysis"
             || assembly.Name.StartsWith("System.", StringComparison.Ordinal)
             || assembly.Name.StartsWith("Microsoft.Win32.", StringComparison.Ordinal)

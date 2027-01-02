@@ -420,4 +420,13 @@ public class InlineFunctionCaseTests
         => InlineFunctionCase.InDirectory("refuse/call-after-and-in-query")
             .ExpectRefusal("expression-tree-or-query")
             .RunAsync();
+
+    // The function changes the caller's `x` through a pointer that `: base(...)` keeps, so it can't use `x` in place of its parameter of that name.
+    [Fact]
+    [Spec("C# spec §15.11.2 Constructor initializers")]
+    public Task AddressTakenInConstructorInitializer()
+        => InlineFunctionCase.InDirectory("refuse/address-taken-in-constructor-initializer")
+            .ExpectRefusal("name-collision")
+            .NaiveShouldFail()
+            .RunAsync();
 }

@@ -27,6 +27,42 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
             .Concat(code.DescendantNodes().OfType<PatternSyntax>().SelectMany(FindVariablesAssignedByDeconstruct))
             .ToHashSet(SymbolEqualityComparer.Default);
 
+    /// <summary>The variables that may hold a struct that has kept a reference to them: one that a type parameter stands for, or one that is made in the variable.</summary>
+    public HashSet<ISymbol> FindVariablesThatMayReferToThemselves(SyntaxNode code)
+        => code.DescendantNodes().OfType<IdentifierNameSyntax>().Where(IsReferredToByTypeParameter)
+            .Concat(code.DescendantNodes().OfType<AssignmentExpressionSyntax>().Where(assignment => MayReferToItself(assignment.Right)).Select(assignment => assignment.Left))
+            .SelectMany(FindVariables)
+            .Concat(code.DescendantNodes().SelectMany(FindVariablesDeclaredAsNewStructs))
+            .Where(variable => TypeOfVariable(variable) is { IsReferenceType: false })
+            .ToHashSet(SymbolEqualityComparer.Default);
+
+    /// <summary>True if something may refer to the place that <paramref name="expression"/> gives its value to.</summary>
+    public bool IsNewStructThatMayBeReferenced(ExpressionSyntax expression)
+        => MayReferToItself(expression) && !(model.GetOperation(expression, cancellationToken) is { } value && NewStructs.IsReturnedAtOnce(value));
+
+    bool MayReferToItself(ExpressionSyntax expression) => expression switch
+    {
+        ParenthesizedExpressionSyntax parenthesized => MayReferToItself(parenthesized.Expression),
+        PostfixUnaryExpressionSyntax suppression when suppression.IsKind(SyntaxKind.SuppressNullableWarningExpression) => MayReferToItself(suppression.Operand),
+        _ => model.GetOperation(expression, cancellationToken) is { } value
+            && new NewStructs(type => MembersMayRunUnsafeCode(type) || StructTypes.IsOrHoldsTypeParameter(type)).MayReferToItself(value),
+    };
+
+    IEnumerable<ISymbol> FindVariablesDeclaredAsNewStructs(SyntaxNode node) => node switch
+    {
+        VariableDeclaratorSyntax { Initializer.Value: { } value } declarator when MayReferToItself(value) => model.GetDeclaredSymbol(declarator, cancellationToken) is { } variable ? [variable] : [],
+        IsPatternExpressionSyntax test when MayReferToItself(test.Expression) => FindVariablesDeclaredIn(test.Pattern),
+        SwitchStatementSyntax choice when MayReferToItself(choice.Expression) => choice.Sections.SelectMany(section => section.Labels).SelectMany(FindVariablesDeclaredIn),
+        SwitchExpressionSyntax choice when MayReferToItself(choice.GoverningExpression) => choice.Arms.Select(arm => arm.Pattern).SelectMany(FindVariablesDeclaredIn),
+        _ => [],
+    };
+
+    /// <summary>The struct that a type parameter stands for is not known, so its members may keep a reference to the variable they are called on.</summary>
+    bool IsReferredToByTypeParameter(IdentifierNameSyntax name)
+        => StructTypes.IsOrHoldsTypeParameter(TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol)) && !IsCopied(name);
+
+    IEnumerable<ISymbol> FindVariablesDeclaredIn(SyntaxNode pattern) => pattern.DescendantNodes().Select(FindVariable).OfType<ISymbol>();
+
     IEnumerable<ExpressionSyntax> FindReferencedExpressions(SyntaxNode node) => node switch
     {
         PrefixUnaryExpressionSyntax prefix when prefix.IsKind(SyntaxKind.AddressOfExpression) => [prefix.Operand],
@@ -174,7 +210,9 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     bool HasTypeWhoseMembersCanKeepReferences(IdentifierNameSyntax name)
         => TypeOfVariable(model.GetSymbolInfo(name, cancellationToken).Symbol) is { } type
             && IsFromCodeThatMayUsePointers(type)
-            && (MembersMayRunUnsafeCode(type) || model.GetOperation(name, cancellationToken) is not { } use || !new CopiedValues(MayRunUnsafeCode).IsCopied(use));
+            && (MembersMayRunUnsafeCode(type) || !IsCopied(name));
+
+    bool IsCopied(IdentifierNameSyntax name) => model.GetOperation(name, cancellationToken) is { } use && new CopiedValues(MayRunUnsafeCode).IsCopied(use);
 
     static ITypeSymbol? TypeOfVariable(ISymbol? symbol) => symbol switch
     {
@@ -185,7 +223,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
 
     /// <summary>The variables that a positional pattern declares, when the <c>Deconstruct</c> that assigns them may keep a reference to them: the compiler can pass it the variables themselves.</summary>
     IEnumerable<ISymbol> FindVariablesAssignedByDeconstruct(PatternSyntax pattern)
-        => MayKeepWhatItAssigns(pattern) ? pattern.DescendantNodes().Select(FindVariable).OfType<ISymbol>() : [];
+        => MayKeepWhatItAssigns(pattern) ? FindVariablesDeclaredIn(pattern) : [];
 
     /// <summary>The compiler does not say which <c>Deconstruct</c> a `var (a, b)` pattern calls.</summary>
     bool MayKeepWhatItAssigns(PatternSyntax pattern) => pattern switch
@@ -201,7 +239,7 @@ public class LastingReferences(SemanticModel model, UnsafeCodeReach unsafeCodeRe
     bool IsFromCodeThatMayUsePointers(ITypeSymbol type) => IsOrHoldsStruct(type, named => unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly));
 
     static bool IsOrHoldsStruct(ITypeSymbol type, Predicate<INamedTypeSymbol> condition)
-        => type is INamedTypeSymbol { TypeKind: TypeKind.Struct } named && (condition(named) || named.TypeArguments.Any(argument => IsOrHoldsStruct(argument, condition)));
+        => type is INamedTypeSymbol { TypeKind: TypeKind.Struct } named && (condition(named) || StructTypes.TypeArgumentsOf(named).Any(argument => IsOrHoldsStruct(argument, condition)));
 
     /// <summary>A user-defined operator can take its operands by <c>in</c> or <c>ref</c>.</summary>
     bool IsOperandOfOperatorThatCanKeepReferences(ExpressionSyntax expression)
