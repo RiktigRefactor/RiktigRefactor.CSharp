@@ -292,6 +292,25 @@ public class ExtractMethodWorkspaceTests
         Assert.Equal(expected, result.Status);
     }
 
+    // The project of the selection doesn't reference the one that declares `Size`, so the compiler has no type for the field there, though `point.X` compiles.
+    [Fact]
+    public async Task RefusesAReadOfAStructWithAFieldOfATypeThatTheProjectDoesNotReference()
+    {
+        var solution = TestWorkspace.CreateSolution(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Base/Size.cs"] = "public struct Size { public int X; public int Show() => Pointers.Keep(in X); } static unsafe class Pointers { public static int Keep(in int number) => number; }",
+                ["Lib/Point.cs"] = "public struct Point { public int X; public Size Size; }",
+                ["App/Program.cs"] = ReadOfPoint(string.Empty),
+            },
+            new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal) { ["Base"] = [], ["Lib"] = ["Base"], ["App"] = ["Lib"] });
+
+        var result = await ExtractAsync(solution.Projects.Single(project => project.Name == "App").Documents.Single(), "point.X + 1", "Sum");
+
+        Assert.Equal(RefactoringStatus.Refused, result.Status);
+        Assert.Equal(RefusalCodes.RefOrPointerAcrossBoundary, Assert.Single(result.Reasons).Code);
+    }
+
     // The value of the field can be a struct of any project, whose `ToString` the one of the record calls in place.
     [Fact]
     public async Task RefusesAReadOfAStructWithAFieldOfATypeParameter()
@@ -360,9 +379,13 @@ public class ExtractMethodWorkspaceTests
 
     static async Task<RefactoringResult> ExtractAsync(Solution solution, string file, string selected, string newName)
     {
-        var document = solution.Projects.First().Documents.Single(document => document.Name == file);
+        return await ExtractAsync(solution.Projects.First().Documents.Single(document => document.Name == file), selected, newName);
+    }
+
+    static async Task<RefactoringResult> ExtractAsync(Document document, string selected, string newName)
+    {
         var text = (await document.GetTextAsync(TestContext.Current.CancellationToken)).ToString();
         var selection = new TextSpan(text.IndexOf(selected, StringComparison.Ordinal), selected.Length);
-        return await ExtractMethodRefactoring.ExtractAsync(solution, document.Id, selection, newName, cancellationToken: TestContext.Current.CancellationToken);
+        return await ExtractMethodRefactoring.ExtractAsync(document.Project.Solution, document.Id, selection, newName, cancellationToken: TestContext.Current.CancellationToken);
     }
 }

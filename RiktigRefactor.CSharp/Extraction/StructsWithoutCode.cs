@@ -60,9 +60,10 @@ public class StructsWithoutCode(UnsafeCodeReach unsafeCodeReach, CancellationTok
         _ => [],
     };
 
-    /// <summary>An object is not part of the struct that refers to it, so its members get no reference to the struct.</summary>
+    /// <summary>An object is not part of the struct that refers to it, so its members get no reference to the struct. A type of an assembly that is not referenced is an error, which passes for a class.</summary>
     bool IsHarmless(ITypeSymbol type) => type switch
     {
+        { TypeKind: TypeKind.Error } => false,
         { IsReferenceType: true } or { TypeKind: TypeKind.Enum } => true,
         INamedTypeSymbol { TypeKind: TypeKind.Struct } named => !unsafeCodeReach.MayUseUnsafeCode(named.ContainingAssembly) || DeclaresNoCode(named),
         _ => false,
