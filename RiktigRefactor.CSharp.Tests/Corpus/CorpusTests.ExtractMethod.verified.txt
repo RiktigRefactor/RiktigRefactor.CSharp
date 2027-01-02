@@ -672,6 +672,204 @@ b9-type_shadow_member sel: accepted
 b9-type_shadow_nested sel: accepted
 b9-type_shadow_typeparam sel: accepted
 b9-type_tuple_big sel: accepted
+bodies-2027-01-02-addrthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-anyin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-anyinref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-asyncin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-asyncok a: accepted
+bodies-2027-01-02-body_receiverhandler a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-boxed a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-callsown a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-castfield a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-collexpr a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-collexprthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-collinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-collinitthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-conditional a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-convfield a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-convthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-createspan a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ctor a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ctorassign a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ctorsel a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ctorthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-deconstruct a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-deep a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-delegate a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-dim a: accepted
+bodies-2027-01-02-dynamic a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-enumext a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-equality a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-event a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-explicit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-explicitconstrained a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-explicitprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-extin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-extop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-extprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-extref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fieldinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fieldkw a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fieldkwset a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fixed a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fixedbuffer a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-fnptr a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-foreach a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-generic a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-genericcall a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-genericclass a: accepted
+bodies-2027-01-02-genericclassself a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-genericfield a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-genericref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-getter a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-getterarrow a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-handler a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-handlerin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-handlerthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-handlervar a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-in a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-increment a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-indexer a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-indexerget a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-init a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-inlinearray a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-inlineelement a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-inlineforeach a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-inlineslice a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-inner a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innercollexpr a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innercollinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innercompound a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerctor a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerdecon a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerext a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerextthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerextwith a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerincrement a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerinterp a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innernested a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerpattern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innertostring a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innerunscoped a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innervarpattern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innosyntax a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-iterator a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-iteratorok a: accepted
+bodies-2027-01-02-kvp a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-lambda a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-localfunction a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-makeref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-methodgroup a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-nestedinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-nullable a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-objinit a: accepted
+bodies-2027-01-02-ok_plain a: accepted
+bodies-2027-01-02-operatorchecked a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-operatorinstance a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-opin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-opinthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-out a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-outer a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-own a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-params a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-paramsobj a: accepted
+bodies-2027-01-02-paramsspanobj a: accepted
+bodies-2027-01-02-partial a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-partialctor a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-partialprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-pattern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primary a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryclass a: accepted
+bodies-2027-01-02-primaryctorchain a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryctorleaky a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryinsetter a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryleaky a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primarylocalfn a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primarystruct a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-printmembers a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-prop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-recordin a: refused, struct-mutation-possible
+bodies-2027-01-02-ref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ref_ro_return a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-ref_ro_returnused a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-refassign a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-refcond a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-reflocal a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-refreadonly a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-refthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-refthislocal a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-rightassign a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-rightcompound a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-roselement a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-seqindex a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-seqlength a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-seqlist a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-setter a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-spanctor a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-spanpass a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-spread a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-static a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-staticctor a: accepted
+bodies-2027-01-02-staticfieldself a: accepted
+bodies-2027-01-02-staticin a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-structinternalcall a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-swap a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-switchexpr a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-switchpattern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-thisassign a: accepted
+bodies-2027-01-02-thisassignext a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-thisassigninit a: accepted
+bodies-2027-01-02-thisextset a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-thiswithext a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tostring a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tostringtuple a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-truth a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-truthand a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-truthtern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-truthwhile a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tupleassign a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tupleeq a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tuplefield a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-tupletostring a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-unsafeas a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-unsafestruct a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-unscoped a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-unscopedself a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-unscopedspan a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_arghandler a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_arghandlerval a: accepted
+bodies-2027-01-02-use_collexpr a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_collexprsel a: refused, target-typed-expression
+bodies-2027-01-02-use_collinit a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_compound a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_conv a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_deconstruct a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_enumerator a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_enumeratorok a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_ext a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extprop a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extset a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extsetnocode a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extsetsel a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_extwith a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_foreach a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_handler a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_nullable a: accepted
+bodies-2027-01-02-use_nullableleak a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_objinit_own a: accepted
+bodies-2027-01-02-use_own_deconstruct a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_own_out a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_pattern a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_receiverhandler a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_receiverhandlerindexer a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_ref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_self_ref a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-use_using a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-virtual a: refused, ref-or-pointer-across-boundary
 framework-2026-12-24-async sel: accepted
 framework-2026-12-24-builder sel: accepted
 framework-2026-12-24-ctor sel: accepted
@@ -7416,7 +7614,7 @@ method-2026-12-22b-struct-bcl e: refused, ref-or-pointer-across-boundary
 method-2026-12-22b-struct-bcl f: refused, ref-or-pointer-across-boundary
 method-2026-12-22b-struct-bcl g: accepted
 method-2026-12-22b-struct-bcl h: accepted
-method-2026-12-22b-struct-bcl i: refused, ref-or-pointer-across-boundary
+method-2026-12-22b-struct-bcl i: accepted
 method-2026-12-22b-struct-implicit-calls a: refused, ref-or-pointer-across-boundary
 method-2026-12-22b-struct-implicit-calls b: refused, ref-or-pointer-across-boundary
 method-2026-12-22b-struct-implicit-calls c: refused, ref-or-pointer-across-boundary

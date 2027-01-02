@@ -1291,6 +1291,28 @@ b9-cae_multiline h: refused, caller-info
 b9-cae_multiline_crlf a: refused, caller-info
 b9-cae_multiline_crlf c: accepted
 b9-cae_multiline_crlf e: accepted
+bodies-2027-01-02-asyncok a: accepted
+bodies-2027-01-02-ctor a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-dim a: accepted
+bodies-2027-01-02-fieldkw a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-genericclass a: accepted
+bodies-2027-01-02-handlerthis a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-innosyntax a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-iteratorok a: accepted
+bodies-2027-01-02-objinit a: accepted
+bodies-2027-01-02-ok_plain a: accepted
+bodies-2027-01-02-paramsobj a: accepted
+bodies-2027-01-02-paramsspanobj a: accepted
+bodies-2027-01-02-primary a: refused, ref-or-pointer-across-boundary
+bodies-2027-01-02-primaryclass a: accepted
+bodies-2027-01-02-staticctor a: accepted
+bodies-2027-01-02-staticfieldself a: accepted
+bodies-2027-01-02-thisassign a: accepted
+bodies-2027-01-02-thisassigninit a: accepted
+bodies-2027-01-02-use_arghandlerval a: accepted
+bodies-2027-01-02-use_nullable a: accepted
+bodies-2027-01-02-use_objinit_own a: accepted
+bodies-2027-01-02-use_receiverhandler a: refused, ref-or-pointer-across-boundary
 hazards-2026-12-26-asyncexc a: refused, writes-lost-on-exception
 hazards-2026-12-26-asyncexc b: accepted
 hazards-2026-12-26-asyncexc c: refused, contains-await
@@ -7497,7 +7519,7 @@ iife-2026-12-22b-struct-bcl e: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-bcl f: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-bcl g: accepted
 iife-2026-12-22b-struct-bcl h: accepted
-iife-2026-12-22b-struct-bcl i: refused, ref-or-pointer-across-boundary
+iife-2026-12-22b-struct-bcl i: accepted
 iife-2026-12-22b-struct-implicit-calls a: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls b: refused, ref-or-pointer-across-boundary
 iife-2026-12-22b-struct-implicit-calls c: refused, ref-or-pointer-across-boundary
